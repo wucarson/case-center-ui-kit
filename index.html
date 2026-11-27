@@ -512,8 +512,8 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 /* 地點下拉選單 */
 .wx-pick { position: relative; min-width: 0; }
 .wx-site[aria-expanded="true"] svg:last-child { rotate: 180deg; }
-.wx-site svg:last-child { transition: rotate calc(.2s * var(--dur)) var(--ease); }
-.wx-menu { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: max-content; min-width: 240px; max-width: min(360px, calc(100cqw - 8px)); padding: 4px; border-radius: var(--r-lg); background: linear-gradient(var(--card), var(--card)), var(--page);   /* 不透明：卡片色是半透明時（玻璃風格）底下墊頁面色 */ box-shadow: 0 0 0 1px var(--line), var(--shadow-lift); display: grid; gap: 1px; transform-origin: top left; animation: wx-menu calc(.18s * var(--dur)) var(--ease); }
+.wx-site svg:last-child { margin-left: auto; transition: rotate calc(.2s * var(--dur)) var(--ease); }
+.wx-menu { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: 300px; max-width: calc(100cqw - 8px);   /* 固定寬度 */ padding: 4px; border-radius: var(--r-lg); background: linear-gradient(var(--card), var(--card)), var(--page);   /* 不透明：卡片色是半透明時（玻璃風格）底下墊頁面色 */ box-shadow: 0 0 0 1px var(--line), var(--shadow-lift); display: grid; gap: 1px; transform-origin: top left; animation: wx-menu calc(.18s * var(--dur)) var(--ease); }
 .wx-menu[hidden] { display: none; }
 @keyframes wx-menu { from { opacity: 0; scale: .96; } }
 .wx-menu button { display: grid; grid-template-columns: 18px auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 6px 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--ink); font: inherit; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); text-align: left; cursor: pointer; }
@@ -587,7 +587,7 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .wx-days span:first-child { color: var(--ink); font-weight: 600; }
 .wx-days span.ok { justify-self: center; padding: 1px 7px 1px 5px; border-radius: 999px; color: var(--ok-fg); background: var(--ok-bg); }   /* 適合外勤：淡綠底＋小勾 */
 .wx-days span.ok::before { content: "✓"; font-size: .85em; font-weight: 700; }
-.wx-site { justify-self: start; min-width: 0; max-width: 100%; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px 2px 7px; border: 0; border-radius: var(--r-pill); background: var(--soft); color: var(--ink); font: inherit; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 500; }
+.wx-site { justify-self: start; flex: none; width: 236px; min-width: 0; max-width: 100%;   /* 固定寬度：換地點時不跳動 */ white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px 2px 7px; border: 0; border-radius: var(--r-pill); background: var(--soft); color: var(--ink); font: inherit; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 500; }
 button.wx-site { cursor: pointer; }
 button.wx-site:hover { background: var(--hover); }
 .wx-site svg { flex: none; width: 14px; height: 14px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

@@ -618,6 +618,18 @@ button.wx-site:hover { background: var(--hover); }
 /* 換地點：錯開淡入 */
 .wx-fade > *, .wx-wc.wx-fade .wx-plot { animation: wx-in calc(.45s * var(--dur)) var(--ease) both; animation-delay: calc(var(--wi, 0) * 40ms * var(--dur)); }   /* --wi：不借用卡片進場用的 --i */
 @keyframes wx-in { from { opacity: 0; translate: 0 6px; } }
+/* 卡片進場（只播一次）：時間全部乘 --dur；減少動態時 JS 不加這個 class */
+@keyframes wx-op { from { opacity: 0; } }
+.wx-hold, .wx-hold * { animation-play-state: paused !important; }   /* 等卡片淡入後才開始 */
+@keyframes wx-wipe { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
+@keyframes wx-grow { from { scale: 1 0; } }
+.wx-enter > .wx-top { animation: wx-in calc(.45s * var(--dur)) var(--ease) both; }
+.wx-enter > .wx-now > * { animation: wx-in calc(.45s * var(--dur)) var(--ease) both; animation-delay: calc(100ms * var(--dur)); }
+.wx-enter > .wx-tabs { animation: wx-op calc(.4s * var(--dur)) var(--ease) both; animation-delay: calc(300ms * var(--dur)); }
+.wx-enter .wx-plot svg { animation: wx-wipe calc(.7s * var(--dur)) var(--ease) both; animation-delay: calc(400ms * var(--dur)); }   /* 折線與面積由左往右揭露 */
+.wx-enter .wx-dot, .wx-enter .wx-pv { animation: wx-op calc(.3s * var(--dur)) var(--ease) both; animation-delay: calc((420ms + var(--k, 0) * 90ms) * var(--dur)); }
+.wx-enter .wx-bars i { transform-origin: 50% 100%; animation: wx-grow calc(.5s * var(--dur)) var(--ease) both; animation-delay: calc((650ms + var(--k, 0) * 40ms) * var(--dur)); }
+.wx-enter .wx-pr, .wx-enter .wx-days, .wx-enter .wx-dt, .wx-enter .wx-nowcol { animation: wx-op calc(.4s * var(--dur)) var(--ease) both; animation-delay: calc(650ms * var(--dur)); }
 @container (max-width: 460px) { .wx-lg { display: none; } }
 @media (max-width: 540px) { #c-wx { grid-row: span 3; } }
 .ht > b { font-weight: 500; color: var(--muted); display: flex; align-items: center; white-space: nowrap; padding-right: 4px; }
@@ -4769,8 +4781,8 @@ void main(){
       <div class="wx-dt" aria-hidden="true">${H.map(([h, k], i) => `<span>${i && k === H[i - 1][1] ? wxIcon(k).replace('<svg', '<svg style="visibility:hidden"') : wxIcon(k)}</span>`).join('')}</div>
       <div class="wx-plot">
         <svg viewBox="0 0 70 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--wx-tc);stop-opacity:.26"/><stop offset="1" style="stop-color:var(--wx-tc);stop-opacity:0"/></linearGradient></defs><path fill="url(#${id})" d="${line} L65 36 L5 36 Z"/><path class="tl" d="${line}"/></svg>
-        ${H.map(([h, k, t, p], i) => `<b class="wx-pv" style="${pos(i, ty(t))}">${t}°</b><i class="wx-dot" style="${pos(i, ty(t))}" title="${i === WX_NOW ? '現在' : h + ' 時'} ${t}°"></i>`).join('')}
-        <div class="wx-bars" aria-hidden="true">${H.map(([, , , p]) => `<i class="${p >= 60 ? 'hi' : ''}" style="--p:${p / 100}"></i>`).join('')}</div>
+        ${H.map(([h, k, t, p], i) => `<b class="wx-pv" style="${pos(i, ty(t))};--k:${i}">${t}°</b><i class="wx-dot" style="${pos(i, ty(t))};--k:${i}" title="${i === WX_NOW ? '現在' : h + ' 時'} ${t}°"></i>`).join('')}
+        <div class="wx-bars" aria-hidden="true">${H.map(([, , , p], i) => `<i class="${p >= 60 ? 'hi' : ''}" style="--p:${p / 100};--k:${i}"></i>`).join('')}</div>
       </div>
       <div class="wx-pr">${H.map(([h, k, t, p], i) => `<span role="listitem" class="${p >= 60 ? 'hi' : ''}" aria-label="${i === WX_NOW ? '現在' : h + ' 時'}，${WX_LABEL[k]}，${t} 度，降雨機率 ${p}%${p >= 60 ? '，不建議外勤' : ''}">${p}%</span>`).join('')}</div>
       <div class="wx-days" aria-hidden="true">${H.map(([h, , , p], i) => `<span class="${p >= 60 ? 'no' : ''}" title="${p >= 60 ? '不建議外勤' : ''}">${i === WX_NOW ? '現在' : h + '時'}</span>`).join('')}</div></div>`;   /* 時間放最下方，跟當週的日期列對齊 */
@@ -4788,8 +4800,8 @@ void main(){
     return `<div class="wx-wc">
       <div class="wx-plot" role="img" aria-label="一週天氣：${D7.map(([d, k, h, l, ok, p]) => `${d} ${WX_LABEL[k]}，${l} 到 ${h} 度，降雨 ${p}%，${ok ? '適合外勤' : '不建議外勤'}`).join('；')}">
         <svg viewBox="0 0 70 60" preserveAspectRatio="none" aria-hidden="true">${defs}<path class="tb" fill="url(#${id}t)" d="${top} ${bot} Z"/><path class="tl" d="${top}"/></svg>
-        ${D7.map(([d, , h, l, , p], k) => `<b class="wx-pv" style="${pos(k, ty(h))}">${h}°</b><i class="wx-dot" style="${pos(k, ty(h))}" title="${d} 最高 ${h}°，最低 ${l}°"></i><i class="wx-dot lo" style="${pos(k, ty(l))}" title="${d} 最低 ${l}°"></i><small class="wx-pv lo" style="${pos(k, ty(l))}">${l}°</small>`).join('')}
-        <div class="wx-bars wk" aria-hidden="true">${D7.map(([, , , , , p]) => `<i class="${p >= 60 ? 'hi' : ''}" style="--p:${p / 100}"><small>${p}%</small></i>`).join('')}</div>
+        ${D7.map(([d, , h, l, , p], k) => `<b class="wx-pv" style="${pos(k, ty(h))};--k:${k}">${h}°</b><i class="wx-dot" style="${pos(k, ty(h))};--k:${k}" title="${d} 最高 ${h}°，最低 ${l}°"></i><i class="wx-dot lo" style="${pos(k, ty(l))};--k:${k}" title="${d} 最低 ${l}°"></i><small class="wx-pv lo" style="${pos(k, ty(l))};--k:${k}">${l}°</small>`).join('')}
+        <div class="wx-bars wk" aria-hidden="true">${D7.map(([, , , , , p], k) => `<i class="${p >= 60 ? 'hi' : ''}" style="--p:${p / 100};--k:${k}"><small>${p}%</small></i>`).join('')}</div>
       </div>
       <div class="wx-days" aria-hidden="true">${D7.map(([d, , , , ok]) => `<span class="${ok ? 'ok' : ''}" title="${ok ? '適合外勤' : '不建議外勤'}">${d}</span>`).join('')}</div></div>`;
   };
@@ -5007,8 +5019,28 @@ void main(){
       await wait(160); winEl.classList.remove('shut'); busy = false;
     };
     win?.set(render(0, false).fx, true);
+    // 卡片進場：進入畫面時播放一次（減少動態時不播）
+    const stillWx = () => document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const enter = () => {
+      const w = $('.wx', body); if (!w || stillWx()) return;
+      // 先停在起始狀態（內容藏起、窗簾關上），等卡片本身淡入過半才開始播，避免跟展示牆的卡片進場重疊
+      w.classList.add('wx-enter', 'wx-hold');
+      const n = $('.wx-now .num', w), to = WX_LOCS[cur].t; n.textContent = '0';
+      const sh = $('.wx-shade', winEl); sh.style.transition = 'none'; winEl.classList.add('shut'); sh.offsetWidth; sh.style.transition = '';
+      const cell = $('#c-wx'), t0 = performance.now();
+      const start = () => {
+        if (+getComputedStyle(cell).opacity < .5 && performance.now() - t0 < 3000) { setTimeout(start, 40); return; }
+        w.classList.remove('wx-hold');
+        setTimeout(() => tween(0, to, 800, (x) => { n.textContent = Math.round(x); }), 100 * ANIM);
+        setTimeout(() => { if (!busy) winEl.classList.remove('shut'); }, 260 * ANIM);
+        setTimeout(() => w.classList.remove('wx-enter'), 1800 * ANIM);
+      };
+      start();
+    };
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); enter(); } }, { threshold: .35 });
+    io.observe($('#c-wx'));
     const menuOpen = () => !!$('.wx-menu:not([hidden])', body);
-    loop(3200, async () => { if (!menuOpen()) await go((cur + 1) % WX_LOCS.length); await sleep(6000); });
+    loop(3200, async () => { if (!menuOpen() && !$('.wx-enter', body)) await go((cur + 1) % WX_LOCS.length); await sleep(6000); });
     // 地點下拉選單：隨時可用（不必暫停示範）
     const setMenu = (open) => { const m = $('.wx-menu', body), b = $('.wx-site', body); if (!m) return; m.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (open) ($('[aria-selected="true"]', m) || m.firstElementChild).focus(); };
     body.addEventListener('click', (e) => {

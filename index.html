@@ -543,7 +543,7 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 /* 第二層：時段資訊放在淡底面板，跟第一層分開 */
 .wx-pane { min-height: 0; display: grid; padding: 8px 10px; border-radius: var(--r-lg); background: color-mix(in srgb, var(--soft) 70%, transparent); }
 /* 當日：時間＋圖示、溫度折線（數值標在圓點上方）、降雨長條（高度依降雨率）、降雨 %；「現在」整欄白底 */
-.wx-dc { position: relative; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 4px; }
+.wx-dc { position: relative; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 4px; }
 .wx-nowcol { position: absolute; top: -4px; bottom: -4px; left: calc(var(--n) / 7 * 100%); width: calc(100% / 7); border-radius: var(--r-md); background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
 .wx-dt, .wx-pr { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .wx-dt span { display: grid; justify-items: center; gap: 4px; color: var(--muted); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); white-space: nowrap; }
@@ -554,6 +554,7 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .wx-bars i { justify-self: center; width: 12px; height: max(2px, calc(var(--p) * 100%)); border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, color-mix(in srgb, var(--c1) 55%, transparent), color-mix(in srgb, var(--c1) 18%, transparent)); }
 .wx-bars i.hi { background: linear-gradient(180deg, var(--c1), color-mix(in srgb, var(--c1) 35%, transparent)); }
 .wx-dc .wx-plot { min-height: 0; }
+.wx-dc .wx-days { position: relative; }   /* 疊在「現在」白底欄之上 */
 /* 當週：降雨機率面積（主角）＋溫度折線；每天早／午／晚 3 個時段；最高溫標籤；下方星期與圖示 */
 .wx-wc { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 4px; }
 /* 溫度數值：高溫標在圓點正上方，低溫淡色小字標在範圍帶下緣 */
@@ -4753,13 +4754,14 @@ void main(){
     const id = 'wxd' + (++wxGid);
     const pos = (i, y) => `left:${((i + .5) / 7 * 100).toFixed(2)}%;top:${(y / 60 * 100).toFixed(1)}%`;
     return `<div class="wx-dc" role="list" aria-label="當日天氣（每 2 小時）"><i class="wx-nowcol" style="--n:${WX_NOW}" aria-hidden="true"></i>
-      <div class="wx-dt" aria-hidden="true">${H.map(([h, k], i) => `<span class="${i === WX_NOW ? 'now' : ''}">${i === WX_NOW ? '現在' : h + '時'}${i && k === H[i - 1][1] ? wxIcon(k).replace('<svg', '<svg style="visibility:hidden"') : wxIcon(k)}</span>`).join('')}</div>
+      <div class="wx-dt" aria-hidden="true">${H.map(([h, k], i) => `<span>${i && k === H[i - 1][1] ? wxIcon(k).replace('<svg', '<svg style="visibility:hidden"') : wxIcon(k)}</span>`).join('')}</div>
       <div class="wx-plot">
         <svg viewBox="0 0 70 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--wx-tc);stop-opacity:.26"/><stop offset="1" style="stop-color:var(--wx-tc);stop-opacity:0"/></linearGradient></defs><path fill="url(#${id})" d="${line} L65 36 L5 36 Z"/><path class="tl" d="${line}"/></svg>
         ${H.map(([h, k, t, p], i) => `<b class="wx-pv" style="${pos(i, ty(t))}">${t}°</b><i class="wx-dot" style="${pos(i, ty(t))}" title="${i === WX_NOW ? '現在' : h + ' 時'} ${t}°"></i>`).join('')}
         <div class="wx-bars" aria-hidden="true">${H.map(([, , , p]) => `<i class="${p >= 60 ? 'hi' : ''}" style="--p:${p / 100}"></i>`).join('')}</div>
       </div>
-      <div class="wx-pr">${H.map(([h, k, t, p], i) => `<span role="listitem" class="${p >= 60 ? 'hi' : ''}" aria-label="${i === WX_NOW ? '現在' : h + ' 時'}，${WX_LABEL[k]}，${t} 度，降雨機率 ${p}%">${p}%</span>`).join('')}</div></div>`;
+      <div class="wx-pr">${H.map(([h, k, t, p], i) => `<span role="listitem" class="${p >= 60 ? 'hi' : ''}" aria-label="${i === WX_NOW ? '現在' : h + ' 時'}，${WX_LABEL[k]}，${t} 度，降雨機率 ${p}%">${p}%</span>`).join('')}</div>
+      <div class="wx-days" aria-hidden="true">${H.map(([h], i) => `<span>${i === WX_NOW ? '現在' : h + '時'}</span>`).join('')}</div></div>`;   /* 時間放最下方，跟當週的日期列對齊 */
   };
   let wxGid = 0;
   // 當週面積圖（viewBox 70×60；每天 10 單位）：降雨面積＋外框線（主角）、高低溫範圍帶；每天標最高溫；滑過顯示當天細節

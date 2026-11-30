@@ -375,36 +375,46 @@ svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-wid
 .icz svg.ic { color: var(--ink); }
 .icx-ko { fill: none; stroke: #000; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .icx-kc { fill: #000; stroke: #000; stroke-width: 2; stroke-linejoin: round; }
+/* 六種風格（可讀性目標：16／20／24px、卡片／淺灰／主色底、淺色深色都 9 分以上）
+   扁平：本體實心、細節與內含的小圓鏤空；沒有內容的大圓（放大鏡）保留成環；垃圾桶用專屬實心造形 */
+.icx-alt { display: none; }
+svg.ic .icx-alt path { stroke: none; }   /* 專屬造形是實心圖形，不描邊（不然鏤空會被線填滿） */
 :root[data-ui="flat"] svg.icx:not([data-ic] *).icx-c .icx-o, [data-ic="flat"] svg.icx.icx-c .icx-o { display: none; }
 :root[data-ui="flat"] svg.icx:not([data-ic] *) .icx-fl, [data-ic="flat"] svg.icx .icx-fl { display: inline; }
 :root[data-ui="flat"] svg.icx:not([data-ic] *) .icx-sol, [data-ic="flat"] svg.icx .icx-sol { fill: currentColor; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
-:root[data-ui="flat"] svg.icx:not([data-ic] *) .icx-lin, [data-ic="flat"] svg.icx .icx-lin { fill: none; stroke-width: 2.6; }
-:root[data-ui="flat"] svg.icx:not([data-ic] *):not(.icx-c) .icx-o, [data-ic="flat"] svg.icx:not(.icx-c) .icx-o { stroke-width: 2.6; }
-/* 玻璃（參考 iOS 26 Liquid Glass 的圖層堆疊）：
-   ① 底層：本體填色，由上往下變淡（像有厚度的玻璃）　② 本體外框變淡
-   ③ 鏡面亮邊：左上白色、往右下漸淡（圖示頁滑過時跟著游標移動）　④ 細節實色、往左上浮起，底下柔和投影
-   ⑤ 只有線條的圖示：半透明的玻璃管，中間一道細高光 */
-:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-gl, [data-ic="glass"] svg.icx .icx-gl { display: inline; fill: currentColor; fill-opacity: var(--icg-a, .32); stroke: none; mask: url(#ic-gm); }
-:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-b, [data-ic="glass"] svg.icx .icx-b { stroke-width: 1.5; stroke-opacity: .55; }
-:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-rim, [data-ic="glass"] svg.icx .icx-rim { display: inline; fill: none; stroke: url(#ic-rim); stroke-width: 1.1; }
-:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-d, [data-ic="glass"] svg.icx .icx-d { stroke-width: 2; translate: -.35px -.45px; filter: drop-shadow(0 .8px .6px rgb(0 0 0 / .3)); }
-:root[data-ui="glass"] svg.icx:not([data-ic] *):not(.icx-c) .icx-o, [data-ic="glass"] svg.icx:not(.icx-c) .icx-o { stroke-width: 2.6; stroke-opacity: .5; translate: none; filter: none; }
-:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-hl, [data-ic="glass"] svg.icx .icx-hl { display: inline; fill: none; stroke: #fff; stroke-opacity: .8; stroke-width: .8; translate: -.3px -.4px; }
-:root[data-ui="glass"] svg.icx:not([data-ic] *), [data-ic="glass"] svg.icx { filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / .12)); }
-:root[data-theme="dark"] { --icg-a: .4; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --icg-a: .4; } }
+:root[data-ui="flat"] svg.icx:not([data-ic] *) .icx-lin, [data-ic="flat"] svg.icx .icx-lin { fill: none; stroke-width: 2.4; }
+:root[data-ui="flat"] svg.icx:not([data-ic] *):not(.icx-c) .icx-o, [data-ic="flat"] svg.icx:not(.icx-c) .icx-o { stroke-width: 2.4; }
+:root[data-ui="flat"] svg.icx:not([data-ic] *).icx-a-flat > :not(defs, .icx-alt-flat), [data-ic="flat"] svg.icx.icx-a-flat > :not(defs, .icx-alt-flat) { display: none; }
+:root[data-ui="flat"] svg.icx:not([data-ic] *).icx-a-flat > .icx-alt-flat, [data-ic="flat"] svg.icx.icx-a-flat > .icx-alt-flat { display: inline; }
+/* 玻璃（iOS 26 Liquid Glass）：輪廓維持實色、玻璃本體由上往下變淡、左上鏡面亮邊壓在輪廓上；細節實色。浮起的偏移與投影只在 24px 以上的大預覽 */
+:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-gl, [data-ic="glass"] svg.icx .icx-gl { display: inline; fill: currentColor; fill-opacity: var(--icg-a, .26); stroke: none; mask: url(#ic-gm); }
+:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-b, [data-ic="glass"] svg.icx .icx-b { stroke-width: 1.75; }
+:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-rim, [data-ic="glass"] svg.icx .icx-rim { display: inline; fill: none; stroke: url(#ic-rim); stroke-width: .9; stroke-opacity: .8; }
+:root[data-ui="glass"] svg.icx:not([data-ic] *):not(.icx-c) .icx-o, [data-ic="glass"] svg.icx:not(.icx-c) .icx-o { stroke-width: 2.2; }
+:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-hl, [data-ic="glass"] svg.icx .icx-hl { display: inline; fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: .7; }
+:root[data-ui="glass"] svg.icx:not([data-ic] *), [data-ic="glass"] svg.icx { filter: drop-shadow(0 .5px .8px rgb(0 0 0 / .14)); }
+#icons .icp-big svg.icx .icx-d { translate: -.3px -.4px; filter: drop-shadow(0 .6px .5px rgb(0 0 0 / .28)); }
+:root[data-ui]:not([data-ui="glass"]) #icons .icp-big svg.icx:not([data-ic] *) .icx-d { translate: none; filter: none; }
+:root[data-theme="dark"] { --icg-a: .34; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --icg-a: .34; } }
+/* 新擬態：粗圓線條；浮雕改成「不模糊的細亮邊＋柔和暗影」，彩色底上也不起霧 */
 :root[data-ui="neu"] svg.icx:not([data-ic] *) .icx-o, [data-ic="neu"] svg.icx .icx-o { stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 :root[data-ui="neu"] svg.icx:not([data-ic] *) rect.icx-o, [data-ic="neu"] svg.icx rect.icx-o { rx: 3.5px; }
-:root[data-ui="neu"] svg.icx:not([data-ic] *), [data-ic="neu"] svg.icx { filter: drop-shadow(-1px -1px .5px var(--ic-nh)) drop-shadow(1px 1px 1px var(--ic-nl)); }
-:root { --ic-nh: rgb(255 255 255 / .85); --ic-nl: rgb(110 120 140 / .45); }   /* 新擬態圖示的亮／暗浮雕 */
-:root[data-theme="dark"] { --ic-nh: rgb(255 255 255 / .1); --ic-nl: rgb(0 0 0 / .55); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ic-nh: rgb(255 255 255 / .1); --ic-nl: rgb(0 0 0 / .55); } }
-:root[data-ui="swiss"] svg.icx:not([data-ic] *) .icx-o, [data-ic="swiss"] svg.icx .icx-o { stroke-width: 2.25; stroke-linecap: butt; stroke-linejoin: miter; }
+:root[data-ui="neu"] svg.icx:not([data-ic] *), [data-ic="neu"] svg.icx { filter: drop-shadow(-.6px -.6px 0 var(--ic-nh)) drop-shadow(.8px 1px .8px var(--ic-nl)); }
+:root { --ic-nh: rgb(255 255 255 / .75); --ic-nl: rgb(90 100 125 / .38); }   /* 新擬態圖示的亮／暗浮雕 */
+:root[data-theme="dark"] { --ic-nh: rgb(255 255 255 / .07); --ic-nl: rgb(0 0 0 / .5); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ic-nh: rgb(255 255 255 / .07); --ic-nl: rgb(0 0 0 / .5); } }
+/* 瑞士：方端點（點不會消失）、直角轉折、方角 */
+:root[data-ui="swiss"] svg.icx:not([data-ic] *) .icx-o, [data-ic="swiss"] svg.icx .icx-o { stroke-width: 2.25; stroke-linecap: square; stroke-linejoin: miter; }
 :root[data-ui="swiss"] svg.icx:not([data-ic] *) rect.icx-o, [data-ic="swiss"] svg.icx rect.icx-o { rx: 0; ry: 0; }
-:root[data-ui="y2k"] svg.icx:not([data-ic] *) .icx-gl, [data-ic="y2k"] svg.icx .icx-gl { display: inline; fill: url(#ic-chrome); stroke: none; }
-:root[data-ui="y2k"] svg.icx:not([data-ic] *) .icx-o, [data-ic="y2k"] svg.icx .icx-o { stroke-width: 1.6; }
-:root[data-ui="y2k"] svg.icx:not([data-ic] *):not(.icx-c) .icx-o, [data-ic="y2k"] svg.icx:not(.icx-c) .icx-o { stroke-width: 2.6; }
-:root[data-ui="y2k"] svg.icx:not([data-ic] *), [data-ic="y2k"] svg.icx { filter: drop-shadow(0 1px 1px rgb(0 0 0 / .25)); }
+/* Y2K：本體填鉻金屬，細節位置鏤空（周圍透出底色），細節再畫在洞裡——淺底、深底、主色底都看得清楚 */
+:root[data-ui="y2k"] svg.icx:not([data-ic] *) .icx-sol, [data-ic="y2k"] svg.icx .icx-sol { display: inline; fill: url(#ic-chrome); stroke: none; }
+:root[data-ui="y2k"] svg.icx:not([data-ic] *) .icx-ko, [data-ic="y2k"] svg.icx .icx-ko { stroke-width: 3.6; }
+:root[data-ui="y2k"] svg.icx:not([data-ic] *) .icx-kc, [data-ic="y2k"] svg.icx .icx-kc { stroke-width: 3.4; }
+:root[data-ui="y2k"] svg.icx:not([data-ic] *) .icx-b, [data-ic="y2k"] svg.icx .icx-b { stroke-width: 1.6; }
+:root[data-ui="y2k"] svg.icx:not([data-ic] *) .icx-d, [data-ic="y2k"] svg.icx .icx-d { stroke-width: 2; }
+:root[data-ui="y2k"] svg.icx:not([data-ic] *):not(.icx-c) .icx-o, [data-ic="y2k"] svg.icx:not(.icx-c) .icx-o { stroke-width: 2.2; }
+:root[data-ui="y2k"] svg.icx:not([data-ic] *), [data-ic="y2k"] svg.icx { filter: drop-shadow(0 1px 1px rgb(0 0 0 / .22)); }
 .roll { display: inline-grid; overflow: hidden; vertical-align: bottom; }
 .roll > span { grid-area: 1 / 1; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .draw path { stroke-dasharray: 24; animation: draw calc(.45s * var(--dur)) calc(.08s * var(--dur)) var(--ease) both; }
@@ -3231,6 +3241,9 @@ body.reduce #wall > .cell::after { animation: none !important; }
   /* 圖示風格引擎（CSS 說明見 svg.ic 下方）：把每個 24×24 線框圖示拆成「本體／細節」，加上各風格要用的圖層與遮罩；
      實心圖示（播放、星號、天氣、選中用的填滿版）不處理。新加進頁面的圖示由 MutationObserver 自動處理 */
   const IC_NS = 'http://www.w3.org/2000/svg', IC_SEL = 'svg[viewBox="0 0 24 24"]';
+  const ICX_ALT = {
+    'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3': { flat: '<path fill="currentColor" d="M9 3h6a1.2 1.2 0 0 1 1.2 1.2V6H20a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2h3.8V4.2A1.2 1.2 0 0 1 9 3zm1.2 1.8V6h3.6V4.8z"/><path fill="currentColor" fill-rule="evenodd" d="M5.6 9.4h12.8l-1 10.8A2 2 0 0 1 15.4 22H8.6a2 2 0 0 1-2-1.8zM10 12a1 1 0 0 0-1 1v5a1 1 0 0 0 2 0v-5a1 1 0 0 0-1-1zm4 0a1 1 0 0 0-1 1v5a1 1 0 0 0 2 0v-5a1 1 0 0 0-1-1z"/>' },
+  };
   let icN = 0;
   const icMk = (t, a = {}) => { const e = document.createElementNS(IC_NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const icClosed = (e) => /^(rect|circle|ellipse|polygon)$/.test(e.tagName) || (e.tagName === 'path' && /z/i.test(e.getAttribute('d') || ''));
@@ -3240,18 +3253,28 @@ body.reduce #wall > .cell::after { animation: none !important; }
     if (svg.classList.contains('wxi') || svg.classList.contains('fl')) return;
     const kids = [...svg.children].filter((e) => /^(path|rect|circle|ellipse|line|polyline|polygon)$/.test(e.tagName));
     if (!kids.length || getComputedStyle(svg).fill !== 'none') return;
-    const closed = kids.filter(icClosed), open = kids.filter((e) => !icClosed(e));
-    svg.classList.add('icx'); kids.forEach((e) => e.classList.add('icx-o', icClosed(e) ? 'icx-b' : 'icx-d'));
+    const closed0 = kids.filter(icClosed), open0 = kids.filter((e) => !icClosed(e));
+    const bb = (e) => { try { const b = e.getBBox(); return b.width || b.height ? b : null; } catch (x) { return null; } };
+    const inBox = (b, x, y) => b && x >= b.x - .01 && x <= b.x + b.width + .01 && y >= b.y - .01 && y <= b.y + b.height + .01;
+    const inner = closed0.filter((e) => e.tagName === 'circle' && +e.getAttribute('r') < 4 && closed0.some((o) => { if (o === e) return false; const b = bb(o), cx = +e.getAttribute('cx'), cy = +e.getAttribute('cy'); return b && b.width > 8 && inBox(b, cx, cy); }));
+    const closed = closed0.filter((e) => !inner.includes(e)), open = [...open0, ...inner];
+    const rings = closed.filter((e) => { if (e.tagName !== 'circle' || +e.getAttribute('r') < 5) return false; const cx = +e.getAttribute('cx'), cy = +e.getAttribute('cy'), r = +e.getAttribute('r');
+      return !kids.some((o) => { if (o === e) return false; const b = bb(o); return b && Math.hypot(b.x + b.width / 2 - cx, b.y + b.height / 2 - cy) < r - 1; }); });
+    const fill = closed.filter((e) => !rings.includes(e));
+    svg.classList.add('icx'); kids.forEach((e) => e.classList.add('icx-o', closed.includes(e) ? 'icx-b' : 'icx-d'));
+    rings.forEach((e) => e.classList.add('icx-ring'));
+    const alt = ICX_ALT[kids.map((e) => e.getAttribute('d') || e.tagName).join('|')];
+    if (alt) for (const [st, d] of Object.entries(alt)) { const g = icMk('g', { class: 'icx-alt icx-alt-' + st }); g.innerHTML = d; svg.append(g); svg.classList.add('icx-a-' + st); }
     if (!closed.length) { const hl = icMk('g', { class: 'icx-hl' }); hl.append(...open.map((e) => icClone(e))); svg.append(hl); return; }
     svg.classList.add('icx-c');
     const id = 'icm' + (++icN), defs = icMk('defs'), box = { maskUnits: 'userSpaceOnUse', x: -2, y: -2, width: 28, height: 28 };
     const m1 = icMk('mask', { id: id + 'a', ...box }), m2 = icMk('mask', { id: id + 'b', ...box });
-    m1.append(icMk('rect', { x: -2, y: -2, width: 28, height: 28, fill: '#fff' }), ...open.map((e) => icClone(e, 'icx-ko')));
-    m2.append(icMk('rect', { x: -2, y: -2, width: 28, height: 28, fill: '#fff' }), ...closed.map((e) => icClone(e, 'icx-kc')));
+    m1.append(icMk('rect', { x: -2, y: -2, width: 28, height: 28, fill: '#fff' }), ...open0.map((e) => icClone(e, 'icx-ko')), ...inner.map((e) => icClone(e, 'icx-kc')));
+    m2.append(icMk('rect', { x: -2, y: -2, width: 28, height: 28, fill: '#fff' }), ...fill.map((e) => icClone(e, 'icx-kc')));
     defs.append(m1, m2);
     const gl = icMk('g', { class: 'icx-gl' }); gl.append(...closed.map((e) => icClone(e)));
-    const sol = icMk('g', { class: 'icx-fl icx-sol', mask: `url(#${id}a)` }); sol.append(...closed.map((e) => icClone(e)));
-    const lin = icMk('g', { class: 'icx-fl icx-lin', mask: `url(#${id}b)` }); lin.append(...open.map((e) => icClone(e)));
+    const sol = icMk('g', { class: 'icx-fl icx-sol', mask: `url(#${id}a)` }); sol.append(...fill.map((e) => icClone(e)));
+    const lin = icMk('g', { class: 'icx-fl icx-lin', mask: `url(#${id}b)` }); lin.append(...open0.map((e) => icClone(e)), ...rings.map((e) => icClone(e)));
     const rim = icMk('g', { class: 'icx-rim' }); rim.append(...closed.map((e) => icClone(e)));
     svg.prepend(defs, gl); svg.append(rim, sol, lin);
   }

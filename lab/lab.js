@@ -4,6 +4,7 @@
    · enter：進場效果（飛入、煙霧、疊放）
    · silk：液態玻璃的流動絲綢背景
    · hover：卡片滑過跟著滑鼠（液態玻璃光澤、Y2K 閃卡）
+   · weather：天氣（提案元件）
    改這裡的內容不必加 changeset（只影響展示，不影響元件套件） */
 window.WallLab = {
   // sh：主牆共用的轉場狀態（busy＝轉場中、skip＝把目前這段跳到結尾）
@@ -1471,5 +1472,409 @@ void main(){
       if (ui === 'glass') { c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px'); }
       else { c.style.setProperty('--px', Math.min(1, Math.max(0, x / b.width)).toFixed(3)); c.style.setProperty('--py', Math.min(1, Math.max(0, y / b.height)).toFixed(3)); }
     }, { passive: true });
+  },
+
+  // 天氣（提案元件）：把主牆的 <template id="lab-c-wx"> 換成卡片、跑示範；回傳規格頁用的 WX／WX_LOCS 與各表的天氣資料
+  weather({ $, $$, own, loopOn, tween, held, paused, hush, ANIM }) {
+    document.getElementById('lab-c-wx')?.replaceWith(document.createRange().createContextualFragment("<section class=\"cell w2 h2\" id=\"c-wx\">\n      <header>天氣<em>weather</em></header>\n      <div class=\"body\"></div>\n    </section>"));
+  /* 天氣（c-wx）：示範資料（6 個外勤地點：晴、多雲、豪雨、高溫、低溫、颱風）與畫面產生（展示牆卡片與規格頁變體共用）。
+     只回答「能不能出外勤、什麼時候出」：一句外勤建議、今日時段圖表、未來 5 天；體感、降雨、風收進滑過顯示 */
+  // 天氣圖示（Filled 樣式，參考 iOS 天氣）：太陽實心暖黃、雲實心灰、雨滴藍、閃電暖黃；雲疊在太陽上時描一圈卡片色分開
+  const WX_ICON = {
+    sun: '<circle class="su" cx="12" cy="12" r="5"/><path class="sr" d="M12 2.6v1.6M12 19.8v1.6M5.4 5.4l1.1 1.1M17.5 17.5l1.1 1.1M2.6 12h1.6M19.8 12h1.6M5.4 18.6l1.1-1.1M17.5 6.5l1.1-1.1"/>',
+    pc: '<circle class="su" cx="9" cy="9" r="4.2"/><path class="sr" d="M9 2.3v1.2M3.9 4.4l.9.9M14.1 4.4l-.9.9M2.3 9h1.2"/><path class="cl ed" d="M9 20.5h8.2a3.6 3.6 0 0 0 .4-7.18A5.1 5.1 0 0 0 7.9 14.3 3.1 3.1 0 0 0 9 20.5z"/>',
+    cloud: '<path class="cl" d="M7 19h10.2a4.3 4.3 0 0 0 .5-8.57A6.2 6.2 0 0 0 5.9 11.6 3.75 3.75 0 0 0 7 19z"/>',
+    rain: '<path class="cl" d="M7 15h10.2a4.1 4.1 0 0 0 .5-8.17A6 6 0 0 0 5.9 7.9 3.6 3.6 0 0 0 7 15z"/><path class="dr" d="M8.6 17.6l-.9 2.6M12.6 17.6l-.9 2.6M16.6 17.6l-.9 2.6"/>',
+    storm: '<path class="cl" d="M7 14h10.2a4.1 4.1 0 0 0 .5-8.17A6 6 0 0 0 5.9 6.9 3.6 3.6 0 0 0 7 14z"/><path class="bo" d="M13.2 12.4 9.6 17.2h2.6l-1.4 4.6 4.4-5.8h-2.7l1.4-3.6z"/>',
+    snow: '<path class="sn" d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/>',
+    typhoon: '<path class="ty" fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6zm0 2.6a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z"/><path class="ty" d="M15.2 3.4C9.6 2.2 4.6 5.4 3.8 11.2l2.6-.2C7.3 7.6 10 5.7 13.4 5.9z"/><path class="ty" d="M8.8 20.6c5.6 1.2 10.6-2 11.4-7.8l-2.6.2c-.9 3.4-3.6 5.3-7 5.1z"/>',
+  };
+  const wxIcon = (k) => `<svg class="wxi" data-k="${k}" viewBox="0 0 24 24" aria-hidden="true">${WX_ICON[k]}</svg>`;
+  const WX_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
+  const WX_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';
+  const WX_FX = { sun: 0, cloud: 1, rain: 2, heat: 3, frost: 4, typhoon: 5 };
+  const WX_PHOTO = { sun: 0, cloud: 0, rain: 0, heat: 0, frost: 1, typhoon: 1 };   // 0＝台東稻田、1＝合歡山
+  // 多語系：天氣元件自帶字串表（跟展示牆的預覽語言連動；切換語言時整張重新產生，螢幕閱讀器說明也一起換）
+  const WXT = {"zh":{"upd":"{0} 更新","hilo":"高 {0}° · 低 {1}°","day":"當日","week":"當週","now":"現在","hour":"{0}時","hourA":"{0} 時","today":"今天","wd":["週日","週一","週二","週三","週四","週五","週六"],"lab":{"sun":"晴","pc":"晴時多雲","cloud":"多雲","rain":"雨","storm":"雷陣雨","snow":"降雪","typhoon":"颱風"},"st":{"sun":"晴","cloud":"多雲","rain":"多雲轉豪雨","heat":"晴，炎熱","frost":"低溫，有霧","typhoon":"颱風，強風豪雨"},"alert":{"rain":"豪雨特報","heat":"高溫警示","frost":"低溫特報","typhoon":"颱風警報"},"site":["變電站 A","辦公室 E","機房 B","基地台 C","中繼站 D","港區站 F"],"area":["台中市西屯區","台北市信義區","新北市板橋區","高雄市楠梓區","南投縣仁愛鄉（合歡山）","基隆市中正區"],"sumWeek":"本週 {0} 天適合外勤，{1}不建議","sumWeekAll":"本週每天都適合外勤","sep":"、","frost":"入夜後降到 {0}°，注意保暖與路面濕滑","heat":"{0}–{1} 時最熱，避免長時間戶外作業","allTy":"今天全天風雨偏大，建議改期","allRain":"今天全天雨勢偏大，建議改期","rangeTy":"{0}–{1} 時風雨最大，建議避開","rangeRain":"{0}–{1} 時雨勢最大，建議避開","wet":"{0}–{1} 時降雨機率高，建議避開這段時間外勤","mid":"{0} 時後可能下雨，記得帶雨具","dry":"今天降雨機率低，適合外勤","colon":"：","comma":"，","siteBtn":"外勤地點：{0}，{1}","siteList":"外勤地點","tabs":"時段","dayList":"當日天氣（每 2 小時）","weekList":"一週天氣","nowGrp":"{0}，現在 {1}，{2} 度，最高 {3} 度、最低 {4} 度","hourItem":"{0}，{1}，{2} 度，降雨機率 {3}%","noGo":"，不建議外勤","dayItem":"{0} {1}，{2} 到 {3} 度，降雨 {4}%，{5}","ok":"適合外勤","bad":"不建議外勤"},"en":{"upd":"Updated {0}","hilo":"H {0}° · L {1}°","day":"Today","week":"Week","now":"Now","hour":"{0}:00","hourA":"{0}:00","today":"Today","wd":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"lab":{"sun":"Sunny","pc":"Partly cloudy","cloud":"Cloudy","rain":"Rain","storm":"Thunderstorms","snow":"Snow","typhoon":"Typhoon"},"st":{"sun":"Sunny","cloud":"Cloudy","rain":"Cloudy, heavy rain later","heat":"Sunny and hot","frost":"Cold and foggy","typhoon":"Typhoon, gales and heavy rain"},"alert":{"rain":"Heavy rain advisory","heat":"Heat warning","frost":"Cold advisory","typhoon":"Typhoon warning"},"site":["Substation A","Office E","Server room B","Base station C","Relay station D","Harbor station F"],"area":["Xitun, Taichung","Xinyi, Taipei","Banqiao, New Taipei","Nanzi, Kaohsiung","Ren'ai, Nantou (Mt. Hehuan)","Zhongzheng, Keelung"],"sumWeek":"{0} good days for field work; avoid {1}","sumWeekAll":"Good for field work every day this week","sep":", ","frost":"Dropping to {0}° tonight; dress warm, roads may be slick","heat":"Hottest {0}:00–{1}:00; limit long outdoor work","allTy":"Strong wind and rain all day; reschedule","allRain":"Heavy rain all day; reschedule","rangeTy":"Worst wind and rain {0}:00–{1}:00; avoid","rangeRain":"Heaviest rain {0}:00–{1}:00; avoid","wet":"Rain likely {0}:00–{1}:00; avoid field work then","mid":"Rain possible after {0}:00; bring rain gear","dry":"Low chance of rain; good for field work","colon":": ","comma":", ","siteBtn":"Site: {0}, {1}","siteList":"Sites","tabs":"Period","dayList":"Today, every 2 hours","weekList":"This week","nowGrp":"{0}, now {1}, {2} degrees, high {3}, low {4}","hourItem":"{0}, {1}, {2} degrees, {3}% chance of rain","noGo":", not advised for field work","dayItem":"{0} {1}, {2} to {3} degrees, {4}% rain, {5}","ok":"good for field work","bad":"not advised for field work"},"ja":{"upd":"{0} 更新","hilo":"最高 {0}° · 最低 {1}°","day":"今日","week":"週間","now":"今","hour":"{0}時","hourA":"{0}時","today":"今日","wd":["日","月","火","水","木","金","土"],"lab":{"sun":"晴れ","pc":"晴れ時々曇り","cloud":"曇り","rain":"雨","storm":"雷雨","snow":"雪","typhoon":"台風"},"st":{"sun":"晴れ","cloud":"曇り","rain":"曇りのち大雨","heat":"晴れ、猛暑","frost":"低温、霧","typhoon":"台風、暴風と大雨"},"alert":{"rain":"大雨注意報","heat":"高温注意情報","frost":"低温注意報","typhoon":"台風警報"},"site":["変電所 A","オフィス E","サーバー室 B","基地局 C","中継局 D","港湾局 F"],"area":["台中市西屯区","台北市信義区","新北市板橋区","高雄市楠梓区","南投県仁愛郷（合歓山）","基隆市中正区"],"sumWeek":"今週の外勤適日は {0} 日、{1}は非推奨","sumWeekAll":"今週は毎日外勤に適しています","sep":"・","frost":"夜は {0}° まで下がります。防寒と路面の滑りに注意","heat":"{0}–{1}時が最も暑く、長時間の屋外作業は避けて","allTy":"終日風雨が強く、日程変更を推奨","allRain":"終日雨が強く、日程変更を推奨","rangeTy":"{0}–{1}時は風雨が最も強く、避けてください","rangeRain":"{0}–{1}時は雨が最も強く、避けてください","wet":"{0}–{1}時は降水確率が高く、外勤は避けて","mid":"{0}時以降は雨の可能性、雨具を","dry":"降水確率は低く、外勤に適しています","colon":"：","comma":"、","siteBtn":"外勤先：{0}、{1}","siteList":"外勤先","tabs":"期間","dayList":"今日の天気（2 時間ごと）","weekList":"週間天気","nowGrp":"{0}、現在 {1}、{2} 度、最高 {3} 度、最低 {4} 度","hourItem":"{0}、{1}、{2} 度、降水確率 {3}%","noGo":"、外勤非推奨","dayItem":"{0} {1}、{2}〜{3} 度、降水 {4}%、{5}","ok":"外勤に適する","bad":"外勤非推奨"},"th":{"upd":"อัปเดต {0}","hilo":"สูง {0}° · ต่ำ {1}°","day":"วันนี้","week":"สัปดาห์","now":"ตอนนี้","hour":"{0}:00","hourA":"{0}:00 น.","today":"วันนี้","wd":["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."],"lab":{"sun":"แจ่มใส","pc":"มีเมฆบางส่วน","cloud":"มีเมฆมาก","rain":"ฝนตก","storm":"พายุฝนฟ้าคะนอง","snow":"หิมะ","typhoon":"ไต้ฝุ่น"},"st":{"sun":"ท้องฟ้าแจ่มใส","cloud":"มีเมฆมาก","rain":"มีเมฆ ต่อมาฝนตกหนัก","heat":"แดดจัด อากาศร้อนจัด","frost":"อากาศหนาว มีหมอก","typhoon":"ไต้ฝุ่น ลมแรง ฝนตกหนัก"},"alert":{"rain":"เตือนฝนตกหนัก","heat":"เตือนอากาศร้อนจัด","frost":"เตือนอากาศหนาว","typhoon":"เตือนภัยไต้ฝุ่น"},"site":["สถานีไฟฟ้า A","สำนักงาน E","ห้องเซิร์ฟเวอร์ B","สถานีฐาน C","สถานีทวนสัญญาณ D","สถานีท่าเรือ F"],"area":["ซีถุน ไถจง","ซินอี้ ไทเป","ป่านเฉียว นิวไทเป","หนานจื่อ เกาสง","เหรินอ้าย หนานโถว (เขาเหอฮวน)","จงเจิ้ง จีหลง"],"sumWeek":"เหมาะออกภาคสนาม {0} วัน ไม่แนะนำ {1}","sumWeekAll":"สัปดาห์นี้เหมาะออกภาคสนามทุกวัน","sep":", ","frost":"คืนนี้ลดลงถึง {0}° แต่งกายให้อบอุ่น ระวังถนนลื่น","heat":"ร้อนที่สุด {0}:00–{1}:00 เลี่ยงงานกลางแจ้งนาน ๆ","allTy":"ลมและฝนแรงทั้งวัน ควรเลื่อนนัด","allRain":"ฝนตกหนักทั้งวัน ควรเลื่อนนัด","rangeTy":"ลมฝนแรงที่สุด {0}:00–{1}:00 ควรหลีกเลี่ยง","rangeRain":"ฝนหนักที่สุด {0}:00–{1}:00 ควรหลีกเลี่ยง","wet":"โอกาสฝนสูง {0}:00–{1}:00 เลี่ยงงานภาคสนาม","mid":"อาจมีฝนหลัง {0}:00 พกอุปกรณ์กันฝน","dry":"โอกาสฝนต่ำ เหมาะออกภาคสนาม","colon":": ","comma":", ","siteBtn":"สถานที่: {0}, {1}","siteList":"สถานที่","tabs":"ช่วงเวลา","dayList":"วันนี้ ทุก 2 ชั่วโมง","weekList":"สัปดาห์นี้","nowGrp":"{0}, ตอนนี้ {1}, {2} องศา, สูงสุด {3} ต่ำสุด {4}","hourItem":"{0}, {1}, {2} องศา, โอกาสฝน {3}%","noGo":", ไม่แนะนำออกภาคสนาม","dayItem":"{0} {1}, {2} ถึง {3} องศา, ฝน {4}%, {5}","ok":"เหมาะออกภาคสนาม","bad":"ไม่แนะนำออกภาคสนาม"},"de":{"upd":"Aktualisiert {0}","hilo":"H {0}° · T {1}°","day":"Heute","week":"Woche","now":"Jetzt","hour":"{0} Uhr","hourA":"{0} Uhr","today":"Heute","wd":["So","Mo","Di","Mi","Do","Fr","Sa"],"lab":{"sun":"Sonnig","pc":"Teils bewölkt","cloud":"Bewölkt","rain":"Regen","storm":"Gewitter","snow":"Schnee","typhoon":"Taifun"},"st":{"sun":"Sonnig","cloud":"Bewölkt","rain":"Bewölkt, später Starkregen","heat":"Sonnig und heiß","frost":"Kalt und neblig","typhoon":"Taifun, Sturm und Starkregen"},"alert":{"rain":"Starkregenwarnung","heat":"Hitzewarnung","frost":"Kältewarnung","typhoon":"Taifunwarnung"},"site":["Umspannwerk A","Büro E","Serverraum B","Basisstation C","Relaisstation D","Hafenstation F"],"area":["Xitun, Taichung","Xinyi, Taipeh","Banqiao, Neu-Taipeh","Nanzi, Kaohsiung","Ren’ai, Nantou (Hehuan-Berg)","Zhongzheng, Keelung"],"sumWeek":"{0} Tage geeignet; nicht empfohlen: {1}","sumWeekAll":"Diese Woche jeden Tag für Außeneinsätze geeignet","sep":", ","frost":"Nachts bis {0}°; warm anziehen, Glättegefahr","heat":"Am heißesten {0}–{1} Uhr; lange Arbeit im Freien meiden","allTy":"Ganztägig Sturm und Regen; Termin verschieben","allRain":"Ganztägig Starkregen; Termin verschieben","rangeTy":"Stärkster Sturm {0}–{1} Uhr; meiden","rangeRain":"Stärkster Regen {0}–{1} Uhr; meiden","wet":"Regen wahrscheinlich {0}–{1} Uhr; Einsätze meiden","mid":"Ab {0} Uhr Regen möglich; Regenschutz mitnehmen","dry":"Kaum Regen; gut für Außeneinsätze","colon":": ","comma":", ","siteBtn":"Einsatzort: {0}, {1}","siteList":"Einsatzorte","tabs":"Zeitraum","dayList":"Heute, alle 2 Stunden","weekList":"Diese Woche","nowGrp":"{0}, jetzt {1}, {2} Grad, Höchstwert {3}, Tiefstwert {4}","hourItem":"{0}, {1}, {2} Grad, Regenwahrscheinlichkeit {3}%","noGo":", für Außeneinsätze nicht empfohlen","dayItem":"{0} {1}, {2} bis {3} Grad, Regen {4}%, {5}","ok":"für Außeneinsätze geeignet","bad":"für Außeneinsätze nicht empfohlen"}};
+  const wxLang = () => { if (window.__wallLang) return window.__wallLang; try { return localStorage.getItem('wall-lang') || 'zh'; } catch (e) { return 'zh'; } };
+  const wt = (k, ...a) => { const D = WXT[wxLang()] || WXT.zh; let v = D[k] ?? WXT.zh[k]; return typeof v === 'string' ? v.replace(/\{(\d)\}/g, (_, n) => a[+n]) : v; };
+  const wxN = (L, key) => wt(key)[WX_LOCS.indexOf(L)];   // 地點名稱、地區
+  const wxDayName = (d) => d === '今天' ? wt('today') : wt('wd')['日一二三四五六'.indexOf(d.slice(-1))];
+  const wxSt = (L) => wt('st')[L.fx], wxAl = (L) => wt('alert')[L.fx];
+  // fx：天氣窗景象；days：一週 [星期, 圖示, 高, 低, 適合外勤, 降雨 %]
+  const WX_LOCS = [
+    { site: '變電站 A', area: '台中市西屯區', k: 'sun', st: '晴', t: 28, hi: 31, lo: 22, feel: 30, pop: 10, wind: 2, fx: 'sun',
+      days: [['今天', 'sun', 31, 22, 1, 10], ['週五', 'pc', 30, 22, 1, 20], ['週六', 'cloud', 29, 21, 1, 30], ['週日', 'rain', 26, 20, 0, 70], ['週一', 'pc', 28, 21, 1, 20], ['週二', 'sun', 30, 22, 1, 10], ['週三', 'sun', 31, 23, 1, 10]] },
+    { site: '辦公室 E', area: '台北市信義區', k: 'cloud', st: '多雲', t: 25, hi: 27, lo: 21, feel: 26, pop: 20, wind: 3, fx: 'cloud',
+      days: [['今天', 'cloud', 27, 21, 1, 20], ['週五', 'pc', 28, 22, 1, 20], ['週六', 'rain', 25, 21, 0, 70], ['週日', 'cloud', 26, 21, 1, 30], ['週一', 'sun', 29, 22, 1, 10], ['週二', 'pc', 28, 22, 1, 20], ['週三', 'cloud', 27, 21, 1, 30]] },
+    { site: '機房 B', area: '新北市板橋區', k: 'rain', st: '多雲轉豪雨', t: 24, hi: 26, lo: 21, feel: 26, pop: 80, wind: 4, fx: 'rain', alert: ['warn', '豪雨特報'],
+      days: [['今天', 'rain', 26, 21, 0, 80], ['週五', 'rain', 25, 20, 0, 70], ['週六', 'cloud', 26, 21, 1, 40], ['週日', 'pc', 28, 22, 1, 20], ['週一', 'sun', 30, 23, 1, 10], ['週二', 'sun', 30, 23, 1, 10], ['週三', 'pc', 29, 22, 1, 20]] },
+    { site: '基地台 C', area: '高雄市楠梓區', k: 'sun', st: '晴，炎熱', t: 36, hi: 37, lo: 28, feel: 41, pop: 0, wind: 1, fx: 'heat', alert: ['warn', '高溫警示'],
+      days: [['今天', 'sun', 37, 28, 0, 0], ['週五', 'sun', 36, 28, 0, 0], ['週六', 'pc', 34, 27, 1, 10], ['週日', 'storm', 32, 26, 0, 60], ['週一', 'pc', 33, 27, 1, 20], ['週二', 'sun', 35, 27, 0, 0], ['週三', 'pc', 34, 27, 1, 10]] },
+    { site: '中繼站 D', area: '南投縣仁愛鄉（合歡山）', k: 'cloud', st: '低溫，有霧', t: 4, hi: 9, lo: 1, feel: 0, pop: 20, wind: 5, fx: 'frost', alert: ['warn', '低溫特報'],
+      days: [['今天', 'cloud', 9, 1, 1, 20], ['週五', 'cloud', 6, -1, 0, 60], ['週六', 'cloud', 8, 0, 1, 20], ['週日', 'sun', 11, 2, 1, 0], ['週一', 'pc', 10, 2, 1, 10], ['週二', 'cloud', 8, 1, 1, 30], ['週三', 'cloud', 5, -2, 0, 70]] },
+    { site: '港區站 F', area: '基隆市中正區', k: 'typhoon', st: '颱風，強風豪雨', t: 23, hi: 25, lo: 22, feel: 22, pop: 100, wind: 12, fx: 'typhoon', alert: ['danger', '颱風警報'],
+      days: [['今天', 'typhoon', 25, 22, 0, 100], ['週五', 'typhoon', 25, 22, 0, 100], ['週六', 'rain', 27, 23, 0, 80], ['週日', 'cloud', 28, 23, 1, 30], ['週一', 'sun', 30, 24, 1, 10], ['週二', 'sun', 31, 24, 1, 0], ['週三', 'pc', 30, 24, 1, 20]] },
+  ];
+  const wxSite = (L, btn) => btn
+    ? `<div class="wx-pick"><button type="button" class="wx-site" aria-haspopup="listbox" aria-expanded="false" aria-label="${wt('siteBtn', wxN(L, 'site'), wxN(L, 'area'))}">${WX_PIN}<span>${wxN(L, 'site')}</span><small>${wxN(L, 'area')}</small>${WX_DOWN}</button>
+        <div class="wx-menu" role="listbox" aria-label="${wt('siteList')}" hidden>${WX_LOCS.map((x, i) => `<button type="button" role="option" data-i="${i}" aria-selected="${x === L}">${wxIcon(x.k)}<span>${wxN(x, 'site')}</span><small>${wxN(x, 'area')}</small></button>`).join('')}</div></div>`
+    : `<span class="wx-site">${WX_PIN}<span>${wxN(L, 'site')}</span><small>${wxN(L, 'area')}</small></span>`;
+  const wxLab = (k) => wt('lab')[k];
+  const WX_WIN = '<div class="wx-win" aria-hidden="true"><div class="wx-glass"><i class="wx-shade"><b></b></i></div></div>';
+  // 當日 8–20 時的降雨機率（依天氣）；溫度用當天高低溫做出 13 時左右最高的曲線
+  const WX_POP = { sun: [0, 0, 5, 10, 10, 10, 5, 5, 0, 0, 0, 0, 0], cloud: [10, 10, 20, 20, 30, 30, 20, 20, 20, 10, 10, 10, 10], rain: [20, 30, 30, 40, 50, 60, 80, 90, 90, 80, 70, 40, 30],
+    heat: [0, 0, 0, 0, 0, 0, 0, 0, 10, 10, 0, 0, 0], frost: [20, 20, 10, 10, 10, 10, 10, 10, 10, 20, 20, 20, 20], typhoon: [90, 90, 100, 100, 100, 100, 100, 100, 100, 100, 90, 90, 80] };
+  const WX_NOW = 0;   // 當日從「現在」（10 時）開始，已過去的時段不顯示
+  const wxHours = (L) => Array.from({ length: 15 }, (_, i) => WX_POP[L.fx][Math.min(i, WX_POP[L.fx].length - 1)]).map((p, i) => {
+    const t = Math.round(L.lo + (L.hi - L.lo) * Math.max(0, Math.sin(Math.PI * (i + 3) / 14)));
+    const k = L.fx === 'typhoon' ? 'typhoon' : p >= 60 ? 'rain' : p >= 30 ? 'cloud' : L.fx === 'frost' ? 'cloud' : L.k === 'sun' ? 'sun' : 'pc';
+    return [8 + i, k, t, p];
+  }).filter((_, i) => i >= 2 && i % 2 === 0);
+  // 當週：每天早／午／晚 [溫度, 降雨 %]
+  const wxPeriods = (L) => L.days.flatMap(([, , hi, lo, , p]) => [[Math.round(lo + (hi - lo) * .35), Math.round(p * .8)], [hi, p], [Math.round(lo + (hi - lo) * .4), Math.min(100, Math.round(p * 1.1))]]);
+  // 警示的影響時段：從當日資料推算一句話（滑過標籤顯示、也給螢幕閱讀器）
+  const wxAlertNote = (L) => {
+    if (!L.alert) return '';
+    const H = wxHours(L), wet = H.filter((x) => x[3] >= 60), hot = H.filter((x) => x[2] >= L.hi - 1);
+    const ty = L.fx === 'typhoon';
+    if (L.fx === 'frost') return wt('frost', L.lo);
+    if (L.fx === 'heat' && hot.length) return wt('heat', hot[0][0], hot[hot.length - 1][0] + 2);
+    if (wet.length === H.length) return wt(ty ? 'allTy' : 'allRain');
+    if (wet.length) return wt(ty ? 'rangeTy' : 'rangeRain', wet[0][0], wet[wet.length - 1][0] + 2);
+    return '';
+  };
+  const wxNow = (L) => `<div class="wx-now" role="group" aria-label="${wt('nowGrp', wxN(L, 'site') + (L.alert ? wt('comma') + wxAl(L) + wt('colon') + wxAlertNote(L) : ''), wxSt(L), L.t, L.hi, L.lo)}">${wxIcon(L.k)}<b class="num" aria-hidden="true">${L.t}</b><span aria-hidden="true">°C</span>
+      <div class="wx-ns" aria-hidden="true">${L.alert ? `<span class="wx-tag" data-lv="${L.alert[0]}">${wxAl(L)}</span>` : ""}<b>${wxSt(L)}</b><span>${wt('hilo', L.hi, L.lo)}</span></div></div>`;
+  // 溫度色階（參考 iOS 天氣）：冷＝圖表藍、舒適＝成功綠、偏熱＝警示、炎熱＝危險；沿用主題語意色
+  const WX_TS = [[6, 'var(--c1)'], [17, 'var(--success)'], [25, 'var(--warn)'], [33, 'var(--danger)']];
+  const wxTC = (t) => {
+    if (t <= WX_TS[0][0]) return WX_TS[0][1];
+    for (let i = 1; i < WX_TS.length; i++) if (t <= WX_TS[i][0]) return `color-mix(in oklab, ${WX_TS[i][1]} ${Math.round((t - WX_TS[i - 1][0]) / (WX_TS[i][0] - WX_TS[i - 1][0]) * 100)}%, ${WX_TS[i - 1][1]})`;
+    return WX_TS[WX_TS.length - 1][1];
+  };
+  // 降雨 %：低於 30% 不顯示（減少雜訊），60% 以上加粗
+  const wxRain = (p) => p >= 30 ? `<small class="wx-rp${p >= 60 ? ' hi' : ''}">${p}%</small>` : '<small class="wx-rp"></small>';
+  // 圖表上方的一句摘要：直接回答「能不能出、什麼時候出」
+  const wxSum = (L, view) => {
+    if (view === 'week') { const bad = L.days.filter((d) => !d[4]).map((d) => wxDayName(d[0])); return bad.length ? wt('sumWeek', 7 - bad.length, bad.join(wt('sep'))) : wt('sumWeekAll'); }
+    if (L.alert && wxAlertNote(L)) return wxAlertNote(L);
+    const H = wxHours(L), wet = H.filter((x) => x[3] >= 60), mid = H.filter((x) => x[3] >= 30);
+    if (wet.length) return wt('wet', wet[0][0], wet[wet.length - 1][0] + 2);
+    if (mid.length) return wt('mid', mid[0][0]);
+    return wt('dry');
+  };
+  const wxDay = (L) => {
+    const H = wxHours(L), T7 = H.map((x) => x[2]), lo = Math.min(...T7), hi = Math.max(...T7);
+    const ty = (t) => 14 + (1 - (t - lo) / Math.max(1, hi - lo)) * 28, X = (i) => i * 10 + 5;   /* 拿掉降雨柱後，折線用到 14–42 */
+    const line = H.map(([, , t], i) => `${i ? 'L' : 'M'}${X(i)} ${ty(t).toFixed(1)}`).join(' ');
+    const id = 'wxd' + (++wxGid);
+    const stops = H.map(([, , t], i) => `<stop offset="${(i / 6).toFixed(3)}" style="stop-color:${wxTC(t)}"/>`).join('');
+    const pos = (i, y) => `left:${((i + .5) / 7 * 100).toFixed(2)}%;top:${(y / 60 * 100).toFixed(1)}%`;
+    const lab = (h, i) => i === WX_NOW ? wt('now') : wt('hourA', h);
+    return `<div class="wx-dc"><i class="wx-nowcol" style="--n:${WX_NOW}" aria-hidden="true"></i>
+      <div class="wx-dt" aria-hidden="true">${H.map(([h, k, , p], i) => `<span>${wxIcon(k)}${wxRain(p)}</span>`).join('')}</div>
+      <div class="wx-plot">
+        <svg viewBox="0 0 70 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="5" y1="0" x2="65" y2="0">${stops}</linearGradient></defs><path fill="url(#${id})" fill-opacity=".14" d="${line} L65 58 L5 58 Z"/><path class="tl" stroke="url(#${id})" d="${line}"/></svg>
+        ${H.map(([h, k, t], i) => `<b class="wx-pv" style="${pos(i, ty(t))};--k:${i}">${t}°</b><i class="wx-dot" style="${pos(i, ty(t))};--k:${i};background:${wxTC(t)}"></i>`).join('')}
+      </div>
+      <div class="wx-days" role="list" aria-label="${wt('dayList')}">${H.map(([h, k, t, p], i) => `<span role="listitem" class="${p >= 60 ? 'no' : ''}" aria-label="${wt('hourItem', lab(h, i), wxLab(k), t, p)}${p >= 60 ? wt('noGo') : ''}">${i === WX_NOW ? wt('now') : wt('hour', h)}</span>`).join('')}</div></div>`;   /* 時間放最下方，跟當週的日期列對齊 */
+  };
+  let wxGid = 0;
+  // 當週（參考 iOS 天氣 10 天預報）：每天一根直立的溫度範圍條，7 天共用同一把尺；條的顏色依溫度由低到高；今天標出現在溫度
+  const wxWeek = (L) => {
+    const D7 = L.days, lo = Math.min(...D7.map((d) => d[3])), hi = Math.max(...D7.map((d) => d[2])), f = (t) => ((t - lo) / Math.max(1, hi - lo)).toFixed(3);
+    return `<div class="wx-wc">
+      <div class="wx-rg" role="list" aria-label="${wt('weekList')}">${D7.map(([d, k, h, l, ok, p], i) => `<div class="wx-rc" role="listitem" style="--k:${i}" aria-label="${wt('dayItem', wxDayName(d), wxLab(k), l, h, p, wt(ok ? 'ok' : 'bad'))}"><span class="wx-ri" aria-hidden="true">${wxIcon(k)}${wxRain(p)}</span><b>${h}°</b><i class="wx-rb" aria-hidden="true"><i class="wx-rf" style="--a:${f(l)};--b:${f(h)};--tl:${wxTC(l)};--th:${wxTC(h)}"></i>${i === 0 ? `<i class="wx-rn" style="--y:${f(Math.min(h, Math.max(l, L.t)))}"></i>` : ''}</i><small>${l}°</small></div>`).join('')}</div>
+      <div class="wx-days" aria-hidden="true">${D7.map(([d, , , , ok]) => `<span class="${ok ? 'ok' : ''}">${wxDayName(d)}</span>`).join('')}</div></div>`;
+  };
+  const wxTabs = (view) => `<div class="wx-tabs" role="tablist" aria-label="${wt('tabs')}">${[['day', wt('day')], ['week', wt('week')]].map(([v, n]) => `<button type="button" role="tab" data-v="${v}" aria-selected="${v === view}">${n}</button>`).join('')}</div>`;
+  // 整個元件：地點＋當日／當週切換、現在天氣、當日逐時或當週圖表、車窗；win＝false 時不放車窗；btn＝地點可點（展示牆卡片）
+  const WX = (L, { view = 'day', win = true, btn = false } = {}) => `<div class="wx"><div class="wx-top">${wxSite(L, btn)}<small class="wx-upd">${wt('upd', '10:00')}</small></div>${wxNow(L)}${wxTabs(view)}<p class="wx-sum">${wxSum(L, view)}</p><div class="wx-pane" role="tabpanel">${view === 'week' ? wxWeek(L) : wxDay(L)}</div>${win ? WX_WIN : ''}</div>`;
+
+  /* 天氣窗（WebGL，高鐵車窗）：窗外是真實風景照（台東稻田／合歡山）依天氣調色、慢慢捲動，天氣效果疊在前景；溫度右側的空白處畫一片窗外景象，不疊在任何文字上；窗外遠山、樹叢田野、電線桿分層往左捲動（視差），整片景色明顯上下晃動、輕微傾斜、偶爾顛一下（颱風加倍）
+     · 天空漸層（深色模式偏夜色）＋三層噪聲雲（用上下取樣差做出受光面與陰影、各層速度不同）＋太陽光暈、光芒與鏡頭光斑
+     · 雨：背景斜雨絲＋玻璃上的水珠（真的折射窗內景象、帶高光）、大水珠下滑留下較清楚的水痕、玻璃起霧
+     · 高溫：強光＋熱浪扭曲窗內景象（越下方越強）＋上升的暖色顆粒　· 低溫：飄雪＋窗框長出樹枝狀霜花與閃光
+     · 多雲：雲量多、太陽偶爾從雲縫透出　· 颱風：雲層螺旋旋轉、強風斜雨、被風捲過的樹葉、水珠被吹斜
+     示範沒暫停、卡片在畫面內才畫；減少動態時停在靜止畫面 */
+  const WXWIN_FS = `precision highp float;
+uniform vec2 R;uniform float T,MODE,A,DK,G,DPR,PI,VL,VA,RR;uniform sampler2D P0,P1,V;uniform vec2 PL,IA;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float h1(float x){return fract(sin(x*127.1)*43758.5453);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return s;}
+float sdRR(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+bool is(float m){return abs(MODE-m)<.5;}
+float wet(){return is(2.)||is(5.)?1.:0.;}
+float L3(vec3 c){return dot(c,vec3(.3,.55,.15));}
+/* 真實風景照（PI：0＝台東稻田、1＝合歡山）：取照片上半～中段；照片還沒載入時用天空漸層 */
+vec3 photo(vec2 t){
+  t=clamp(t,vec2(.001),vec2(.999));
+  if(PI<.5)return PL.x>.5?texture2D(P0,t).rgb:mix(vec3(.82,.86,.9),vec3(.55,.62,.4),step(.3,t.y));
+  return PL.y>.5?texture2D(P1,t).rgb:mix(vec3(.7,.72,.76),vec3(.32,.42,.28),step(.3,t.y));
+}
+/* 依天氣調色：晴＝暖、飽和、把陰天的白天空換成藍天；多雲＝略灰冷；雨＝灰暗偏藍；高溫＝暖橘泛白；低溫＝冷藍、亮處泛白；颱風＝很暗、去飽和 */
+vec3 grade(vec3 c,float vy){
+  float l=L3(c);vec3 g=c;
+  float skyM=smoothstep(.62,.86,l)*smoothstep(.5,.15,vy);
+  if(is(0.)){g=mix(vec3(l),c,1.18)*vec3(1.04,1.02,.96);g=mix(g,mix(vec3(.36,.6,.93),vec3(.74,.86,.97),vy*2.2),skyM*.85);}
+  if(is(1.)){g=mix(vec3(l),c,.78)*vec3(.96,.98,1.03);}
+  if(is(2.)){g=mix(vec3(l),c,.55)*vec3(.74,.79,.88);}
+  if(is(3.)){g=mix(vec3(l),c,.95)*vec3(1.07,.97,.84);g=mix(g,vec3(.98,.88,.72),skyM*.35);}   /* 暖色但不泛白，保留田野細節 */
+  if(is(4.)){g=mix(vec3(l),c,.6)*vec3(.88,.95,1.04)+.03;}   /* 低溫：冷色、略降飽和 */
+  if(is(5.)){g=mix(vec3(l),c,.4)*vec3(.58,.62,.68);}
+  return g;
+}
+vec3 scene2(vec3 col,vec2 uv,float asp);
+vec3 scene(vec2 p){
+  vec2 S=R/DPR;float asp=S.x/S.y;
+  vec2 uv=p/S.y;
+  if(is(3.)){float k=smoothstep(.2,.9,uv.y),hz=exp(-pow((uv.y-.42)/.08,2.));   /* 熱浪：越往下越強；地平線一帶海市蜃樓般抖動 */
+    uv.x+=(sin(uv.y*64.+T*9.)*.007+sin(uv.y*23.-T*5.)*.005+vn(vec2(uv.x*20.,uv.y*40.-T*3.))*.006)*k+sin(uv.x*30.+T*11.)*.004*hz;
+    uv.y+=(sin(uv.x*38.+T*6.)*.004+vn(vec2(uv.x*14.+T,uv.y*30.-T*4.))*.006)*k;}
+  if(VL>.5){   /* 海景影片（正面固定鏡頭）：放大 1.35 倍留出可平移的寬度，依深度分層往左捲動，補回列車前進感 */
+    float zm=max(1.,asp/VA)*1.35,w=asp/(VA*zm),span=1.-w,a0=.15*span;
+    float v=.43+(uv.y-.5)/zm,x0=uv.x/asp*w;
+    float spd=mix(.004,.03,smoothstep(.42,.95,v));   /* 遠山（地平線以上）同速很慢，近處海面越往下越快 */
+    float ph=fract(T*spd/(span-a0)+.2);   /* 每列各自循環，最後 15% 與下一圈開頭交叉淡化 */
+    vec3 cA=texture2D(V,clamp(vec2(a0+ph*(span-a0)+x0,v),vec2(.002),vec2(.998))).rgb,cB=texture2D(V,clamp(vec2(a0+(ph-1.)*(span-a0)+x0,v),vec2(.002),vec2(.998))).rgb;
+    vec3 c=mix(cA,cB,smoothstep(.85,1.,ph));
+    c=clamp((c-.07)*1.3,0.,1.);c=mix(vec3(L3(c)),c,is(0.)||is(1.)?1.5:1.75);   /* 原片是陰天、偏灰霧：拉開對比、大幅提高飽和；色溫維持中性 */
+    return scene2(grade(c,v),uv,asp);
+  }
+  float ia=PI<.5?IA.x:IA.y,zh=1.65;   /* 窗內只取照片上半～中段：天空、地平線、近處田野都看得到 */
+  float v=(uv.y+.03)/zh,lx=uv.x/(zh*ia),vw=asp/(zh*ia),span=max(.05,1.-vw),a0=.15*span;
+  /* 視差：每一列的捲動速度依深度——地平線（v≈.3）以上幾乎不動，越往下（越近）越快 */
+  float spd=mix(.0035,.03,smoothstep(.43,.66,v));   /* 樹叢以上同速（不會被拉斜），更近的田野才加速 */
+  /* 接縫：每列各自循環；最後 15% 與下一圈開頭交叉淡化 */
+  float ph=fract(T*spd/(span-a0)+.13);
+  vec3 cA=photo(vec2(a0+ph*(span-a0)+lx,v)),cB=photo(vec2(a0+(ph-1.)*(span-a0)+lx,v));
+  return scene2(grade(mix(cA,cB,smoothstep(.85,1.,ph)),v),uv,asp);
+}
+vec3 scene2(vec3 col,vec2 uv,float asp){
+  /* 太陽光暈（晴、高溫；多雲、低溫很淡） */
+  float sun=is(0.)?1.:is(1.)?0.:is(3.)?1.:is(4.)?.12:0.;
+  if(sun>0.){vec2 sp=vec2(asp*.78,.16);float sd=length(uv-sp);vec3 sc=is(3.)?vec3(1.,.85,.6):vec3(1.,.96,.84);
+    col+=sc*(smoothstep(.06,.048,sd)*.85+exp(-sd*9.)*.45+exp(-sd*2.6)*.18)*sun;
+    col+=sc*pow(.5+.5*sin(atan(uv.y-sp.y,uv.x-sp.x)*12.+T*.2),12.)*exp(-sd*4.)*.12*sun;}
+  /* 前景天氣：斜雨／颱風雨（雨絲較粗、較亮） */
+  if(wet()>.5){float sl=is(5.)?-1.2:-.55,spd=is(5.)?3.4:2.4;vec2 q=vec2(uv.x+uv.y*sl,uv.y);
+    float ln=q.x*70.,id=floor(ln),fx=fract(ln),o=h(vec2(id,1.)),yy=fract(q.y*1.1+T*spd*(.8+o*.6)+o*10.);
+    col=mix(col,vec3(.92,.95,1.),smoothstep(0.,.04,fx)*smoothstep(.24,.12,fx)*smoothstep(.3,0.,yy)*step(.4,h(vec2(id,2.)))*.7);}
+  if(is(4.)){   /* 冷天霧氣：兩層噪聲霧緩慢往左飄，地平線附近最濃、上下漸淡 */
+    float band=exp(-pow((uv.y-.42)/.22,2.)),fo=0.;
+    for(int L=0;L<2;L++){float fl=float(L);fo+=smoothstep(.35,.85,fbm(vec2(uv.x*(1.6+fl)+T*(.025+fl*.02)+fl*5.,uv.y*(4.+fl*2.)-T*.01)))*(.6-fl*.15);}
+    col=mix(col,DK>.5?vec3(.42,.47,.55):vec3(.86,.9,.94),clamp(.22+band*.35+fo*band*.6,0.,.82));
+  }
+  if(is(3.)){   /* 灼熱：整體偏暖、亮部泛橘白，太陽周圍大片橘紅眩光，地面上方一層熱霧 */
+    vec2 sp2=vec2(asp*.78,.16);float sd2=length(uv-sp2);
+    col=mix(col,col*vec3(1.12,.9,.68),.35);
+    col+=vec3(1.,.5,.15)*exp(-sd2*2.2)*.3+vec3(1.,.85,.55)*exp(-sd2*6.)*.25;
+    col=mix(col,vec3(1.,.82,.6),smoothstep(.35,.75,uv.y)*.12*(.6+.4*sin(T*1.5+uv.x*6.)));
+  }
+  if(DK>.5)col=col*vec3(.34,.38,.52)+vec3(.012,.018,.045);   /* 深色：夜色 */
+  return col;
+}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/DPR,S=R/DPR;
+  vec3 col=scene(p);
+  float rr=min(RR,min(S.x,S.y)*.5),dw=sdRR(p-S*.5,S*.5,rr);   /* 窗形：圓角方形（同 CSS） */
+  if(wet()>.5){   /* 車窗水珠：被風往後（往左）吹成斜向水痕，水珠折射窗外景象 */
+    vec2 off=vec2(0.);float m=0.;vec2 g=floor(p/10.);
+    for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 cc=g+vec2(float(i),float(j));float r1=h(cc),r2=h(cc+7.3),r3=h(cc+3.1);
+      if(r3<.42*G){vec2 c=(cc+.2+.6*vec2(r1,r2))*10.;float r=1.+2.3*r1*r1;vec2 v=(p-c)/r;float d=dot(v,v);if(d<1.){off=v*r;m=max(m,smoothstep(1.,.7,d));}}}
+    vec2 dir=normalize(vec2(-1.,is(5.)?.25:.45));float cw=14.;
+    vec2 rp=vec2(dot(p,vec2(-dir.y,dir.x)),dot(p,dir));float id=floor(rp.x/cw),rc=h(vec2(id,4.1));
+    if(rc<.55){float sp=(50.+60.*h(vec2(id,8.2)))*(is(5.)?1.8:1.),L=S.x+S.y+60.,ss=mod(T*sp+rc*900.,L)-30.,ax=id*cw+cw*.5,r=2.4+1.6*h(vec2(id,2.2));
+      vec2 v=vec2(rp.x-ax,rp.y-ss)/vec2(r,r*1.25);float d=dot(v,v);if(d<1.){off=vec2(v.x*dir.y,v.y)*r*1.3;m=max(m,smoothstep(1.,.7,d));}
+      col=mix(col,col*1.1+.03,step(rp.y,ss)*exp(-(ss-rp.y)/36.)*exp(-pow((rp.x-ax)/1.1,2.))*.6);}
+    col=mix(col,DK>.5?vec3(.18,.22,.28):vec3(.84,.88,.92),.12);
+    if(m>0.){vec3 rc2=scene(p-off*2.4);vec3 n=normalize(vec3(off/3.5,1.));float hl=pow(max(dot(n,normalize(vec3(-.4,-.6,.7))),0.),22.);col=mix(col,rc2*1.04+hl*.7,m);col*=1.-m*smoothstep(.55,1.,length(off)/3.5)*.25;}
+  }
+  if(is(4.)){   /* 少許結霜：窗角與窗緣 */
+    float e=-dw,n=fbm(p*.045),grow=G*(14.4+20.8*fbm(p*.012+2.));   /* 窗緣一圈霜，角落最厚（範圍再縮 20%） */
+    float reg=max(smoothstep(grow,grow-11.,e-n*13.),smoothstep(G*56.,G*56.-21.,length(min(p,S-p))-n*22.));
+    vec2 fp=p+vec2(fbm(p*.08),fbm(p*.08+3.))*10.;   /* 冰晶紋：較大的羽狀枝晶＋細紋 */
+    float a1=pow(abs(sin((fp.x+fp.y)*.26+n*9.)),8.),a2=pow(abs(sin((fp.x-fp.y)*.23+n*8.)),8.),a3=pow(abs(sin(fp.y*.32+n*6.)),10.),a4=pow(abs(sin((fp.x+fp.y)*.9+n*4.)),18.)*.6;
+    float spk=step(.97,h(floor(p/4.)))*smoothstep(.35,0.,length(fract(p/4.)-.5))*(.5+.5*sin(T*5.+h(floor(p/4.)+2.)*40.));
+    col=mix(col,DK>.5?vec3(.75,.86,.98):vec3(.96,.99,1.),reg*(.348*(.3+.7*max(max(a1,a2),max(a3,a4)))+.132)*(DK>.5?.25:1.));col+=spk*reg*.36*(DK>.5?.3:1.);   /* 深色：結霜再淡一半 */   /* 不透明度降 40% */
+    col=mix(col,DK>.5?vec3(.5,.56,.64):vec3(.9,.93,.96),smoothstep(-22.,0.,dw)*(DK>.5?.12:.3));   /* 玻璃邊緣起霧（深色較淡） */
+  }
+  if(dw>-9.&&!is(4.)){float k=smoothstep(-9.,0.,dw);vec2 nrm=normalize(p-S*.5);col.r=mix(col.r,scene(p-nrm*k*3.).r,k*.8);col.b=mix(col.b,scene(p+nrm*k*3.).b,k*.8);}   /* 玻璃厚度：窗緣色散 */
+  if(is(3.))col+=vec3(1.,.42,.12)*smoothstep(-30.,0.,dw)*(.16+.05*sin(T*2.));   /* 高溫：窗緣灼熱光暈 */
+  col+=vec3(1.)*smoothstep(-3.,-1.2,dw)*smoothstep(0.,-1.2,dw)*.25*smoothstep(.2,-.6,(p.x+p.y)/(S.x+S.y)-.5);   /* 密封條內緣高光（左上） */
+  gl_FragColor=vec4(col*A,A);
+}`;
+  function wxWin() {
+    const cv = document.createElement('canvas');
+    const gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false });
+    if (!gl) return null;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error('wxWin shader', gl.getShaderInfoLog(o)); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, WXWIN_FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+    const U = {}; for (const k of ['R', 'T', 'MODE', 'A', 'DK', 'G', 'DPR', 'PI', 'P0', 'P1', 'PL', 'IA', 'V', 'VL', 'VA', 'RR']) U[k] = gl.getUniformLocation(pr, k);
+    const PL = [0, 0], IA = [1.5, 1.5];   // 舊的風景照路徑（已不載入照片，只剩影片載入前的漸層）
+    gl.uniform1i(U.P0, 0); gl.uniform1i(U.P1, 1);
+    // 海報：影片第一格，先放進影片貼圖（單元 2），影片畫格到了再覆蓋
+    { const src = window.LAB_ASSETS?.wxPoster;
+      if (src) { const im = new Image(); im.onload = () => {
+        if (gl.isContextLost() || VL) return;
+        gl.activeTexture(gl.TEXTURE2); vtx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, vtx);
+        for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); VL = 1; VA = im.naturalWidth / im.naturalHeight; dirty = true;
+      }; im.src = src; } }
+    // 行車影片：data URI 轉 Blob URL，看得到車窗才播放；每一個新畫格上傳成貼圖（單元 2）
+    let vid = null, vtx = null, vt = -1, VL = 0, VA = 432 / 470;
+    gl.uniform1i(U.V, 2);
+    const vsrc = window.LAB_ASSETS?.wxVid;
+    if (vsrc) {
+      vid = document.createElement('video'); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto';
+      fetch(vsrc).then((r) => r.blob()).then((b) => { vid.src = URL.createObjectURL(b); }).catch(() => {});
+      vid.addEventListener('loadeddata', () => { VA = vid.videoWidth / vid.videoHeight || VA; dirty = true; });
+    }
+    const vUp = () => {
+      if (!vid || vid.readyState < 2 || vid.currentTime === vt) return;
+      vt = vid.currentTime; gl.activeTexture(gl.TEXTURE2);
+      if (!vtx) { vtx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, vtx); for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v); }
+      else gl.bindTexture(gl.TEXTURE_2D, vtx);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, vid); VL = 1; dirty = true;
+    };
+    let DPR = 1, vis = false, t = 7, last = 0, mode = 'sun', next = 'sun', a = 0, g = 0, raf = 0, dirty = true;
+    let RRpx = 30;   // 玻璃圓角（CSS px），跟著外觀設定
+    const rad = () => { const g = cv.closest('.wx-glass'); if (g) RRpx = parseFloat(getComputedStyle(g).borderTopLeftRadius) || 0; dirty = true; };
+    const size = () => { rad(); DPR = Math.max(2, Math.min(3, devicePixelRatio || 1));   // 窗很小：至少 2 倍解析度，景象才細緻
+      const w = cv.clientWidth, hh = cv.clientHeight; if (!w || !hh) return; cv.width = Math.round(w * DPR); cv.height = Math.round(hh * DPR); dirty = true; };
+    new ResizeObserver(size).observe(cv);
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && !raf) raf = requestAnimationFrame(tick); }, { rootMargin: '60px' }).observe(cv);
+    const still = () => document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function tick(now) {
+      raf = 0;
+      if (!vis || gl.isContextLost() || !cv.width) { if (vis) raf = requestAnimationFrame(tick); return; }
+      const dt = last ? Math.min(50, now - last) : 16; last = now;
+      const run = !(paused() || hush() || held.has('c-wx')) && !still();
+      const k = 1 / Math.max(.25, ANIM() || 1);
+      // 換景象：先淡出、換模式、再淡入；水珠、霜慢慢長出（減少動態時直接到位）
+      if (next !== mode) { a = still() ? 0 : Math.max(0, a - dt / 220); if (a === 0) { mode = next; g = still() ? 1 : 0; } } else a = still() ? 1 : Math.min(1, a + dt / 380);
+      if (run) { t += dt / 1000 * k; g = Math.min(1, g + dt / 2400 * k); dirty = true; }
+      if (vid) { const want = run && vis; if (want && vid.paused && vid.src) { vid.playbackRate = Math.min(4, k * .8); vid.play().catch(() => {}); } else if (!want && !vid.paused) vid.pause(); vUp(); }
+      if (dirty || a < 1) {
+        const de = document.documentElement, dk = de.dataset.theme ? de.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        gl.viewport(0, 0, cv.width, cv.height);
+        gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.T, t); gl.uniform1f(U.MODE, WX_FX[mode]); gl.uniform1f(U.A, a); gl.uniform1f(U.DK, dk ? 1 : 0); gl.uniform1f(U.G, g); gl.uniform1f(U.DPR, DPR); gl.uniform1f(U.PI, WX_PHOTO[mode]); gl.uniform2f(U.PL, PL[0], PL[1]); gl.uniform2f(U.IA, IA[0], IA[1]); gl.uniform1f(U.VL, VL); gl.uniform1f(U.VA, VA); gl.uniform1f(U.RR, RRpx);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+        dirty = run;
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    new MutationObserver(rad).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style', 'data-ui'] });   // 主題、圓角設定改變時重算
+    return { cv, set(fx, instant) { next = fx; if (instant) { mode = fx; a = 1; g = 0; } dirty = true; }, frame(tt, fx, gg = 1) { t = tt; mode = next = fx; a = 1; g = gg; dirty = true; } };   // frame：逐格檢查用
+  }
+
+  /* 天氣卡片：每 ~6 秒換一個示範地點：車窗窗簾拉下、換內容與窗外景色、窗簾拉上（數字滾動、內容錯開淡入）；暫停示範後點地點鈕換下一個 */
+  {
+    const sleep = own('c-wx'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const body = $('#c-wx .body');
+    let cur = 0, win = null;
+    try { win = wxWin(); } catch (e) { win = null; }
+    window.__wxWin = win;   // 逐格檢查用
+    let winEl = null, busy = false, view = 'day';
+    const render = (i, anim) => {
+      const L = WX_LOCS[i]; cur = i;
+      body.innerHTML = WX(L, { btn: true, view });
+      const w = $('.wx', body);
+      if (winEl) $('.wx-win', w).replaceWith(winEl);   // 車窗（含窗簾與 WebGL 畫布）只建立一次，換內容時整個搬過去
+      else { winEl = $('.wx-win', w); if (win) $('.wx-glass', winEl).prepend(win.cv); }
+      if (anim) {
+        $('.wx-pane > *', w).classList.add('wx-fade');
+      }
+      return L;
+    };
+    // 換地點：窗簾拉下（0.42 秒）→ 換內容與窗外景色 → 稍停後拉上
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms * ANIM()));
+    const go = async (i) => {
+      if (busy) return; busy = true;
+      winEl.classList.add('shut'); await wait(460);
+      const from = WX_LOCS[cur].t, L = render(i, stillWx()); win?.set(L.fx, true);
+      if (!stillWx()) {   // 跟卡片進場同一套過渡：地點 → 溫度從上一個地點滾到新值 → 折線揭露 → 圓點、降雨柱依序
+        const w = $('.wx', body), n = $('.wx-now .num', w); w.classList.add('wx-enter'); n.textContent = from;
+        setTimeout(() => tween(from, L.t, 1200, (x) => { n.textContent = Math.round(x); }), 150 * ANIM());
+        setTimeout(() => w.classList.remove('wx-enter'), 2700 * ANIM());
+      }
+      await wait(160); winEl.classList.remove('shut'); busy = false;
+    };
+    win?.set(render(0, false).fx, true);
+    addEventListener('wall-lang', () => { if (!busy) render(cur, false); });   // 換預覽語言：重新產生文字（車窗沿用）
+    // 卡片進場：進入畫面時播放一次（減少動態時不播）
+    const stillWx = () => document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const enter = () => {
+      const w = $('.wx', body); if (!w || stillWx()) return;
+      // 先停在起始狀態（內容藏起、窗簾關上），等卡片本身淡入過半才開始播，避免跟展示牆的卡片進場重疊
+      w.classList.add('wx-enter', 'wx-hold');
+      const n = $('.wx-now .num', w), to = WX_LOCS[cur].t; n.textContent = '0';
+      const sh = $('.wx-shade', winEl); sh.style.transition = 'none'; winEl.classList.add('shut'); sh.offsetWidth; sh.style.transition = '';
+      const cell = $('#c-wx'), t0 = performance.now();
+      const start = () => {
+        if (+getComputedStyle(cell).opacity < .5 && performance.now() - t0 < 3000) { setTimeout(start, 40); return; }
+        w.classList.remove('wx-hold');
+        setTimeout(() => tween(0, to, 1200, (x) => { n.textContent = Math.round(x); }), 150 * ANIM());
+        setTimeout(() => { if (!busy) winEl.classList.remove('shut'); }, 390 * ANIM());
+        setTimeout(() => w.classList.remove('wx-enter'), 2700 * ANIM());
+      };
+      start();
+    };
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); enter(); } }, { threshold: .35 });
+    io.observe($('#c-wx'));
+    const menuOpen = () => !!$('.wx-menu:not([hidden])', body);
+    loop(3200, async () => { if (!menuOpen() && !$('.wx-enter', body)) await go((cur + 1) % WX_LOCS.length); await sleep(6000); });
+    // 地點下拉選單：隨時可用（不必暫停示範）
+    const setMenu = (open) => { const m = $('.wx-menu', body), b = $('.wx-site', body); if (!m) return; m.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (open) ($('[aria-selected="true"]', m) || m.firstElementChild).focus(); };
+    body.addEventListener('click', (e) => {
+      if (e.target.closest('.wx-site')) { setMenu(!menuOpen()); return; }
+      const o = e.target.closest('.wx-menu [role="option"]'); if (o) { setMenu(false); if (+o.dataset.i !== cur) go(+o.dataset.i); }
+    });
+    body.addEventListener('keydown', (e) => {
+      if (!menuOpen()) return;
+      const opts = $$('.wx-menu [role="option"]', body), k = opts.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.stopPropagation(); setMenu(false); $('.wx-site', body).focus(); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); opts[(k + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length].focus(); }
+    });
+    document.addEventListener('pointerdown', (e) => { if (menuOpen() && !e.target.closest('#c-wx .wx-pick')) setMenu(false); });
+    // 當日／當週：只換下方內容（淡入），不拉窗簾
+    body.addEventListener('click', (e) => {
+      const b = e.target.closest('.wx-tabs button'); if (!b || b.dataset.v === view) return;
+      e.stopPropagation(); view = b.dataset.v;
+      $$('.wx-tabs button', body).forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      const pane = $('.wx-pane', body); pane.innerHTML = view === 'week' ? wxWeek(WX_LOCS[cur]) : wxDay(WX_LOCS[cur]); $('.wx-sum', body).textContent = wxSum(WX_LOCS[cur], view);
+      pane.firstElementChild.classList.add('wx-fade');
+    });
+  }
+    return {
+      WX, WX_LOCS,
+      SLUG: { 'c-wx': 'weather' },
+      CMP_THUMB: {
+      "c-wx": "<rect class=\"f\" x=\"4\" y=\"4\" width=\"26\" height=\"13\" rx=\"3\"/><circle class=\"p\" cx=\"11\" cy=\"10.5\" r=\"3\"/><path class=\"l\" d=\"M18 9h8M18 13h6M6 22h4M14 22h4M22 22h4\"/><path class=\"pl\" d=\"M6 27l6-2 6 1 6-3\"/><path class=\"l\" d=\"M34 6h10M34 11h10M34 16h10M34 21h10M34 26h10\"/>",
+      },
+      DOC: {
+      'c-wx': { s: '提案', d: '外勤地點的現在天氣，可切換當日逐時（時間、溫度、降雨率）與當週圖表（降雨面積＋溫度折線，每天早／午／晚）。右側的高鐵車窗用 WebGL 畫出當地天氣景象，切換地點時拉窗簾換景。', u: ['工單、案件旁：排外勤前看現場天氣', '色帶看出今天哪段時間適合出門'], x: ['地圖、雷達、空氣品質：用專門的天氣服務', '只要溫度一個數字：用標籤'], st: 'OK、Warn、Danger；景象：晴、多雲、雨、高溫、低溫、颱風', a: ['逐時每格、當週圖表都有完整文字說明', '當日／當週用 tablist／tab', '車窗是裝飾（aria-hidden），減少動態時停止移動'], r: 'app-weather・shared/components/weather.ts', k: 'weather forecast rain alert 天氣 預報 降雨 外勤' },
+      },
+      SPEC: {
+      'c-wx': {
+        wide: true,
+        v: [
+          ['當日', '現在天氣＋逐時（時間、溫度、降雨率）；現在那格淡底', WX(WX_LOCS[0]), '<app-weather [site]="site" view="day" />'],
+          ['當週', '降雨面積＋溫度折線，每天早／午／晚；標出每天最高溫', WX(WX_LOCS[2], { view: 'week' }), '<app-weather [site]="site" view="week" />'],
+          ['颱風', '整週降雨面積很高', WX(WX_LOCS[5], { view: 'week' })],
+          ['精簡', '不含車窗：放在工單旁', WX(WX_LOCS[1], { win: false }), '<app-weather [site]="site" [window]="false" />'],
+        ],
+      },
+      },
+      REL_ICON: {
+      'c-wx': '<path d="M7 18.5h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 11.5 3.5 3.5 0 0 0 7 18.5z"/><path d="M15 4.5v1M19.2 6.3l-.7.7M21 10.5h-1"/>',
+      },
+    };
   },
 };

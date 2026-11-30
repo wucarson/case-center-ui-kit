@@ -2158,18 +2158,21 @@ h1 { --rk: var(--k-display); font-weight: var(--t-display-w); line-height: var(-
 :is(.stat b, .sb-h b, .seg-p b, .pie-m b, .tp-col .v, .num) { --rk: var(--k-numeric); font-weight: var(--t-numeric-w); letter-spacing: var(--t-numeric-ls); font-variant-numeric: tabular-nums; }
 .cz { font-size: 14px; line-height: 22px; font-weight: 400; }
 body.reduce *, body.reduce *::before, body.reduce *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
-/* 深淺色轉場：蟲洞（wormSwap）——舊畫面往前放大、微轉、變模糊（--wm-os／or／ob），新畫面從中心的圓由小放大衝出（--wm-ns／nr／nb）；
-   入口、通道、光環在 .wm-fx 的 WebGL（自己的 view-transition-name，疊在最上面）。只用縮放、遮罩、blur()：Chrome 158 起快照不套 SVG 濾鏡 */
-.vt-worm::view-transition-old(root), .vt-worm::view-transition-new(root), ::view-transition-group(wormfx), ::view-transition-old(wormfx), ::view-transition-new(wormfx) { animation: none; mix-blend-mode: normal; }
-.vt-worm::view-transition-old(root) { z-index: 1; transform-origin: 50% 50%; transform: scale(var(--wm-os, 1)) rotate(var(--wm-or, 0deg)); filter: blur(var(--wm-ob, 0px)); }
-.vt-worm::view-transition-new(root) {
-  z-index: 2; transform-origin: 50% 50%; transform: scale(var(--wm-ns, 1)); filter: blur(var(--wm-nb, 0px));
-  -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(var(--wm-nr, 0px) - 1px), transparent var(--wm-nr, 0px)); mask: radial-gradient(circle at 50% 50%, #000 calc(var(--wm-nr, 0px) - 1px), transparent var(--wm-nr, 0px));
-}
-::view-transition-group(wormfx) { z-index: 3; }
+/* 深淺色轉場：蟲洞（wormSwap）——頁面本身被吸進入口、切成環帶在通道裡迎面飛來。圖層：通道 .wm-bg（下）→ 新舊快照 → 光環與速度線 .wm-fg（上）。
+   快照只用縮放、旋轉、位移、遮罩、blur()／brightness()；紅藍殘影加在 group 的 drop-shadow（Chrome 158 起快照不套 SVG 濾鏡） */
+.vt-worm::view-transition-old(root), .vt-worm::view-transition-new(root), ::view-transition-group(wormbg), ::view-transition-old(wormbg), ::view-transition-new(wormbg), ::view-transition-group(wormfg), ::view-transition-old(wormfg), ::view-transition-new(wormfg) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(wormbg) { z-index: 0; }
+.vt-worm::view-transition-group(root) { z-index: 1; filter: drop-shadow(var(--wm-ca, 0px) 0 0 rgb(255 40 130 / .55)) drop-shadow(calc(var(--wm-ca, 0px) * -1) 0 0 rgb(40 190 255 / .55)); }
+::view-transition-group(wormfg) { z-index: 3; }
+.vt-worm::view-transition-group(*.wmo) { z-index: 2; animation: none; }   /* 拆開的物件（卡片、標題列、分類列）：疊在底色上、光效下 */
+.vt-worm::view-transition-old(*.wmo), .vt-worm::view-transition-new(*.wmo) { animation: none; mix-blend-mode: normal; }
+.vt-worm::view-transition-old(root) { z-index: 1; transform-origin: 50% 50%; transform: scale(var(--wm-os, 1)) rotate(var(--wm-or, 0deg)); filter: blur(var(--wm-ob, 0px)) brightness(var(--wm-obr, 1)); -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(var(--wm-om, 4000px) - 28px), transparent var(--wm-om, 4000px)); mask: radial-gradient(circle at 50% 50%, #000 calc(var(--wm-om, 4000px) - 28px), transparent var(--wm-om, 4000px)); }
+.vt-worm::view-transition-new(root) { z-index: 2; transform-origin: 50% 50%; transform: translate(var(--wm-nx, 0px), var(--wm-ny, 0px)) scale(var(--wm-ns, 1)) rotate(var(--wm-nr, 0deg)); filter: blur(var(--wm-nb, 0px)) brightness(var(--wm-nbr, 1)); -webkit-mask: var(--wm-nm, none); mask: var(--wm-nm, none); }
 .vt-worm * { transition: none !important; }   /* 新畫面直接是新配色，不跑元件自己的顏色過渡 */
-.wm-fx { position: fixed; inset: 0; z-index: 200; pointer-events: none; overflow: hidden; view-transition-name: wormfx; }
-.wm-fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wm-bg, .wm-fg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.wm-bg { z-index: 199; view-transition-name: wormbg; }
+.wm-fg { z-index: 200; view-transition-name: wormfg; }
+.wm-bg canvas, .wm-fg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* 深淺色轉場：極光（auroraSwap）——舊畫面套由上往下推進的柔邊遮罩（--ay），極光光幕畫在 .aurora-fx（自己的 view-transition-name，疊在最上面） */
 @property --ay { syntax: '<length>'; inherits: false; initial-value: -60px; }
 .vt-aurora::view-transition-old(root), .vt-aurora::view-transition-new(root), ::view-transition-group(aurora), ::view-transition-old(aurora), ::view-transition-new(aurora) { animation: none; mix-blend-mode: normal; }
@@ -4043,37 +4046,31 @@ void main(){
       const warmHole = () => requestIdleCallback(() => { try { wormGlPrep(); auroraGlPrep(); } catch { /* 點擊時再算 */ } });
       warmHole(); addEventListener('resize', () => { clearTimeout(warmHole.t); warmHole.t = setTimeout(warmHole, 600); });   // 墨水圖與 WebGL 程式都先準備好，點擊時不卡
     }
-    /* 深淺色轉場（蟲洞，兩個方向都約 1.6 秒）：穿過一條通道，從另一頭出來
-       ① 開門（0–0.3 秒）：畫面中央張開發光的環形入口，環內看得到通道深處
-       ② 飛進去（0.5–0.8 秒）：入口擴大蓋滿畫面，舊畫面往前放大、微轉、變模糊（像鏡頭衝進入口）
-       ③ 穿越（0.8–1.15 秒）：一圈圈光環從中心往外飛過、速度線變密
-       ④ 出口（1.15–1.6 秒）：新配色的畫面從中心由小放大衝出，邊緣一道光環，然後淡出
+    /* 深淺色轉場（蟲洞，約 1.95 秒）：畫面上的物件一塊塊被吸進入口、在通道裡迎面擦身而過，再從出口飛回原位
+       ① 開門（0–0.3 秒）：中央張開發光的環形入口
+       ② 吸入（0.3–1.1 秒）：頁面底色先被裁成圓盤縮進入口；卡片、標題列、分類列依離中心遠近錯開，
+          各自沿螺旋軌跡被吸進去（邊轉、邊往入口傾斜、邊縮小、變模糊），後面露出通道
+       ③ 穿越（0.95–1.6 秒）：新配色的物件從通道深處一塊塊迎面飛來，帶透視傾斜放大，從鏡頭兩側擦身飛出畫面
+       ④ 出口（1.45–1.95 秒）：新底色從中央的圓擴張鋪滿，物件從中央飛回各自的位置落定（微微回彈），出口光環閃過
        · 切深色＝藍紫通道、切淺色＝琥珀暖白通道
-       · 做法：View Transitions 的兩張快照只用縮放、旋轉、圓形遮罩、blur()（Chrome 158 起快照不套 SVG 濾鏡）；
-         入口、通道、光環畫在 .wm-fx 的 WebGL 畫布（自己的 view-transition-name，疊在最上面）；每一格只由時間 t 決定
-       · 不支援 View Transitions 或減少動態時直接切換；不支援 WebGL 時只有快照的縮放與遮罩 */
+       · 拆開：畫面內看得到的卡片（最多 24 張）、標題列、分類列各自設 view-transition-name（class wmo），成為獨立快照；
+         物件軌跡預先取樣成關鍵影格交給瀏覽器播放；底色（root 快照）、通道（.wm-bg，WebGL）、光效（.wm-fg，2D）每格更新
+       · 快照只用縮放、旋轉、位移、透視、遮罩、blur()（Chrome 158 起快照不套 SVG 濾鏡）；每一格只由時間 t 決定
+       · 不支援 View Transitions 或減少動態時直接切換；不支援 WebGL 時通道用純色底 */
     const WORM_FS = `precision mediump float;
-uniform vec2 R;uniform float T,P,Q,MODE,FLY,QA;
+uniform vec2 R;uniform float T,MODE,FLY;
 float h(float n){return fract(sin(n)*43758.5453);}
 void main(){
   vec2 p=gl_FragCoord.xy-R*.5;float r=length(p),a=atan(p.y,p.x),m=min(R.x,R.y);
-  float inside=smoothstep(P+1.5,P-1.5,r)*smoothstep(Q-1.5,Q+1.5,r);   /* 通道只畫在入口裡、出口外 */
   float z=m*.32/(r+m*.015);                                          /* 越靠中心越深 */
   float sp=T*.0035*(1.+2.5*FLY);
   float ring=pow(.5+.5*sin(z*5.-sp*7.),10.);                         /* 往外飛的光環 */
   float seg=floor((a/6.2832+.5)*64.),st=h(seg);
-  float streak=smoothstep(.78,1.,st)*pow(fract(z*.35-sp*(.6+st)),10.)*(.25+FLY);   /* 速度線 */
+  float streak=smoothstep(.78,1.,st)*pow(fract(z*.35-sp*(.6+st)),10.)*(.25+FLY);
   vec3 bg=MODE<.5?vec3(.015,.02,.07):vec3(.09,.06,.035);
   vec3 c1=MODE<.5?vec3(.28,.42,1.):vec3(1.,.66,.3),c2=MODE<.5?vec3(.72,.36,1.):vec3(1.,.93,.78);
-  vec3 col=bg+mix(c1,c2,.5+.5*sin(a*3.+z*.7))*ring*.95+mix(c2,vec3(1.),.5)*streak;
-  col+=c2*exp(-r/(m*.05))*1.1;                                       /* 深處的光 */
-  col*=inside;
-  vec3 rc=MODE<.5?vec3(.72,.82,1.):vec3(1.,.9,.72);
-  float e1=P>1.?exp(-pow((r-P)/(m*.011),2.))+exp(-pow((r-P)/(m*.045),2.))*.35:0.;   /* 入口光環＋外暈 */
-  float e2=Q>1.?(exp(-pow((r-Q)/(m*.016),2.))+exp(-pow((r-Q)/(m*.06),2.))*.4)*QA:0.;  /* 出口光環 */
-  col+=rc*(e1+e2)*1.3;
-  float A=clamp(inside+(e1+e2)*1.3,0.,1.);
-  gl_FragColor=vec4(min(col,vec3(A)),A);
+  vec3 col=bg+mix(c1,c2,.5+.5*sin(a*3.+z*.7))*ring*.95+mix(c2,vec3(1.),.5)*streak+c2*exp(-r/(m*.05))*1.1;
+  gl_FragColor=vec4(min(col,vec3(1.)),1.);
 }`;
     const wormGL = { cv: null, gl: null, pr: null, U: null };
     function wormGlPrep() {
@@ -4086,8 +4083,7 @@ void main(){
       gl.useProgram(pr);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       const al = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-      const U = {}; for (const k of ['R', 'T', 'P', 'Q', 'MODE', 'FLY', 'QA']) U[k] = gl.getUniformLocation(pr, k);
-      cv.className = 'wm-gl';
+      const U = {}; for (const k of ['R', 'T', 'MODE', 'FLY']) U[k] = gl.getUniformLocation(pr, k);
       cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); wormGL.pr = null; });
       return Object.assign(wormGL, { cv, gl, pr, U });
     }
@@ -4095,59 +4091,135 @@ void main(){
       if (shBusy) return;
       if (!document.startViewTransition || document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
       shBusy = true;
-      const de = document.documentElement, dark = next === 'dark', W = innerWidth, H = innerHeight, M = Math.min(W, H), maxD = Math.hypot(W, H) / 2;
+      const de = document.documentElement, dark = next === 'dark', W = innerWidth, H = innerHeight, M = Math.min(W, H), maxD = Math.hypot(W, H) / 2, C = [W / 2, H / 2];
       const K = parseFloat(getComputedStyle(de).getPropertyValue('--dur')) || 1;   // 動畫速度設定（時間軸整條跟著縮放）
-      const cl = (x) => Math.max(0, Math.min(1, x)), seg = (t, a, b) => cl((t - a) / (b - a));
-      const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2), ein = (x) => x * x * x, eout = (x) => 1 - Math.pow(1 - x, 3);
-      // 時間軸（毫秒，速度 1 倍時）
-      const OPEN = 300, IN0 = 500, IN1 = 800, OUT0 = 1150, OUT1 = 1550, END = 1650, SPIN = dark ? 1 : -1;
-      const P0 = M * 0.16;
-      const P = (t) => t < OPEN ? P0 * io(t / OPEN) * (1 + 0.04 * Math.sin(t / 40)) : t < IN0 ? P0 * (1 + 0.04 * Math.sin(t / 40)) : P0 + (maxD * 1.08 - P0) * ein(seg(t, IN0, IN1));   // 入口半徑
-      const Q = (t) => maxD * 1.08 * eout(seg(t, OUT0, OUT1));   // 出口半徑（新畫面的圓）
-      const FLY = (t) => t < IN0 ? 0 : t < IN1 ? ein(seg(t, IN0, IN1)) : t < OUT0 ? 1 : 1 - seg(t, OUT0, OUT1);   // 穿越速度
-      const QA = (t) => 1 - seg(t, OUT1 - 150, END);   // 出口光環淡出
+      const cl = (x) => Math.max(0, Math.min(1, x)), seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
+      const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2), ein = (x) => x * x, eout = (x) => 1 - Math.pow(1 - x, 3);
+      const OPEN = 300, BG1 = 760, TRAV0 = 950, TRAV1 = 1600, EXIT0 = 1450, END = 1950, SPIN = dark ? 1 : -1;
+      const rc = dark ? [180, 205, 255] : [255, 228, 180], cc = dark ? [190, 120, 255] : [255, 190, 110];   // 光環、速度線顏色
+      const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
+      const DISC = M * 0.42;   // 底色被裁成的圓盤半徑（快照座標）
+      let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
-      const fx = document.createElement('div'); fx.className = 'wm-fx'; fx.setAttribute('aria-hidden', 'true');
+      /* ---- 拆開：畫面內看得到的物件各自成為一張快照 ---- */
+      const pick = [$('.top'), $('#wf'), ...$$('#wall > .cell')].filter((el) => { if (!el || el.hidden) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W; }).slice(0, 26);
+      const objs = pick.map((el, i) => {
+        const r = el.getBoundingClientRect(), dx = r.left + r.width / 2 - C[0], dy = r.top + r.height / 2 - C[1], d = Math.hypot(dx, dy);
+        const ang = d > 8 ? Math.atan2(dy, dx) : rnd() * Math.PI * 2;
+        el.style.viewTransitionName = 'wmo-' + i; el.style.viewTransitionClass = 'wmo';
+        return { el, name: 'wmo-' + i, dx, dy, d, ux: Math.cos(ang), uy: Math.sin(ang), k: d / maxD, flyAt: 0, spin: (rnd() - 0.5) * 60 };
+      });
+      [...objs].sort(() => rnd() - 0.5).forEach((o, i, a) => { o.flyAt = TRAV0 + (i / Math.max(1, a.length - 1)) * 220; });   // 穿越時隨機順序迎面飛來
+
+      /* ---- 物件軌跡（t＝毫秒，回傳 transform／opacity／filter）---- */
+      const tf = (x, y, s, rz, rx, ry) => `perspective(900px) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg) scale(${s.toFixed(4)})`;
+      // 吸入：從自己的位置沿螺旋縮進中心（離中心越遠越晚出發）
+      const pullAt = (o, t) => {
+        const a0 = OPEN + 40 + 380 * o.k, u = seg(t, a0, a0 + 430), e = ein(u), th = SPIN * (200 * Math.PI / 180) * e;
+        const px = (o.dx * Math.cos(th) - o.dy * Math.sin(th)) * (1 - e), py = (o.dx * Math.sin(th) + o.dy * Math.cos(th)) * (1 - e);
+        const pre = t < a0 ? 0.03 * io(seg(t, 0, OPEN)) : 0;   // 開門時微微被吸
+        return { transform: tf(px - o.dx - o.dx * pre, py - o.dy - o.dy * pre, Math.max(0.02, 1 - pre - 0.97 * e), SPIN * 280 * e, o.uy * 50 * u, -o.ux * 50 * u),
+          opacity: u > 0.82 ? cl((1 - u) / 0.18) : 1, filter: `blur(${(5 * u).toFixed(2)}px)` };
+      };
+      // 穿越：從中心深處迎面飛來，放大、透視傾斜，從鏡頭旁擦身飛出畫面；出口：從中心飛回原位落定
+      const FLYD = 380, LANDD = 380;
+      const newAt = (o, t) => {
+        const fe = o.flyAt + FLYD, l0 = Math.max(EXIT0 + 60 * o.k, fe);   // 飛完才落定
+        const hidden = { transform: tf(-o.dx, -o.dy, 0.02, 0, 0, 0), opacity: 0, filter: 'blur(0px)' };
+        if (t < o.flyAt) return hidden;
+        if (t < fe) {
+          const f = seg(t, o.flyAt, fe), e = f * f * f, R = lerp(0, maxD * 1.35, e);
+          return { transform: tf(o.ux * R - o.dx, o.uy * R - o.dy, lerp(0.05, 2.6, e), o.spin * f, -o.uy * 40 * e, o.ux * 40 * e),
+            opacity: f < 0.15 ? f / 0.15 : f > 0.8 ? (1 - f) / 0.2 : 1, filter: `blur(${(e * 6).toFixed(2)}px)` };
+        }
+        if (t < l0) return hidden;
+        const u = seg(t, l0, l0 + LANDD), e = eout(u);
+        const s = u < 0.75 ? lerp(0.08, 1.04, eout(u / 0.75)) : lerp(1.04, 1, (u - 0.75) / 0.25);
+        return { transform: tf(-o.dx * (1 - e), -o.dy * (1 - e), s, SPIN * -30 * (1 - e), o.uy * 25 * (1 - e), -o.ux * 25 * (1 - e)),
+          opacity: cl(u / 0.3), filter: `blur(${(4 * (1 - e)).toFixed(2)}px)` };
+      };
+
+      /* ---- 底色（root 快照）：舊＝裁成圓盤旋轉縮進入口；新＝出口時從中央的圓擴張 ---- */
+      const rootOld = (t) => {
+        const p = seg(t, OPEN, BG1), pe = ein(p), s = t < OPEN ? 1 - 0.03 * io(seg(t, 0, OPEN)) : lerp(0.97, 0.04, pe);
+        const mR = t < OPEN ? maxD + 40 : lerp(maxD + 40, DISC, eout(seg(t, OPEN, OPEN + 220)));
+        return { s, rot: SPIN * 160 * pe * pe, mR, blur: 7 * p, br: 1 + 0.5 * pe, vis: t < BG1 };
+      };
+      const Q = (t) => (maxD + 30) * eout(seg(t, EXIT0 - 50, END - 150));   // 新底色的圓
+      const fringe = (t) => t < OPEN ? 0 : t < BG1 ? 5 * seg(t, OPEN, BG1) : 5 * (1 - seg(t, EXIT0, END));
+      const FLY = (t) => t < OPEN ? 0 : t < TRAV0 ? seg(t, OPEN, TRAV0) : t < TRAV1 ? 1 : 1 - seg(t, TRAV1, END);
+
+      /* ---- 圖層：通道（下）與光效（上） ---- */
       const DPR = Math.min(1.5, devicePixelRatio || 1);
+      const bg = document.createElement('div'); bg.className = 'wm-bg'; bg.setAttribute('aria-hidden', 'true');
+      const fg = document.createElement('div'); fg.className = 'wm-fg'; fg.setAttribute('aria-hidden', 'true');
+      const fc = document.createElement('canvas'); fc.width = Math.round(W * DPR); fc.height = Math.round(H * DPR); fg.append(fc);
+      const g2 = fc.getContext('2d');
       let G = null; try { G = wormGlPrep(); } catch (e) { G = null; }
-      if (G) { G.cv.width = Math.round(W * DPR); G.cv.height = Math.round(H * DPR); fx.append(G.cv); }
-      const paint = (t) => {
+      if (G) { G.cv.width = Math.round(W * DPR); G.cv.height = Math.round(H * DPR); bg.append(G.cv); }
+      else bg.style.background = dark ? '#05060f' : '#171008';
+      const streaks = Array.from({ length: 90 }, () => ({ a: rnd() * Math.PI * 2, o: rnd(), w: 0.6 + rnd() * 1.6, sp: 0.6 + rnd() * 0.8 }));
+      const paintBg = (t) => {
         if (!G) return;
         const { gl, U } = G;
-        gl.viewport(0, 0, G.cv.width, G.cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.uniform2f(U.R, G.cv.width, G.cv.height); gl.uniform1f(U.T, t); gl.uniform1f(U.MODE, dark ? 0 : 1);
-        gl.uniform1f(U.P, P(t) * DPR); gl.uniform1f(U.Q, Q(t) * DPR); gl.uniform1f(U.FLY, FLY(t)); gl.uniform1f(U.QA, QA(t));
+        gl.viewport(0, 0, G.cv.width, G.cv.height);
+        gl.uniform2f(U.R, G.cv.width, G.cv.height); gl.uniform1f(U.T, t); gl.uniform1f(U.MODE, dark ? 0 : 1); gl.uniform1f(U.FLY, FLY(t));
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
-      /* ---- 一格畫面：快照用 CSS 變數（縮放、旋轉、模糊、出口遮罩），通道用 WebGL ---- */
+      const ring = (R, a, widths) => { for (const [w, k] of widths) { g2.lineWidth = w; g2.strokeStyle = rgba(rc, k * a); g2.beginPath(); g2.arc(C[0], C[1], R, 0, Math.PI * 2); g2.stroke(); } };
+      const paintFg = (t, ro) => {
+        g2.setTransform(DPR, 0, 0, DPR, 0, 0); g2.clearRect(0, 0, W, H); g2.globalCompositeOperation = 'lighter'; g2.lineCap = 'round';
+        // 入口光環：開門時張開，吸入時貼著底色圓盤邊緣縮進去，之後留一圈小入口給物件鑽
+        const P = t < OPEN ? M * 0.12 * io(seg(t, 0, OPEN)) : ro.vis ? Math.max(M * 0.05, ro.mR * ro.s) : M * 0.05;
+        const pa = t < OPEN ? seg(t, 0, OPEN) : 1 - seg(t, TRAV0 + 100, TRAV0 + 300);
+        if (pa > 0) ring(P, pa, [[16, 0.12], [7, 0.35], [2.5, 0.95]]);
+        // 速度線：吸入時往中心流、穿越時往外飛
+        const fly = FLY(t), inward = t < TRAV0;
+        if (fly > 0) for (const q of streaks) {
+          const u = (q.o + t * 0.0012 * q.sp * (inward ? 1 : 2.4)) % 1, d = inward ? 1 - u : u;
+          const r1 = M * 0.05 + d * maxD, r0 = r1 - (inward ? -1 : 1) * (30 + 120 * fly * d), a = Math.sin(Math.PI * u) * 0.55 * fly;
+          g2.lineWidth = q.w; g2.strokeStyle = rgba(cc, a);
+          g2.beginPath(); g2.moveTo(C[0] + Math.cos(q.a) * r0, C[1] + Math.sin(q.a) * r0); g2.lineTo(C[0] + Math.cos(q.a) * r1, C[1] + Math.sin(q.a) * r1); g2.stroke();
+        }
+        // 出口光環：貼著新底色的圓往外閃過
+        const ex = seg(t, EXIT0, END);
+        if (ex > 0 && ex < 1) ring(Math.max(M * 0.05, Q(t)), Math.pow(1 - ex, 1.2), [[22, 0.1], [8, 0.3], [2.5, 0.8]]);
+      };
+      const set = (k, v) => de.style.setProperty(k, v);
       const frame = (t) => {
-        const a = ein(seg(t, IN0, IN1));   // 舊畫面：衝進入口
-        de.style.setProperty('--wm-os', (1 + 0.7 * a).toFixed(4));
-        de.style.setProperty('--wm-or', (SPIN * 14 * a).toFixed(2) + 'deg');
-        de.style.setProperty('--wm-ob', (8 * a).toFixed(2) + 'px');
-        const b = eout(seg(t, OUT0, OUT1)), ns = Math.max(0.45 + 0.55 * b, Math.min(1, Q(t) / (M / 2)));   // 新畫面：從出口衝出；至少撐滿出口的圓，不露出畫面的直角邊
-        de.style.setProperty('--wm-ns', ns.toFixed(4));
-        de.style.setProperty('--wm-nr', (t < OUT0 ? 0 : Q(t) / ns).toFixed(1) + 'px');
-        de.style.setProperty('--wm-nb', (4 * (1 - b) * (t < OUT0 ? 0 : 1)).toFixed(2) + 'px');
-        paint(t);
+        const o = rootOld(t);
+        set('--wm-os', o.s.toFixed(4)); set('--wm-or', o.rot.toFixed(2) + 'deg'); set('--wm-om', (o.vis ? o.mR : 0).toFixed(1) + 'px');
+        set('--wm-ob', o.blur.toFixed(2) + 'px'); set('--wm-obr', o.br.toFixed(3));
+        const q = Q(t), ns = lerp(1.08, 1, eout(seg(t, EXIT0, END)));
+        set('--wm-ns', ns.toFixed(4)); set('--wm-nr', '0deg'); set('--wm-nx', '0px'); set('--wm-ny', '0px'); set('--wm-nb', '0px'); set('--wm-nbr', '1');
+        set('--wm-nm', q <= 0 ? 'linear-gradient(transparent, transparent)' : `radial-gradient(circle at 50% 50%, #000 ${Math.max(0, q / ns - 24).toFixed(1)}px, transparent ${(q / ns).toFixed(1)}px)`);
+        set('--wm-ca', fringe(t).toFixed(2) + 'px');
+        paintBg(t); paintFg(t, o);
       };
       window.__wormFrame = frame;   // 逐格檢查用：__wormFrame(t)
 
       de.classList.add('vt-worm');
       frame(0);
-      const vt = document.startViewTransition(() => { apply(); if (!done) document.body.append(fx); });   // 連點時這段已被跳過並收尾：不再加特效層
+      const vt = document.startViewTransition(() => { apply(); if (!done) document.body.append(bg, fg); });   // 連點時這段已被跳過並收尾：不再加特效層
       let raf = 0, done = false, animStart = 0;
+      const VARS = ['--wm-os', '--wm-or', '--wm-om', '--wm-ob', '--wm-obr', '--wm-ns', '--wm-nr', '--wm-nx', '--wm-ny', '--wm-nb', '--wm-nbr', '--wm-nm', '--wm-ca'];
       const finish = () => {
-        if (done) return; done = true; cancelAnimationFrame(raf); fx.remove(); de.classList.remove('vt-worm'); delete window.__wormFrame;
-        for (const k of ['--wm-os', '--wm-or', '--wm-ob', '--wm-ns', '--wm-nr', '--wm-nb']) de.style.removeProperty(k);
+        if (done) return; done = true; cancelAnimationFrame(raf); bg.remove(); fg.remove(); de.classList.remove('vt-worm'); delete window.__wormFrame;
+        for (const k of VARS) de.style.removeProperty(k);
+        for (const o of objs) { o.el.style.viewTransitionName = ''; o.el.style.viewTransitionClass = ''; }
         if (G && !G.gl.isContextLost()) { G.gl.clearColor(0, 0, 0, 0); G.gl.clear(G.gl.COLOR_BUFFER_BIT); }   // 共用畫布：清空，下次轉場重用
         if (shSkip === skipWorm) shSkip = null; shBusy = false;
       };
       const skipWorm = () => { try { vt.skipTransition(); } catch (e) {} finish(); return vt.updateCallbackDone; };
       shSkip = skipWorm;
       vt.ready.then(() => {
-        // 撐住轉場到 END（快照本身沒有 CSS 動畫）
-        de.animate([{ opacity: 1 }, { opacity: 1 }], { pseudoElement: '::view-transition-group(root)', duration: END * K });
+        const opt = { duration: END * K, fill: 'both', easing: 'linear' }, STEP = 30;
+        const sample = (fn) => { const kf = []; for (let t = 0; t <= END; t += STEP) kf.push({ offset: t / END, ...fn(t) }); if (kf[kf.length - 1].offset < 1) kf.push({ offset: 1, ...fn(END) }); return kf; };
+        de.animate([{ opacity: 1 }, { opacity: 1 }], { ...opt, pseudoElement: '::view-transition-group(root)' });   // 撐住轉場到 END
+        for (const o of objs) {
+          de.animate(sample((t) => pullAt(o, t)), { ...opt, pseudoElement: `::view-transition-old(${o.name})` });
+          de.animate(sample((t) => newAt(o, t)), { ...opt, pseudoElement: `::view-transition-new(${o.name})` });
+        }
         const t0 = animStart = performance.now();
         const tick = (now) => { const t = (now - t0) / K; if (t >= END) { frame(END); return; } frame(t); raf = requestAnimationFrame(tick); };
         raf = requestAnimationFrame(tick);

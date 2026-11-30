@@ -387,16 +387,16 @@ svg.ic .icx-alt path { stroke: none; }   /* 專屬造形是實心圖形，不描
 :root[data-ui="flat"] svg.icx:not([data-ic] *).icx-a-flat > :not(defs, .icx-alt-flat), [data-ic="flat"] svg.icx.icx-a-flat > :not(defs, .icx-alt-flat) { display: none; }
 :root[data-ui="flat"] svg.icx:not([data-ic] *).icx-a-flat > .icx-alt-flat, [data-ic="flat"] svg.icx.icx-a-flat > .icx-alt-flat { display: inline; }
 /* 玻璃（iOS 26 Liquid Glass）：輪廓維持實色、玻璃本體由上往下變淡、左上鏡面亮邊壓在輪廓上；細節實色。浮起的偏移與投影只在 24px 以上的大預覽 */
-:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-gl, [data-ic="glass"] svg.icx .icx-gl { display: inline; fill: currentColor; fill-opacity: var(--icg-a, .26); stroke: none; mask: url(#ic-gm); }
-:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-b, [data-ic="glass"] svg.icx .icx-b { stroke-width: 1.75; }
+:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-gl, [data-ic="glass"] svg.icx .icx-gl { display: inline; fill: currentColor; fill-opacity: var(--icg-a, .4); stroke: none; mask: url(#ic-gm); }
+:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-b, [data-ic="glass"] svg.icx .icx-b { stroke-width: 2; }
 :root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-rim, [data-ic="glass"] svg.icx .icx-rim { display: inline; fill: none; stroke: url(#ic-rim); stroke-width: .9; stroke-opacity: .8; }
 :root[data-ui="glass"] svg.icx:not([data-ic] *):not(.icx-c) .icx-o, [data-ic="glass"] svg.icx:not(.icx-c) .icx-o { stroke-width: 2.2; }
 :root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-hl, [data-ic="glass"] svg.icx .icx-hl { display: inline; fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: .7; }
 :root[data-ui="glass"] svg.icx:not([data-ic] *), [data-ic="glass"] svg.icx { filter: drop-shadow(0 .5px .8px rgb(0 0 0 / .14)); }
 #icons .icp-big svg.icx .icx-d { translate: -.3px -.4px; filter: drop-shadow(0 .6px .5px rgb(0 0 0 / .28)); }
 :root[data-ui]:not([data-ui="glass"]) #icons .icp-big svg.icx:not([data-ic] *) .icx-d { translate: none; filter: none; }
-:root[data-theme="dark"] { --icg-a: .34; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --icg-a: .34; } }
+:root[data-theme="dark"] { --icg-a: .48; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --icg-a: .48; } }
 /* 新擬態：粗圓線條；浮雕改成「不模糊的細亮邊＋柔和暗影」，彩色底上也不起霧 */
 :root[data-ui="neu"] svg.icx:not([data-ic] *) .icx-o, [data-ic="neu"] svg.icx .icx-o { stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 :root[data-ui="neu"] svg.icx:not([data-ic] *) rect.icx-o, [data-ic="neu"] svg.icx rect.icx-o { rx: 3.5px; }
@@ -409,9 +409,11 @@ svg.ic .icx-alt path { stroke: none; }   /* 專屬造形是實心圖形，不描
 :root[data-ui="swiss"] svg.icx:not([data-ic] *) rect.icx-o, [data-ic="swiss"] svg.icx rect.icx-o { rx: 0; ry: 0; }
 /* Y2K：本體填鉻金屬，細節位置鏤空（周圍透出底色），細節再畫在洞裡——淺底、深底、主色底都看得清楚 */
 :root[data-ui="y2k"] svg.icx:not([data-ic] *) .icx-sol, [data-ic="y2k"] svg.icx .icx-sol { display: inline; fill: url(#ic-chrome); stroke: none; }
+:root[data-theme="dark"] :is([data-ui="y2k"] svg.icx:not([data-ic] *), [data-ic="y2k"] svg.icx) .icx-sol { fill: url(#ic-chrome-d); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is([data-ui="y2k"] svg.icx:not([data-ic] *), [data-ic="y2k"] svg.icx) .icx-sol { fill: url(#ic-chrome-d); } }
 :root[data-ui="y2k"] svg.icx:not([data-ic] *) .icx-ko, [data-ic="y2k"] svg.icx .icx-ko { stroke-width: 3.6; }
 :root[data-ui="y2k"] svg.icx:not([data-ic] *) .icx-kc, [data-ic="y2k"] svg.icx .icx-kc { stroke-width: 3.4; }
-:root[data-ui="y2k"] svg.icx:not([data-ic] *) .icx-b, [data-ic="y2k"] svg.icx .icx-b { stroke-width: 1.6; }
+:root[data-ui="y2k"] svg.icx:not([data-ic] *) .icx-b, [data-ic="y2k"] svg.icx .icx-b { stroke-width: 1.9; }
 :root[data-ui="y2k"] svg.icx:not([data-ic] *) .icx-d, [data-ic="y2k"] svg.icx .icx-d { stroke-width: 2; }
 :root[data-ui="y2k"] svg.icx:not([data-ic] *):not(.icx-c) .icx-o, [data-ic="y2k"] svg.icx:not(.icx-c) .icx-o { stroke-width: 2.2; }
 :root[data-ui="y2k"] svg.icx:not([data-ic] *), [data-ic="y2k"] svg.icx { filter: drop-shadow(0 1px 1px rgb(0 0 0 / .22)); }
@@ -3286,7 +3288,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     svg.querySelectorAll(':scope > g[mask]').forEach((g) => g.setAttribute('mask', `url(#${id}${g.getAttribute('mask').slice(-2, -1)})`));
   }
   const icScan = (root) => { if (root.nodeType !== 1) return; if (root.matches?.(IC_SEL)) icDerive(root); else root.querySelectorAll?.(IC_SEL).forEach(icDerive); };
-  document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="ic-gmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/></linearGradient><mask id="ic-gm" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#ic-gmg)"/></mask><linearGradient id="ic-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="ic-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#d3d9e1"/><stop offset=".55" stop-color="#97a1ae"/><stop offset="1" stop-color="#eef1f5"/></linearGradient></defs></svg>');
+  document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="ic-gmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient><mask id="ic-gm" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#ic-gmg)"/></mask><linearGradient id="ic-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="ic-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset=".4" stop-color="#b4bcc8"/><stop offset=".52" stop-color="#5f6a7a"/><stop offset="1" stop-color="#c9d0da"/></linearGradient><linearGradient id="ic-chrome-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#d3d9e1"/><stop offset=".55" stop-color="#8f99a7"/><stop offset="1" stop-color="#f1f3f7"/></linearGradient></defs></svg>');
   icScan(document.body);
   new MutationObserver((list) => { for (const r of list) for (const n of r.addedNodes) icScan(n); }).observe(document.body, { childList: true, subtree: true });
   // 圖示庫（標準造形）：元件卡、規格頁用；[名稱, 中文, 內容]
@@ -9891,7 +9893,7 @@ ${aiComponents(id)}`;
     function icpOpen(k, from) {
       const it = ICON_LIB.find((x) => x[0] === k); if (!it) return;
       icpSel = k; icpFrom = from || icpFrom;
-      const [, n, d] = it, cat = ICON_CATS.find((x) => x[0] === ICON_META[k]?.[0])?.[1] || '', used = icpUsedIn(k), p = $('.icp-p', icp);
+      const [, n, d] = it, cat = ICON_CATS.find((x) => x[0] === ICON_META[k]?.[0])?.[1] || '', p = $('.icp-p', icp);
       p.id = 'icp-p';
       p.innerHTML = `<div class="icp-big" style="--icp-sw:${icpSw}">${icSvg(d)}<span class="icp-real" title="實際大小">${icSvg(d)}</span></div>
         <div class="icp-pr">
@@ -9901,7 +9903,6 @@ ${aiComponents(id)}`;
           <div class="icp-out"><label class="icp-sel"><select id="icp-fmt" aria-label="格式">${ICP_FMT.map(([v, t]) => `<option value="${v}"${v === icpFmt ? ' selected' : ''}>${t}</option>`).join('')}</select>${icSvg('<path d="M6 9l6 6 6-6"/>')}</label><button type="button" class="icp-btn" data-out="copy">${icSvg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>')}<span>複製</span></button><button type="button" class="icp-btn pri" data-out="dl">${icSvg('<path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 19h14"/>')}<span>下載</span></button></div>
           <h3>標籤</h3><div class="icp-tags">${[cat, ...(ICON_META[k]?.[1] || '').split(/\s+/).filter(Boolean)].filter((x, j, a) => x && a.indexOf(x) === j).map((t) => `<button type="button" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>
           <h3>相關圖示</h3><div class="icp-rel">${ICON_LIB.filter((x) => x[0] !== k && ICON_META[x[0]]?.[0] === ICON_META[k]?.[0]).slice(0, 10).map(([k2, n2, d2]) => `<button type="button" data-rel="${k2}" aria-label="${n2}（${k2}）" title="${k2}">${icSvg(d2)}</button>`).join('')}</div>
-          <h3>用在哪些元件</h3><div class="icp-used">${used.length ? used.map((id) => `<button type="button" data-go="${id}">${esc(TITLE[id])}</button>`).join('') : '<p>目前沒有元件使用這個圖示</p>'}</div>
         </div>`;
       icpPaintOut();
       const wasOpen = !p.hidden; p.hidden = false; $('.icp-bd', icp).hidden = false; document.documentElement.classList.add('icp-modal');

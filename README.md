@@ -144,6 +144,11 @@ cd tools && node compare.mjs react   # 逐像素比對（react｜vue｜angular�
 cd tools && node form-check.mjs react     # 表單整合（react｜vue｜angular）：綁定、改值、寫入、停用、碰過、重設、送出
 ```
 
+### 更新紀錄
+
+- **改到元件**（樣式、狀態、動態、標記、aria）：一律 `npm run changeset` 加一筆。各套件的 `CHANGELOG.md` 就是案管中心網站要同步的清單，以 `packages/styles/CHANGELOG.md` 為主
+- **只改展示**（轉場、天氣卡、卡片滑過、外觀面板、詳細頁、搜尋）：不加 changeset，寫在 commit 訊息即可
+
 ## 檔案
 
 | 路徑 | 說明 |

@@ -621,7 +621,7 @@ button.wx-site:hover { background: var(--hover); }
 .wx-win { --bz: var(--card); --hl: rgb(255 255 255 / .5);   /* 外框＝卡片底色，只靠明暗做出內凹 */ position: relative; width: 216px; aspect-ratio: 21 / 23;   /* 接近方形（參考新幹線車窗） */ --wxr: calc(var(--r-2xl) * 1.3); border-radius: var(--wxr);   /* 圓角跟著外觀設定 */ background: linear-gradient(180deg, color-mix(in srgb, #000 11%, var(--bz)) 0%, var(--bz) 45%, color-mix(in srgb, #fff 45%, var(--bz)) 100%); box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 1.5px 0 1px var(--hl), 0 1px 0 var(--hl); }   /* 外框線：外緣一圈＋內側亮線 */   /* 內凹弧面：由外往中間連續變深，上半背光、下半受光，沒有分段的斜面 */
 :root[data-theme="dark"] .wx-win { --hl: rgb(255 255 255 / .14); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wx-win { --hl: rgb(255 255 255 / .14); } }
-.wx-glass { position: absolute; inset: 7px 6px 6px; border-radius: max(2px, calc(var(--wxr) - 6px));   /* 外框邊：上 7px、左右下 6px */ overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 2.5px var(--hl);   /* 玻璃外圍框線：深線＋一圈亮邊 */ background: linear-gradient(180deg, #7fb2ec, #cfe3f6 62%, #8fa88c 63%, #6f8a6e); }
+.wx-glass { position: absolute; inset: 8px; border-radius: max(2px, calc(var(--wxr) - 8px));   /* 外框邊：四邊 8px */ overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 2.5px var(--hl);   /* 玻璃外圍框線：深線＋一圈亮邊 */ background: linear-gradient(180deg, #7fb2ec, #cfe3f6 62%, #8fa88c 63%, #6f8a6e); }
 .wx-glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .wx-glass::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 1px rgb(0 0 0 / .18), inset 0 0 0 2.5px rgb(38 36 34 / .78);   /* 只留密封條，不加陰影 */ }   /* 最深處：密封條＋上緣深陰影 */
 /* 百褶窗簾：從收納槽拉下（transform），底邊一個拉把 */

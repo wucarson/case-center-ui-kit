@@ -17,11 +17,147 @@
 - 淺色／深色主題、多國語言切換
 - 自訂面板（基本／進階／顯示）：調整風格、字型、主色、圓角、動畫，並匯出 `case-center.css`
 
+## 元件套件（Facet）
+
+展示牆的元件打包成 6 個 npm 套件，統稱 **Facet**，React、Vue、Angular 專案直接安裝使用。外觀以展示牆為準，用逐像素比對驗證一致。
+
+| 套件 | 內容 |
+| --- | --- |
+| `@wucarson/facet-styles` | 元件樣式（含預設 token），三個框架都要引入 |
+| `@wucarson/facet-tokens` | 設計 token：TS 物件與 CSS 變數（圖表、行內樣式用） |
+| `@wucarson/facet-core` | 共用邏輯（class、aria、鍵盤規則、圖示），不依賴框架；框架套件會自動帶入 |
+| `@wucarson/facet-react` | React 18 以上 |
+| `@wucarson/facet-vue` | Vue 3.3 以上 |
+| `@wucarson/facet-angular` | Angular 22（standalone 元件，屬性選擇器 `<button ccButton>`） |
+
+### 環境需求
+
+| 項目 | 版本 |
+| --- | --- |
+| Node.js | 22 以上（CI 以 22 驗證） |
+| React | 18 以上（含 react-dom） |
+| Vue | 3.3 以上 |
+| Angular | 22（core、common、forms、platform-browser） |
+
+### 安裝
+
+套件發佈在 GitHub Packages，下載要用 GitHub token（套件公開，任何 GitHub 帳號都能自己產生，不用跟維護者申請）。
+
+1. **產生 token**：GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token，只勾 `read:packages`。
+2. **設環境變數** `GITHUB_TOKEN`（設完重開終端機）：
+   ```sh
+   setx GITHUB_TOKEN "ghp_你的token"                         # Windows
+   echo 'export GITHUB_TOKEN=ghp_你的token' >> ~/.zshrc      # macOS
+   ```
+3. **加 `.npmrc`**：把本 repo 的 [`.npmrc.example`](.npmrc.example) 複製到專案根目錄，改名 `.npmrc`。
+4. **安裝**：
+   ```sh
+   npm i @wucarson/facet-react     # Vue、Angular 換成 facet-vue、facet-angular；樣式（facet-styles）會一起裝
+   ```
+
+CI 也一樣：`actions/setup-node` 設 `registry-url: https://npm.pkg.github.com`、`scope: '@wucarson'`，並把 `NODE_AUTH_TOKEN` 設為有 `read:packages` 的 token。
+
+#### 安裝常見錯誤
+
+| 訊息 | 原因 | 處理 |
+| --- | --- | --- |
+| `401 Unauthorized` | 沒帶到 token，或 token 過期 | 確認 `GITHUB_TOKEN` 有值（Windows：`echo %GITHUB_TOKEN%`；macOS：`echo $GITHUB_TOKEN`）；過期就重新產生 |
+| `403 Forbidden` | token 沒勾 `read:packages` | 重新產生 token，勾 `read:packages` |
+| `404 Not Found`（網址是 registry.npmjs.org） | 沒讀到 `.npmrc`，跑去公開 npm 找 | `.npmrc` 要放專案根目錄（和 `package.json` 同層），檔名不能有 `.example` |
+| `ERESOLVE`（peer dependency） | 框架版本不符 | 對照上方「環境需求」，Angular 必須是 22 |
+| 元件沒有樣式 | 沒引入 CSS | 見下方「使用」的 CSS 引入 |
+
+### 使用
+
+```ts
+// React
+import '@wucarson/facet-styles/components.css';
+import { Button, DataTable } from '@wucarson/facet-react';
+
+// Vue
+import '@wucarson/facet-styles/components.css';
+import { Button, DataTable } from '@wucarson/facet-vue';
+```
+
+```css
+/* Angular：styles.css */
+@import '@wucarson/facet-styles';
+```
+
+```ts
+// Angular：元件裡
+import { Button, DataTable } from '@wucarson/facet-angular';
+@Component({ imports: [Button, DataTable], template: `<button ccButton variant="outline">取消</button>` })
+```
+
+### 表單
+
+會產生值的元件（文字欄位、下拉、多選、日期、期間、時間、勾選、單選、開關、分段切換、標籤搜尋）直接接框架的表單。值的型別寫在各元件的契約（`contracts/*.json` 的 `form`）：開／關用 `checked`，其餘用 `value`。
+
+```html
+<!-- Angular：formControlName、formControl、ngModel 都可以 -->
+<form [formGroup]="form">
+  <div ccFormField label="工單名稱"><input ccFieldControl formControlName="title" /></div>
+  <div ccFormField label="工作類型"><div ccCombo formControlName="kind" [items]="kinds" label="工作類型"></div></div>
+  <div ccSwitch formControlName="remind" label="到期前提醒"></div>
+</form>
+```
+
+- `disable()`：元件不能操作；欄位外框、勾選、單選、開關顯示停用樣式
+- 驗證不通過且碰過（touched）：欄位外框、下拉自動顯示錯誤樣式；錯誤文字用欄位的 `error` 給
+- 欄位外框裡的控制項有 `Validators.required` 時，自動加必填星號
+- 勾選必填用 `Validators.requiredTrue`
+- 原本的 `[(value)]`、`[(checked)]` 寫法照常可用
+
+```html
+<!-- Vue：標準 v-model；停用用 disabled，碰過用 @blur（例：VeeValidate 的 handleBlur） -->
+<TextField v-model="form.title" label="工單名稱" :error="errors.title" @blur="touch('title')" />
+<Combo v-model="form.kind" :items="kinds" label="工作類型" :disabled="locked" />
+<Switch v-model="form.remind" label="到期前提醒" />
+```
+
+- 原本的 `v-model:value`、`v-model:checked` 照常可用
+
+```tsx
+// React：受控（value＋onChange）或非受控（defaultValue＋name）；name 會輸出隱藏欄位，原生 <form> 送得出去
+<form action="/save">
+  <TextField name="title" label="工單名稱" defaultValue="設備巡檢" />
+  <Combo name="kind" items={kinds} label="工作類型" defaultValue="巡檢" />
+  <Switch name="remind" label="到期前提醒" defaultChecked />
+</form>
+
+// React Hook Form：用 Controller，field 直接展開（value、onChange、onBlur、name、ref 都對得上）
+<Controller name="kind" control={control} render={({ field }) => <Combo {...field} items={kinds} label="工作類型" />} />
+```
+
+- `ref` 指向可聚焦的元素（錯誤時自動聚焦）；`onBlur` 在焦點離開整個元件時呼叫
+
+### 開發
+
+```sh
+npm install                # 根目錄，一次裝好全部（npm workspaces）
+npm run build:packages     # 建置 6 個套件
+npm run build:apps         # 建置三個展示頁（比對工具截圖用）
+npm run pack:check         # 安裝測試：打包後裝進全新專案，檢查載入與 React／Vue／Angular 型別
+cd tools && node export.mjs          # 展示牆改了之後：匯出樣式、token、比對樣本到套件
+cd tools && node compare.mjs react   # 逐像素比對（react｜vue｜angular）
+cd tools && node form-check.mjs react     # 表單整合（react｜vue｜angular）：綁定、改值、寫入、停用、碰過、重設、送出
+```
+
+### 更新紀錄
+
+- **改到元件**（樣式、狀態、動態、標記、aria）：一律 `npm run changeset` 加一筆。各套件的 `CHANGELOG.md` 就是案管中心網站要同步的清單，以 `packages/styles/CHANGELOG.md` 為主
+- **只改展示**（轉場、天氣卡、卡片滑過、外觀面板、詳細頁、搜尋）：不加 changeset，寫在 commit 訊息即可
+
 ## 檔案
 
-| 檔案 | 說明 |
+| 路徑 | 說明 |
 | --- | --- |
 | `index.html` | 展示牆本體，CSS 與 JS 都在檔案內 |
+| `packages/` | 6 個套件的原始碼 |
+| `apps/` | 三個框架的展示頁與共用測試案例（`apps/shared`） |
+| `contracts/` | JSON 契約：每個元件的標籤、class、aria、鍵盤 |
+| `tools/` | 匯出、像素比對、契約檢查、安裝測試 |
 
 ## 備註
 

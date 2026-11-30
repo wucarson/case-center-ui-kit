@@ -2252,16 +2252,21 @@ h1 { --rk: var(--k-display); font-weight: var(--t-display-w); line-height: var(-
 :is(.stat b, .sb-h b, .seg-p b, .pie-m b, .tp-col .v, .num) { --rk: var(--k-numeric); font-weight: var(--t-numeric-w); letter-spacing: var(--t-numeric-ls); font-variant-numeric: tabular-nums; }
 .cz { font-size: 14px; line-height: 22px; font-weight: 400; }
 body.reduce *, body.reduce *::before, body.reduce *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
-/* 深淺色轉場：黑洞／白洞（holeSwap）——被捲走的那一層套 SVG 濾鏡 #bh-lens（漩渦流場、螺旋臂形狀、色差），洞與疊加效果在 .bh-fx（自己的 view-transition-name，疊在最上面） */
-.vt-hole::view-transition-old(root), .vt-hole::view-transition-new(root), ::view-transition-group(bhole), ::view-transition-old(bhole), ::view-transition-new(bhole) { animation: none; mix-blend-mode: normal; }
-.vt-hole-in::view-transition-old(root), .vt-hole-out::view-transition-new(root) { z-index: 2; filter: url(#bh-lens); transform-origin: 50% 50%; }   /* 被捲進洞（黑洞）／從洞裡湧出（白洞）的那一層 */
-.vt-hole-out::view-transition-old(root) { z-index: 1; }
-::view-transition-group(bhole) { z-index: 3; }
-.vt-hole::view-transition-group(root) { transform-origin: 50% 50%; }
-.bh-svg { position: absolute; width: 0; height: 0; overflow: hidden; }
-.vt-hole * { transition: none !important; }   /* 新畫面直接是新配色，不跑元件自己的顏色過渡 */
-.bh-fx { position: fixed; inset: 0; z-index: 200; pointer-events: none; overflow: hidden; view-transition-name: bhole; }
-.bh-fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* 深淺色轉場：蟲洞（wormSwap）——頁面本身被吸進入口、切成環帶在通道裡迎面飛來。圖層：通道 .wm-bg（下）→ 新舊快照 → 光環與速度線 .wm-fg（上）。
+   快照只用縮放、旋轉、位移、遮罩、blur()／brightness()；紅藍殘影加在 group 的 drop-shadow（Chrome 158 起快照不套 SVG 濾鏡） */
+.vt-worm::view-transition-old(root), .vt-worm::view-transition-new(root), ::view-transition-group(wormbg), ::view-transition-old(wormbg), ::view-transition-new(wormbg), ::view-transition-group(wormfg), ::view-transition-old(wormfg), ::view-transition-new(wormfg) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(wormbg) { z-index: 0; }
+.vt-worm::view-transition-group(root) { z-index: 1; filter: drop-shadow(var(--wm-ca, 0px) 0 0 rgb(255 40 130 / .55)) drop-shadow(calc(var(--wm-ca, 0px) * -1) 0 0 rgb(40 190 255 / .55)); }
+::view-transition-group(wormfg) { z-index: 3; }
+.vt-worm::view-transition-group(*.wmo) { z-index: 2; animation: none; }   /* 拆開的物件（卡片、標題列、分類列）：疊在底色上、光效下 */
+.vt-worm::view-transition-old(*.wmo), .vt-worm::view-transition-new(*.wmo) { animation: none; mix-blend-mode: normal; }
+.vt-worm::view-transition-old(root) { z-index: 1; transform-origin: 50% 50%; transform: scale(var(--wm-os, 1)) rotate(var(--wm-or, 0deg)); filter: blur(var(--wm-ob, 0px)) brightness(var(--wm-obr, 1)); -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(var(--wm-om, 4000px) - 28px), transparent var(--wm-om, 4000px)); mask: radial-gradient(circle at 50% 50%, #000 calc(var(--wm-om, 4000px) - 28px), transparent var(--wm-om, 4000px)); }
+.vt-worm::view-transition-new(root) { z-index: 2; transform-origin: 50% 50%; transform: translate(var(--wm-nx, 0px), var(--wm-ny, 0px)) scale(var(--wm-ns, 1)) rotate(var(--wm-nr, 0deg)); filter: blur(var(--wm-nb, 0px)) brightness(var(--wm-nbr, 1)); -webkit-mask: var(--wm-nm, none); mask: var(--wm-nm, none); }
+.vt-worm * { transition: none !important; }   /* 新畫面直接是新配色，不跑元件自己的顏色過渡 */
+.wm-bg, .wm-fg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.wm-bg { z-index: 199; view-transition-name: wormbg; }
+.wm-fg { z-index: 200; view-transition-name: wormfg; }
+.wm-bg canvas, .wm-fg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* 深淺色轉場：極光（auroraSwap）——舊畫面套由上往下推進的柔邊遮罩（--ay），極光光幕畫在 .aurora-fx（自己的 view-transition-name，疊在最上面） */
 @property --ay { syntax: '<length>'; inherits: false; initial-value: -60px; }
 .vt-aurora::view-transition-old(root), .vt-aurora::view-transition-new(root), ::view-transition-group(aurora), ::view-transition-old(aurora), ::view-transition-new(aurora) { animation: none; mix-blend-mode: normal; }
@@ -4133,276 +4138,202 @@ void main(){
     if ('requestIdleCallback' in window && document.startViewTransition
         && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       requestIdleCallback(() => { try { prepareWandArt(); getWandGl(); } catch { /* 按下切換時可直接換色 */ } });
-      const warmHole = () => requestIdleCallback(() => { try { holeMapsFor(innerWidth, innerHeight, true); holeMapsFor(innerWidth, innerHeight, false); holeGlPrep(Math.min(1.5, devicePixelRatio || 1)); auroraGlPrep(); } catch { /* 點擊時再算 */ } });
+      const warmHole = () => requestIdleCallback(() => { try { wormGlPrep(); auroraGlPrep(); } catch { /* 點擊時再算 */ } });
       warmHole(); addEventListener('resize', () => { clearTimeout(warmHole.t); warmHole.t = setTimeout(warmHole, 600); });   // 墨水圖與 WebGL 程式都先準備好，點擊時不卡
     }
-    /* 深淺色轉場（黑洞／白洞，兩個方向都約 1.45 秒）：黑洞的外觀不變，畫面像海水漩渦一樣被捲進洞裡（白洞反過來湧出）
-       · 做法：View Transitions 拍下舊畫面；被捲走的那一層（黑洞＝舊畫面、白洞＝新畫面）套 SVG 濾鏡 #bh-lens：
-         ① 漩渦流場：切線位移、越靠中心轉越快（差速），強度隨時間累加＝內圈一直比外圈多轉，畫面被拉成繞洞的流線
-         ② 螺旋揭開：一片 5 瓣的柔邊圓（形狀貼圖）跟著同一個流場扭成螺旋臂，舊畫面只留在臂裡，新配色從臂與臂的縫隙露出；
-            臂的外緣描一道光子環色的亮邊（發光的前緣）
-         ③ 鏡頭：徑向模糊、色差隨下落速度增強
-       · 黑洞（切到深色）：中央小黑洞（彎曲的深空、閃爍的光子環）；螺旋臂越收越緊、加速捲進洞裡；收完時衝擊光環＋平移震動
-       · 白洞（切到淺色）：中央白色光核；新畫面沿螺旋臂從洞裡湧出、漩渦解開攤平；爆開時衝擊光環＋震動
-       · WebGL 疊加：沿螺旋流進洞裡（白洞往外）的白色泡沫流線、光塵、光暈、暗角、膠片顆粒；每一格只由時間 t 決定
-       · 不支援 View Transitions 或減少動態時直接切換 */
-    /* 黑洞貼圖：依畫面尺寸與方向（黑洞／白洞）計算一次並快取；網頁閒置時先算好目前尺寸的兩個方向，點擊切換時不卡 */
-    const holeMaps = new Map();
-    function holeMapsFor(W, H, dark) {
-      const key = W + 'x' + H + (dark ? 'd' : 'l');
-      if (holeMaps.has(key)) return holeMaps.get(key);
-      const SPIN = dark ? 1 : -1, LOBE = 0.7, cl = (x) => Math.max(0, Math.min(1, x));
-      const mapURL = (fn) => {
-        const mw = 384, mh = Math.max(128, Math.round(mw * H / W)), cv = document.createElement('canvas'); cv.width = mw; cv.height = mh;
-        const g = cv.getContext('2d'), im = g.createImageData(mw, mh), R = Math.hypot(mw, mh) / 2;
-        for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) {
-          const vx = (x - mw / 2) / R, vy = (y - mh / 2) / R, ed = Math.min(1, Math.min(x, mw - 1 - x, y, mh - 1 - y) / (mw * 0.12)), [dx0, dy0] = fn(vx, vy, Math.hypot(vx, vy)), dx = dx0 * ed, dy = dy0 * ed, i = (y * mw + x) * 4;   // ed：離螢幕邊緣越近扭曲越小
-          im.data[i] = 128 + Math.max(-1, Math.min(1, dx)) * 127; im.data[i + 1] = 128 + Math.max(-1, Math.min(1, dy)) * 127; im.data[i + 2] = 128; im.data[i + 3] = 255;
-        }
-        g.putImageData(im, 0, 0); return cv.toDataURL();
-      };
-      // 漩渦：切線方向、內圈轉得比外圈快（像水往排水口），再帶一點往中心的流（取樣往外＝內容往內走）
-      const m1 = mapURL((vx, vy, r) => { const w = 1 / (1 + Math.pow(r / 0.2, 2)) * Math.min(1, r * 6); return [vx * w * 0.5 - vy * w * 2.6 * SPIN, vy * w * 0.5 + vx * w * 2.6 * SPIN]; });
-      const m2 = mapURL((vx, vy, r) => [vx * Math.min(1, r * 1.4), vy * Math.min(1, r * 1.4)]);
-      const armURL = (() => {
-        const n = 256, cv = document.createElement('canvas'); cv.width = cv.height = n;
-        const g = cv.getContext('2d'), im = g.createImageData(n, n);
-        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-          const vx = (x - n / 2) / (n / 2), vy = (y - n / 2) / (n / 2), r = Math.hypot(vx, vy), a = Math.atan2(vy, vx);
-          const edge = LOBE + (1 - LOBE) * Math.pow(0.5 + 0.5 * Math.cos(5 * (a + SPIN * 2.6 * Math.log(Math.max(r, 0.05)))), 0.7), i = (y * n + x) * 4;   // 5 條對數螺旋臂：臂尖在半徑 100%、臂間在 70%，越往內彎得越多
-          im.data[i] = im.data[i + 1] = im.data[i + 2] = 255; im.data[i + 3] = Math.round(255 * cl((edge - r) / 0.14));   // 臂緣羽化（越寬越柔）
-        }
-        g.putImageData(im, 0, 0); return cv.toDataURL();
-      })();
-      const o = { m1, m2, armURL };
-      if (holeMaps.size > 6) holeMaps.clear();   // 視窗尺寸變很多次時不無限累積
-      holeMaps.set(key, o);
-      return o;
-    }
-    /* 黑洞的 WebGL：畫布、context、著色器程式只建立一次，之後每次轉場重用（閒置時先編譯好）；
-       每次新建 context 會讓點擊卡 20–150ms，連續切換還會累積到瀏覽器的 context 上限 */
-    function holeFS(D) {
-      return `precision highp float;
-uniform vec2 R;uniform float RS,CR,T,MODE,SHOCK,SHOCKA,LI,SP,SPIN;
-float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float stars(vec2 q){vec2 g=floor(q),f=fract(q);float h=h1(g);vec2 c=vec2(h1(g+1.3),h1(g+2.7));return smoothstep(.09,0.,length(f-c))*step(.8,h)*(.6+.4*sin(T*.004*(1.+h*5.)+h*40.));}
+    /* 深淺色轉場（蟲洞，約 1.95 秒）：畫面上的物件一塊塊被吸進入口、在通道裡迎面擦身而過，再從出口飛回原位
+       ① 開門（0–0.3 秒）：中央張開發光的環形入口
+       ② 吸入（0.3–1.1 秒）：頁面底色先被裁成圓盤縮進入口；卡片、標題列、分類列依離中心遠近錯開，
+          各自沿螺旋軌跡被吸進去（邊轉、邊往入口傾斜、邊縮小、變模糊），後面露出通道
+       ③ 穿越（0.95–1.6 秒）：新配色的物件從通道深處一塊塊迎面飛來，帶透視傾斜放大，從鏡頭兩側擦身飛出畫面
+       ④ 出口（1.45–1.95 秒）：新底色從中央的圓擴張鋪滿，物件從中央飛回各自的位置落定（微微回彈），出口光環閃過
+       · 切深色＝藍紫通道、切淺色＝琥珀暖白通道
+       · 拆開：畫面內看得到的卡片（最多 24 張）、標題列、分類列各自設 view-transition-name（class wmo），成為獨立快照；
+         物件軌跡預先取樣成關鍵影格交給瀏覽器播放；底色（root 快照）、通道（.wm-bg，WebGL）、光效（.wm-fg，2D）每格更新
+       · 快照只用縮放、旋轉、位移、透視、遮罩、blur()（Chrome 158 起快照不套 SVG 濾鏡）；每一格只由時間 t 決定
+       · 不支援 View Transitions 或減少動態時直接切換；不支援 WebGL 時通道用純色底 */
+    const WORM_FS = `precision mediump float;
+uniform vec2 R;uniform float T,MODE,FLY;
+float h(float n){return fract(sin(n)*43758.5453);}
 void main(){
-  vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),d=p-.5*R;float r=length(d),ang=atan(d.y,d.x),cr=max(CR,.001),L=.5*length(R),rn=r/L;
-  float fl=.75+.25*sin(T*.031+ang*7.)*sin(T*.017-ang*3.);
-  float sw=exp(-pow((r-SHOCK)/(10.*${D}),2.))*SHOCKA;                                    /* 衝擊光環 */
-  /* 泡沫流線：沿對數螺旋、內圈流得比外圈快（差速），斷斷續續的細白線，隨下落速度變亮；只在前緣以內 */
-  float u=ang+SPIN*log(rn+.03)*2.4-SPIN*T*.006*(1.+.9/(rn+.12));
-  float lane=pow(.5+.5*sin(u*9.),14.)*step(.35,h1(vec2(floor(u*9./6.2832+.5),floor(rn*14.-T*.02*SPIN))));
-  float inside=RS>0.?smoothstep(RS*1.08,RS*.7,r):smoothstep(.75,.45,rn);
-  float foam=lane*inside*smoothstep(.04,.14,rn)*SP*.55;
-  vec3 col=vec3(0.);float a=0.;
-  if(MODE<.5){
-    float space=CR>0.?smoothstep(cr*4.2,cr*1.2,r):0.;                                       /* 中央小洞周圍彎曲的深空 */
-    vec2 q=(d/max(r,.001))*(r-cr*cr*2.25/max(r,cr*.5));
-    float st=(stars(q/(6.*${D}))+stars(q/(10.*${D})+19.)*.7)*space;
-    float hring=CR>0.?exp(-pow((r-cr*1.5)/(cr*.06+1.),2.))*fl:0.;
-    float hor=CR>0.?smoothstep(cr*1.03,cr*.95,r):0.;
-    vec3 ein=vec3(0.);                                                                        /* 愛因斯坦環：背後星光被彎成一圈；紅外藍內的色差 */
-    if(CR>0.){
-      float rr=cr*2.6,w0=cr*.07+1.,wob=.7+.3*sin(ang*2.+T*.004);
-      ein=vec3(exp(-pow((r-rr*1.014)/w0,2.)),exp(-pow((r-rr)/w0,2.)),exp(-pow((r-rr*.986)/w0,2.)))*wob*.95;
-      ein+=vec3(.7,.8,1.)*exp(-pow((r-cr*3.6)/(w0*1.7),2.))*.28*(.6+.4*sin(-ang*3.+T*.003));
-    }
-    a=max(max(space*.92,hor),max(max(hring,sw),max(ein.r,max(ein.g,ein.b))));
-    col=vec3(.015,.018,.028)+vec3(1.)*st+vec3(1.,.97,.92)*(hring+sw)*1.4+ein*1.25;
-    col=mix(col,vec3(0.),hor);
-  }else{
-    float c=CR>0.?smoothstep(cr*1.05,cr*.9,r):0.;
-    float glow=CR>0.?exp(-r/(cr*1.5+1.))*1.1+exp(-r/(cr*4.+1.))*.4:0.;
-    a=clamp(c+glow+sw,0.,1.);col=vec3(1.,.97,.9);
-  }
-  vec4 o=vec4(col*a,a);
-  float bloom=exp(-rn*3.2)*.22*LI;                                                          /* 光暈 */
-  vec3 lc=MODE<.5?vec3(.9,.95,1.):vec3(1.,.95,.85);
-  o=vec4(o.rgb+lc*(foam+bloom),max(o.a,foam+bloom));
-  float vg=smoothstep(.55,1.3,rn)*.5*LI;                                                    /* 暗角 */
-  o=vec4(o.rgb*(1.-vg),o.a+vg*(1.-o.a));
-  float n=h1(p*.73+floor(T*.06)*vec2(13.1,7.7));                                            /* 膠片顆粒 */
-  float ga=abs(n-.5)*.14*LI;o=vec4(o.rgb*(1.-ga)+vec3(step(.5,n))*ga,o.a+ga*(1.-o.a));
-  gl_FragColor=o;
+  vec2 p=gl_FragCoord.xy-R*.5;float r=length(p),a=atan(p.y,p.x),m=min(R.x,R.y);
+  float z=m*.32/(r+m*.015);                                          /* 越靠中心越深 */
+  float sp=T*.0035*(1.+2.5*FLY);
+  float ring=pow(.5+.5*sin(z*5.-sp*7.),10.);                         /* 往外飛的光環 */
+  float seg=floor((a/6.2832+.5)*64.),st=h(seg);
+  float streak=smoothstep(.78,1.,st)*pow(fract(z*.35-sp*(.6+st)),10.)*(.25+FLY);
+  vec3 bg=MODE<.5?vec3(.015,.02,.07):vec3(.09,.06,.035);
+  vec3 c1=MODE<.5?vec3(.28,.42,1.):vec3(1.,.66,.3),c2=MODE<.5?vec3(.72,.36,1.):vec3(1.,.93,.78);
+  vec3 col=bg+mix(c1,c2,.5+.5*sin(a*3.+z*.7))*ring*.95+mix(c2,vec3(1.),.5)*streak+c2*exp(-r/(m*.05))*1.1;
+  gl_FragColor=vec4(min(col,vec3(1.)),1.);
 }`;
+    const wormGL = { cv: null, gl: null, pr: null, U: null };
+    function wormGlPrep() {
+      if (wormGL.gl && !wormGL.gl.isContextLost() && wormGL.pr) return wormGL;
+      const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+      if (!gl) return null;
+      const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error('worm shader', gl.getShaderInfoLog(o)); return o; };
+      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, WORM_FS)); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const al = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+      const U = {}; for (const k of ['R', 'T', 'MODE', 'FLY']) U[k] = gl.getUniformLocation(pr, k);
+      cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); wormGL.pr = null; });
+      return Object.assign(wormGL, { cv, gl, pr, U });
     }
-    const HOLE_DVS = 'attribute vec2 p;attribute vec2 sa;uniform vec2 RR;varying vec2 v;void main(){v=sa;gl_Position=vec4(p.x/RR.x*2.-1.,1.-p.y/RR.y*2.,0.,1.);}';
-    const HOLE_DFS = 'precision mediump float;varying vec2 v;uniform vec3 DC;void main(){float k=exp(-v.x*v.x*9.)+exp(-v.x*v.x*1.6)*.35;float a=v.y*k;gl_FragColor=vec4(DC*a,a*.7);}';
-    const holeGL = { cv: null, gl: null };
-    function holeGlPrep(DPR) {
-      if (!holeGL.gl || holeGL.gl.isContextLost()) {
-        const cv = document.createElement('canvas'); cv.className = 'bh-gl';
-        const gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false });
-        if (!gl) return null;
-        Object.assign(holeGL, { cv, gl });
-      }
-      const gl = holeGL.gl, D = DPR.toFixed(2);
-      gl.__bh ||= {};
-      const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error('holeSwap shader', gl.getShaderInfoLog(o)); return o; };
-      const prog = (key, vs, fs) => gl.__bh[key] || (gl.__bh[key] = (() => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); return p; })());
-      prog('hole' + D, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}', holeFS(D));
-      prog('dust', HOLE_DVS, HOLE_DFS);
-      gl.__tri ||= gl.createBuffer(); gl.__dBuf ||= gl.createBuffer();
-      return gl;
-    }
-    function holeSwap(next, apply) {
+    function wormSwap(next, apply) {
       if (shBusy) return;
       if (!document.startViewTransition || document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
       shBusy = true;
-      const de = document.documentElement, dark = next === 'dark', W = innerWidth, H = innerHeight, C = [W / 2, H / 2], M = Math.min(W, H), maxD = Math.hypot(W, H) / 2;
+      const de = document.documentElement, dark = next === 'dark', W = innerWidth, H = innerHeight, M = Math.min(W, H), maxD = Math.hypot(W, H) / 2, C = [W / 2, H / 2];
       const K = parseFloat(getComputedStyle(de).getPropertyValue('--dur')) || 1;   // 動畫速度設定（時間軸整條跟著縮放）
-      const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2), cl = (x) => Math.max(0, Math.min(1, x));
-      // 時間軸（毫秒，速度 1 倍時）：兩個方向都在 1.45 秒內完成；HIT＝衝擊（黑洞收完、白洞爆開）
-      const FORM = 150, W0 = 80, W1 = 1150, HIT = dark ? W1 : W0, FADE = dark ? W1 : 800, END = 1450, SPIN = dark ? 1 : -1;
-      const LOBE = 0.7, far = maxD / LOBE + 30;   // 螺旋臂最內側在半徑的 70%；一開始最內側就在螢幕角落，馬上看得到縫隙
-      const prog = (t) => cl((t - W0) / (W1 - W0)), ease = (p) => (dark ? Math.pow(p, 1.6) : 1 - Math.pow(1 - p, 1.6));   // 吸入加速、放出減速
-      const armR = (t) => { const e = ease(prog(t)); return dark ? far * (1 - e) : far * e; };   // 螺旋臂外緣的半徑
-      const twist = (t) => { const p = prog(t); return t < W0 ? (dark ? 0 : 1) : dark ? Math.pow(p, 1.1) : Math.pow(1 - p, 1.1); };   // 漩渦累積量：黑洞越捲越緊、白洞漸漸解開
-      // 整層再轉一圈：只在螺旋臂外緣 ≤ 畫面短邊一半時轉（看得到的部分完全在畫面內，不露長方形的邊）
-      const eIn = M * 0.5 / far;
-      const spin = (t) => { const e = ease(prog(t)), k = dark ? cl((e - (1 - eIn)) / eIn) : 1 - cl(e / eIn); return -SPIN * 360 * (dark ? Math.pow(k, 0.8) : k); };
-      const edgeR = (t) => { const r = armR(t) * 0.86; return r > 0 && r < maxD ? r : 0; };   // 給 WebGL：前緣的平均半徑
-      const r0 = M * 0.028, hole = (t) => r0 * (t < FORM ? io(t / FORM) : 1 - io(cl((t - FADE) / 260)));
-      const lensI = (t) => Math.pow(Math.sin(Math.PI * prog(t)), 1.3);   // 光暈、暗角、顆粒的強度
-      const speed = (t) => { const p = prog(t); return t < W0 || t > W1 ? 0 : dark ? Math.pow(p, 1.6) : Math.pow(1 - p, 1.6); };   // 下落速度：黑洞越接近洞越快、白洞剛湧出最快
+      const cl = (x) => Math.max(0, Math.min(1, x)), seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
+      const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2), ein = (x) => x * x, eout = (x) => 1 - Math.pow(1 - x, 3);
+      const OPEN = 300, BG1 = 640, TRAV0 = 1050, TRAV1 = 1650, EXIT0 = 1500, END = 2000, SPIN = dark ? 1 : -1;
+      const rc = dark ? [180, 205, 255] : [255, 228, 180], cc = dark ? [190, 120, 255] : [255, 190, 110];   // 光環、速度線顏色
+      const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
+      const DISC = M * 0.42;   // 底色被裁成的圓盤半徑（快照座標）
+      let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
-      /* ---- 貼圖（同一尺寸與方向只算一次，存在 holeMaps）：m1＝漩渦流場、m2＝徑向（色差、徑向模糊）、arm＝5 瓣柔邊圓（螺旋臂的形狀） ---- */
-      const { m1, m2, armURL } = holeMapsFor(W, H, dark);
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'bh-svg'); svg.setAttribute('aria-hidden', 'true');
-      const img = (href, id) => `<feImage href="${href}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" result="${id}"/>`;
-      const ch = (inp, k, out) => `<feColorMatrix in="${inp}" type="matrix" values="${[0, 1, 2].map((c) => [0, 1, 2, 3, 4].map((j) => (c === k && j === k ? 1 : 0)).join(' ')).join(' ')} 0 0 0 1 0" result="${out}"/>`;
-      svg.innerHTML = `<filter id="bh-lens" x="0" y="0" width="${W}" height="${H}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-        ${img(m1, 'm1')}${img(m2, 'm2')}
-        <feImage class="a-img" href="${armURL}" x="${C[0]}" y="${C[1]}" width="1" height="1" preserveAspectRatio="none" result="a0"/>
-        <feDisplacementMap class="d-arm" in="a0" in2="m1" scale="0" xChannelSelector="R" yChannelSelector="G" result="arm"/>
-        <feDisplacementMap class="d-warp" in="SourceGraphic" in2="m1" scale="0" xChannelSelector="R" yChannelSelector="G" result="warp"/>
-        <feDisplacementMap class="d-zoom" in="warp" in2="m2" scale="0" xChannelSelector="R" yChannelSelector="G" result="zoom"/>
-        <feComposite in="warp" in2="zoom" operator="arithmetic" k2=".55" k3=".45" result="rb"/>
-        <feDisplacementMap class="d-ca1" in="rb" in2="m2" scale="0" xChannelSelector="R" yChannelSelector="G" result="cr"/>
-        <feDisplacementMap class="d-ca2" in="rb" in2="m2" scale="0" xChannelSelector="R" yChannelSelector="G" result="cb"/>
-        ${ch('cr', 0, 'r')}${ch('rb', 1, 'g')}${ch('cb', 2, 'b')}
-        <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
-        <feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1" result="col"/>
-        <feComposite in="col" in2="arm" operator="in" result="cut"/>
-        <feGaussianBlur in="arm" stdDeviation="6" result="armb"/>
-        <feComposite in="armb" in2="arm" operator="arithmetic" k2=".28" k3="-.28" result="rim"/>
-        <feFlood flood-color="${dark ? '#fff1d6' : '#fffaf0'}" result="rc"/>
-        <feComposite in="rc" in2="rim" operator="in" result="rimc"/>
-        <feMerge><feMergeNode in="cut"/><feMergeNode in="rimc"/></feMerge>
-      </filter>`;
-      document.body.append(svg);
-      const q = (c) => svg.querySelector(c), aImg = q('.a-img'), dArm = q('.d-arm'), dWarp = q('.d-warp'), dZoom = q('.d-zoom'), dCa1 = q('.d-ca1'), dCa2 = q('.d-ca2');
-      const lens = (t) => {   // 漩渦（流場累積）、螺旋臂、徑向模糊、色差
-        const tw = (M * 0.6 * twist(t)).toFixed(1), v = speed(t), r = Math.max(0.5, armR(t));
-        dWarp.setAttribute('scale', tw); dArm.setAttribute('scale', tw);
-        dZoom.setAttribute('scale', (M * 0.07 * v).toFixed(1));
-        dCa1.setAttribute('scale', (M * 0.022 * v).toFixed(1)); dCa2.setAttribute('scale', (-M * 0.022 * v).toFixed(1));
-        aImg.setAttribute('x', (C[0] - r).toFixed(1)); aImg.setAttribute('y', (C[1] - r).toFixed(1));
-        aImg.setAttribute('width', (2 * r).toFixed(1)); aImg.setAttribute('height', (2 * r).toFixed(1));
-      };
-      const fx = document.createElement('div'); fx.className = 'bh-fx'; fx.setAttribute('aria-hidden', 'true');
-      fx.innerHTML = '<canvas class="bh-dust"></canvas>';
-      const DPR = Math.min(1.5, devicePixelRatio || 1), dc = fx.querySelector('.bh-dust');
-      let gl = null; try { gl = holeGlPrep(DPR); } catch (e) { gl = null; }
-      const glc = gl ? holeGL.cv : document.createElement('canvas');   // 共用畫布：每次轉場放進這次的特效層
-      glc.style.opacity = ''; fx.prepend(glc);
-      for (const c of [glc, dc]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
-      let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      /* ---- 拆開：畫面內看得到的物件各自成為一張快照 ---- */
+      const pick = [$('.top'), $('#wf'), ...$$('#wall > .cell')].filter((el) => { if (!el || el.hidden) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W; }).slice(0, 26);
+      const objs = pick.map((el, i) => {
+        const r = el.getBoundingClientRect(), dx = r.left + r.width / 2 - C[0], dy = r.top + r.height / 2 - C[1], d = Math.hypot(dx, dy);
+        const ang = d > 8 ? Math.atan2(dy, dx) : rnd() * Math.PI * 2;
+        el.style.viewTransitionName = 'wmo-' + i; el.style.viewTransitionClass = 'wmo';
+        return { el, name: 'wmo-' + i, dx, dy, d, ux: Math.cos(ang), uy: Math.sin(ang), k: d / maxD, flyAt: 0, spin: (rnd() - 0.5) * 60 };
+      });
+      [...objs].sort(() => rnd() - 0.5).forEach((o, i, a) => { o.flyAt = TRAV0 + (i / Math.max(1, a.length - 1)) * 200; });   // 穿越時隨機順序迎面飛來
 
-      /* ---- 光塵：固定種子，位置只由 t 決定；沿螺旋前緣，黑洞往中央流、白洞往外噴 ---- */
-      const dust = Array.from({ length: 600 }, () => ({ b: rnd() * (W1 - 350), L: 420 + rnd() * 380, k: 0.2 + rnd() * 0.8, a0: rnd() * 6.28, w: 0.6 + rnd() * 1.2 }));
-      const dustAt = (q, t, R) => {   // R：這一格的前緣半徑（拖尾的前一點也用同一個，才不會拉成直線）
-        const u = (t - q.b) / q.L; if (u <= 0 || u >= 1) return null;
-        const rr = dark ? R * (1 - q.k * 0.45 * u * u) + q.k * 30 * (1 - u) : R * (1 + q.k * 0.25 * u);
-        const a = q.a0 + SPIN * (dark ? 3.2 : 2) * u * u;
-        return [C[0] + Math.cos(a) * rr, C[1] + Math.sin(a) * rr, Math.pow(Math.sin(Math.PI * u), 0.8)];
-      };
-
-      /* ---- WebGL：中央的洞、愛因斯坦環、前緣光環、泡沫流線、衝擊光環、光暈、暗角、顆粒、光塵 ---- */
-      let paintGl = () => {}, paintDust = null;   // paintDust：光塵的 WebGL 版（建立失敗就用 2D 畫布）
-      if (gl) {
-        const D = DPR.toFixed(2);
-        const pr = gl.__bh['hole' + D];   // 已由 holeGlPrep 編譯好
-        if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
-          gl.useProgram(pr);
-          gl.bindBuffer(gl.ARRAY_BUFFER, gl.__tri); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-          const al = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-          const U = {}; for (const k of ['R', 'RS', 'CR', 'T', 'MODE', 'SHOCK', 'SHOCKA', 'LI', 'SP', 'SPIN']) U[k] = gl.getUniformLocation(pr, k);
-          gl.viewport(0, 0, glc.width, glc.height); gl.uniform2f(U.R, glc.width, glc.height); gl.uniform1f(U.MODE, dark ? 0 : 1); gl.uniform1f(U.SPIN, SPIN);
-          const triBuf = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
-          /* 光塵（WebGL）：每顆一段四邊形（從 30ms 前的位置拉到現在），橫向用柔邊：細亮的芯＋寬淡的光，加法疊色 */
-          const pd = gl.__bh.dust;
-          if (gl.getProgramParameter(pd, gl.LINK_STATUS)) {
-            const dBuf = gl.__dBuf, dP = gl.getAttribLocation(pd, 'p'), dS = gl.getAttribLocation(pd, 'sa'), uRR = gl.getUniformLocation(pd, 'RR'), uDC = gl.getUniformLocation(pd, 'DC');
-            const arr = new Float32Array(dust.length * 6 * 4);
-            paintDust = (t, Rf) => {
-              let n = 0;
-              if (Rf > 0) for (const q of dust) {
-                const a = dustAt(q, t, Rf), z = dustAt(q, t - 30, Rf); if (!a || !z) continue;
-                let dx = a[0] - z[0], dy = a[1] - z[1]; const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
-                const w = q.w * 3 * DPR, nx = -dy * w, ny = dx * w, aa = a[2] * .75;
-                const P = [[z[0] * DPR + nx, z[1] * DPR + ny, -1, aa * .2], [z[0] * DPR - nx, z[1] * DPR - ny, 1, aa * .2], [a[0] * DPR + nx, a[1] * DPR + ny, -1, aa], [a[0] * DPR - nx, a[1] * DPR - ny, 1, aa]];   // 尾端淡、頭亮
-                for (const k of [0, 1, 2, 2, 1, 3]) { arr.set(P[k], n); n += 4; }
-              }
-              if (!n) return;
-              gl.useProgram(pd); gl.bindBuffer(gl.ARRAY_BUFFER, dBuf); gl.bufferData(gl.ARRAY_BUFFER, arr.subarray(0, n), gl.DYNAMIC_DRAW);
-              gl.enableVertexAttribArray(dP); gl.vertexAttribPointer(dP, 2, gl.FLOAT, false, 16, 0);
-              gl.enableVertexAttribArray(dS); gl.vertexAttribPointer(dS, 2, gl.FLOAT, false, 16, 8);
-              gl.uniform2f(uRR, glc.width, glc.height); gl.uniform3f(uDC, ...(dark ? [1, 1, 1] : [1, .97, .9]));
-              gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-              gl.drawArrays(gl.TRIANGLES, 0, n / 4);
-              gl.disable(gl.BLEND); gl.disableVertexAttribArray(dS);
-              gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, triBuf); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-            };
-          }
-          paintGl = (t, rs, cr) => {
-            const s = cl((t - HIT) / 300);   // 衝擊光環：黑洞收完／白洞爆開時從中央擴散，0.3 秒到半個畫面
-            gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(U.RS, rs * DPR); gl.uniform1f(U.CR, cr * DPR); gl.uniform1f(U.T, t);
-            gl.uniform1f(U.LI, lensI(t)); gl.uniform1f(U.SP, speed(t)); gl.uniform1f(U.SHOCK, s * M * 0.55 * DPR); gl.uniform1f(U.SHOCKA, t > HIT && s < 1 ? Math.pow(1 - s, 1.6) : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
-            paintDust?.(t, rs);
-          };
-        }
+      /* ---- 隧道內壁：依離中心遠近分三圈（遠＝前圈、近＝後圈），同一圈依原本的方向平均分佈；z＝深度（0＝前圈） ---- */
+      const RINGS = 3, Z0 = [0, 0.9, 2.2], RW = maxD * 0.72, SC = 0.55, TILT = -40;
+      const byD = [...objs].sort((a, b) => b.d - a.d), per = Math.ceil(byD.length / RINGS);
+      byD.forEach((o, i) => { o.ring = Math.min(RINGS - 1, Math.floor(i / per)); });
+      for (let j = 0; j < RINGS; j++) {
+        const g = objs.filter((o) => o.ring === j).sort((a, b) => Math.atan2(a.uy, a.ux) - Math.atan2(b.uy, b.ux));
+        g.forEach((o, i) => { o.th = (g.length ? Math.atan2(g[0].uy, g[0].ux) : 0) + j * 0.6 + i * 2 * Math.PI / g.length; });
       }
-      const g2 = dc.getContext('2d');
-      /* ---- 一格畫面：只由 t 決定 ---- */
-      const frame = (t) => {
-        lens(t);
-        const R = edgeR(t), fade = 1 - cl((t - FADE) / (END - FADE));
-        paintGl(t, R, hole(t));
-        glc.style.opacity = dc.style.opacity = fade.toFixed(3);
-        g2.setTransform(DPR, 0, 0, DPR, 0, 0); g2.clearRect(0, 0, W, H); g2.lineCap = 'round'; g2.strokeStyle = dark ? '#fff' : '#fff7e6';
-        if (R > 0 && !paintDust) for (const q of dust.slice(0, 200)) {   // 2D 備援：只畫 200 顆
-          const a = dustAt(q, t, R), z = dustAt(q, t - 12, R); if (!a || !z) continue;
-          g2.globalAlpha = a[2] * 0.85; g2.lineWidth = q.w; g2.beginPath(); g2.moveTo(z[0], z[1]); g2.lineTo(a[0], a[1]); g2.stroke();
-        }
+      const nrm = (d) => ((d + 540) % 360) - 180;   // 角度換到 -180～180，轉最短的方向
+      // 內壁上的位置：z 越深越靠中心、越小；卡片沿內壁切線擺放、往隧道深處倒
+      const wall = (o, z, rot) => {
+        const s = 1 / (1 + Math.max(-0.95, z)), a = o.th + rot, R = RW * s;
+        return { x: Math.cos(a) * R - o.dx, y: Math.sin(a) * R - o.dy, rz: nrm(a * 180 / Math.PI + 90), rx: TILT, s: SC * s };
       };
-      window.__holeFrame = frame;   // 逐格檢查用：__holeFrame(t)
+      const mix = (p, k) => ({ x: lerp(0, p.x, k), y: lerp(0, p.y, k), rz: lerp(0, p.rz, k), rx: lerp(0, p.rx, k), s: lerp(1, p.s, k) });   // 原位 → 內壁
+      const tw = (p) => `perspective(900px) translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) rotateZ(${p.rz.toFixed(1)}deg) rotateX(${p.rx.toFixed(1)}deg) scale(${p.s.toFixed(4)})`;
 
-      de.classList.add('vt-hole', dark ? 'vt-hole-in' : 'vt-hole-out');
-      lens(0);
-      const vt = document.startViewTransition(() => { apply(); if (!done) document.body.append(fx); });   // 連點時這段已被跳過並收尾：不再加特效層
-      let raf = 0, done = false, animStart = 0;
-      const finish = () => {
-        if (done) return; done = true; cancelAnimationFrame(raf); fx.remove(); svg.remove(); de.classList.remove('vt-hole', 'vt-hole-in', 'vt-hole-out'); delete window.__holeFrame;
-        if (gl) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }   // 共用畫布：清空，下次轉場重用
-        if (shSkip === skipHole) shSkip = null; shBusy = false;
+      /* ---- 物件軌跡（t＝毫秒，回傳 transform／opacity／filter）---- */
+      // 吸入：先往外散開貼上內壁，再由最深的一圈開始，一圈圈沿內壁滑進中心點（邊滑邊轉）
+      const pullAt = (o, t) => {
+        const v = io(seg(t, 120 + 40 * o.ring, 520 + 40 * o.ring));
+        const a0 = 560 + (RINGS - 1 - o.ring) * 110, u = seg(t, a0, a0 + 420), e = ein(u);
+        const z = Z0[o.ring] + 9 * e, rot = SPIN * (0.25 * v + 1.6 * e), w = wall(o, z, rot);
+        return { transform: tw(u > 0 ? w : mix(w, v)), opacity: cl(1 - (z - 5) / 4), filter: `blur(${(1.2 * v + 4 * e).toFixed(2)}px)` };
       };
-      const skipHole = () => { try { vt.skipTransition(); } catch (e) {} finish(); return vt.updateCallbackDone; };
-      shSkip = skipHole;
+      // 穿越：從深處沿內壁往外飛，擦過鏡頭飛出畫面；出口：從前圈內壁滑回原位落定
+      const FLYD = 360, LANDD = 400;
+      const newAt = (o, t) => {
+        const fe = o.flyAt + FLYD, l0 = Math.max(EXIT0 + 60 * o.k, fe);   // 飛完才落定
+        const hidden = { transform: tw(wall(o, 9, 0)), opacity: 0, filter: 'blur(0px)' };
+        if (t < o.flyAt) return hidden;
+        if (t < fe) {
+          const f = seg(t, o.flyAt, fe), z = lerp(9, -0.75, Math.pow(f, 1.6));
+          return { transform: tw(wall(o, z, SPIN * -1.2 * (1 - f))), opacity: f < 0.15 ? f / 0.15 : f > 0.85 ? (1 - f) / 0.15 : 1, filter: `blur(${(f > 0.6 ? (f - 0.6) * 12 : 0).toFixed(2)}px)` };
+        }
+        if (t < l0) return hidden;
+        const u = seg(t, l0, l0 + LANDD), e = eout(u), back = u < 0.8 ? 0 : (u - 0.8) / 0.2;
+        const p = mix(wall(o, 1.2, SPIN * 0.3), 1 - e);
+        p.s *= 1 + 0.04 * Math.sin(Math.PI * Math.min(1, back * 1.0)) * (u > 0.8 ? 1 : 0);   // 落定時微微回彈
+        return { transform: tw(p), opacity: cl(u / 0.3), filter: `blur(${(4 * (1 - e)).toFixed(2)}px)` };
+      };
+
+      /* ---- 底色（root 快照）：舊＝裁成圓盤旋轉縮進入口；新＝出口時從中央的圓擴張 ---- */
+      const rootOld = (t) => {
+        const p = seg(t, OPEN, BG1), pe = ein(p), s = t < OPEN ? 1 - 0.03 * io(seg(t, 0, OPEN)) : lerp(0.97, 0.04, pe);
+        const mR = t < OPEN ? maxD + 40 : lerp(maxD + 40, DISC, eout(seg(t, OPEN, OPEN + 220)));
+        return { s, rot: SPIN * 160 * pe * pe, mR, blur: 7 * p, br: 1 + 0.12 * pe, vis: t < BG1 };
+      };
+      const Q = (t) => (maxD + 30) * eout(seg(t, EXIT0 - 50, END - 150));   // 新底色的圓
+      const fringe = (t) => t < OPEN ? 0 : t < BG1 ? 5 * seg(t, OPEN, BG1) : 5 * (1 - seg(t, EXIT0, END));
+      const FLY = (t) => t < OPEN ? 0 : t < TRAV0 ? seg(t, OPEN, TRAV0) : t < TRAV1 ? 1 : 1 - seg(t, TRAV1, END);
+
+      /* ---- 圖層：通道（下）與光效（上） ---- */
+      const DPR = Math.min(1.5, devicePixelRatio || 1);
+      const bg = document.createElement('div'); bg.className = 'wm-bg'; bg.setAttribute('aria-hidden', 'true');
+      const fg = document.createElement('div'); fg.className = 'wm-fg'; fg.setAttribute('aria-hidden', 'true');
+      const fc = document.createElement('canvas'); fc.width = Math.round(W * DPR); fc.height = Math.round(H * DPR); fg.append(fc);
+      const g2 = fc.getContext('2d');
+      let G = null; try { G = wormGlPrep(); } catch (e) { G = null; }
+      if (G) { G.cv.width = Math.round(W * DPR); G.cv.height = Math.round(H * DPR); bg.append(G.cv); }
+      else bg.style.background = dark ? '#05060f' : '#171008';
+      const streaks = Array.from({ length: 90 }, () => ({ a: rnd() * Math.PI * 2, o: rnd(), w: 0.6 + rnd() * 1.6, sp: 0.6 + rnd() * 0.8 }));
+      const paintBg = (t) => {
+        if (!G) return;
+        const { gl, U } = G;
+        gl.viewport(0, 0, G.cv.width, G.cv.height);
+        gl.uniform2f(U.R, G.cv.width, G.cv.height); gl.uniform1f(U.T, t); gl.uniform1f(U.MODE, dark ? 0 : 1); gl.uniform1f(U.FLY, FLY(t));
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+      const ring = (R, a, widths) => { for (const [w, k] of widths) { g2.lineWidth = w; g2.strokeStyle = rgba(rc, k * a); g2.beginPath(); g2.arc(C[0], C[1], R, 0, Math.PI * 2); g2.stroke(); } };
+      const paintFg = (t, ro) => {
+        g2.setTransform(DPR, 0, 0, DPR, 0, 0); g2.clearRect(0, 0, W, H); g2.globalCompositeOperation = 'lighter'; g2.lineCap = 'round';
+        // 入口光環：開門時張開，吸入時貼著底色圓盤邊緣縮進去，之後留一圈小入口給物件鑽
+        const P = t < OPEN ? M * 0.12 * io(seg(t, 0, OPEN)) : ro.vis ? Math.max(M * 0.05, ro.mR * ro.s) : M * 0.05;
+        const pa = t < OPEN ? seg(t, 0, OPEN) : 1 - seg(t, TRAV0 + 100, TRAV0 + 300);
+        if (pa > 0) ring(P, pa, [[16, 0.12], [7, 0.35], [2.5, 0.95]]);
+        // 速度線：吸入時往中心流、穿越時往外飛
+        const fly = FLY(t), inward = t < TRAV0;
+        if (fly > 0) for (const q of streaks) {
+          const u = (q.o + t * 0.0012 * q.sp * (inward ? 1 : 2.4)) % 1, d = inward ? 1 - u : u;
+          const r1 = M * 0.05 + d * maxD, r0 = r1 - (inward ? -1 : 1) * (30 + 120 * fly * d), a = Math.sin(Math.PI * u) * 0.55 * fly;
+          g2.lineWidth = q.w; g2.strokeStyle = rgba(cc, a);
+          g2.beginPath(); g2.moveTo(C[0] + Math.cos(q.a) * r0, C[1] + Math.sin(q.a) * r0); g2.lineTo(C[0] + Math.cos(q.a) * r1, C[1] + Math.sin(q.a) * r1); g2.stroke();
+        }
+        // 出口光環：貼著新底色的圓往外閃過
+        const ex = seg(t, EXIT0, END);
+        if (ex > 0 && ex < 1) ring(Math.max(M * 0.05, Q(t)), Math.pow(1 - ex, 1.2), [[22, 0.1], [8, 0.3], [2.5, 0.8]]);
+      };
+      const set = (k, v) => de.style.setProperty(k, v);
+      const frame = (t) => {
+        const o = rootOld(t);
+        set('--wm-os', o.s.toFixed(4)); set('--wm-or', o.rot.toFixed(2) + 'deg'); set('--wm-om', (o.vis ? o.mR : 0).toFixed(1) + 'px');
+        set('--wm-ob', o.blur.toFixed(2) + 'px'); set('--wm-obr', o.br.toFixed(3));
+        const q = Q(t), ns = lerp(1.08, 1, eout(seg(t, EXIT0, END)));
+        set('--wm-ns', ns.toFixed(4)); set('--wm-nr', '0deg'); set('--wm-nx', '0px'); set('--wm-ny', '0px'); set('--wm-nb', '0px'); set('--wm-nbr', '1');
+        set('--wm-nm', q <= 0 ? 'linear-gradient(transparent, transparent)' : `radial-gradient(circle at 50% 50%, #000 ${Math.max(0, q / ns - 24).toFixed(1)}px, transparent ${(q / ns).toFixed(1)}px)`);
+        set('--wm-ca', fringe(t).toFixed(2) + 'px');
+        paintBg(t); paintFg(t, o);
+      };
+      window.__wormFrame = frame;   // 逐格檢查用：__wormFrame(t)
+
+      de.classList.add('vt-worm');
+      frame(0);
+      const vt = document.startViewTransition(() => { apply(); if (!done) document.body.append(bg, fg); });   // 連點時這段已被跳過並收尾：不再加特效層
+      let raf = 0, done = false, animStart = 0;
+      const VARS = ['--wm-os', '--wm-or', '--wm-om', '--wm-ob', '--wm-obr', '--wm-ns', '--wm-nr', '--wm-nx', '--wm-ny', '--wm-nb', '--wm-nbr', '--wm-nm', '--wm-ca'];
+      const finish = () => {
+        if (done) return; done = true; cancelAnimationFrame(raf); bg.remove(); fg.remove(); de.classList.remove('vt-worm'); delete window.__wormFrame;
+        for (const k of VARS) de.style.removeProperty(k);
+        for (const o of objs) { o.el.style.viewTransitionName = ''; o.el.style.viewTransitionClass = ''; }
+        if (G && !G.gl.isContextLost()) { G.gl.clearColor(0, 0, 0, 0); G.gl.clear(G.gl.COLOR_BUFFER_BIT); }   // 共用畫布：清空，下次轉場重用
+        if (shSkip === skipWorm) shSkip = null; shBusy = false;
+      };
+      const skipWorm = () => { try { vt.skipTransition(); } catch (e) {} finish(); return vt.updateCallbackDone; };
+      shSkip = skipWorm;
       vt.ready.then(() => {
-        // 被捲走的那一層：整層轉一圈（只在看得到的部分完全落在畫面內時）；形狀、漩渦交給濾鏡（frame 每格更新）
-        const page = { pseudoElement: dark ? '::view-transition-old(root)' : '::view-transition-new(root)', duration: (W1 - W0) * K, delay: W0 * K, fill: 'both', easing: 'linear' };
-        const N = 72, kf = Array.from({ length: N + 1 }, (_, i) => { const t = W0 + (i / N) * (W1 - W0); return { offset: i / N, transform: `rotate(${spin(t).toFixed(2)}deg)` }; });
-        de.animate(kf, page);
-        // 衝擊震動：只平移、不旋轉，0.3 秒衰減（黑洞在收完時、白洞在爆開時）；也讓轉場撐到震完
-        const shake = Array.from({ length: 13 }, (_, i) => { const amp = 8 * Math.pow(1 - i / 12, 2); return { transform: `translate(${(Math.sin(i * 2.3) * amp).toFixed(1)}px, ${(Math.cos(i * 1.7) * amp).toFixed(1)}px)` }; });
-        de.animate(shake, { pseudoElement: '::view-transition-group(root)', duration: 300 * K, delay: HIT * K, easing: 'linear' });
+        const opt = { duration: END * K, fill: 'both', easing: 'linear' }, STEP = 30;
+        const sample = (fn) => { const kf = []; for (let t = 0; t <= END; t += STEP) kf.push({ offset: t / END, ...fn(t) }); if (kf[kf.length - 1].offset < 1) kf.push({ offset: 1, ...fn(END) }); return kf; };
+        de.animate([{ opacity: 1 }, { opacity: 1 }], { ...opt, pseudoElement: '::view-transition-group(root)' });   // 撐住轉場到 END
+        for (const o of objs) {
+          de.animate(sample((t) => pullAt(o, t)), { ...opt, pseudoElement: `::view-transition-old(${o.name})` });
+          de.animate(sample((t) => newAt(o, t)), { ...opt, pseudoElement: `::view-transition-new(${o.name})` });
+        }
         const t0 = animStart = performance.now();
-        const tick = (now) => { const t = (now - t0) / K; if (t >= END) return; frame(t); raf = requestAnimationFrame(tick); };
+        const tick = (now) => { const t = (now - t0) / K; if (t >= END) { frame(END); return; } frame(t); raf = requestAnimationFrame(tick); };
         raf = requestAnimationFrame(tick);
       }).catch(() => {});
-      vt.finished.finally(() => setTimeout(finish, animStart ? Math.max(0, END * K - (performance.now() - animStart)) : 0));   // 特效層畫到 END 就收尾（之前白洞會多等約 1 秒，期間再按會被當成連點、不播轉深色）
+      vt.finished.finally(() => setTimeout(finish, animStart ? Math.max(0, END * K - (performance.now() - animStart)) : 0));
       setTimeout(finish, (END + 800) * K);   // 保險
     }
     let want = null, queue = Promise.resolve(), queued = false;   // want：最後要求的深淺色（轉場還沒換色時再按，也以它為準）
@@ -4417,7 +4348,7 @@ void main(){
         const mine = queue = queue.then(() => p).catch(() => {}).then(apply).finally(() => { if (queue === mine) queued = false; });
         return;
       }
-      ({ hole: holeSwap, aurora: auroraSwap, wand: wandSwap }[root.dataset.themeFx] || dimSwap)(next, apply, tb);
+      ({ worm: wormSwap, aurora: auroraSwap, wand: wandSwap }[root.dataset.themeFx] || dimSwap)(next, apply, tb);
     });
     new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
@@ -6362,7 +6293,7 @@ void main(){
     let lastAuto = null;
     const glassAlpha = () => 50 + Math.max(0, 10 - theme.style.blur) * 3;   // 模糊 10px 以下：每少 1px 底色加濃 3%（0px 時 80%）
     function apply() {
-      document.documentElement.dataset.themeFx = theme.motion.themeFx === 'slash' ? 'aurora' : ['hole', 'aurora', 'wand'].includes(theme.motion.themeFx) ? theme.motion.themeFx : 'dim';   // 深淺色轉場：右上角按鈕讀這個
+      document.documentElement.dataset.themeFx = ({ slash: 'aurora', hole: 'worm' }[theme.motion.themeFx] || (['worm', 'aurora', 'wand'].includes(theme.motion.themeFx) ? theme.motion.themeFx : 'dim'));   // 舊的黑洞（hole）改成蟲洞   // 深淺色轉場：右上角按鈕讀這個
       // 舊版存過的風格（寫實、手繪）已移除：改回標準
       // 舊版的「緊湊」風格改成間距「緊」
       if (theme.style.ui === 'compact') { theme.style.ui = 'standard'; theme.layout.density = 'compact'; }
@@ -7355,7 +7286,7 @@ void main(){
       { cat: 'motion', key: 'enter', label: '進場效果', paths: ['motion.enter'],
         ui: () => pick('進場效果', [['line', '浮線'], ['fly', '飛入'], ['smoke', '煙霧'], ['stack', '疊放']], (v) => ({ fly: 'fly', smoke: 'smoke', tile: 'smoke', stack: 'stack' }[theme.motion.enter] || 'line') === v, (v) => { theme.motion.enter = v; }, () => requestAnimationFrame(() => replayEnter())) },
       { cat: 'motion', key: 'themeFx', label: '深淺色轉場', paths: ['motion.themeFx'],
-        ui: () => pick('深淺色轉場', [['dim', '亮度'], ['wand', '魔杖'], ['aurora', '極光'], ['hole', '黑洞']], (v) => ({ hole: 'hole', aurora: 'aurora', slash: 'aurora', wand: 'wand' }[theme.motion.themeFx] || 'dim') === v, (v) => { theme.motion.themeFx = v; }) },
+        ui: () => pick('深淺色轉場', [['dim', '亮度'], ['wand', '魔杖'], ['aurora', '極光'], ['worm', '蟲洞']], (v) => ({ worm: 'worm', hole: 'worm', aurora: 'aurora', slash: 'aurora', wand: 'wand' }[theme.motion.themeFx] || 'dim') === v, (v) => { theme.motion.themeFx = v; }) },
       { cat: 'layout', key: 'cols', label: '每列卡片數', paths: ['layout.cols'], ui: () => seg('layout.cols', [[2, '2'], [3, '3'], [4, '4'], [5, '5']], '每列卡片數') },
       { cat: 'layout', key: 'density', label: '疏密', paths: ['layout.density'], ui: () => seg('layout.density', [['compact', '緊'], ['standard', '標準'], ['relaxed', '鬆']], '疏密') },
       { cat: 'layout', key: 'shown', label: '顯示的元件', paths: ['layout.hidden'], block: true, lr: false, ui: shownEl },
@@ -8060,7 +7991,7 @@ const { colors, setPreference } = useTheme();
 
     /* ---- AI／框架元件規格包：元件樣式（從畫面直接抽出、變數已解析）＋每個元件的結構與規格 ---- */
     // 頁面外框（展示牆自己的版面、面板、彈窗、詳細頁）不算元件，排除
-    const AI_EXCL = /^(\.cell\b|\.shell|\.top\b|\.top-a|\.ttl|\.wf\b|\.wall|\.cz|\.ck-|\.cmdk|\.sh\b|\.sh-|\.sp\b|\.sp-|\.dt-|\.doc|\.api|\.a11y|body|html|h1|\.ctl|\.body\b|\.sub\b|#|\*|\.ping|\.held|\.live|\.norise|\.ready|\.curtain|\.dd-k|\.ash-cv|\.silk|\.vt-|\.wand|\.lumos|\.nox|\.aurora|\.shades|\.bh-|\.tile|\.lang-|::view-transition)/;   // 後段：展示牆頁面特效（絲綢背景、魔杖／墨鏡／斬擊轉場），不是元件
+    const AI_EXCL = /^(\.cell\b|\.shell|\.top\b|\.top-a|\.ttl|\.wf\b|\.wall|\.cz|\.ck-|\.cmdk|\.sh\b|\.sh-|\.sp\b|\.sp-|\.dt-|\.doc|\.api|\.a11y|body|html|h1|\.ctl|\.body\b|\.sub\b|#|\*|\.ping|\.held|\.live|\.norise|\.ready|\.curtain|\.dd-k|\.ash-cv|\.silk|\.vt-|\.wand|\.lumos|\.nox|\.aurora|\.shades|\.wm-|\.tile|\.lang-|::view-transition)/;   // 後段：展示牆頁面特效（絲綢背景、魔杖／墨鏡／斬擊轉場），不是元件
     const DARK_PRE = [':root[data-theme="dark"] ', ":root[data-theme='dark'] ", ':root:not([data-theme="light"]) '];
     function aiKeep(sel) {
       // 只切最外層的逗號：:is(a, b) 裡的逗號不能切，否則括號不成對、整段樣式失效

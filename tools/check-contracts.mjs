@@ -19,7 +19,7 @@ const contracts = fs.readdirSync(dir).filter((f) => f.endsWith('.json') && !f.in
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
 const srv = await new Promise((ok) => {
   const s = http.createServer((req, res) => {
-    const p = path.join(root, fw, 'dist', decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+    const p = path.join(root, 'apps', fw + '-demo', 'dist', decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
     fs.readFile(p, (err, data) => { if (err) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(data); });
   }).listen(0, () => ok(s));
 });
@@ -41,6 +41,7 @@ function check(contract) {
           if (rule.values && !rule.values.includes(v)) out.push({ id, level: 'error', msg: `${where}：${name}="${v}" 應為 ${rule.values.join('／')}` });
         }
         for (const s of part.sync || []) {
+          if (s.except && el.closest(s.except)) continue;   // 例：停用中的元件，選中項不必可聚焦
           if (el.classList.contains(s.class) !== (el.getAttribute(s.attr) === s.value)) out.push({ id, level: 'error', msg: `${where}：class「${s.class}」與 ${s.attr}="${s.value}" 不同步` });
         }
         if (part.label && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby') && !el.textContent.trim()) out.push({ id, level: 'warn', msg: `${where}：沒有讀屏名稱（${part.label}）` });
@@ -51,7 +52,7 @@ function check(contract) {
   return out;
 }
 
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'] });   // 宣告有滑鼠：Linux 無頭瀏覽器（CI）預設沒有，@media (hover: hover) 的滑過樣式會不生效
 let errors = 0, warns = 0;
 try {
   const page = await browser.newPage();

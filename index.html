@@ -629,10 +629,12 @@ button.wx-site:hover { background: var(--hover); }
 .wx-shade b { position: absolute; z-index: 1; left: 50%; bottom: 3px; width: 34px; height: 8px; margin-left: -17px; border-radius: 4px; background: linear-gradient(180deg, color-mix(in srgb, #000 28%, var(--card)), color-mix(in srgb, #000 14%, var(--card))); box-shadow: inset 0 1px 1px rgb(0 0 0 / .35), 0 1px 0 var(--hl); }   /* 拉把：底桿中央的凹槽 */
 .wx-win.shut .wx-shade { transform: none; }
 @container (max-width: 460px) { .wx { grid-template-columns: minmax(0, 1fr); } .wx { grid-template-rows: auto auto auto minmax(0, 1fr); } .wx > .wx-win { grid-column: 1; grid-row: 3; justify-self: stretch; width: auto; height: 150px; } .wx > .wx-tabs, .wx > .wx-pane, .wx > .wx-sum { grid-row: 4; } .wx > .wx-sum { max-width: calc(100% - 140px); } }   /* 手機：車窗在現在天氣下方，圖表在最下面 */
-.wxi { --wx-cl: color-mix(in srgb, var(--muted) 62%, var(--card)); width: 20px; height: 20px; flex: none; fill: none; stroke: none; }
+.wxi { --wx-cl: color-mix(in srgb, var(--c1) 22%, color-mix(in srgb, var(--ink) 16%, var(--card))); width: 20px; height: 20px; flex: none; fill: none; stroke: none; }
 .wxi .su, .wxi .bo { fill: var(--warn); }
 .wxi .sr { stroke: var(--warn); stroke-width: 2; stroke-linecap: round; }
-.wxi .cl { fill: var(--wx-cl); }
+.wxi .cl { fill: var(--wx-cl); }   /* 雲：淺色＝淡藍灰、深色＝近白帶藍（參考 iOS） */
+:root[data-theme="dark"] .wxi { --wx-cl: color-mix(in srgb, var(--c1) 18%, color-mix(in srgb, var(--ink) 78%, var(--card))); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wxi { --wx-cl: color-mix(in srgb, var(--c1) 18%, color-mix(in srgb, var(--ink) 78%, var(--card))); } }
 .wxi .ed { stroke: var(--card); stroke-width: 1.6; paint-order: stroke; }   /* 雲疊在太陽上：描一圈卡片色分開 */
 .wxi .dr { stroke: var(--c1); stroke-width: 2.2; stroke-linecap: round; }
 .wxi .sn { stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

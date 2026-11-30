@@ -542,7 +542,7 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .wx-ns span:not(.wx-tag) { color: var(--ink); font-size: calc(15px * var(--fs-k) * var(--rk, 1)); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .wx-ns small { color: var(--muted); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* 第二層：時段資訊放在淡底面板，跟第一層分開 */
-.wx-pane { min-height: 0; display: grid; padding: 8px 10px; border-radius: var(--r-lg); background: color-mix(in srgb, var(--soft) 70%, transparent); }
+.wx-pane { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); padding: 8px 10px; border-radius: var(--r-lg); background: color-mix(in srgb, var(--soft) 70%, transparent); }
 /* 當日：時間＋圖示、溫度折線（數值標在圓點上方）、降雨長條（高度依降雨率）、降雨 %；「現在」整欄白底 */
 .wx-dc { position: relative; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 4px; }
 .wx-dt span .wx-rp { display: block; min-height: 1.3em; }   /* 圖示下方的降雨 %（低於 30% 留空位） */
@@ -550,12 +550,12 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .wx-rp.hi { font-weight: 700; }
 /* 當週溫度範圍條 */
 .wx-rg { min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
-.wx-rc { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 4px; }
-.wx-rc b { color: var(--ink); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); font-weight: 600; font-variant-numeric: tabular-nums; }
-.wx-rc small { color: color-mix(in srgb, var(--ink) 45%, var(--muted)); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-variant-numeric: tabular-nums; }
-.wx-rb { position: relative; width: 8px; min-height: 40px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.wx-rc { min-height: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; justify-items: center; gap: 2px; }
+.wx-rc > b { color: var(--ink); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); font-weight: 600; font-variant-numeric: tabular-nums; }
+.wx-rc > small { color: color-mix(in srgb, var(--ink) 45%, var(--muted)); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-variant-numeric: tabular-nums; }
+.wx-rb { position: relative; width: 8px; min-height: 24px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .wx-rf { position: absolute; left: 0; right: 0; bottom: calc(var(--a) * 100%); top: calc((1 - var(--b)) * 100%); min-height: 8px; border-radius: 4px; background: linear-gradient(0deg, var(--tl), var(--th)); }
-.wx-rn { position: absolute; left: 50%; bottom: calc(var(--y) * 100%); width: 8px; height: 8px; margin: 0 0 -4px -4px; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 1.5px var(--ink), 0 1px 3px rgb(0 0 0 / .25); }   /* 今天：現在溫度的位置 */
+.wx-rn { position: absolute; left: 50%; bottom: calc(var(--y) * (100% - 8px)); width: 8px; height: 8px; margin: 0 0 0 -4px;   /* 圓點留在條內，不壓到數字 */ border-radius: 50%; background: var(--card); box-shadow: 0 0 0 1.5px var(--ink), 0 1px 3px rgb(0 0 0 / .25); }   /* 今天：現在溫度的位置 */
 .wx-rps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); min-height: 1.3em; }
 /* 圖表上方的一句摘要 */
 .wx > .wx-sum { grid-column: 1 / -1; grid-row: 3; align-self: start; justify-self: start; z-index: 1; max-width: calc(100% - 150px); margin: 13px 0 0 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); font-weight: 500; }
@@ -572,7 +572,9 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .wx-dc .wx-days { position: relative; }   /* 疊在「現在」白底欄之上 */
 .wx-dc .wx-days span.no { justify-self: center; padding: 1px 8px; border-radius: 999px; color: var(--danger-fg); background: var(--danger-bg); }   /* 不宜外勤的時段：淡紅底 */
 /* 當週：降雨機率面積（主角）＋溫度折線；每天早／午／晚 3 個時段；最高溫標籤；下方星期與圖示 */
-.wx-wc { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 4px; }
+.wx-wc { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 2px; }
+.wx-ri { display: grid; justify-items: center; gap: 1px; margin-bottom: 2px; color: var(--muted); }   /* 當週：圖示＋降雨 %（同當日） */
+.wx-ri .wx-rp { display: block; min-height: 1.2em; line-height: 1.2; }
 /* 溫度數值：高溫標在圓點正上方，低溫淡色小字標在範圍帶下緣 */
 .wx-pv { position: absolute; translate: -50% -100%; margin-top: -6px; color: var(--ink); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
 .wx-pv.lo { translate: -50% 0; margin-top: 3px; color: color-mix(in srgb, var(--ink) 45%, var(--muted)); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 500; }
@@ -647,7 +649,7 @@ button.wx-site:hover { background: var(--hover); }
 .wx-enter .wx-bars i { transform-origin: 50% 100%; animation: wx-grow calc(.5s * var(--dur) * var(--wxe)) var(--ease) both; animation-delay: calc((650ms + var(--k, 0) * 40ms) * var(--dur) * var(--wxe)); }
 .wx-enter > .wx-sum { animation: wx-op calc(.4s * var(--dur) * var(--wxe)) var(--ease) both; animation-delay: calc(300ms * var(--dur) * var(--wxe)); }
 .wx-enter .wx-rf { transform-origin: 50% 100%; animation: wx-grow calc(.55s * var(--dur) * var(--wxe)) var(--ease) both; animation-delay: calc((400ms + var(--k, 0) * 70ms) * var(--dur) * var(--wxe)); }
-.wx-enter .wx-rc b, .wx-enter .wx-rc small, .wx-enter .wx-rn { animation: wx-op calc(.3s * var(--dur) * var(--wxe)) var(--ease) both; animation-delay: calc((550ms + var(--k, 0) * 70ms) * var(--dur) * var(--wxe)); }
+.wx-enter .wx-ri, .wx-enter .wx-rc > b, .wx-enter .wx-rc > small, .wx-enter .wx-rn { animation: wx-op calc(.3s * var(--dur) * var(--wxe)) var(--ease) both; animation-delay: calc((550ms + var(--k, 0) * 70ms) * var(--dur) * var(--wxe)); }
 .wx-enter .wx-rps, .wx-enter .wx-pr, .wx-enter .wx-days, .wx-enter .wx-dt, .wx-enter .wx-nowcol { animation: wx-op calc(.4s * var(--dur) * var(--wxe)) var(--ease) both; animation-delay: calc(650ms * var(--dur) * var(--wxe)); }
 @container (max-width: 460px) { .wx-lg { display: none; } }
 @media (max-width: 540px) { #c-wx { grid-row: span 3; } }
@@ -4829,8 +4831,7 @@ void main(){
   const wxWeek = (L) => {
     const D7 = L.days, lo = Math.min(...D7.map((d) => d[3])), hi = Math.max(...D7.map((d) => d[2])), f = (t) => ((t - lo) / Math.max(1, hi - lo)).toFixed(3);
     return `<div class="wx-wc">
-      <div class="wx-rg" role="list" aria-label="一週天氣">${D7.map(([d, k, h, l, ok, p], i) => `<div class="wx-rc" role="listitem" style="--k:${i}" aria-label="${d} ${WX_LABEL[k]}，${l} 到 ${h} 度，降雨 ${p}%，${ok ? '適合外勤' : '不建議外勤'}"><b>${h}°</b><i class="wx-rb" aria-hidden="true"><i class="wx-rf" style="--a:${f(l)};--b:${f(h)};--tl:${wxTC(l)};--th:${wxTC(h)}"></i>${i === 0 ? `<i class="wx-rn" style="--y:${f(Math.min(h, Math.max(l, L.t)))}"></i>` : ''}</i><small>${l}°</small></div>`).join('')}</div>
-      <div class="wx-rps" aria-hidden="true">${D7.map(([, , , , , p]) => wxRain(p)).join('')}</div>
+      <div class="wx-rg" role="list" aria-label="一週天氣">${D7.map(([d, k, h, l, ok, p], i) => `<div class="wx-rc" role="listitem" style="--k:${i}" aria-label="${d} ${WX_LABEL[k]}，${l} 到 ${h} 度，降雨 ${p}%，${ok ? '適合外勤' : '不建議外勤'}"><span class="wx-ri" aria-hidden="true">${wxIcon(k)}${wxRain(p)}</span><b>${h}°</b><i class="wx-rb" aria-hidden="true"><i class="wx-rf" style="--a:${f(l)};--b:${f(h)};--tl:${wxTC(l)};--th:${wxTC(h)}"></i>${i === 0 ? `<i class="wx-rn" style="--y:${f(Math.min(h, Math.max(l, L.t)))}"></i>` : ''}</i><small>${l}°</small></div>`).join('')}</div>
       <div class="wx-days" aria-hidden="true">${D7.map(([d, , , , ok]) => `<span class="${ok ? 'ok' : ''}">${d}</span>`).join('')}</div></div>`;
   };
   const wxTabs = (view) => `<div class="wx-tabs" role="tablist" aria-label="時段">${[['day', '當日'], ['week', '當週']].map(([v, n]) => `<button type="button" role="tab" data-v="${v}" aria-selected="${v === view}">${n}</button>`).join('')}</div>`;

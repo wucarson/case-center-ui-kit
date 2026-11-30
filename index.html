@@ -326,7 +326,7 @@ svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-wid
    ‧ 瑞士：平端點、直角轉折、方角，線寬 2.25
    ‧ Y2K：本體填鉻金屬漸層＋線框＋落影
    [data-ic="風格"] 讓單一區塊（例如規格頁的六風格對照）用指定風格，不跟整站 */
-.icx-gl, .icx-fl { display: none; }
+.icx-gl, .icx-fl, .icx-rim, .icx-hl { display: none; }
 /* 圖示元件卡：格狀排列，示範時依序亮起一格（淡主色底） */
 .icg { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
 #c-icon .icg { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
@@ -354,9 +354,19 @@ svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-wid
 :root[data-ui="flat"] svg.icx:not([data-ic] *) .icx-sol, [data-ic="flat"] svg.icx .icx-sol { fill: currentColor; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
 :root[data-ui="flat"] svg.icx:not([data-ic] *) .icx-lin, [data-ic="flat"] svg.icx .icx-lin { fill: none; stroke-width: 2.6; }
 :root[data-ui="flat"] svg.icx:not([data-ic] *):not(.icx-c) .icx-o, [data-ic="flat"] svg.icx:not(.icx-c) .icx-o { stroke-width: 2.6; }
-:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-gl, [data-ic="glass"] svg.icx .icx-gl { display: inline; fill: currentColor; fill-opacity: .2; stroke: none; }
-:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-o, [data-ic="glass"] svg.icx .icx-o { stroke-width: 1.75; }
-:root[data-ui="glass"] svg.icx:not([data-ic] *), [data-ic="glass"] svg.icx { filter: drop-shadow(0 -.5px 0 rgb(255 255 255 / .55)); }
+/* 玻璃（參考 iOS 26 Liquid Glass 的圖層堆疊）：
+   ① 底層：本體填色，由上往下變淡（像有厚度的玻璃）　② 本體外框變淡
+   ③ 鏡面亮邊：左上白色、往右下漸淡（圖示頁滑過時跟著游標移動）　④ 細節實色、往左上浮起，底下柔和投影
+   ⑤ 只有線條的圖示：半透明的玻璃管，中間一道細高光 */
+:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-gl, [data-ic="glass"] svg.icx .icx-gl { display: inline; fill: currentColor; fill-opacity: var(--icg-a, .32); stroke: none; mask: url(#ic-gm); }
+:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-b, [data-ic="glass"] svg.icx .icx-b { stroke-width: 1.5; stroke-opacity: .55; }
+:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-rim, [data-ic="glass"] svg.icx .icx-rim { display: inline; fill: none; stroke: url(#ic-rim); stroke-width: 1.1; }
+:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-d, [data-ic="glass"] svg.icx .icx-d { stroke-width: 2; translate: -.35px -.45px; filter: drop-shadow(0 .8px .6px rgb(0 0 0 / .3)); }
+:root[data-ui="glass"] svg.icx:not([data-ic] *):not(.icx-c) .icx-o, [data-ic="glass"] svg.icx:not(.icx-c) .icx-o { stroke-width: 2.6; stroke-opacity: .5; translate: none; filter: none; }
+:root[data-ui="glass"] svg.icx:not([data-ic] *) .icx-hl, [data-ic="glass"] svg.icx .icx-hl { display: inline; fill: none; stroke: #fff; stroke-opacity: .8; stroke-width: .8; translate: -.3px -.4px; }
+:root[data-ui="glass"] svg.icx:not([data-ic] *), [data-ic="glass"] svg.icx { filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / .12)); }
+:root[data-theme="dark"] { --icg-a: .4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --icg-a: .4; } }
 :root[data-ui="neu"] svg.icx:not([data-ic] *) .icx-o, [data-ic="neu"] svg.icx .icx-o { stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 :root[data-ui="neu"] svg.icx:not([data-ic] *) rect.icx-o, [data-ic="neu"] svg.icx rect.icx-o { rx: 3.5px; }
 :root[data-ui="neu"] svg.icx:not([data-ic] *), [data-ic="neu"] svg.icx { filter: drop-shadow(-1px -1px .5px var(--ic-nh)) drop-shadow(1px 1px 1px var(--ic-nl)); }
@@ -3205,8 +3215,8 @@ body.reduce #wall > .cell::after { animation: none !important; }
     const kids = [...svg.children].filter((e) => /^(path|rect|circle|ellipse|line|polyline|polygon)$/.test(e.tagName));
     if (!kids.length || getComputedStyle(svg).fill !== 'none') return;
     const closed = kids.filter(icClosed), open = kids.filter((e) => !icClosed(e));
-    svg.classList.add('icx'); kids.forEach((e) => e.classList.add('icx-o'));
-    if (!closed.length) return;
+    svg.classList.add('icx'); kids.forEach((e) => e.classList.add('icx-o', icClosed(e) ? 'icx-b' : 'icx-d'));
+    if (!closed.length) { const hl = icMk('g', { class: 'icx-hl' }); hl.append(...open.map((e) => icClone(e))); svg.append(hl); return; }
     svg.classList.add('icx-c');
     const id = 'icm' + (++icN), defs = icMk('defs'), box = { maskUnits: 'userSpaceOnUse', x: -2, y: -2, width: 28, height: 28 };
     const m1 = icMk('mask', { id: id + 'a', ...box }), m2 = icMk('mask', { id: id + 'b', ...box });
@@ -3216,7 +3226,8 @@ body.reduce #wall > .cell::after { animation: none !important; }
     const gl = icMk('g', { class: 'icx-gl' }); gl.append(...closed.map((e) => icClone(e)));
     const sol = icMk('g', { class: 'icx-fl icx-sol', mask: `url(#${id}a)` }); sol.append(...closed.map((e) => icClone(e)));
     const lin = icMk('g', { class: 'icx-fl icx-lin', mask: `url(#${id}b)` }); lin.append(...open.map((e) => icClone(e)));
-    svg.prepend(defs, gl); svg.append(sol, lin);
+    const rim = icMk('g', { class: 'icx-rim' }); rim.append(...closed.map((e) => icClone(e)));
+    svg.prepend(defs, gl); svg.append(rim, sol, lin);
   }
   // 複製出來的圖示（整段 innerHTML 搬家、cloneNode）遮罩 id 會重複：換新 id
   function icReId(svg) {
@@ -3226,7 +3237,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     svg.querySelectorAll(':scope > g[mask]').forEach((g) => g.setAttribute('mask', `url(#${id}${g.getAttribute('mask').slice(-2, -1)})`));
   }
   const icScan = (root) => { if (root.nodeType !== 1) return; if (root.matches?.(IC_SEL)) icDerive(root); else root.querySelectorAll?.(IC_SEL).forEach(icDerive); };
-  document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="ic-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#d3d9e1"/><stop offset=".55" stop-color="#97a1ae"/><stop offset="1" stop-color="#eef1f5"/></linearGradient></defs></svg>');
+  document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="ic-gmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/></linearGradient><mask id="ic-gm" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#ic-gmg)"/></mask><linearGradient id="ic-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="ic-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#d3d9e1"/><stop offset=".55" stop-color="#97a1ae"/><stop offset="1" stop-color="#eef1f5"/></linearGradient></defs></svg>');
   icScan(document.body);
   new MutationObserver((list) => { for (const r of list) for (const n of r.addedNodes) icScan(n); }).observe(document.body, { childList: true, subtree: true });
   // 圖示庫（標準造形）：元件卡、規格頁用；[名稱, 中文, 內容]
@@ -9900,6 +9911,21 @@ ${aiComponents(id)}`;
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && icpOn && !$('.icp-p', icp)?.hidden && ck.hidden && !cz.classList.contains('open')) { history.replaceState(null, '', '#/icons'); icpClose(); } });
     addEventListener('wall-style', () => icpOn && icpPaint());
+    // 動態光（只有玻璃風格、沒有開減少動態）：每個圖示換一組自己的亮邊漸層，方向＝圖示中心指向游標
+    let icpLit = null, icpLitN = 0;
+    const icpUnlit = () => { if (!icpLit) return; icpLit.querySelector(':scope > .icx-rim')?.style.removeProperty('stroke'); icpLit = null; };
+    icp.addEventListener('pointermove', (e) => {
+      const host = e.target.closest('.icp-it, .icp-big, .icp-rel button, .icp-six > div'), svg = host?.querySelector('svg.icx.icx-c');
+      const glassy = svg && (svg.closest('[data-ic]') ? svg.closest('[data-ic]').dataset.ic === 'glass' : document.documentElement.dataset.ui === 'glass');
+      if (!glassy || matchMedia('(prefers-reduced-motion: reduce)').matches || theme.motion.reduce) return icpUnlit();
+      if (svg !== icpLit) { icpUnlit(); icpLit = svg; }
+      let g = svg.querySelector(':scope > defs > linearGradient.icl');
+      if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient'); g.setAttribute('class', 'icl'); g.id = 'icl' + (++icpLitN); g.innerHTML = '<stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>'; svg.querySelector(':scope > defs').append(g); }
+      const r = svg.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), l = Math.hypot(dx, dy) || 1;
+      g.setAttribute('x1', (.5 + dx / l * .5).toFixed(3)); g.setAttribute('y1', (.5 + dy / l * .5).toFixed(3)); g.setAttribute('x2', (.5 - dx / l * .5).toFixed(3)); g.setAttribute('y2', (.5 - dy / l * .5).toFixed(3));
+      svg.querySelector(':scope > .icx-rim')?.style.setProperty('stroke', `url(#${g.id})`);
+    });
+    icp.addEventListener('pointerleave', icpUnlit);
     document.addEventListener('click', (e) => { if (e.target.closest('.icg-all')) { e.stopPropagation(); goIcons(); } }, true);
     new MutationObserver(() => { if (icpOn) icpPaint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-ui'] });
     // 單一元件預覽頁：只留這張卡片（尺寸照牆上），回報高度給內嵌它的詳細頁

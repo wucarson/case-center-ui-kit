@@ -620,7 +620,7 @@ button.wx-site:hover { background: var(--hover); }
 .wx-win { --bz: var(--card); --hl: rgb(255 255 255 / .5);   /* 外框＝卡片底色，只靠明暗做出內凹 */ position: relative; width: 216px; aspect-ratio: 21 / 23;   /* 接近方形（參考新幹線車窗） */ --wxr: calc(var(--r-2xl) * 2.2); border-radius: var(--wxr);   /* 圓角跟著外觀設定 */ background: linear-gradient(180deg, color-mix(in srgb, #000 11%, var(--bz)) 0%, var(--bz) 45%, color-mix(in srgb, #fff 45%, var(--bz)) 100%); box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 1.5px 0 1px var(--hl), 0 1px 0 var(--hl); }   /* 外框線：外緣一圈＋內側亮線 */   /* 內凹弧面：由外往中間連續變深，上半背光、下半受光，沒有分段的斜面 */
 :root[data-theme="dark"] .wx-win { --hl: rgb(255 255 255 / .14); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wx-win { --hl: rgb(255 255 255 / .14); } }
-.wx-glass { position: absolute; inset: 15px 14px 14px; border-radius: max(2px, calc(var(--wxr) - 14px)); overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 2.5px var(--hl);   /* 玻璃外圍框線：深線＋一圈亮邊 */ background: linear-gradient(180deg, #7fb2ec, #cfe3f6 62%, #8fa88c 63%, #6f8a6e); }
+.wx-glass { position: absolute; inset: 7px 6px 6px; border-radius: max(2px, calc(var(--wxr) - 6px));   /* 外框邊：上 7px、左右下 6px */ overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 2.5px var(--hl);   /* 玻璃外圍框線：深線＋一圈亮邊 */ background: linear-gradient(180deg, #7fb2ec, #cfe3f6 62%, #8fa88c 63%, #6f8a6e); }
 .wx-glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .wx-glass::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 1px rgb(0 0 0 / .18), inset 0 0 0 2.5px rgb(38 36 34 / .78);   /* 只留密封條，不加陰影 */ }   /* 最深處：密封條＋上緣深陰影 */
 /* 百褶窗簾：從收納槽拉下（transform），底邊一個拉把 */
@@ -4952,8 +4952,8 @@ void main(){
     vec2 fp=p+vec2(fbm(p*.08),fbm(p*.08+3.))*10.;   /* 冰晶紋：較大的羽狀枝晶＋細紋 */
     float a1=pow(abs(sin((fp.x+fp.y)*.26+n*9.)),8.),a2=pow(abs(sin((fp.x-fp.y)*.23+n*8.)),8.),a3=pow(abs(sin(fp.y*.32+n*6.)),10.),a4=pow(abs(sin((fp.x+fp.y)*.9+n*4.)),18.)*.6;
     float spk=step(.97,h(floor(p/4.)))*smoothstep(.35,0.,length(fract(p/4.)-.5))*(.5+.5*sin(T*5.+h(floor(p/4.)+2.)*40.));
-    col=mix(col,DK>.5?vec3(.75,.86,.98):vec3(.96,.99,1.),reg*(.348*(.3+.7*max(max(a1,a2),max(a3,a4)))+.132));col+=spk*reg*.36;   /* 不透明度降 40% */
-    col=mix(col,DK>.5?vec3(.5,.56,.64):vec3(.9,.93,.96),smoothstep(-22.,0.,dw)*.3);   /* 玻璃邊緣起霧 */
+    col=mix(col,DK>.5?vec3(.75,.86,.98):vec3(.96,.99,1.),reg*(.348*(.3+.7*max(max(a1,a2),max(a3,a4)))+.132)*(DK>.5?.25:1.));col+=spk*reg*.36*(DK>.5?.3:1.);   /* 深色：結霜再淡一半 */   /* 不透明度降 40% */
+    col=mix(col,DK>.5?vec3(.5,.56,.64):vec3(.9,.93,.96),smoothstep(-22.,0.,dw)*(DK>.5?.12:.3));   /* 玻璃邊緣起霧（深色較淡） */
   }
   if(dw>-9.&&!is(4.)){float k=smoothstep(-9.,0.,dw);vec2 nrm=normalize(p-S*.5);col.r=mix(col.r,scene(p-nrm*k*3.).r,k*.8);col.b=mix(col.b,scene(p+nrm*k*3.).b,k*.8);}   /* 玻璃厚度：窗緣色散 */
   if(is(3.))col+=vec3(1.,.42,.12)*smoothstep(-30.,0.,dw)*(.16+.05*sin(T*2.));   /* 高溫：窗緣灼熱光暈 */

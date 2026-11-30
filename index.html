@@ -623,13 +623,15 @@ button.wx-site:hover { background: var(--hover); }
 .wx-hold, .wx-hold * { animation-play-state: paused !important; }   /* 等卡片淡入後才開始 */
 @keyframes wx-wipe { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
 @keyframes wx-grow { from { scale: 1 0; } }
-.wx-enter > .wx-top { animation: wx-in calc(.45s * var(--dur)) var(--ease) both; }
-.wx-enter > .wx-now > * { animation: wx-in calc(.45s * var(--dur)) var(--ease) both; animation-delay: calc(100ms * var(--dur)); }
-.wx-enter > .wx-tabs { animation: wx-op calc(.4s * var(--dur)) var(--ease) both; animation-delay: calc(300ms * var(--dur)); }
-.wx-enter .wx-plot svg { animation: wx-wipe calc(.7s * var(--dur)) var(--ease) both; animation-delay: calc(400ms * var(--dur)); }   /* 折線與面積由左往右揭露 */
-.wx-enter .wx-dot, .wx-enter .wx-pv { animation: wx-op calc(.3s * var(--dur)) var(--ease) both; animation-delay: calc((420ms + var(--k, 0) * 90ms) * var(--dur)); }
-.wx-enter .wx-bars i { transform-origin: 50% 100%; animation: wx-grow calc(.5s * var(--dur)) var(--ease) both; animation-delay: calc((650ms + var(--k, 0) * 40ms) * var(--dur)); }
-.wx-enter .wx-pr, .wx-enter .wx-days, .wx-enter .wx-dt, .wx-enter .wx-nowcol { animation: wx-op calc(.4s * var(--dur)) var(--ease) both; animation-delay: calc(650ms * var(--dur)); }
+.wx-enter { --wxe: 1.5; }   /* 進場整體放慢 1.5 倍 */
+.wx-enter .wx-shade { transition-duration: calc(.42s * var(--dur) * var(--wxe)); }
+.wx-enter > .wx-top { animation: wx-in calc(.45s * var(--dur) * var(--wxe)) var(--ease) both; }
+.wx-enter > .wx-now > * { animation: wx-in calc(.45s * var(--dur) * var(--wxe)) var(--ease) both; animation-delay: calc(100ms * var(--dur) * var(--wxe)); }
+.wx-enter > .wx-tabs { animation: wx-op calc(.4s * var(--dur) * var(--wxe)) var(--ease) both; animation-delay: calc(300ms * var(--dur) * var(--wxe)); }
+.wx-enter .wx-plot svg { animation: wx-wipe calc(.7s * var(--dur) * var(--wxe)) var(--ease) both; animation-delay: calc(400ms * var(--dur) * var(--wxe)); }   /* 折線與面積由左往右揭露 */
+.wx-enter .wx-dot, .wx-enter .wx-pv { animation: wx-op calc(.3s * var(--dur) * var(--wxe)) var(--ease) both; animation-delay: calc((420ms + var(--k, 0) * 90ms) * var(--dur) * var(--wxe)); }
+.wx-enter .wx-bars i { transform-origin: 50% 100%; animation: wx-grow calc(.5s * var(--dur) * var(--wxe)) var(--ease) both; animation-delay: calc((650ms + var(--k, 0) * 40ms) * var(--dur) * var(--wxe)); }
+.wx-enter .wx-pr, .wx-enter .wx-days, .wx-enter .wx-dt, .wx-enter .wx-nowcol { animation: wx-op calc(.4s * var(--dur) * var(--wxe)) var(--ease) both; animation-delay: calc(650ms * var(--dur) * var(--wxe)); }
 @container (max-width: 460px) { .wx-lg { display: none; } }
 @media (max-width: 540px) { #c-wx { grid-row: span 3; } }
 .ht > b { font-weight: 500; color: var(--muted); display: flex; align-items: center; white-space: nowrap; padding-right: 4px; }
@@ -5031,9 +5033,9 @@ void main(){
       const start = () => {
         if (+getComputedStyle(cell).opacity < .5 && performance.now() - t0 < 3000) { setTimeout(start, 40); return; }
         w.classList.remove('wx-hold');
-        setTimeout(() => tween(0, to, 800, (x) => { n.textContent = Math.round(x); }), 100 * ANIM);
-        setTimeout(() => { if (!busy) winEl.classList.remove('shut'); }, 260 * ANIM);
-        setTimeout(() => w.classList.remove('wx-enter'), 1800 * ANIM);
+        setTimeout(() => tween(0, to, 1200, (x) => { n.textContent = Math.round(x); }), 150 * ANIM);
+        setTimeout(() => { if (!busy) winEl.classList.remove('shut'); }, 390 * ANIM);
+        setTimeout(() => w.classList.remove('wx-enter'), 2700 * ANIM);
       };
       start();
     };

@@ -5017,7 +5017,12 @@ void main(){
     const go = async (i) => {
       if (busy) return; busy = true;
       winEl.classList.add('shut'); await wait(460);
-      const L = render(i, true); win?.set(L.fx, true);
+      const from = WX_LOCS[cur].t, L = render(i, stillWx()); win?.set(L.fx, true);
+      if (!stillWx()) {   // 跟卡片進場同一套過渡：地點 → 溫度從上一個地點滾到新值 → 折線揭露 → 圓點、降雨柱依序
+        const w = $('.wx', body), n = $('.wx-now .num', w); w.classList.add('wx-enter'); n.textContent = from;
+        setTimeout(() => tween(from, L.t, 1200, (x) => { n.textContent = Math.round(x); }), 150 * ANIM);
+        setTimeout(() => w.classList.remove('wx-enter'), 2700 * ANIM);
+      }
       await wait(160); winEl.classList.remove('shut'); busy = false;
     };
     win?.set(render(0, false).fx, true);

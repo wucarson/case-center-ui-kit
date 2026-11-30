@@ -1204,6 +1204,15 @@ button.wx-site:hover { background: var(--hover); }
 .dt-stage:has(> .dt-bar) { padding-top: 84px; }
 .dt-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: 52px; padding: 0 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line-subtle); border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; background: var(--surface); }   /* 實色：底下的點狀底紋、斜線不透上來 */
 .dt-bar > .sp { flex: 1; }
+/* 主色快速切換：小圓色票，選中外圈主色環；右側一條垂直線跟播放／新分頁鈕分開 */
+.dt-pc { display: inline-flex; align-items: center; gap: 8px; }
+.dt-pc button { width: 16px; height: 16px; padding: 0; border: 0; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); cursor: pointer; transition: scale calc(.2s * var(--dur)) var(--ease), box-shadow calc(.2s * var(--dur)); }
+.dt-pc button:hover { scale: 1.15; }
+.dt-pc button:active { scale: .9; }
+.dt-pc button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--c); }
+.dt-pc button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.dt-sep { flex: none; width: 1px; height: 20px; background: var(--line); }
+@media (max-width: 640px) { .dt-pc, .dt-sep { display: none; } }
 .dt-dev { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-md); background: var(--soft); box-shadow: var(--inset); }
 .dt-dev button, .dt-open { width: 32px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: max(2px, calc(var(--r-md) - 3px)); background: none; color: var(--weak); cursor: pointer; transition: background calc(.2s * var(--dur)), color calc(.2s * var(--dur)); }
 .dt-dev button:hover, .dt-open:hover { color: var(--ink); }
@@ -6510,6 +6519,8 @@ void main(){
       else if (e.key === 'Tab') langOpen(false); });
     document.addEventListener('pointerdown', (e) => { if (!langMenu.hidden && !e.target.closest('.lang-w')) langOpen(false); });
     const PRIMARY_SWATCHES = [['#1f6fff', '藍'], ['#4f46e5', '靛'], ['#7c3aed', '紫'], ['#0f9d58', '綠'], ['#ea580c', '橘'], ['#e11d48', '紅']];
+    window.__wallPrimary = { list: PRIMARY_SWATCHES, get: () => theme.color.primary,
+      set: (v) => { theme.color.primary = v; changed(); if (cz.classList.contains('open')) renderAll(); dispatchEvent(new CustomEvent('wall-primary')); } };
     const RADIUS = [['方正', { card: 8, control: 6, pill: 'soft' }, '3px'], ['適中', DEFAULT.shape, '8px'], ['圓潤', { card: 28, control: 14, pill: 'full' }, '14px']];
     const MOTION = [['關', null, 'M5 12h14'], ['少', { speed: 1.25, bounce: 'none' }, 'M4 16c4 0 6-8 16-8'], ['標準', { speed: 1, bounce: 'standard' }, 'M3 17c3 0 4-10 8-10s3 7 6 7 2-3 4-3']];
     const CAT_LABEL = { 輸入: '表單', 導覽: '導覽', 狀態: '狀態', 資料: '資料', 圖表: '圖表' };
@@ -9453,6 +9464,12 @@ ${aiComponents(id)}`;
     }
     /* 預覽尺寸：桌機＝牆上的卡片直接搬進來（可暫停、操作）；平板、手機＝內嵌單一元件預覽頁，寬度 768／375，
        元件的手機版規則（例：資料表格隱藏名稱欄、767px 以下的觸控規則）才會真的生效。選過的尺寸換元件時保留 */
+    // 主色快速切換（詳細頁工具列）：同外觀設定的 6 個色票；選中＝外圈主色環
+    const dtPrimary = () => { const P = window.__wallPrimary; if (!P) return ''; const cur = P.get();
+      return `<div class="dt-pc" role="group" aria-label="主色">${P.list.map(([v, n]) => `<button type="button" style="--c:${v}" data-c="${v}" aria-pressed="${cur === v}" aria-label="主色：${n}" title="${n}"></button>`).join('')}</div>`; };
+    const dtPcPaint = () => { const cur = window.__wallPrimary?.get(); document.querySelectorAll('.dt-pc button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === cur))); };
+    document.addEventListener('click', (e) => { const b = e.target.closest('.dt-pc button'); if (!b || !window.__wallPrimary) return; window.__wallPrimary.set(b.dataset.c); dtPcPaint(); });
+    addEventListener('wall-primary', dtPcPaint);
     const DEVS = [[0, '桌機', '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/></svg>'], [768, '平板（768）', '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg>'], [375, '手機（375）', '<svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="18" rx="2"/><path d="M11 18h2"/></svg>']];
     const pvUrl = (id) => { const u = new URL(location.href); u.hash = ''; u.search = '?preview=' + SLUG[id]; return u.href; };
     let devW = 0;
@@ -9508,7 +9525,7 @@ ${aiComponents(id)}`;
           <p class="dt-def">${esc(d.d)}</p>${akaHtml(id, d)}
           <div class="doc-code">${d.r.split('・').map((x) => `<code>${esc(x)}</code>`).join('')}</div>
         </header>
-        <section class="dt-stage" aria-label="互動示範"><div class="dt-bar"><div class="dt-dev" role="group" aria-label="預覽尺寸">${DEVS.map(([w, n, ic]) => `<button type="button" data-dev="${w}" aria-pressed="false" aria-label="${n}" title="${n}">${ic}</button>`).join('')}</div><span class="dt-dev-w" aria-live="polite"></span><span class="sp"></span>${STATIC.has(id) ? '' : '<div class="dt-play"><button type="button" class="dt-pp"></button></div>'}<a class="dt-open" href="${pvUrl(id)}" target="_blank" rel="noopener" aria-label="在新分頁開啟預覽" title="在新分頁開啟"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a></div><div class="dt-grip" role="separator" aria-orientation="vertical" aria-label="預覽寬度（拖曳或用左右鍵調整，雙擊回到全寬）" tabindex="0"><i></i></div></section>
+        <section class="dt-stage" aria-label="互動示範"><div class="dt-bar"><div class="dt-dev" role="group" aria-label="預覽尺寸">${DEVS.map(([w, n, ic]) => `<button type="button" data-dev="${w}" aria-pressed="false" aria-label="${n}" title="${n}">${ic}</button>`).join('')}</div><span class="dt-dev-w" aria-live="polite"></span><span class="sp"></span>${dtPrimary()}<i class="dt-sep" aria-hidden="true"></i>${STATIC.has(id) ? '' : '<div class="dt-play"><button type="button" class="dt-pp"></button></div>'}<a class="dt-open" href="${pvUrl(id)}" target="_blank" rel="noopener" aria-label="在新分頁開啟預覽" title="在新分頁開啟"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a></div><div class="dt-grip" role="separator" aria-orientation="vertical" aria-label="預覽寬度（拖曳或用左右鍵調整，雙擊回到全寬）" tabindex="0"><i></i></div></section>
         </div>
         ${SPEC[id] ? `<div class="tabs dt-tabs" role="tablist" aria-label="內容"><i></i><button class="tab" type="button" role="tab" id="dt-tab-basic" aria-controls="dt-pn-basic" data-tab="basic">指南</button><button class="tab" type="button" role="tab" id="dt-tab-variants" aria-controls="dt-pn-variants" data-tab="variants">規格</button></div>` : ''}
         <div class="dt-panel" data-panel="basic" id="dt-pn-basic" role="tabpanel" aria-labelledby="dt-tab-basic">${basicHtml(id, d)}</div>

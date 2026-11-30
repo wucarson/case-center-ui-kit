@@ -4095,7 +4095,7 @@ void main(){
       const K = parseFloat(getComputedStyle(de).getPropertyValue('--dur')) || 1;   // 動畫速度設定（時間軸整條跟著縮放）
       const cl = (x) => Math.max(0, Math.min(1, x)), seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
       const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2), ein = (x) => x * x, eout = (x) => 1 - Math.pow(1 - x, 3);
-      const OPEN = 300, BG1 = 760, TRAV0 = 950, TRAV1 = 1600, EXIT0 = 1450, END = 1950, SPIN = dark ? 1 : -1;
+      const OPEN = 300, BG1 = 640, TRAV0 = 1050, TRAV1 = 1650, EXIT0 = 1500, END = 2000, SPIN = dark ? 1 : -1;
       const rc = dark ? [180, 205, 255] : [255, 228, 180], cc = dark ? [190, 120, 255] : [255, 190, 110];   // 光環、速度線顏色
       const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
       const DISC = M * 0.42;   // 底色被裁成的圓盤半徑（快照座標）
@@ -4109,41 +4109,55 @@ void main(){
         el.style.viewTransitionName = 'wmo-' + i; el.style.viewTransitionClass = 'wmo';
         return { el, name: 'wmo-' + i, dx, dy, d, ux: Math.cos(ang), uy: Math.sin(ang), k: d / maxD, flyAt: 0, spin: (rnd() - 0.5) * 60 };
       });
-      [...objs].sort(() => rnd() - 0.5).forEach((o, i, a) => { o.flyAt = TRAV0 + (i / Math.max(1, a.length - 1)) * 220; });   // 穿越時隨機順序迎面飛來
+      [...objs].sort(() => rnd() - 0.5).forEach((o, i, a) => { o.flyAt = TRAV0 + (i / Math.max(1, a.length - 1)) * 200; });   // 穿越時隨機順序迎面飛來
+
+      /* ---- 隧道內壁：依離中心遠近分三圈（遠＝前圈、近＝後圈），同一圈依原本的方向平均分佈；z＝深度（0＝前圈） ---- */
+      const RINGS = 3, Z0 = [0, 0.9, 2.2], RW = maxD * 0.72, SC = 0.55, TILT = -40;
+      const byD = [...objs].sort((a, b) => b.d - a.d), per = Math.ceil(byD.length / RINGS);
+      byD.forEach((o, i) => { o.ring = Math.min(RINGS - 1, Math.floor(i / per)); });
+      for (let j = 0; j < RINGS; j++) {
+        const g = objs.filter((o) => o.ring === j).sort((a, b) => Math.atan2(a.uy, a.ux) - Math.atan2(b.uy, b.ux));
+        g.forEach((o, i) => { o.th = (g.length ? Math.atan2(g[0].uy, g[0].ux) : 0) + j * 0.6 + i * 2 * Math.PI / g.length; });
+      }
+      const nrm = (d) => ((d + 540) % 360) - 180;   // 角度換到 -180～180，轉最短的方向
+      // 內壁上的位置：z 越深越靠中心、越小；卡片沿內壁切線擺放、往隧道深處倒
+      const wall = (o, z, rot) => {
+        const s = 1 / (1 + Math.max(-0.95, z)), a = o.th + rot, R = RW * s;
+        return { x: Math.cos(a) * R - o.dx, y: Math.sin(a) * R - o.dy, rz: nrm(a * 180 / Math.PI + 90), rx: TILT, s: SC * s };
+      };
+      const mix = (p, k) => ({ x: lerp(0, p.x, k), y: lerp(0, p.y, k), rz: lerp(0, p.rz, k), rx: lerp(0, p.rx, k), s: lerp(1, p.s, k) });   // 原位 → 內壁
+      const tw = (p) => `perspective(900px) translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) rotateZ(${p.rz.toFixed(1)}deg) rotateX(${p.rx.toFixed(1)}deg) scale(${p.s.toFixed(4)})`;
 
       /* ---- 物件軌跡（t＝毫秒，回傳 transform／opacity／filter）---- */
-      const tf = (x, y, s, rz, rx, ry) => `perspective(900px) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg) scale(${s.toFixed(4)})`;
-      // 吸入：從自己的位置沿螺旋縮進中心（離中心越遠越晚出發）
+      // 吸入：先往外散開貼上內壁，再由最深的一圈開始，一圈圈沿內壁滑進中心點（邊滑邊轉）
       const pullAt = (o, t) => {
-        const a0 = OPEN + 40 + 380 * o.k, u = seg(t, a0, a0 + 430), e = ein(u), th = SPIN * (200 * Math.PI / 180) * e;
-        const px = (o.dx * Math.cos(th) - o.dy * Math.sin(th)) * (1 - e), py = (o.dx * Math.sin(th) + o.dy * Math.cos(th)) * (1 - e);
-        const pre = t < a0 ? 0.03 * io(seg(t, 0, OPEN)) : 0;   // 開門時微微被吸
-        return { transform: tf(px - o.dx - o.dx * pre, py - o.dy - o.dy * pre, Math.max(0.02, 1 - pre - 0.97 * e), SPIN * 280 * e, o.uy * 50 * u, -o.ux * 50 * u),
-          opacity: u > 0.82 ? cl((1 - u) / 0.18) : 1, filter: `blur(${(5 * u).toFixed(2)}px)` };
+        const v = io(seg(t, 120 + 40 * o.ring, 520 + 40 * o.ring));
+        const a0 = 560 + (RINGS - 1 - o.ring) * 110, u = seg(t, a0, a0 + 420), e = ein(u);
+        const z = Z0[o.ring] + 9 * e, rot = SPIN * (0.25 * v + 1.6 * e), w = wall(o, z, rot);
+        return { transform: tw(u > 0 ? w : mix(w, v)), opacity: cl(1 - (z - 5) / 4), filter: `blur(${(1.2 * v + 4 * e).toFixed(2)}px)` };
       };
-      // 穿越：從中心深處迎面飛來，放大、透視傾斜，從鏡頭旁擦身飛出畫面；出口：從中心飛回原位落定
-      const FLYD = 380, LANDD = 380;
+      // 穿越：從深處沿內壁往外飛，擦過鏡頭飛出畫面；出口：從前圈內壁滑回原位落定
+      const FLYD = 360, LANDD = 400;
       const newAt = (o, t) => {
         const fe = o.flyAt + FLYD, l0 = Math.max(EXIT0 + 60 * o.k, fe);   // 飛完才落定
-        const hidden = { transform: tf(-o.dx, -o.dy, 0.02, 0, 0, 0), opacity: 0, filter: 'blur(0px)' };
+        const hidden = { transform: tw(wall(o, 9, 0)), opacity: 0, filter: 'blur(0px)' };
         if (t < o.flyAt) return hidden;
         if (t < fe) {
-          const f = seg(t, o.flyAt, fe), e = f * f * f, R = lerp(0, maxD * 1.35, e);
-          return { transform: tf(o.ux * R - o.dx, o.uy * R - o.dy, lerp(0.05, 2.6, e), o.spin * f, -o.uy * 40 * e, o.ux * 40 * e),
-            opacity: f < 0.15 ? f / 0.15 : f > 0.8 ? (1 - f) / 0.2 : 1, filter: `blur(${(e * 6).toFixed(2)}px)` };
+          const f = seg(t, o.flyAt, fe), z = lerp(9, -0.75, Math.pow(f, 1.6));
+          return { transform: tw(wall(o, z, SPIN * -1.2 * (1 - f))), opacity: f < 0.15 ? f / 0.15 : f > 0.85 ? (1 - f) / 0.15 : 1, filter: `blur(${(f > 0.6 ? (f - 0.6) * 12 : 0).toFixed(2)}px)` };
         }
         if (t < l0) return hidden;
-        const u = seg(t, l0, l0 + LANDD), e = eout(u);
-        const s = u < 0.75 ? lerp(0.08, 1.04, eout(u / 0.75)) : lerp(1.04, 1, (u - 0.75) / 0.25);
-        return { transform: tf(-o.dx * (1 - e), -o.dy * (1 - e), s, SPIN * -30 * (1 - e), o.uy * 25 * (1 - e), -o.ux * 25 * (1 - e)),
-          opacity: cl(u / 0.3), filter: `blur(${(4 * (1 - e)).toFixed(2)}px)` };
+        const u = seg(t, l0, l0 + LANDD), e = eout(u), back = u < 0.8 ? 0 : (u - 0.8) / 0.2;
+        const p = mix(wall(o, 1.2, SPIN * 0.3), 1 - e);
+        p.s *= 1 + 0.04 * Math.sin(Math.PI * Math.min(1, back * 1.0)) * (u > 0.8 ? 1 : 0);   // 落定時微微回彈
+        return { transform: tw(p), opacity: cl(u / 0.3), filter: `blur(${(4 * (1 - e)).toFixed(2)}px)` };
       };
 
       /* ---- 底色（root 快照）：舊＝裁成圓盤旋轉縮進入口；新＝出口時從中央的圓擴張 ---- */
       const rootOld = (t) => {
         const p = seg(t, OPEN, BG1), pe = ein(p), s = t < OPEN ? 1 - 0.03 * io(seg(t, 0, OPEN)) : lerp(0.97, 0.04, pe);
         const mR = t < OPEN ? maxD + 40 : lerp(maxD + 40, DISC, eout(seg(t, OPEN, OPEN + 220)));
-        return { s, rot: SPIN * 160 * pe * pe, mR, blur: 7 * p, br: 1 + 0.5 * pe, vis: t < BG1 };
+        return { s, rot: SPIN * 160 * pe * pe, mR, blur: 7 * p, br: 1 + 0.12 * pe, vis: t < BG1 };
       };
       const Q = (t) => (maxD + 30) * eout(seg(t, EXIT0 - 50, END - 150));   // 新底色的圓
       const fringe = (t) => t < OPEN ? 0 : t < BG1 ? 5 * seg(t, OPEN, BG1) : 5 * (1 - seg(t, EXIT0, END));

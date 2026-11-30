@@ -216,10 +216,10 @@ h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height:
 .icp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .icp-tags button { height: 26px; padding: 0 10px; border: 0; border-radius: var(--r-pill); background: var(--soft); color: var(--ink); font: inherit; font-size: calc(12px * var(--fs-k)); cursor: pointer; }
 .icp-tags button:hover { background: var(--tint); color: var(--selected-fg, var(--primary)); }
-.icp-rel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.icp-rel button { aspect-ratio: 1; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-md); background: var(--soft); color: var(--icp-c, var(--ink)); cursor: pointer; }
+.icp-rel { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 -6px; }   /* 相關圖示：不放底色方塊，緊湊排列 */
+.icp-rel button { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--icp-c, var(--ink)); cursor: pointer; transition: background calc(.15s * var(--dur)); }
 .icp-rel button:hover { background: var(--tint); }
-.icp-rel svg.ic { width: 20px; height: 20px; }
+.icp-rel svg.ic { width: 18px; height: 18px; }
 .icp-gp { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: calc(13px * var(--fs-k)); }
 .icp-seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: var(--r-pill); background: var(--soft); }
 .icp-seg button { height: 28px; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: none; color: var(--muted); font: inherit; cursor: pointer; transition: background calc(.2s * var(--dur)), color calc(.2s * var(--dur)); }

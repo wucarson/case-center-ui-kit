@@ -4817,7 +4817,7 @@ void main(){
     const pos = (i, y) => `left:${((i + .5) / 7 * 100).toFixed(2)}%;top:${(y / 60 * 100).toFixed(1)}%`;
     const lab = (h, i) => i === WX_NOW ? '現在' : h + ' 時';
     return `<div class="wx-dc"><i class="wx-nowcol" style="--n:${WX_NOW}" aria-hidden="true"></i>
-      <div class="wx-dt" aria-hidden="true">${H.map(([h, k, , p], i) => `<span>${i && k === H[i - 1][1] ? wxIcon(k).replace('<svg', '<svg style="visibility:hidden"') : wxIcon(k)}${wxRain(p)}</span>`).join('')}</div>
+      <div class="wx-dt" aria-hidden="true">${H.map(([h, k, , p], i) => `<span>${wxIcon(k)}${wxRain(p)}</span>`).join('')}</div>
       <div class="wx-plot">
         <svg viewBox="0 0 70 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="5" y1="0" x2="65" y2="0">${stops}</linearGradient></defs><path fill="url(#${id})" fill-opacity=".14" d="${line} L65 58 L5 58 Z"/><path class="tl" stroke="url(#${id})" d="${line}"/></svg>
         ${H.map(([h, k, t], i) => `<b class="wx-pv" style="${pos(i, ty(t))};--k:${i}">${t}°</b><i class="wx-dot" style="${pos(i, ty(t))};--k:${i};background:${wxTC(t)}"></i>`).join('')}

@@ -1948,6 +1948,12 @@ body.reduce::before, body.reduce::after { animation: none !important; }
   box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 color-mix(in srgb, var(--hi) 35%, transparent), var(--shadow);
 }
 :root[data-ui="glass"] .cell:hover { box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 color-mix(in srgb, var(--hi) 35%, transparent), var(--shadow-lift); }
+/* 圖示頁的區塊（圖示格、設計規範、用法、詳情面板）：模糊度、亮邊、陰影同元件卡片 */
+:root[data-ui="glass"] :is(.icp-box, .icp-rules > div, .icp-code, .icp-p) {
+  -webkit-backdrop-filter: blur(var(--glass-blur, 22px)) saturate(170%); backdrop-filter: blur(var(--glass-blur, 22px)) saturate(170%);
+  box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 color-mix(in srgb, var(--hi) 35%, transparent), var(--shadow);
+}
+:root[data-ui="glass"] .icp-p { box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 color-mix(in srgb, var(--hi) 35%, transparent), var(--shadow-lift); }
 
 
 /* 間距「緊」：內距、元件高度、字級各縮一級，適合資料多的畫面（設定面板「間距」同時調卡片距離） */

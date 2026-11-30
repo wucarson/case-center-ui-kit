@@ -523,7 +523,7 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .wx-menu button:hover, .wx-menu button:focus-visible { background: var(--hover); outline: none; }
 .wx-menu button[aria-selected="true"] { background: color-mix(in srgb, var(--primary) 10%, transparent); color: var(--primary); font-weight: 600; }
 /* 嚴重天氣：只在豪雨、高溫、低溫、颱風時出現的小標籤 */
-.wx-tag { cursor: help; justify-self: start; margin-bottom: 2px; padding: 1px 8px !important; line-height: 1.5; padding: 2px 9px; border-radius: var(--r-pill); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; white-space: nowrap; }
+.wx-tag { justify-self: start; margin-bottom: 2px; padding: 1px 8px !important; line-height: 1.5; padding: 2px 9px; border-radius: var(--r-pill); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; white-space: nowrap; }
 .wx-tag[data-lv="warn"] { background: var(--warn-bg); color: var(--warn-fg); }
 .wx-tag[data-lv="danger"] { background: var(--danger-bg); color: var(--danger-fg); }
 /* 當日／當週切換 */
@@ -577,13 +577,12 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .wx-pv { position: absolute; translate: -50% -100%; margin-top: -6px; color: var(--ink); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
 .wx-pv.lo { translate: -50% 0; margin-top: 3px; color: color-mix(in srgb, var(--ink) 45%, var(--muted)); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 500; }
 /* 資料點圓點：高溫橘點、降雨藍點；滑過放大並顯示說明 */
-.wx-dot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--wx-tc); box-shadow: 0 0 0 2px var(--card); cursor: default; transition: scale calc(.15s * var(--dur)); }
+.wx-dot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--wx-tc); box-shadow: 0 0 0 2px var(--card); }
 .wx-bars.wk { height: 24%; }   /* 當週降雨柱：數值標在柱頂 */
 .wx-bars.wk i { position: relative; width: 14px; }
 .wx-bars.wk small { position: absolute; bottom: 100%; left: 50%; translate: -50% -2px; font-style: normal; color: color-mix(in srgb, var(--ink) 45%, var(--muted)); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .wx-bars.wk i.hi small { color: var(--c1); font-weight: 600; }
 .wx-dot.lo { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--wx-tc); }   /* 低溫：空心 */
-.wx-dot:hover { scale: 1.6; }
 .wx-wc-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: var(--muted); font-size: calc(11px * var(--fs-k) * var(--rk, 1)); }
 .wx-lg { display: flex; gap: 10px; }
 .wx-lg span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
@@ -4790,7 +4789,7 @@ void main(){
     return L.alert[1];
   };
   const wxNow = (L) => `<div class="wx-now" role="group" aria-label="${L.site}${L.alert ? '，' + wxAlertNote(L) : ''}，現在 ${L.st}，${L.t} 度，最高 ${L.hi} 度、最低 ${L.lo} 度">${wxIcon(L.k)}<b class="num" aria-hidden="true">${L.t}</b><span aria-hidden="true">°C</span>
-      <div class="wx-ns" aria-hidden="true">${L.alert ? `<span class="wx-tag" data-lv="${L.alert[0]}" title="${wxAlertNote(L)}">${L.alert[1]}</span>` : ""}<b>${L.st}</b><span>高 ${L.hi}° · 低 ${L.lo}°</span></div></div>`;
+      <div class="wx-ns" aria-hidden="true">${L.alert ? `<span class="wx-tag" data-lv="${L.alert[0]}">${L.alert[1]}</span>` : ""}<b>${L.st}</b><span>高 ${L.hi}° · 低 ${L.lo}°</span></div></div>`;
   // 溫度色階（參考 iOS 天氣）：冷＝圖表藍、舒適＝成功綠、偏熱＝警示、炎熱＝危險；沿用主題語意色
   const WX_TS = [[6, 'var(--c1)'], [17, 'var(--success)'], [25, 'var(--warn)'], [33, 'var(--danger)']];
   const wxTC = (t) => {
@@ -4821,18 +4820,18 @@ void main(){
       <div class="wx-dt" aria-hidden="true">${H.map(([h, k, , p], i) => `<span>${i && k === H[i - 1][1] ? wxIcon(k).replace('<svg', '<svg style="visibility:hidden"') : wxIcon(k)}${wxRain(p)}</span>`).join('')}</div>
       <div class="wx-plot">
         <svg viewBox="0 0 70 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="5" y1="0" x2="65" y2="0">${stops}</linearGradient></defs><path fill="url(#${id})" fill-opacity=".14" d="${line} L65 58 L5 58 Z"/><path class="tl" stroke="url(#${id})" d="${line}"/></svg>
-        ${H.map(([h, k, t], i) => `<b class="wx-pv" style="${pos(i, ty(t))};--k:${i}">${t}°</b><i class="wx-dot" style="${pos(i, ty(t))};--k:${i};background:${wxTC(t)}" title="${lab(h, i)} ${t}°"></i>`).join('')}
+        ${H.map(([h, k, t], i) => `<b class="wx-pv" style="${pos(i, ty(t))};--k:${i}">${t}°</b><i class="wx-dot" style="${pos(i, ty(t))};--k:${i};background:${wxTC(t)}"></i>`).join('')}
       </div>
-      <div class="wx-days" role="list" aria-label="當日天氣（每 2 小時）">${H.map(([h, k, t, p], i) => `<span role="listitem" class="${p >= 60 ? 'no' : ''}" title="${p >= 60 ? '不建議外勤' : ''}" aria-label="${lab(h, i)}，${WX_LABEL[k]}，${t} 度，降雨機率 ${p}%${p >= 60 ? '，不建議外勤' : ''}">${i === WX_NOW ? '現在' : h + '時'}</span>`).join('')}</div></div>`;   /* 時間放最下方，跟當週的日期列對齊 */
+      <div class="wx-days" role="list" aria-label="當日天氣（每 2 小時）">${H.map(([h, k, t, p], i) => `<span role="listitem" class="${p >= 60 ? 'no' : ''}" aria-label="${lab(h, i)}，${WX_LABEL[k]}，${t} 度，降雨機率 ${p}%${p >= 60 ? '，不建議外勤' : ''}">${i === WX_NOW ? '現在' : h + '時'}</span>`).join('')}</div></div>`;   /* 時間放最下方，跟當週的日期列對齊 */
   };
   let wxGid = 0;
   // 當週（參考 iOS 天氣 10 天預報）：每天一根直立的溫度範圍條，7 天共用同一把尺；條的顏色依溫度由低到高；今天標出現在溫度
   const wxWeek = (L) => {
     const D7 = L.days, lo = Math.min(...D7.map((d) => d[3])), hi = Math.max(...D7.map((d) => d[2])), f = (t) => ((t - lo) / Math.max(1, hi - lo)).toFixed(3);
     return `<div class="wx-wc">
-      <div class="wx-rg" role="list" aria-label="一週天氣">${D7.map(([d, k, h, l, ok, p], i) => `<div class="wx-rc" role="listitem" style="--k:${i}" aria-label="${d} ${WX_LABEL[k]}，${l} 到 ${h} 度，降雨 ${p}%，${ok ? '適合外勤' : '不建議外勤'}"><b>${h}°</b><i class="wx-rb" aria-hidden="true"><i class="wx-rf" style="--a:${f(l)};--b:${f(h)};--tl:${wxTC(l)};--th:${wxTC(h)}"></i>${i === 0 ? `<i class="wx-rn" style="--y:${f(Math.min(h, Math.max(l, L.t)))}" title="現在 ${L.t}°"></i>` : ''}</i><small>${l}°</small></div>`).join('')}</div>
+      <div class="wx-rg" role="list" aria-label="一週天氣">${D7.map(([d, k, h, l, ok, p], i) => `<div class="wx-rc" role="listitem" style="--k:${i}" aria-label="${d} ${WX_LABEL[k]}，${l} 到 ${h} 度，降雨 ${p}%，${ok ? '適合外勤' : '不建議外勤'}"><b>${h}°</b><i class="wx-rb" aria-hidden="true"><i class="wx-rf" style="--a:${f(l)};--b:${f(h)};--tl:${wxTC(l)};--th:${wxTC(h)}"></i>${i === 0 ? `<i class="wx-rn" style="--y:${f(Math.min(h, Math.max(l, L.t)))}"></i>` : ''}</i><small>${l}°</small></div>`).join('')}</div>
       <div class="wx-rps" aria-hidden="true">${D7.map(([, , , , , p]) => wxRain(p)).join('')}</div>
-      <div class="wx-days" aria-hidden="true">${D7.map(([d, , , , ok]) => `<span class="${ok ? 'ok' : ''}" title="${ok ? '適合外勤' : '不建議外勤'}">${d}</span>`).join('')}</div></div>`;
+      <div class="wx-days" aria-hidden="true">${D7.map(([d, , , , ok]) => `<span class="${ok ? 'ok' : ''}">${d}</span>`).join('')}</div></div>`;
   };
   const wxTabs = (view) => `<div class="wx-tabs" role="tablist" aria-label="時段">${[['day', '當日'], ['week', '當週']].map(([v, n]) => `<button type="button" role="tab" data-v="${v}" aria-selected="${v === view}">${n}</button>`).join('')}</div>`;
   // 整個元件：地點＋當日／當週切換、現在天氣、當日逐時或當週圖表、車窗；win＝false 時不放車窗；btn＝地點可點（展示牆卡片）

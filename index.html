@@ -7,7 +7,7 @@
 <script>if (location.hash.length > 1 && !/[?&]preview=/.test(location.search)) document.documentElement.classList.add('boot-dt');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="./icons/wall.css?v=20261201-icon-more">
+<link rel="stylesheet" href="./icons/wall.css?v=20261201-icon-filter-headings">
 <style>
 /* 版面：4 欄 bento（固定列高、dense 補位）。元件清單取自 case-center-ui-redesign/src/app/shared；配色為展示牆的高對比漸層延伸版 */
 :root {
@@ -9900,7 +9900,7 @@ ${aiComponents(id)}`;
     function loadIconPage() {
       if (iconLoading) return iconLoading;
       icp.innerHTML = '<header class="icp-hd"><h2 id="icp-title" tabindex="-1">圖示</h2><p role="status">正在載入完整圖示庫…</p></header>';
-      iconLoading = import('./icons/assets/wall.js?v=20261201-icon-more').then(m => m.mountWallIcons(icp)).then(c => (iconController = c)).catch(e => {
+      iconLoading = import('./icons/assets/wall.js?v=20261201-icon-filter-headings').then(m => m.mountWallIcons(icp)).then(c => (iconController = c)).catch(e => {
         iconLoading = null;
         icp.innerHTML = '<header class="icp-hd"><h2 id="icp-title">圖示</h2><p role="alert">圖示庫載入未完成，請確認連線。直接開啟本機檔案時，請先執行 npm run icons:preview。</p><button class="icp-btn" type="button" data-icons-retry>重新載入</button></header>';
         throw e;

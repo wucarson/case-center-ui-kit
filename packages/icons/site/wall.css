@@ -2,6 +2,9 @@
 #icons.icp-native{--iw-color:var(--ink);--icp-c:var(--iw-color);color:var(--ink)}
 .icp-native .iw-result-head{justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .icp-native .iw-result-options{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.icp-native .iw-result-options button{height:28px;font-size:calc(12px * var(--fs-k))}
+.icp-native .iw-complete{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:calc(12px * var(--fs-k));cursor:pointer}
+.icp-native input[type=checkbox]{accent-color:var(--primary)}
 .icp-native .iw-grid-item{min-width:0}
 .icp-native .icp-it{width:100%}
 .icp-native .icp-it>svg.iw-glyph{width:24px;height:24px}

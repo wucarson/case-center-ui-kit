@@ -7,6 +7,7 @@
 <script>if (location.hash.length > 1 && !/[?&]preview=/.test(location.search)) document.documentElement.classList.add('boot-dt');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="./icons/wall.css">
 <style>
 /* 版面：4 欄 bento（固定列高、dense 補位）。元件清單取自 case-center-ui-redesign/src/app/shared；配色為展示牆的高對比漸層延伸版 */
 :root {
@@ -6476,6 +6477,7 @@ void main(){
         lastAuto = theme.motion.autoplay;
       }
       applyLayout();
+      document.dispatchEvent(new Event('facet:appearance'));
     }
     btn.addEventListener('click', () => { theme.motion.autoplay = !paused; lastAuto = theme.motion.autoplay; saveDraft(); renderPanes(); renderLib(); });
 
@@ -9891,159 +9893,27 @@ ${aiComponents(id)}`;
     addEventListener('hashchange', route);
     /* ---- 圖示頁（#/icons）：分類＋篩選、三種樣式、預覽顏色、尺寸；點圖示開右側詳情 ---- */
     const ICON_META = {"chevron-down":["dir","arrow down caret 下"],"chevron-up":["dir","arrow up caret 上"],"chevron-left":["dir","arrow back prev 左 返回"],"chevron-right":["dir","arrow forward next 右 前往"],"undo":["dir","back revert 返回"],"redo":["dir","forward again"],"search":["act","find magnifier 查詢 放大鏡"],"x":["act","close clear remove 刪除 取消"],"check":["act","done ok tick 勾"],"plus":["act","add new create 加"],"minus":["act","remove subtract 減"],"trash":["act","delete remove bin 垃圾桶"],"edit":["act","pencil write 筆 修改"],"copy":["act","duplicate clone"],"link":["act","url chain 相依"],"external":["act","open new tab 外部"],"download":["act","save export 匯出"],"upload":["act","upload import 上傳 匯入 檔案"],"refresh":["act","reload reset reset 重新整理"],"repeat":["act","repeat loop cycle recurring 重複 循環"],"grip":["act","drag handle reorder 排序"],"dots":["act","more menu ellipsis 選單"],"info":["st","help about 資訊"],"ok":["st","success done 完成 成功"],"warn":["st","warning alert caution 警告"],"danger":["st","error fail 失敗"],"lock":["st","locked secure private 權限"],"toggle":["st","switch on off 狀態"],"a11y":["st","accessibility person 人"],"empty":["st","no data blank 空狀態"],"home":["biz","house start 首頁"],"overview":["biz","grid dashboard 儀表板"],"cases":["biz","case dossier record 案件 案卷 紀錄"],"dispatch":["biz","clipboard work order task 任務"],"folder":["biz","project directory 資料夾"],"docs":["biz","report document 文件"],"file":["biz","document attachment 附件"],"book":["biz","knowledge library 書"],"chart":["biz","bar graph stats performance 圖表"],"calendar":["biz","date schedule 行事曆"],"clock":["biz","time hour 時鐘"],"pin":["biz","location map place 位置"],"ai":["ui","sparkle magic assistant 生成"],"desktop":["ui","monitor screen pc 電腦"],"tablet":["ui","ipad device 裝置"],"phone":["ui","mobile device 行動"]};
-    const ICON_CATS = [["dir","方向"],["act","動作"],["st","狀態"],["biz","業務"],["ui","介面"]];
-    const ICP_COLORS = [['ink', '預設', 'var(--ink)'], ['primary', '主色', 'var(--primary)'], ['success', '成功', 'var(--success)'], ['warn', '警示', 'var(--warn)'], ['danger', '危險', 'var(--danger)']];
-    const icp = $('#icons'); let icpOn = false, icpFromWall = false, icpCat = '', icpQ = '', icpSel = null, icpUsed = null;
-    const icpStore = (k, v) => { try { if (v === undefined) return localStorage.getItem('icp-' + k); localStorage.setItem('icp-' + k, v); } catch (e) {} };
-    let icpColor = icpStore('c') || 'ink', icpSize = +(icpStore('s') || 24), icpForm = icpStore('m') || 'outline';
+    /* Native icon library shares the document and all appearance tokens. */
+    const icp = $('#icons'); let icpOn = false, icpFromWall = false, iconController, iconLoading, iconRoute = 0;
     icp.dataset.ic = 'standard';
-    const icpHay = ([k, n]) => (k + ' ' + n + ' ' + (ICON_META[k]?.[1] || '')).toLowerCase();
-    const icpGlyph = (key) => icpShape(key, icpForm);
-    const icpList = () => ICON_LIB.filter((x) => (!icpCat || ICON_META[x[0]]?.[0] === icpCat) && (!icpQ || icpQ.split(/\s+/).every((t) => icpHay(x).includes(t))));
-    // 設計規範與用法（圖示頁下方）
-    const ICP_RULES = [
-      ['<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>', '24×24 格線、2px 邊距', '圖形落在 2 到 22 之間；圓形半徑 9、方形邊長 16，看起來一樣大。'],
-      ['<path d="M5 12h14"/><circle cx="5" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>', '光學線寬、清楚端點', '共用 1.8px 光學線寬與圓端點；16／20／24px 保留清楚留白，細節不黏成一團。'],
-      ['<rect x="4" y="6" width="16" height="13" rx="2"/><path d="M8 11h8M8 15h5"/>', '案卷與流轉', '索引軌整理案件、交接口傳遞工作、節點串接里程碑；每個輪廓只畫一次，細節以留白與鏤空呈現。'],
-      ['<circle cx="8" cy="8" r="4"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><path d="M4 20l4-6 4 6zM14 17h6"/>', '同一造型，三種樣式', 'Outline 保留線框、Filled 填滿本體並鏤空細節、Duotone 使用淡色本體與清楚輪廓；尺寸、比例與語意保持一致。'],
-      ['<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/>', '顏色跟著文字', '一律用 currentColor；語意色（成功、警示、危險）只給狀態圖示，不拿來裝飾。'],
-    ];
-    const ICP_USAGE = [
-      ['裝飾用：旁邊已有文字', '<button type="button">\n  <app-icon name="download" aria-hidden="true" />\n  下載\n</button>'],
-      ['只有圖示的按鈕：一定要有 aria-label', '<button type="button" aria-label="刪除">\n  <app-icon name="trash" aria-hidden="true" />\n</button>'],
-      ['顏色與尺寸：跟著文字顏色，size 用 16／20／24', '<span class="text-danger">\n  <app-icon name="danger" [size]="20" aria-hidden="true" />\n  上傳失敗\n</span>'],
-    ];
-    function icpRender() {
-      if (icp.dataset.ready) return; icp.dataset.ready = '1';
-      icp.innerHTML = `<div class="icp-hd"><h2 id="icp-title" tabindex="-1">圖示</h2><a class="icp-btn" href="./icons/">開啟完整圖示工具箱（4,031 個）與三框架安裝指南</a><p>案管中心「案卷與流轉」圖示系列：46 個共用造型，提供 Outline／Filled／Duotone；純線條符號保留清楚線條，詳情與匯出同步套用。</p></div>
-        <div class="icp-ctl">
-          <div class="wq icp-q" role="search">${icSvg('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>', '')}<input id="icp-q" type="search" placeholder="搜尋 ${ICON_LIB.length} 個圖示，例如 calendar、日期" aria-label="搜尋圖示" autocomplete="off"></div>
-          <div class="icp-gp"><span>樣式</span><div class="icp-seg" role="radiogroup" aria-label="圖示樣式" data-g="form"><button type="button" role="radio" data-v="outline">Outline</button><button type="button" role="radio" data-v="filled">Filled</button><button type="button" role="radio" data-v="duotone">Duotone</button></div></div>
-          <div class="icp-gp"><span>顏色</span><div class="icp-col" role="radiogroup" aria-label="預覽顏色">${ICP_COLORS.map(([k, n, c]) => `<button type="button" role="radio" data-c="${k}" style="--c:${c}" aria-label="${n}" title="${n}"></button>`).join('')}</div></div>
-          <div class="icp-gp"><span>類型</span><label class="icp-sel"><select id="icp-cat" aria-label="圖示類型">${[['', '全部'], ...ICON_CATS].map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select>${icSvg('<path d="M6 9l6 6 6-6"/>')}</label></div>
-        </div>
-        <div class="icp-box"><div class="icp-box-h"><span class="icp-cnt" aria-live="polite"></span></div><div class="icp-body"></div></div>
-        <p class="wq-none icp-none" role="status" hidden></p>
-        <section class="icp-doc" aria-labelledby="icp-rule-t"><h2 id="icp-rule-t">設計規範</h2><div class="icp-rules">${ICP_RULES.map(([ic, t, d]) => `<div><span class="icp-ri">${icSvg(ic)}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div></section>
-        <section class="icp-doc" aria-labelledby="icp-use-t"><h2 id="icp-use-t">用法</h2><p class="icp-lead">圖示跟著文字顏色（currentColor）；旁邊已有文字時對螢幕閱讀器隱藏，只有圖示的按鈕一定要有 aria-label。</p>${ICP_USAGE.map(([t, c]) => `<div class="icp-code"><div class="icp-code-h"><span>${t}</span><button type="button" data-copy-code>${icSvg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>')}<span>複製</span></button></div><pre><code>${esc(c)}</code></pre></div>`).join('')}</section>
-        <div class="icp-bd" hidden></div><div class="icp-p" role="dialog" aria-modal="true" aria-labelledby="icp-p-t" hidden></div>`;
-      $('#icp-q', icp).addEventListener('input', (e) => { clearTimeout(icpRender.t); icpRender.t = setTimeout(() => { icpQ = e.target.value.trim().toLowerCase(); icpGrid(); }, 120); });
-      $('#icp-cat', icp).addEventListener('change', (e) => { icpCat = e.target.value; icpGrid(); });
-      icpPaint(); icpGrid();
+    function loadIconPage() {
+      if (iconLoading) return iconLoading;
+      icp.innerHTML = '<header class="icp-hd"><h2 id="icp-title" tabindex="-1">圖示</h2><p role="status">正在載入完整圖示庫…</p></header>';
+      iconLoading = import('./icons/assets/wall.js').then(m => m.mountWallIcons(icp)).then(c => (iconController = c)).catch(e => {
+        iconLoading = null;
+        icp.innerHTML = '<header class="icp-hd"><h2 id="icp-title">圖示</h2><p role="alert">圖示庫載入未完成，請確認連線。直接開啟本機檔案時，請先執行 npm run icons:preview。</p><button class="icp-btn" type="button" data-icons-retry>重新載入</button></header>';
+        throw e;
+      });
+      return iconLoading;
     }
-    // 分類 chip（含數量）、樣式／顏色／尺寸的選中狀態、預覽色與尺寸
-    function icpPaint() {
-      $('#icp-cat', icp).value = icpCat;
-      $$('[data-g=form] button',icp).forEach(b=>b.setAttribute('aria-checked',String(b.dataset.v===icpForm)));
-      $$('.icp-col button', icp).forEach((b) => b.setAttribute('aria-checked', String(b.dataset.c === icpColor)));
-      icp.style.setProperty('--icp-c', ICP_COLORS.find((x) => x[0] === icpColor)?.[2] || 'var(--ink)');
-    }
-    const icpItem=([k,n],i)=>`<button type="button" class="icp-it in" style="--i:${i}" data-k="${k}" aria-label="${n}（${k}）" aria-expanded="${icpSel===k}" aria-controls="icp-p">${icpGlyph(k)}<code aria-hidden="true">${k}</code></button>`;
-    function icpGrid() {
-      const L = icpList(), body = $('.icp-body', icp), none = $('.icp-none', icp);
-      $('.icp-cnt', icp).textContent = `${L.length} 個圖示 · 點擊圖示查看`;
-      $('.icp-box', icp).hidden = !L.length;
-      if (!L.length) { body.innerHTML = ''; none.hidden = false; none.innerHTML = `找不到「<b>${esc(icpQ)}</b>」的圖示，試試英文或其他說法<button type="button" data-icp-clear>清除篩選</button>`; return; }
-      none.hidden = true; let i = 0;
-      const ord = (x) => ICON_CATS.findIndex((c) => c[0] === ICON_META[x[0]]?.[0]);
-      body.innerHTML = `<div class="icp-grid" role="list" aria-label="圖示">${[...L].sort((a, b) => ord(a) - ord(b)).map((x) => icpItem(x, i++)).join('')}</div>`;
-    }
-    // 「用在哪些元件」：比對牆上卡片裡圖示的原始線條（引擎標記 .icx-o）
-    const icpSig = (els) => els.map((e) => e.tagName.toLowerCase() + [...e.attributes].filter((a) => a.name !== 'class').map((a) => a.name + '=' + a.value).sort().join(',')).join('|');
-    function icpUsedIn(k) {
-      if (!icpUsed) {
-        icpUsed = new Map();
-        $$('#wall > .cell svg.icx').forEach((g) => { const cell = g.closest('#wall > .cell'); if (!cell) return; const sig = icpSig($$(':scope > .icx-o', g)); if (!icpUsed.has(sig)) icpUsed.set(sig, new Set()); icpUsed.get(sig).add(cell.id); });
-      }
-      const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 24 24">${ICON_LIB.find((x) => x[0] === k)[2]}</svg>`;
-      return [...(icpUsed.get(icpSig([...t.content.firstChild.children])) || [])].filter((id) => DOC[id]);
-    }
-    // 輸出：尺寸、線寬、格式（SVG／PNG／Angular）
-    let icpSw = +(icpStore('w') || 1.8), icpFmt = icpStore('f') || 'svg';
-    const ICP_FMT = [['svg', 'SVG'], ['png', 'PNG'], ['ng', 'Angular SVG']];
-    const icpSvgText = (color = "currentColor", size = icpSize) => {
-      const src=$(".icp-big > svg.icp-glyph",$(".icp-p",icp)); if(!src)return "";
-      const clone=src.cloneNode(true);
-      const from=[src,...src.querySelectorAll("*")],to=[clone,...clone.querySelectorAll("*")];
-      const props=["fill","fill-opacity","stroke","stroke-opacity","stroke-width","stroke-linecap","stroke-linejoin","stroke-dasharray","stroke-dashoffset","opacity","display","filter","mask","transform","translate"];
-      from.forEach((node,i)=>{const css=getComputedStyle(node);for(const prop of props){let v=css.getPropertyValue(prop).replace(/url\(["']?(?:[^"'()]*#)([^"'()]+)["']?\)/g,'url(#$1)');if((prop==='fill'||prop==='stroke')&&node.style.getPropertyValue(prop).toLowerCase()==='currentcolor')v='currentColor';if(v)to[i].style.setProperty(prop,v);}});
-      clone.setAttribute("xmlns","http://www.w3.org/2000/svg");clone.setAttribute("width",size);clone.setAttribute("height",size);clone.style.color=color;
-      return new XMLSerializer().serializeToString(clone);
-    };
-    const icpSnip = () => '<!-- 可直接放入 Angular HTML 範本；與預覽共用造型 -->\n'.replace('\\n','\n') + icpSvgText('currentColor');
-    const icpTabs = (key, list, cur, unit) => `<div class="icp-tabs" role="tablist" data-t="${key}">${list.map((v) => `<button type="button" role="tab" data-v="${v}" aria-selected="${v === cur}">${v}${unit}</button>`).join('')}</div>`;
-    function icpOpen(k, from) {
-      const it = ICON_LIB.find((x) => x[0] === k); if (!it) return;
-      icpSel = k; icpFrom = from || icpFrom;
-      const [, n] = it, cat = ICON_CATS.find((x) => x[0] === ICON_META[k]?.[0])?.[1] || '', p = $('.icp-p', icp);
-      p.id = 'icp-p';
-      p.innerHTML = `<div class="icp-big" style="--icp-sw:${icpSw}">${icpGlyph(k)}<span class="icp-real" title="實際大小">${icpGlyph(k)}</span></div>
-        <div class="icp-pr">
-          <header><div><b id="icp-p-t">${n}</b><code>${k}</code><small>${cat} · ${icpEffectiveForm(k,icpForm)==="outline"&&icpForm!=="outline"?"保留線條造型":icpEffectiveForm(k,icpForm)==="filled"?"Filled":icpEffectiveForm(k,icpForm)==="duotone"?"Duotone":"Outline"}</small></div><button class="icp-x" type="button" aria-label="關閉">${icSvg('<path d="M6 6l12 12M18 6L6 18"/>')}</button></header>
-          <div class="icp-row"><span>尺寸</span>${icpTabs('sz', [16, 20, 24, 32], icpSize, 'px')}</div>
-          <div class="icp-row"><span>線寬</span>${icpTabs('sw', [1.5, 1.8, 2, 2.5], icpSw, '')}</div>
-          <div class="icp-out"><label class="icp-sel"><select id="icp-fmt" aria-label="格式">${ICP_FMT.map(([v, t]) => `<option value="${v}"${v === icpFmt ? ' selected' : ''}>${t}</option>`).join('')}</select>${icSvg('<path d="M6 9l6 6 6-6"/>')}</label><button type="button" class="icp-btn" data-out="copy">${icSvg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>')}<span>複製</span></button><button type="button" class="icp-btn pri" data-out="dl">${icSvg('<path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 19h14"/>')}<span>下載</span></button></div>
-          <h3>標籤</h3><div class="icp-tags">${[cat, ...(ICON_META[k]?.[1] || '').split(/\s+/).filter(Boolean)].filter((x, j, a) => x && a.indexOf(x) === j).map((t) => `<button type="button" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-          <h3>相關圖示</h3><div class="icp-rel">${ICON_LIB.filter((x) => x[0] !== k && ICON_META[x[0]]?.[0] === ICON_META[k]?.[0]).slice(0, 10).map(([k2, n2, d2]) => `<button type="button" data-rel="${k2}" aria-label="${n2}（${k2}）" title="${k2}">${icpGlyph(k2)}</button>`).join('')}</div>
-        </div>`;
-      icpPaintOut();
-      const wasOpen = !p.hidden; p.hidden = false; $('.icp-bd', icp).hidden = false; document.documentElement.classList.add('icp-modal');
-      $('#icp-fmt', p).addEventListener('change', (e) => { icpFmt = e.target.value; icpStore('f', icpFmt); icpPaintOut(); });
-      $$('.icp-it', icp).forEach((x) => x.setAttribute('aria-expanded', String(x.dataset.k === k)));
-      if (!wasOpen) setTimeout(() => $('.icp-x', p)?.focus({ preventScroll: true }), 30);
-    }
-    // 主圖右下角的實際大小、Angular 不能下載
-    function icpPaintOut() {
-      const p = $('.icp-p', icp); if (!p) return;
-      const r = $('.icp-real svg', p); if (r) { r.style.width = r.style.height = icpSize + 'px'; }
-      $('.icp-big', p)?.style.setProperty('--icp-sw', icpSw);
-      const dl = $('[data-out="dl"]', p); if (dl) { dl.disabled = icpFmt === 'ng'; dl.title = icpFmt === 'ng' ? 'Angular 程式碼只能複製' : ''; }
-    }
-    // 下載：Artifact 用 downloads 能力，一般瀏覽器用 <a download>
-    async function icpSave(name, blob) {
-      try { const dl = await window.claude?.use?.('downloads'); if (dl) { await dl.save({ filename: name, data: blob }); return; } } catch (e) { if (e?.code !== 'unavailable') return; }
-      const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; a.hidden = true; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
-    }
-    // PNG：用預覽色畫在 2 倍解析度的畫布上
-    const icpPng=(color,size=icpSize)=>new Promise((res,rej)=>{
-      const z=size*2,img=new Image();
-      img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=z;c.getContext("2d").drawImage(img,0,0,z,z);c.toBlob(b=>b?res(b):rej(),"image/png");};
-      img.onerror=rej;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(icpSvgText(color,z));
-    });
-    async function icpOut(kind, btn) {
-      if(!ICON_LIB.some(x=>x[0]===icpSel))return;const col=getComputedStyle($('.icp-big',icp)).color;
-      const ok = (t) => { btn.classList.add('done'); const sp = $('span', btn), was = sp.textContent; sp.textContent = t; setTimeout(() => { btn.classList.remove('done'); sp.textContent = was; }, 1200); };
-      try {
-        if (kind === 'copy') {
-          if (icpFmt === 'png') { const b = await icpPng(col); await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); }
-          else await navigator.clipboard.writeText(icpFmt === 'ng' ? icpSnip(icpSel) : icpSvgText(col));
-          ok('已複製');
-        } else {
-          if (icpFmt === 'png') await icpSave(`${icpSel}-${icpEffectiveForm(icpSel,icpForm)}-${icpSize}@2x.png`, await icpPng(col));
-          else await icpSave(`${icpSel}-${icpEffectiveForm(icpSel,icpForm)}-${icpSize}.svg`, new Blob([icpSvgText(col)], { type: 'image/svg+xml' }));
-          ok('已下載');
-        }
-      } catch (e) { ok('無法完成'); }
-    }
-    let icpFrom = null;
-    function icpClose() {
-      const p = $('.icp-p', icp); if (!p || p.hidden) return;
-      p.hidden = true; $('.icp-bd', icp).hidden = true; document.documentElement.classList.remove('icp-modal'); icpSel = null; $$('.icp-it', icp).forEach((b) => b.setAttribute('aria-expanded', 'false'));
-      const b = icpFrom && $(`.icp-it[data-k="${icpFrom}"]`, icp); b?.focus({ preventScroll: true });
-    }
-    function showIcons(k) {
+    async function showIcons(k) {
       if (dtId) { putBack(); dtId = null; dt.hidden = true; dt.innerHTML = ''; shell.classList.remove('on-detail'); }
-      icpRender();
-      if (!icpOn) {
-        icpOn = true; icp.hidden = false; shell.classList.add('on-icons'); document.title = `圖示・${BASE_TITLE}`; scroller().scrollTop = 0; paintVsw(); icpPaint(); icpGrid();
-        if (!(matchMedia('(prefers-reduced-motion: reduce)').matches || theme.motion.reduce))
-          ['.icp-hd', '.icp-ctl', '.icp-box', '.icp-doc'].forEach((sel, i) => $(sel, icp)?.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: D(400), delay: D(i * 60), easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' }));
-        setTimeout(() => $('#icp-title')?.focus({ preventScroll: true }), 30);
-      }
-      if (k) icpOpen(k, k); else icpClose();
+      const token = ++iconRoute;
+      if (!icpOn) { icpOn = true; icp.hidden = false; shell.classList.add('on-icons'); document.title = `圖示・${BASE_TITLE}`; scroller().scrollTop = 0; paintVsw(); }
+      try { const c = await loadIconPage(); if (!icpOn) { c.hide(); return; } if (token !== iconRoute) return; await c.show(k); if (!k && token === iconRoute) $('#icp-title')?.focus({ preventScroll: true }); } catch (e) {}
     }
     function hideIcons() {
-      icpClose(); icpOn = false; icp.hidden = true; shell.classList.remove('on-icons'); document.title = BASE_TITLE; paintVsw();
+      iconRoute++; iconController?.hide(); icpOn = false; icp.hidden = true; shell.classList.remove('on-icons'); document.title = BASE_TITLE; paintVsw();
       requestAnimationFrame(() => { dispatchEvent(new Event('resize')); if (icpFromWall) scroller().scrollTop = wallY; icpFromWall = false; });
     }
     function goIcons(k) {
@@ -10056,34 +9926,14 @@ ${aiComponents(id)}`;
       else { history.pushState(null, '', location.pathname + location.search); route(); }
     }
     const paintVsw = () => $$('.vsw button').forEach((b) => b.setAttribute('aria-selected', String((b.dataset.v === 'icons') === icpOn)));
-    $('.vsw').addEventListener('click', (e) => {
+    $('.vsw').addEventListener('click', e => {
       const b = e.target.closest('button[data-v]'); if (!b) return;
       if (b.dataset.v === 'icons') { if (!icpOn) goIcons(); }
-      else if (icpOn) goWallFromIcons();
-      else if (dtId) goWall();
+      else if (icpOn) goWallFromIcons(); else if (dtId) goWall();
     });
-    icp.addEventListener('click', (e) => {
-      if (e.target.closest('[data-icp-clear]')) { icpQ = ''; $('#icp-q', icp).value = ''; icpCat = ''; icpPaint(); icpGrid(); return; }
-      const f=e.target.closest('[data-g=form] button');if(f){icpForm=f.dataset.v;icpStore('m',icpForm);icpPaint();icpGrid();if(icpSel&&!$('.icp-p',icp).hidden)icpOpen(icpSel,icpFrom);return;}
-      const z = null; if (z) { icpSize = +z.dataset.sz; icpStore('s', icpSize); $$('[data-sz]', icp).forEach((b) => b.setAttribute('aria-checked', String(b === z))); const sn = $('.icp-snip code', icp); if (sn && icpSel) sn.textContent = icpSnip(icpSel); return; }
-      const cl = e.target.closest('.icp-col button'); if (cl) { icpColor = cl.dataset.c; icpStore('c', icpColor); icpPaint(); return; }
-      const tg = e.target.closest('[data-tag]'); if (tg) { const q = $('#icp-q', icp); q.value = tg.dataset.tag; icpQ = tg.dataset.tag.toLowerCase(); icpCat = ''; $('#icp-cat', icp).value = ''; icpGrid(); return; }
-      const rl = e.target.closest('[data-rel]'); if (rl) { history.replaceState(null, '', '#/icons/' + rl.dataset.rel); icpOpen(rl.dataset.rel, rl.dataset.rel); return; }
-      const cc = e.target.closest('[data-copy-code]'); if (cc) { navigator.clipboard?.writeText(cc.closest('.icp-code').querySelector('code').textContent).catch(() => {}); cc.classList.add('done'); const sp = $('span', cc), was = sp.textContent; sp.textContent = '已複製'; setTimeout(() => { cc.classList.remove('done'); sp.textContent = was; }, 1200); return; }
-      const it = e.target.closest('.icp-it'); if (it) { history.replaceState(null, '', '#/icons/' + it.dataset.k); icpOpen(it.dataset.k, it.dataset.k); return; }
-      if (e.target.closest('.icp-x')) { history.replaceState(null, '', '#/icons'); icpClose(); return; }
-      const tb = e.target.closest('.icp-tabs [data-v]');
-      if (tb) {
-        const t = tb.closest('.icp-tabs').dataset.t, v = +tb.dataset.v;
-        if (t === 'sz') { icpSize = v; icpStore('s', v); } else { icpSw = v; icpStore('w', v); }
-        $$('[data-v]', tb.parentElement).forEach((x) => x.setAttribute('aria-selected', String(x === tb))); icpPaintOut(); return;
-      }
-      const ob = e.target.closest('[data-out]'); if (ob && !ob.disabled) { icpOut(ob.dataset.out, ob); return; }
-      if (e.target.closest('.icp-bd')) { history.replaceState(null, '', '#/icons'); icpClose(); return; }
-      const go = e.target.closest('.icp-used [data-go]'); if (go) { icpFromWall = false; location.hash = SLUG[go.dataset.go]; }
-    });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && icpOn && !$('.icp-p', icp)?.hidden && ck.hidden && !cz.classList.contains('open')) { history.replaceState(null, '', '#/icons'); icpClose(); } });
-    document.addEventListener('click', (e) => { if (e.target.closest('.icg-all')) { e.stopPropagation(); goIcons(); } }, true);
+    icp.addEventListener('click', e => { if (e.target.closest('[data-icons-retry]')) showIcons(location.hash.split('/')[2]); });
+    document.addEventListener('click', e => { if (e.target.closest('.icg-all')) { e.stopPropagation(); goIcons(); } }, true);
+
     // 單一元件預覽頁：只留這張卡片（尺寸照牆上），回報高度給內嵌它的詳細頁
     if (document.documentElement.classList.contains('pv-mode')) {
       const id = BY_SLUG[new URLSearchParams(location.search).get('preview')], cell = id && $('#' + id);

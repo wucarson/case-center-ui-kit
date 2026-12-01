@@ -52,3 +52,16 @@ test('leaving icons cancels pending detail loads and delayed dialog-close naviga
     for(const [name,descriptor] of saved){if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];}
   }
 });
+
+
+test('the hidden icon page cannot remain above a component detail',()=>{
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const css=html.match(/^\.icp(?:\[hidden\])?\s*\{[^}]*\}/gm).join('\n');
+  const dom=new JSDOM('<!doctype html><style>'+css+'</style><main id="icons" class="icp" hidden>圖示</main><section>元件詳情</section>');
+  try{
+    const icons=dom.window.document.querySelector('#icons');
+    assert.equal(dom.window.getComputedStyle(icons).display,'none','hidden icons must not occupy space above component detail');
+    icons.hidden=false;assert.equal(dom.window.getComputedStyle(icons).display,'grid');
+    icons.hidden=true;assert.equal(dom.window.getComputedStyle(icons).display,'none');
+  }finally{dom.window.close();}
+});

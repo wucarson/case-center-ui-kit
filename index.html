@@ -172,6 +172,7 @@ h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height:
 /* 圖示頁：隱藏元件牆的分類列、卡片、播放鈕 */
 .shell.on-icons > :is(.wf, .wall, .wq-none), .shell.on-icons #toggle-play { display: none; }
 .icp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 8px; }
+.icp[hidden] { display: none; }
 .icp > * { min-width: 0; }
 .icp-sec { margin-top: 4px; }
 .icp-hd h2 { margin: 0; font-size: calc(22px * var(--fs-k)); font-weight: 600; color: var(--ink); }

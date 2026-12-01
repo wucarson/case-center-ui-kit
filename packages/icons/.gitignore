@@ -1,0 +1,15 @@
+node_modules/
+dist/
+/angular/
+site/assets/
+site/data/
+site/examples/
+site/downloads/
+site/catalog.json
+site/coverage.json
+site/coverage.html
+site/guide.html
+site/THIRD_PARTY_NOTICES.txt
+site-bundle.json
+pack-report.json
+.angular/

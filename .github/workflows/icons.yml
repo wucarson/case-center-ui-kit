@@ -1,0 +1,30 @@
+name: Facet Icons
+on:
+  pull_request:
+    paths: ['packages/icons/**', 'icons/**', '.github/workflows/icons.yml']
+  push:
+    branches: [main]
+    paths: ['packages/icons/**', 'icons/**', '.github/workflows/icons.yml']
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/icons
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/icons/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run site
+      - run: node tools/examples.mjs
+      - run: npm run pack:check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: facet-icons-installable
+          path: packages/icons/site/downloads/facet-icons-0.1.0.tgz

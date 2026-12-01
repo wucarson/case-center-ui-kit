@@ -163,3 +163,13 @@ cd tools && node form-check.mjs react     # 表單整合（react｜vue｜angular
 
 - 畫面上的人名、案件、數字都是虛構的示範資料。
 - 外部資源只有 Google Fonts 與 cdnjs 上的 JSZip（匯出用）。
+
+## Facet Icons 圖示工具箱
+
+4,031 個共用圖示（46 個專屬造型與 3,985 個 PulsoIcon 開源圖示），支援 React 18+、Vue 3.5+、Angular 22+，提供動態與 Outline／Filled／Duotone；不支援填色的圖示保留原造型。
+
+- [工具箱網站](./icons/index.html)：中文與英文搜尋、12 類分類、動態預覽、複製程式碼、SVG 下載。
+- [工程師懶人包](./packages/icons/README.md)：安裝指令、三框架範例、效能與無障礙規則。
+- [100 項情境對照](./icons/coverage.html)：候選圖示盤點；實際 80% 覆蓋率仍須依目標系統需求驗收。
+
+本機預覽：`npm run icons:preview`，開啟 `http://127.0.0.1:8774/icons/`。重建：`npm run icons:install` 後執行 `npm run icons:build`。獨立套件不改動既有六個 Facet UI 套件；尚未發布至 npm registry，網站部署後可由 TGZ 網址直接安裝。

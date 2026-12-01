@@ -6,3 +6,5 @@ dist/
 tools/out/
 .angular/
 *.tgz
+
+!icons/downloads/facet-icons-0.1.0.tgz

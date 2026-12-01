@@ -20,7 +20,10 @@
     "build": "npm run build:packages && npm run build:apps",
     "pack:check": "node tools/pack-check.mjs",
     "changeset": "changeset",
-    "release": "npm run build:packages && node tools/publish.mjs"
+    "release": "npm run build:packages && node tools/publish.mjs",
+    "icons:install": "npm ci --prefix packages/icons",
+    "icons:build": "npm run bundle --prefix packages/icons",
+    "icons:preview": "node packages/icons/tools/serve.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.1"

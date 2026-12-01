@@ -1,0 +1,605 @@
+{
+  "method": "候選圖示對照，不等於實際使用者驗證；80%仍須以目標系統需求清單驗收。",
+  "scenarios": [
+    {
+      "domain": "能源監控",
+      "task": "即時功率",
+      "key": "zap",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "累積用電量",
+      "key": "gauge",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "電表讀值",
+      "key": "gauge",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "電壓監控",
+      "key": "activity",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "電流監控",
+      "key": "activity",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "負載趨勢",
+      "key": "chart-line",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "尖峰用電",
+      "key": "trending-up",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "離峰用電",
+      "key": "trending-down",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "供電狀態",
+      "key": "power",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "供電中斷",
+      "key": "plug",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "太陽能板",
+      "key": "solar-panel",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "太陽輻照",
+      "key": "sun",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "日照時數",
+      "key": "sun",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "風力發電",
+      "key": "wind",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "燃料設備",
+      "key": "fuel",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "工廠廠區",
+      "key": "factory",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "電網連線",
+      "key": "network",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "配電設備",
+      "key": "circuit-board",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "線纜",
+      "key": "cable",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "發電績效",
+      "key": "chart",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "儲能充電",
+      "key": "battery-charging",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "儲能滿電",
+      "key": "battery-full",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "低電量",
+      "key": "battery-low",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "中段電量",
+      "key": "battery-medium",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "儲能狀態",
+      "key": "battery",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "充電設施",
+      "key": "plug-zap",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "能源目標",
+      "key": "target",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "節能改善",
+      "key": "leaf",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "回收資源",
+      "key": "recycle",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "能源成本",
+      "key": "calculator",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "設備溫度",
+      "key": "thermometer",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "空調風扇",
+      "key": "fan",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "熱能設備",
+      "key": "flame",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "冷卻設備",
+      "key": "snowflake",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "水資源",
+      "key": "droplets",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "環境氣象",
+      "key": "cloud-sun",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "降雨影響",
+      "key": "cloud-rain",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "設備通訊",
+      "key": "wifi",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "設備路由",
+      "key": "router",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "感測資料",
+      "key": "cpu",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "歷史紀錄",
+      "key": "database",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "量測時點",
+      "key": "clock",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "採樣排程",
+      "key": "calendar",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "即時告警",
+      "key": "bell",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "異常事件",
+      "key": "warn",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "嚴重異常",
+      "key": "danger",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "安全防護",
+      "key": "shield-check",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "維修工單",
+      "key": "dispatch",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "設備定位",
+      "key": "pin",
+      "available": true
+    },
+    {
+      "domain": "能源監控",
+      "task": "報表匯出",
+      "key": "download",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "案件總覽",
+      "key": "cases",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "工作派發",
+      "key": "dispatch",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "專案空間",
+      "key": "folder",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "績效報表",
+      "key": "docs",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "專案績效",
+      "key": "chart",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "空資料狀態",
+      "key": "empty",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "整體總覽",
+      "key": "overview",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "首頁導覽",
+      "key": "home",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "任務搜尋",
+      "key": "search",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "新增任務",
+      "key": "plus",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "編輯任務",
+      "key": "edit",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "刪除任務",
+      "key": "trash",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "複製任務",
+      "key": "copy",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "連結案件",
+      "key": "link",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "開啟外部資料",
+      "key": "external",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "附檔上傳",
+      "key": "upload",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "附檔下載",
+      "key": "download",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "重複性工作",
+      "key": "repeat",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "重新整理",
+      "key": "refresh",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "拖曳排序",
+      "key": "grip",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "更多操作",
+      "key": "dots",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "操作說明",
+      "key": "info",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "任務成功",
+      "key": "ok",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "工期風險",
+      "key": "warn",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "任務失敗",
+      "key": "danger",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "權限鎖定",
+      "key": "lock",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "功能開關",
+      "key": "toggle",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "無障礙支援",
+      "key": "a11y",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "檔案管理",
+      "key": "file",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "專案知識庫",
+      "key": "book",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "里程碑目標",
+      "key": "target",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "里程碑旗標",
+      "key": "flag",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "排程日期",
+      "key": "calendar",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "工時紀錄",
+      "key": "clock",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "工作計時",
+      "key": "timer",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "團隊成員",
+      "key": "users",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "負責人",
+      "key": "user",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "協作訊息",
+      "key": "message-circle",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "郵件通知",
+      "key": "mail",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "未讀提醒",
+      "key": "bell",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "流程分支",
+      "key": "git-branch",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "任務清單",
+      "key": "list-checks",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "完成確認",
+      "key": "check",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "取消操作",
+      "key": "x",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "上一步操作",
+      "key": "undo",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "下一步操作",
+      "key": "redo",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "專案成本",
+      "key": "wallet",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "預算計算",
+      "key": "calculator",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "專案地點",
+      "key": "map-pin",
+      "available": true
+    },
+    {
+      "domain": "專案管理",
+      "task": "檢視篩選",
+      "key": "sliders-horizontal",
+      "available": true
+    }
+  ]
+}

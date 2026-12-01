@@ -1,0 +1,95 @@
+# Facet Icons 工程師懶人包
+
+能源監控與專案管理共用的 SVG 圖示工具箱。保留 46 個「案卷與流轉」專屬造型，整合 PulsoIcon 6.2.1 的領域適用圖示與逐圖形動畫。數量與分類由 `provenance.json`、`catalog` 產生，品牌商標圖示不納入。
+
+## 1. 安裝
+
+```sh
+npm install https://wucarson.github.io/case-center-ui-kit/icons/downloads/facet-icons-0.1.0.tgz
+```
+
+這是 Repo 建置的安裝包網址，**不是已發布到 npm registry 的版本**。發布網站部署後可直接安裝，不用 GitHub token。部署前可在 `packages/icons` 執行 `npm pack`，以 `npm install ./wucarson-facet-icons-0.1.0.tgz` 本機安裝。React 18+、Vue 3.5+、Angular 22+；請先在所用框架專案內安裝。使用 ESM；不需引入 UI Kit 的 CSS。
+
+## 2. 選框架
+
+React：
+
+```tsx
+import { FacetIcon } from '@wucarson/facet-icons/react';
+import { BatteryCharging } from '@wucarson/facet-icons/icons/battery-charging';
+
+export function StorageStatus() {
+  return <button type="button"><FacetIcon icon={BatteryCharging} size={24} /> 儲能狀態</button>;
+}
+```
+
+Vue：
+
+```vue
+<script setup lang="ts">
+import { FacetIcon } from '@wucarson/facet-icons/vue';
+import { BatteryCharging } from '@wucarson/facet-icons/icons/battery-charging';
+</script>
+<template>
+  <button type="button"><FacetIcon :icon="BatteryCharging" :size="24" /> 儲能狀態</button>
+</template>
+```
+
+Angular：
+
+```ts
+import { Component } from '@angular/core';
+import { FacetIcon } from '@wucarson/facet-icons/angular';
+import { BatteryCharging } from '@wucarson/facet-icons/icons/battery-charging';
+
+@Component({
+  selector: 'app-storage',
+  imports: [FacetIcon],
+  template: `<button type="button"><facet-icon [icon]="battery" [size]="24" /> 儲能狀態</button>`,
+})
+export class StorageStatus { readonly battery = BatteryCharging; }
+```
+
+## 3. 共用規則
+
+| 屬性 | 預設 | 用途 |
+| --- | --- | --- |
+| `icon` | 必填 | 單個圖示資料；三框架共用 |
+| `variant` | `outline` | `outline`／`filled`／`duotone` |
+| `size` | `24` | 16、20、24、32 等像素尺寸 |
+| `strokeWidth` | `1.8` | 24×24 座標下的線寬 |
+| `color` | `currentColor` | 跟隨文字色彩 |
+| `animated` | `true` | 關閉時保持靜態 |
+| `autoAnimated` | `true` | 最近按鈕／連結的滑過、聚焦觸發 |
+| `play` | 未設定 | `true` 播放一次；`false` 回到靜止 |
+| `label` | 未設定 | 提供時變成有名稱的 `role="img"`；否則對讀屏隱藏 |
+
+不支援 Filled／Duotone 的圖示會保留 Outline。不是把所有路徑硬填色；支援範圍可從 `supportedVariants(icon)` 或圖示詳情查詢。Duotone 使用 18% 底色與清楚輪廓，沒有重複描邊。所有框架使用相同 `makeFrame`，SVG 下載也是相同造型。
+
+動畫按操作觸發，不自動無限循環；遵循 `prefers-reduced-motion`，離開元件會移除監聽與停止動畫。Motion 在第一次觸發時才載入。電流、電量、告警程度等真實資訊仍需文字或數值，不能靠裝飾動畫推算。
+
+## 4. 效能與可及性
+
+- **正式畫面**：單圖示匯入，讓打包工具移除沒用的資料。不要在一般頁面匯入整個 `catalog` 或 PulsoIcon `/all`。
+- **圖示挑選器**：`@wucarson/facet-icons/catalog` 提供 `CATALOG` 與 `loadIcon(key)`，刻意載入全部名稱與延遲載入表，應放在獨立 route/chunk。展示網站每頁只掛載 60 個圖示。
+- **只有圖示的按鈕**：`<button aria-label="刪除案件">…</button>`。旁邊有文字時圖示不需要重複 label。
+- **SSR**：React／Vue 輸出靜態 SVG；動態只在掛載後初始化。Angular 使用 Partial Ivy 格式，該元件跳過 hydration 後重建 SVG。多個 Vue app 同頁時設定不同的 `app.config.idPrefix`。
+- **不接受使用者 SVG**：元件的 `icon` 應來自本套件受信任資料；不要將 API 回傳任意內容直接當作圖示。
+
+## 5. 80% 領域覆蓋怎麼驗收
+
+`coverage.json` 整理能源監控 50 項、專案管理 50 項的候選圖示。每項都檢查 key 是否存在；這只能證明「有候選圖示」，不是實際介面的涵蓋率。請由產品與工程師對照真實系統需求，標記「可直接使用／需調整／缺少」，以可直接使用的必要情境數除以必要情境總數，確認是否達到 80%。
+
+## 6. 維護與來源
+
+```sh
+npm ci
+npm run build
+npm test
+npm run site
+npm run pack:check
+```
+
+`tools/generate.mjs` 使用固定 `pulsoicon-core@6.2.1` 與 Repo 中的 `design/masters.json` 產生圖示模組與中文分類；`tools/coverage.mjs` 產生需求對照。更新來源後必須重跑產生、建置與驗證；不要手改產生檔。新套件獨立於既有 `facet-react/vue/angular` 的 `Icon`，不改既有系統的預設造型。
+
+來源：[PulsoIcon-Package](https://github.com/CityPulso/PulsoIcon-Package)，固定檢視 commit `23eb9bed3173e3b19e60b680b47967b4665c9072`。來源的 ISC 與各上游授權完整保留於 `THIRD_PARTY_NOTICES`。將該文件隨應用程式散布；整合不代表這些開源造型是 Facet 原創。

@@ -231,7 +231,8 @@ h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height:
 .icp-col button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--page), 0 0 0 3.5px var(--c); }
     #icons svg.icp-glyph[data-form="outline"].icx .icx-o { display:inline !important; fill:none !important; stroke:currentColor !important; }
     #icons svg.icp-glyph[data-form="outline"].icx .icx-fl, #icons svg.icp-glyph[data-form="outline"].icx .icx-gl, #icons svg.icp-glyph[data-form="outline"].icx .icx-rim, #icons svg.icp-glyph[data-form="outline"].icx .icx-alt { display:none !important; }
-    #icons svg.icp-glyph[data-form="filled"].icx.icx-c .icx-o, #icons svg.icp-glyph[data-form="duotone"].icx.icx-c .icx-o { display:none !important; }
+    #icons svg.icp-glyph[data-form="filled"].icx.icx-c .icx-o { display:none !important; }
+    #icons svg.icp-glyph[data-form="duotone"].icx .icx-o { display:inline !important; fill:none !important; stroke:currentColor !important; }
     #icons svg.icp-glyph[data-form="filled"].icx .icx-fl, #icons svg.icp-glyph[data-form="duotone"].icx .icx-fl { display:inline !important; }
     #icons svg.icp-glyph[data-form="filled"].icx .icx-sol { fill:currentColor !important; fill-opacity:1; stroke:none !important; }
     #icons svg.icp-glyph[data-form="filled"].icx .icx-lin { fill:none !important; stroke:currentColor !important; stroke-width:2.5; }
@@ -9883,7 +9884,7 @@ ${aiComponents(id)}`;
     const icpGlyph = (key) => {
       const d = ICON_LIB.find(([k]) => k === key)[2];
       const preserve = icpForm !== 'outline' && !ICP_FILLABLE.has(key);
-      return icSvg(d, 'ic icp-glyph').replace('<svg ', '<svg data-icon-key="' + key + '" data-form="' + (preserve ? 'original' : icpForm) + '"' + (preserve ? ' data-ic="standard" data-ic-preserve="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:none"' : '') + ' ');
+      return icSvg(d, 'ic icp-glyph').replace('<svg ', '<svg data-icon-key="' + key + '" data-form="' + (preserve ? 'original' : icpForm) + '"' + (preserve ? ' data-ic="standard" data-ic-preserve="true" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,2);stroke-linecap:round;stroke-linejoin:round;filter:none"' : '') + ' ');
     };
     const icpList = () => ICON_LIB.filter((x) => (!icpCat || ICON_META[x[0]]?.[0] === icpCat) && (!icpQ || icpQ.split(/\s+/).every((t) => icpHay(x).includes(t))));
     // 設計規範與用法（圖示頁下方）
@@ -9954,7 +9955,7 @@ ${aiComponents(id)}`;
       const clone=src.cloneNode(true),shared=$("body > svg > defs");
       const from=[src,...src.querySelectorAll("*")],to=[clone,...clone.querySelectorAll("*")];
       const props=["fill","fill-opacity","stroke","stroke-opacity","stroke-width","stroke-linecap","stroke-linejoin","opacity","display","filter","mask","transform","translate"];
-      from.forEach((node,i)=>{const css=getComputedStyle(node);for(const prop of props){const v=css.getPropertyValue(prop);if(v)to[i].style.setProperty(prop,v);}});
+      from.forEach((node,i)=>{const css=getComputedStyle(node);for(const prop of props){const v=css.getPropertyValue(prop).replace(/url\(["']?(?:[^"'()]*#)([^"'()]+)["']?\)/g,'url(#$1)');if(v)to[i].style.setProperty(prop,v);}});
       if(shared)clone.prepend(shared.cloneNode(true));
       clone.setAttribute("xmlns","http://www.w3.org/2000/svg");clone.setAttribute("width",size);clone.setAttribute("height",size);clone.style.color=color;
       return new XMLSerializer().serializeToString(clone);

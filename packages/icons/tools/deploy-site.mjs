@@ -4,7 +4,7 @@ const repo=path.resolve(packageRoot,'../..');
 const out=path.join(repo,'icons');
 if(!fs.existsSync(path.join(repo,'index.html')))throw Error('Run from packages/icons inside the showcase Repo');
 fs.mkdirSync(out,{recursive:true});
-for(const name of ['index.html','wall.css','app.css','catalog.json','coverage.json','coverage.html','guide.html','THIRD_PARTY_NOTICES.txt','assets','data','examples'])fs.cpSync(path.join(packageRoot,'site',name),path.join(out,name),{recursive:true});
+for(const name of ['index.html','wall.css','app.css','catalog.json','coverage.json','coverage.html','guide.html','THIRD_PARTY_NOTICES.txt','LICENSES.md','LICENSES.json','provenance.json','assets','data','examples'])fs.cpSync(path.join(packageRoot,'site',name),path.join(out,name),{recursive:true});
 fs.mkdirSync(path.join(out,'downloads'),{recursive:true});
 fs.copyFileSync(path.join(packageRoot,'site/downloads/facet-icons-0.1.0.tgz'),path.join(out,'downloads/facet-icons-0.1.0.tgz'));
 console.log('Built gallery and installable package copied to Repo /icons/. No publish performed.');

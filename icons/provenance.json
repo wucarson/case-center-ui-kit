@@ -1,0 +1,12 @@
+{
+  "upstream": {
+    "url": "https://github.com/CityPulso/PulsoIcon-Package",
+    "version": "6.2.1",
+    "commit": "23eb9bed3173e3b19e60b680b47967b4665c9072"
+  },
+  "custom": 46,
+  "borrowed": 3985,
+  "count": 4031,
+  "brandsExcluded": true,
+  "duplicateGeometriesExcluded": true
+}

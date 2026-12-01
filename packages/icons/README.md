@@ -95,3 +95,44 @@ npm run pack:check
 `tools/generate.mjs` 使用固定 `pulsoicon-core@6.2.1` 與 Repo 中的 `design/masters.json` 產生圖示模組與中文分類；`tools/coverage.mjs` 產生需求對照。更新來源後必須重跑產生、建置與驗證；不要手改產生檔。新套件獨立於既有 `facet-react/vue/angular` 的 `Icon`，不改既有系統的預設造型。
 
 來源：[PulsoIcon-Package](https://github.com/CityPulso/PulsoIcon-Package)，固定檢視 commit `23eb9bed3173e3b19e60b680b47967b4665c9072`。來源的 ISC 與各上游授權完整保留於 `THIRD_PARTY_NOTICES`。將該文件隨應用程式散布；整合不代表這些開源造型是 Facet 原創。
+
+## 7. 商用授權與來源
+
+### 這套圖示的來源
+
+- **46 個 Facet 客製造型**：依案管中心需求繪製、重繪及調整。
+- **3,985 個 PulsoIcon 開源圖示**：採用 PulsoIcon 6.2.1 的造型與動畫資料，並包含其上游圖示來源。
+- **動態引擎與依賴**：PulsoIcon、Motion、Framer Motion、motion-dom、motion-utils 與 tslib；實際版本、授權及原文檔案對照位於 `LICENSES.json`。
+
+這是「Facet 客製圖示＋開源整合套件」，不能標示為 4,031 個全原創圖示。
+
+### 哪些內容可以商用
+
+PulsoIcon 的 ISC 及所列上游 MIT 授權，允許商業使用、修改、整合與散布，可用於公司內部系統、商業網站、收費 SaaS 與閉源產品。ISC／MIT 的主要條件是保留著作權及授權聲明。Motion 等依賴的 MIT 授權與 tslib 的 0BSD 原文，也完整附在下載包內。
+
+上述許可是第三方內容的授權。46 個客製造型與 Facet 整合程式，仍沿用本 Repo 的 `LICENSE`；此節不另授予第三方使用 Facet 客製內容的權利。`package.json` 的 `UNLICENSED` 也不會取消第三方原有的開源許可。
+
+品牌 Logo 的商標權與品牌規範需另外遵守。本工具箱已排除品牌圖示，但依 PulsoIcon 的要求，仍保留它原附的完整聲明，不刪減其中的品牌或上游授權段落。
+
+### 下載時會自動附上的文件
+
+- `LICENSE`：Facet 自有內容的授權範圍。
+- `LICENSES.md`：第三方商用條件、來源與交付說明。
+- `LICENSES.json`：執行期依賴的實際版本、授權檔案路徑與 SHA-256。
+- `THIRD_PARTY_NOTICES`：PulsoIcon 完整原文與其他執行期依賴的完整授權合併版。
+- `licenses/`：保留各依賴原始檔名、版本及完整內容的授權文件，包含著作權聲明。
+- `provenance.json`：46／3,985 的來源比例、PulsoIcon 版本及來源 commit。
+
+點展示牆的「下載套件」或使用安裝指令，取得的 TGZ 都自動包含上述文件，不必另行下載。`npm pack` 的 `prepack` 步驟會產生授權包；`npm run pack:check` 會解讀真正的 TGZ，逐份比對文件內容，缺漏或被截短就會失敗。
+
+### 工程師交付產品時
+
+把完整 `THIRD_PARTY_NOTICES` 隨網站或應用程式交付，例如放在產品的「開源授權」頁或交付包的第三方聲明。再次散布圖示套件時，保留上述完整授權文件與 `licenses/` 目錄；不能只留在開發用 Repo。產品另外使用的框架、套件、圖片與其他素材，仍依各自授權處理。
+
+### 官方來源
+
+- [PulsoIcon 原始碼](https://github.com/CityPulso/PulsoIcon-Package)
+- [PulsoIcon 授權與第三方聲明](https://github.com/CityPulso/PulsoIcon-Package/blob/main/LICENSE)
+- [PulsoIcon 品牌圖示規範](https://github.com/CityPulso/PulsoIcon-Package#brand-logos)
+- [Motion 原始碼與授權](https://github.com/motiondivision/motion)
+- [tslib 原始碼與授權](https://github.com/microsoft/tslib)

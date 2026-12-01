@@ -13,3 +13,7 @@ site/THIRD_PARTY_NOTICES.txt
 site-bundle.json
 pack-report.json
 .angular/
+
+site/LICENSES.md
+site/LICENSES.json
+site/provenance.json

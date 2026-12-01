@@ -1,0 +1,144 @@
+{
+  "package": {
+    "name": "@wucarson/facet-icons",
+    "version": "0.1.0"
+  },
+  "sources": {
+    "custom": 46,
+    "borrowed": 3985,
+    "upstream": {
+      "url": "https://github.com/CityPulso/PulsoIcon-Package",
+      "version": "6.2.1",
+      "commit": "23eb9bed3173e3b19e60b680b47967b4665c9072"
+    },
+    "brandsExcluded": true
+  },
+  "packages": [
+    {
+      "name": "framer-motion",
+      "version": "12.43.0",
+      "license": "MIT",
+      "repository": "https://github.com/motiondivision/motion/",
+      "files": [
+        {
+          "path": "licenses/framer-motion/12.43.0/LICENSE.md",
+          "sha256": "5ff46083b88563822b0560dd6221ab89d2f74bc97a52d4c97a75020fd62c6f32"
+        }
+      ]
+    },
+    {
+      "name": "motion",
+      "version": "12.43.0",
+      "license": "MIT",
+      "repository": "https://github.com/motiondivision/motion",
+      "files": [
+        {
+          "path": "licenses/motion/12.43.0/LICENSE.md",
+          "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+        }
+      ]
+    },
+    {
+      "name": "motion-dom",
+      "version": "12.43.0",
+      "license": "MIT",
+      "repository": "https://github.com/motiondivision/motion",
+      "files": [
+        {
+          "path": "licenses/motion-dom/12.43.0/LICENSE.md",
+          "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+        }
+      ]
+    },
+    {
+      "name": "motion-utils",
+      "version": "12.39.0",
+      "license": "MIT",
+      "repository": "https://github.com/motiondivision/motion",
+      "files": [
+        {
+          "path": "licenses/motion-utils/12.39.0/LICENSE.md",
+          "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+        }
+      ]
+    },
+    {
+      "name": "pulsoicon-core",
+      "version": "6.2.1",
+      "license": "ISC",
+      "repository": "git+https://github.com/CityPulso/PulsoIcon-Package.git",
+      "files": [
+        {
+          "path": "licenses/pulsoicon-core/6.2.1/LICENSE",
+          "sha256": "ea18dfd4bf100fbf8e1455548912fc61466437942b31e26a129de5d7e1214eaa"
+        }
+      ]
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "license": "0BSD",
+      "repository": "https://github.com/Microsoft/tslib.git",
+      "files": [
+        {
+          "path": "licenses/tslib/2.9.1/CopyrightNotice.txt",
+          "sha256": "da16ddb65f8ca390998fb99223d0112498b56b45784d00afd77ff8ce1ac4de8b"
+        },
+        {
+          "path": "licenses/tslib/2.9.1/LICENSE.txt",
+          "sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "81fbc434735807657853c48182e009f523e021774c231ba824b4a5f9201e19ef"
+    },
+    {
+      "path": "README.md",
+      "sha256": "7d75d8b13db90b9dc8cdc6d383d8b8745b073fb09f3ed124a4a6e9e84e083c77"
+    },
+    {
+      "path": "LICENSES.md",
+      "sha256": "ed25b0104290c8618b58a4a9acfbb7fbedbb2e22abf17eb5138482250d916c4c"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES",
+      "sha256": "79d9c9049b3c091e60de096e2881e041ff99f2351f799415f2d568daaf9f2339"
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "62c905f3ee907d062a6b36d7f2a79235fc4328354d224f07aa092e74332ffd24"
+    },
+    {
+      "path": "licenses/framer-motion/12.43.0/LICENSE.md",
+      "sha256": "5ff46083b88563822b0560dd6221ab89d2f74bc97a52d4c97a75020fd62c6f32"
+    },
+    {
+      "path": "licenses/motion/12.43.0/LICENSE.md",
+      "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    },
+    {
+      "path": "licenses/motion-dom/12.43.0/LICENSE.md",
+      "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    },
+    {
+      "path": "licenses/motion-utils/12.39.0/LICENSE.md",
+      "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    },
+    {
+      "path": "licenses/pulsoicon-core/6.2.1/LICENSE",
+      "sha256": "ea18dfd4bf100fbf8e1455548912fc61466437942b31e26a129de5d7e1214eaa"
+    },
+    {
+      "path": "licenses/tslib/2.9.1/CopyrightNotice.txt",
+      "sha256": "da16ddb65f8ca390998fb99223d0112498b56b45784d00afd77ff8ce1ac4de8b"
+    },
+    {
+      "path": "licenses/tslib/2.9.1/LICENSE.txt",
+      "sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751"
+    }
+  ]
+}

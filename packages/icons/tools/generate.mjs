@@ -1,3 +1,4 @@
+import {prepareLicenseBundle} from './license-bundle.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { supportedVariants } from '../dist/core.js';
@@ -32,3 +33,5 @@ put('THIRD_PARTY_NOTICES',fs.readFileSync(path.join(root,'node_modules/pulsoicon
 put('LICENSE','Facet-authored icon drawings and integration code: all rights reserved by the repository owner.\nThird-party drawings and animations: see THIRD_PARTY_NOTICES (ISC/MIT).\n');
 put('provenance.json',JSON.stringify({upstream:{url:'https://github.com/CityPulso/PulsoIcon-Package',version:'6.2.1',commit:'23eb9bed3173e3b19e60b680b47967b4665c9072'},custom:46,borrowed:upstream.length,count:chosen.length,brandsExcluded:true,duplicateGeometriesExcluded:true},null,2));
 console.log(JSON.stringify({count:chosen.length,custom:46,borrowed:upstream.length,categories:catalog.categories.length,threeVariants:catalog.icons.filter(e=>e.variants.length===3).length}));
+
+prepareLicenseBundle(root);

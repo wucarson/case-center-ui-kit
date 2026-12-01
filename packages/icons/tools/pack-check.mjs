@@ -1,3 +1,4 @@
+import {readTarball,assertLicenseArchive} from './license-bundle.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -11,7 +12,7 @@ for(const file of ['dist/react.js','dist/vue.js','dist/icons/battery-charging.js
 if(packed.files.some(f=>f.path.startsWith('src/')||f.path.includes('node_modules/')))throw Error('Unexpected sources in tarball');
 const app=fs.mkdtempSync(path.join(os.tmpdir(),'facet-icons-consumer-'));
 fs.writeFileSync(path.join(app,'package.json'),JSON.stringify({name:'facet-icons-clean-consumer',private:true,type:'module'}));
-const tar=path.join(dest,packed.filename);fs.copyFileSync(tar,path.join(dest,'facet-icons-0.1.0.tgz'));console.log(`Packed ${packed.files.length} files / ${(packed.size/1024).toFixed(0)} KB; clean consumer: ${app}`);
+const tar=path.join(dest,packed.filename);const licenseCheck=assertLicenseArchive(await readTarball(tar),JSON.parse(fs.readFileSync(path.join(root,'LICENSES.json'),'utf8')));console.log('Verified full license archive: '+licenseCheck.documents+' documents, '+licenseCheck.dependencies+' dependencies.');fs.copyFileSync(tar,path.join(dest,'facet-icons-0.1.0.tgz'));console.log(`Packed ${packed.files.length} files / ${(packed.size/1024).toFixed(0)} KB; clean consumer: ${app}`);
 if(process.argv.includes('--pack-only')){console.log('Installable tarball refreshed; consumer validation is run by the full pack:check command.');process.exit(0);}
 run('npm',['install','--ignore-scripts','--no-audit','--no-fund','--prefer-offline',tar,'react@18.3.1','react-dom@18.3.1','@types/react@18','vue@3.5','@angular/core@22.1.0','@angular/common@22.1.0','@angular/compiler@22.1.0','@angular/platform-browser@22.1.0','typescript@6.0.2'],app);
 const files={

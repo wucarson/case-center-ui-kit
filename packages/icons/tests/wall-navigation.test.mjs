@@ -40,7 +40,8 @@ test('leaving icons cancels pending detail loads and delayed dialog-close naviga
     const {mountWallIcons}=await import(pathToFileURL(bundle));
     controller=await mountWallIcons(document.querySelector('#icons'));
     const host=document.querySelector('#icons'),first=host.querySelector('.icp-it');
-    assert.equal(host.querySelectorAll('.icp-it').length,404);assert.equal(host.querySelector('#iw-page').textContent,'1 / 10');
+    assert.equal(host.querySelectorAll('.icp-it').length,404);assert.equal(host.querySelector('#iw-count').textContent,'已顯示 404 / 4,031 個圖示');assert.equal(host.querySelector('#iw-page-select'),null);assert.equal(host.querySelector('#iw-category'),null);
+    host.querySelector('#iw-more').click();for(let i=0;i<300&&host.querySelector('#iw-count').textContent!=='已顯示 808 / 4,031 個圖示';i++)await new Promise(resolve=>setTimeout(resolve,2));assert.equal(host.querySelectorAll('.icp-it').length,808);assert.equal(first.isConnected,true,'load more must append without replacing earlier icons');
     const gridSize=host.querySelector('#iw-grid-size');gridSize.value='40';gridSize.dispatchEvent(new dom.window.Event('input'));
     assert.equal(host.style.getPropertyValue('--iw-grid-size'),'40px');assert.equal(host.querySelector('.icp-it'),first,'range input must not rebuild 404 icons');
 

@@ -1,4 +1,4 @@
-export const PAGE_SIZE=60;
+export const PAGE_SIZE=404;
 export function filterIcons(icons,{category='',query='',completeOnly=false}={}){
   const words=query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   return icons.filter(e=>(!category||(category==='facet'?e.source==='facet':e.category===category))&&(!completeOnly||e.variants.length===3)&&words.every(w=>(e.key+' '+e.label+' '+e.tags).toLowerCase().includes(w)));

@@ -73,7 +73,7 @@ export class StorageStatus { readonly battery = BatteryCharging; }
 ## 4. 效能與可及性
 
 - **正式畫面**：單圖示匯入，讓打包工具移除沒用的資料。不要在一般頁面匯入整個 `catalog` 或 PulsoIcon `/all`。
-- **圖示挑選器**：`@wucarson/facet-icons/catalog` 提供 `CATALOG` 與 `loadIcon(key)`，刻意載入全部名稱與延遲載入表，應放在獨立 route/chunk。展示網站每頁只掛載 60 個圖示。
+- **圖示挑選器**：`@wucarson/facet-icons/catalog` 提供 `CATALOG` 與 `loadIcon(key)`，刻意載入全部名稱與延遲載入表，應放在獨立 route/chunk。展示網站將 4,031 個圖示分成 10 頁，列表每頁最多掛載 404 個圖示；動畫引擎只在互動時載入。尺寸與線寬可即時調整，詳情的預覽尺寸與匯出尺寸分開設定。
 - **只有圖示的按鈕**：`<button aria-label="刪除案件">…</button>`。旁邊有文字時圖示不需要重複 label。
 - **SSR**：React／Vue 輸出靜態 SVG；動態只在掛載後初始化。Angular 使用 Partial Ivy 格式，該元件跳過 hydration 後重建 SVG。多個 Vue app 同頁時設定不同的 `app.config.idPrefix`。
 - **不接受使用者 SVG**：元件的 `icon` 應來自本套件受信任資料；不要將 API 回傳任意內容直接當作圖示。

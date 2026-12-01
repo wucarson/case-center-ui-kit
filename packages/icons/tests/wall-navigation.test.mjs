@@ -25,20 +25,33 @@ test('leaving icons cancels pending detail loads and delayed dialog-close naviga
   const bundle=path.join(temp,'wall.mjs');
   await build({entryPoints:[path.join(site,'wall.mjs')],outfile:bundle,nodePaths:(process.env.NODE_PATH??"").split(path.delimiter).filter(Boolean),bundle:true,format:'esm',platform:'browser',target:'es2022',define:{'import.meta.url':JSON.stringify(pathToFileURL(path.join(site,'assets/wall.js')).href)}});
   const dom=new JSDOM('<!doctype html><main id="icons"></main>',{url:'https://example.com/#/icons'});
-  const names=['document','location','history','localStorage','MutationObserver','getComputedStyle','matchMedia','CSS','fetch'];
+  const names=['document','location','history','localStorage','MutationObserver','getComputedStyle','matchMedia','CSS','fetch','navigator'];
   const saved=new Map(names.map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
   for(const name of ['document','location','history','localStorage','MutationObserver'])globalThis[name]=dom.window[name];
   globalThis.getComputedStyle=()=>({getPropertyValue:name=>name==='--dur'?'0':'',color:'rgb(0, 0, 0)'});
   globalThis.matchMedia=()=>({matches:false});globalThis.CSS={escape:s=>s};
   dom.window.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};
   dom.window.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');setTimeout(()=>this.dispatchEvent(new dom.window.Event('close')),0);};
+  let copied='';Object.defineProperty(globalThis,'navigator',{configurable:true,value:{clipboard:{writeText:async value=>{copied=value;}}}});
   let delayed,release,started=false;
   globalThis.fetch=async url=>{if(delayed&&String(url).includes('/data/'+delayed+'.json')){started=true;await new Promise(resolve=>release=resolve);}return new Response(fs.readFileSync(fileURLToPath(url)));};
   let controller;
   try{
     const {mountWallIcons}=await import(pathToFileURL(bundle));
     controller=await mountWallIcons(document.querySelector('#icons'));
+    const host=document.querySelector('#icons'),first=host.querySelector('.icp-it');
+    assert.equal(host.querySelectorAll('.icp-it').length,404);assert.equal(host.querySelector('#iw-page').textContent,'1 / 10');
+    const gridSize=host.querySelector('#iw-grid-size');gridSize.value='40';gridSize.dispatchEvent(new dom.window.Event('input'));
+    assert.equal(host.style.getPropertyValue('--iw-grid-size'),'40px');assert.equal(host.querySelector('.icp-it'),first,'range input must not rebuild 404 icons');
+
     await controller.show('cases');assert.equal(document.querySelector('dialog').open,true);
+    const preview=host.querySelector('#iw-preview-size');preview.value='192';preview.dispatchEvent(new dom.window.Event('input'));
+    assert.equal(host.style.getPropertyValue('--iw-preview-size'),'192px');assert.ok(host.querySelector('#iw-code').textContent.includes('size={24}'));
+    host.querySelector('[data-size="512"]').click();assert.ok(host.querySelector('#iw-code').textContent.includes('size={512}'));assert.equal(host.style.getPropertyValue('--iw-grid-size'),'40px');
+    const stroke=host.querySelector('#iw-detail-stroke');stroke.value='2.6';stroke.dispatchEvent(new dom.window.Event('input'));
+    assert.equal(host.querySelector('#iw-grid-stroke').value,'2.6');assert.equal(host.style.getPropertyValue('--iw-stroke'),'2.6');
+    host.querySelector('#iw-copy-svg').click();await Promise.resolve();assert.ok(copied.includes('width="512"'));assert.ok(copied.includes('stroke-width="2.6"'));
+
     controller.hide();history.replaceState(null,'','#button');await new Promise(resolve=>setTimeout(resolve,5));assert.equal(location.hash,'#button');assert.equal(document.querySelector('dialog').open,false);
     history.replaceState(null,'','#/icons');const resuming=controller.show('cases');controller.hide();history.replaceState(null,'','#switch');await resuming;assert.equal(location.hash,'#switch');assert.equal(document.querySelector('dialog').open,false);
     history.replaceState(null,'','#/icons');await controller.show();

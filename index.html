@@ -164,8 +164,9 @@ h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height:
 .wq-none button { margin-left: 6px; border: 0; background: none; color: var(--primary); font: inherit; font-weight: 600; cursor: pointer; }
 .shell.on-detail > .wq-none { display: none; }
 /* 頂部的「元件｜圖示」切換（分段切換，同天氣卡的當日／當週） */
-.vsw { display: inline-flex; padding: 3px; border-radius: var(--r-pill); background: var(--soft); box-shadow: var(--inset, none); }
-.vsw button { height: 30px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: none; color: var(--muted); font: inherit; font-size: calc(14px * var(--fs-k)); cursor: pointer; transition: background calc(.2s * var(--dur)), color calc(.2s * var(--dur)); }
+/* 分段切換（共用外觀，同元件「分段切換」）：底軌 soft＋內凹、圓角 r-md；選中片 tile＋浮起、字 ink 600；未選字 weak */
+.vsw { display: inline-flex; padding: 3px; border-radius: var(--r-md); background: var(--soft); box-shadow: var(--inset, none); }
+.vsw button { height: 30px; padding: 0 14px; border: 0; border-radius: max(2px, calc(var(--r-md) - 3px)); background: none; color: var(--weak); font: inherit; font-size: calc(14px * var(--fs-k)); cursor: pointer; transition: background calc(.2s * var(--dur)), color calc(.2s * var(--dur)); }
 .vsw button:hover { color: var(--ink); }
 .vsw button[aria-selected="true"] { background: var(--tile); color: var(--ink); font-weight: 600; box-shadow: var(--raise, 0 1px 2px rgb(0 0 0 / .1)); }
 .vsw button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
@@ -733,9 +734,9 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .wx-tag[data-lv="warn"] { background: var(--warn-bg); color: var(--warn-fg); }
 .wx-tag[data-lv="danger"] { background: var(--danger-bg); color: var(--danger-fg); }
 /* 當日／當週切換 */
-.wx-tabs { display: inline-flex; padding: 2px; border-radius: var(--r-pill); background: var(--soft); flex: none; }
-.wx-tabs button { padding: 3px 12px; border: 0; border-radius: var(--r-pill); background: none; color: var(--muted); font: inherit; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); cursor: pointer; transition: background calc(.2s * var(--dur)), color calc(.2s * var(--dur)); }
-.wx-tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / .1); }
+.wx-tabs { display: inline-flex; padding: 3px; border-radius: var(--r-md); background: var(--soft); box-shadow: var(--inset, none); flex: none; }
+.wx-tabs button { padding: 3px 12px; border: 0; border-radius: max(2px, calc(var(--r-md) - 3px)); background: none; color: var(--weak); font: inherit; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); cursor: pointer; transition: background calc(.2s * var(--dur)), color calc(.2s * var(--dur)); }
+.wx-tabs button[aria-selected="true"] { background: var(--tile); color: var(--ink); font-weight: 600; box-shadow: var(--raise, 0 1px 2px rgb(0 0 0 / .1)); }
 /* 現在天氣 */
 /* 第一層：現在天氣——大圖示、大溫度、天氣說明（最醒目） */
 .wx-now { display: flex; align-items: center; gap: 12px; height: 92px; }   /* 固定高度：當日／當週面板因此一樣高 */
@@ -1724,11 +1725,11 @@ button.wx-site:hover { background: var(--hover); }
 .cz-tile small { font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ok-fg); }
 .cz-tile small.bad { color: var(--danger-fg); }
 .cz-tile.changed::after { content: ""; position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
-.cz-seg { display: flex; padding: 3px; gap: 2px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--inset); }
+.cz-seg { display: flex; padding: 3px; gap: 2px; border-radius: var(--r-md); background: var(--soft); box-shadow: var(--inset); }
 .cz-seg button { flex: 1; height: 28px; padding: 0 6px; border: 0; border-radius: max(2px, calc(var(--r-md) - 3px)); background: transparent; color: var(--weak); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background calc(200ms * var(--dur)) var(--ease), color calc(200ms * var(--dur)) var(--ease), scale calc(300ms * var(--dur)) var(--spring); }
 .cz-seg button:hover { color: var(--ink); }
 .cz-seg button:active { scale: .95; }
-.cz-seg button[aria-pressed="true"] { background: var(--tint); color: var(--selected-fg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 22%, transparent); }
+.cz-seg button[aria-pressed="true"] { background: var(--tile); color: var(--ink); box-shadow: var(--raise); }
 /* 深色模式的設定面板：選中狀態全部對齊元件的分段切換（選中片比底亮一階＋頂端亮邊、字用 ink，不用主色框）。
    套用：風格、字型、字級／層次、底色、圓角、動畫、基本／進階／顯示。外層區塊底色調亮一點，跟面板底色拉開 */
 @media (prefers-color-scheme: dark) {
@@ -3387,7 +3388,13 @@ body.reduce #wall > .cell::after { animation: none !important; }
   const loop = (delay, fn) => { (async () => { await sleep(delay); for (;;) await fn(); })().catch(console.error); };
   /* 詳細頁的「暫停這張示範」：held 裡的卡片，循環停在下一個 sleep；HOLD[id] 提供暫停後可以直接用滑鼠操作的行為 */
   const held = new Set(), HOLD = {};
-  const own = (id) => (ms) => new Promise(res => { const tick = () => (paused || hush || held.has(id)) ? setTimeout(tick, 200) : res(); setTimeout(tick, ms * PACE); });
+  /* 牆上的卡片只在滑過、鍵盤聚焦時播放示範（整面牆不會一直在動）；詳細頁、單張預覽頁、觸控裝置照常播放 */
+  const awake = new Set(), canHover = matchMedia('(hover: hover) and (pointer: fine)');
+  const isAwake = (id) => !canHover.matches || awake.has(id) || document.documentElement.classList.contains('pv-mode') || !!document.getElementById(id)?.closest('#detail');
+  const wake = (e, on) => { const c = e.target.closest?.('#wall > .cell'); if (!c) return; if (on) awake.add(c.id); else if (!c.matches(':hover') && !c.contains(document.activeElement)) awake.delete(c.id); };
+  document.addEventListener('pointerover', (e) => wake(e, true)); document.addEventListener('pointerout', (e) => { if (!e.relatedTarget || !e.target.closest?.('#wall > .cell')?.contains(e.relatedTarget)) wake(e, false); });
+  document.addEventListener('focusin', (e) => wake(e, true)); document.addEventListener('focusout', (e) => setTimeout(() => wake(e, false), 0));
+  const own = (id) => (ms) => new Promise(res => { const tick = () => (paused || hush || held.has(id) || !isAwake(id)) ? setTimeout(tick, 200) : res(); setTimeout(tick, ms * PACE); });
   const wait = (ms) => new Promise(res => setTimeout(res, ms));
   // live(id, setup)：暫停這張卡片時呼叫 setup(signal) 掛事件；恢復播放時 abort，事件全部移除
   const live = (id, setup) => { let ac; HOLD[id] = { on() { ac = new AbortController(); setup(ac.signal); }, off() { ac?.abort(); } }; };

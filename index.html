@@ -165,8 +165,9 @@ h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height:
 .shell.on-detail > .wq-none { display: none; }
 /* 頂部的「元件｜圖示」切換（分段切換，同天氣卡的當日／當週） */
 /* 分段切換（共用外觀，同元件「分段切換」）：底軌 soft＋內凹、圓角 r-md；選中片 tile＋浮起、字 ink 600；未選字 weak */
-.vsw { display: inline-flex; padding: 3px; border-radius: var(--r-md); background: var(--soft); box-shadow: var(--inset, none); }
-.vsw button { height: 30px; padding: 0 14px; border: 0; border-radius: max(2px, calc(var(--r-md) - 3px)); background: none; color: var(--weak); font: inherit; font-size: calc(14px * var(--fs-k)); cursor: pointer; transition: background calc(.2s * var(--dur)), color calc(.2s * var(--dur)); }
+.vsw { display: inline-flex; flex: none; height: 32px; padding: 2px; gap: 2px; box-sizing: border-box; border-radius: var(--r-md); background: var(--soft); box-shadow: var(--inset, none); }
+.vsw button { width: 30px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: max(2px, calc(var(--r-md) - 3px)); background: none; color: var(--weak); cursor: pointer; transition: background calc(.2s * var(--dur)), color calc(.2s * var(--dur)); }
+.vsw svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }   /* 元件／圖示：圖示鈕，整體高度同語言鈕 32px */
 .vsw button:hover { color: var(--ink); }
 .vsw button[aria-selected="true"] { background: var(--tile); color: var(--ink); font-weight: 600; box-shadow: var(--raise, 0 1px 2px rgb(0 0 0 / .1)); }
 .vsw button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
@@ -2780,7 +2781,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     <div>
       <div class="ttl"><h1>元件展示牆</h1>
         <div class="top-a">
-          <div class="vsw" role="tablist" aria-label="檢視"><button type="button" role="tab" data-v="wall" aria-selected="true">元件</button><button type="button" role="tab" data-v="icons" aria-selected="false">圖示</button></div>
+          <div class="vsw" role="tablist" aria-label="檢視"><button type="button" role="tab" data-v="wall" aria-selected="true" aria-label="元件" title="元件"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" role="tab" data-v="icons" aria-selected="false" aria-label="圖示" title="圖示"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="3.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><path d="M7.5 13.5l4 6.5h-8z"/><path d="M14 17h6M17 14v6"/></svg></button></div>
           <div class="lang-w"><button class="ctl lang" id="lang" type="button" title="預覽語言" aria-label="預覽語言" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-m"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.9A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.9A15.7 15.7 0 0 0 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.9c.6-1.2 1.1-2.5 1.4-3.9h3a8 8 0 0 1-4.4 3.9zm1.7-5.9a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg></button><div class="lang-m" id="lang-m" role="listbox" aria-label="預覽語言" hidden><button type="button" role="option" data-v="zh">繁中</button><button type="button" role="option" data-v="en">English</button><button type="button" role="option" data-v="ja">日本語</button><button type="button" role="option" data-v="th">ไทย</button><button type="button" role="option" data-v="de">Deutsch</button></div></div>
           <button class="ctl" id="toggle-theme" type="button"><svg viewBox="0 0 24 24"><path d=""/></svg><span>深色模式</span></button>
           <button class="ctl" id="open-search" type="button" title="搜尋元件" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 0 1 5.2 10.4l4.4 4.4-1.4 1.4-4.4-4.4A6.5 6.5 0 1 1 10.5 4zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg><span>搜尋元件</span><kbd id="ck-key">Ctrl K</kbd></button>
@@ -9834,7 +9835,7 @@ ${aiComponents(id)}`;
     // 每次進詳細頁都播（從元件牆點入、相關元件、上下一個、直接開網址）；動畫速度照外觀設定，減少動態時不播
     function dtEnter() {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || theme.motion.reduce) return;
-      const steps = [['.dt-hero'], ['.dt-stage'], ['.dt-tabs', '.dt-panel:not([hidden])'], ['.dt-rel'], ['.dt-pn']];
+      const steps = [['.dt-hero'], ['.dt-stage'], ['.dt-tabs', '.dt-panel:not([hidden])'], ['.dt-rel']];
       steps.forEach((sels, k) => sels.forEach((sel) => { const el = $(sel, dt); if (!el) return;
         el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
           { duration: D(400), delay: D(k * 60), easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
@@ -9861,10 +9862,7 @@ ${aiComponents(id)}`;
         <div class="dt-panel" data-panel="basic" id="dt-pn-basic" role="tabpanel" aria-labelledby="dt-tab-basic">${basicHtml(id, d)}</div>
         ${SPEC[id] ? `<div class="dt-panel" data-panel="variants" id="dt-pn-variants" role="tabpanel" aria-labelledby="dt-tab-variants" hidden>${specHtml(id)}</div>` : ''}
         ${relHtml(id)}
-        <nav class="dt-pn" aria-label="其他元件">
-          <button class="pv" type="button"${prev ? ` data-go="${prev}" aria-label="上一個：${esc(TITLE[prev])}"` : ' hidden'}><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><b>${prev ? esc(TITLE[prev]) : ''}</b></button>
-          <button class="nx" type="button"${next ? ` data-go="${next}" aria-label="下一個：${esc(TITLE[next])}"` : ' hidden'}><b>${next ? esc(TITLE[next]) : ''}</b><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-        </nav>`;
+`;
       // 牆上的卡片直接搬進來當互動示範（動畫腳本照常跑），離開時放回原位
       if (cell) {
         const [w, h] = cardSize(cell);

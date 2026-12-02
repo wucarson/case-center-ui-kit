@@ -740,6 +740,25 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 /* 第一層：現在天氣——大圖示、大溫度、天氣說明（最醒目） */
 .wx-now { display: flex; align-items: center; gap: 12px; height: 92px; }   /* 固定高度：當日／當週面板因此一樣高 */
 .wx-now > .wxi { width: 46px; height: 46px; stroke-width: 1.5; }
+/* 現在天氣的大圖示動態：晴＝光芒慢轉＋太陽呼吸、雲＝左右飄、雨＝雨滴落下、雷雨＝閃電閃一下、颱風＝漩渦旋轉。
+   跟示範動畫一樣，滑過卡片（或鍵盤聚焦）才播放；詳細頁、觸控裝置持續播放；速度照 --dur，減少動態時不播 */
+.wx-now > .wxi .sr { transform-box: view-box; transform-origin: 12px 12px; animation: wxi-spin calc(24s * var(--dur)) linear infinite; }
+.wx-now > .wxi[data-k="pc"] .sr { transform-origin: 9px 9px; }
+.wx-now > .wxi .su { transform-box: fill-box; transform-origin: center; animation: wxi-breathe calc(3s * var(--dur)) ease-in-out infinite; }
+.wx-now > .wxi .cl { animation: wxi-drift calc(4s * var(--dur)) ease-in-out infinite alternate; }
+.wx-now > .wxi .dr { animation: wxi-rain calc(1s * var(--dur)) linear infinite; }
+.wx-now > .wxi .bo { animation: wxi-flash calc(3.2s * var(--dur)) linear infinite; }
+.wx-now > .wxi .ty { transform-box: view-box; transform-origin: 12px 12px; animation: wxi-spin calc(3.5s * var(--dur)) linear infinite; }
+@keyframes wxi-spin { to { rotate: 360deg; } }
+@keyframes wxi-breathe { 50% { scale: 1.07; } }
+@keyframes wxi-drift { from { translate: -.8px 0; } to { translate: .8px 0; } }
+@keyframes wxi-rain { from { translate: 0 -1.5px; opacity: 0; } 25% { opacity: 1; } to { translate: -.5px 2.5px; opacity: 0; } }
+@keyframes wxi-flash { 0%, 84%, 90%, 100% { opacity: 1; } 86% { opacity: .15; } 92% { opacity: .3; } }
+.wx-now > .wxi :is(.su, .sr, .cl, .dr, .bo, .ty) { animation-play-state: paused; }   /* 放在動畫定義之後（animation 簡寫會把它重設成 running） */
+#c-wx:is(:hover, :focus-within) .wx-now > .wxi *, #detail .wx-now > .wxi * { animation-play-state: running; }
+@media (hover: none) { .wx-now > .wxi * { animation-play-state: running; } }
+@media (prefers-reduced-motion: reduce) { .wx-now > .wxi * { animation: none !important; } }
+body.reduce .wx-now > .wxi * { animation: none !important; }
 .wx-now > b { font-size: calc(58px * var(--fs-k) * var(--rk, 1)); line-height: .9; font-weight: 600; letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .wx-now > span { align-self: center; translate: 0 -.85em; margin: 0 4px 0 -8px; color: var(--muted); font-size: calc(18px * var(--fs-k) * var(--rk, 1)); }
 .wx-ns { display: grid; gap: 1px; min-width: 0; }
@@ -2759,8 +2778,9 @@ body.reduce #wall > .cell::after { animation: none !important; }
   <i class="top-sentinel" aria-hidden="true"></i>
   <div class="top">
     <div>
-      <div class="ttl"><h1>元件展示牆</h1><div class="vsw" role="tablist" aria-label="檢視"><button type="button" role="tab" data-v="wall" aria-selected="true">元件</button><button type="button" role="tab" data-v="icons" aria-selected="false">圖示</button></div>
+      <div class="ttl"><h1>元件展示牆</h1>
         <div class="top-a">
+          <div class="vsw" role="tablist" aria-label="檢視"><button type="button" role="tab" data-v="wall" aria-selected="true">元件</button><button type="button" role="tab" data-v="icons" aria-selected="false">圖示</button></div>
           <div class="lang-w"><button class="ctl lang" id="lang" type="button" title="預覽語言" aria-label="預覽語言" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-m"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.9A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.9A15.7 15.7 0 0 0 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.9c.6-1.2 1.1-2.5 1.4-3.9h3a8 8 0 0 1-4.4 3.9zm1.7-5.9a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg></button><div class="lang-m" id="lang-m" role="listbox" aria-label="預覽語言" hidden><button type="button" role="option" data-v="zh">繁中</button><button type="button" role="option" data-v="en">English</button><button type="button" role="option" data-v="ja">日本語</button><button type="button" role="option" data-v="th">ไทย</button><button type="button" role="option" data-v="de">Deutsch</button></div></div>
           <button class="ctl" id="toggle-theme" type="button"><svg viewBox="0 0 24 24"><path d=""/></svg><span>深色模式</span></button>
           <button class="ctl" id="open-search" type="button" title="搜尋元件" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 0 1 5.2 10.4l4.4 4.4-1.4 1.4-4.4-4.4A6.5 6.5 0 1 1 10.5 4zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg><span>搜尋元件</span><kbd id="ck-key">Ctrl K</kbd></button>

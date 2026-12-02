@@ -130,6 +130,8 @@ h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height:
 .top p { margin: 2px 0 0; color: var(--weak); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(19px * var(--fs-k) * var(--rk, 1)); }
 .top-sentinel { display: block; height: 0; margin-bottom: -20px; }   /* 標題列開始固定的位置（抵掉 .shell 的間距） */
 .top-a { display: flex; gap: 8px; }
+.top > div { flex: 1; min-width: 0; }
+.ttl > .wf { margin: 0 0 0 auto; }
 /* 標題列（含右側設定按鈕）捲動時固定在頂部；捲動後才浮出毛玻璃底與細分隔線。底色以視窗為準鋪滿整個畫面寬（設定面板開著時也一樣） */
 .top { position: sticky; top: 0; z-index: 25; padding-block: 10px; margin-block: -10px; }
 .top::before { content: ""; position: fixed; z-index: -1; top: 0; left: 0; right: 0; height: var(--top-h, 56px); background: color-mix(in srgb, var(--page) 78%, transparent); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); border-bottom: 1px solid var(--line-subtle); opacity: 0; transition: opacity calc(.2s * var(--dur)) var(--ease); pointer-events: none; }
@@ -145,6 +147,42 @@ h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height:
 
 /* 分類標籤：膠囊按鈕，選中淡主色（同篩選標籤） */
 .wf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: -2px; }
+/* 左側浮動圖示列：一張跟元件卡片同款的卡片（換風格時一起變）；上＝元件／圖示、中＝分類（圖示＋小字＋數量）、下＝工具 */
+.rail.cell { position: fixed; z-index: 30; top: 16px; bottom: 16px; left: max(16px, env(safe-area-inset-left, 0px)); width: 72px; padding: 10px 6px; gap: 6px; align-items: center; overflow: visible; animation: none; }
+.rail.cell:hover { transform: none; }
+:root[data-ui="neu"] .rail.cell { padding: 10px 6px; }
+.rail-g { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+.rail-cats { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.rail-sep { flex: none; width: 32px; height: 1px; margin: 4px 0; background: var(--line); }
+.rail :is(.vsw, .rail-cats) button { position: relative; width: 58px; height: auto; min-height: 52px; display: grid; justify-items: center; align-content: center; gap: 3px; padding: 6px 2px 5px; border: 0; border-radius: var(--r-lg); background: none; box-shadow: none; color: var(--muted); font: inherit; cursor: pointer; transition: background calc(.2s * var(--dur)), color calc(.2s * var(--dur)), transform calc(.2s * var(--dur)) var(--spring); }
+.rail :is(.vsw, .rail-cats) button:hover { background: var(--hover); color: var(--ink); }
+.rail :is(.vsw, .rail-cats) button:active { transform: scale(.94); }
+.rail :is(.vsw, .rail-cats) button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.rail :is(.vsw button[aria-selected="true"], .rail-cats button[aria-pressed="true"]) { background: var(--tint); color: var(--selected-fg); box-shadow: none; }   /* 選中：淡底色，不用左側直條 */
+.shell.on-icons .rail-cats button[aria-pressed="true"] { background: none; color: var(--muted); }
+.rail :is(.vsw, .rail-cats) svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.rail :is(.vsw, .rail-cats) small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; line-height: 1.2; font-weight: 500; }
+.rail .rail-cats button small, .rail .rail-cats button[aria-pressed="true"] small { min-width: 0; height: auto; padding: 0; display: block; border-radius: 0; background: none; color: inherit; font-size: 10.5px; font-weight: 500; }   /* 蓋掉舊分類膠囊的數字樣式 */
+.rail-cats button b { position: absolute; top: 3px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--soft); color: var(--muted); font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rail-cats button[aria-pressed="true"] b { background: var(--primary); color: var(--on-primary); }
+.shell.on-icons .rail-cats button[aria-pressed="true"] b { background: var(--soft); color: var(--muted); }
+.rail .vsw { height: auto; padding: 0; gap: 4px; flex-direction: column; background: none; box-shadow: none; border-radius: 0; }
+.rail-t .ctl, .rail-t .lang-w .ctl { width: 40px; height: 40px; padding: 0; justify-content: center; border: 0; background: none; box-shadow: none; color: var(--muted); }
+.rail-t .ctl:hover { background: var(--hover); color: var(--ink); }
+.rail-t .ctl svg { width: 18px; height: 18px; }
+.rail-t .ctl > :is(span, kbd) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rail .lang-m { top: auto; bottom: 0; left: calc(100% + 28px); }   /* 從圖示列右緣外側展開 */
+@media (min-width: 761px) { body { padding-left: calc(max(16px, env(safe-area-inset-left, 0px)) + 88px); } .top::before { left: 104px; } }
+/* 手機：圖示列改成底部一列，可左右捲動 */
+@media (max-width: 760px) {
+  .rail.cell { top: auto; bottom: max(8px, env(safe-area-inset-bottom, 0px)); left: 8px; right: 8px; width: auto; height: 64px; flex-direction: row; padding: 4px 6px; overflow-x: auto; overflow-y: visible; scrollbar-width: none; }
+  .rail-g, .rail .vsw { flex-direction: row; width: auto; flex: none; }
+  .rail-cats { flex: none; overflow: visible; }
+  .rail-sep { width: 1px; height: 32px; margin: 0 4px; }
+  .rail :is(.vsw, .rail-cats) button { width: 54px; min-height: 52px; }
+  .rail .lang-m { left: auto; right: 0; bottom: calc(100% + 12px); }
+  body { padding-bottom: 96px; }
+}
 .wf-c { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; }
 .wf-c button { flex: none; }
 /* 篩選框：分類列右側；打字即時篩選卡片 */
@@ -314,7 +352,7 @@ html.icp-modal { overflow: hidden; }
 .wf-c button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .wf-c button[aria-pressed="true"] { background: var(--tint); border-color: color-mix(in srgb, var(--primary) 40%, transparent); color: var(--selected-fg); font-weight: 600; }
 .wf-c button[aria-pressed="true"] small { background: var(--primary); color: var(--on-primary); }
-.shell.on-detail > .wf { display: none; }
+.shell.on-detail > .wf, .shell:is(.on-detail, .on-icons) .top .wf { display: none; }
 .wall { position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: var(--row); grid-auto-flow: dense; gap: var(--gap); }
 .cell {
   background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--r-2xl);
@@ -2776,23 +2814,27 @@ body.reduce #wall > .cell::after { animation: none !important; }
 </style>
 
 <div class="shell">
-  <i class="top-sentinel" aria-hidden="true"></i>
-  <div class="top">
-    <div>
-      <div class="ttl"><h1>元件展示牆</h1>
-        <div class="top-a">
-          <div class="vsw" role="tablist" aria-label="檢視"><button type="button" role="tab" data-v="wall" aria-selected="true" aria-label="元件" title="元件"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" role="tab" data-v="icons" aria-selected="false" aria-label="圖示" title="圖示"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="3.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><path d="M7.5 13.5l4 6.5h-8z"/><path d="M14 17h6M17 14v6"/></svg></button></div>
-          <div class="lang-w"><button class="ctl lang" id="lang" type="button" title="預覽語言" aria-label="預覽語言" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-m"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.9A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.9A15.7 15.7 0 0 0 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.9c.6-1.2 1.1-2.5 1.4-3.9h3a8 8 0 0 1-4.4 3.9zm1.7-5.9a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg></button><div class="lang-m" id="lang-m" role="listbox" aria-label="預覽語言" hidden><button type="button" role="option" data-v="zh">繁中</button><button type="button" role="option" data-v="en">English</button><button type="button" role="option" data-v="ja">日本語</button><button type="button" role="option" data-v="th">ไทย</button><button type="button" role="option" data-v="de">Deutsch</button></div></div>
+  <nav class="rail cell" aria-label="主要導覽">
+    <div class="rail-g vsw" role="tablist" aria-label="檢視"><button type="button" role="tab" data-v="wall" aria-selected="true" aria-label="元件" title="元件"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><small>元件</small></button><button type="button" role="tab" data-v="icons" aria-selected="false" aria-label="圖示" title="圖示"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="3.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><path d="M7.5 13.5l4 6.5h-8z"/><path d="M14 17h6M17 14v6"/></svg><small>圖示</small></button></div>
+    <i class="rail-sep" aria-hidden="true"></i>
+    <nav class="wf-c rail-g rail-cats" id="wf-c" aria-label="元件分類"></nav>
+    <i class="rail-sep" aria-hidden="true"></i>
+    <div class="rail-g rail-t">
+      <div class="lang-w"><button class="ctl lang" id="lang" type="button" title="預覽語言" aria-label="預覽語言" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-m"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.9A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.9A15.7 15.7 0 0 0 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.9c.6-1.2 1.1-2.5 1.4-3.9h3a8 8 0 0 1-4.4 3.9zm1.7-5.9a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg></button><div class="lang-m" id="lang-m" role="listbox" aria-label="預覽語言" hidden><button type="button" role="option" data-v="zh">繁中</button><button type="button" role="option" data-v="en">English</button><button type="button" role="option" data-v="ja">日本語</button><button type="button" role="option" data-v="th">ไทย</button><button type="button" role="option" data-v="de">Deutsch</button></div></div>
           <button class="ctl" id="toggle-theme" type="button"><svg viewBox="0 0 24 24"><path d=""/></svg><span>深色模式</span></button>
           <button class="ctl" id="open-search" type="button" title="搜尋元件" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 0 1 5.2 10.4l4.4 4.4-1.4 1.4-4.4-4.4A6.5 6.5 0 1 1 10.5 4zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg><span>搜尋元件</span><kbd id="ck-key">Ctrl K</kbd></button>
           <button class="ctl" id="open-custom" type="button" title="自訂" aria-controls="cz" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h9v2H4zM15 5.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM19 7h1v2h-1zM4 15h3v2H4zM9 13.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM13 15h7v2h-7z"/></svg><span>自訂</span></button>
           <button class="ctl" id="toggle-play" type="button"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span>暫停</span></button>
-        </div>
+    </div>
+  </nav>
+  <i class="top-sentinel" aria-hidden="true"></i>
+  <div class="top">
+    <div>
+      <div class="ttl"><h1>元件展示牆</h1><div class="wf" id="wf"><div class="wq" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="wq" type="search" placeholder="篩選元件" aria-label="篩選元件（名稱、英文、程式名稱）" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="wq-x" id="wq-x" type="button" aria-label="清除篩選" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div></div>
       </div>
     </div>
   </div>
 
-  <div class="wf" id="wf"><nav class="wf-c" id="wf-c" aria-label="元件分類"></nav><div class="wq" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="wq" type="search" placeholder="篩選元件" aria-label="篩選元件（名稱、英文、程式名稱）" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="wq-x" id="wq-x" type="button" aria-label="清除篩選" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div></div>
 
   <p class="wq-none" id="wq-none" role="status" hidden></p>
   <div class="wall" id="wall">
@@ -6846,10 +6888,19 @@ void main(){
     const CAT_LABEL = { 輸入: '表單', 導覽: '導覽', 狀態: '狀態', 資料: '資料', 圖表: '圖表' };
     /* ---- 元件牆分類篩選：全部／表單／導覽／狀態／資料／圖表 ---- */
     const wf = $('#wf'), wfc = $('#wf-c');
+    // 左側圖示列的分類圖示
+    const RAIL_IC = {
+      '': '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+      輸入: '<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M7.5 10v4M10 12h6"/>',
+      導覽: '<path d="M4 6.5h16M4 12h16M4 17.5h10"/>',
+      狀態: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+      資料: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M3.5 14.5h17M9.5 10v9"/>',
+      圖表: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    };
     var paintCats = () => {
       const vis = cells.filter((c) => !theme.layout.hidden.includes(c.id) && wallHit(c));
       wfc.innerHTML = [['', '全部', vis.length], ...Object.keys(CAT).map((k) => [k, CAT_LABEL[k] || k, vis.filter((c) => c.cat === k).length])]
-        .filter(([k, , n]) => !k || n || k === wallCat).map(([k, t, n]) => `<button type="button" data-cat="${k}" aria-pressed="${wallCat === k}">${t}<small>${n}</small></button>`).join('');
+        .filter(([k, , n]) => !k || n || k === wallCat).map(([k, t, n]) => `<button type="button" data-cat="${k}" aria-pressed="${wallCat === k}" aria-label="${t}，${n} 個" title="${t}"><svg viewBox="0 0 24 24" aria-hidden="true">${RAIL_IC[k] || RAIL_IC['']}</svg><small>${t}</small><b>${n}</b></button>`).join('');
     };
     var paintNone = () => {
       const p = $('#wq-none'), none = !!wallQ && !cells.some((c) => !c.el.hidden);
@@ -7218,7 +7269,9 @@ void main(){
       return { out: list.map(([c]) => [c, c.el.animate([{ opacity: 1 }, { opacity: 1 }], { duration: dur, fill: 'forwards' })]), ms: dur };
     }
     const replayEnter = () => { hushFor(D(1000)); playEnter(inViewport(cells.filter((c) => !c.el.hidden).map((c) => [c, c.el.getBoundingClientRect()])), true); };
-    wf.addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (b) setCat(b.dataset.cat); });
+    wfc.addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return;
+      if (location.hash.length > 1) { history.pushState(null, '', location.pathname + location.search); dispatchEvent(new HashChangeEvent('hashchange')); }
+      setCat(b.dataset.cat); });
     {
       const wq = $('#wq'), wqx = $('#wq-x'); let t = 0;
       const sync = () => { wqx.hidden = !wq.value; };

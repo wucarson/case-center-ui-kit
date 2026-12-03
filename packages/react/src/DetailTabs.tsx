@@ -1,7 +1,7 @@
 import { Fragment, useRef, type CSSProperties, type KeyboardEvent } from 'react';
-import { focusNth } from '@wucarson/facet-core/choice';
-import { detailTabAriaLabel, detailTabClass, detailTabSeparator, tabsKey } from '@wucarson/facet-core/tabs';
-import type { FillIconName } from '@wucarson/facet-core/icons';
+import { focusNth } from '@wucarson/amoebic-core/choice';
+import { detailTabAriaLabel, detailTabClass, detailTabSeparator, tabsKey } from '@wucarson/amoebic-core/tabs';
+import type { FillIconName } from '@wucarson/amoebic-core/icons';
 import { Icon } from './Icon';
 import { cx, styleOf } from './util';
 

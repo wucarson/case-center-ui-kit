@@ -3,8 +3,8 @@ import { computed, ref, watch } from 'vue';
 import {
   SORT_STEP, sortAnnounce, sortClampY, sortHandleLabel, sortHeight, sortKey, sortLand, sortMin, sortMove, sortRowClass, sortSlot, sortToggle, sortY,
   type SortItem,
-} from '@wucarson/facet-core/sort';
-import { cx } from '@wucarson/facet-core/dom';
+} from '@wucarson/amoebic-core/sort';
+import { cx } from '@wucarson/amoebic-core/dom';
 import Icon from './Icon.vue';
 import type { StyleProp } from './util';
 

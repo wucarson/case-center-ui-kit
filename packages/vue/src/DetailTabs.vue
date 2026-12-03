@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { focusNth } from '@wucarson/facet-core/choice';
-import { detailTabAriaLabel, detailTabClass, detailTabSeparator, tabsKey } from '@wucarson/facet-core/tabs';
-import type { FillIconName } from '@wucarson/facet-core/icons';
+import { focusNth } from '@wucarson/amoebic-core/choice';
+import { detailTabAriaLabel, detailTabClass, detailTabSeparator, tabsKey } from '@wucarson/amoebic-core/tabs';
+import type { FillIconName } from '@wucarson/amoebic-core/icons';
 import Icon from './Icon.vue';
 import type { StyleProp } from './util';
 

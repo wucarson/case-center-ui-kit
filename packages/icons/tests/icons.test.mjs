@@ -8,8 +8,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from '@vue/server-renderer';
 import { makeFrame, frameMarkup, supportedVariants, Cases, Dispatch, Folder, BatteryCharging, SolarPanel, Plus } from '../dist/index.js';
-import { FacetIcon as ReactIcon } from '../dist/react.js';
-import { FacetIcon as VueIcon } from '../dist/vue.js';
+import { AmoebicIcon as ReactIcon } from '../dist/react.js';
+import { AmoebicIcon as VueIcon } from '../dist/vue.js';
 import { CATALOG, loadIcon } from '../dist/catalog.js';
 const drawing=s=>{const doc=new JSDOM(s,{contentType:'image/svg+xml'}).window.document;return [...doc.querySelectorAll('path,circle,rect,ellipse,polygon,polyline,line')].filter(n=>!n.closest('defs')).map(n=>[n.tagName,...['d','x','y','width','height','cx','cy','r','fill','fill-opacity','stroke','stroke-width','mask'].map(k=>n.getAttribute(k))]);};
 test('catalog has >=1000 unique non-brand keys and all modules really load',async()=>{
@@ -74,8 +74,8 @@ test('replace keeps shared shapes in place and removes the old copy when done',a
   const host=doc.createElement('div');host.innerHTML=frameMarkup(makeFrame(Folder,{maskId:'r'}),{});doc.body.append(host);const svg=host.querySelector('svg');
   const old=svg.innerHTML+'<circle cx="3" cy="3" r="1"/>';const kept=[...svg.querySelectorAll('path,circle,rect,line,polyline,polygon,ellipse')];
   const run=playReplace(svg,old);
-  assert.equal(svg.querySelectorAll('[data-facet-old] path,[data-facet-old] circle,[data-facet-old] rect').length,1,'only the shape the new icon lacks stays in the old layer');
-  await run;assert.equal(svg.querySelector('[data-facet-old]'),null);
+  assert.equal(svg.querySelectorAll('[data-amoebic-old] path,[data-amoebic-old] circle,[data-amoebic-old] rect').length,1,'only the shape the new icon lacks stays in the old layer');
+  await run;assert.equal(svg.querySelector('[data-amoebic-old]'),null);
   assert.deepEqual([...svg.querySelectorAll('path,circle,rect,line,polyline,polygon,ellipse')],kept);
 });
 test("play:'loop' repeats until play changes, then stops",async()=>{

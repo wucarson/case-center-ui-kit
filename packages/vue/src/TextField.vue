@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useFormBlur, useFormValue } from './form';
 import { computed, useId } from 'vue';
-import { fieldCount } from '@wucarson/facet-core/field';
-import type { IconName } from '@wucarson/facet-core/icons';
+import { fieldCount } from '@wucarson/amoebic-core/field';
+import type { IconName } from '@wucarson/amoebic-core/icons';
 import FormField from './FormField.vue';
 import Icon from './Icon.vue';
 import type { StyleProp } from './util';

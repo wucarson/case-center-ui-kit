@@ -1,5 +1,5 @@
 {
-  "name": "@wucarson/facet-react-demo",
+  "name": "@wucarson/amoebic-react-demo",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -9,8 +9,8 @@
     "preview": "vite preview --port 5181"
   },
   "dependencies": {
-    "@wucarson/facet-react": "0.2.0",
-    "@wucarson/facet-styles": "0.2.0",
+    "@wucarson/amoebic-react": "0.3.0",
+    "@wucarson/amoebic-styles": "0.3.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

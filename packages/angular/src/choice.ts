@@ -1,11 +1,11 @@
 import { booleanAttribute, Component, ElementRef, computed, inject, input, model, output, signal } from '@angular/core';
-import { cx, isFocusVisible } from '@wucarson/facet-core/dom';
+import { cx, isFocusVisible } from '@wucarson/amoebic-core/dom';
 import {
   STAR_PATH, checkboxAttrs, checkboxClass, checkboxNext, focusNth, isCheckboxToggleKey, isStarToggleKey, radioClass, radioKey, radioMove,
   radioTabIndex, segmentedClass, segmentedColumns, segmentedKey, segmentedThumb, starClass,
   type CheckboxState, type RadioOption,
-} from '@wucarson/facet-core/choice';
-import { burst } from '@wucarson/facet-core/burst';
+} from '@wucarson/amoebic-core/choice';
+import { burst } from '@wucarson/amoebic-core/burst';
 import { FormBridge } from './form';
 import { Icon } from './icon';
 

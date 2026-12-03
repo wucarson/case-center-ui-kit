@@ -1,7 +1,7 @@
 {
   "package": {
-    "name": "@wucarson/facet-icons",
-    "version": "0.1.0"
+    "name": "@wucarson/amoebic-icons",
+    "version": "0.3.0"
   },
   "sources": {
     "custom": 46,

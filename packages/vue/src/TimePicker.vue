@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useFormBlur, useFormValue } from './form';
 import { computed } from 'vue';
-import { TIME_COLS, pad2, parseTime, timeKey, timeStep, type TimePart } from '@wucarson/facet-core/time';
+import { TIME_COLS, pad2, parseTime, timeKey, timeStep, type TimePart } from '@wucarson/amoebic-core/time';
 import Icon from './Icon.vue';
 import type { StyleProp } from './util';
 

@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useId, useMemo, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { searchBoxClass, suggestionClass, suggestionId, suggestionListLabel, tagMatches, tagSearchKey, type TagSuggestion } from '@wucarson/facet-core/search';
+import { searchBoxClass, suggestionClass, suggestionId, suggestionListLabel, tagMatches, tagSearchKey, type TagSuggestion } from '@wucarson/amoebic-core/search';
 import { FormValue, leaveHandler, useControlled, useFieldRef, type FieldProps } from './form';
 import { Icon } from './Icon';
 import { cx, styleOf } from './util';

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue';
-import { cx, onOutsidePointer } from '@wucarson/facet-core/dom';
-import { PopoverControl, placePopoverArrow, popoverButtonLabel, popoverId, popoverKey } from '@wucarson/facet-core/overlay';
+import { cx, onOutsidePointer } from '@wucarson/amoebic-core/dom';
+import { PopoverControl, placePopoverArrow, popoverButtonLabel, popoverId, popoverKey } from '@wucarson/amoebic-core/overlay';
 import Icon from './Icon.vue';
 import { useFocusVisible, type StyleProp } from './util';
 

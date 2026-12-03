@@ -1,11 +1,11 @@
 import { Component, Directive, ElementRef, computed, effect, inject, input, model, untracked } from '@angular/core';
-import { focusNth } from '@wucarson/facet-core/choice';
-import { chipExit, chipFocusAfter, chipRemoveLabel, chipsLabel, withoutAt } from '@wucarson/facet-core/chips';
-import { isActivateKey } from '@wucarson/facet-core/dom';
+import { focusNth } from '@wucarson/amoebic-core/choice';
+import { chipExit, chipFocusAfter, chipRemoveLabel, chipsLabel, withoutAt } from '@wucarson/amoebic-core/chips';
+import { isActivateKey } from '@wucarson/amoebic-core/dom';
 import {
   countUp, legendDotStyle, segmentBarLabel, segmentStyle, segmentTotal, statClass, statsStyle, type BarSegment, type StatItem,
-} from '@wucarson/facet-core/metrics';
-import { fileTone, uploadBarLabel, uploadClass, uploadText, uploadWidth, type UploadStatus } from '@wucarson/facet-core/upload';
+} from '@wucarson/amoebic-core/metrics';
+import { fileTone, uploadBarLabel, uploadClass, uploadText, uploadWidth, type UploadStatus } from '@wucarson/amoebic-core/upload';
 import { SvgPath } from './icon';
 
 export type { BarSegment, StatItem, UploadStatus };

@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, computed, inject, input, model, output, signal } from '@angular/core';
-import { searchBoxClass, suggestionClass, suggestionId, suggestionListLabel, tagMatches, tagSearchKey, type TagSuggestion } from '@wucarson/facet-core/search';
+import { searchBoxClass, suggestionClass, suggestionId, suggestionListLabel, tagMatches, tagSearchKey, type TagSuggestion } from '@wucarson/amoebic-core/search';
 import { FormBridge } from './form';
 import { Icon } from './icon';
 

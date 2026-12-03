@@ -1,10 +1,10 @@
 import { Component, ElementRef, booleanAttribute, computed, effect, inject, input, model, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { cx, isActivateKey, onOutsidePointer } from '@wucarson/facet-core/dom';
+import { cx, isActivateKey, onOutsidePointer } from '@wucarson/amoebic-core/dom';
 import {
   COMBO_EMPTY, comboClass, comboIcon, comboKey, comboListId, comboOptionClass, comboOptionId, filterItems, multiClass, multiFooter, multiKey,
   multiSearchLabel, multiShowCount, multiText, multiTextClass, multiToggle, multiTriggerLabel,
-} from '@wucarson/facet-core/listbox';
+} from '@wucarson/amoebic-core/listbox';
 import { Checkbox } from './choice';
 import { FIELD_BOX, FormField } from './field';
 import { FormBridge } from './form';

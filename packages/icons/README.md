@@ -1,4 +1,4 @@
-# Facet Icons 工程師懶人包
+# Amoebic Icons 工程師懶人包
 
 能源監控與專案管理共用的 SVG 圖示工具箱。保留 46 個「案卷與流轉」專屬造型，整合 PulsoIcon 6.2.1 的領域適用圖示與逐圖形動畫。數量與分類由 `provenance.json`、`catalog` 產生，品牌商標圖示不納入。
 
@@ -6,22 +6,26 @@
 
 ## 1. 安裝
 
+套件發佈在 GitHub Packages，跟其他 Amoebic 套件相同：專案根目錄放 `.npmrc`（見 repo 的 `.npmrc.example`），環境變數 `GITHUB_TOKEN` 要有 `read:packages`。
+
 ```sh
-npm install https://wucarson.github.io/case-center-ui-kit/icons/downloads/facet-icons-0.1.0.tgz
+npm i @wucarson/amoebic-icons
 ```
 
-這是 Repo 建置的安裝包網址，**不是已發布到 npm registry 的版本**。發布網站部署後可直接安裝，不用 GitHub token。部署前可在 `packages/icons` 執行 `npm pack`，以 `npm install ./wucarson-facet-icons-0.1.0.tgz` 本機安裝。React 18+、Vue 3.5+、Angular 22+；請先在所用框架專案內安裝。使用 ESM；不需引入 UI Kit 的 CSS。
+不想設定 token：改裝網站上的安裝檔 `npm i https://wucarson.github.io/case-center-ui-kit/icons/downloads/amoebic-icons-0.3.0.tgz`。
+
+React 18+、Vue 3.5+、Angular 22+；使用 ESM；不需引入 UI Kit 的 CSS。
 
 ## 2. 選框架
 
 React：
 
 ```tsx
-import { FacetIcon } from '@wucarson/facet-icons/react';
-import { BatteryCharging } from '@wucarson/facet-icons/icons/battery-charging';
+import { AmoebicIcon } from '@wucarson/amoebic-icons/react';
+import { BatteryCharging } from '@wucarson/amoebic-icons/icons/battery-charging';
 
 export function StorageStatus() {
-  return <button type="button"><FacetIcon icon={BatteryCharging} size={24} /> 儲能狀態</button>;
+  return <button type="button"><AmoebicIcon icon={BatteryCharging} size={24} /> 儲能狀態</button>;
 }
 ```
 
@@ -29,11 +33,11 @@ Vue：
 
 ```vue
 <script setup lang="ts">
-import { FacetIcon } from '@wucarson/facet-icons/vue';
-import { BatteryCharging } from '@wucarson/facet-icons/icons/battery-charging';
+import { AmoebicIcon } from '@wucarson/amoebic-icons/vue';
+import { BatteryCharging } from '@wucarson/amoebic-icons/icons/battery-charging';
 </script>
 <template>
-  <button type="button"><FacetIcon :icon="BatteryCharging" :size="24" /> 儲能狀態</button>
+  <button type="button"><AmoebicIcon :icon="BatteryCharging" :size="24" /> 儲能狀態</button>
 </template>
 ```
 
@@ -41,13 +45,13 @@ Angular：
 
 ```ts
 import { Component } from '@angular/core';
-import { FacetIcon } from '@wucarson/facet-icons/angular';
-import { BatteryCharging } from '@wucarson/facet-icons/icons/battery-charging';
+import { AmoebicIcon } from '@wucarson/amoebic-icons/angular';
+import { BatteryCharging } from '@wucarson/amoebic-icons/icons/battery-charging';
 
 @Component({
   selector: 'app-storage',
-  imports: [FacetIcon],
-  template: `<button type="button"><facet-icon [icon]="battery" [size]="24" /> 儲能狀態</button>`,
+  imports: [AmoebicIcon],
+  template: `<button type="button"><amoebic-icon [icon]="battery" [size]="24" /> 儲能狀態</button>`,
 })
 export class StorageStatus { readonly battery = BatteryCharging; }
 ```
@@ -73,7 +77,7 @@ export class StorageStatus { readonly battery = BatteryCharging; }
 ## 4. 效能與可及性
 
 - **正式畫面**：單圖示匯入，讓打包工具移除沒用的資料。不要在一般頁面匯入整個 `catalog` 或 PulsoIcon `/all`。
-- **圖示挑選器**：`@wucarson/facet-icons/catalog` 提供 `CATALOG` 與 `loadIcon(key)`，刻意載入全部名稱與延遲載入表，應放在獨立 route/chunk。展示網站將 4,031 個圖示分成 10 頁，列表每頁最多掛載 404 個圖示；動畫引擎只在互動時載入。尺寸與線寬可即時調整，詳情的預覽尺寸與匯出尺寸分開設定。
+- **圖示挑選器**：`@wucarson/amoebic-icons/catalog` 提供 `CATALOG` 與 `loadIcon(key)`，刻意載入全部名稱與延遲載入表，應放在獨立 route/chunk。展示網站將 4,031 個圖示分成 10 頁，列表每頁最多掛載 404 個圖示；動畫引擎只在互動時載入。尺寸與線寬可即時調整，詳情的預覽尺寸與匯出尺寸分開設定。
 - **只有圖示的按鈕**：`<button aria-label="刪除案件">…</button>`。旁邊有文字時圖示不需要重複 label。
 - **SSR**：React／Vue 輸出靜態 SVG；動態只在掛載後初始化。Angular 使用 Partial Ivy 格式，該元件跳過 hydration 後重建 SVG。多個 Vue app 同頁時設定不同的 `app.config.idPrefix`。
 - **不接受使用者 SVG**：元件的 `icon` 應來自本套件受信任資料；不要將 API 回傳任意內容直接當作圖示。
@@ -92,31 +96,31 @@ npm run site
 npm run pack:check
 ```
 
-`tools/generate.mjs` 使用固定 `pulsoicon-core@6.2.1` 與 Repo 中的 `design/masters.json` 產生圖示模組與中文分類；`tools/coverage.mjs` 產生需求對照。更新來源後必須重跑產生、建置與驗證；不要手改產生檔。新套件獨立於既有 `facet-react/vue/angular` 的 `Icon`，不改既有系統的預設造型。
+`tools/generate.mjs` 使用固定 `pulsoicon-core@6.2.1` 與 Repo 中的 `design/masters.json` 產生圖示模組與中文分類；`tools/coverage.mjs` 產生需求對照。更新來源後必須重跑產生、建置與驗證；不要手改產生檔。新套件獨立於既有 `amoebic-react/vue/angular` 的 `Icon`，不改既有系統的預設造型。
 
-來源：[PulsoIcon-Package](https://github.com/CityPulso/PulsoIcon-Package)，固定檢視 commit `23eb9bed3173e3b19e60b680b47967b4665c9072`。來源的 ISC 與各上游授權完整保留於 `THIRD_PARTY_NOTICES`。將該文件隨應用程式散布；整合不代表這些開源造型是 Facet 原創。
+來源：[PulsoIcon-Package](https://github.com/CityPulso/PulsoIcon-Package)，固定檢視 commit `23eb9bed3173e3b19e60b680b47967b4665c9072`。來源的 ISC 與各上游授權完整保留於 `THIRD_PARTY_NOTICES`。將該文件隨應用程式散布；整合不代表這些開源造型是 Amoebic 原創。
 
 ## 7. 商用授權與來源
 
 ### 這套圖示的來源
 
-- **46 個 Facet 客製造型**：依案管中心需求繪製、重繪及調整。
+- **46 個 Amoebic 客製造型**：依案管中心需求繪製、重繪及調整。
 - **3,985 個 PulsoIcon 開源圖示**：採用 PulsoIcon 6.2.1 的造型與動畫資料，並包含其上游圖示來源。
 - **動態引擎與依賴**：PulsoIcon、Motion、Framer Motion、motion-dom、motion-utils 與 tslib；實際版本、授權及原文檔案對照位於 `LICENSES.json`。
 
-這是「Facet 客製圖示＋開源整合套件」，不能標示為 4,031 個全原創圖示。
+這是「Amoebic 客製圖示＋開源整合套件」，不能標示為 4,031 個全原創圖示。
 
 ### 哪些內容可以商用
 
 PulsoIcon 的 ISC 及所列上游 MIT 授權，允許商業使用、修改、整合與散布，可用於公司內部系統、商業網站、收費 SaaS 與閉源產品。ISC／MIT 的主要條件是保留著作權及授權聲明。Motion 等依賴的 MIT 授權與 tslib 的 0BSD 原文，也完整附在下載包內。
 
-上述許可是第三方內容的授權。46 個客製造型與 Facet 整合程式，仍沿用本 Repo 的 `LICENSE`；此節不另授予第三方使用 Facet 客製內容的權利。`package.json` 的 `UNLICENSED` 也不會取消第三方原有的開源許可。
+上述許可是第三方內容的授權。46 個客製造型與 Amoebic 整合程式，仍沿用本 Repo 的 `LICENSE`；此節不另授予第三方使用 Amoebic 客製內容的權利。`package.json` 的 `UNLICENSED` 也不會取消第三方原有的開源許可。
 
 品牌 Logo 的商標權與品牌規範需另外遵守。本工具箱已排除品牌圖示，但依 PulsoIcon 的要求，仍保留它原附的完整聲明，不刪減其中的品牌或上游授權段落。
 
 ### 下載時會自動附上的文件
 
-- `LICENSE`：Facet 自有內容的授權範圍。
+- `LICENSE`：Amoebic 自有內容的授權範圍。
 - `LICENSES.md`：第三方商用條件、來源與交付說明。
 - `LICENSES.json`：執行期依賴的實際版本、授權檔案路徑與 SHA-256。
 - `THIRD_PARTY_NOTICES`：PulsoIcon 完整原文與其他執行期依賴的完整授權合併版。

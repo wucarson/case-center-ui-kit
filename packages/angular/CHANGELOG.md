@@ -1,4 +1,4 @@
-# @wucarson/facet-angular
+# @wucarson/amoebic-angular
 
 ## 0.2.0
 
@@ -22,5 +22,5 @@
 
 - Updated dependencies [04cb7d0]
 - Updated dependencies [349787d]
-  - @wucarson/facet-core@0.2.0
-  - @wucarson/facet-styles@0.2.0
+  - @wucarson/amoebic-core@0.2.0
+  - @wucarson/amoebic-styles@0.2.0

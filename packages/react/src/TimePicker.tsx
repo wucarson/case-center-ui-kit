@@ -1,5 +1,5 @@
 import { forwardRef, useRef, type CSSProperties, type KeyboardEvent } from 'react';
-import { TIME_COLS, pad2, parseTime, timeKey, timeStep, type TimePart } from '@wucarson/facet-core/time';
+import { TIME_COLS, pad2, parseTime, timeKey, timeStep, type TimePart } from '@wucarson/amoebic-core/time';
 import { Icon } from './Icon';
 import { FormValue, leaveHandler, useControlled, useFieldRef, type FieldProps } from './form';
 import { cx, styleOf } from './util';

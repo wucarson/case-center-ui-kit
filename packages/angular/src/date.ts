@@ -2,10 +2,10 @@ import { booleanAttribute, Component, ElementRef, afterRenderEffect, computed, e
 import {
   MONTH_NEXT, MONTH_PREV, canPickDay, dateFieldLabel, dateGridKey, dayClass, isDateOpenKey, monthTitle, periodIndex, periodKey, periodText,
   placeDaySel, placePeriodPill, shiftView, viewOf, type MonthView,
-} from '@wucarson/facet-core/date';
-import { focusNth } from '@wucarson/facet-core/choice';
-import { cx, onOutsidePointer } from '@wucarson/facet-core/dom';
-import { PERIODS, PRESETS, WEEK, fmtDay, fromISO, monthCells, todayISO, type PeriodKey } from '@wucarson/facet-core/dates';
+} from '@wucarson/amoebic-core/date';
+import { focusNth } from '@wucarson/amoebic-core/choice';
+import { cx, onOutsidePointer } from '@wucarson/amoebic-core/dom';
+import { PERIODS, PRESETS, WEEK, fmtDay, fromISO, monthCells, todayISO, type PeriodKey } from '@wucarson/amoebic-core/dates';
 import { FormBridge } from './form';
 import { Icon, SvgPath } from './icon';
 

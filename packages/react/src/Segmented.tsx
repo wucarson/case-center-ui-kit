@@ -1,5 +1,5 @@
 import { forwardRef, useRef, type CSSProperties, type KeyboardEvent } from 'react';
-import { focusNth, segmentedClass, segmentedColumns, segmentedKey, segmentedThumb } from '@wucarson/facet-core/choice';
+import { focusNth, segmentedClass, segmentedColumns, segmentedKey, segmentedThumb } from '@wucarson/amoebic-core/choice';
 import { FormValue, leaveHandler, useControlled, useFieldRef, type FieldProps } from './form';
 import { cx, styleOf } from './util';
 

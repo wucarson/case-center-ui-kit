@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { isActivateKey } from '@wucarson/facet-core/dom';
+import { isActivateKey } from '@wucarson/amoebic-core/dom';
 import {
   DIALOG_OVERLAY_STYLE, dialogCancelClass, dialogClass, dialogFocusKey, dialogKey, dialogOkClass, dialogTitleId, focusDialogButton,
   type DialogButton, type DialogFocus,
-} from '@wucarson/facet-core/overlay';
+} from '@wucarson/amoebic-core/overlay';
 
 export interface ConfirmDialogProps {
   open: boolean;

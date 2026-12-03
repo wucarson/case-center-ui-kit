@@ -1,9 +1,9 @@
 import { Component, ElementRef, computed, effect, inject, input, model, signal, untracked } from '@angular/core';
-import { cx } from '@wucarson/facet-core/dom';
+import { cx } from '@wucarson/amoebic-core/dom';
 import {
   SORT_STEP, sortAnnounce, sortClampY, sortHandleLabel, sortHeight, sortKey, sortLand, sortMin, sortMove, sortRowClass, sortSlot, sortToggle, sortY,
   type SortItem,
-} from '@wucarson/facet-core/sort';
+} from '@wucarson/amoebic-core/sort';
 import { Icon, SvgPath } from './icon';
 
 export type { SortItem };

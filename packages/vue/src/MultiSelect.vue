@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useFormBlur, useFormValue } from './form';
 import { computed, onBeforeUnmount, ref, useId, watch } from 'vue';
-import { onOutsidePointer } from '@wucarson/facet-core/dom';
-import { filterItems, multiClass, multiFooter, multiKey, multiSearchLabel, multiShowCount, multiText, multiTextClass, multiToggle, multiTriggerLabel } from '@wucarson/facet-core/listbox';
+import { onOutsidePointer } from '@wucarson/amoebic-core/dom';
+import { filterItems, multiClass, multiFooter, multiKey, multiSearchLabel, multiShowCount, multiText, multiTextClass, multiToggle, multiTriggerLabel } from '@wucarson/amoebic-core/listbox';
 import Checkbox from './Checkbox.vue';
 import Icon from './Icon.vue';
 import type { StyleProp } from './util';

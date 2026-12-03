@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Checkbox, Combo, DatePicker, MultiSelect, PeriodPicker, RadioGroup, Segmented, Switch, TagSearch, TextField, TimePicker } from '@wucarson/facet-react';
+import { Checkbox, Combo, DatePicker, MultiSelect, PeriodPicker, RadioGroup, Segmented, Switch, TagSearch, TextField, TimePicker } from '@wucarson/amoebic-react';
 import { FORM_CASES, FORM_TODAY } from '../../shared/forms';
 
 const P = Object.fromEntries(FORM_CASES.map((c) => [c.name, c.props as Record<string, any>]));

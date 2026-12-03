@@ -1,6 +1,6 @@
 import { useRef, type CSSProperties, type KeyboardEvent } from 'react';
-import { focusNth } from '@wucarson/facet-core/choice';
-import { tabClass, tabsKey } from '@wucarson/facet-core/tabs';
+import { focusNth } from '@wucarson/amoebic-core/choice';
+import { tabClass, tabsKey } from '@wucarson/amoebic-core/tabs';
 import { cx, styleOf } from './util';
 
 export interface TabItem {

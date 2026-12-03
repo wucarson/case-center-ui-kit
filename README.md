@@ -1,6 +1,6 @@
-# 案管中心 UI Kit（元件展示牆）
+# Amoebic UI
 
-案管中心介面使用的元件、顏色、狀態與動態，整理成單一 HTML 頁面。新元件的樣式一律以這面展示牆為準。
+元件、顏色、狀態與動態整理成單一 HTML 頁面（元件展示牆），並打包成 React／Vue／Angular 套件。新元件的樣式一律以這面展示牆為準。
 
 ## 使用方式
 
@@ -17,18 +17,21 @@
 - 淺色／深色主題、多國語言切換
 - 自訂面板（基本／進階／顯示）：調整風格、字型、主色、圓角、動畫，並匯出 `case-center.css`
 
-## 元件套件（Facet）
+## 套件
 
-展示牆的元件打包成 6 個 npm 套件，統稱 **Facet**，React、Vue、Angular 專案直接安裝使用。外觀以展示牆為準，用逐像素比對驗證一致。
+展示牆的元件與圖示打包成 7 個 npm 套件，統稱 **Amoebic UI**，React、Vue、Angular 專案直接安裝使用。外觀以展示牆為準，用逐像素比對驗證一致。
 
 | 套件 | 內容 |
 | --- | --- |
-| `@wucarson/facet-styles` | 元件樣式（含預設 token），三個框架都要引入 |
-| `@wucarson/facet-tokens` | 設計 token：TS 物件與 CSS 變數（圖表、行內樣式用） |
-| `@wucarson/facet-core` | 共用邏輯（class、aria、鍵盤規則、圖示），不依賴框架；框架套件會自動帶入 |
-| `@wucarson/facet-react` | React 18 以上 |
-| `@wucarson/facet-vue` | Vue 3.3 以上 |
-| `@wucarson/facet-angular` | Angular 22（standalone 元件，屬性選擇器 `<button ccButton>`） |
+| `@wucarson/amoebic-styles` | 元件樣式（含預設 token），三個框架都要引入 |
+| `@wucarson/amoebic-tokens` | 設計 token：TS 物件與 CSS 變數（圖表、行內樣式用） |
+| `@wucarson/amoebic-core` | 共用邏輯（class、aria、鍵盤規則、圖示），不依賴框架；框架套件會自動帶入 |
+| `@wucarson/amoebic-react` | React 18 以上 |
+| `@wucarson/amoebic-vue` | Vue 3.3 以上 |
+| `@wucarson/amoebic-angular` | Angular 22（standalone 元件，屬性選擇器 `<button ccButton>`） |
+| `@wucarson/amoebic-icons` | 4,031 個圖示，React／Vue／Angular 共用（見下方「Amoebic Icons」） |
+
+> 0.3.0 起由 `@wucarson/amoebic-*` 改名為 `@wucarson/amoebic-*`，用法不變；舊套件停在 0.2.0，不再更新。
 
 ### 環境需求
 
@@ -52,7 +55,7 @@
 3. **加 `.npmrc`**：把本 repo 的 [`.npmrc.example`](.npmrc.example) 複製到專案根目錄，改名 `.npmrc`。
 4. **安裝**：
    ```sh
-   npm i @wucarson/facet-react     # Vue、Angular 換成 facet-vue、facet-angular；樣式（facet-styles）會一起裝
+   npm i @wucarson/amoebic-react     # Vue、Angular 換成 amoebic-vue、amoebic-angular；樣式（amoebic-styles）會一起裝
    ```
 
 CI 也一樣：`actions/setup-node` 設 `registry-url: https://npm.pkg.github.com`、`scope: '@wucarson'`，並把 `NODE_AUTH_TOKEN` 設為有 `read:packages` 的 token。
@@ -71,22 +74,22 @@ CI 也一樣：`actions/setup-node` 設 `registry-url: https://npm.pkg.github.co
 
 ```ts
 // React
-import '@wucarson/facet-styles/components.css';
-import { Button, DataTable } from '@wucarson/facet-react';
+import '@wucarson/amoebic-styles/components.css';
+import { Button, DataTable } from '@wucarson/amoebic-react';
 
 // Vue
-import '@wucarson/facet-styles/components.css';
-import { Button, DataTable } from '@wucarson/facet-vue';
+import '@wucarson/amoebic-styles/components.css';
+import { Button, DataTable } from '@wucarson/amoebic-vue';
 ```
 
 ```css
 /* Angular：styles.css */
-@import '@wucarson/facet-styles';
+@import '@wucarson/amoebic-styles';
 ```
 
 ```ts
 // Angular：元件裡
-import { Button, DataTable } from '@wucarson/facet-angular';
+import { Button, DataTable } from '@wucarson/amoebic-angular';
 @Component({ imports: [Button, DataTable], template: `<button ccButton variant="outline">取消</button>` })
 ```
 
@@ -136,7 +139,7 @@ import { Button, DataTable } from '@wucarson/facet-angular';
 
 ```sh
 npm install                # 根目錄，一次裝好全部（npm workspaces）
-npm run build:packages     # 建置 6 個套件
+npm run build:packages     # 建置 6 個元件套件（圖示：npm run icons:build）
 npm run build:apps         # 建置三個展示頁（比對工具截圖用）
 npm run pack:check         # 安裝測試：打包後裝進全新專案，檢查載入與 React／Vue／Angular 型別
 cd tools && node export.mjs          # 展示牆改了之後：匯出樣式、token、比對樣本到套件
@@ -154,7 +157,7 @@ cd tools && node form-check.mjs react     # 表單整合（react｜vue｜angular
 | 路徑 | 說明 |
 | --- | --- |
 | `index.html` | 展示牆本體，CSS 與 JS 都在檔案內 |
-| `packages/` | 6 個套件的原始碼 |
+| `packages/` | 7 個套件的原始碼（含 icons） |
 | `apps/` | 三個框架的展示頁與共用測試案例（`apps/shared`） |
 | `contracts/` | JSON 契約：每個元件的標籤、class、aria、鍵盤 |
 | `tools/` | 匯出、像素比對、契約檢查、安裝測試 |
@@ -164,7 +167,7 @@ cd tools && node form-check.mjs react     # 表單整合（react｜vue｜angular
 - 畫面上的人名、案件、數字都是虛構的示範資料。
 - 外部資源只有 Google Fonts 與 cdnjs 上的 JSZip（匯出用）。
 
-## Facet Icons 圖示工具箱
+## Amoebic Icons 圖示工具箱
 
 4,031 個共用圖示（46 個專屬造型與 3,985 個 PulsoIcon 開源圖示），支援 React 18+、Vue 3.5+、Angular 22+，提供動態與 Outline／Filled／Duotone；不支援填色的圖示保留原造型。
 
@@ -172,4 +175,4 @@ cd tools && node form-check.mjs react     # 表單整合（react｜vue｜angular
 - [工程師懶人包](./packages/icons/README.md)：安裝指令、三框架範例、效能與無障礙規則。
 - [100 項情境對照](./icons/coverage.html)：候選圖示盤點；實際 80% 覆蓋率仍須依目標系統需求驗收。
 
-本機預覽：`npm run icons:preview`，開啟 `http://127.0.0.1:8774/#/icons`。重建：`npm run icons:install` 後執行 `npm run icons:build`。獨立套件不改動既有六個 Facet UI 套件；尚未發布至 npm registry，網站部署後可由 TGZ 網址直接安裝。
+本機預覽：`npm run icons:preview`，開啟 `http://127.0.0.1:8774/#/icons`。重建：`npm run icons:install` 後執行 `npm run icons:build`。安裝：`npm i @wucarson/amoebic-icons`（設定同其他套件）；不想設定 token 也可改裝網站上的 TGZ。

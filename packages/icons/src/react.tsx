@@ -1,17 +1,17 @@
 'use client';
 import { forwardRef, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, type SVGProps } from 'react';
 import { frameMarkup, makeFrame, scaleAlign, type IconData, type IconOptions, type IconPlayback } from './core.js';
-import { mountIcon, replaceIcon, type IconHandle, type FacetPlayer } from './dom.js';
+import { mountIcon, replaceIcon, type IconHandle, type AmoebicPlayer } from './dom.js';
 export type { IconHandle } from './dom.js';
-export interface FacetIconProps extends Omit<SVGProps<SVGSVGElement>,'color'|'size'|'children'|'scale'>, Omit<IconOptions,'maskId'|'className'>, IconPlayback {
+export interface AmoebicIconProps extends Omit<SVGProps<SVGSVGElement>,'color'|'size'|'children'|'scale'>, Omit<IconOptions,'maskId'|'className'>, IconPlayback {
   icon:IconData;
   /** 'replace'：icon 或 variant 改變時播互換過渡（Magic Replace）。 */
   transition?:'replace';
 }
 const useIsoLayoutEffect=typeof window==='undefined'?useEffect:useLayoutEffect;
-export const FacetIcon=forwardRef<IconHandle,FacetIconProps>(function FacetIcon({icon,variant='outline',size=24,color='currentColor',strokeWidth,weight,scale,absoluteStrokeWidth,label,animated=true,autoAnimated=true,play,transition,className,...rest},ref){
-  const uid=useId().replace(/[^\w-]/g,'');const svg=useRef<SVGSVGElement>(null);const player=useRef<FacetPlayer>();
-  const frame=useMemo(()=>makeFrame(icon,{variant,size,color,strokeWidth,weight,scale,absoluteStrokeWidth,label,maskId:'facet-r-'+uid,className}),[icon,variant,size,color,strokeWidth,weight,scale,absoluteStrokeWidth,label,uid,className]);
+export const AmoebicIcon=forwardRef<IconHandle,AmoebicIconProps>(function AmoebicIcon({icon,variant='outline',size=24,color='currentColor',strokeWidth,weight,scale,absoluteStrokeWidth,label,animated=true,autoAnimated=true,play,transition,className,...rest},ref){
+  const uid=useId().replace(/[^\w-]/g,'');const svg=useRef<SVGSVGElement>(null);const player=useRef<AmoebicPlayer>();
+  const frame=useMemo(()=>makeFrame(icon,{variant,size,color,strokeWidth,weight,scale,absoluteStrokeWidth,label,maskId:'amoebic-r-'+uid,className}),[icon,variant,size,color,strokeWidth,weight,scale,absoluteStrokeWidth,label,uid,className]);
   const markup=useMemo(()=>frame.children.map(c=>frameMarkup(c,{})).join(''),[frame]);
   const shown=useRef(markup);
   const attrs={...frame.attrs} as Record<string,unknown>;delete attrs.class;delete attrs.style;

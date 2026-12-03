@@ -1,4 +1,4 @@
-# @wucarson/facet-core
+# @wucarson/amoebic-core
 
 ## 0.2.0
 

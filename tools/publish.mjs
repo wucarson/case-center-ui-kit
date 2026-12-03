@@ -1,4 +1,4 @@
-// 發佈 6 個 Facet 套件到 GitHub Packages（CI 的 release 流程呼叫；先 npm run build:packages）。
+// 發佈 7 個 Amoebic 套件（含圖示）到 GitHub Packages（CI 的 release 流程呼叫；先 npm run build:packages）。
 // 已經發佈過的版本會跳過，所以重跑不會出錯。Angular 從 ng-packagr 的 dist 發佈。
 // 印出「New tag: 名稱@版本」，changesets/action 會照這個建立 git tag 與 GitHub Release。
 import { execSync } from 'node:child_process';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // 依賴順序：core、tokens、styles 先發，框架套件才裝得到
-const DIRS = ['packages/core', 'packages/tokens', 'packages/styles', 'packages/react', 'packages/vue', 'packages/angular/dist'];
+const DIRS = ['packages/core', 'packages/tokens', 'packages/styles', 'packages/react', 'packages/vue', 'packages/angular/dist', 'packages/icons'];
 const dry = process.argv.includes('--dry-run');
 
 for (const dir of DIRS) {

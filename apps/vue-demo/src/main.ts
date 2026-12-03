@@ -1,5 +1,5 @@
 import { createApp } from 'vue';
-import '@wucarson/facet-styles/components.css';
+import '@wucarson/amoebic-styles/components.css';
 import '../../shared/case.css';
 import Demo from './Demo.vue';
 import Forms from './Forms.vue';

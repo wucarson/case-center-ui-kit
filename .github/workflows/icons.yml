@@ -1,4 +1,4 @@
-name: Facet Icons
+name: Amoebic Icons
 on:
   pull_request:
     paths: ['packages/icons/**', 'icons/**', '.github/workflows/icons.yml']
@@ -26,5 +26,5 @@ jobs:
       - run: npm run pack:check
       - uses: actions/upload-artifact@v4
         with:
-          name: facet-icons-installable
-          path: packages/icons/site/downloads/facet-icons-0.1.0.tgz
+          name: amoebic-icons-installable
+          path: packages/icons/site/downloads/amoebic-icons-0.3.0.tgz

@@ -1,7 +1,7 @@
 import { Component, ElementRef, inject, input, model } from '@angular/core';
-import { focusNth } from '@wucarson/facet-core/choice';
-import { detailTabAriaLabel, detailTabClass, detailTabSeparator, tabClass, tabsKey } from '@wucarson/facet-core/tabs';
-import type { FillIconName } from '@wucarson/facet-core/icons';
+import { focusNth } from '@wucarson/amoebic-core/choice';
+import { detailTabAriaLabel, detailTabClass, detailTabSeparator, tabClass, tabsKey } from '@wucarson/amoebic-core/tabs';
+import type { FillIconName } from '@wucarson/amoebic-core/icons';
 import { Icon } from './icon';
 
 export interface TabItem {

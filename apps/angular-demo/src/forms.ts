@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators, type FormGroup } from '@angular/forms';
 import { inject } from '@angular/core';
-import { Checkbox, Combo, DatePicker, FieldControl, FormField, MultiSelect, PeriodPicker, RadioGroup, Segmented, Switch, TagSearch, TimePicker } from '@wucarson/facet-angular';
+import { Checkbox, Combo, DatePicker, FieldControl, FormField, MultiSelect, PeriodPicker, RadioGroup, Segmented, Switch, TagSearch, TimePicker } from '@wucarson/amoebic-angular';
 import { FORM_CASES, FORM_TODAY } from '../../shared/forms';
 
 const C = Object.fromEntries(FORM_CASES.map((c) => [c.name, c]));

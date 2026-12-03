@@ -2,7 +2,7 @@
   "name": "case-center-ui-kit",
   "private": true,
   "type": "module",
-  "description": "元件展示牆與 React／Vue／Angular 元件套件",
+  "description": "Amoebic UI：元件展示牆與 React／Vue／Angular 元件、圖示套件",
   "workspaces": [
     "packages/core",
     "packages/tokens",
@@ -20,7 +20,7 @@
     "build": "npm run build:packages && npm run build:apps",
     "pack:check": "node tools/pack-check.mjs",
     "changeset": "changeset",
-    "release": "npm run build:packages && node tools/publish.mjs",
+    "release": "npm run build:packages && npm run icons:install && npm run build --prefix packages/icons && node tools/publish.mjs",
     "icons:install": "npm ci --prefix packages/icons",
     "icons:build": "npm run bundle --prefix packages/icons",
     "icons:preview": "node packages/icons/tools/serve.mjs"

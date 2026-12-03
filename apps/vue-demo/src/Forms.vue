@@ -2,7 +2,7 @@
 // 表單整合測試頁（?forms）：每個元件用標準 v-model 接上同一份資料；停用用 disabled、碰過用 @blur。
 // tools/form-check.mjs 照 apps/shared/forms.ts 驗收。
 import { reactive } from 'vue';
-import { Checkbox, Combo, DatePicker, MultiSelect, PeriodPicker, RadioGroup, Segmented, Switch, TagSearch, TextField, TimePicker } from '@wucarson/facet-vue';
+import { Checkbox, Combo, DatePicker, MultiSelect, PeriodPicker, RadioGroup, Segmented, Switch, TagSearch, TextField, TimePicker } from '@wucarson/amoebic-vue';
 import { FORM_CASES, FORM_TODAY } from '../../shared/forms';
 
 const P = Object.fromEntries(FORM_CASES.map((c) => [c.name, c.props as Record<string, any>]));

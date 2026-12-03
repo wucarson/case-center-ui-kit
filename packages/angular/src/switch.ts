@@ -1,7 +1,7 @@
 import { Component, ElementRef, computed, inject, input, model, signal } from '@angular/core';
-import { isFocusVisible } from '@wucarson/facet-core/dom';
+import { isFocusVisible } from '@wucarson/amoebic-core/dom';
 import { FormBridge } from './form';
-import { isSwitchToggleKey, switchNext, switchRootAttrs, switchRootClass, switchTrackClass, type SwitchState } from '@wucarson/facet-core/switch';
+import { isSwitchToggleKey, switchNext, switchRootAttrs, switchRootClass, switchTrackClass, type SwitchState } from '@wucarson/amoebic-core/switch';
 
 /**
  * 開關：立即生效，不用再按儲存。Space／Enter 切換。

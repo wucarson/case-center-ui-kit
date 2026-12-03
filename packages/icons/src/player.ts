@@ -1,4 +1,4 @@
-// Bundled by tools/player.mjs so Motion resolves beside the Facet dependency.
+// Bundled by tools/player.mjs so Motion resolves beside the Amoebic dependency.
 import { animate } from 'motion';
 export { playIcon } from 'pulsoicon-core/dom';
 
@@ -36,9 +36,9 @@ export async function playDisappear(svg:SVGSVGElement){
 }
 
 export async function playReplace(svg:SVGSVGElement,oldMarkup:string){
-  svg.querySelectorAll(':scope > [data-facet-old]').forEach(n=>n.remove());   // 上一次還沒播完的舊圖直接拿掉
+  svg.querySelectorAll(':scope > [data-amoebic-old]').forEach(n=>n.remove());   // 上一次還沒播完的舊圖直接拿掉
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');
-  g.setAttribute('data-facet-old','');g.setAttribute('aria-hidden','true');
+  g.setAttribute('data-amoebic-old','');g.setAttribute('aria-hidden','true');
   g.innerHTML=oldMarkup.replace(/id="([^"]+)"/g,'id="$1-old"').replace(/url\(#([^)]+)\)/g,'url(#$1-old)');   // 遮罩 id 不和新圖撞名
   svg.append(g);
   const oldL=leaves(g),newL=leaves(svg).filter(n=>!g.contains(n));

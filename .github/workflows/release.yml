@@ -30,8 +30,8 @@ jobs:
         with:
           version: npx changeset version
           publish: npm run release
-          title: 'Facet：版號與更新紀錄'
-          commit: 'Facet：版號與更新紀錄'
+          title: 'Amoebic：版號與更新紀錄'
+          commit: 'Amoebic：版號與更新紀錄'
           createGithubReleases: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

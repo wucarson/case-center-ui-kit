@@ -21,7 +21,7 @@ test('switching from icons to components selects the wall without revisiting ico
 
 test('leaving icons cancels pending detail loads and delayed dialog-close navigation',{timeout:60000},async()=>{
   const site=path.join(root,'packages/icons/site');
-  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'facet-wall-navigation-'));
+  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'amoebic-wall-navigation-'));
   const bundle=path.join(temp,'wall.mjs');
   await build({entryPoints:[path.join(site,'wall.mjs')],outfile:bundle,nodePaths:(process.env.NODE_PATH??"").split(path.delimiter).filter(Boolean),bundle:true,format:'esm',platform:'browser',target:'es2022',define:{'import.meta.url':JSON.stringify(pathToFileURL(path.join(site,'assets/wall.js')).href)}});
   const dom=new JSDOM('<!doctype html><main id="icons"></main>',{url:'https://example.com/#/icons'});

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useFormBlur, useFormValue } from './form';
 import { computed, onBeforeUnmount, ref, useId, watch } from 'vue';
-import { onOutsidePointer } from '@wucarson/facet-core/dom';
-import { COMBO_EMPTY, comboClass, comboIcon, comboKey, comboListId, comboOptionClass, comboOptionId, filterItems } from '@wucarson/facet-core/listbox';
+import { onOutsidePointer } from '@wucarson/amoebic-core/dom';
+import { COMBO_EMPTY, comboClass, comboIcon, comboKey, comboListId, comboOptionClass, comboOptionId, filterItems } from '@wucarson/amoebic-core/listbox';
 import Icon from './Icon.vue';
 import type { StyleProp } from './util';
 

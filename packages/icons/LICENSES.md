@@ -1,17 +1,17 @@
 # 商用授權與來源說明
 
-本文件說明第三方授權與交付方式，不另授予 Facet 客製內容的使用權。Facet 自有造型與整合程式沿用本套件 LICENSE；package.json 的 UNLICENSED 不會取消第三方原有的 ISC／MIT／0BSD 許可。
+本文件說明第三方授權與交付方式，不另授予 Amoebic 客製內容的使用權。Amoebic 自有造型與整合程式沿用本套件 LICENSE；package.json 的 UNLICENSED 不會取消第三方原有的 ISC／MIT／0BSD 許可。
 
 ## 來源
 
-- 46 個 Facet 客製造型。
+- 46 個 Amoebic 客製造型。
 - 3,985 個 PulsoIcon 6.2.1 開源圖示與動畫資料。
 - PulsoIcon 上游版本與 commit 詳見 provenance.json；品牌圖示已排除。
 - 動畫與 helper 的實際依賴、版本及授權詳見 LICENSES.json。
 
 ## 第三方內容的商用條件
 
-PulsoIcon 的 ISC 與所列上游 MIT 授權允許商業使用、修改、整合及散布，也可用於閉源產品。ISC／MIT 要求保留著作權及授權聲明。0BSD 的原文亦一併附上。這些許可不代表所有圖示都是 Facet 原創。
+PulsoIcon 的 ISC 與所列上游 MIT 授權允許商業使用、修改、整合及散布，也可用於閉源產品。ISC／MIT 要求保留著作權及授權聲明。0BSD 的原文亦一併附上。這些許可不代表所有圖示都是 Amoebic 原創。
 
 品牌 Logo 的商標與品牌使用規範是另一個範圍；本工具箱排除品牌圖示，但仍完整保留 PulsoIcon 原附的聲明文件。
 

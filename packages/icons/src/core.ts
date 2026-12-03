@@ -32,9 +32,9 @@ export function makeFrame(data:IconData, options:IconOptions):FrameElement {
   const variant=effectiveVariant(data,options.variant);
   const frame=iconFrame(data,{...options,strokeWidth:strokeFor(options),solid:variant==='filled'});
   if(options.scale&&SCALES[options.scale]){const em=SCALES[options.scale]+'em';frame.attrs.width=em;frame.attrs.height=em;frame.attrs.style=(frame.attrs.style?frame.attrs.style+';':'')+'vertical-align:calc(.35em - '+SCALES[options.scale]/2+'em);vertical-align:'+scaleAlign(options.scale);}   // 不支援 cap 單位的瀏覽器用 .35em
-  frame.attrs['data-facet-icon']=data.key;
+  frame.attrs['data-amoebic-icon']=data.key;
   frame.attrs['data-variant']=variant;
-  frame.attrs.class+=' facet-icon';
+  frame.attrs.class+=' amoebic-icon';
   if(options.label){frame.attrs.role='img';frame.attrs['aria-label']=options.label;}
   else frame.attrs['aria-hidden']='true';
   if(variant==='duotone'){

@@ -4,12 +4,12 @@
   "commit": false,
   "fixed": [
     [
-      "@wucarson/facet-core",
-      "@wucarson/facet-tokens",
-      "@wucarson/facet-styles",
-      "@wucarson/facet-react",
-      "@wucarson/facet-vue",
-      "@wucarson/facet-angular"
+      "@wucarson/amoebic-core",
+      "@wucarson/amoebic-tokens",
+      "@wucarson/amoebic-styles",
+      "@wucarson/amoebic-react",
+      "@wucarson/amoebic-vue",
+      "@wucarson/amoebic-angular"
     ]
   ],
   "linked": [],

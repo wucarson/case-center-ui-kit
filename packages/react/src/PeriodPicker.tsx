@@ -1,7 +1,7 @@
 import { forwardRef, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react';
-import { focusNth } from '@wucarson/facet-core/choice';
-import { periodIndex, periodKey, periodText, placePeriodPill } from '@wucarson/facet-core/date';
-import { PERIODS, todayISO, type PeriodKey } from '@wucarson/facet-core/dates';
+import { focusNth } from '@wucarson/amoebic-core/choice';
+import { periodIndex, periodKey, periodText, placePeriodPill } from '@wucarson/amoebic-core/date';
+import { PERIODS, todayISO, type PeriodKey } from '@wucarson/amoebic-core/dates';
 import { Icon } from './Icon';
 import { FormValue, leaveHandler, useControlled, useFieldRef, type FieldProps } from './form';
 import { cx, styleOf } from './util';

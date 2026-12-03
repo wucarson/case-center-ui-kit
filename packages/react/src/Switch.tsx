@@ -1,5 +1,5 @@
 import { forwardRef, type CSSProperties, type KeyboardEvent } from 'react';
-import { isSwitchToggleKey, switchNext, switchRootAttrs, switchRootClass, switchTrackClass, type SwitchState } from '@wucarson/facet-core/switch';
+import { isSwitchToggleKey, switchNext, switchRootAttrs, switchRootClass, switchTrackClass, type SwitchState } from '@wucarson/amoebic-core/switch';
 import { FormValue, leaveHandler, useControlled, type FieldProps } from './form';
 import { cx, styleOf, useFocusVisible } from './util';
 

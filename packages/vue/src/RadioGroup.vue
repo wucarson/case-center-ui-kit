@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useFormBlur, useFormValue } from './form';
 import { computed, ref } from 'vue';
-import { focusNth, radioClass, radioKey, radioMove, radioTabIndex, type RadioOption } from '@wucarson/facet-core/choice';
+import { focusNth, radioClass, radioKey, radioMove, radioTabIndex, type RadioOption } from '@wucarson/amoebic-core/choice';
 import type { StyleProp } from './util';
 
 export type { RadioOption };

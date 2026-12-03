@@ -20,7 +20,7 @@ catalog.icons=chosen.map((d,i)=>{const e=meta.get(d.key);if(!e)throw Error('Miss
 catalog.count=chosen.length;
 const notices=fs.existsSync(path.join(root,'design/source-notices.json'))?read('design/source-notices.json'):{};
 for(const [i,d] of chosen.entries()){
-  const header=i<46?'Facet: 案卷與流轉專屬系列。':`PulsoIcon 6.2.1. Keep THIRD_PARTY_NOTICES. ${notices[d.key]??'See upstream source and full license for original shape credits.'}`;
+  const header=i<46?'Amoebic: 案卷與流轉專屬系列。':`PulsoIcon 6.2.1. Keep THIRD_PARTY_NOTICES. ${notices[d.key]??'See upstream source and full license for original shape credits.'}`;
   put('dist/icons/'+d.key+'.js',`// ${header.replaceAll('\n',' ')}\nexport const ${d.name}=${JSON.stringify(d)};\nexport default ${d.name};\n`);
   put('dist/icons/'+d.key+'.d.ts',`import type {IconData} from 'pulsoicon-core';\nexport declare const ${d.name}:IconData;\nexport default ${d.name};\n`);
 }
@@ -30,7 +30,7 @@ put('dist/catalog.d.ts',`import type {IconData} from 'pulsoicon-core';\nimport t
 put('site/catalog.json',JSON.stringify(catalog));
 for(let i=0;i<chosen.length;i+=64)put('site/data/'+Math.floor(i/64)+'.json',JSON.stringify(Object.fromEntries(chosen.slice(i,i+64).map(d=>[d.key,d]))));
 put('THIRD_PARTY_NOTICES',fs.readFileSync(path.join(root,'node_modules/pulsoicon-core/LICENSE'),'utf8'));
-put('LICENSE','Facet-authored icon drawings and integration code: all rights reserved by the repository owner.\nThird-party drawings and animations: see THIRD_PARTY_NOTICES (ISC/MIT).\n');
+put('LICENSE','Amoebic-authored icon drawings and integration code: all rights reserved by the repository owner.\nThird-party drawings and animations: see THIRD_PARTY_NOTICES (ISC/MIT).\n');
 put('provenance.json',JSON.stringify({upstream:{url:'https://github.com/CityPulso/PulsoIcon-Package',version:'6.2.1',commit:'23eb9bed3173e3b19e60b680b47967b4665c9072'},custom:46,borrowed:upstream.length,count:chosen.length,brandsExcluded:true,duplicateGeometriesExcluded:true},null,2));
 console.log(JSON.stringify({count:chosen.length,custom:46,borrowed:upstream.length,categories:catalog.categories.length,threeVariants:catalog.icons.filter(e=>e.variants.length===3).length}));
 

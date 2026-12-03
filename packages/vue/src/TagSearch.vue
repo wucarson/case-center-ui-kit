@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useFormBlur, useFormValue } from './form';
 import { computed, ref, useId, watch } from 'vue';
-import { searchBoxClass, suggestionClass, suggestionId, suggestionListLabel, tagMatches, tagSearchKey, type TagSuggestion } from '@wucarson/facet-core/search';
+import { searchBoxClass, suggestionClass, suggestionId, suggestionListLabel, tagMatches, tagSearchKey, type TagSuggestion } from '@wucarson/amoebic-core/search';
 import Icon from './Icon.vue';
 import type { StyleProp } from './util';
 

@@ -1,5 +1,5 @@
 import { forwardRef, useRef, type CSSProperties, type KeyboardEvent } from 'react';
-import { focusNth, radioClass, radioKey, radioMove, radioTabIndex, type RadioOption } from '@wucarson/facet-core/choice';
+import { focusNth, radioClass, radioKey, radioMove, radioTabIndex, type RadioOption } from '@wucarson/amoebic-core/choice';
 import { FormValue, leaveHandler, useControlled, useFieldRef, type FieldProps } from './form';
 import { cx, styleOf, useFocusVisible } from './util';
 

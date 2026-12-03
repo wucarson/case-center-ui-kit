@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue';
-import { onOutsidePointer } from '@wucarson/facet-core/dom';
-import { MENU_FLOAT_STYLE, focusFirstMenuItem, menuTriggerClass } from '@wucarson/facet-core/menu';
+import { onOutsidePointer } from '@wucarson/amoebic-core/dom';
+import { MENU_FLOAT_STYLE, focusFirstMenuItem, menuTriggerClass } from '@wucarson/amoebic-core/menu';
 import Icon from './Icon.vue';
 import MenuPanel, { type MenuItem } from './MenuPanel.vue';
 

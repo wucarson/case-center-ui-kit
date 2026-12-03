@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { IconName } from '@wucarson/facet-core/icons';
+import type { IconName } from '@wucarson/amoebic-core/icons';
 import { Button } from './Button';
 import { Icon } from './Icon';
 import { cx, styleOf } from './util';

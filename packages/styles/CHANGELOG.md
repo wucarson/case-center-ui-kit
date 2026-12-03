@@ -1,4 +1,4 @@
-# @wucarson/facet-styles
+# @wucarson/amoebic-styles
 
 ## 0.2.0
 

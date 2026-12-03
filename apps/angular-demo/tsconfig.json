@@ -13,7 +13,7 @@
       "dom"
     ],
     "paths": {
-      "@wucarson/facet-angular": [
+      "@wucarson/amoebic-angular": [
         "../../packages/angular/dist"
       ]
     }

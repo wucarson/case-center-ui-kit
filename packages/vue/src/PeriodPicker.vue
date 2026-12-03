@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useFormBlur, useFormValue } from './form';
 import { computed, nextTick, ref, watch } from 'vue';
-import { focusNth } from '@wucarson/facet-core/choice';
-import { periodIndex, periodKey, periodText, placePeriodPill } from '@wucarson/facet-core/date';
-import { PERIODS, todayISO, type PeriodKey } from '@wucarson/facet-core/dates';
+import { focusNth } from '@wucarson/amoebic-core/choice';
+import { periodIndex, periodKey, periodText, placePeriodPill } from '@wucarson/amoebic-core/date';
+import { PERIODS, todayISO, type PeriodKey } from '@wucarson/amoebic-core/dates';
 import Icon from './Icon.vue';
 import type { StyleProp } from './util';
 

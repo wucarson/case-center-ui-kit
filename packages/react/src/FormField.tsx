@@ -1,6 +1,6 @@
 import { forwardRef, useId, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode } from 'react';
-import { SR_ONLY_STYLE, fieldClass, fieldCount, fieldInputClass, fieldMark, leftField } from '@wucarson/facet-core/field';
-import type { IconName } from '@wucarson/facet-core/icons';
+import { SR_ONLY_STYLE, fieldClass, fieldCount, fieldInputClass, fieldMark, leftField } from '@wucarson/amoebic-core/field';
+import type { IconName } from '@wucarson/amoebic-core/icons';
 import { Icon } from './Icon';
 import { cx, styleOf } from './util';
 

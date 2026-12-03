@@ -1,6 +1,6 @@
 import { forwardRef, type CSSProperties, type KeyboardEvent } from 'react';
-import { checkboxAttrs, checkboxClass, checkboxNext, isCheckboxToggleKey } from '@wucarson/facet-core/choice';
-import { ICONS } from '@wucarson/facet-core/icons';
+import { checkboxAttrs, checkboxClass, checkboxNext, isCheckboxToggleKey } from '@wucarson/amoebic-core/choice';
+import { ICONS } from '@wucarson/amoebic-core/icons';
 import { FormValue, leaveHandler, useControlled, type FieldProps } from './form';
 import { cx, styleOf, useFocusVisible } from './util';
 

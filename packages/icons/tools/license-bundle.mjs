@@ -14,7 +14,7 @@ for(const modules of req.resolve.paths(name)??[]){const dir=path.join(modules,na
 }
 
 /** Copy exact license bytes from installed, locked runtime dependencies. No network needed. */
-export function prepareLicenseBundle(root,{dependencyRoot=process.env.FACET_ICONS_DEPENDENCIES||root}={}){
+export function prepareLicenseBundle(root,{dependencyRoot=process.env.AMOEBIC_ICONS_DEPENDENCIES||root}={}){
   const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
   const provenance=JSON.parse(fs.readFileSync(path.join(root,'provenance.json'),'utf8'));
   const packages=[],seen=new Set();
@@ -42,7 +42,7 @@ export function prepareLicenseBundle(root,{dependencyRoot=process.env.FACET_ICON
   }
   fs.writeFileSync(path.join(root,'THIRD_PARTY_NOTICES'),combined);
   const manifest={package:{name:pkg.name,version:pkg.version},sources:{custom:provenance.custom,borrowed:provenance.borrowed,upstream:provenance.upstream,brandsExcluded:provenance.brandsExcluded},packages:packages.sort((a,b)=>a.name.localeCompare(b.name)),files:[]};
-  const summary=`# 商用授權與來源說明\n\n本文件說明第三方授權與交付方式，不另授予 Facet 客製內容的使用權。Facet 自有造型與整合程式沿用本套件 LICENSE；package.json 的 UNLICENSED 不會取消第三方原有的 ISC／MIT／0BSD 許可。\n\n## 來源\n\n- ${provenance.custom} 個 Facet 客製造型。\n- ${provenance.borrowed.toLocaleString('en-US')} 個 PulsoIcon ${pulso.version} 開源圖示與動畫資料。\n- PulsoIcon 上游版本與 commit 詳見 provenance.json；品牌圖示已排除。\n- 動畫與 helper 的實際依賴、版本及授權詳見 LICENSES.json。\n\n## 第三方內容的商用條件\n\nPulsoIcon 的 ISC 與所列上游 MIT 授權允許商業使用、修改、整合及散布，也可用於閉源產品。ISC／MIT 要求保留著作權及授權聲明。0BSD 的原文亦一併附上。這些許可不代表所有圖示都是 Facet 原創。\n\n品牌 Logo 的商標與品牌使用規範是另一個範圍；本工具箱排除品牌圖示，但仍完整保留 PulsoIcon 原附的聲明文件。\n\n## 工程師交付方式\n\n將完整 THIRD_PARTY_NOTICES 隨網站或應用程式交付，可放於「開源授權」頁或交付包的第三方聲明。若再次散布此圖示套件，保留 LICENSE、LICENSES.md、LICENSES.json、THIRD_PARTY_NOTICES、provenance.json 及 licenses/ 目錄；不要只在開發用 Repo 留檔。產品其他依賴與額外素材仍須依各自授權處理。\n\n## 附上的執行期授權\n\n${manifest.packages.map(p=>'- '+p.name+' '+p.version+'：'+p.license).join('\n')}\n\n完整原文位於 licenses/；THIRD_PARTY_NOTICES 同時提供合併版。打包時會核對檔案內容與 SHA-256，缺漏或內容不同即中止。\n`;
+  const summary=`# 商用授權與來源說明\n\n本文件說明第三方授權與交付方式，不另授予 Amoebic 客製內容的使用權。Amoebic 自有造型與整合程式沿用本套件 LICENSE；package.json 的 UNLICENSED 不會取消第三方原有的 ISC／MIT／0BSD 許可。\n\n## 來源\n\n- ${provenance.custom} 個 Amoebic 客製造型。\n- ${provenance.borrowed.toLocaleString('en-US')} 個 PulsoIcon ${pulso.version} 開源圖示與動畫資料。\n- PulsoIcon 上游版本與 commit 詳見 provenance.json；品牌圖示已排除。\n- 動畫與 helper 的實際依賴、版本及授權詳見 LICENSES.json。\n\n## 第三方內容的商用條件\n\nPulsoIcon 的 ISC 與所列上游 MIT 授權允許商業使用、修改、整合及散布，也可用於閉源產品。ISC／MIT 要求保留著作權及授權聲明。0BSD 的原文亦一併附上。這些許可不代表所有圖示都是 Amoebic 原創。\n\n品牌 Logo 的商標與品牌使用規範是另一個範圍；本工具箱排除品牌圖示，但仍完整保留 PulsoIcon 原附的聲明文件。\n\n## 工程師交付方式\n\n將完整 THIRD_PARTY_NOTICES 隨網站或應用程式交付，可放於「開源授權」頁或交付包的第三方聲明。若再次散布此圖示套件，保留 LICENSE、LICENSES.md、LICENSES.json、THIRD_PARTY_NOTICES、provenance.json 及 licenses/ 目錄；不要只在開發用 Repo 留檔。產品其他依賴與額外素材仍須依各自授權處理。\n\n## 附上的執行期授權\n\n${manifest.packages.map(p=>'- '+p.name+' '+p.version+'：'+p.license).join('\n')}\n\n完整原文位於 licenses/；THIRD_PARTY_NOTICES 同時提供合併版。打包時會核對檔案內容與 SHA-256，缺漏或內容不同即中止。\n`;
   fs.writeFileSync(path.join(root,'LICENSES.md'),summary);
   const required=['LICENSE','README.md','LICENSES.md','THIRD_PARTY_NOTICES','provenance.json',...manifest.packages.flatMap(p=>p.files.map(f=>f.path))];
 for(const file of [...required,'LICENSES.json'])if(!(pkg.files??[]).some(entry=>file===entry||file.startsWith(entry.replace(/\/$/,'')+'/')))throw Error('package.json files would omit license document: '+file);

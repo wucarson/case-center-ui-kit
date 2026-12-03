@@ -3,13 +3,13 @@ import type { IconHandle as BaseHandle, IconPlayer } from 'pulsoicon-core/dom';
 import type { IconPlayback } from './core.js';
 /** start／stop play the icon's own motion; appear／disappear animate it in or out of view. */
 export interface IconHandle extends BaseHandle { appear:()=>Promise<void>; disappear:()=>Promise<void>; }
-export interface FacetPlayer extends Omit<IconPlayer,'update'>, IconHandle { update:(next:IconPlayback)=>void; }
+export interface AmoebicPlayer extends Omit<IconPlayer,'update'>, IconHandle { update:(next:IconPlayback)=>void; }
 
 const reduced=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const motion=()=>import('./player.js');
 
 /** Lazy-load Motion only after a trigger. Destroyed mounts cannot attach late listeners. */
-export function mountIcon(svg:SVGSVGElement,frame:FrameElement,initial:IconPlayback={}):FacetPlayer {
+export function mountIcon(svg:SVGSVGElement,frame:FrameElement,initial:IconPlayback={}):AmoebicPlayer {
   let options=initial,player:IconPlayer|undefined,dead=false,loading:Promise<void>|undefined,runId=0,looping=false;
   const trigger=svg.closest('button,a,label,summary,[role="button"],[role="tab"],[role="menuitem"],[data-icon-trigger]')??svg;
   const ensure=()=>loading??=(async()=>{

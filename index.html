@@ -150,7 +150,7 @@ h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height:
 .wf-c::-webkit-scrollbar { display: none; }
 .wf-c button { flex: none; }
 /* 篩選框：分類列右側；打字即時篩選卡片 */
-.wq { flex: none; width: 220px; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 14px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--tile); color: var(--weak); transition: border-color calc(.2s * var(--dur)); }
+.wq { flex: none; width: 200px; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 14px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--tile); color: var(--weak); transition: border-color calc(.2s * var(--dur)); }
 .wq:hover { border-color: color-mix(in srgb, var(--primary) 55%, var(--card-edge)); }
 .wq:focus-within { border-color: var(--primary); outline: 3px solid var(--focus); outline-offset: 1px; }
 .wq > svg, .wq-x svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
@@ -306,15 +306,16 @@ html.icp-modal { overflow: hidden; }
 .icp-used p { margin: 0; color: var(--muted); font-size: calc(12px * var(--fs-k)); }
 @media (max-width: 760px) { .icp-ctl .icp-q { width: 100%; } .icp-p { grid-template-columns: minmax(0, 1fr); top: auto; bottom: 0; translate: -50% 0; width: 100%; max-height: 86vh; border-radius: var(--r-2xl) var(--r-2xl) 0 0; } .icp-p[hidden] { scale: 1; translate: -50% 24px; } .icp-big { width: min(100%, 260px); justify-self: center; } .icp-grid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); } }
 /* 平板：篩選框換到分類下一列、撐滿；手機：篩選框放第一列，分類改單列橫向捲動（右緣淡出提示） */
-/* 較窄的視窗：篩選框先收成放大鏡，點了（或有字）才展開；再窄一點，元件｜圖示只留圖示 */
-@media (min-width: 761px) and (max-width: 1180px) {
-  .wq { width: 36px; padding: 0 0 0 9px; cursor: text; transition: width calc(.25s * var(--dur)) var(--ease); }
-  .wq-k { display: none; }
-  .wq:is(:focus-within, :has(input:not(:placeholder-shown))) { width: 200px; padding: 0 6px 0 14px; }
+/* 分類放不下時（依實際寬度量，任何語言都適用）：t1＝篩選框先收成放大鏡，點了（或有字）才展開；t2＝元件｜圖示再只留圖示 */
+@media (min-width: 761px) {
+  .top.t1 .wq { width: 36px; padding: 0 0 0 9px; cursor: text; transition: width calc(.25s * var(--dur)) var(--ease); }
+  .top.fit .wq { transition: none; }
+  .top.t1 .wq-k { display: none; }
+  .top.t1 .wq:is(:focus-within, :has(input:not(:placeholder-shown))) { width: 200px; padding: 0 6px 0 14px; }
 }
-@media (min-width: 761px) and (max-width: 1060px) {
-  .vsw span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .vsw button { width: 34px; padding: 0; justify-content: center; }
+@media (min-width: 761px) {
+  .top.t2 .vsw span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .top.t2 .vsw button { width: 34px; padding: 0; justify-content: center; }
 }
 /* 手機：第一列＝元件｜圖示（只留圖示）、篩選框、工具；第二列＝分類，左右捲動 */
 @media (max-width: 760px) {
@@ -4586,6 +4587,11 @@ void main(){
     const top = $('.top'), mark = $('.top-sentinel');
     new IntersectionObserver(([e]) => top.classList.toggle('stuck', !e.isIntersecting)).observe(mark);
     new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px')).observe(top);
+    // 分類放不下就逐步精簡（先收篩選框、再收元件｜圖示的文字）；換語言、分類數量變了、視窗變寬窄都重量
+    const wfc = $('#wf-c'); let lastW = 0;
+    const fit = () => { top.classList.add('fit'); top.classList.remove('t1', 't2'); for (const k of ['t1', 't2']) { if (wfc.scrollWidth <= wfc.clientWidth + 1) break; top.classList.add(k); } requestAnimationFrame(() => top.classList.remove('fit')); };   // 量的時候先關掉篩選框的寬度動畫，才量得到收合後的寬度
+    new ResizeObserver(() => { if (top.offsetWidth !== lastW) { lastW = top.offsetWidth; fit(); } }).observe(top);
+    new MutationObserver(fit).observe(wfc, { childList: true, subtree: true, characterData: true });
   }
 
   /* 液態玻璃背景：流動絲綢（WebGL）。只在液態玻璃風格下跑；色調取主色 --primary 與 --page；

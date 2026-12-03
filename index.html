@@ -2838,7 +2838,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
 #cz .cz-tabs button:is(:hover, [aria-selected="true"]) { color: var(--ink); }
 #cz .cz-tabs button[aria-selected="true"] { font-weight: 600; }
 #cz .cz-tabs button::after { content: none; }
-#cz .cz-tabs > .cz-ind { border-radius: 999px; background: color-mix(in srgb, var(--primary) 16%, transparent); box-shadow: none; }
+#cz .cz-tabs > .cz-ind { border-radius: 999px; background: var(--cz-knob); box-shadow: var(--cz-knob-sh); }
 #cz .cz-tabs button i { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(160deg, var(--tc), var(--tc2)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); color: #fff; opacity: .55; transition: opacity calc(.2s * var(--dur)), scale calc(.3s * var(--dur)) var(--spring, ease); }
 #cz .cz-tabs button i svg { width: 13px; height: 13px; stroke-width: 2.3; scale: 1; }
 #cz .cz-tabs button:is(:hover, [aria-selected="true"]) i { opacity: 1; }
@@ -2861,7 +2861,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
 /* 選項：保留凸起按鍵的立體感（沿用 --cz-knob）；選中＝淡主色底＋粗字，仍凸起，不加框、不發光 */
 #cz :is(.cz-style, .cz-opt, .cz-mode)[aria-pressed="true"] { background: color-mix(in srgb, var(--primary) 26%, var(--cz-knob)); color: var(--ink); font-weight: 600; box-shadow: var(--cz-knob-sh); }
 #cz .cz-mode[aria-pressed="true"] .cz-modei { box-shadow: none; }
-#cz .cz-seg > .cz-ind { background: color-mix(in srgb, var(--primary) 26%, var(--cz-knob)); box-shadow: var(--cz-knob-sh); }
+#cz .cz-seg > .cz-ind { background: var(--cz-knob); box-shadow: var(--cz-knob-sh); }
 #cz .cz-seg button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
 #cz .cz-opt > svg { color: var(--weak); transition: color calc(.2s * var(--dur)); }
 #cz .cz-opt[aria-pressed="true"] > svg { color: var(--primary); }

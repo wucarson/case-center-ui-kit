@@ -2878,6 +2878,11 @@ body.reduce #wall > .cell::after { animation: none !important; }
 #cz .cz-sets > .cz-set:not(.block):hover { background: var(--g-bg); }
 /* 停用的主要按鈕：灰色、無陰影，不像可以按 */
 #cz .cz-btn.pri:disabled { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--weak); box-shadow: none; opacity: 1; }
+/* 顯示的元件：縮圖卡同其他選項卡（淡底細框）；顯示中保留右上勾勾，隱藏＝平面淡灰、縮圖變灰 */
+#cz .cz-cmp { background: var(--ev-cell); box-shadow: inset 0 0 0 1px var(--ev-line); font-size: 12px; }
+#cz .cz-cmp:hover { box-shadow: inset 0 0 0 1px var(--ev-line-2); }
+#cz .cz-cmp[aria-pressed="false"] { background: color-mix(in srgb, var(--ink) 3%, transparent); box-shadow: none; }
+#cz .cz-cmp[aria-pressed="false"] .cz-cmpi { outline: 0; }
 </style>
 
 <i class="top-fade" aria-hidden="true"></i>

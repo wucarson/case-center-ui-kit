@@ -906,6 +906,7 @@ button.wx-site:hover { background: var(--hover); }
 @keyframes wx-wipe { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
 @keyframes wx-grow { from { scale: 1 0; } }
 .wx-enter { --wxe: 1.5; }   /* 進場整體放慢 1.5 倍 */
+.wx-enter.wx-swap { --wxe: .6; }   /* 換地點：舊內容已被窗簾蓋住，新內容要快點補上，不留空白的一拍 */
 .wx-enter .wx-shade { transition-duration: calc(.42s * var(--dur) * var(--wxe)); }
 .wx-enter > .wx-top { animation: wx-in calc(.45s * var(--dur) * var(--wxe)) var(--ease) both; }
 .wx-enter > .wx-now > * { animation: wx-in calc(.45s * var(--dur) * var(--wxe)) var(--ease) both; animation-delay: calc(100ms * var(--dur) * var(--wxe)); }
@@ -1246,7 +1247,7 @@ button.wx-site:hover { background: var(--hover); }
 @media (min-width: 761px) { html:has(> body.cz-open) { overflow: hidden; } body.cz-open { position: fixed; inset: 0 460px 0 0; overflow-y: auto; overscroll-behavior: contain; } }
 @media (min-width: 761px) { body.cz-open .top { top: -12px; width: 100%; } body.cz-open .top-fade { right: 484px; } }   /* 外觀面板開著：捲動容器換成 body，頂部列抵掉 body 的上內距（28px）後仍離頂 16px；寬度縮回卡片區，不跑出畫面或被面板蓋住；淡出遮罩讓出面板 */
 /* 頂部列後方的淡出遮罩：捲動後才出現，卡片捲到頂部列附近會模糊淡出，不會從頂部列上方的縫隙露出；用模糊＋半透明頁面底色，任何風格的背景都適用 */
-.top-fade { position: fixed; z-index: 24; top: 0; left: 0; right: 0; height: calc(var(--top-h, 60px) + 44px); pointer-events: none; background: color-mix(in srgb, var(--page) 60%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(#000 calc(16px + var(--top-h, 60px) * .5), transparent); mask-image: linear-gradient(#000 calc(16px + var(--top-h, 60px) * .5), transparent); opacity: 0; transition: opacity calc(.3s * var(--dur)); }
+.top-fade { position: fixed; z-index: 24; top: 0; left: 0; right: 0; height: calc(var(--top-h, 60px) + 44px); pointer-events: none; background: color-mix(in srgb, var(--page) 60%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(#000 calc(16px + var(--top-h, 60px) * .5), transparent); mask-image: linear-gradient(#000 calc(16px + var(--top-h, 60px) * .5), transparent); opacity: 0; transition: opacity calc(.1s * var(--dur)); }
 body.top-stuck .top-fade { opacity: 1; }
 @media (max-width: 760px) { body.cz-open, body.doc-open { padding-bottom: 62vh; } }
 
@@ -5428,7 +5429,7 @@ void main(){
       winEl.classList.add('shut'); await wait(460);
       const from = WX_LOCS[cur].t, L = render(i, stillWx()); win?.set(L.fx, true);
       if (!stillWx()) {   // 跟卡片進場同一套過渡：地點 → 溫度從上一個地點滾到新值 → 折線揭露 → 圓點、降雨柱依序
-        const w = $('.wx', body), n = $('.wx-now .num', w); w.classList.add('wx-enter'); n.textContent = from;
+        const w = $('.wx', body), n = $('.wx-now .num', w); w.classList.add('wx-enter', 'wx-swap'); n.textContent = from;
         setTimeout(() => tween(from, L.t, 1200, (x) => { n.textContent = Math.round(x); }), 150 * ANIM);
         setTimeout(() => w.classList.remove('wx-enter'), 2700 * ANIM);
       }
@@ -6936,9 +6937,10 @@ void main(){
       // 捲到很下面才切換時，平滑捲回分類列，避免新卡片排在畫面上方、看起來一片空白
       if (scrollBack && $('#wall').getBoundingClientRect().top < $('.top').offsetHeight) $('#wall').scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
       if (!out.length) return relayout(still);
-      hushFor(D(1000));   // 轉場期間暫停卡片內的示範動畫，讓出運算
+      hushFor(D(600));   // 轉場期間暫停卡片內的示範動畫，讓出運算
       // 離場：煙霧＝變模糊往右蒸發 0.6 秒；飛入、疊放＝原地淡出 0.22 秒；浮線＝由下往上碎成灰燼吹散 0.6 秒（畫面內離開的卡片同時進行）
-      const so = ['smoke', 'tile'].includes(theme.motion.enter) ? smokeOut(out) : ['fly', 'stack'].includes(theme.motion.enter) ? { out: out.map(([c]) => [c, c.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D(220), easing: EASE, fill: 'forwards' })]), ms: D(220) } : ashOut(out);
+      // 分類切換、篩選是常用操作：一律快速淡出（0.16 秒），不播煙霧／灰燼（那些留給首次載入與外觀設定的預覽）
+      const so = { out: out.map(([c]) => [c, c.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D(160), easing: EASE, fill: 'forwards' })]), ms: D(160) };
       pending = { out: so.out };
       pending.t = setTimeout(() => { const p = pending; pending = null; relayout(false); p.out.forEach(([c, a]) => { a.cancel(); emergeStop(c.el); }); }, so.ms);
     }
@@ -6946,7 +6948,7 @@ void main(){
       const before = new Map(cells.filter((c) => !c.el.hidden).map((c) => [c, c.el.getBoundingClientRect()]));
       applyLayout(still ? 0 : D(700));   // 轉場中先不讓圖表重量尺寸，結束後再量
       if (still) return;
-      hushFor(D(700));
+      hushFor(D(450));
       // 留下的卡片不滑動，直接到新位置；只有移動很遠的（等於重新出現）跟新卡片一起掃描
       const entering = [];
       cells.forEach((c) => {
@@ -6956,7 +6958,13 @@ void main(){
       });
       // 進場：只有畫面內的卡片（浮線照閱讀順序、飛入由中心往外）
       const shift = $('#wall').getBoundingClientRect().top - $('.top').offsetHeight - 28;   // 還在捲回途中的距離
-      playEnter(inViewport(entering, Math.min(0, shift)), false);
+      quickIn(inViewport(entering, Math.min(0, shift)));
+    }
+    // 分類切換的進場：淡入＋上移 8px，0.28 秒，依閱讀順序錯開（每張 20ms、總長不超過 0.12 秒）
+    function quickIn(list) {
+      if (!list.length || document.documentElement.classList.contains('pv-mode') || theme.motion.reduce) return;
+      const step = list.length > 1 ? Math.min(20, 120 / (list.length - 1)) : 0;
+      list.forEach(([c], i) => { emergeStop(c.el); c.el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: D(280), delay: D(i * step), easing: EASE, fill: 'backwards' }); });
     }
     /* 進場（飛入，仿 iOS 解鎖）：卡片從「畫面中心 → 卡片中心」方向再往外推 32% 的位置、放大 1.5 倍收攏，
        微幅衝過頭（縮到 0.982、位置越過原位 0.6%）就停在 1。回彈幅度跟「彈跳感」設定走（無＝只收攏不回彈）。
@@ -9889,8 +9897,8 @@ ${aiComponents(id)}`;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || theme.motion.reduce) return;
       const steps = [['.dt-hero'], ['.dt-stage'], ['.dt-tabs', '.dt-panel:not([hidden])'], ['.dt-rel']];
       steps.forEach((sels, k) => sels.forEach((sel) => { const el = $(sel, dt); if (!el) return;
-        el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
-          { duration: D(400), delay: D(k * 60), easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+        el.animate([{ opacity: k < 2 ? .4 : 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],   // 標題區、展示台從 40% 開始：元件牆一消失就看得到詳細頁，不留空白
+          { duration: D(320), delay: D(k * 40), easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
       }));
     }
     const noteRecent = (id) => { try { const a = JSON.parse(localStorage.getItem('wall-recent') || '[]').filter((x) => x !== id); a.unshift(id); localStorage.setItem('wall-recent', JSON.stringify(a.slice(0, 6))); } catch (e) {} };

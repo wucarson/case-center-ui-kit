@@ -129,6 +129,7 @@ body::before {
 /* 頂部列：浮動膠囊（同內容寬），半透明＋模糊底、柔和陰影；捲動時固定在頂部，分類不固定 */
 .top { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 12px 0 24px; box-sizing: border-box; border: 1px solid var(--card-edge); border-radius: 999px; background: color-mix(in srgb, var(--card) 86%, transparent); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: 0 1px 2px rgb(17 17 26 / .03), 0 6px 16px -8px rgb(17 17 26 / .08); transition: box-shadow calc(.3s * var(--dur)); }
 .top.stuck { box-shadow: 0 1px 2px rgb(17 17 26 / .04), 0 10px 28px -10px rgb(17 17 26 / .18); }
+:is(.top, .wf, #icons .iw-controls, #icons .iw-search-row) { font-family: var(--font); }   /* 字體固定標準：不繼承風格改過的 body 字體 */
 .top h1 { flex: none; margin: 0; font-size: 17px; line-height: 24px; font-weight: 600; white-space: nowrap; }
 .top-sep { flex: none; width: 1px; height: 22px; background: var(--line); }
 h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height: calc(36px * var(--fs-k) * var(--rk, 1)); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
@@ -2110,10 +2111,10 @@ body.reduce::before, body.reduce::after { animation: none !important; }
 :root[data-ui="neu"] { --neu-hi: color-mix(in srgb, color-mix(in srgb, var(--page) 12%, #ffffff) 96%, transparent); --neu-lo: color-mix(in srgb, color-mix(in srgb, var(--page) 74%, var(--ink)) 72%, transparent); }   /* 模糊半徑收小，顏色加深一點補回立體感 */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-ui="neu"] { --neu-hi: color-mix(in srgb, color-mix(in srgb, var(--page) 86%, #ffffff) 96%, transparent); --neu-lo: color-mix(in srgb, var(--page) 50%, #000000); } }
 :root[data-theme="dark"][data-ui="neu"] { --neu-hi: color-mix(in srgb, color-mix(in srgb, var(--page) 86%, #ffffff) 96%, transparent); --neu-lo: color-mix(in srgb, var(--page) 50%, #000000); }
-:root[data-ui="neu"] :is(.b2, .top-a .ctl, .search, .dd-t, .tp-f, .dp-f, .stat, .nt, .tp-col .v) { border-color: transparent; }
+:root[data-ui="neu"] :is(.b2, .search, .dd-t, .tp-f, .dp-f, .stat, .nt, .tp-col .v) { border-color: transparent; }
 :root[data-ui="neu"] .seg { background: var(--card); }
-:root[data-ui="neu"] .tg { background: color-mix(in srgb, var(--card) 62%, var(--line-strong)); }   /* 關閉的開關底槽要看得到（深色時特別需要） */
-:root[data-ui="neu"] :is(.btn, .top-a .ctl) { box-shadow: var(--raise); }
+:root[data-ui="neu"] .tg:not(.iw-switch .tg) { background: color-mix(in srgb, var(--card) 62%, var(--line-strong)); }   /* 關閉的開關底槽要看得到（深色時特別需要） */
+:root[data-ui="neu"] .btn { box-shadow: var(--raise); }
 :root[data-ui="neu"] .cell:hover { transform: none; }
 /* 大卡片：沒有內側陰影，外側亮暗依卡片尺寸放大，邊緣明暗落差清楚才顯立體 */
 :root[data-ui="neu"] .cell { border: 0; padding: 17px 19px 19px; box-shadow: -5px -5px 10px var(--neu-hi), 5px 5px 10px var(--neu-lo); }
@@ -2137,7 +2138,7 @@ body.reduce::before, body.reduce::after { animation: none !important; }
 :root[data-ui="swiss"] .cell:hover { transform: none; }
 :root[data-ui="swiss"] .cell > header { font-weight: 700; }
 :root[data-ui="swiss"] .cell > header em { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
-:root[data-ui="swiss"] h1 { font-weight: 700; letter-spacing: -.03em; }
+:root[data-ui="swiss"] h1:not(.top h1) { font-weight: 700; letter-spacing: -.03em; }
 
 /* Y2K 鉻金屬：金屬漸層卡片＋上半亮面＋鉻邊（雙層背景做漸層外框，不用偽元素）；主色填色加亮面；珠光背景 */
 :root[data-ui="y2k"], :root[data-theme="dark"][data-ui="y2k"], :root:not([data-theme="light"])[data-ui="y2k"] {
@@ -2165,7 +2166,7 @@ body.reduce::before, body.reduce::after { animation: none !important; }
   --y2k-btn: linear-gradient(180deg, color-mix(in srgb, var(--surface) 80%, #ffffff), var(--surface));
   --y2k-glow: 0 12px 30px -10px rgb(from var(--sh-dk) r g b / .85);   /* 深色：只用底色調落影（不帶主色光暈） */
 }
-:root[data-ui="y2k"] :is(.b2, .top-a .ctl) { border: 1px solid transparent; background: var(--y2k-btn) padding-box, var(--y2k-rim) border-box; }
+:root[data-ui="y2k"] .b2 { border: 1px solid transparent; background: var(--y2k-btn) padding-box, var(--y2k-rim) border-box; }
 :root[data-ui="y2k"] .btn { box-shadow: inset 0 1px 0 rgb(255 255 255 / .65), 0 8px 18px -8px var(--glow); }
 :root[data-ui="y2k"] body::before {
   opacity: 1; -webkit-mask-image: none; mask-image: none;
@@ -2186,9 +2187,9 @@ body.reduce::before, body.reduce::after { animation: none !important; }
     radial-gradient(50vw 40vw at 92% 18%, color-mix(in srgb, rgb(255 90 200 / .14) 60%, transparent), transparent 70%),
     radial-gradient(64vw 50vw at 50% 100%, color-mix(in srgb, rgb(140 110 255 / .18) 60%, transparent), transparent 70%);
 }
-:root[data-ui="y2k"] h1 { background: linear-gradient(180deg, #5d6b82 0%, #1c2433 48%, #6f7d94 52%, #2a3343 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-ui="y2k"] h1 { background-image: linear-gradient(180deg, #ffffff 0%, #c6d3ea 48%, #8ea0bf 52%, #e9f0ff 100%); } }
-:root[data-theme="dark"][data-ui="y2k"] h1 { background-image: linear-gradient(180deg, #ffffff 0%, #c6d3ea 48%, #8ea0bf 52%, #e9f0ff 100%); }
+:root[data-ui="y2k"] h1:not(.top h1) { background: linear-gradient(180deg, #5d6b82 0%, #1c2433 48%, #6f7d94 52%, #2a3343 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-ui="y2k"] h1:not(.top h1) { background-image: linear-gradient(180deg, #ffffff 0%, #c6d3ea 48%, #8ea0bf 52%, #e9f0ff 100%); } }
+:root[data-theme="dark"][data-ui="y2k"] h1:not(.top h1) { background-image: linear-gradient(180deg, #ffffff 0%, #c6d3ea 48%, #8ea0bf 52%, #e9f0ff 100%); }
 
 /* ---- 三種新風格的細節（11-18 第二輪）：卡片裡的元件、彈出層、互動狀態一起跟上 ---- */
 /* Neumorphism：彈出層同底色＋浮起；按下凹陷；深色加極淡上緣亮線讓卡片邊界看得到 */
@@ -2196,10 +2197,10 @@ body.reduce::before, body.reduce::after { animation: none !important; }
 :root[data-ui="neu"] :is(.dd-m, .ms-p, .mn-p, .ip-p, .dp-p, .toast, .dl-d) { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: transparent; box-shadow: var(--shadow-lift); }
 /* 指南：光源固定左上；滑過上浮 1px、按下回到原位並翻成凹陷；轉場 160ms */
 :root[data-ui="neu"] :is(.btn, .b2) { transition: box-shadow 160ms ease, transform 160ms ease, background-color 160ms ease, color 160ms ease; }
-:root[data-ui="neu"] :is(.btn, .b2, .top-a .ctl):is(:hover, .hv) { transform: translateY(-1px); }
-:root[data-ui="neu"] :is(.btn, .b2, .top-a .ctl):is(:active, .is-press) { transform: translateY(0); box-shadow: inset 4px 4px 5.6px var(--neu-lo), inset -4px -4px 5.6px var(--neu-hi); }
+:root[data-ui="neu"] :is(.btn, .b2):is(:hover, .hv) { transform: translateY(-1px); }
+:root[data-ui="neu"] :is(.btn, .b2):is(:active, .is-press) { transform: translateY(0); box-shadow: inset 4px 4px 5.6px var(--neu-lo), inset -4px -4px 5.6px var(--neu-hi); }
 /* 開關：軌道是凹槽、把手是凸起的圓 */
-:root[data-ui="neu"] .tg i { box-shadow: -1px -1px 3px var(--neu-hi), 2px 2px 4px var(--neu-lo); }
+:root[data-ui="neu"] .tg:not(.iw-switch .tg) i { box-shadow: -1px -1px 3px var(--neu-hi), 2px 2px 4px var(--neu-lo); }
 /* 焦點：2px 主色實線環，不用柔和光暈（欄位維持凹陷再加外環） */
 :root[data-ui="neu"] :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 :root[data-ui="neu"] :is(.search.focus, .ff.focus .ff-i, .dd.open .dd-t, .ms.open .ms-t) { border-color: transparent; box-shadow: var(--inset), 0 0 0 2px var(--primary); }
@@ -2327,10 +2328,6 @@ body.reduce::before, body.reduce::after { animation: none !important; }
 :root[data-ui="y2k"] :is(.seg span.on, .ps span.on), :root[data-ui="y2k"]:not([data-tabs="underline"]) :is(.dtab.on, .dtab.on svg) { color: var(--on-primary); }   /* 主色金屬上的字用主色配對的文字色 */
 :root[data-ui="y2k"]:not([data-tabs="underline"]) .dtab.on b { background: rgb(255 255 255 / .25); color: var(--on-primary); box-shadow: none; }
 /* 分類標籤、工具列：亮面＋鉻邊 */
-:root[data-ui="y2k"] :is(.wf-c button, .top-a .ctl) { border: 1px solid transparent; background: var(--y2k-gloss-s) padding-box, var(--y2k-btn) padding-box, var(--y2k-rim) border-box; box-shadow: inset 0 1px 0 var(--y2k-in1), 0 2px 6px -3px rgb(var(--sh-rgb, 60 90 150) / .3); }
-:root[data-ui="y2k"] .wf-c button[aria-pressed="true"] { background: var(--y2k-spec) padding-box, var(--y2k-pearl) padding-box, var(--y2k-metal) 0 0 / 100% 130% padding-box, var(--y2k-metal-rim) border-box; color: var(--on-primary); }
-:root[data-ui="y2k"] .wf-c button[aria-pressed="true"] small { background: rgb(255 255 255 / .25); color: var(--on-primary); }
-:root[data-ui="y2k"] :is(.wf-c button, .top-a .ctl):hover { filter: brightness(1.05); }
 
 
 /* ==== 頁籤樣式（data-tabs）：列表頁籤與詳情頁籤一起換 ==== */
@@ -6511,7 +6508,10 @@ void main(){
       }
       const czDefaults = document.createElement('style');
       czDefaults.id = 'cz-defaults';
-      czDefaults.textContent = `.cz { ${light.join(' ')} }\n@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cz { ${dark.join(' ')} } }\n:root[data-theme="dark"] .cz { ${dark.join(' ')} }`;
+      const pinCss = (sel, l, d) => `${sel} { ${l.join(' ')} }\n@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) ${sel} { ${d.join(' ')} } }\n:root[data-theme="dark"] ${sel} { ${d.join(' ')} }`;
+      // 頂部列、分類、圖示頁的設定面板與搜尋列也固定在標準：不隨風格、主色、圓角、字體等外觀設定改變；動態速度（含減少動態）照常跟著設定
+      const keepDur = (a) => a.filter((x) => !x.startsWith('--dur:'));
+      czDefaults.textContent = pinCss('.cz', light, dark) + '\n' + pinCss(':is(.top, .wf, #icons .iw-controls, #icons .iw-search-row)', keepDur(light), keepDur(dark));
       document.body.appendChild(czDefaults);
     }
 

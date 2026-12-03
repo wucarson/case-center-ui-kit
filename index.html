@@ -2915,6 +2915,11 @@ body.reduce #wall > .cell::after { animation: none !important; }
 /* 分段切換：平面軌道，選中片保留凸起（同 iOS 分段控制） */
 #cz#cz .cz-seg { background: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: none; border-radius: 10px; }
 #cz .cz-seg > .cz-ind { border-radius: 8px; }
+/* 單選選項（風格、圓角、底色色調、字型…）：做成分段鈕——灰色軌道裡排選項，選中的那格凸起（同分段鈕的選中片） */
+#cz :is(.cz-styles, .cz-opts:not(.cz-modes)) { gap: 2px; padding: 3px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+#cz#cz :is(.cz-styles, .cz-opts:not(.cz-modes)) > :is(.cz-style, .cz-opt) { border-radius: 9px; color: var(--weak); }
+#cz#cz :is(.cz-styles, .cz-opts:not(.cz-modes)) > :is(.cz-style, .cz-opt):hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 4%, transparent); color: var(--ink); }
+#cz#cz :is(.cz-styles, .cz-opts:not(.cz-modes)) > :is(.cz-style, .cz-opt)[aria-pressed="true"] { background: color-mix(in srgb, var(--primary) 26%, var(--cz-knob)); box-shadow: var(--cz-knob-sh); color: var(--ink); }
 </style>
 
 <i class="top-fade" aria-hidden="true"></i>

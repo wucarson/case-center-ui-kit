@@ -129,7 +129,7 @@ body::before {
 /* 頂部列：浮動膠囊（同內容寬），半透明＋模糊底、柔和陰影；捲動時固定在頂部，分類不固定 */
 .top { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 12px 0 24px; box-sizing: border-box; border: 1px solid var(--card-edge); border-radius: 999px; background: color-mix(in srgb, var(--card) 86%, transparent); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: 0 1px 2px rgb(17 17 26 / .03), 0 6px 16px -8px rgb(17 17 26 / .08); transition: box-shadow calc(.3s * var(--dur)); }
 .top.stuck { box-shadow: 0 1px 2px rgb(17 17 26 / .04), 0 10px 28px -10px rgb(17 17 26 / .18); }
-:is(.top, .wf, #icons .iw-controls, #icons .iw-search-row) { font-family: var(--font); }   /* 字體固定標準：不繼承風格改過的 body 字體 */
+:is(.top, .wf, #icons .iw-controls, #icons .iw-search-row) { font-family: var(--font); }   /* 字體固定標準：不繼承風格改過的 body 字體；圖示固定扁平（data-ic="flat"） */
 .top h1 { flex: none; margin: 0; font-size: 17px; line-height: 24px; font-weight: 600; white-space: nowrap; }
 .top-sep { flex: none; width: 1px; height: 22px; background: var(--line); }
 h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height: calc(36px * var(--fs-k) * var(--rk, 1)); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
@@ -2218,7 +2218,7 @@ body.reduce::before, body.reduce::after { animation: none !important; }
 :root[data-ui="swiss"] :is(.b2:hover, .b2.hv) { background: var(--soft); border-color: var(--ink); }
 :root[data-ui="swiss"] .tab:not(.on):hover { text-decoration: underline 2px; text-underline-offset: 6px; }
 /* 全直角：所有元件（含勾選框、單選、開關圓鈕、頭像、狀態點、徽章、提示框）一律 0 圓角；設定面板自有樣式與載入轉圈（方形轉起來像缺角框）不受影響。圖示維持原線條 */
-:root[data-ui="swiss"] :where(body *:not(#cz, #cz *, .spin)), :root[data-ui="swiss"] :where(body *:not(#cz, #cz *, .spin))::before, :root[data-ui="swiss"] :where(body *:not(#cz, #cz *, .spin))::after { border-radius: 0 !important; }
+:root[data-ui="swiss"] :where(body *:not(#cz, #cz *, .spin, .top, .top *, .wf, .wf *, .iw-controls, .iw-controls *, .iw-search-row, .iw-search-row *)), :root[data-ui="swiss"] :where(body *:not(#cz, #cz *, .spin, .top, .top *, .wf, .wf *, .iw-controls, .iw-controls *, .iw-search-row, .iw-search-row *))::before, :root[data-ui="swiss"] :where(body *:not(#cz, #cz *, .spin, .top, .top *, .wf, .wf *, .iw-controls, .iw-controls *, .iw-search-row, .iw-search-row *))::after { border-radius: 0 !important; }
 :root[data-ui="swiss"] .lc .la { stroke-linecap: butt; stroke-linejoin: miter; }   /* 折線圖：線端、轉折也改直角 */
 
 /* Y2K 鉻金屬：元件也換成同材質（細鉻邊、內凹亮面）；彈出層霧面鉻；滑過按鈕亮面掃過一次 */
@@ -2825,7 +2825,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
 <i class="top-fade" aria-hidden="true"></i>
 <div class="shell">
   <i class="top-sentinel" aria-hidden="true"></i>
-  <div class="top">
+  <div class="top" data-ic="flat">
     <h1>WUWUlala UI</h1>
     <i class="top-sep" aria-hidden="true"></i>
     <div class="vsw" role="tablist" aria-label="檢視"><button type="button" role="tab" data-v="wall" aria-selected="true" aria-label="元件" title="元件"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" role="tab" data-v="icons" aria-selected="false" aria-label="圖示" title="圖示"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="3.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><path d="M7.5 13.5l4 6.5h-8z"/><path d="M14 17h6M17 14v6"/></svg></button></div>
@@ -2838,7 +2838,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
       <button class="ctl" id="toggle-play" type="button" hidden><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span>暫停</span></button>
     </div>
   </div>
-  <div class="wf" id="wf"><nav class="wf-c" id="wf-c" aria-label="元件分類"></nav></div>
+  <div class="wf" id="wf" data-ic="flat"><nav class="wf-c" id="wf-c" aria-label="元件分類"></nav></div>
 
   <p class="wq-none" id="wq-none" role="status" hidden></p>
   <div class="wall" id="wall">

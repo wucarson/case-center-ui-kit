@@ -2830,7 +2830,9 @@ body.reduce #wall > .cell::after { animation: none !important; }
 #cz .cz-h h2 { font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: 0; }
 #cz .cz-ic { border-radius: 50%; }
 #cz .cz-cur { padding: 2px 14px 10px; }
-#cz .cz-cur select { height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background-color: var(--tile); box-shadow: none; }
+#cz .cz-cur select { flex: none; width: auto; max-width: 100%; height: 32px; padding: 0 8px 0 10px; border: 0; border-radius: 10px; background-color: transparent; box-shadow: none; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; }
+#cz .cz-cur select:hover { background-color: var(--hover); }
+#cz .cz-cur { padding: 0 14px 8px; }
 #cz .cz-tabs { position: relative; flex: none; flex-direction: row; align-self: stretch; width: auto; height: 44px; margin: 0 14px 6px; padding: 3px; gap: 2px; box-sizing: border-box; border-radius: 999px; background: var(--soft); box-shadow: var(--inset, none); overflow: visible; }
 #cz .cz-tabs button { flex: 1; width: auto; height: 38px; min-height: 0; gap: 6px; padding: 0 4px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--weak); }
 #cz .cz-tabs button:is(:hover, [aria-selected="true"]) { color: var(--ink); }
@@ -2850,14 +2852,32 @@ body.reduce #wall > .cell::after { animation: none !important; }
 #cz .cz-body { padding-top: 6px; }
 /* 分組：每組一塊淡底細框卡片；外層容器（.cz-sets 同時是 .cz-blk）不再多包一層 */
 #cz .cz-sets { gap: 8px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-#cz .cz-set:not(.sub) { background: color-mix(in srgb, var(--ink) 3.5%, transparent); border: 0; box-shadow: inset 0 0 0 1px var(--card-edge); }
-#cz .cz-set:not(.sub):hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+#cz { --g-bg: color-mix(in srgb, var(--ink) 3.5%, transparent); --g-edge: var(--card-edge); }
+:root[data-theme="light"] #cz { --g-bg: color-mix(in srgb, var(--ink) 5%, transparent); --g-edge: var(--line); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #cz { --g-bg: color-mix(in srgb, var(--ink) 5%, transparent); --g-edge: var(--line); } }
+#cz .cz-set:not(.sub) { background: var(--g-bg); border: 0; box-shadow: inset 0 0 0 1px var(--g-edge); }
+#cz .cz-set:not(.sub):hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 #cz .cz-set.sub { background: transparent; box-shadow: none; }
 /* 選項：保留凸起按鍵的立體感（沿用 --cz-knob）；選中＝淡主色底＋粗字，仍凸起，不加框、不發光 */
-#cz :is(.cz-style, .cz-opt, .cz-mode)[aria-pressed="true"] { background: color-mix(in srgb, var(--primary) 18%, var(--cz-knob)); color: var(--ink); font-weight: 600; box-shadow: var(--cz-knob-sh); }
+#cz :is(.cz-style, .cz-opt, .cz-mode)[aria-pressed="true"] { background: color-mix(in srgb, var(--primary) 26%, var(--cz-knob)); color: var(--ink); font-weight: 600; box-shadow: var(--cz-knob-sh); }
 #cz .cz-mode[aria-pressed="true"] .cz-modei { box-shadow: none; }
-#cz .cz-seg > .cz-ind { background: color-mix(in srgb, var(--primary) 18%, var(--cz-knob)); box-shadow: var(--cz-knob-sh); }
+#cz .cz-seg > .cz-ind { background: color-mix(in srgb, var(--primary) 26%, var(--cz-knob)); box-shadow: var(--cz-knob-sh); }
 #cz .cz-seg button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+#cz .cz-opt > svg { color: var(--weak); transition: color calc(.2s * var(--dur)); }
+#cz .cz-opt[aria-pressed="true"] > svg { color: var(--primary); }
+#cz .cz-opt .cz-th.r { border-color: var(--weak); transition: border-color calc(.2s * var(--dur)); }
+#cz .cz-opt[aria-pressed="true"] .cz-th.r { border-color: var(--primary); }
+/* 深淺色：縮圖不加框，直接貼齊按鈕上緣 */
+#cz.cz .cz-mode { padding: 0 0 8px; overflow: hidden; }
+#cz .cz-modei, #cz .cz-mode[aria-pressed="true"] .cz-modei { border-radius: 0; box-shadow: none; }
+/* 只有一行的設定（層次、頁籤樣式…）：相鄰的併成一張卡，行間細線 */
+#cz .cz-sets > .cz-set:not(.block) { box-shadow: inset 1px 0 0 var(--g-edge), inset -1px 0 0 var(--g-edge), inset 0 1px 0 var(--g-edge); }
+#cz .cz-sets > .cz-set:not(.block):not(:has(+ .cz-set:not(.block))) { box-shadow: inset 0 0 0 1px var(--g-edge); }
+#cz .cz-sets > .cz-set:not(.block) + .cz-set:not(.block) { margin-top: -8px; border-top-left-radius: 0; border-top-right-radius: 0; }
+#cz .cz-sets > .cz-set:not(.block):has(+ .cz-set:not(.block)) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+#cz .cz-sets > .cz-set:not(.block):hover { background: var(--g-bg); }
+/* 停用的主要按鈕：灰色、無陰影，不像可以按 */
+#cz .cz-btn.pri:disabled { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--weak); box-shadow: none; opacity: 1; }
 </style>
 
 <i class="top-fade" aria-hidden="true"></i>

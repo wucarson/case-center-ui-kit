@@ -2805,8 +2805,8 @@ body.reduce #wall > .cell::after { animation: none !important; }
 :is(.top, .wf) :is(.vsw, .wq, .wf-c button, .wf-c button small) { border-radius: 999px !important; }
 :is(.top, .wf) :is(.vsw button, .top-a .ctl, .wf-c button i) { border-radius: 50% !important; }
 .top .vsw button { width: 32px; padding: 0; justify-content: center; }
-/* 頂部列：比卡片區寬 40%（不超出視窗），底色不透明度 66%；工具鈕不要外框和底色，滑過才有淡底；搜尋只留圖示，點了開搜尋視窗（篩選框不放在頂部列） */
-.top { width: min(140%, calc(100vw - 32px)); align-self: center; background: color-mix(in srgb, var(--card) 66%, transparent); }
+/* 頂部列：比卡片區寬 10%（不超出視窗），底色不透明度 66%；工具鈕不要外框和底色，滑過才有淡底；搜尋只留圖示，點了開搜尋視窗（篩選框不放在頂部列） */
+.top { width: min(110%, calc(100vw - 32px)); align-self: center; background: color-mix(in srgb, var(--card) 66%, transparent); }
 .top .wq { display: none; }
 .top .top-a { gap: 4px; margin-left: auto; }
 .top #open-search svg { width: 18px; height: 18px; }

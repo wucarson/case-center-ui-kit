@@ -2929,6 +2929,14 @@ body.reduce #wall > .cell::after { animation: none !important; }
 #cz#cz .cz-cmp[aria-pressed="false"]:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
 #cz#cz .cz-cmp[aria-pressed="false"] .cz-cmpi { opacity: 1; filter: none; outline: 0; background: var(--cz-well, var(--soft)); }
 #cz#cz .cz-cmp[aria-pressed="false"] > span { text-decoration: none; }
+/* 刪減重複訊號：深淺色不再畫圓形勾選；元件卡片打勾靠凸起＋勾勾，不加藍框 */
+#cz#cz .cz-mode::after { content: none; }
+#cz#cz .cz-cmp[aria-pressed="true"], #cz#cz .cz-cmp[aria-pressed="true"]:hover { box-shadow: var(--cz-knob-sh); }
+/* 分頁圖示：沒選＝單色灰，選中才顯示分類色 */
+#cz .cz-tabs button:not([aria-selected="true"]) i { background: color-mix(in srgb, var(--ink) 28%, transparent); box-shadow: none; opacity: 1; }
+/* 分享：預設平面淡灰，同其他沒選的按鈕 */
+#cz#cz .cz-foot .cz-btn:not(.pri) { background: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: none; }
+#cz#cz .cz-foot .cz-btn:not(.pri):hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 10%, transparent); }
 </style>
 
 <i class="top-fade" aria-hidden="true"></i>

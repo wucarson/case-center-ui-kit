@@ -2937,6 +2937,14 @@ body.reduce #wall > .cell::after { animation: none !important; }
 /* 分享：預設平面淡灰，同其他沒選的按鈕 */
 #cz#cz .cz-foot .cz-btn:not(.pri) { background: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: none; }
 #cz#cz .cz-foot .cz-btn:not(.pri):hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+/* 選中：淡藍底＋藍字（保留凸起與藍框；元件卡片不加框）。沒選狀態不變 */
+#cz { --sel-bg: color-mix(in srgb, var(--primary) 22%, var(--cz-knob)); --sel-ink: color-mix(in srgb, var(--primary) 62%, #fff); }
+:root[data-theme="light"] #cz { --sel-bg: color-mix(in srgb, var(--primary) 12%, var(--cz-knob)); --sel-ink: var(--primary); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #cz { --sel-bg: color-mix(in srgb, var(--primary) 12%, var(--cz-knob)); --sel-ink: var(--primary); } }
+#cz#cz :is(.cz-style, .cz-opt, .cz-mode, .cz-cmp)[aria-pressed="true"], #cz#cz :is(.cz-style, .cz-opt, .cz-mode, .cz-cmp)[aria-pressed="true"]:hover { background: var(--sel-bg); color: var(--sel-ink); }
+#cz#cz :is(.cz-style, .cz-opt, .cz-mode, .cz-cmp)[aria-pressed="true"] > span { color: var(--sel-ink); }
+#cz#cz :is(.cz-seg, .cz-tabs) > .cz-ind { background: var(--sel-bg); }
+#cz#cz .cz-seg button[aria-pressed="true"], #cz#cz .cz-tabs button[aria-selected="true"] { color: var(--sel-ink); }
 </style>
 
 <i class="top-fade" aria-hidden="true"></i>

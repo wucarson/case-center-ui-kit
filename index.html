@@ -2832,24 +2832,27 @@ body.reduce #wall > .cell::after { animation: none !important; }
 #cz .cz-cur { padding: 2px 14px 10px; }
 #cz .cz-cur select { height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background-color: var(--tile); box-shadow: none; }
 #cz .cz-tabs { position: relative; flex: none; flex-direction: row; align-self: stretch; width: auto; height: 44px; margin: 0 14px 6px; padding: 3px; gap: 2px; box-sizing: border-box; border-radius: 999px; background: var(--soft); box-shadow: var(--inset, none); overflow: visible; }
-#cz .cz-tabs button { flex: 1; width: auto; height: 38px; min-height: 0; border-radius: 999px; }
+#cz .cz-tabs button { flex: 1; width: auto; height: 38px; min-height: 0; gap: 6px; padding: 0 4px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--weak); }
+#cz .cz-tabs button:is(:hover, [aria-selected="true"]) { color: var(--ink); }
+#cz .cz-tabs button[aria-selected="true"] { font-weight: 600; }
+#cz .cz-tabs button::after { content: none; }
 #cz .cz-tabs > .cz-ind { border-radius: 999px; background: color-mix(in srgb, var(--primary) 16%, transparent); box-shadow: none; }
-#cz .cz-tabs button i { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(160deg, var(--tc), var(--tc2)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); color: #fff; opacity: .55; transition: opacity calc(.2s * var(--dur)), scale calc(.3s * var(--dur)) var(--spring, ease); }
-#cz .cz-tabs button i svg { width: 15px; height: 15px; stroke-width: 2.3; scale: 1; }
+#cz .cz-tabs button i { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(160deg, var(--tc), var(--tc2)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); color: #fff; opacity: .55; transition: opacity calc(.2s * var(--dur)), scale calc(.3s * var(--dur)) var(--spring, ease); }
+#cz .cz-tabs button i svg { width: 13px; height: 13px; stroke-width: 2.3; scale: 1; }
 #cz .cz-tabs button:is(:hover, [aria-selected="true"]) i { opacity: 1; }
 #cz .cz-tabs button[aria-selected="true"] i { scale: 1.06; }
-#cz .cz-tabs small { top: 1px; right: calc(50% - 21px); }
-#cz .cz-tabs button::after { left: 50%; top: calc(100% + 8px); translate: -50% -4px; }
-#cz .cz-tabs button:is(:hover, :focus-visible)::after { translate: -50% 0; }
+#cz .cz-tabs small { top: 0; right: 2px; }
 #cz [data-cat="style"] { --tc: #b26bff; --tc2: #7a3ee0; }
 #cz [data-cat="color"] { --tc: #ff6b9a; --tc2: #e0306b; }
 #cz [data-cat="type"] { --tc: #6e7bff; --tc2: #3f46d8; }
 #cz [data-cat="motion"] { --tc: #ffb340; --tc2: #f07c00; }
 #cz [data-cat="layout"] { --tc: #2fd0c4; --tc2: #0b9a92; }
 #cz .cz-body { padding-top: 6px; }
-/* 分組卡片：改淡，同 Topbar 的細框，不用內陰影 */
-#cz :is(.cz-set, .cz-blk) { background: color-mix(in srgb, var(--ink) 3.5%, transparent); border: 0; box-shadow: inset 0 0 0 1px var(--card-edge); }
-#cz .cz-set:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+/* 分組：不用區塊包住裡面的選項卡片，只留標題＋選項，以間距分組 */
+#cz .cz-sets { gap: 10px; }
+#cz :is(.cz-set, .cz-blk) { padding-left: 0; padding-right: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+#cz .cz-set:hover { background: transparent; }
+#cz .cz-morebar { justify-self: start; width: max-content; height: 30px; margin: 2px 0 0 -10px; padding: 0 10px; border-top: 0; border-radius: 999px; }   /* 「更多設定」：不再是卡片底部的整條按鈕 */
 #cz .cz-set.sub { background: transparent; box-shadow: none; }
 /* 選項：平面淡底；選中＝淡主色底＋粗字，不加框、不發光 */
 #cz :is(.cz-style, .cz-opt, .cz-tile, .cz-mode) { background: color-mix(in srgb, var(--ink) 5%, transparent); box-shadow: none; }
@@ -7656,7 +7659,7 @@ void main(){
     };
     function paintTabs() {
       czTabs.replaceChildren(...CZ_CATS.map(([k, n]) => el('button', { type: 'button', role: 'tab', id: 'cz-t-' + k, 'data-cat': k, 'data-tip': n, 'aria-label': n, 'aria-selected': String(k === czCat), 'aria-controls': 'cz-panel', tabindex: k === czCat ? '0' : '-1', onclick: () => setCzCat(k) },
-        Object.assign(el('i', { 'aria-hidden': 'true' }), { innerHTML: `<svg viewBox="0 0 24 24">${CZ_ICON[k]}</svg>` }), el('small', { hidden: true, 'aria-hidden': 'true' }))));
+        Object.assign(el('i', { 'aria-hidden': 'true' }), { innerHTML: `<svg viewBox="0 0 24 24">${CZ_ICON[k]}</svg>` }), el('span', { class: 'cz-tn', 'aria-hidden': 'true' }, n), el('small', { hidden: true, 'aria-hidden': 'true' }))));
       panel.setAttribute('aria-labelledby', 'cz-t-' + czCat);
       $('[aria-selected="true"]', czTabs)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }

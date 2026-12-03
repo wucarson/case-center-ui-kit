@@ -19,6 +19,8 @@ for (const dir of DIRS) {
   if (exists) { console.log(`略過 ${name}@${version}（已發佈）`); continue; }
   execSync(`npm publish${dry ? ' --dry-run' : ''}`, { cwd, stdio: 'inherit' });
   if (dry) continue;
+  // 圖示套件不在 workspaces，changesets/action 找不到它會整個失敗：不輸出「New tag:」
+  if (dir === 'packages/icons') { console.log(`已發佈 ${name}@${version}（圖示套件不建 GitHub Release）`); continue; }
   // changesets/action 讀到「New tag:」會推送這個標籤並建立 GitHub Release，所以標籤要先在本機建好
   execSync(`git tag "${name}@${version}"`, { cwd: root, stdio: 'inherit' });
   console.log(`New tag: ${name}@${version}`);

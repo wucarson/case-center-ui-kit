@@ -56,3 +56,32 @@ test('DOM playback teardown cancels lazy work and disabled/reduced icons stay st
   const {mountIcon}=await import('../dist/dom.js');const dom=new JSDOM(frameMarkup(makeFrame(Cases,{maskId:'teardown'}),{}));
   const svg=dom.window.document.querySelector('svg');const before=svg.outerHTML;const p=mountIcon(svg,makeFrame(Cases,{maskId:'teardown'}),{animated:false});await p.startAnimation();p.destroy();await p.startAnimation();assert.equal(svg.outerHTML,before);
 });
+test('weight maps to stroke width; explicit strokeWidth wins; scale sizes in em and aligns to cap height',async()=>{
+  const {WEIGHTS,SCALES}=await import('../dist/core.js');
+  assert.equal(Object.keys(WEIGHTS).length,9);assert.equal(WEIGHTS.regular.stroke,1.8);
+  assert.equal(String(makeFrame(Cases,{maskId:'w'}).attrs['stroke-width']),'1.8');
+  assert.equal(String(makeFrame(Cases,{maskId:'w',weight:'bold'}).attrs['stroke-width']),String(WEIGHTS.bold.stroke));
+  assert.equal(String(makeFrame(Cases,{maskId:'w',weight:'bold',strokeWidth:1}).attrs['stroke-width']),'1');
+  const f=makeFrame(Cases,{maskId:'s',scale:'medium',size:48});assert.equal(f.attrs.width,SCALES.medium+'em');assert.equal(f.attrs.height,SCALES.medium+'em');assert.match(f.attrs.style,/vertical-align:calc\(\.5cap - 0\.6em\)/);
+  const react=renderToStaticMarkup(createElement(ReactIcon,{icon:Cases,weight:'thin',scale:'large'}));assert.match(react,/stroke-width="1"/);assert.match(react,/width="1.45em"/);assert.match(react,/vertical-align/);
+  const vue=await renderToString(createSSRApp({render:()=>h(VueIcon,{icon:Cases,weight:'thin',scale:'large'})}));assert.match(vue,/stroke-width="1"/);assert.match(vue,/width="1.45em"/);
+});
+const visual=()=>{const dom=new JSDOM('<!doctype html><body></body>',{pretendToBeVisual:true});const w=dom.window;
+  for(const k of ['window','document','requestAnimationFrame','cancelAnimationFrame','Node','NodeList','Element','SVGElement','HTMLElement','getComputedStyle'])globalThis[k]=w[k]??globalThis[k];
+  globalThis.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});return w.document;};
+test('replace keeps shared shapes in place and removes the old copy when done',async()=>{
+  const doc=visual();const {playReplace}=await import('../dist/player.js');
+  const host=doc.createElement('div');host.innerHTML=frameMarkup(makeFrame(Folder,{maskId:'r'}),{});doc.body.append(host);const svg=host.querySelector('svg');
+  const old=svg.innerHTML+'<circle cx="3" cy="3" r="1"/>';const kept=[...svg.querySelectorAll('path,circle,rect,line,polyline,polygon,ellipse')];
+  const run=playReplace(svg,old);
+  assert.equal(svg.querySelectorAll('[data-facet-old] path,[data-facet-old] circle,[data-facet-old] rect').length,1,'only the shape the new icon lacks stays in the old layer');
+  await run;assert.equal(svg.querySelector('[data-facet-old]'),null);
+  assert.deepEqual([...svg.querySelectorAll('path,circle,rect,line,polyline,polygon,ellipse')],kept);
+});
+test("play:'loop' repeats until play changes, then stops",async()=>{
+  visual();const {mountIcon}=await import('../dist/dom.js');const doc=globalThis.document;
+  const host=doc.createElement('div');host.innerHTML=frameMarkup(makeFrame(Cases,{maskId:'loop'}),{});doc.body.append(host);const svg=host.querySelector('svg');
+  const p=mountIcon(svg,makeFrame(Cases,{maskId:'loop'}),{play:'loop'});
+  await new Promise(r=>setTimeout(r,50));p.update({play:false});await new Promise(r=>setTimeout(r,900));
+  const snap=svg.outerHTML;await new Promise(r=>setTimeout(r,900));assert.equal(svg.outerHTML,snap,'no further runs after play:false');p.destroy();
+});

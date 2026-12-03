@@ -49,8 +49,8 @@ test('leaving icons cancels pending detail loads and delayed dialog-close naviga
     const preview=host.querySelector('#iw-preview-size');preview.value='192';preview.dispatchEvent(new dom.window.Event('input'));
     assert.equal(host.style.getPropertyValue('--iw-preview-size'),'192px');assert.ok(host.querySelector('#iw-code').textContent.includes('size={24}'));
     host.querySelector('[data-size="512"]').click();assert.ok(host.querySelector('#iw-code').textContent.includes('size={512}'));assert.equal(host.style.getPropertyValue('--iw-grid-size'),'40px');
-    const stroke=host.querySelector('#iw-detail-stroke');stroke.value='2.6';stroke.dispatchEvent(new dom.window.Event('input'));
-    assert.equal(host.querySelector('#iw-grid-stroke').value,'2.6');assert.equal(host.style.getPropertyValue('--iw-stroke'),'2.6');
+    const stroke=host.querySelector('#iw-detail-stroke');stroke.value='6';stroke.dispatchEvent(new dom.window.Event('input'));
+    assert.equal(host.querySelector('#iw-grid-stroke').value,'6');assert.ok(host.querySelector('#iw-code').textContent.includes('weight="bold"'));assert.equal(host.style.getPropertyValue('--iw-stroke'),'2.6');
     host.querySelector('#iw-copy-svg').click();await Promise.resolve();assert.ok(copied.includes('width="512"'));assert.ok(copied.includes('stroke-width="2.6"'));
 
     controller.hide();history.replaceState(null,'','#button');await new Promise(resolve=>setTimeout(resolve,5));assert.equal(location.hash,'#button');assert.equal(document.querySelector('dialog').open,false);

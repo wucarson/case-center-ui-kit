@@ -4,9 +4,30 @@ export function filterIcons(icons,{category='',query='',completeOnly=false}={}){
   return icons.filter(e=>(!category||(category==='facet'?e.source==='facet':e.category===category))&&(!completeOnly||e.variants.length===3)&&words.every(w=>(e.key+' '+e.label+' '+e.tags).toLowerCase().includes(w)));
 }
 export function pageIcons(icons,page,size=PAGE_SIZE){const pages=Math.max(1,Math.ceil(icons.length/size));const current=Math.min(Math.max(0,page),pages-1);return {page:current,pages,total:icons.length,entries:icons.slice(current*size,(current+1)*size)};}
-export function frameworkSnippet(e,framework,variant='outline',size=24,strokeWidth=1.8){
-  const n=e.name,v=e.variants.includes(variant)?variant:'outline',from=`@wucarson/facet-icons/icons/${e.key}`;
-  if(framework==='react')return `import { FacetIcon } from '@wucarson/facet-icons/react';\nimport { ${n} } from '${from}';\n\nexport function Example() {\n  return <button type="button">\n    <FacetIcon icon={${n}} variant="${v}" size={${size}} strokeWidth={${strokeWidth}} />\n    ${e.label}\n  </button>;\n}`;
-  if(framework==='vue')return `<script setup lang="ts">\nimport { FacetIcon } from '@wucarson/facet-icons/vue';\nimport { ${n} } from '${from}';\n</script>\n\n<template>\n  <button type="button">\n    <FacetIcon :icon="${n}" variant="${v}" :size="${size}" :stroke-width="${strokeWidth}" />\n    ${e.label}\n  </button>\n</template>`;
-  return `import { Component } from '@angular/core';\nimport { FacetIcon } from '@wucarson/facet-icons/angular';\nimport { ${n} } from '${from}';\n\n@Component({\n  selector: 'app-example',\n  imports: [FacetIcon],\n  template: \`<button type="button">\n    <facet-icon [icon]="icon" variant="${v}" [size]="${size}" [strokeWidth]="${strokeWidth}" />\n    ${e.label}\n  </button>\`,\n})\nexport class Example { readonly icon = ${n}; }`;
+/**
+ * line：數字＝strokeWidth（舊寫法）；字串＝weight 名稱。
+ * opts.scale：small／medium／large，取代 size。opts.anim：once｜loop｜appear｜replace。opts.alt：互換對象（圖示項目，或 'variant' 表示 Outline↔Filled）。
+ */
+export function frameworkSnippet(e,framework,variant='outline',size=24,line=1.8,opts={}){
+  const {scale,anim='once',alt}=opts,n=e.name,v=e.variants.includes(variant)?variant:'outline',from=`@wucarson/facet-icons/icons/${e.key}`;
+  const swapIcon=anim==='replace'&&alt&&alt!=='variant',swapVariant=anim==='replace'&&alt==='variant',swap=swapIcon||swapVariant,other=v==='filled'?'outline':'filled',handle=anim==='appear';
+  const imports=`import { ${n} } from '${from}';`+(swapIcon?`\nimport { ${alt.name} } from '@wucarson/facet-icons/icons/${alt.key}';`:'');
+  const named=typeof line==='string';
+  const extra=[anim==='loop'?'play="loop"':'',swap?'transition="replace"':''];
+  if(framework==='react'){
+    const props=[swapIcon?`icon={on ? ${alt.name} : ${n}}`:`icon={${n}}`,swapVariant?`variant={on ? '${other}' : '${v}'}`:`variant="${v}"`,scale?`scale="${scale}"`:`size={${size}}`,named?`weight="${line}"`:`strokeWidth={${line}}`,...extra,handle?'ref={icon}':''].filter(Boolean).join(' ');
+    const head=swap?`import { useState } from 'react';\n`:handle?`import { useRef } from 'react';\n`:'';
+    const body=swap?`  const [on, setOn] = useState(false);\n`:handle?`  const icon = useRef<IconHandle>(null); // icon.current?.appear()／disappear()\n`:'';
+    return `${head}import { FacetIcon${handle?', type IconHandle':''} } from '@wucarson/facet-icons/react';\n${imports}\n\nexport function Example() {\n${body}  return <button type="button"${swap?' onClick={() => setOn(!on)}':''}>\n    <FacetIcon ${props} />\n    ${e.label}\n  </button>;\n}`;
+  }
+  if(framework==='vue'){
+    const props=[swapIcon?`:icon="on ? ${alt.name} : ${n}"`:`:icon="${n}"`,swapVariant?`:variant="on ? '${other}' : '${v}'"`:`variant="${v}"`,scale?`scale="${scale}"`:`:size="${size}"`,named?`weight="${line}"`:`:stroke-width="${line}"`,...extra,handle?'ref="icon"':''].filter(Boolean).join(' ');
+    const head=swap||handle?`import { ref } from 'vue';\n`:'';
+    const body=swap?`const on = ref(false);\n`:handle?`const icon = ref(); // icon.value?.appear()／disappear()\n`:'';
+    return `<script setup lang="ts">\n${head}import { FacetIcon } from '@wucarson/facet-icons/vue';\n${imports}\n${body}</script>\n\n<template>\n  <button type="button"${swap?' @click="on = !on"':''}>\n    <FacetIcon ${props} />\n    ${e.label}\n  </button>\n</template>`;
+  }
+  const props=[swapIcon?'[icon]="on ? alt : icon"':'[icon]="icon"',swapVariant?`[variant]="on ? '${other}' : '${v}'"`:`variant="${v}"`,scale?`scale="${scale}"`:`[size]="${size}"`,named?`weight="${line}"`:`[strokeWidth]="${line}"`,...extra,handle?'#glyph="facetIcon"':''].filter(Boolean).join(' ');
+  const fields=`readonly icon = ${n};`+(swapIcon?` readonly alt = ${alt.name};`:'')+(swap?' on = false;':'');
+  const note=handle?'\n  <!-- glyph.appear()／glyph.disappear() -->':'';
+  return `import { Component } from '@angular/core';\nimport { FacetIcon } from '@wucarson/facet-icons/angular';\n${imports}\n\n@Component({\n  selector: 'app-example',\n  imports: [FacetIcon],\n  template: \`<button type="button"${swap?' (click)="on = !on"':''}>\n    <facet-icon ${props} />\n    ${e.label}\n  </button>${note}\`,\n})\nexport class Example { ${fields} }`;
 }

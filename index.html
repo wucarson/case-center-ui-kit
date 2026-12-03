@@ -2915,11 +2915,15 @@ body.reduce #wall > .cell::after { animation: none !important; }
 /* 分段切換：平面軌道，選中片保留凸起（同 iOS 分段控制） */
 #cz#cz .cz-seg { background: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: none; border-radius: 10px; }
 #cz .cz-seg > .cz-ind { border-radius: 8px; }
-/* 單選選項（風格、圓角、底色色調、字型…）：做成分段鈕——灰色軌道裡排選項，選中的那格凸起（同分段鈕的選中片） */
-#cz :is(.cz-styles, .cz-opts:not(.cz-modes)) { gap: 2px; padding: 3px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
-#cz#cz :is(.cz-styles, .cz-opts:not(.cz-modes)) > :is(.cz-style, .cz-opt) { border-radius: 9px; color: var(--weak); }
-#cz#cz :is(.cz-styles, .cz-opts:not(.cz-modes)) > :is(.cz-style, .cz-opt):hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 4%, transparent); color: var(--ink); }
-#cz#cz :is(.cz-styles, .cz-opts:not(.cz-modes)) > :is(.cz-style, .cz-opt)[aria-pressed="true"] { background: color-mix(in srgb, var(--primary) 26%, var(--cz-knob)); box-shadow: var(--cz-knob-sh); color: var(--ink); }
+/* 選項按鈕（風格、圓角、底色色調、字型、深淺色、狀態顏色、顯示的元件）：每顆各自中性底色＋凸起（同分段鈕的選中片）；
+   選中＝淡主色底、仍凸起；「顯示的元件」隱藏中＝平面淡灰、不凸起。分段鈕維持軌道＋選中片。 */
+#cz#cz :is(.cz-style, .cz-opt, .cz-mode, .cz-tile, .cz-cmp) { background: var(--cz-knob); box-shadow: var(--cz-knob-sh); border-radius: 10px; color: var(--ink); transition: background calc(.2s * var(--dur)), box-shadow calc(.2s * var(--dur)), translate calc(.25s * var(--dur)) var(--spring, ease), scale calc(.3s * var(--dur)) var(--spring, ease); }
+#cz#cz :is(.cz-style, .cz-opt, .cz-mode, .cz-tile, .cz-cmp):hover:not(:disabled) { background: var(--cz-knob); box-shadow: var(--cz-knob-sh), 0 6px 14px -8px rgb(0 0 0 / .35); translate: 0 -1px; }
+#cz#cz :is(.cz-style, .cz-opt, .cz-mode, .cz-tile, .cz-cmp):active:not(:disabled) { translate: 0; scale: .96; }
+#cz#cz :is(.cz-style, .cz-opt, .cz-mode)[aria-pressed="true"], #cz#cz :is(.cz-style, .cz-opt, .cz-mode)[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--primary) 26%, var(--cz-knob)); box-shadow: var(--cz-knob-sh); font-weight: 600; }
+#cz#cz .cz-mode { padding: 6px 6px 8px; gap: 6px; }
+#cz .cz-modei, #cz .cz-mode[aria-pressed="true"] .cz-modei { border-radius: 6px; box-shadow: 0 0 0 1px var(--grp-sep); }
+#cz#cz .cz-cmp[aria-pressed="false"], #cz#cz .cz-cmp[aria-pressed="false"]:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); box-shadow: none; translate: none; }
 </style>
 
 <i class="top-fade" aria-hidden="true"></i>

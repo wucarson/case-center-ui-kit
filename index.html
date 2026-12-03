@@ -147,41 +147,53 @@ h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height:
 
 /* 分類標籤：膠囊按鈕，選中淡主色（同篩選標籤） */
 .wf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: -2px; }
-/* 左側浮動圖示列：一張跟元件卡片同款的卡片（換風格時一起變）；上＝元件／圖示、中＝分類（圖示＋小字＋數量）、下＝工具 */
-.rail.cell { position: fixed; z-index: 30; top: 16px; bottom: 16px; left: max(16px, env(safe-area-inset-left, 0px)); width: 72px; padding: 10px 6px; gap: 6px; align-items: center; overflow: visible; animation: none; }
+/* 底部 Dock（參考 macOS）：一張跟元件卡片同款的卡片（換風格時一起變），置中浮在底部；
+   每個項目是彩色圓角方塊＋白色圖示；滑過放大、相鄰的跟著微放大，名稱從上方浮出；目前所在的項目下方一個小圓點；數量用紅色徽章 */
+.rail.cell { position: fixed; z-index: 30; left: 50%; bottom: max(14px, env(safe-area-inset-bottom, 0px)); translate: -50% 0; flex-direction: row; align-items: flex-end; gap: 6px; max-width: calc(100vw - 24px); padding: 8px 10px 10px; overflow: visible; animation: none; border-radius: calc(var(--r-2xl) + 4px); }
 .rail.cell:hover { transform: none; }
-:root[data-ui="neu"] .rail.cell { padding: 10px 6px; }
-.rail-g { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
-.rail-cats { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
-.rail-sep { flex: none; width: 32px; height: 1px; margin: 4px 0; background: var(--line); }
-.rail :is(.vsw, .rail-cats) button { position: relative; width: 58px; height: auto; min-height: 52px; display: grid; justify-items: center; align-content: center; gap: 3px; padding: 6px 2px 5px; border: 0; border-radius: var(--r-lg); background: none; box-shadow: none; color: var(--muted); font: inherit; cursor: pointer; transition: background calc(.2s * var(--dur)), color calc(.2s * var(--dur)), transform calc(.2s * var(--dur)) var(--spring); }
-.rail :is(.vsw, .rail-cats) button:hover { background: var(--hover); color: var(--ink); }
-.rail :is(.vsw, .rail-cats) button:active { transform: scale(.94); }
-.rail :is(.vsw, .rail-cats) button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
-.rail :is(.vsw button[aria-selected="true"], .rail-cats button[aria-pressed="true"]) { background: var(--tint); color: var(--selected-fg); box-shadow: none; }   /* 選中：淡底色，不用左側直條 */
-.shell.on-icons .rail-cats button[aria-pressed="true"] { background: none; color: var(--muted); }
-.rail :is(.vsw, .rail-cats) svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.rail :is(.vsw, .rail-cats) small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; line-height: 1.2; font-weight: 500; }
-.rail .rail-cats button small, .rail .rail-cats button[aria-pressed="true"] small { min-width: 0; height: auto; padding: 0; display: block; border-radius: 0; background: none; color: inherit; font-size: 10.5px; font-weight: 500; }   /* 蓋掉舊分類膠囊的數字樣式 */
-.rail-cats button b { position: absolute; top: 3px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--soft); color: var(--muted); font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.rail-cats button[aria-pressed="true"] b { background: var(--primary); color: var(--on-primary); }
-.shell.on-icons .rail-cats button[aria-pressed="true"] b { background: var(--soft); color: var(--muted); }
-.rail .vsw { height: auto; padding: 0; gap: 4px; flex-direction: column; background: none; box-shadow: none; border-radius: 0; }
-.rail-t .ctl, .rail-t .lang-w .ctl { width: 40px; height: 40px; padding: 0; justify-content: center; border: 0; background: none; box-shadow: none; color: var(--muted); }
-.rail-t .ctl:hover { background: var(--hover); color: var(--ink); }
-.rail-t .ctl svg { width: 18px; height: 18px; }
+:root[data-ui="neu"] .rail.cell { padding: 8px 10px 10px; }
+.rail-g, .rail .vsw { flex: none; flex-wrap: nowrap; width: auto; margin: 0; display: flex; flex-direction: row; align-items: flex-end; gap: 6px; height: auto; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+.rail-sep { flex: none; align-self: center; width: 1px; height: 36px; margin: 0 4px; background: var(--line); }
+.rail :is(.vsw button, .rail-cats button, .rail-t .ctl) { --tc: #8e8e93; --tc2: #636366; position: relative; flex: none; width: 46px; height: 46px; min-height: 0; display: grid; place-items: center; padding: 0; border: 0; border-radius: 12px; background: linear-gradient(160deg, var(--tc), var(--tc2)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 2px 6px -2px rgb(0 0 0 / .35); color: #fff; cursor: pointer; transform-origin: 50% 100%; transition: scale calc(.22s * var(--dur)) var(--spring), translate calc(.22s * var(--dur)) var(--spring); }
+.rail :is(.vsw button, .rail-cats button, .rail-t .ctl):hover { scale: 1.32; translate: 0 -6px; background: linear-gradient(160deg, var(--tc), var(--tc2)); color: #fff; }
+.rail :is(.vsw button, .rail-cats button, .rail-t .ctl):is(:has(+ :hover), :hover + *) { scale: 1.12; translate: 0 -2px; }
+.rail .rail-t .lang-w:has(+ .ctl:hover) .ctl, .rail .rail-t .lang-w:hover + .ctl { scale: 1.12; translate: 0 -2px; }
+.rail :is(.vsw button, .rail-cats button, .rail-t .ctl):active { scale: 1.2; }
+.rail .rail-t .ctl:is([aria-expanded="true"], [aria-pressed="true"]) { background: linear-gradient(160deg, var(--tc), var(--tc2)); color: #fff; }
+.rail :is(.vsw button, .rail-cats button, .rail-t .ctl):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.rail :is(.vsw, .rail-cats, .rail-t) svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .2)); }
+.rail-t .ctl svg { width: 22px; height: 22px; fill: currentColor; stroke: none; }
+.rail-t #open-search svg, .rail-t #toggle-play svg { fill: currentColor; }
+/* 名稱：滑過時從上方浮出（同 macOS Dock） */
+.rail :is(.vsw, .rail-cats) button small, .rail .rail-cats button[aria-pressed="true"] small { position: absolute; bottom: calc(100% + 10px); left: 50%; translate: -50% 4px; min-width: 0; height: auto; padding: 3px 8px; display: block; border-radius: 6px; background: var(--ink); color: var(--page); font-size: 11px; font-weight: 500; line-height: 1.3; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity calc(.15s * var(--dur)), translate calc(.15s * var(--dur)); }
+.rail :is(.vsw, .rail-cats) button:is(:hover, :focus-visible) small { opacity: 1; translate: -50% 0; }
 .rail-t .ctl > :is(span, kbd) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.rail .lang-m { top: auto; bottom: 0; left: calc(100% + 28px); }   /* 從圖示列右緣外側展開 */
-@media (min-width: 761px) { body { padding-left: calc(max(16px, env(safe-area-inset-left, 0px)) + 88px); } .top::before { left: 104px; } }
-/* 手機：圖示列改成底部一列，可左右捲動 */
+/* 數量：紅色徽章 */
+.rail-cats button b, .rail .rail-cats button[aria-pressed="true"] b { position: absolute; top: -5px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; display: grid; place-items: center; border-radius: var(--r-pill); background: #ff3b30; color: #fff; font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--card); }
+/* 目前所在：下方一個小圓點（不用底色或直條） */
+.rail :is(.vsw button[aria-selected="true"], .rail-cats button[aria-pressed="true"])::after { content: ""; position: absolute; bottom: -7px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--ink); opacity: .7; }
+.shell.on-icons .rail-cats button[aria-pressed="true"]::after { display: none; }
+/* 每個項目的顏色（上淺下深的漸層） */
+.rail .vsw [data-v="wall"] { --tc: #3d8bff; --tc2: #1561e8; }
+.rail .vsw [data-v="icons"] { --tc: #b26bff; --tc2: #7a3ee0; }
+.rail .rail-cats [data-cat=""] { --tc: #8e9bb0; --tc2: #5d6a80; }
+.rail .rail-cats [data-cat="輸入"] { --tc: #2fd0c4; --tc2: #0b9a92; }
+.rail .rail-cats [data-cat="導覽"] { --tc: #6e7bff; --tc2: #3f46d8; }
+.rail .rail-cats [data-cat="狀態"] { --tc: #ffb340; --tc2: #f07c00; }
+.rail .rail-cats [data-cat="資料"] { --tc: #4cd964; --tc2: #1fa33a; }
+.rail .rail-cats [data-cat="圖表"] { --tc: #ff6b9a; --tc2: #e0306b; }
+.rail #lang { --tc: #4fc3f7; --tc2: #0a8fd6; }
+.rail #toggle-theme { --tc: #4b5563; --tc2: #1f2937; }
+.rail #open-search { --tc: #a3aab8; --tc2: #6b7280; }
+.rail #open-custom { --tc: #ff8a65; --tc2: #ff3d7f; }
+.rail #toggle-play { --tc: #ff5e57; --tc2: #d92b2b; }
+.rail .lang-m { top: auto; bottom: calc(100% + 18px); left: 50%; translate: -50% 0; }
+body { padding-bottom: 120px; }
 @media (max-width: 760px) {
-  .rail.cell { top: auto; bottom: max(8px, env(safe-area-inset-bottom, 0px)); left: 8px; right: 8px; width: auto; height: 64px; flex-direction: row; padding: 4px 6px; overflow-x: auto; overflow-y: visible; scrollbar-width: none; }
-  .rail-g, .rail .vsw { flex-direction: row; width: auto; flex: none; }
-  .rail-cats { flex: none; overflow: visible; }
-  .rail-sep { width: 1px; height: 32px; margin: 0 4px; }
-  .rail :is(.vsw, .rail-cats) button { width: 54px; min-height: 52px; }
-  .rail .lang-m { left: auto; right: 0; bottom: calc(100% + 12px); }
-  body { padding-bottom: 96px; }
+  .rail.cell { left: 8px; right: 8px; translate: none; max-width: none; padding: 8px 8px 10px; overflow-x: auto; overflow-y: visible; scrollbar-width: none; }
+  .rail :is(.vsw button, .rail-cats button, .rail-t .ctl) { width: 42px; height: 42px; }
+  .rail :is(.vsw button, .rail-cats button, .rail-t .ctl):hover { scale: 1; translate: none; }
+  .rail .lang-m { left: auto; right: 0; translate: none; }
 }
 .wf-c { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; }
 .wf-c button { flex: none; }
@@ -2332,10 +2344,10 @@ body.reduce::before, body.reduce::after { animation: none !important; }
 :root[data-ui="y2k"] :is(.seg span.on, .ps span.on), :root[data-ui="y2k"]:not([data-tabs="underline"]) :is(.dtab.on, .dtab.on svg) { color: var(--on-primary); }   /* 主色金屬上的字用主色配對的文字色 */
 :root[data-ui="y2k"]:not([data-tabs="underline"]) .dtab.on b { background: rgb(255 255 255 / .25); color: var(--on-primary); box-shadow: none; }
 /* 分類標籤、工具列：亮面＋鉻邊 */
-:root[data-ui="y2k"] :is(.wf-c button, .top-a .ctl) { border: 1px solid transparent; background: var(--y2k-gloss-s) padding-box, var(--y2k-btn) padding-box, var(--y2k-rim) border-box; box-shadow: inset 0 1px 0 var(--y2k-in1), 0 2px 6px -3px rgb(var(--sh-rgb, 60 90 150) / .3); }
-:root[data-ui="y2k"] .wf-c button[aria-pressed="true"] { background: var(--y2k-spec) padding-box, var(--y2k-pearl) padding-box, var(--y2k-metal) 0 0 / 100% 130% padding-box, var(--y2k-metal-rim) border-box; color: var(--on-primary); }
-:root[data-ui="y2k"] .wf-c button[aria-pressed="true"] small { background: rgb(255 255 255 / .25); color: var(--on-primary); }
-:root[data-ui="y2k"] :is(.wf-c button, .top-a .ctl):hover { filter: brightness(1.05); }
+:root[data-ui="y2k"] :is(.wf-c:not(.rail-cats) button, .top-a .ctl) { border: 1px solid transparent; background: var(--y2k-gloss-s) padding-box, var(--y2k-btn) padding-box, var(--y2k-rim) border-box; box-shadow: inset 0 1px 0 var(--y2k-in1), 0 2px 6px -3px rgb(var(--sh-rgb, 60 90 150) / .3); }
+:root[data-ui="y2k"] .wf-c:not(.rail-cats) button[aria-pressed="true"] { background: var(--y2k-spec) padding-box, var(--y2k-pearl) padding-box, var(--y2k-metal) 0 0 / 100% 130% padding-box, var(--y2k-metal-rim) border-box; color: var(--on-primary); }
+:root[data-ui="y2k"] .wf-c:not(.rail-cats) button[aria-pressed="true"] small { background: rgb(255 255 255 / .25); color: var(--on-primary); }
+:root[data-ui="y2k"] :is(.wf-c:not(.rail-cats) button, .top-a .ctl):hover { filter: brightness(1.05); }
 
 
 /* ==== 頁籤樣式（data-tabs）：列表頁籤與詳情頁籤一起換 ==== */

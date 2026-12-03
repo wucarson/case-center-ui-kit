@@ -2809,6 +2809,11 @@ body.reduce #wall > .cell::after { animation: none !important; }
 :is(.top, .wf) :is(.vsw, .wq, .wf-c button, .wf-c button small) { border-radius: 999px !important; }
 :is(.top, .wf) :is(.vsw button, .top-a .ctl, .wf-c button i) { border-radius: 50% !important; }
 .top .vsw button { width: 32px; padding: 0; justify-content: center; }
+/* 元件｜圖示：跟分類一樣的彩色圓形小圖示（元件藍、圖示紫）；沒選的稍淡，滑過或選中才全彩 */
+.top .vsw svg { width: 22px; height: 22px; padding: 4px; box-sizing: border-box; border-radius: 50%; background: linear-gradient(160deg, var(--tc), var(--tc2)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); color: #fff; stroke-width: 2.3; opacity: .55; transition: opacity calc(.2s * var(--dur)); }
+.top .vsw button:is(:hover, [aria-selected="true"]) svg { opacity: 1; }
+.top .vsw [data-v="wall"] { --tc: #3d8bff; --tc2: #1561e8; }
+.top .vsw [data-v="icons"] { --tc: #b26bff; --tc2: #7a3ee0; }
 /* 頂部列：比卡片區寬 10%（不超出視窗），底色不透明度 66%；工具鈕不要外框和底色，滑過才有淡底；搜尋只留圖示，點了開搜尋視窗（篩選框不放在頂部列） */
 .top { width: min(110%, calc(100vw - 32px)); align-self: center; background: color-mix(in srgb, var(--card) 66%, transparent); }
 .top .wq { display: none; }

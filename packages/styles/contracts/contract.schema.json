@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "元件契約",
+  "description": "每個元件一份：class、標記、aria、鍵盤。tools/check-contracts.mjs 依此檢查各框架輸出的標記。",
+  "type": "object",
+  "required": ["name", "title", "tier", "parts"],
+  "properties": {
+    "name": { "type": "string", "description": "與 shared/cases.ts 的元件名相同" },
+    "title": { "type": "string" },
+    "tier": { "enum": ["class", "logic"], "description": "class＝只要 class；logic＝需要共用邏輯與框架外殼" },
+    "logic": { "type": "string", "description": "共用邏輯檔（tier 為 logic 時）" },
+    "description": { "type": "string" },
+    "use": { "type": "string", "description": "使用時機" },
+    "instead": { "type": "array", "items": { "type": "object", "required": ["when", "use"], "properties": { "when": { "type": "string" }, "use": { "type": "string" } } } },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "selector", "element", "classes"],
+        "properties": {
+          "name": { "type": "string" },
+          "selector": { "type": "string", "description": "CSS 選擇器，在每個案例內查找" },
+          "element": { "type": "string", "description": "必須是這個標籤" },
+          "classes": { "type": "object", "description": "允許的 class 與說明；出現其他 class 視為錯誤", "additionalProperties": { "type": "string" } },
+          "attrs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": { "values": { "type": "array", "items": { "type": "string" } }, "required": { "type": "boolean" } }
+            }
+          },
+          "sync": {
+            "type": "array",
+            "description": "class 與屬性必須同時出現或同時不出現",
+            "items": { "type": "object", "required": ["class", "attr", "value"], "properties": { "class": { "type": "string" }, "attr": { "type": "string" }, "value": { "type": "string" }, "except": { "type": "string", "description": "元素在這個選擇器裡（例：停用中的 .dis）時不檢查" } } }
+          },
+          "label": { "type": "string", "description": "需要讀屏名稱：有可見文字或 aria-label；缺少時列為警告" }
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "description": "會產生表單值的元件才寫。命名規則：boolean 用 checked，其餘用 value。三個框架照這裡實作表單綁定（Angular：ControlValueAccessor；Vue：v-model；React：value／defaultValue／onChange／name／ref），tools/form-check.mjs 驗收",
+      "required": ["value", "prop"],
+      "properties": {
+        "value": { "enum": ["boolean", "string", "number", "string[]"], "description": "值的型別" },
+        "prop": { "enum": ["checked", "value"], "description": "boolean＝checked，其餘＝value" },
+        "format": { "type": "string", "description": "字串格式，例：YYYY-MM-DD、HH:mm" },
+        "empty": { "description": "沒有值（表單 reset 成 null）時的空值" }
+      },
+      "if": { "properties": { "value": { "const": "boolean" } } },
+      "then": { "properties": { "prop": { "const": "checked" } } },
+      "else": { "properties": { "prop": { "const": "value" } } }
+    },
+    "states": {
+      "type": "array",
+      "description": "元件的狀態：在哪個元素上、用什麼 class 標記（＋需要同步的 aria）",
+      "items": { "type": "object", "required": ["on", "name", "mark"], "properties": { "on": { "type": "string", "description": "CSS 選擇器" }, "name": { "type": "string", "description": "selected、disabled、error、open、loading、readonly、focus…" }, "mark": { "type": "string" }, "description": { "type": "string" } } }
+    },
+    "properties": {
+      "type": "array",
+      "description": "可調的元件共用 token（CSS 變數）：在 :root 或元件外層改值，外觀跟著變；由 components.css 實際用到的 token 產生",
+      "items": { "type": "object", "required": ["name", "default"], "properties": { "name": { "type": "string" }, "default": { "type": "string" }, "description": { "type": "string" } } }
+    },
+    "keyboard": { "type": "array", "items": { "type": "object", "required": ["keys", "action"], "properties": { "keys": { "type": "string" }, "action": { "type": "string" } } } },
+    "example": { "type": "string" }
+  }
+}

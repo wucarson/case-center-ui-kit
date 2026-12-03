@@ -6,30 +6,135 @@
   "logic": "core/choice.ts",
   "description": "2–4 個互斥選項，選中片彈性滑動。",
   "use": "切換檢視、時間範圍等短選項。",
-  "instead": [{ "when": "選項文字長或需要說明", "use": "radio-group" }],
-  "form": { "value": "number", "prop": "value", "format": "選中的索引", "empty": 0 },
+  "instead": [
+    {
+      "when": "選項文字長或需要說明",
+      "use": "radio-group"
+    }
+  ],
+  "form": {
+    "value": "number",
+    "prop": "value",
+    "format": "選中的索引",
+    "empty": 0
+  },
   "parts": [
-    { "name": "root", "selector": ".seg", "element": "div", "classes": { "seg": "分段切換", "sm": "小號：對話框、卡片內", "dis": "停用：同表單欄位停用，不能操作" }, "attrs": { "role": { "values": ["radiogroup"], "required": true }, "aria-label": {}, "aria-disabled": { "values": ["true"] } }, "sync": [{ "class": "dis", "attr": "aria-disabled", "value": "true" }] },
-    { "name": "thumb", "selector": ".seg > i", "element": "i", "classes": {} },
+    {
+      "name": "root",
+      "selector": ".seg",
+      "element": "div",
+      "classes": {
+        "seg": "分段切換",
+        "sm": "小號：對話框、卡片內",
+        "dis": "停用：同表單欄位停用，不能操作"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "radiogroup"
+          ],
+          "required": true
+        },
+        "aria-label": {},
+        "aria-disabled": {
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "sync": [
+        {
+          "class": "dis",
+          "attr": "aria-disabled",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "name": "thumb",
+      "selector": ".seg > i",
+      "element": "i",
+      "classes": {}
+    },
     {
       "name": "option",
       "selector": ".seg > span",
       "element": "span",
-      "classes": { "on": "選中" },
+      "classes": {
+        "on": "選中"
+      },
       "attrs": {
-        "role": { "values": ["radio"], "required": true },
-        "aria-checked": { "values": ["true", "false"], "required": true },
-        "tabindex": { "values": ["0", "-1"], "required": true }
+        "role": {
+          "values": [
+            "radio"
+          ],
+          "required": true
+        },
+        "aria-checked": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0",
+            "-1"
+          ],
+          "required": true
+        }
       },
       "sync": [
-        { "class": "on", "attr": "aria-checked", "value": "true" },
-        { "class": "on", "attr": "tabindex", "value": "0", "except": ".dis" }
+        {
+          "class": "on",
+          "attr": "aria-checked",
+          "value": "true"
+        },
+        {
+          "class": "on",
+          "attr": "tabindex",
+          "value": "0",
+          "except": ".dis"
+        }
       ]
     }
   ],
+  "states": [
+    {
+      "on": ".seg",
+      "name": "disabled",
+      "mark": ".dis ＋ aria-disabled=\"true\"",
+      "description": "停用：同表單欄位停用，不能操作"
+    },
+    {
+      "on": ".seg > span",
+      "name": "selected",
+      "mark": ".on ＋ aria-checked=\"true\"",
+      "description": "選中"
+    }
+  ],
+  "properties": [
+    {
+      "name": "--state-disabled-fg",
+      "default": "var(--label)",
+      "description": "停用文字"
+    },
+    {
+      "name": "--state-focus-ring",
+      "default": "var(--focus)",
+      "description": "鍵盤焦點框"
+    }
+  ],
   "keyboard": [
-    { "keys": "←、→", "action": "選上一個、下一個（循環）" },
-    { "keys": "Space、Enter", "action": "選取" }
+    {
+      "keys": "←、→",
+      "action": "選上一個、下一個（循環）"
+    },
+    {
+      "keys": "Space、Enter",
+      "action": "選取"
+    }
   ],
   "example": "<div role=\"radiogroup\" class=\"seg\" style=\"grid-template-columns:repeat(3,1fr)\"><i style=\"width:calc((100% - 6px) / 3);transform:translateX(0%)\"></i><span role=\"radio\" aria-checked=\"true\" tabindex=\"0\" class=\"on\">日</span><span role=\"radio\" aria-checked=\"false\" tabindex=\"-1\">週</span><span role=\"radio\" aria-checked=\"false\" tabindex=\"-1\">月</span></div>"
 }

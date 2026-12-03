@@ -6,24 +6,135 @@
   "logic": "core/date.ts",
   "description": "本月、近 30 天、近 90 天或自訂；範圍以文字寫出。選中片滑動。",
   "use": "報表、儀表板的資料期間。",
-  "instead": [{ "when": "只選一天", "use": "date-picker" }],
-  "form": { "value": "string", "prop": "value", "format": "month｜30d｜90d｜custom", "empty": "month" },
+  "instead": [
+    {
+      "when": "只選一天",
+      "use": "date-picker"
+    }
+  ],
+  "form": {
+    "value": "string",
+    "prop": "value",
+    "format": "month｜30d｜90d｜custom",
+    "empty": "month"
+  },
   "parts": [
-    { "name": "group", "selector": ".ps", "element": "div", "classes": { "ps": "期間", "dis": "停用：同表單欄位停用，不能操作" }, "attrs": { "role": { "values": ["radiogroup"], "required": true }, "aria-label": { "required": true }, "aria-disabled": { "values": ["true"] } }, "sync": [{ "class": "dis", "attr": "aria-disabled", "value": "true" }] },
-    { "name": "pill", "selector": ".ps > i", "element": "i", "classes": {} },
+    {
+      "name": "group",
+      "selector": ".ps",
+      "element": "div",
+      "classes": {
+        "ps": "期間",
+        "dis": "停用：同表單欄位停用，不能操作"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "radiogroup"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "sync": [
+        {
+          "class": "dis",
+          "attr": "aria-disabled",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "name": "pill",
+      "selector": ".ps > i",
+      "element": "i",
+      "classes": {}
+    },
     {
       "name": "option",
       "selector": ".ps > span",
       "element": "span",
-      "classes": { "on": "選中" },
-      "attrs": { "role": { "values": ["radio"], "required": true }, "aria-checked": { "values": ["true", "false"], "required": true }, "tabindex": { "values": ["0", "-1"], "required": true } },
+      "classes": {
+        "on": "選中"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "radio"
+          ],
+          "required": true
+        },
+        "aria-checked": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0",
+            "-1"
+          ],
+          "required": true
+        }
+      },
       "sync": [
-        { "class": "on", "attr": "aria-checked", "value": "true" },
-        { "class": "on", "attr": "tabindex", "value": "0", "except": ".dis" }
+        {
+          "class": "on",
+          "attr": "aria-checked",
+          "value": "true"
+        },
+        {
+          "class": "on",
+          "attr": "tabindex",
+          "value": "0",
+          "except": ".dis"
+        }
       ]
     },
-    { "name": "range", "selector": ".ps-r", "element": "div", "classes": { "ps-r": "範圍文字" } }
+    {
+      "name": "range",
+      "selector": ".ps-r",
+      "element": "div",
+      "classes": {
+        "ps-r": "範圍文字"
+      }
+    }
   ],
-  "keyboard": [{ "keys": "←、→", "action": "換到相鄰項（頭尾相接）" }],
+  "states": [
+    {
+      "on": ".ps",
+      "name": "disabled",
+      "mark": ".dis ＋ aria-disabled=\"true\"",
+      "description": "停用：同表單欄位停用，不能操作"
+    },
+    {
+      "on": ".ps > span",
+      "name": "selected",
+      "mark": ".on ＋ aria-checked=\"true\"",
+      "description": "選中"
+    }
+  ],
+  "properties": [
+    {
+      "name": "--state-disabled-fg",
+      "default": "var(--label)",
+      "description": "停用文字"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "←、→",
+      "action": "換到相鄰項（頭尾相接）"
+    }
+  ],
   "example": "<div class=\"ps\" role=\"radiogroup\" aria-label=\"期間\"><i></i><span role=\"radio\" aria-checked=\"true\" tabindex=\"0\" class=\"on\">本月</span><span role=\"radio\" aria-checked=\"false\" tabindex=\"-1\">近 30 天</span>…</div><div class=\"ps-r\">2026-11-01 ～ 2026-11-13・共 13 天</div>"
 }

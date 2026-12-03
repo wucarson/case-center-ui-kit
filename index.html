@@ -8627,7 +8627,7 @@ ${stamp()}
       settleIndicators(box); const out = box.innerHTML; box.remove(); return out;
     }
     window.__wallExport = () => ({
-      css: aiCss(), tokensTs: pkgTokensTs(snapshot()), tokensCss: pkgTokensCss(),
+      css: aiCss(), tokensTs: pkgTokensTs(snapshot()), tokensCss: pkgTokensCss(), components: aiComponents(),
       fixtures: Object.fromEntries(Object.entries(SPEC).map(([id, p]) => [SLUG[id], { title: TITLE[id], wide: !!p.wide, variants: (p.v || []).map(([n, , h]) => [n, settleHtml(h)]), states: (p.s || []).map(([n, h]) => [n, settleHtml(h)]) }])),
     });
     // React／Vue 套件併入元件規格包：主題＋元件樣式＋結構＋給 AI 的指令，一包就能用

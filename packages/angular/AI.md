@@ -1,0 +1,76 @@
+# Amoebic UI：給 AI 的使用規則（Angular）
+
+這份檔案隨 `@wucarson/amoebic-angular` 發佈。在專案裡寫介面前先讀完。
+
+## 規則
+1. **用套件，不要重刻**：下表有的元件一律從 `@wucarson/amoebic-angular` 引入。不要自己寫同樣的元件，也不要用其他 UI 函式庫或 Tailwind 重做外觀。
+2. **樣式引入一次**：入口引入 `@wucarson/amoebic-styles`（元件樣式＋預設 token）。不要覆寫元件的 class。
+3. **顏色、尺寸用 token**：寫版面或自訂樣式時用 CSS 變數（`--color-*`、`--radius-*`、`--space-*`、`--text-*`、`--shadow-*`），不要寫死色碼與數值。這些變數在 `@wucarson/amoebic-tokens`：另外安裝，入口引入 `@wucarson/amoebic-tokens/tokens.css`。
+4. **要改外觀就改 token**：在 `:root` 或元件外層改值，元件會一起變。
+   - 狀態：`--state-hover-bg`、`--state-selected-bg`、`--state-selected-fg`、`--state-checked`、`--state-disabled-*`、`--state-focus-ring`
+   - 控制項：`--control-height-sm|md|lg`、`--control-padding-x`、`--control-radius`
+5. **套件沒有的元件**：用上面同一套 token 做，狀態 class 照慣例（`.on` 選中、`.open` 展開、`.dis` 停用、`.bad` 錯誤），滑過與聚焦用 `:hover`、`:focus-visible`。
+6. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 `label`／`aria-label` 一定要給。
+7. 表單值：`[(value)]`／`[(checked)]`，或 `ngModel`、`formControlName`（都實作 ControlValueAccessor）。
+
+## 範例
+```ts
+// styles.css：@import '@wucarson/amoebic-styles';（含預設 token）
+import { Button, Combo, FieldControl, FormField } from '@wucarson/amoebic-angular';
+@Component({ imports: [Button, Combo, FieldControl, FormField, FormsModule], template: `
+  <div ccFormField label="案件名稱" [required]="true" htmlFor="title">
+    <input ccFieldControl id="title" [(ngModel)]="title">
+  </div>
+  <div ccFormField label="案件類型" [required]="true">
+    <div ccCombo label="案件類型" [items]="types" [(value)]="type"></div>
+  </div>
+  <button ccButton variant="primary" (click)="save()">儲存</button>
+` })
+```
+
+## 元件（35 個）
+| 元件 | 用法 | 使用時機 | 不適合時改用 |
+|---|---|---|---|
+| 頭像群組（avatar-group） | `<div ccAvatarGroup>`（AvatarGroup） | 列表、卡片上的負責人、成員。 | 需要看到完整名單 → `<div ccDataTable>`（DataTable） |
+| 按鈕（button） | `<button ccButton>`（Button） | 執行一個動作：儲存、送出、取消、刪除。一個畫面只放一個主要按鈕。 | 前往另一頁，而且是句子的一部分 → 連結；立即切換開或關 → `<div ccSwitch>`（Switch） |
+| 提示訊息（callout） | `<div ccCallout>`（Callout） | 說明、提醒、載入失敗等需要留在頁面上的訊息。 | 操作結果的短暫回饋 → `<div ccToaster>`（Toaster） |
+| 核取方塊（checkbox） | `<div ccCheckbox>`（Checkbox）、`<div ccCheckboxList>`（CheckboxList） | 從清單中勾選多個項目，送出後才生效。 | 切換後立即生效 → `<div ccSwitch>`（Switch）；只能選一個 → `<div ccRadioGroup>`（RadioGroup） |
+| 下拉選單（combo） | `<div ccCombo>`（Combo） | 選項超過 5 個、或要能打字找的單選。 | 選項 2–5 個且都要看得到 → `<div ccRadioGroup>`（RadioGroup）；要選多個 → `<div ccMultiSelect>`（MultiSelect） |
+| 資料表格（data-table） | `<div ccDataTable>`（DataTable）、`<span ccDueCell>`（DueCell）、`<span ccSortTh>`（SortTh） | 案件、工單、專案列表。 | 少於 5 筆且欄位少 → 卡片清單 |
+| 日期選擇（date-picker） | `<div ccDatePicker>`（DatePicker） | 選一天，例：到期日、結束日期。 | 要選一段期間 → `<div ccPeriodPicker>`（PeriodPicker） |
+| 詳情頁籤（detail-tabs） | `<div ccDetailTabs>`（DetailTabs） | 專案、案件詳情頁的主要分區。 | 列表的篩選分類 → `<div ccTabs>`（Tabs） |
+| 確認對話框（dialog） | `<div ccConfirmDialog>`（ConfirmDialog） | 刪除、結案等不能復原或影響範圍大的動作。 | 可以復原 → toast（附「復原」） |
+| 拖移排序（drag-sort） | `<div ccDragSort>`（DragSort） | 欄位顯示順序、覆核順序。 | 跨群組移動 → menu（「移動到…」） |
+| 空狀態（empty-state） | `<div ccEmptyState>`（EmptyState） | 列表、表格、面板沒有資料時。 | 只是某一個欄位沒有值 → 直接顯示「—」 |
+| 篩選標籤（filter-chips） | `<div ccFilterChips>`（FilterChips） | 列表頁的篩選列。 | 選擇條件本身 → `<div ccMultiSelect>`（MultiSelect） |
+| 表單欄位（form-field） | `<div ccFormField>`（FormField）、`<input ccFieldControl>`（FieldControl） | 表單裡的文字輸入；下拉、多選放進來時也用同一個外框。 | 系統帶入、不能修改的值 → form-field 的唯讀狀態（.ro）；從固定選項挑一個 → `<div ccCombo>`（Combo） |
+| 按住確認（hold-to-confirm） | `<div ccHoldConfirm>`（HoldConfirm） | 結案、送出審核這類不可逆、但不需要輸入資訊的動作。 | 偶爾才做的刪除 → `<div ccConfirmDialog>`（ConfirmDialog） |
+| 資訊提示（info-popover） | `<div ccInfoPopover>`（InfoPopover） | 指標的算法、欄位的意思等補充說明。 | 一定要讀到的資訊 → callout，直接寫在畫面上 |
+| 操作選單（menu） | `<div ccMenu>`（Menu）、`<div ccMenuPanel>`（MenuPanel） | 一列或一張卡片上的次要動作，常用動作仍放在外面。 | 只有一到兩個動作 → `<button ccButton>`（Button）；是在選一個值，不是執行動作 → `<div ccCombo>`（Combo） |
+| 多選下拉（multi-select） | `<div ccMultiSelect>`（MultiSelect） | 篩選條件（部門、客戶），可複選。 | 只能選一個 → `<div ccCombo>`（Combo） |
+| 分頁（pagination） | `<div ccPagination>`（Pagination） | 列表、表格超過一頁時。 | 資料不多 → 一次顯示完，不分頁 |
+| 期間選擇（period-picker） | `<div ccPeriodPicker>`（PeriodPicker） | 報表、儀表板的資料期間。 | 只選一天 → `<div ccDatePicker>`（DatePicker） |
+| 單選（radio-group） | `<div ccRadioGroup>`（RadioGroup） | 選項少、需要同時看到所有選項時。 | 選項超過 5 個 → `<div ccCombo>`（Combo）；切換檢視或篩選，選項很短 → `<div ccSegmented>`（Segmented） |
+| 分段統計條（segmented-bar） | `<div ccSegmentedBar>`（SegmentedBar） | 工單狀態分布。 | 分類超過 5 個 → 長條圖 |
+| 分段切換（segmented） | `<div ccSegmented>`（Segmented） | 切換檢視、時間範圍等短選項。 | 選項文字長或需要說明 → `<div ccRadioGroup>`（RadioGroup） |
+| 側邊選單（sidebar） | `<div ccSidebar>`（Sidebar） | 全站主要導覽。 | 同一頁內切換內容 → `<div ccTabs>`（Tabs） |
+| 骨架（skeleton） | `<div ccSkeleton>`（Skeleton） | 人員列、卡片等載入中的佔位。 | 很快完成的動作（例：儲存） → button 的送出中狀態（.is-load） |
+| 追蹤星號（star-toggle） | `<span ccStarToggle>`（StarToggle） | 追蹤案件、專案，之後在「我追蹤的」找得到。 | 要打分數 → 另外設計評分元件（star-toggle 只有追蹤／不追蹤） |
+| 統計卡（stat-row） | `<div ccStatRow>`（StatRow） | 報表、總覽頁的 KPI。 | 超過 4 個數字 → 分組或表格 |
+| 狀態徽章（status-badge） | `<span ccStatusBadge>`（StatusBadge） | 列表狀態欄、頁首、卡片上的案件或工單狀態。 | 要讓人點選來篩選 → `<div ccFilterChips>`（FilterChips） |
+| 流程步驟（stepper） | `<div ccStepper>`（Stepper） | 案件、工單的處理階段。 | 步驟可以任意跳著填 → `<div ccTabs>`（Tabs） |
+| 開關（switch） | `<div ccSwitch>`（Switch） | 設定開或關，切換後馬上生效。 | 要按儲存才生效 → `<div ccCheckbox>`（Checkbox）；兩個以上選項，而且選項要看得到 → `<div ccSegmented>`（Segmented） |
+| 頁籤（tabs） | `<div ccTabs>`（Tabs） | 列表的篩選分類，例：全部、待處理、提及。 | 專案、案件詳情頁的主要分區 → `<div ccDetailTabs>`（DetailTabs） |
+| 搜尋與標籤建議（tag-search） | `<div ccTagSearch>`（TagSearch） | 公告、知識庫的標題與標籤搜尋。 | 結構化篩選（部門、狀態） → `<div ccCombo>`（Combo） |
+| 時間選擇（time-picker） | `<div ccTimePicker>`（TimePicker） | 選一個時間點，例：開始時間、提醒時間。 | 要選一段期間 → `<div ccPeriodPicker>`（PeriodPicker） |
+| 歷程（timeline） | `<div ccTimeline>`（Timeline） | 案件、工單的變更紀錄。 | 需要有人處理的待辦 → toast 提醒，或另外的通知中心 |
+| 提示（toast） | `<div ccToaster>`（Toaster）、`toast()` | 儲存、送出、移除之後告知結果；可附「復原」。 | 要使用者先確認才繼續 → `<div ccConfirmDialog>`（ConfirmDialog） |
+| 檔案上傳（upload） | `<div ccUpload>`（Upload） | 案件、工單附件。 | 大量檔案管理 → 文件頁籤 |
+
+## 細節去哪裡查
+| 要查什麼 | 檔案 |
+|---|---|
+| 狀態、鍵盤、可調 token、表單值 | `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json` |
+| HTML 結構、參數 | `node_modules/@wucarson/amoebic-styles/COMPONENTS.md` |
+| 全部 token | `node_modules/@wucarson/amoebic-tokens/tokens.css` |
+| 參數型別 | 套件的 `.d.ts` |

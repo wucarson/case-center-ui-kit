@@ -1,6 +1,6 @@
 {
   "name": "@wucarson/amoebic-styles",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "元件樣式（components.css，含預設 token），三個框架共用",
   "license": "UNLICENSED",
   "repository": {
@@ -16,13 +16,16 @@
     "*.css"
   ],
   "files": [
-    "components.css"
+    "components.css",
+    "COMPONENTS.md",
+    "contracts"
   ],
   "exports": {
     ".": {
       "style": "./components.css",
       "default": "./components.css"
     },
-    "./components.css": "./components.css"
+    "./components.css": "./components.css",
+    "./contracts/*": "./contracts/*"
   }
 }

@@ -6,31 +6,179 @@
   "logic": "core/pagination.ts",
   "description": "頁數多時頭尾固定、中間收成 …；第一頁停用「‹」、最後一頁停用「›」。",
   "use": "列表、表格超過一頁時。",
+  "instead": [
+    {
+      "when": "資料不多",
+      "use": "一次顯示完，不分頁"
+    }
+  ],
   "parts": [
-    { "name": "root", "selector": ".pg", "element": "div", "classes": { "pg": "分頁列" } },
-    { "name": "size", "selector": ".pg .sel", "element": "span", "classes": { "sel": "每頁筆數" } },
-    { "name": "size-select", "selector": ".pg .sel > select", "element": "select", "classes": {}, "attrs": { "aria-label": { "required": true } } },
-    { "name": "nav", "selector": ".pg > nav", "element": "nav", "classes": {}, "attrs": { "aria-label": { "required": true } } },
+    {
+      "name": "root",
+      "selector": ".pg",
+      "element": "div",
+      "classes": {
+        "pg": "分頁列"
+      }
+    },
+    {
+      "name": "size",
+      "selector": ".pg .sel",
+      "element": "span",
+      "classes": {
+        "sel": "每頁筆數"
+      }
+    },
+    {
+      "name": "size-select",
+      "selector": ".pg .sel > select",
+      "element": "select",
+      "classes": {},
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "nav",
+      "selector": ".pg > nav",
+      "element": "nav",
+      "classes": {},
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
     {
       "name": "page",
       "selector": ".pg > nav > span:not(.gap)",
       "element": "span",
-      "classes": { "on": "目前頁", "dis": "停用（第一頁的 ‹、最後一頁的 ›）" },
+      "classes": {
+        "on": "目前頁",
+        "dis": "停用（第一頁的 ‹、最後一頁的 ›）"
+      },
       "attrs": {
-        "role": { "values": ["button"], "required": true },
-        "tabindex": { "values": ["0", "-1"], "required": true },
-        "aria-label": { "required": true },
-        "aria-current": { "values": ["page"] },
-        "aria-disabled": { "values": ["true"] }
+        "role": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0",
+            "-1"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        },
+        "aria-current": {
+          "values": [
+            "page"
+          ]
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ]
+        }
       },
       "sync": [
-        { "class": "on", "attr": "aria-current", "value": "page" },
-        { "class": "dis", "attr": "aria-disabled", "value": "true" },
-        { "class": "dis", "attr": "tabindex", "value": "-1" }
+        {
+          "class": "on",
+          "attr": "aria-current",
+          "value": "page"
+        },
+        {
+          "class": "dis",
+          "attr": "aria-disabled",
+          "value": "true"
+        },
+        {
+          "class": "dis",
+          "attr": "tabindex",
+          "value": "-1"
+        }
       ]
     },
-    { "name": "gap", "selector": ".pg > nav > .gap", "element": "span", "classes": { "gap": "省略的頁碼（…）" }, "attrs": { "aria-hidden": { "values": ["true"], "required": true } } }
+    {
+      "name": "gap",
+      "selector": ".pg > nav > .gap",
+      "element": "span",
+      "classes": {
+        "gap": "省略的頁碼（…）"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    }
   ],
-  "keyboard": [{ "keys": "Enter、Space", "action": "換到該頁" }],
+  "states": [
+    {
+      "on": ".pg .sel",
+      "name": "current",
+      "mark": ".sel",
+      "description": "每頁筆數"
+    },
+    {
+      "on": ".pg > nav > span:not(.gap)",
+      "name": "selected",
+      "mark": ".on ＋ aria-current=\"page\"",
+      "description": "目前頁"
+    },
+    {
+      "on": ".pg > nav > span:not(.gap)",
+      "name": "disabled",
+      "mark": ".dis ＋ aria-disabled=\"true\"",
+      "description": "停用（第一頁的 ‹、最後一頁的 ›）"
+    }
+  ],
+  "properties": [
+    {
+      "name": "--state-checked",
+      "default": "var(--primary)",
+      "description": "填滿的選中：勾選、單選、開關、日期"
+    },
+    {
+      "name": "--state-disabled-fg",
+      "default": "var(--label)",
+      "description": "停用文字"
+    },
+    {
+      "name": "--state-focus-ring",
+      "default": "var(--focus)",
+      "description": "鍵盤焦點框"
+    },
+    {
+      "name": "--state-hover-bg",
+      "default": "var(--hover)",
+      "description": "滑過底色"
+    },
+    {
+      "name": "--state-selected-bg",
+      "default": "var(--tint)",
+      "description": "選中（淡色）底色：清單、頁籤、分頁"
+    },
+    {
+      "name": "--state-selected-fg",
+      "default": "var(--selected-fg)",
+      "description": "選中（淡色）文字"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter、Space",
+      "action": "換到該頁"
+    }
+  ],
   "example": "<div class=\"pg\"><nav aria-label=\"分頁\"><span role=\"button\" tabindex=\"-1\" aria-label=\"上一頁\" aria-disabled=\"true\" class=\"dis\">‹</span><span role=\"button\" tabindex=\"0\" aria-label=\"第 1 頁\" aria-current=\"page\" class=\"on\">1</span><span role=\"button\" tabindex=\"0\" aria-label=\"第 2 頁\">2</span><span role=\"button\" tabindex=\"0\" aria-label=\"下一頁\">›</span></nav></div>"
 }

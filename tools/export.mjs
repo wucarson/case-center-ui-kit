@@ -24,7 +24,10 @@ try {
   fs.writeFileSync(at('packages', 'tokens', 'src', 'index.ts'), data.tokensTs);
   fs.writeFileSync(at('packages', 'tokens', 'tokens.css'), data.tokensCss);
   fs.writeFileSync(at('apps', 'shared', 'fixtures.json'), JSON.stringify(data.fixtures, null, 2));
-  console.log('已匯出 packages/styles/components.css、packages/tokens（index.ts、tokens.css）、apps/shared/fixtures.json（' + Object.keys(data.fixtures).length + ' 個元件的樣本）');
+  // 元件 HTML 結構與參數（給 AI 查）；拿掉帶日期的匯出戳記，避免每次匯出都有差異
+  fs.writeFileSync(at('packages', 'styles', 'COMPONENTS.md'), data.components.replace(/^主題：.*\n\n/m, ''));
+  await import('./ai-docs.mjs');   // 規格檔、AI.md 跟著更新
+  console.log('已匯出 packages/styles/components.css、COMPONENTS.md、packages/tokens（index.ts、tokens.css）、apps/shared/fixtures.json（' + Object.keys(data.fixtures).length + ' 個元件的樣本）');
 } finally {
   await browser.close();
 }

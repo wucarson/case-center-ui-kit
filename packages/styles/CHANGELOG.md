@@ -1,5 +1,17 @@
 # @wucarson/amoebic-styles
 
+## 0.4.0
+
+### Minor Changes
+
+- 元件樣式接上公開 token（`--color-*`、`--radius-*`、`--state-*`、`--control-*`），改 token 外觀跟著變（預設外觀不變）；附規格檔 `contracts/*.json`（新增 `states`、`properties`）與 `COMPONENTS.md`；README。
+
+## 0.3.0
+
+### Minor Changes
+
+- 套件由 `@wucarson/facet-*` 改名為 `@wucarson/amoebic-*`，用法不變。
+
 ## 0.2.0
 
 ### Minor Changes

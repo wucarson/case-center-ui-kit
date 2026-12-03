@@ -1,4 +1,16 @@
-# 案管中心元件（Angular）
+# @wucarson/amoebic-angular
+
+Amoebic UI 的 Angular 元件（Angular 22，standalone）。
+
+```sh
+npm i @wucarson/amoebic-angular
+```
+
+套件發佈在 GitHub Packages：專案根目錄要有 `.npmrc`，並設好 `GITHUB_TOKEN`（見 [安裝說明](https://github.com/wucarson/case-center-ui-kit#安裝)）。樣式在 `styles.css` 引入一次：`@import '@wucarson/amoebic-styles';`
+
+**給 AI**：[`AI.md`](AI.md) 是使用規則與元件清單，用 AI 寫程式時在專案的 `AGENTS.md` 指向它。
+
+## 架構
 
 「共用邏輯＋JSON 契約＋框架外殼」的 Angular 版。目前有：按鈕、提示訊息、空狀態、骨架、狀態徽章、流程步驟、歷程、圖示、開關、操作選單、核取方塊、單選、分段切換、頁籤、詳情頁籤、追蹤星號、分頁、時間選擇、表單欄位、下拉、多選、日期選擇、期間選擇、確認對話框、資訊提示、提示（Toast）、側邊選單、頭像群組、搜尋與標籤建議、按住確認、拖移排序、檔案上傳、篩選標籤、統計卡、分段統計條（共 35 個）。
 

@@ -7,5 +7,9 @@
   "allowedNonPeerDependencies": [
     "@wucarson/amoebic-core",
     "@wucarson/amoebic-styles"
+  ],
+  "assets": [
+    "AI.md",
+    "README.md"
   ]
 }

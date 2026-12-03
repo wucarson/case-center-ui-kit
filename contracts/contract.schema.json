@@ -52,6 +52,16 @@
       "then": { "properties": { "prop": { "const": "checked" } } },
       "else": { "properties": { "prop": { "const": "value" } } }
     },
+    "states": {
+      "type": "array",
+      "description": "元件的狀態：在哪個元素上、用什麼 class 標記（＋需要同步的 aria）",
+      "items": { "type": "object", "required": ["on", "name", "mark"], "properties": { "on": { "type": "string", "description": "CSS 選擇器" }, "name": { "type": "string", "description": "selected、disabled、error、open、loading、readonly、focus…" }, "mark": { "type": "string" }, "description": { "type": "string" } } }
+    },
+    "properties": {
+      "type": "array",
+      "description": "可調的元件共用 token（CSS 變數）：在 :root 或元件外層改值，外觀跟著變；由 components.css 實際用到的 token 產生",
+      "items": { "type": "object", "required": ["name", "default"], "properties": { "name": { "type": "string" }, "default": { "type": "string" }, "description": { "type": "string" } } }
+    },
     "keyboard": { "type": "array", "items": { "type": "object", "required": ["keys", "action"], "properties": { "keys": { "type": "string" }, "action": { "type": "string" } } } },
     "example": { "type": "string" }
   }

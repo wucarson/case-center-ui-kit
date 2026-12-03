@@ -1,0 +1,73 @@
+# Amoebic UI：給 AI 的使用規則（React）
+
+這份檔案隨 `@wucarson/amoebic-react` 發佈。在專案裡寫介面前先讀完。
+
+## 規則
+1. **用套件，不要重刻**：下表有的元件一律從 `@wucarson/amoebic-react` 引入。不要自己寫同樣的元件，也不要用其他 UI 函式庫或 Tailwind 重做外觀。
+2. **樣式引入一次**：入口引入 `@wucarson/amoebic-styles`（元件樣式＋預設 token）。不要覆寫元件的 class。
+3. **顏色、尺寸用 token**：寫版面或自訂樣式時用 CSS 變數（`--color-*`、`--radius-*`、`--space-*`、`--text-*`、`--shadow-*`），不要寫死色碼與數值。這些變數在 `@wucarson/amoebic-tokens`：另外安裝，入口引入 `@wucarson/amoebic-tokens/tokens.css`。
+4. **要改外觀就改 token**：在 `:root` 或元件外層改值，元件會一起變。
+   - 狀態：`--state-hover-bg`、`--state-selected-bg`、`--state-selected-fg`、`--state-checked`、`--state-disabled-*`、`--state-focus-ring`
+   - 控制項：`--control-height-sm|md|lg`、`--control-padding-x`、`--control-radius`
+5. **套件沒有的元件**：用上面同一套 token 做，狀態 class 照慣例（`.on` 選中、`.open` 展開、`.dis` 停用、`.bad` 錯誤），滑過與聚焦用 `:hover`、`:focus-visible`。
+6. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 `label`／`aria-label` 一定要給。
+7. 表單值：`value`＋`onChange`（受控）或 `defaultValue`＋`name`（非受控）；勾選類用 `checked`。
+
+## 範例
+```tsx
+import '@wucarson/amoebic-styles/components.css';   // 入口引入一次（含預設 token）
+import { Button, Combo, FormField, TextField } from '@wucarson/amoebic-react';
+
+<TextField label="案件名稱" required value={title} onChange={(e) => setTitle(e.target.value)} />
+<FormField label="案件類型" required>
+  <Combo inField label="案件類型" items={types} value={type} onChange={setType} />
+</FormField>
+<Button variant="primary" onClick={save}>儲存</Button>
+```
+
+## 元件（35 個）
+| 元件 | 用法 | 使用時機 | 不適合時改用 |
+|---|---|---|---|
+| 頭像群組（avatar-group） | `AvatarGroup` | 列表、卡片上的負責人、成員。 | 需要看到完整名單 → `DataTable` |
+| 按鈕（button） | `Button` | 執行一個動作：儲存、送出、取消、刪除。一個畫面只放一個主要按鈕。 | 前往另一頁，而且是句子的一部分 → 連結；立即切換開或關 → `Switch` |
+| 提示訊息（callout） | `Callout` | 說明、提醒、載入失敗等需要留在頁面上的訊息。 | 操作結果的短暫回饋 → `Toaster` |
+| 核取方塊（checkbox） | `Checkbox`、`CheckboxList` | 從清單中勾選多個項目，送出後才生效。 | 切換後立即生效 → `Switch`；只能選一個 → `RadioGroup` |
+| 下拉選單（combo） | `Combo` | 選項超過 5 個、或要能打字找的單選。 | 選項 2–5 個且都要看得到 → `RadioGroup`；要選多個 → `MultiSelect` |
+| 資料表格（data-table） | `DataTable`、`DueCell`、`SortTh` | 案件、工單、專案列表。 | 少於 5 筆且欄位少 → 卡片清單 |
+| 日期選擇（date-picker） | `DatePicker` | 選一天，例：到期日、結束日期。 | 要選一段期間 → `PeriodPicker` |
+| 詳情頁籤（detail-tabs） | `DetailTabs` | 專案、案件詳情頁的主要分區。 | 列表的篩選分類 → `Tabs` |
+| 確認對話框（dialog） | `ConfirmDialog` | 刪除、結案等不能復原或影響範圍大的動作。 | 可以復原 → toast（附「復原」） |
+| 拖移排序（drag-sort） | `DragSort` | 欄位顯示順序、覆核順序。 | 跨群組移動 → menu（「移動到…」） |
+| 空狀態（empty-state） | `EmptyState` | 列表、表格、面板沒有資料時。 | 只是某一個欄位沒有值 → 直接顯示「—」 |
+| 篩選標籤（filter-chips） | `FilterChips` | 列表頁的篩選列。 | 選擇條件本身 → `MultiSelect` |
+| 表單欄位（form-field） | `FormField`、`TextField` | 表單裡的文字輸入；下拉、多選放進來時也用同一個外框。 | 系統帶入、不能修改的值 → form-field 的唯讀狀態（.ro）；從固定選項挑一個 → `Combo` |
+| 按住確認（hold-to-confirm） | `HoldConfirm` | 結案、送出審核這類不可逆、但不需要輸入資訊的動作。 | 偶爾才做的刪除 → `ConfirmDialog` |
+| 資訊提示（info-popover） | `InfoPopover` | 指標的算法、欄位的意思等補充說明。 | 一定要讀到的資訊 → callout，直接寫在畫面上 |
+| 操作選單（menu） | `Menu`、`MenuPanel` | 一列或一張卡片上的次要動作，常用動作仍放在外面。 | 只有一到兩個動作 → `Button`；是在選一個值，不是執行動作 → `Combo` |
+| 多選下拉（multi-select） | `MultiSelect` | 篩選條件（部門、客戶），可複選。 | 只能選一個 → `Combo` |
+| 分頁（pagination） | `Pagination` | 列表、表格超過一頁時。 | 資料不多 → 一次顯示完，不分頁 |
+| 期間選擇（period-picker） | `PeriodPicker` | 報表、儀表板的資料期間。 | 只選一天 → `DatePicker` |
+| 單選（radio-group） | `RadioGroup` | 選項少、需要同時看到所有選項時。 | 選項超過 5 個 → `Combo`；切換檢視或篩選，選項很短 → `Segmented` |
+| 分段統計條（segmented-bar） | `SegmentedBar` | 工單狀態分布。 | 分類超過 5 個 → 長條圖 |
+| 分段切換（segmented） | `Segmented` | 切換檢視、時間範圍等短選項。 | 選項文字長或需要說明 → `RadioGroup` |
+| 側邊選單（sidebar） | `Sidebar` | 全站主要導覽。 | 同一頁內切換內容 → `Tabs` |
+| 骨架（skeleton） | `Skeleton` | 人員列、卡片等載入中的佔位。 | 很快完成的動作（例：儲存） → button 的送出中狀態（.is-load） |
+| 追蹤星號（star-toggle） | `StarToggle` | 追蹤案件、專案，之後在「我追蹤的」找得到。 | 要打分數 → 另外設計評分元件（star-toggle 只有追蹤／不追蹤） |
+| 統計卡（stat-row） | `StatRow` | 報表、總覽頁的 KPI。 | 超過 4 個數字 → 分組或表格 |
+| 狀態徽章（status-badge） | `StatusBadge` | 列表狀態欄、頁首、卡片上的案件或工單狀態。 | 要讓人點選來篩選 → `FilterChips` |
+| 流程步驟（stepper） | `Stepper` | 案件、工單的處理階段。 | 步驟可以任意跳著填 → `Tabs` |
+| 開關（switch） | `Switch` | 設定開或關，切換後馬上生效。 | 要按儲存才生效 → `Checkbox`；兩個以上選項，而且選項要看得到 → `Segmented` |
+| 頁籤（tabs） | `Tabs` | 列表的篩選分類，例：全部、待處理、提及。 | 專案、案件詳情頁的主要分區 → `DetailTabs` |
+| 搜尋與標籤建議（tag-search） | `TagSearch` | 公告、知識庫的標題與標籤搜尋。 | 結構化篩選（部門、狀態） → `Combo` |
+| 時間選擇（time-picker） | `TimePicker` | 選一個時間點，例：開始時間、提醒時間。 | 要選一段期間 → `PeriodPicker` |
+| 歷程（timeline） | `Timeline` | 案件、工單的變更紀錄。 | 需要有人處理的待辦 → toast 提醒，或另外的通知中心 |
+| 提示（toast） | `Toaster`、`toast()` | 儲存、送出、移除之後告知結果；可附「復原」。 | 要使用者先確認才繼續 → `ConfirmDialog` |
+| 檔案上傳（upload） | `Upload` | 案件、工單附件。 | 大量檔案管理 → 文件頁籤 |
+
+## 細節去哪裡查
+| 要查什麼 | 檔案 |
+|---|---|
+| 狀態、鍵盤、可調 token、表單值 | `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json` |
+| HTML 結構、參數 | `node_modules/@wucarson/amoebic-styles/COMPONENTS.md` |
+| 全部 token | `node_modules/@wucarson/amoebic-tokens/tokens.css` |
+| 參數型別 | 套件的 `.d.ts` |

@@ -1,5 +1,17 @@
 # @wucarson/amoebic-react
 
+## 0.4.0
+
+### Minor Changes
+
+- 附 `AI.md`（給 AI 的使用規則與元件清單）；README。
+
+## 0.3.0
+
+### Minor Changes
+
+- 套件由 `@wucarson/facet-*` 改名為 `@wucarson/amoebic-*`，用法不變。
+
 ## 0.2.0
 
 ### Minor Changes

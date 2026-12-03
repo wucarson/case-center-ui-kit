@@ -31,7 +31,7 @@
 | `@wucarson/amoebic-angular` | Angular 22（standalone 元件，屬性選擇器 `<button ccButton>`） |
 | `@wucarson/amoebic-icons` | 4,031 個圖示，React／Vue／Angular 共用（見下方「Amoebic Icons」） |
 
-> 0.3.0 起由 `@wucarson/amoebic-*` 改名為 `@wucarson/amoebic-*`，用法不變；舊套件停在 0.2.0，不再更新。
+> 0.3.0 起由 `@wucarson/facet-*` 改名為 `@wucarson/amoebic-*`，用法不變；舊套件停在 0.2.0，不再更新。
 
 ### 環境需求
 
@@ -92,6 +92,30 @@ import { Button, DataTable } from '@wucarson/amoebic-vue';
 import { Button, DataTable } from '@wucarson/amoebic-angular';
 @Component({ imports: [Button, DataTable], template: `<button ccButton variant="outline">取消</button>` })
 ```
+
+### 改外觀
+
+樣式都讀 CSS 變數，改 token 就好，不要覆寫元件 class：
+
+```css
+:root {
+  --color-primary: #7c3aed;       /* 主色 */
+  --state-selected-bg: #f3e8ff;   /* 所有元件的選中底色 */
+  --control-height-md: 36px;      /* 欄位高度 */
+}
+```
+
+可調的 token 列在各元件規格檔的 `properties`。
+
+### 給 AI
+
+讓 AI 直接用套件元件、不要重刻：
+
+- 把 [`templates/AGENTS.md`](templates/AGENTS.md) 複製到專案根目錄（Claude Code 也可放 [`skills/amoebic-ui/`](skills/amoebic-ui/SKILL.md) 到 `.claude/skills/`）
+- 套件內附 `AI.md`（規則、元件清單、什麼時候改用別的元件）；`@wucarson/amoebic-styles` 內附規格檔 `contracts/` 與 `COMPONENTS.md`
+- 網站根目錄有 [`llms.txt`](https://wucarson.github.io/case-center-ui-kit/llms.txt)
+
+這些檔案由 `tools/ai-docs.mjs` 從規格檔與套件原始碼產生（`npm run build:packages` 會先跑）。
 
 ### 表單
 
@@ -159,7 +183,8 @@ cd tools && node form-check.mjs react     # 表單整合（react｜vue｜angular
 | `index.html` | 展示牆本體，CSS 與 JS 都在檔案內 |
 | `packages/` | 7 個套件的原始碼（含 icons） |
 | `apps/` | 三個框架的展示頁與共用測試案例（`apps/shared`） |
-| `contracts/` | JSON 契約：每個元件的標籤、class、aria、鍵盤 |
+| `contracts/` | JSON 契約：每個元件的標籤、class、aria、鍵盤、狀態、可調 token |
+| `skills/`、`templates/`、`llms.txt` | 給 AI 的 skill、AGENTS.md 範本、網站索引 |
 | `tools/` | 匯出、像素比對、契約檢查、安裝測試 |
 
 ## 備註

@@ -1,5 +1,17 @@
 # @wucarson/amoebic-core
 
+## 0.4.0
+
+### Minor Changes
+
+- README。
+
+## 0.3.0
+
+### Minor Changes
+
+- 套件由 `@wucarson/facet-*` 改名為 `@wucarson/amoebic-*`，用法不變。
+
 ## 0.2.0
 
 ### Minor Changes

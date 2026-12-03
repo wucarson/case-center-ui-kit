@@ -6,44 +6,259 @@
   "logic": "core/listbox.ts",
   "description": "從清單勾選多個；沒選＝全部。按鈕列出已選名稱和數量。",
   "use": "篩選條件（部門、客戶），可複選。",
-  "instead": [{ "when": "只能選一個", "use": "combo" }],
-  "form": { "value": "string[]", "prop": "value", "empty": [] },
+  "instead": [
+    {
+      "when": "只能選一個",
+      "use": "combo"
+    }
+  ],
+  "form": {
+    "value": "string[]",
+    "prop": "value",
+    "empty": []
+  },
   "parts": [
-    { "name": "root", "selector": ".ms", "element": "div", "classes": { "ms": "多選", "open": "清單打開中", "pin": "清單跟在按鈕下方、不浮起", "dis": "停用：同表單欄位停用，不能操作" } },
+    {
+      "name": "root",
+      "selector": ".ms",
+      "element": "div",
+      "classes": {
+        "ms": "多選",
+        "open": "清單打開中",
+        "pin": "清單跟在按鈕下方、不浮起",
+        "dis": "停用：同表單欄位停用，不能操作"
+      }
+    },
     {
       "name": "trigger",
       "selector": ".ms > .ms-t",
       "element": "div",
-      "classes": { "ms-t": "按鈕" },
+      "classes": {
+        "ms-t": "按鈕"
+      },
       "attrs": {
-        "role": { "values": ["combobox"], "required": true },
-        "tabindex": { "values": ["0", "-1"], "required": true },
-        "aria-haspopup": { "values": ["listbox"], "required": true },
-        "aria-expanded": { "values": ["true", "false"], "required": true },
-        "aria-label": { "required": true }
+        "role": {
+          "values": [
+            "combobox"
+          ],
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0",
+            "-1"
+          ],
+          "required": true
+        },
+        "aria-haspopup": {
+          "values": [
+            "listbox"
+          ],
+          "required": true
+        },
+        "aria-expanded": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
       }
     },
-    { "name": "text", "selector": ".ms-t > span:not(.ms-n), .ff-i > span:not(.unit)", "element": "span", "classes": { "ph": "沒選（全部）：提示色" } },
-    { "name": "count", "selector": ".ms-t > .ms-n", "element": "span", "classes": { "ms-n": "已選數量" } },
-    { "name": "panel", "selector": ".ms-p", "element": "div", "classes": { "ms-p": "清單" }, "attrs": { "role": { "values": ["listbox"], "required": true }, "aria-multiselectable": { "values": ["true", "false"], "required": true } } },
-    { "name": "search", "selector": ".ms-p > .ms-s", "element": "div", "classes": { "ms-s": "搜尋列" } },
-    { "name": "search-input", "selector": ".ms-s > input", "element": "input", "classes": {}, "attrs": { "aria-label": { "required": true } } },
-    { "name": "options", "selector": ".ms-p > .ms-l", "element": "div", "classes": { "ms-l": "選項" } },
+    {
+      "name": "text",
+      "selector": ".ms-t > span:not(.ms-n), .ff-i > span:not(.unit)",
+      "element": "span",
+      "classes": {
+        "ph": "沒選（全部）：提示色"
+      }
+    },
+    {
+      "name": "count",
+      "selector": ".ms-t > .ms-n",
+      "element": "span",
+      "classes": {
+        "ms-n": "已選數量"
+      }
+    },
+    {
+      "name": "panel",
+      "selector": ".ms-p",
+      "element": "div",
+      "classes": {
+        "ms-p": "清單"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "listbox"
+          ],
+          "required": true
+        },
+        "aria-multiselectable": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "search",
+      "selector": ".ms-p > .ms-s",
+      "element": "div",
+      "classes": {
+        "ms-s": "搜尋列"
+      }
+    },
+    {
+      "name": "search-input",
+      "selector": ".ms-s > input",
+      "element": "input",
+      "classes": {},
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "options",
+      "selector": ".ms-p > .ms-l",
+      "element": "div",
+      "classes": {
+        "ms-l": "選項"
+      }
+    },
     {
       "name": "option",
       "selector": ".ms-l > .ck",
       "element": "div",
-      "classes": { "ck": "核取方塊", "on": "已勾選" },
-      "attrs": { "role": { "values": ["checkbox"], "required": true }, "aria-checked": { "values": ["true", "false"], "required": true } },
-      "sync": [{ "class": "on", "attr": "aria-checked", "value": "true" }]
+      "classes": {
+        "ck": "核取方塊",
+        "on": "已勾選"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "checkbox"
+          ],
+          "required": true
+        },
+        "aria-checked": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        }
+      },
+      "sync": [
+        {
+          "class": "on",
+          "attr": "aria-checked",
+          "value": "true"
+        }
+      ]
     },
-    { "name": "footer", "selector": ".ms-p > .ms-f", "element": "div", "classes": { "ms-f": "已選幾個＋清除" } },
-    { "name": "clear", "selector": ".ms-f > u", "element": "u", "classes": {}, "attrs": { "role": { "values": ["button"], "required": true }, "tabindex": { "values": ["0"], "required": true } } }
+    {
+      "name": "footer",
+      "selector": ".ms-p > .ms-f",
+      "element": "div",
+      "classes": {
+        "ms-f": "已選幾個＋清除"
+      }
+    },
+    {
+      "name": "clear",
+      "selector": ".ms-f > u",
+      "element": "u",
+      "classes": {},
+      "attrs": {
+        "role": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0"
+          ],
+          "required": true
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "on": ".ms",
+      "name": "open",
+      "mark": ".open",
+      "description": "清單打開中"
+    },
+    {
+      "on": ".ms",
+      "name": "disabled",
+      "mark": ".dis",
+      "description": "停用：同表單欄位停用，不能操作"
+    },
+    {
+      "on": ".ms-l > .ck",
+      "name": "selected",
+      "mark": ".on ＋ aria-checked=\"true\"",
+      "description": "已勾選"
+    }
+  ],
+  "properties": [
+    {
+      "name": "--control-height-md",
+      "default": "40px",
+      "description": "中：欄位、下拉、多選、搜尋、日期、時間"
+    },
+    {
+      "name": "--control-padding-x",
+      "default": "12px",
+      "description": "欄位左右內距"
+    },
+    {
+      "name": "--control-radius",
+      "default": "var(--r-md)",
+      "description": "按鈕與欄位圓角"
+    },
+    {
+      "name": "--state-disabled-bg",
+      "default": "var(--soft)",
+      "description": "停用底色"
+    },
+    {
+      "name": "--state-disabled-border",
+      "default": "var(--line-subtle)",
+      "description": "停用框線"
+    },
+    {
+      "name": "--state-disabled-fg",
+      "default": "var(--label)",
+      "description": "停用文字"
+    }
   ],
   "keyboard": [
-    { "keys": "Enter、Space、↓", "action": "打開" },
-    { "keys": "Space", "action": "在選項上勾選、取消" },
-    { "keys": "Esc", "action": "關閉" }
+    {
+      "keys": "Enter、Space、↓",
+      "action": "打開"
+    },
+    {
+      "keys": "Space",
+      "action": "在選項上勾選、取消"
+    },
+    {
+      "keys": "Esc",
+      "action": "關閉"
+    }
   ],
   "example": "<div class=\"ms\"><div class=\"ms-t\" role=\"combobox\" tabindex=\"0\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"篩選部門\"><span>設計部、研發部</span><span class=\"ms-n\">2</span>…</div></div>"
 }

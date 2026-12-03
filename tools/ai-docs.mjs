@@ -1,0 +1,156 @@
+// 產生套件內給 AI 的說明（不需要瀏覽器，npm run build:packages 會先跑）：
+//   packages/styles/contracts/*.json   規格檔（從 contracts/ 複製）
+//   packages/{react,vue,angular}/AI.md 使用規則＋元件清單（元件名稱從各框架原始碼讀）
+// packages/styles/COMPONENTS.md（HTML 結構）由 tools/export.mjs 從展示牆匯出。
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const at = (...p) => path.join(root, ...p);
+const read = (...p) => fs.readFileSync(at(...p), 'utf8');
+
+// 1. 規格檔
+const contracts = fs.readdirSync(at('contracts')).filter((f) => f.endsWith('.json')).sort();
+const out = at('packages', 'styles', 'contracts');
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+for (const f of contracts) fs.copyFileSync(at('contracts', f), path.join(out, f));
+const specs = contracts.filter((f) => f !== 'contract.schema.json').map((f) => JSON.parse(read('contracts', f)));
+
+// 2. 各框架實際匯出的元件名稱
+const exportsOf = (file) => new Set([...read(file).matchAll(/export\s*\{([^}]*)\}/g)].flatMap(([, s]) => s.split(',').map((x) => x.trim()).filter((x) => x && !x.startsWith('type ')).map((x) => x.split(/\s+as\s+/).pop())));
+const NG = {};   // Angular 類別名 → 標記
+for (const f of fs.readdirSync(at('packages', 'angular', 'src'))) {
+  for (const [, sel, cls] of read('packages', 'angular', 'src', f).matchAll(/selector:\s*'([^']+)'[\s\S]*?export class (\w+)/g)) {
+    const m = sel.split(',')[0].trim().match(/^(\w*)\[(\w+)\]$/);
+    if (m) NG[cls] = `<${m[1] || 'div'} ${m[2]}>`;
+  }
+}
+const FW = {
+  react: { label: 'React', pkg: '@wucarson/amoebic-react', names: exportsOf('packages/react/src/index.ts') },
+  vue: { label: 'Vue', pkg: '@wucarson/amoebic-vue', names: exportsOf('packages/vue/src/index.ts') },
+  angular: { label: 'Angular', pkg: '@wucarson/amoebic-angular', names: new Set(Object.keys(NG)) },
+};
+
+// 規格名 → 元件名（同名的照 PascalCase；例外列在這裡）
+const pascal = (s) => s.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
+const MAIN = { dialog: 'ConfirmDialog', 'hold-to-confirm': 'HoldConfirm', toast: 'Toaster' };
+const EXTRA = { checkbox: ['CheckboxList'], menu: ['MenuPanel'], 'form-field': ['TextField', 'FieldControl'], 'data-table': ['DueCell', 'SortTh'], toast: ['toast()'] };
+const comps = (name, fw) => [MAIN[name] || pascal(name), ...(EXTRA[name] || [])].filter((n) => n.endsWith('()') || FW[fw].names.has(n));
+const shown = (n, fw) => (fw === 'angular' && NG[n] ? `\`${NG[n]}\`（${n}）` : `\`${n}\``);
+const nameOf = Object.fromEntries(specs.map((s) => [s.name, s]));
+const insteadText = (s, fw) => (s.instead || []).map((x) => `${x.when} → ${nameOf[x.use] ? comps(x.use, fw).slice(0, 1).map((n) => shown(n, fw)).join('') : x.use}`).join('；');
+
+const missing = [];
+for (const s of specs) for (const fw of Object.keys(FW)) if (!comps(s.name, fw).length) missing.push(`${fw}:${s.name}`);
+if (missing.length) { console.error('找不到元件：' + missing.join(', ')); process.exit(1); }
+
+// 3. 每個框架的範例與 AI.md
+const EXAMPLE = {
+  react: `\`\`\`tsx
+import '@wucarson/amoebic-styles/components.css';   // 入口引入一次（含預設 token）
+import { Button, Combo, FormField, TextField } from '@wucarson/amoebic-react';
+
+<TextField label="案件名稱" required value={title} onChange={(e) => setTitle(e.target.value)} />
+<FormField label="案件類型" required>
+  <Combo inField label="案件類型" items={types} value={type} onChange={setType} />
+</FormField>
+<Button variant="primary" onClick={save}>儲存</Button>
+\`\`\``,
+  vue: `\`\`\`vue
+<script setup lang="ts">
+import '@wucarson/amoebic-styles/components.css';   // 入口引入一次（含預設 token）
+import { Button, Combo, FormField, TextField } from '@wucarson/amoebic-vue';
+</script>
+
+<template>
+  <TextField label="案件名稱" required v-model="title" />
+  <FormField label="案件類型" required>
+    <Combo in-field label="案件類型" :items="types" v-model="type" />
+  </FormField>
+  <Button variant="primary" @click="save">儲存</Button>
+</template>
+\`\`\``,
+  angular: `\`\`\`ts
+// styles.css：@import '@wucarson/amoebic-styles';（含預設 token）
+import { Button, Combo, FieldControl, FormField } from '@wucarson/amoebic-angular';
+@Component({ imports: [Button, Combo, FieldControl, FormField, FormsModule], template: \`
+  <div ccFormField label="案件名稱" [required]="true" htmlFor="title">
+    <input ccFieldControl id="title" [(ngModel)]="title">
+  </div>
+  <div ccFormField label="案件類型" [required]="true">
+    <div ccCombo label="案件類型" [items]="types" [(value)]="type"></div>
+  </div>
+  <button ccButton variant="primary" (click)="save()">儲存</button>
+\` })
+\`\`\``,
+};
+const BIND = {
+  react: '表單值：`value`＋`onChange`（受控）或 `defaultValue`＋`name`（非受控）；勾選類用 `checked`。',
+  vue: '表單值一律 `v-model`（勾選類綁 `checked`，其餘綁 `value`）。',
+  angular: '表單值：`[(value)]`／`[(checked)]`，或 `ngModel`、`formControlName`（都實作 ControlValueAccessor）。',
+};
+
+for (const [fw, f] of Object.entries(FW)) {
+  const rows = specs.map((s) => `| ${s.title}（${s.name}） | ${comps(s.name, fw).map((n) => shown(n, fw)).join('、')} | ${s.use || ''} | ${insteadText(s, fw)} |`).join('\n');
+  const md = `# Amoebic UI：給 AI 的使用規則（${f.label}）
+
+這份檔案隨 \`${f.pkg}\` 發佈。在專案裡寫介面前先讀完。
+
+## 規則
+1. **用套件，不要重刻**：下表有的元件一律從 \`${f.pkg}\` 引入。不要自己寫同樣的元件，也不要用其他 UI 函式庫或 Tailwind 重做外觀。
+2. **樣式引入一次**：入口引入 \`@wucarson/amoebic-styles\`（元件樣式＋預設 token）。不要覆寫元件的 class。
+3. **顏色、尺寸用 token**：寫版面或自訂樣式時用 CSS 變數（\`--color-*\`、\`--radius-*\`、\`--space-*\`、\`--text-*\`、\`--shadow-*\`），不要寫死色碼與數值。這些變數在 \`@wucarson/amoebic-tokens\`：另外安裝，入口引入 \`@wucarson/amoebic-tokens/tokens.css\`。
+4. **要改外觀就改 token**：在 \`:root\` 或元件外層改值，元件會一起變。
+   - 狀態：\`--state-hover-bg\`、\`--state-selected-bg\`、\`--state-selected-fg\`、\`--state-checked\`、\`--state-disabled-*\`、\`--state-focus-ring\`
+   - 控制項：\`--control-height-sm|md|lg\`、\`--control-padding-x\`、\`--control-radius\`
+5. **套件沒有的元件**：用上面同一套 token 做，狀態 class 照慣例（\`.on\` 選中、\`.open\` 展開、\`.dis\` 停用、\`.bad\` 錯誤），滑過與聚焦用 \`:hover\`、\`:focus-visible\`。
+6. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 \`label\`／\`aria-label\` 一定要給。
+7. ${BIND[fw]}
+
+## 範例
+${EXAMPLE[fw]}
+
+## 元件（${specs.length} 個）
+| 元件 | 用法 | 使用時機 | 不適合時改用 |
+|---|---|---|---|
+${rows}
+
+## 細節去哪裡查
+| 要查什麼 | 檔案 |
+|---|---|
+| 狀態、鍵盤、可調 token、表單值 | \`node_modules/@wucarson/amoebic-styles/contracts/<元件>.json\` |
+| HTML 結構、參數 | \`node_modules/@wucarson/amoebic-styles/COMPONENTS.md\` |
+| 全部 token | \`node_modules/@wucarson/amoebic-tokens/tokens.css\` |
+| 參數型別 | 套件的 \`.d.ts\` |
+`;
+  fs.writeFileSync(at('packages', fw, 'AI.md'), md);
+}
+console.log(`已產生 packages/styles/contracts（${specs.length} 份）、packages/{react,vue,angular}/AI.md`);
+
+// 4. llms.txt（GitHub Pages 根目錄）：給 AI 讀的網站索引
+const SITE = 'https://wucarson.github.io/case-center-ui-kit';
+const llms = `# Amoebic UI
+
+> 個人用的介面元件庫：35 個元件，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 \`@wucarson/amoebic-*\` 發佈在 GitHub Packages。
+
+用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；顏色、尺寸用 token；要改外觀就改 \`--state-*\`、\`--control-*\`、\`--color-*\`。
+
+## 使用規則
+- [React](${SITE}/packages/react/AI.md)：規則、範例、元件清單
+- [Vue](${SITE}/packages/vue/AI.md)
+- [Angular](${SITE}/packages/angular/AI.md)
+- [AI skill](https://raw.githubusercontent.com/wucarson/case-center-ui-kit/main/skills/amoebic-ui/SKILL.md)：放進專案的 .claude/skills/amoebic-ui/
+- [AGENTS.md 範本](${SITE}/templates/AGENTS.md)：複製到專案根目錄
+
+## 元件規格
+${specs.map((s) => `- [${s.title}（${s.name}）](${SITE}/contracts/${s.name}.json)：${s.use || s.description || ''}`).join('\n')}
+
+## 參考
+- [元件 HTML 結構與參數](${SITE}/packages/styles/COMPONENTS.md)
+- [Token（CSS 變數）](${SITE}/packages/tokens/tokens.css)
+- [元件展示牆](${SITE}/)
+`;
+fs.writeFileSync(at('llms.txt'), llms);
+console.log('已產生 llms.txt');

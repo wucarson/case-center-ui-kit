@@ -6,29 +6,114 @@
   "logic": "core/tabs.ts",
   "description": "同一頁內切換平行內容，可帶數量。",
   "use": "列表的篩選分類，例：全部、待處理、提及。",
-  "instead": [{ "when": "專案、案件詳情頁的主要分區", "use": "detail-tabs" }],
+  "instead": [
+    {
+      "when": "專案、案件詳情頁的主要分區",
+      "use": "detail-tabs"
+    }
+  ],
   "parts": [
-    { "name": "root", "selector": ".tabs", "element": "div", "classes": { "tabs": "頁籤列" }, "attrs": { "role": { "values": ["tablist"], "required": true }, "aria-label": {} } },
+    {
+      "name": "root",
+      "selector": ".tabs",
+      "element": "div",
+      "classes": {
+        "tabs": "頁籤列"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "tablist"
+          ],
+          "required": true
+        },
+        "aria-label": {}
+      }
+    },
     {
       "name": "tab",
       "selector": ".tabs > .tab",
       "element": "span",
-      "classes": { "tab": "頁籤", "on": "選中" },
+      "classes": {
+        "tab": "頁籤",
+        "on": "選中"
+      },
       "attrs": {
-        "role": { "values": ["tab"], "required": true },
-        "aria-selected": { "values": ["true", "false"], "required": true },
-        "tabindex": { "values": ["0", "-1"], "required": true }
+        "role": {
+          "values": [
+            "tab"
+          ],
+          "required": true
+        },
+        "aria-selected": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0",
+            "-1"
+          ],
+          "required": true
+        }
       },
       "sync": [
-        { "class": "on", "attr": "aria-selected", "value": "true" },
-        { "class": "on", "attr": "tabindex", "value": "0" }
+        {
+          "class": "on",
+          "attr": "aria-selected",
+          "value": "true"
+        },
+        {
+          "class": "on",
+          "attr": "tabindex",
+          "value": "0"
+        }
       ]
     },
-    { "name": "count", "selector": ".tab > b", "element": "b", "classes": {} }
+    {
+      "name": "count",
+      "selector": ".tab > b",
+      "element": "b",
+      "classes": {}
+    }
+  ],
+  "states": [
+    {
+      "on": ".tabs > .tab",
+      "name": "selected",
+      "mark": ".on ＋ aria-selected=\"true\"",
+      "description": "選中"
+    }
+  ],
+  "properties": [
+    {
+      "name": "--state-checked",
+      "default": "var(--primary)",
+      "description": "填滿的選中：勾選、單選、開關、日期"
+    },
+    {
+      "name": "--state-checked-fg",
+      "default": "var(--on-primary)",
+      "description": "填滿選中上的文字、圖示"
+    },
+    {
+      "name": "--state-focus-ring",
+      "default": "var(--focus)",
+      "description": "鍵盤焦點框"
+    }
   ],
   "keyboard": [
-    { "keys": "←、→", "action": "選上一個、下一個（循環）" },
-    { "keys": "Home、End", "action": "選第一個、最後一個" }
+    {
+      "keys": "←、→",
+      "action": "選上一個、下一個（循環）"
+    },
+    {
+      "keys": "Home、End",
+      "action": "選第一個、最後一個"
+    }
   ],
   "example": "<div class=\"tabs\" role=\"tablist\" aria-label=\"篩選\"><span class=\"tab on\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\">全部</span><span class=\"tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">待處理<b>12</b></span></div>"
 }

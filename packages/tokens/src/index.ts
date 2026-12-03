@@ -1,5 +1,5 @@
 /**
- * 設計 token —— 主題：案管中心預設・匯出自元件展示牆 2026-11-26
+ * 設計 token —— 主題：案管中心預設・匯出自元件展示牆 2026-12-03
  * 和 tokens.css 同一份值：JS 端（圖表、動畫、行內樣式）讀這裡，樣式表讀 CSS 變數。
  */
 export const tokens = {
@@ -125,7 +125,7 @@ export const tokens = {
     /** 時長（已乘上主題的動態速度） */
     duration: { fast: 200, base: 420, slow: 560 },
     /** cubic-bezier 參數：spring＝有回彈（開關、勾選）；springSoft＝輕回彈（浮層、選中片滑動）；standard＝無回彈 */
-    easing: { spring: [0.34,1.56,0.64,1], springSoft: [0.3,1.3,0.6,1], standard: [0.22,1,0.36,1] },
+    easing: { spring: [0.34,1.4,0.64,1], springSoft: [0.3,1.25,0.6,1], standard: [0.22,1,0.36,1] },
     /** 依序出現：每張間隔（ms）與總長上限 */
     stagger: { step: 55, max: 300 },
     /** 按下縮放 */
@@ -140,6 +140,12 @@ export const tokens = {
     style: "standard",
     tabs: "auto",
   },
+} as const;
+
+/** 元件共用 token（CSS 變數名稱）：行內樣式、自訂元件要和 Amoebic 元件同步時用，例：style={{ background: componentVars.state.selectedBg }} */
+export const componentVars = {
+  state: { hoverBg: 'var(--state-hover-bg)', selectedBg: 'var(--state-selected-bg)', selectedFg: 'var(--state-selected-fg)', checked: 'var(--state-checked)', checkedFg: 'var(--state-checked-fg)', disabledBg: 'var(--state-disabled-bg)', disabledFg: 'var(--state-disabled-fg)', disabledBorder: 'var(--state-disabled-border)', focusRing: 'var(--state-focus-ring)' },
+  control: { heightSm: 'var(--control-height-sm)', heightMd: 'var(--control-height-md)', heightLg: 'var(--control-height-lg)', paddingX: 'var(--control-padding-x)', radius: 'var(--control-radius)' },
 } as const;
 
 export type Tokens = typeof tokens;

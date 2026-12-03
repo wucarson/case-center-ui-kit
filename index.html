@@ -8043,6 +8043,12 @@ ${Object.entries(SPACE).map(([k, v]) => `    ${k}: ${tsStr(v)},`).join('\n')}
   },
 } as const;
 
+/** 元件共用 token（CSS 變數名稱）：行內樣式、自訂元件要和 Amoebic 元件同步時用，例：style={{ background: componentVars.state.selectedBg }} */
+export const componentVars = {
+  state: { ${STATE_TOKENS.map(([n]) => `${camel(n.replace('--state-', ''))}: 'var(${n})'`).join(', ')} },
+  control: { ${CONTROL_TOKENS().map(([n]) => `${camel(n.replace('--control-', ''))}: 'var(${n})'`).join(', ')} },
+} as const;
+
 export type Tokens = typeof tokens;
 export type ThemeMode = 'light' | 'dark';
 export type ColorToken = keyof Tokens['color']['light'];
@@ -8054,7 +8060,7 @@ export const easing = (name: keyof Tokens['motion']['easing']) => \`cubic-bezier
     }
     function pkgTokensCss0() {
       const base = EXPORT.css()[1];
-      const extra = `\n/* 間距、控件高度、動態（React／Vue 主題套件補充） */\n:root {\n${Object.entries(SPACE).map(([k, v]) => `  --space-${k}: ${v};`).join('\n')}\n${Object.entries(CONTROL).map(([k, v]) => `  --control-${k}: ${v};`).join('\n')}\n${Object.entries(DUR(snapshot())).map(([k, v]) => `  --duration-${k}: ${v};`).join('\n')}\n  --press-scale: 0.96;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --duration-fast: 0ms;\n    --duration-base: 0ms;\n    --duration-slow: 0ms;\n  }\n}\n`;
+      const extra = `\n/* 間距、控件高度、動態（React／Vue 主題套件補充） */\n:root {\n${Object.entries(SPACE).map(([k, v]) => `  --space-${k}: ${v};`).join('\n')}\n${Object.entries(DUR(snapshot())).map(([k, v]) => `  --duration-${k}: ${v};`).join('\n')}\n  --press-scale: 0.96;\n}\n\n/* 元件共用 token：狀態與控制項尺寸（元件樣式 components.css 用同樣的名稱） */\n:root {\n${[...STATE_TOKENS, ...CONTROL_TOKENS()].map(([n, v, d]) => `  ${n}: ${v === 'var(--tint)' ? 'color-mix(in srgb, var(--color-primary) 14%, var(--color-surface))' : v === 'var(--r-md)' ? 'var(--radius-control)' : v.replace(/var\(--([\w-]+)\)/g, (m, k) => TOK.color.includes(k) ? `var(--color-${k})` : m)};   /* ${d} */`).join('\n')}\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --duration-fast: 0ms;\n    --duration-base: 0ms;\n    --duration-slow: 0ms;\n  }\n}\n`;
       return base + extra;
     }
     const PKG_MOTION = `import { easing, tokens } from './tokens';
@@ -8413,19 +8419,64 @@ const { colors, setPreference } = useTheme();
       }).filter(Boolean).join(',\n');
     }
     const AI_PSEUDO = [[/\.hv\b/g, ':hover', true], [/\.is-press\b/g, ':active', false], [/\.is-focus\b/g, ':focus-visible', false]];
+    /* ---- 三層 Token：匯出時把元件的狀態色、控制項尺寸換成語意 Token（值照舊，外觀不變）----
+       基礎（色碼）→ 語意（--color-*，tokens.css）→ 元件共用（--state-*、--control-*）。
+       改一個 --state-selected-bg，所有元件的選中一起變；展示牆本身不用改。 */
+    const STATE_TOKENS = [
+      ['--state-hover-bg', 'var(--hover)', '滑過底色'],
+      ['--state-selected-bg', 'var(--tint)', '選中（淡色）底色：清單、頁籤、分頁'],
+      ['--state-selected-fg', 'var(--selected-fg)', '選中（淡色）文字'],
+      ['--state-checked', 'var(--primary)', '填滿的選中：勾選、單選、開關、日期'],
+      ['--state-checked-fg', 'var(--on-primary)', '填滿選中上的文字、圖示'],
+      ['--state-disabled-bg', 'var(--soft)', '停用底色'],
+      ['--state-disabled-fg', 'var(--label)', '停用文字'],
+      ['--state-disabled-border', 'var(--line-subtle)', '停用框線'],
+      ['--state-focus-ring', 'var(--focus)', '鍵盤焦點框'],
+    ];
+    const CONTROL_TOKENS = () => [
+      ['--control-height-sm', CONTROL().sm, '小：一般按鈕 .b2、.btn.sm'],
+      ['--control-height-md', CONTROL().md, '中：欄位、下拉、多選、搜尋、日期、時間'],
+      ['--control-height-lg', CONTROL().lg, '大：主要按鈕 .btn、.b2.lg'],
+      ['--control-padding-x', '12px', '欄位左右內距'],
+      ['--control-radius', 'var(--r-md)', '按鈕與欄位圓角'],
+    ];
+    const TOK_STATE = [
+      [/:hover|\.hv\b/, [[/(background(?:-color)?: )var\(--hover\)/g, '$1var(--state-hover-bg)']]],
+      [/\.on\b|aria-(?:selected|pressed|checked|current)="?(?:true|page)|:checked/, [
+        [/(background(?:-color)?: )var\(--tint\)/g, '$1var(--state-selected-bg)'],
+        [/(?<![-\w])(color: )var\(--selected-fg\)/g, '$1var(--state-selected-fg)'],
+        [/((?:background(?:-color)?|border-color): )var\(--primary\)/g, '$1var(--state-checked)'],
+        [/(?<![-\w])(color: )var\(--on-primary\)/g, '$1var(--state-checked-fg)']]],
+      [/\.dis\b|:disabled|\.is-off\b|aria-disabled/, [
+        [/(?<![-\w])(color: )var\(--label\)/g, '$1var(--state-disabled-fg)'],
+        [/(background(?:-color)?: )var\(--soft\)/g, '$1var(--state-disabled-bg)'],
+        [/(border-color: )var\(--line-subtle\)/g, '$1var(--state-disabled-border)']]],
+      [/:focus|\.is-focus\b|\.focus\b/, [[/var\(--focus\)/g, 'var(--state-focus-ring)']]],
+    ];
+    const TOK_CONTROL = { '.btn': 'lg', '.btn.sm': 'sm', '.b2': 'sm', '.b2.lg': 'lg', '.search': 'md', '.dd-t': 'md', '.ff-i': 'md', '.ms-t': 'md', '.tp-f': 'md', '.dp-f': 'md' };
+    function tok(sel, css) {
+      const s = sel.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '');   // :not(.dis) 這類排除條件不算狀態
+      for (const [re, list] of TOK_STATE) if (re.test(s)) for (const [a, b] of list) css = css.replace(a, b);
+      const size = TOK_CONTROL[sel.trim()];
+      if (size) {
+        css = css.replace(new RegExp(`(^|; )height: ${CONTROL()[size]}`), `$1height: var(--control-height-${size})`).replace(/(^|; )border-radius: var\(--r-md\)/, '$1border-radius: var(--control-radius)');
+        if (size === 'md') css = css.replace(/(^|; )padding: 0px 12px;/, '$1padding: 0px var(--control-padding-x);');
+      }
+      return css;
+    }
     function aiRules(list, ind = '') {
       const out = [];
       for (const r of list) {
         if (r instanceof CSSStyleRule) {
           const sel = aiKeep(r.selectorText); if (!sel) continue;
-          out.push(`${ind}${sel.replace(/\n/g, '\n' + ind)} { ${r.style.cssText} }`);
+          out.push(`${ind}${sel.replace(/\n/g, '\n' + ind)} { ${tok(sel, r.style.cssText)} }`);
           // 示範用的狀態 class 轉成真正的互動樣式：.hv → :hover、.is-press → :active、.is-focus → :focus-visible（停用時不套）
           for (const [re, ps, media] of AI_PSEUDO) {
             if (!sel.match(re) || (ps === ':hover' && /\.dd-t, \.search/.test(sel))) continue;
             // 單獨的狀態 class（例：.is-press）不能變成全站的 :active，只套在可以互動的元件上；
             // 用 :where() 保持低優先權，讓元件自己的設定（例：.tab.is-focus 的 outline-offset）蓋得過
             const live = /^.(is-press|is-focus|hv)$/.test(sel.trim()) ? ':where(.btn, .b2, .seg span, .tab, .dtab, .pg nav span, .mn-i, .chip u, .starb)' + ps + ':not(.dis):not(.is-off)' : sel.replace(re, ps + ':not(.dis):not(.is-off)');
-            out.push(media ? `${ind}@media (hover: hover) and (pointer: fine) { ${live.replace(/\n/g, ' ')} { ${r.style.cssText} } }` : `${ind}${live.replace(/\n/g, '\n' + ind)} { ${r.style.cssText} }`);
+            out.push(media ? `${ind}@media (hover: hover) and (pointer: fine) { ${live.replace(/\n/g, ' ')} { ${tok(live, r.style.cssText)} } }` : `${ind}${live.replace(/\n/g, '\n' + ind)} { ${tok(live, r.style.cssText)} }`);
           }
         }
         else if (r instanceof CSSMediaRule) { const inner = aiRules(r.cssRules, ind + '  '); if (inner.length) out.push(`${ind}@media ${r.conditionText} {\n${inner.join('\n')}\n${ind}}`); }
@@ -8437,12 +8488,29 @@ const { colors, setPreference } = useTheme();
       const sheet = [...document.styleSheets].find((s) => { try { return s.cssRules && !s.href; } catch (e) { return false; } });
       const body = aiRules(sheet ? sheet.cssRules : []).join('\n');
       // 用到的變數全部解析成淺色、深色的實際值，這份檔案自己就能用
-      const names = [...new Set(body.match(/--[\w-]+/g) || [])].sort();
+      const own = [...STATE_TOKENS, ...CONTROL_TOKENS()];
+      const ownNames = new Set(own.map(([n]) => n));
+      const names = [...new Set([...(body.match(/--[\w-]+/g) || []), ...own.flatMap(([, v]) => v.match(/--[\w-]+/g) || [])])].filter((n) => !ownNames.has(n)).sort();
       const prev = root.getAttribute('data-theme'), val = {};
       for (const mode of ['light', 'dark']) { root.setAttribute('data-theme', mode); const cs = getComputedStyle(root); val[mode] = Object.fromEntries(names.map((n) => [n, cs.getPropertyValue(n).trim()])); }
       prev ? root.setAttribute('data-theme', prev) : root.removeAttribute('data-theme');
+      // 由主色、底色推出來的變數保留算式（例：--tint＝主色 14%），換主色時跟著變；算式結果和實際值一致才保留
+      const DERIVED = [['--grad', 'var(--primary)'], ['--grad-v', 'var(--primary)'], ['--tint', 'color-mix(in srgb, var(--primary) 14%, var(--surface))'], ['--card', 'var(--surface)'], ['--field', 'var(--surface)'], ['--tile', 'var(--surface)']];
+      const expr = {}, probe = document.createElement('i'); root.append(probe);
+      for (const [n, e] of DERIVED) {
+        if (!names.includes(n)) continue;
+        probe.style.setProperty('--probe', e);
+        const same = ['light', 'dark'].every((mode) => { root.setAttribute('data-theme', mode); return getComputedStyle(probe).getPropertyValue('--probe').trim() === val[mode][n]; });
+        if (same) expr[n] = e;
+      }
+      probe.remove(); prev ? root.setAttribute('data-theme', prev) : root.removeAttribute('data-theme');
+      for (const n of Object.keys(expr)) { val.light[n] = expr[n]; val.dark[n] = expr[n]; }
       const dark = names.filter((n) => val.dark[n] !== val.light[n]);
-      const decl = (mode, list, ind) => list.filter((n) => val[mode][n] !== '').map((n) => `${ind}${n}: ${val[mode][n]};`).join('\n');
+      // 語意色接上公開 token：有引入 tokens.css 時改 --color-primary 就會連動，沒引入時用後面的值
+      const pub = new Set(TOK.color);
+      const pubName = (n) => pub.has(n.slice(2)) ? `--color-${n.slice(2)}` : RNAME[n.slice(2)] ? `--radius-${RNAME[n.slice(2)]}` : '';
+      const decl = (mode, list, ind) => list.filter((n) => val[mode][n] !== '').map((n) => `${ind}${n}: ${pubName(n) ? `var(${pubName(n)}, ${val[mode][n]})` : val[mode][n]};`).join('\n');
+      const ownDecl = own.map(([n, v, d]) => `  ${n}: ${v};   /* ${d} */`).join('\n');
       return `/* 元件樣式 —— ${stamp()}
    從元件展示牆畫面直接抽出：每個元件的所有狀態（滑過、聚焦、選中、展開、停用、錯誤）與動畫都在這裡，
    變數已解析成實際值。React／Vue 元件只要輸出 COMPONENTS.md 裡的 HTML 結構與 class，外觀就和展示牆一致。
@@ -8450,6 +8518,8 @@ const { colors, setPreference } = useTheme();
 :root {
   font-family: ${fontStack(theme.type.family, 'zh')};
 ${decl('light', names, '  ')}
+  /* 元件共用 token：狀態與控制項尺寸（改這裡，所有元件一起變） */
+${ownDecl}
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {

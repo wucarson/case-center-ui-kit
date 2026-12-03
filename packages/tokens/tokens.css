@@ -1,4 +1,4 @@
-/* 主題：案管中心預設・匯出自元件展示牆 2026-11-26 */
+/* 主題：案管中心預設・匯出自元件展示牆 2026-12-03 */
 :root {
   --radius-xs: 6px;
   --radius-sm: 8px;
@@ -6,8 +6,8 @@
   --radius-tile: 12px;
   --radius-card: 20px;
   --radius-pill: 999px;
-  --ease-spring: cubic-bezier(.34,1.56,.64,1);
-  --ease-spring-soft: cubic-bezier(.3,1.3,.6,1);
+  --ease-spring: cubic-bezier(.34,1.4,.64,1);
+  --ease-spring-soft: cubic-bezier(.3,1.25,.6,1);
   --ease-standard: cubic-bezier(.22, 1, .36, 1);
   --duration-fast: 200ms;
   --duration-base: 420ms;
@@ -175,11 +175,28 @@
   --space-8: 32px;
   --space-10: 40px;
   --space-12: 48px;
-
   --duration-fast: 200ms;
   --duration-base: 420ms;
   --duration-slow: 560ms;
   --press-scale: 0.96;
+}
+
+/* 元件共用 token：狀態與控制項尺寸（元件樣式 components.css 用同樣的名稱） */
+:root {
+  --state-hover-bg: var(--color-hover);   /* 滑過底色 */
+  --state-selected-bg: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));   /* 選中（淡色）底色：清單、頁籤、分頁 */
+  --state-selected-fg: var(--color-selected-fg);   /* 選中（淡色）文字 */
+  --state-checked: var(--color-primary);   /* 填滿的選中：勾選、單選、開關、日期 */
+  --state-checked-fg: var(--color-on-primary);   /* 填滿選中上的文字、圖示 */
+  --state-disabled-bg: var(--color-soft);   /* 停用底色 */
+  --state-disabled-fg: var(--color-label);   /* 停用文字 */
+  --state-disabled-border: var(--color-line-subtle);   /* 停用框線 */
+  --state-focus-ring: var(--color-focus);   /* 鍵盤焦點框 */
+  --control-height-sm: 32px;   /* 小：一般按鈕 .b2、.btn.sm */
+  --control-height-md: 40px;   /* 中：欄位、下拉、多選、搜尋、日期、時間 */
+  --control-height-lg: 48px;   /* 大：主要按鈕 .btn、.b2.lg */
+  --control-padding-x: 12px;   /* 欄位左右內距 */
+  --control-radius: var(--radius-control);   /* 按鈕與欄位圓角 */
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1942,6 +1942,10 @@ body.top-stuck .top-fade { opacity: 1; }
 .lang-m button:hover, .lang-m button:focus-visible { background: var(--hover); outline: none; }
 .lang-m button[aria-selected="true"] { color: var(--selected-fg); font-weight: 600; }
 .lang-m button[aria-selected="true"]::after { content: ""; width: 9px; height: 5px; margin: -3px 2px 0 0; border: solid var(--primary); border-width: 0 0 2px 2px; rotate: -45deg; }
+/* 切換預覽語言：畫面上的標題逐字淡入上浮（只動透明度與位移，不用模糊） */
+.lt { display: inline-block; opacity: 0; translate: 0 .3em; animation: lt-in calc(.42s * var(--dur, 1)) var(--ease-sheet) forwards; animation-delay: calc(min(var(--i), 20) * 30ms * var(--dur, 1)); }
+@keyframes lt-in { to { opacity: 1; translate: 0 0; } }
+.lt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .cz-split > #cz-share { border-radius: var(--r-md); padding: 0 16px; }
 /* 頂部主題列 */
 .cz-cur { padding: 2px 12px 10px; }
@@ -6863,10 +6867,33 @@ void main(){
       if (m.mode) document.documentElement.dataset.theme = m.mode; else delete document.documentElement.dataset.theme;
       if (m.lang && m.lang !== LANG) setLang(m.lang);
     });
+    // 切換語言時的標題進場：拆成單字 span 播完就還原成原本的文字節點（翻譯表靠節點本身對應）
+    const LT_SEL = '.cell > header, .shell h2, .shell h3', ltRunning = new Map();
+    const ltRestore = (el) => { const nodes = ltRunning.get(el); if (!nodes) return; ltRunning.delete(el); clearTimeout(el.__lt); el.replaceChildren(...nodes); };
+    const ltCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('reduce') || !(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur')) > 0);
+    const ltSeen = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+    function ltPlay(el) {
+      const nodes = [...el.childNodes], frag = document.createDocumentFragment(), sr = document.createElement('span');
+      sr.className = 'lt-sr'; sr.textContent = nodes.filter((n) => n.nodeType === 3).map((n) => n.data).join('').trim(); frag.append(sr);
+      let i = 0;
+      for (const n of nodes) {
+        if (n.nodeType !== 3) { frag.append(n); continue; }
+        const w = document.createElement('span'); w.setAttribute('aria-hidden', 'true');
+        for (const ch of n.data) { if (/\s/.test(ch)) { w.append(ch); continue; } const c = document.createElement('span'); c.className = 'lt'; c.style.setProperty('--i', i++); c.textContent = ch; w.append(c); }
+        frag.append(w);
+      }
+      if (!i) return;
+      ltRunning.set(el, nodes); el.replaceChildren(frag);
+      const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur')) || 1;
+      el.__lt = setTimeout(() => ltRestore(el), (Math.min(i, 20) * 30 + 420) * k + 80);
+    }
     function setLang(k) {
+      [...ltRunning.keys()].forEach(ltRestore);
+      const lt = ltCalm() ? [] : [...document.querySelectorAll(LT_SEL)].filter(ltSeen), ltBefore = lt.map((el) => el.textContent);
       LANG = k; try { localStorage.setItem('wall-lang', k); } catch (e) {}
       window.__wallLang = k; dispatchEvent(new CustomEvent('wall-lang'));   // 自帶字串表的元件（天氣）重新產生內容
       for (const el0 of scope()) trNode(el0);
+      lt.forEach((el, j) => { if (el.isConnected && el.textContent !== ltBefore[j]) ltPlay(el); });
       paintLang();
       apply();
     }

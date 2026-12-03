@@ -2883,6 +2883,38 @@ body.reduce #wall > .cell::after { animation: none !important; }
 #cz .cz-cmp:hover { box-shadow: inset 0 0 0 1px var(--ev-line-2); }
 #cz .cz-cmp[aria-pressed="false"] { background: color-mix(in srgb, var(--ink) 3%, transparent); box-shadow: none; }
 #cz .cz-cmp[aria-pressed="false"] .cz-cmpi { outline: 0; }
+/* ==== 外觀面板：Apple 兩層結構 ====
+   功能層（玻璃，固定上下）：標題、主題選單、分頁、底部按鈕；內容捲到底下時邊緣淡出，不畫分隔線。
+   內容層（實心）：分組卡＝實心底、無框；選項不自帶底與框，只有滑過與選中時出現淡底。
+   圓角同心：面板 30 → 分組 18（30－邊距 12）→ 選項 10。 */
+#cz.cz { background: color-mix(in srgb, var(--page) 84%, transparent); }
+#cz { --grp: var(--card); --grp-sep: color-mix(in srgb, var(--ink) 10%, transparent); --opt-hover: color-mix(in srgb, var(--ink) 5%, transparent); --opt-sel: color-mix(in srgb, var(--primary) 14%, transparent); }
+#cz .cz-cur { padding: 0 12px 8px; }
+#cz .cz-tabs { margin: 0 12px 4px; }
+#cz .cz-body { padding: 12px 12px 24px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 20px), transparent); }
+#cz .cz-foot { background: transparent; border-top: 0; padding: 8px 12px 14px; }
+/* 分組卡：實心、無框 */
+#cz .cz-sets > .cz-set { border-radius: 18px; }
+#cz#cz .cz-sets > .cz-set, #cz#cz .cz-sets > .cz-set:hover { background: var(--grp); box-shadow: none; }
+/* 單行設定併成一張卡：列與列之間的細線從左邊內縮（同 iOS 設定） */
+#cz .cz-sets > .cz-set:not(.block) { position: relative; }
+#cz .cz-sets > .cz-set:not(.block) + .cz-set:not(.block)::before { content: ""; position: absolute; top: 0; left: 10px; right: 0; height: 1px; background: var(--grp-sep); }
+#cz .cz-morebar { margin: 0; border-top-color: var(--grp-sep); border-radius: 0 0 10px 10px; }
+/* 選項：無底無框；滑過淡底；選中淡主色底＋粗字 */
+#cz#cz :is(.cz-style, .cz-opt, .cz-tile, .cz-cmp, .cz-mode) { background: transparent; box-shadow: none; border-radius: 10px; translate: none; }
+#cz#cz :is(.cz-style, .cz-opt, .cz-tile, .cz-cmp):hover:not(:disabled) { background: var(--opt-hover); box-shadow: none; translate: none; }
+#cz#cz :is(.cz-style, .cz-opt)[aria-pressed="true"] { background: var(--opt-sel); box-shadow: none; color: var(--ink); font-weight: 600; }
+#cz#cz .cz-cmp[aria-pressed="false"] { background: transparent; }
+/* 深淺色：縮圖＋名稱＋下方圓形勾選（同 iOS「螢幕顯示與亮度」），不包按鈕框 */
+#cz#cz .cz-mode { padding: 0 0 2px; gap: 6px; overflow: visible; }
+#cz#cz .cz-mode:hover { background: transparent; }
+#cz .cz-modei, #cz .cz-mode[aria-pressed="true"] .cz-modei { border-radius: 10px; box-shadow: 0 0 0 1px var(--grp-sep), 0 2px 6px -3px rgb(0 0 0 / .3); }
+#cz .cz-mode::after { content: ""; width: 20px; height: 20px; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+#cz .cz-mode[aria-pressed="true"]::after { background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat; box-shadow: none; }
+#cz#cz .cz-mode[aria-pressed="true"] { background: transparent; color: var(--ink); font-weight: 600; }
+/* 分段切換：平面軌道，選中片保留凸起（同 iOS 分段控制） */
+#cz#cz .cz-seg { background: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: none; border-radius: 10px; }
+#cz .cz-seg > .cz-ind { border-radius: 8px; }
 </style>
 
 <i class="top-fade" aria-hidden="true"></i>

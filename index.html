@@ -125,16 +125,20 @@ body::before {
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 60%); mask-image: linear-gradient(180deg, #000, transparent 60%);
 }
 .shell { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
-.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }   /* 固定列：第一列＝元件｜圖示、篩選框、工具；第二列＝分類（獨佔整行，任何語言都完整顯示） */
+/* 頂部列：浮動膠囊（同內容寬），半透明＋模糊底、柔和陰影；捲動時固定在頂部，分類不固定 */
+.top { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 12px 0 24px; box-sizing: border-box; border: 1px solid var(--card-edge); border-radius: 999px; background: color-mix(in srgb, var(--card) 86%, transparent); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: 0 1px 2px rgb(17 17 26 / .03), 0 6px 16px -8px rgb(17 17 26 / .08); transition: box-shadow calc(.3s * var(--dur)); }
+.top.stuck { box-shadow: 0 1px 2px rgb(17 17 26 / .04), 0 10px 28px -10px rgb(17 17 26 / .18); }
+.top h1 { flex: none; margin: 0; font-size: 17px; line-height: 24px; font-weight: 600; white-space: nowrap; }
+.top-sep { flex: none; width: 1px; height: 22px; background: var(--line); }
 h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height: calc(36px * var(--fs-k) * var(--rk, 1)); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
 .top p { margin: 2px 0 0; color: var(--weak); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(19px * var(--fs-k) * var(--rk, 1)); }
 .top-sentinel { display: block; height: 0; margin-bottom: -20px; }
-.shell > h1 { margin-bottom: -4px; }   /* 標題列開始固定的位置（抵掉 .shell 的間距） */
+   /* 標題列開始固定的位置（抵掉 .shell 的間距） */
 .top-a { display: flex; gap: 8px; }
 /* 標題列（含右側設定按鈕）捲動時固定在頂部；捲動後才浮出毛玻璃底與細分隔線。底色以視窗為準鋪滿整個畫面寬（設定面板開著時也一樣） */
-.top { position: sticky; top: 0; z-index: 25; padding-block: 10px; margin-block: -10px; }
-.top::before { content: ""; position: fixed; z-index: -1; top: 0; left: 0; right: 0; height: var(--top-h, 56px); background: color-mix(in srgb, var(--page) 78%, transparent); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); border-bottom: 1px solid var(--line-subtle); opacity: 0; transition: opacity calc(.2s * var(--dur)) var(--ease); pointer-events: none; }
-.top.stuck::before { opacity: 1; }
+.top { position: sticky; top: 16px; z-index: 25; }
+
+
 .ctl {
   height: 32px; padding: 0 12px; border-radius: var(--r-md); border: 1px solid var(--line);
   background: var(--tile); box-shadow: var(--raise); color: var(--ink); font: inherit; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); font-weight: 500;
@@ -145,8 +149,8 @@ h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height:
 .ctl svg { width: 14px; height: 14px; fill: currentColor; }
 
 /* 分類標籤：膠囊按鈕，選中淡主色（同篩選標籤） */
-.wf { display: contents; }
-.wf-c { order: 3; flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.wf { margin-top: 4px; }
+.wf-c { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .wf-c::-webkit-scrollbar { display: none; }
 .wf-c button { flex: none; }
 /* 篩選框：分類列右側；打字即時篩選卡片 */
@@ -181,6 +185,7 @@ h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height:
 .wq { order: 1; margin-left: auto; }
 .top-a { order: 2; }
 .shell:is(.on-icons, .on-detail) .top-a { margin-left: auto; }
+.shell:is(.on-icons, .on-detail) .top .wq { display: none; }   /* 搜尋只篩元件牆；圖示頁有自己的搜尋，詳細頁按 ⌘K 會回元件牆 */
 .icp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 8px; }
 .icp[hidden] { display: none; }
 .icp > * { min-width: 0; }
@@ -308,10 +313,17 @@ html.icp-modal { overflow: hidden; }
 .icp-used p { margin: 0; color: var(--muted); font-size: calc(12px * var(--fs-k)); }
 @media (max-width: 760px) { .icp-ctl .icp-q { width: 100%; } .icp-p { grid-template-columns: minmax(0, 1fr); top: auto; bottom: 0; translate: -50% 0; width: 100%; max-height: 86vh; border-radius: var(--r-2xl) var(--r-2xl) 0 0; } .icp-p[hidden] { scale: 1; translate: -50% 24px; } .icp-big { width: min(100%, 260px); justify-self: center; } .icp-grid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); } }
 /* 平板：篩選框換到分類下一列、撐滿；手機：篩選框放第一列，分類改單列橫向捲動（右緣淡出提示） */
-/* 手機：第一列＝元件｜圖示（只留圖示）、篩選框、工具；第二列＝分類，左右捲動 */
+/* 手機：頂部列較矮、間距較小；搜尋收成放大鏡，點了蓋住整條頂部列展開；分類單列左右捲動 */
 @media (max-width: 760px) {
-  .top { gap: 10px 8px; }
-  .wq { flex: 1; width: auto; min-width: 0; margin-left: 0; }
+  .top { top: 8px; height: 54px; gap: 8px; padding: 0 8px 0 16px; }
+  .top h1 { font-size: 16px; }
+  .top-sep { display: none; }
+  .top .wq { width: 36px; padding: 0; justify-content: center; cursor: pointer; }
+  .top .wq input { flex: 0 0 0; width: 0; padding: 0; }
+  .top .wq .wq-x { display: none; }
+  .top .wq:is(:focus-within, :has(input:not(:placeholder-shown))) { position: absolute; z-index: 2; inset: 8px; width: auto; padding: 0 6px 0 14px; justify-content: flex-start; background: var(--card); }
+  .top .wq:is(:focus-within, :has(input:not(:placeholder-shown))) input { flex: 1; width: auto; }
+  .top .wq:has(input:not(:placeholder-shown)) .wq-x:not([hidden]) { display: grid; }
   .wq-k { display: none; }
   .wf-c { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding: 2px; margin: -2px; }
   .vsw span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -353,7 +365,7 @@ html.icp-modal { overflow: hidden; }
 .cell.lineup { transform-origin: 50% 50%; }
 .ash-cv { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 60; pointer-events: none; }
 
-.wall { scroll-margin-top: calc(var(--top-h, 0px) + 12px); }   /* 切換分類時捲回這裡（讓出固定的標題列） */
+.wall { scroll-margin-top: calc(var(--top-h, 0px) + 28px); }   /* 切換分類時捲回這裡（讓出固定的標題列） */
 body.hush :is(.spin, .shim, .caret) { animation-play-state: paused; }
 :root { --reveal-ease: cubic-bezier(.22, 1, .36, 1); }
 .wall:not(.ready) > .cell.norise { animation: none; }
@@ -2790,17 +2802,19 @@ body.reduce #wall > .cell::after { animation: none !important; }
 .sh .sh-link { text-decoration-color: var(--sh-line-2); }
 .sh :focus-visible { outline-color: var(--sh-focus); }
 /* 頂部列：形狀固定——元件｜圖示、篩選框、分類是膠囊，元件｜圖示的選項與工具鈕是圓形；不跟外觀設定的圓角／風格改變 */
-.top :is(.vsw, .wq, .wf-c button, .wf-c button small) { border-radius: 999px !important; }
-.top :is(.vsw button, .top-a .ctl, .wf-c button i) { border-radius: 50% !important; }
+:is(.top, .wf) :is(.vsw, .wq, .wf-c button, .wf-c button small) { border-radius: 999px !important; }
+:is(.top, .wf) :is(.vsw button, .top-a .ctl, .wf-c button i) { border-radius: 50% !important; }
 .top .vsw button { width: 32px; padding: 0; justify-content: center; }
+@media (max-width: 760px) { .top .top-a { gap: 4px; } .top :is(.top-a .ctl, .wq) { width: 34px; height: 34px; } .top .vsw { height: 34px; } .top .vsw button { width: 30px; height: 30px; } }   /* 手機：頂部列放得下所有按鈕 */
 </style>
 
 <div class="shell">
-  <h1>元件展示牆</h1>
   <i class="top-sentinel" aria-hidden="true"></i>
   <div class="top">
+    <h1>元件展示牆</h1>
+    <i class="top-sep" aria-hidden="true"></i>
     <div class="vsw" role="tablist" aria-label="檢視"><button type="button" role="tab" data-v="wall" aria-selected="true" aria-label="元件" title="元件"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" role="tab" data-v="icons" aria-selected="false" aria-label="圖示" title="圖示"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="3.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><path d="M7.5 13.5l4 6.5h-8z"/><path d="M14 17h6M17 14v6"/></svg></button></div>
-    <div class="wf" id="wf"><nav class="wf-c" id="wf-c" aria-label="元件分類"></nav><div class="wq" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="wq" type="search" placeholder="篩選元件" aria-label="篩選元件（名稱、英文、程式名稱）" autocomplete="off" spellcheck="false" enterkeyhint="search"><kbd class="wq-k" aria-hidden="true">Ctrl K</kbd><button class="wq-x" id="wq-x" type="button" aria-label="清除篩選" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div></div>
+    <div class="wq" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="wq" type="search" placeholder="篩選元件" aria-label="篩選元件（名稱、英文、程式名稱）" autocomplete="off" spellcheck="false" enterkeyhint="search"><kbd class="wq-k" aria-hidden="true">Ctrl K</kbd><button class="wq-x" id="wq-x" type="button" aria-label="清除篩選" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
     <div class="top-a">
       <div class="lang-w"><button class="ctl lang" id="lang" type="button" title="預覽語言" aria-label="預覽語言" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-m"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.9A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.9A15.7 15.7 0 0 0 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.9c.6-1.2 1.1-2.5 1.4-3.9h3a8 8 0 0 1-4.4 3.9zm1.7-5.9a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg></button><div class="lang-m" id="lang-m" role="listbox" aria-label="預覽語言" hidden><button type="button" role="option" data-v="zh">繁中</button><button type="button" role="option" data-v="en">English</button><button type="button" role="option" data-v="ja">日本語</button><button type="button" role="option" data-v="th">ไทย</button><button type="button" role="option" data-v="de">Deutsch</button></div></div>
       <button class="ctl" id="toggle-theme" type="button"><svg viewBox="0 0 24 24"><path d=""/></svg><span>深色模式</span></button>
@@ -2808,6 +2822,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
       <button class="ctl" id="toggle-play" type="button" hidden><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span>暫停</span></button>
     </div>
   </div>
+  <div class="wf" id="wf"><nav class="wf-c" id="wf-c" aria-label="元件分類"></nav></div>
 
   <p class="wq-none" id="wq-none" role="status" hidden></p>
   <div class="wall" id="wall">
@@ -6928,7 +6943,7 @@ void main(){
         if (!b || Math.hypot(b.left - a.left, b.top - a.top) > 320) entering.push([c, a]);
       });
       // 進場：只有畫面內的卡片（浮線照閱讀順序、飛入由中心往外）
-      const shift = $('#wall').getBoundingClientRect().top - $('.top').offsetHeight - 12;   // 還在捲回途中的距離
+      const shift = $('#wall').getBoundingClientRect().top - $('.top').offsetHeight - 28;   // 還在捲回途中的距離
       playEnter(inViewport(entering, Math.min(0, shift)), false);
     }
     /* 進場（飛入，仿 iOS 解鎖）：卡片從「畫面中心 → 卡片中心」方向再往外推 32% 的位置、放大 1.5 倍收攏，

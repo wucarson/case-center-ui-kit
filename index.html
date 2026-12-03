@@ -2824,6 +2824,41 @@ body.reduce #wall > .cell::after { animation: none !important; }
 .top .top-a .ctl { border-color: transparent !important; background: transparent !important; box-shadow: none !important; filter: none !important; }
 .top .top-a .ctl:is(:hover, [aria-expanded="true"]) { background: var(--hover) !important; }
 @media (max-width: 760px) { .top { width: auto; align-self: stretch; } .top .top-a { gap: 2px; } .top :is(.top-a .ctl, .wq) { width: 34px; height: 34px; } .top .vsw { height: 34px; } .top .vsw button { width: 30px; height: 30px; } }   /* 手機：頂部列放得下所有按鈕 */
+/* ---- 外觀面板：外框對齊 Topbar（同底色、細框、模糊、淡陰影）；分頁＝主題選單下方一排彩色圓形圖示；選中一律淡主色底 ---- */
+#cz.cz { top: 28px; bottom: 24px; border: 1px solid var(--card-edge); border-radius: 30px; background: color-mix(in srgb, var(--card) 86%, transparent); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: 0 1px 2px rgb(17 17 26 / .03), 0 6px 16px -8px rgb(17 17 26 / .08), 0 24px 48px -28px rgb(0 0 0 / .32); }
+#cz .cz-h { min-height: 60px; box-sizing: border-box; padding: 0 12px 0 24px; border-bottom: 0; }
+#cz .cz-h h2 { font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: 0; }
+#cz .cz-ic { border-radius: 50%; }
+#cz .cz-cur { padding: 2px 14px 10px; }
+#cz .cz-cur select { height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background-color: var(--tile); box-shadow: none; }
+#cz .cz-tabs { position: relative; flex: none; flex-direction: row; align-self: stretch; width: auto; height: 44px; margin: 0 14px 6px; padding: 3px; gap: 2px; box-sizing: border-box; border-radius: 999px; background: var(--soft); box-shadow: var(--inset, none); overflow: visible; }
+#cz .cz-tabs button { flex: 1; width: auto; height: 38px; min-height: 0; border-radius: 999px; }
+#cz .cz-tabs > .cz-ind { border-radius: 999px; background: color-mix(in srgb, var(--primary) 16%, transparent); box-shadow: none; }
+#cz .cz-tabs button i { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(160deg, var(--tc), var(--tc2)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); color: #fff; opacity: .55; transition: opacity calc(.2s * var(--dur)), scale calc(.3s * var(--dur)) var(--spring, ease); }
+#cz .cz-tabs button i svg { width: 15px; height: 15px; stroke-width: 2.3; scale: 1; }
+#cz .cz-tabs button:is(:hover, [aria-selected="true"]) i { opacity: 1; }
+#cz .cz-tabs button[aria-selected="true"] i { scale: 1.06; }
+#cz .cz-tabs small { top: 1px; right: calc(50% - 21px); }
+#cz .cz-tabs button::after { left: 50%; top: calc(100% + 8px); translate: -50% -4px; }
+#cz .cz-tabs button:is(:hover, :focus-visible)::after { translate: -50% 0; }
+#cz [data-cat="style"] { --tc: #b26bff; --tc2: #7a3ee0; }
+#cz [data-cat="color"] { --tc: #ff6b9a; --tc2: #e0306b; }
+#cz [data-cat="type"] { --tc: #6e7bff; --tc2: #3f46d8; }
+#cz [data-cat="motion"] { --tc: #ffb340; --tc2: #f07c00; }
+#cz [data-cat="layout"] { --tc: #2fd0c4; --tc2: #0b9a92; }
+#cz .cz-body { padding-top: 6px; }
+/* 分組卡片：改淡，同 Topbar 的細框，不用內陰影 */
+#cz :is(.cz-set, .cz-blk) { background: color-mix(in srgb, var(--ink) 3.5%, transparent); border: 0; box-shadow: inset 0 0 0 1px var(--card-edge); }
+#cz .cz-set:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+#cz .cz-set.sub { background: transparent; box-shadow: none; }
+/* 選項：平面淡底；選中＝淡主色底＋粗字，不加框、不發光 */
+#cz :is(.cz-style, .cz-opt, .cz-tile, .cz-mode) { background: color-mix(in srgb, var(--ink) 5%, transparent); box-shadow: none; }
+#cz :is(.cz-style, .cz-opt, .cz-tile, .cz-mode):hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 8%, transparent); box-shadow: none; translate: none; }
+#cz :is(.cz-style, .cz-opt, .cz-mode)[aria-pressed="true"] { background: color-mix(in srgb, var(--primary) 18%, transparent); color: var(--ink); font-weight: 600; box-shadow: none; }
+#cz .cz-mode[aria-pressed="true"] .cz-modei { box-shadow: none; }
+#cz .cz-seg { background: color-mix(in srgb, var(--ink) 5%, transparent); box-shadow: none; }
+#cz .cz-seg > .cz-ind { background: color-mix(in srgb, var(--primary) 18%, transparent); box-shadow: none; }
+#cz .cz-seg button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
 </style>
 
 <i class="top-fade" aria-hidden="true"></i>
@@ -3281,8 +3316,8 @@ body.reduce #wall > .cell::after { animation: none !important; }
   <div class="cz-cur">
     <select id="cz-theme" aria-label="主題"></select>
   </div>
+  <div class="cz-tabs" id="cz-tabs" role="tablist" aria-label="設定分類"></div>
   <div class="cz-main">
-    <div class="cz-tabs" id="cz-tabs" role="tablist" aria-label="設定分類"></div>
     <div class="cz-body" id="cz-panel" role="tabpanel"></div>
   </div>
   <div class="cz-keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 選擇</span><span><kbd>←</kbd><kbd>→</kbd> 調整</span><span><kbd>Q</kbd><kbd>E</kbd> 分類</span><span><kbd>Esc</kbd> 關閉</span></div>
@@ -6836,7 +6871,7 @@ void main(){
         if (n.parentElement?.closest('#cz, script, style')) return;
         if (!src.has(n) || shown.get(n) !== n.data) src.set(n, n.data);
         const out = LANG === 'zh' ? src.get(n) : tr(src.get(n), n);
-        shown.set(n, out); if (n.data !== out) n.data = out;
+        shown.set(n, out); if (n.data !== out) { n.data = out; trChanged?.add(n.parentElement); }
       } else if (n.nodeType === 1) {
         if (n.closest('#cz')) return;
         for (const at of ['placeholder', 'title', 'aria-label']) {
@@ -6868,6 +6903,7 @@ void main(){
       if (m.lang && m.lang !== LANG) setLang(m.lang);
     });
     // 切換語言時的標題進場：拆成單字 span 播完就還原成原本的文字節點（翻譯表靠節點本身對應）
+    var trChanged = null;   // 切換語言時收集文字有變的元素（標題以外整塊淡入）
     const LT_SEL = '.cell > header, .shell h2, .shell h3', ltRunning = new Map();
     const ltRestore = (el) => { const nodes = ltRunning.get(el); if (!nodes) return; ltRunning.delete(el); clearTimeout(el.__lt); el.replaceChildren(...nodes); };
     const ltCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('reduce') || !(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur')) > 0);
@@ -6892,8 +6928,16 @@ void main(){
       const lt = ltCalm() ? [] : [...document.querySelectorAll(LT_SEL)].filter(ltSeen), ltBefore = lt.map((el) => el.textContent);
       LANG = k; try { localStorage.setItem('wall-lang', k); } catch (e) {}
       window.__wallLang = k; dispatchEvent(new CustomEvent('wall-lang'));   // 自帶字串表的元件（天氣）重新產生內容
+      trChanged = new Set();
       for (const el0 of scope()) trNode(el0);
+      const changed = [...trChanged]; trChanged = null;
       lt.forEach((el, j) => { if (el.isConnected && el.textContent !== ltBefore[j]) ltPlay(el); });
+      // 其他翻譯文字（按鈕、說明）：只淡入畫面上看得到的，整塊 0.15 秒
+      if (!ltCalm()) {
+        const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur')) || 1;
+        const els = changed.filter((e) => e?.isConnected && !lt.some((t) => t.contains(e)) && ltSeen(e));
+        els.filter((e) => !els.some((o) => o !== e && o.contains(e))).forEach((e) => e.animate([{ opacity: 0 }], { duration: 150 * k, easing: 'cubic-bezier(.32, .72, 0, 1)' }));
+      }
       paintLang();
       apply();
     }
@@ -7612,7 +7656,7 @@ void main(){
     };
     function paintTabs() {
       czTabs.replaceChildren(...CZ_CATS.map(([k, n]) => el('button', { type: 'button', role: 'tab', id: 'cz-t-' + k, 'data-cat': k, 'data-tip': n, 'aria-label': n, 'aria-selected': String(k === czCat), 'aria-controls': 'cz-panel', tabindex: k === czCat ? '0' : '-1', onclick: () => setCzCat(k) },
-        Object.assign(el('span', { 'aria-hidden': 'true', style: 'display:contents' }), { innerHTML: `<svg viewBox="0 0 24 24">${CZ_ICON[k]}</svg>` }), el('small', { hidden: true, 'aria-hidden': 'true' }))));
+        Object.assign(el('i', { 'aria-hidden': 'true' }), { innerHTML: `<svg viewBox="0 0 24 24">${CZ_ICON[k]}</svg>` }), el('small', { hidden: true, 'aria-hidden': 'true' }))));
       panel.setAttribute('aria-labelledby', 'cz-t-' + czCat);
       $('[aria-selected="true"]', czTabs)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }

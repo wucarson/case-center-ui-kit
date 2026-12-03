@@ -1244,7 +1244,10 @@ button.wx-site:hover { background: var(--hover); }
 /* 面板開著時元件牆讓位：調設定永遠看得到即時變化 */
 /* 面板開著時：元件牆自己捲動，捲軸在內容區右側（面板左邊），不和面板疊在一起 */
 @media (min-width: 761px) { html:has(> body.cz-open) { overflow: hidden; } body.cz-open { position: fixed; inset: 0 460px 0 0; overflow-y: auto; overscroll-behavior: contain; } }
-@media (min-width: 761px) { body.cz-open .top { top: -28px; } }   /* 面板開著時捲動容器換成 body：固定的標題列抵掉 body 的上內距（28px），貼齊頂端 */
+@media (min-width: 761px) { body.cz-open .top { top: -12px; width: 100%; } body.cz-open .top-fade { right: 484px; } }   /* 外觀面板開著：捲動容器換成 body，頂部列抵掉 body 的上內距（28px）後仍離頂 16px；寬度縮回卡片區，不跑出畫面或被面板蓋住；淡出遮罩讓出面板 */
+/* 頂部列後方的淡出遮罩：捲動後才出現，卡片捲到頂部列附近會模糊淡出，不會從頂部列上方的縫隙露出；用模糊＋半透明頁面底色，任何風格的背景都適用 */
+.top-fade { position: fixed; z-index: 24; top: 0; left: 0; right: 0; height: calc(var(--top-h, 60px) + 44px); pointer-events: none; background: color-mix(in srgb, var(--page) 60%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(#000 calc(16px + var(--top-h, 60px) * .5), transparent); mask-image: linear-gradient(#000 calc(16px + var(--top-h, 60px) * .5), transparent); opacity: 0; transition: opacity calc(.3s * var(--dur)); }
+body.top-stuck .top-fade { opacity: 1; }
 @media (max-width: 760px) { body.cz-open, body.doc-open { padding-bottom: 62vh; } }
 
 /* ==== 元件詳細頁（2026-11-16 第一階段，參考 component.gallery 的元件頁）====
@@ -2815,6 +2818,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
 @media (max-width: 760px) { .top { width: auto; align-self: stretch; } .top .top-a { gap: 2px; } .top :is(.top-a .ctl, .wq) { width: 34px; height: 34px; } .top .vsw { height: 34px; } .top .vsw button { width: 30px; height: 30px; } }   /* 手機：頂部列放得下所有按鈕 */
 </style>
 
+<i class="top-fade" aria-hidden="true"></i>
 <div class="shell">
   <i class="top-sentinel" aria-hidden="true"></i>
   <div class="top">
@@ -4601,7 +4605,7 @@ void main(){
   /* 頂部標題列：開始固定後顯示毛玻璃底；高度寫進 --top-h（分類列捲回時讓出空間） */
   {
     const top = $('.top'), mark = $('.top-sentinel');
-    new IntersectionObserver(([e]) => top.classList.toggle('stuck', !e.isIntersecting)).observe(mark);
+    new IntersectionObserver(([e]) => { top.classList.toggle('stuck', !e.isIntersecting); document.body.classList.toggle('top-stuck', !e.isIntersecting); }).observe(mark);
     new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px')).observe(top);
   }
 

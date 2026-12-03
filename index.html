@@ -2924,6 +2924,11 @@ body.reduce #wall > .cell::after { animation: none !important; }
 #cz#cz .cz-mode { padding: 6px 6px 8px; gap: 6px; }
 #cz .cz-modei, #cz .cz-mode[aria-pressed="true"] .cz-modei { border-radius: 6px; box-shadow: 0 0 0 1px var(--grp-sep); }
 #cz#cz .cz-cmp[aria-pressed="true"], #cz#cz .cz-cmp[aria-pressed="true"]:hover { background: var(--cz-knob); box-shadow: var(--cz-knob-sh); }
+/* 沒勾的元件卡：跟其他沒選的按鈕一樣（平面淡灰、內容正常），不另加刪除線、灰階、虛線 */
+#cz#cz .cz-cmp[aria-pressed="false"] { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); }
+#cz#cz .cz-cmp[aria-pressed="false"]:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+#cz#cz .cz-cmp[aria-pressed="false"] .cz-cmpi { opacity: 1; filter: none; outline: 0; background: var(--cz-well, var(--soft)); }
+#cz#cz .cz-cmp[aria-pressed="false"] > span { text-decoration: none; }
 </style>
 
 <i class="top-fade" aria-hidden="true"></i>

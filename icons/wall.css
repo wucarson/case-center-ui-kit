@@ -132,3 +132,8 @@
 .icp-native .icp-it>svg.iw-glyph{transition:translate calc(.15s * var(--dur)) var(--ease)}
 .icp-native .icp-it:is(:hover,:focus-visible,[aria-expanded=true])>svg.iw-glyph{translate:0 -6px}
 @media(max-width:760px){.icp-native .iw-layout,.icp-native .iw-layout.is-controls-hidden{grid-template-columns:minmax(0,1fr);gap:12px}.icp-native .iw-controls{position:static;max-height:none;grid-column:1;grid-row:2}.icp-native .iw-search-row{grid-column:1;grid-row:1}.icp-native .iw-main{grid-column:1;grid-row:3}.icp-native .iw-layout.is-controls-hidden .iw-main{grid-row:2}.icp-native .icp-grid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}}
+/* 圖示詳情進場：同 ⌘K（蘋果 sheet 曲線，淡入＋縮放 0.97，不回彈） */
+.icp-native dialog.iw-detail[open]{animation:iw-in calc(.28s * var(--dur)) cubic-bezier(.32,.72,0,1)}
+.icp-native dialog.iw-detail[open]::backdrop{animation:iw-fade calc(.2s * var(--dur)) ease-out}
+@keyframes iw-in{from{opacity:0;scale:.97}}
+@keyframes iw-fade{from{opacity:0}}

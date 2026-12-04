@@ -52,12 +52,12 @@
   --color-line: #cbd6e4;
   --color-line-strong: #a7b6cc;
   --color-line-subtle: #e3e9f2;
-  --color-primary: #1f6fff;
+  --color-primary: #1a66f0;
   --color-primary-dark: #0f4fd0;
   --color-on-primary: #ffffff;
   --color-selected-fg: #0b3fae;
-  --color-focus: rgb(31 111 255 / .32);
-  --color-glow: rgb(31 111 255 / .45);
+  --color-focus: rgb(26 102 240 / .32);
+  --color-glow: rgb(26 102 240 / .45);
   --color-success: #12b866;
   --color-ok-bg: #d5f6e3;
   --color-ok-fg: #0b7a43;
@@ -69,7 +69,7 @@
   --color-danger-fg: #c21a33;
   --color-info-bg: #dbe8ff;
   --color-info-fg: #1846c9;
-  --color-c1: #1f6fff;
+  --color-c1: #1a66f0;
   --color-c2: #00a3b8;
   --color-c3: #8b5cf6;
   --color-c4: #f59e0b;

@@ -16,12 +16,12 @@ export const tokens = {
       line: "#cbd6e4",
       lineStrong: "#a7b6cc",
       lineSubtle: "#e3e9f2",
-      primary: "#1f6fff",
+      primary: "#1a66f0",
       primaryDark: "#0f4fd0",
       onPrimary: "#ffffff",
       selectedFg: "#0b3fae",
-      focus: "rgb(31 111 255 / .32)",
-      glow: "rgb(31 111 255 / .45)",
+      focus: "rgb(26 102 240 / .32)",
+      glow: "rgb(26 102 240 / .45)",
       success: "#12b866",
       okBg: "#d5f6e3",
       okFg: "#0b7a43",
@@ -33,7 +33,7 @@ export const tokens = {
       dangerFg: "#c21a33",
       infoBg: "#dbe8ff",
       infoFg: "#1846c9",
-      c1: "#1f6fff",
+      c1: "#1a66f0",
       c2: "#00a3b8",
       c3: "#8b5cf6",
       c4: "#f59e0b",
@@ -133,7 +133,7 @@ export const tokens = {
   },
   chart: {
     /** 分類色：只分辨「是哪一個」，不帶好壞 */
-    series: { light: ["#1f6fff","#00a3b8","#8b5cf6","#f59e0b"], dark: ["#6aa8ff","#38d5e8","#b08cff","#ffb84d"] },
+    series: { light: ["#1a66f0","#00a3b8","#8b5cf6","#f59e0b"], dark: ["#6aa8ff","#38d5e8","#b08cff","#ffb84d"] },
   },
   shape: {
     /** 介面風格：標準；頁籤樣式：auto */

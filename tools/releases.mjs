@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PKGS = ['react', 'vue', 'angular', 'styles', 'tokens', 'core'];
-const SKIP = /^(README|版本對齊|Updated dependencies)/;
+const SKIP = /^(README|版本對齊|跟著 |Updated dependencies)/;   // 「跟著 styles x.y.z」只是框架套件轉述，網站上不重複列
 const file = path.join(root, 'releases.json');
 
 const old = {};

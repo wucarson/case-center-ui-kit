@@ -1,5 +1,11 @@
 # @wucarson/amoebic-angular
 
+## 0.5.1
+
+### Patch Changes
+
+- 跟著 styles 0.5.1：主色對比達 WCAG AA。
+
 ## 0.5.0
 
 ### Minor Changes

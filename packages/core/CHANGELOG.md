@@ -1,5 +1,11 @@
 # @wucarson/amoebic-core
 
+## 0.5.1
+
+### Patch Changes
+
+- 版本對齊（無變更）。
+
 ## 0.5.0
 
 ### Minor Changes

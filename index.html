@@ -14,10 +14,10 @@
   --page: #edf1f7; --surface: #ffffff; --soft: #eef2f8; --hover: #e1e8f2;
   --ink: #111a2b; --muted: #34415a; --weak: #4f5d76; --label: #5b6880;
   --line: #cbd6e4; --line-strong: #a7b6cc; --line-subtle: #e3e9f2;
-  --primary: #1f6fff; --primary-dark: #0f4fd0; --on-primary: #ffffff;
-  --selected-fg: #0b3fae; --focus: rgb(31 111 255 / .32);
-  --g1: #00b4e6; --g2: #1f6fff; --g3: #7c3aed;
-  --ga: #0a6cff; --gb: #2563eb; --gc: #6d3df5;
+  --primary: #1a66f0; --primary-dark: #0f4fd0; --on-primary: #ffffff;
+  --selected-fg: #0b3fae; --focus: rgb(26 102 240 / .32);
+  --g1: #00b4e6; --g2: #1a66f0; --g3: #7c3aed;
+  --ga: #0a6cff; --gb: #2563eb; --gc: #6d3df5; --hc-cap: 76%;   /* 熱度表淺格最深到 76%：深字對比仍 ≥ 4.5 */
   --ok-a: #0f9455; --ok-b: #0b7a43;
   --success: #12b866; --ok-bg: #d5f6e3; --ok-fg: #0b7a43;
   --warn: #f59e0b; --warn-bg: #ffe8b3; --warn-fg: #9a4a00;
@@ -26,8 +26,8 @@
   --q-bg: #e6ebf3; --q-fg: #4a5770;
   --star: #f5a800; --knob: #ffffff; --knob-2: #e6ebf2; --hold: rgb(0 0 0 / .24);
   --cat1: #2f6f9f; --cat2: #1f9a70; --cat3: #d98a1e; --cat4: #8a5fc4;
-  --c1: #1f6fff; --c2: #00a3b8; --c3: #8b5cf6; --c4: #f59e0b;
-  --glow: rgb(31 111 255 / .45); --ok-glow: rgb(11 122 67 / .45); --star-glow: rgb(245 168 0 / .5);
+  --c1: #1a66f0; --c2: #00a3b8; --c3: #8b5cf6; --c4: #f59e0b;
+  --glow: rgb(26 102 240 / .45); --ok-glow: rgb(11 122 67 / .45); --star-glow: rgb(245 168 0 / .5);
   --hi: rgb(255 255 255 / .95); --sheen: rgb(255 255 255 / .75); --card-edge: rgb(255 255 255 / .9);
   --inset: inset 0 1px 2px rgb(16 24 40 / .12), inset 0 0 0 1px rgb(16 24 40 / .04);
   --raise: inset 0 1px 0 var(--hi), 0 1px 2px rgb(16 24 40 / .1), 0 4px 10px -3px rgb(16 24 40 / .14);
@@ -62,7 +62,7 @@
   --primary: #6aa8ff; --primary-dark: #9cc5ff; --on-primary: #071226;
   --selected-fg: #ffffff; --focus: rgb(106 168 255 / .45);
   --g1: #38d5ff; --g2: #5b9bff; --g3: #b08cff;
-  --ga: #5cc4ff; --gb: #6aa8ff; --gc: #a78bfa;
+  --ga: #5cc4ff; --gb: #6aa8ff; --gc: #a78bfa; --hc-cap: 52%;
   --ok-a: #6ef0ad; --ok-b: #34e08a;
   --success: #34e08a; --ok-bg: #103a29; --ok-fg: #5fe9a2;
   --warn: #ffb84d; --warn-bg: #43310c; --warn-fg: #ffc660;
@@ -89,7 +89,7 @@
   --primary: #6aa8ff; --primary-dark: #9cc5ff; --on-primary: #071226;
   --selected-fg: #ffffff; --focus: rgb(106 168 255 / .45);
   --g1: #38d5ff; --g2: #5b9bff; --g3: #b08cff;
-  --ga: #5cc4ff; --gb: #6aa8ff; --gc: #a78bfa;
+  --ga: #5cc4ff; --gb: #6aa8ff; --gc: #a78bfa; --hc-cap: 52%;
   --ok-a: #6ef0ad; --ok-b: #34e08a;
   --success: #34e08a; --ok-bg: #103a29; --ok-fg: #5fe9a2;
   --warn: #ffb84d; --warn-bg: #43310c; --warn-fg: #ffc660;
@@ -742,7 +742,7 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 
 /* 熱度表 */
 .ht { align-self: stretch; display: grid; grid-template-columns: minmax(48px, max-content) repeat(8, minmax(0, 1fr)); gap: 3px; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); }
-.ht > span { color: var(--label); text-align: center; font-variant-numeric: tabular-nums; }
+.ht > span:not(.hc) { color: var(--label); text-align: center; font-variant-numeric: tabular-nums; }
 /* 天氣（c-wx）：外勤排程參考，只回答「能不能出、什麼時候出」——地點、現在＋天氣窗（WebGL 景象，放在溫度右側的空白處，不疊在文字上）、一句外勤建議、今日時段圖表、未來 5 天；細節（體感、降雨、風）滑過才顯示 */
 #c-wx .body { container-type: inline-size; }
 .wx { flex: 1; min-height: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 8px; }
@@ -923,8 +923,10 @@ button.wx-site:hover { background: var(--hover); }
 @container (max-width: 460px) { .wx-lg { display: none; } }
 @media (max-width: 540px) { #c-wx { grid-row: span 3; } }
 .ht > b { font-weight: 500; color: var(--muted); display: flex; align-items: center; white-space: nowrap; padding-right: 4px; }
-.hc { height: 24px; border-radius: var(--r-xs); background: color-mix(in srgb, var(--gb) calc(var(--v) * 1%), var(--soft)); display: flex; align-items: center; justify-content: center; font-weight: 600; font-variant-numeric: tabular-nums; transition: color calc(.35s * var(--dur)) var(--ease), box-shadow calc(.35s * var(--dur)) var(--ease); }   /* 底色由 JS 逐格補間（數字同步），這裡只過渡文字色 */
-.hc.hi { color: var(--on-primary); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); }
+/* 熱度格：數字對比都 ≥ 4.5。淺格（< 72）深字，底色只到 --hc-cap；深格（≥ 72）白字，底色從 --gb 往 --primary-dark 加深。
+   兩段中間跳過「深字、白字都不夠清楚」的中間色 */
+.hc { height: 24px; border-radius: var(--r-xs); color: var(--ink); background: color-mix(in srgb, var(--gb) calc(var(--v) / 72 * var(--hc-cap)), var(--soft)); display: flex; align-items: center; justify-content: center; font-weight: 600; font-variant-numeric: tabular-nums; transition: color calc(.35s * var(--dur)) var(--ease), box-shadow calc(.35s * var(--dur)) var(--ease); }   /* 底色由 JS 逐格補間（數字同步），這裡只過渡文字色 */
+.hc.hi { color: var(--on-primary); background: color-mix(in srgb, var(--primary-dark) calc((var(--v) - 72) / 28 * 100%), var(--gb)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); }
 
 /* 圖例 */
 .lg { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; }
@@ -1944,7 +1946,11 @@ body.top-stuck .top-fade { opacity: 1; }
 .lang-m button[aria-selected="true"]::after { content: ""; width: 9px; height: 5px; margin: -3px 2px 0 0; border: solid var(--primary); border-width: 0 0 2px 2px; rotate: -45deg; }
 /* 版本號＋更新紀錄（資料：releases.json，由 tools/releases.mjs 從各套件 CHANGELOG 產生；讀不到就不顯示） */
 /* 版號：主色底標籤；點了開更新紀錄彈窗（沿用分享彈窗 .sh 的外框、遮罩與動畫） */
-.ver { flex: none; height: 20px; margin-left: -6px; padding: 0 8px; border: 0; border-radius: var(--r-pill); background: var(--primary); color: var(--on-primary); font: inherit; font-size: 11.5px; font-weight: 600; line-height: 20px; font-variant-numeric: tabular-nums; cursor: pointer; transition: background calc(.15s * var(--dur)), scale calc(.2s * var(--dur)) var(--spring); }
+/* 跳到主要內容：平常藏在畫面外，用 Tab 聚焦時才出現在左上角 */
+.skip { position: fixed; z-index: 60; top: 12px; left: 16px; padding: 8px 14px; border-radius: var(--r-md); background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: var(--shadow-pop); translate: 0 calc(-100% - 24px); opacity: 0; }
+.skip:focus-visible { translate: 0 0; opacity: 1; outline: 3px solid var(--focus); outline-offset: 1px; }
+[role="main"]:focus { outline: none; }
+.ver { flex: none; height: 24px; margin-left: -6px; padding: 0 9px; border: 0; border-radius: var(--r-pill); background: var(--primary); color: var(--on-primary); font: inherit; font-size: 12px; font-weight: 600; line-height: 24px; font-variant-numeric: tabular-nums; cursor: pointer; transition: background calc(.15s * var(--dur)), scale calc(.2s * var(--dur)) var(--spring); }
 .ver:hover { background: color-mix(in srgb, var(--primary) 88%, var(--ink)); }
 .ver:active { scale: .96; }
 .ver[hidden] { display: none; }
@@ -2966,6 +2972,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
 </style>
 
 <i class="top-fade" aria-hidden="true"></i>
+<a class="skip" href="#wall">跳到主要內容</a>
 <div class="shell">
   <i class="top-sentinel" aria-hidden="true"></i>
   <div class="top" data-ic="flat">
@@ -2985,7 +2992,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
   <div class="wf" id="wf" data-ic="flat"><nav class="wf-c" id="wf-c" aria-label="元件分類"></nav></div>
 
   <p class="wq-none" id="wq-none" role="status" hidden></p>
-  <div class="wall" id="wall">
+  <div class="wall" id="wall" role="main" aria-label="元件">
     <section class="cell h2" id="c-dd">
       <header>下拉選單<em>combo</em></header>
       <div class="body t">
@@ -3364,8 +3371,8 @@ body.reduce #wall > .cell::after { animation: none !important; }
       </div></div>
     </section>
   </div>
-  <section class="icp" id="icons" aria-labelledby="icp-title" hidden></section>
-  <section class="cdp" id="detail" hidden></section>
+  <section class="icp" id="icons" role="main" aria-labelledby="icp-title" hidden></section>
+  <section class="cdp" id="detail" role="main" hidden></section>
 </div>
 
 
@@ -6443,7 +6450,7 @@ void main(){
       v: 1,
       style: { ui: 'standard', tabs: 'auto', blur: 22 },   // blur＝液態玻璃的背景模糊（px）
       type: { family: 'system', custom: 'Noto Serif TC', scale: 1, levels: { display: { size: 28, weight: 600, lh: 1.3, ls: -1 }, headline: { size: 14, weight: 600, lh: 1.4, ls: 0 }, title: { size: 12, weight: 600, lh: 1.5, ls: 0 }, body: { size: 14, weight: 400, lh: 1.57, ls: 0 }, label: { size: 12, weight: 600, lh: 1.5, ls: 0 }, caption: { size: 12, weight: 400, lh: 1.5, ls: 0 }, numeric: { size: 28, weight: 600, lh: 1.3, ls: 0 } } },
-      color: { primary: '#1f6fff', darkPrimary: '', success: '#12b866', warn: '#f59e0b', danger: '#ef3340', info: '#1846c9', series: ['#1f6fff', '#00a3b8', '#8b5cf6', '#f59e0b'], neutral: 'cool' },
+      color: { primary: '#1a66f0', darkPrimary: '', success: '#12b866', warn: '#f59e0b', danger: '#ef3340', info: '#1846c9', series: ['#1a66f0', '#00a3b8', '#8b5cf6', '#f59e0b'], neutral: 'cool' },
       shape: { card: 20, control: 10, pill: 'full' },
       depth: { shadow: 2, glow: 100, border: 'standard' },
       motion: { speed: 1, bounce: 'standard', autoplay: true, reduce: false, enter: 'line', themeFx: 'dim' },
@@ -7071,6 +7078,12 @@ void main(){
       else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); langOpen(false, true); }
       else if (e.key === 'Tab') langOpen(false); });
     document.addEventListener('pointerdown', (e) => { if (!langMenu.hidden && !e.target.closest('.lang-w')) langOpen(false); });
+    // 跳到主要內容：聚焦目前顯示中的主要區塊（元件牆、圖示頁或詳細頁）；不改網址，避免被當成路由
+    $('.skip').addEventListener('click', (e) => {
+      e.preventDefault();
+      const m = $$('[role="main"]').find((x) => x.getClientRects().length);
+      if (m) { m.tabIndex = -1; m.focus(); }
+    });
     // 版號標籤＋更新紀錄彈窗：讀 releases.json（最近 5 版）；讀不到（例如本機直接開檔）就不顯示。Esc、遮罩、關閉鈕關閉，焦點留在彈窗裡
     (async () => {
       let rel;
@@ -7098,7 +7111,7 @@ void main(){
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       });
     })();
-    const PRIMARY_SWATCHES = [['#1f6fff', '藍'], ['#4f46e5', '靛'], ['#7c3aed', '紫'], ['#0f9d58', '綠'], ['#ea580c', '橘'], ['#e11d48', '紅']];
+    const PRIMARY_SWATCHES = [['#1a66f0', '藍'], ['#4f46e5', '靛'], ['#7c3aed', '紫'], ['#0f9d58', '綠'], ['#ea580c', '橘'], ['#e11d48', '紅']];
     window.__wallStyle = { list: STYLES.map(([k, n]) => [k, n]), get: () => theme.style.ui || 'standard',
       set: (k) => { const st = STYLES.find((x) => x[0] === k); if (!st) return; theme.style.ui = k; theme.shape = clone(st[2].shape); theme.depth = clone(st[2].depth); changed(); if (cz.classList.contains('open')) renderAll(); dispatchEvent(new CustomEvent('wall-style')); } };
     window.__wallPrimary = { list: PRIMARY_SWATCHES, get: () => theme.color.primary,
@@ -8458,7 +8471,7 @@ const { colors, setPreference } = useTheme();
 
     /* ---- AI／框架元件規格包：元件樣式（從畫面直接抽出、變數已解析）＋每個元件的結構與規格 ---- */
     // 頁面外框（展示牆自己的版面、面板、彈窗、詳細頁）不算元件，排除
-    const AI_EXCL = /^(\.cell\b|\.shell|\.top\b|\.top-a|\.ttl|\.wf\b|\.wall|\.cz|\.ck-|\.cmdk|\.sh\b|\.sh-|\.sp\b|\.sp-|\.dt-|\.doc|\.api|\.a11y|body|html|h1|\.ctl|\.body\b|\.sub\b|#|\*|\.ping|\.held|\.live|\.norise|\.ready|\.curtain|\.dd-k|\.ash-cv|\.silk|\.vt-|\.wand|\.lumos|\.nox|\.aurora|\.shades|\.wm-|\.tile|\.lang-|::view-transition)/;   // 後段：展示牆頁面特效（絲綢背景、魔杖／墨鏡／斬擊轉場），不是元件
+    const AI_EXCL = /^(\.cell\b|\.shell|\.top\b|\.top-a|\.ttl|\.wf\b|\.wall|\.cz|\.ck-|\.cmdk|\.sh\b|\.sh-|\.sp\b|\.sp-|\.dt-|\.doc|\.api|\.a11y|body|html|h1|\.ctl|\.body\b|\.sub\b|#|\*|\.ping|\.held|\.live|\.norise|\.ready|\.curtain|\.dd-k|\.ash-cv|\.silk|\.vt-|\.wand|\.lumos|\.nox|\.aurora|\.shades|\.wm-|\.tile|\.lang-|\.skip\b|\.ver\b|\.ver-|\[role="main"\]|::view-transition)/;   // 後段：展示牆頁面特效（絲綢背景、魔杖／墨鏡／斬擊轉場），不是元件
     const DARK_PRE = [':root[data-theme="dark"] ', ":root[data-theme='dark'] ", ':root:not([data-theme="light"]) '];
     function aiKeep(sel) {
       // 只切最外層的逗號：:is(a, b) 裡的逗號不能切，否則括號不成對、整段樣式失效
@@ -9033,6 +9046,9 @@ ${stamp()}
     const TITLE = {};
     $$('#wall > .cell').forEach((c) => {
       const h = $('header', c); TITLE[c.id] = h.firstChild.textContent.trim();
+      // 標題文字包成第 2 層標題：讀屏可用標題鍵在元件之間跳（外觀不變；搬進詳細頁時拿掉，見 cellHeading）
+      const ht = document.createElement('span'); ht.className = 'cell-h'; ht.setAttribute('role', 'heading'); ht.setAttribute('aria-level', '2');
+      h.firstChild.replaceWith(ht); ht.textContent = TITLE[c.id];
       if (!DOC[c.id]) return;
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'cell-doc'; b.setAttribute('aria-label', `${TITLE[c.id]} 詳細頁`); b.title = '詳細頁';
@@ -10151,11 +10167,12 @@ ${aiComponents(id)}`;
     }
     // 首頁（整體）的播放／暫停和詳細頁（這一張）共用同一個狀態：按首頁的「播放」會解除這張的暫停
     document.addEventListener('playchange', () => { if (!paused && dtId && held.has(dtId)) setHold(false); else paintPlay(); });
+    function cellHeading(cell, on) { const t = $('.cell-h', cell); if (!t) return; if (on) { t.setAttribute('role', 'heading'); t.setAttribute('aria-level', '2'); } else { t.removeAttribute('role'); t.removeAttribute('aria-level'); } }
     function putBack() {
       if (dtId && held.has(dtId)) setHold(false);
       if (!slot) return;
       const cell = $('#' + dtId);
-      if (cell) { cell.style.width = cell.style.height = cell.style.minHeight = ''; slot.replaceWith(cell); }
+      if (cell) { cell.style.width = cell.style.height = cell.style.minHeight = ''; slot.replaceWith(cell); cellHeading(cell, true); }
       slot = null;
     }
     /* 預覽尺寸：桌機＝牆上的卡片直接搬進來（可暫停、操作）；平板、手機＝內嵌單一元件預覽頁，寬度 768／375，
@@ -10233,7 +10250,7 @@ ${aiComponents(id)}`;
         const [w, h] = cardSize(cell);
         slot = document.createComment(id); cell.before(slot);
         cell.style.width = w + 'px'; cell.style.height = 'auto'; cell.style.minHeight = h + 'px';   // 高度不限：至少牆上的高度，內容多就長高
-        $('.dt-stage', dt).append(cell);
+        $('.dt-stage', dt).append(cell); cellHeading(cell, false);   // 詳細頁已有 H1，示範卡片的標題不再當標題
       }
       dtId = id; wall.classList.add('ready'); setTab(tab); paintPlay(); setDev(devW);
       shell.classList.add('on-detail'); dt.hidden = false; dtEnter();

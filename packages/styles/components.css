@@ -4,7 +4,7 @@
    深色模式：<html data-theme="dark">，或跟隨系統。 */
 :root {
   font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
-  --c1: var(--color-c1, #1f6fff);
+  --c1: var(--color-c1, #1a66f0);
   --c2: var(--color-c2, #00a3b8);
   --c3: var(--color-c3, #8b5cf6);
   --card: var(--surface);
@@ -15,13 +15,14 @@
   --dur: 1;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --field: var(--surface);
-  --focus: var(--color-focus, rgb(31 111 255 / .32));
+  --focus: var(--color-focus, rgb(26 102 240 / .32));
   --font: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
   --fs-k: 1;
   --gb: #2563eb;
-  --glow: var(--color-glow, rgb(31 111 255 / .45));
+  --glow: var(--color-glow, rgb(26 102 240 / .45));
   --grad: var(--primary);
   --grad-v: var(--primary);
+  --hc-cap: 76%;
   --hi: rgb(255 255 255 / .95);
   --hold: rgb(0 0 0 / .24);
   --hover: var(--color-hover, #e1e8f2);
@@ -47,7 +48,7 @@
   --ok-grad: #0b7a43;
   --on-primary: var(--color-on-primary, #ffffff);
   --page: var(--color-page, #edf1f7);
-  --primary: var(--color-primary, #1f6fff);
+  --primary: var(--color-primary, #1a66f0);
   --primary-dark: var(--color-primary-dark, #0f4fd0);
   --q-bg: #e6ebf3;
   --q-fg: #4a5770;
@@ -111,6 +112,7 @@
     --focus: var(--color-focus, rgb(106 168 255 / .45));
     --gb: #6aa8ff;
     --glow: var(--color-glow, rgb(106 168 255 / .5));
+    --hc-cap: 52%;
     --hi: rgb(255 255 255 / .1);
     --hold: rgb(0 0 0 / .28);
     --hover: var(--color-hover, #2f3c5a);
@@ -163,6 +165,7 @@
   --focus: var(--color-focus, rgb(106 168 255 / .45));
   --gb: #6aa8ff;
   --glow: var(--color-glow, rgb(106 168 255 / .5));
+  --hc-cap: 52%;
   --hi: rgb(255 255 255 / .1);
   --hold: rgb(0 0 0 / .28);
   --hover: var(--color-hover, #2f3c5a);
@@ -706,7 +709,7 @@ svg.ic .icx-alt path { stroke: none; }
 .bar.max i { background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 70%, #fff), var(--primary) 55%, color-mix(in srgb, var(--primary) 85%, #000)); box-shadow: 0 10px 18px -8px var(--glow), inset 0 1px 0 rgb(255 255 255 / .35); }
 .bar.max { color: var(--ink); font-weight: 600; }
 .ht { align-self: stretch; display: grid; grid-template-columns: minmax(48px, max-content) repeat(8, minmax(0px, 1fr)); gap: 3px; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); }
-.ht > span { color: var(--label); text-align: center; font-variant-numeric: tabular-nums; }
+.ht > span:not(.hc) { color: var(--label); text-align: center; font-variant-numeric: tabular-nums; }
 .wx { flex: 1 1 0%; min-height: 0px; display: grid; grid-template-rows: auto auto minmax(0px, 1fr); gap: 8px; }
 .wx-top { position: relative; z-index: 5; display: flex; align-items: center; gap: 8px; min-width: 0px; }
 .wx-upd { flex: 0 0 auto; color: var(--muted); font-size: calc(11px * var(--fs-k) * var(--rk, 1)); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -917,8 +920,8 @@ button.wx-site:hover { background: var(--state-hover-bg); }
 .wx-enter .wx-dt,
 .wx-enter .wx-nowcol { animation-duration: ; animation-timing-function: ; animation-iteration-count: ; animation-direction: ; animation-fill-mode: ; animation-play-state: ; animation-name: ; animation-timeline: ; animation-range-start: ; animation-range-end: ; animation-delay: calc(650ms * var(--dur) * var(--wxe)); }
 .ht > b { font-weight: 500; color: var(--muted); display: flex; align-items: center; white-space: nowrap; padding-right: 4px; }
-.hc { height: 24px; border-radius: var(--r-xs); background: color-mix(in srgb, var(--gb) calc(var(--v) * 1%), var(--soft)); display: flex; align-items: center; justify-content: center; font-weight: 600; font-variant-numeric: tabular-nums; transition: color calc(.35s * var(--dur)) var(--ease), box-shadow calc(.35s * var(--dur)) var(--ease); }
-.hc.hi { color: var(--on-primary); box-shadow: rgba(255, 255, 255, 0.25) 0px 1px 0px inset; }
+.hc { height: 24px; border-radius: var(--r-xs); color: var(--ink); background: color-mix(in srgb, var(--gb) calc(var(--v) / 72 * var(--hc-cap)), var(--soft)); display: flex; align-items: center; justify-content: center; font-weight: 600; font-variant-numeric: tabular-nums; transition: color calc(.35s * var(--dur)) var(--ease), box-shadow calc(.35s * var(--dur)) var(--ease); }
+.hc.hi { color: var(--on-primary); background: color-mix(in srgb, var(--primary-dark) calc((var(--v) - 72) / 28 * 100%), var(--gb)); box-shadow: rgba(255, 255, 255, 0.25) 0px 1px 0px inset; }
 .lg { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; }
 .lg span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; transition: opacity calc(.3s * var(--dur)); }
 .lg span.off { opacity: 0.35; }

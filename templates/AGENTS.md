@@ -10,7 +10,7 @@
 1. 元件一律從 Amoebic 套件引入，清單裡有的不要自己刻，也不要用其他 UI 函式庫或 Tailwind 重做。
 2. 入口各引入一次 `@wucarson/amoebic-tokens/tokens.css` 和 `@wucarson/amoebic-styles`，不要覆寫元件 class。
 3. 顏色、尺寸用 token（`--color-*`、`--radius-*`、`--space-*`、`--text-*`），不寫死色碼。
-4. 要改外觀就改 token（`--state-*`、`--control-*`），不要改元件樣式。
+4. 要改外觀就改 token（`--state-*`、`--control-*`），不要改元件樣式。下載包（`node_modules/@wucarson/amoebic-styles/appearance.json` 寫 `locked: true`）的外觀已鎖定：不要改 token、`data-ui`、套件樣式檔；要換外觀回元件牆調好再下載。
 5. 單選、勾選清單、日期要標籤或錯誤訊息：用表單欄位的群組用法（group）；表格儲存格放徽章等元件：用 DataTable 的自訂儲存格。
 6. 套件沒有的元件，用同一套 token 做，狀態 class 照 `.on`、`.open`、`.dis`、`.bad`。
 7. 查元件：`npx amoebic explain <元件>`（十行內的重點）；細節再查 `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json`。

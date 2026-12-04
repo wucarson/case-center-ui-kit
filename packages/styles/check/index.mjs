@@ -1,10 +1,11 @@
 // npx amoebic check 的主程式：找檔案 → 解析 → 跑規則 → 套例外 → 合併輸出。純 Node，不開瀏覽器、不需建置。
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as P from './parse.mjs';
-import { compounds, distinctive, tokenTables } from './util.mjs';
+import { compounds, cssClasses, distinctive, rootTokens } from './util.mjs';
 import handMade from './rules/hand-made.mjs';
 import hardCoded from './rules/hard-coded.mjs';
 import classOverride from './rules/class-override.mjs';
@@ -12,10 +13,11 @@ import markup from './rules/markup.mjs';
 import a11yName from './rules/a11y-name.mjs';
 import pattern from './rules/pattern.mjs';
 import importsRule from './rules/imports.mjs';
+import appearance from './rules/appearance.mjs';
 
-export const RULES = [handMade, hardCoded, classOverride, markup, a11yName, pattern, importsRule];
+export const RULES = [handMade, hardCoded, classOverride, markup, a11yName, pattern, importsRule, appearance];
 const FILE_RULES = RULES.filter((r) => r.check);
-const ENGINE = 1;   // 解析或規則改了就加一，讓快取失效
+const ENGINE = 2;   // 解析或規則改了就加一，讓快取失效
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'out', 'coverage', '.git', '.angular', '.next', '.nuxt', '.output', '.svelte-kit', '.turbo', '.cache', '.vite', 'vendor']);
 const EXT = /\.(tsx|jsx|ts|mts|js|mjs|vue|html|css|scss|less)$/;
@@ -29,11 +31,54 @@ export function loadIndex() {
   const file = path.join(here, 'index.json');
   const ix = JSON.parse(fs.readFileSync(file, 'utf8'));
   ix.$mtime = fs.statSync(file).mtimeMs;
-  ix.$tables = tokenTables(ix.tokens);
-  ix.$classes = new Set(ix.classes);
   ix.$distinct = distinctive(ix.parts);
   ix.$parts = ix.parts.map((p) => ({ ...p, alts: p.s.split(',').map((s) => compounds(s)) }));
   return (IX = ix);
+}
+
+// ── 外觀：專案實際裝的 tokens.css、components.css、鎖定檔（下載包才有） ──
+const themes = new Map();
+const mtime = (f) => { try { return fs.statSync(f).mtimeMs; } catch { return 0; } };
+function findUp(dir, rel) {
+  for (let d = dir; ; d = path.dirname(d)) {
+    const p = path.join(d, 'node_modules', rel);
+    if (fs.existsSync(p)) return p;
+    if (path.dirname(d) === d) return null;
+  }
+}
+const read = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } };
+const sha = (f) => { try { return crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'); } catch { return null; } };
+
+/** 專案的外觀：{ key, tokens, classes, lock, tampered, ix }；找不到已安裝的套件時用檢查器自己所在的套件 */
+export function loadTheme(dir) {
+  const styles = findUp(dir, '@wucarson/amoebic-styles') || path.dirname(here);
+  const tokensFile = findUp(dir, '@wucarson/amoebic-tokens/tokens.css')
+    || [path.join(styles, '../amoebic-tokens/tokens.css'), path.join(styles, '../tokens/tokens.css')].find((f) => fs.existsSync(f)) || null;
+  const comp = path.join(styles, 'components.css'), lockFile = path.join(styles, 'appearance.json');
+  const id = [tokensFile, comp, lockFile].map((f) => `${f}@${f && mtime(f)}`).join('|');
+  if (themes.has(id)) return themes.get(id);
+  const ix = loadIndex();
+  let lock = null;
+  if (fs.existsSync(lockFile)) {
+    try { lock = JSON.parse(read(lockFile)); } catch { lock = { locked: true, bad: true }; }
+    if (lock?.locked !== true) lock = null;
+  }
+  const attrs = Object.entries(lock?.attributes || {});
+  const extra = attrs.flatMap(([k, v]) => [`:root[${k}="${v}"]`, `html[${k}="${v}"]`, `[${k}="${v}"]`]);
+  const compText = read(comp);
+  // tokens.css 的值為準（順序也照它：同色時先列的 token 優先，例 --color-primary），沒有的再用 components.css 的內建預設值
+  const tokens = rootTokens(read(tokensFile || ''), extra);
+  for (const m of compText.matchAll(/var\(\s*(--[a-z]+-[\w-]+)\s*,\s*([^()]+?|[a-z]+\([^()]*\))\s*\)/g)) if (!(m[1] in tokens)) tokens[m[1]] = m[2].trim();
+  const tampered = [];
+  if (lock) for (const [name, want] of Object.entries(lock.sha256 || {})) {
+    const f = name === 'tokens.css' ? tokensFile : path.join(styles, name);
+    if (!f || sha(f) !== want) tampered.push({ name, file: f || path.join(styles, name) });
+  }
+  const classes = cssClasses(compText);
+  const key = crypto.createHash('sha1').update(id).digest('hex').slice(0, 10);
+  const theme = { key, tokens, classes, lock, tampered, lockFile, ix: Object.assign(Object.create(ix), { $classes: classes }) };
+  themes.set(id, theme);
+  return theme;
 }
 
 // ── 專案（最近的 package.json） ─────────────────────────
@@ -49,11 +94,11 @@ function projectOf(dir) {
       try { const j = JSON.parse(fs.readFileSync(pj, 'utf8')); deps = new Set(Object.keys({ ...j.dependencies, ...j.devDependencies, ...j.peerDependencies })); } catch {}
       const has = (n) => deps?.has(n);
       const fw = has('@wucarson/amoebic-angular') || has('@angular/core') ? 'angular' : has('@wucarson/amoebic-vue') || has('vue') ? 'vue' : 'react';
-      const p = { dir: d, deps, fw, fwDep: ['react', 'vue', 'angular'].some((f) => has('@wucarson/amoebic-' + f)), files: [] };
+      const p = { dir: d, deps, fw, fwDep: ['react', 'vue', 'angular'].some((f) => has('@wucarson/amoebic-' + f)), files: [], theme: loadTheme(d) };
       for (const s of seen) projects.set(s, p);
       return p;
     }
-    if (path.dirname(d) === d) { const p = { dir, deps: null, fw: 'react', fwDep: false, files: [] }; for (const s of seen) projects.set(s, p); return p; }
+    if (path.dirname(d) === d) { const p = { dir, deps: null, fw: 'react', fwDep: false, files: [], theme: loadTheme(dir) }; for (const s of seen) projects.set(s, p); return p; }
   }
 }
 
@@ -122,7 +167,7 @@ export function model(rel, text, fw0) {
     if (st && !st.bound && st.vs >= 0) m.decls.push(...P.styleDecls(st.v, st.vs));
     else if (st && st.x && /^\s*\{/.test(st.x)) m.decls.push(...P.styleObject(st.x, st.vs).map((d) => ({ ...d, obj: d })));
   }
-  for (const r of m.rules) m.decls.push(...r.decls);
+  for (const r of m.rules) for (const d of r.decls) { d.sel = r.sel; m.decls.push(d); }
   // token 變數：用到哪些（第一次的位置）、自己定義了哪些
   m.tokenUses = new Map(); m.tokenDefs = new Set();
   for (const d of m.decls) {
@@ -133,21 +178,20 @@ export function model(rel, text, fw0) {
 }
 
 /** 分析一個檔案：回傳 { raw, facts, ign }（可快取） */
-export function analyze(rel, text, fw) {
-  const ix = loadIndex();
+export function analyze(rel, text, fw, ix = loadTheme(process.cwd()).ix) {
   const m = model(rel, text, fw);
   const raw = [];
   for (const r of FILE_RULES) {
     r.check(m, ix, (f) => raw.push({ rule: r.name, level: r.level, line: m.line(f.at), msg: f.msg, fix: f.fix }));
   }
-  const facts = importsRule.facts(m);
+  const facts = { ...importsRule.facts(m), lits: hardCoded.facts(m), look: appearance.facts(m) };
   const ign = P.ignores(text, m.line);
   return { raw, facts, ign, fw: m.fw };
 }
 
 function angularJson(text) {
   // angular.json 的 styles 陣列也算引入
-  const facts = { styles: [], tokens: [], pkgs: [], uses: [], defs: [] };
+  const facts = { styles: [], tokens: [], pkgs: [], uses: [], defs: [], lits: [], look: null };
   const line = P.lineOf(text);
   for (const s of text.matchAll(/"styles"\s*:\s*\[([^\]]*)\]/g)) {
     for (const x of s[1].matchAll(/"([^"]+)"/g)) {
@@ -213,9 +257,9 @@ export function check({ target = '.', changed = false, fix = false, unused = fal
     const proj = projectOf(path.dirname(f));
     const id = path.relative(home, f);
     let r = cache.files[id];
-    if (!r || r.m !== st.mtimeMs || r.s !== st.size || r.p !== proj.fw) {
+    if (!r || r.m !== st.mtimeMs || r.s !== st.size || r.p !== proj.fw || r.t !== proj.theme.key) {
       const text = fs.readFileSync(f, 'utf8');
-      r = { m: st.mtimeMs, s: st.size, p: proj.fw, ...(path.basename(f) === 'angular.json' ? angularJson(text) : analyze(rel(f), text, proj.fw)) };
+      r = { m: st.mtimeMs, s: st.size, p: proj.fw, t: proj.theme.key, ...(path.basename(f) === 'angular.json' ? angularJson(text) : analyze(rel(f), text, proj.fw, proj.theme.ix)) };
     }
     next.files[id] = r;
     const entry = { abs: f, rel: rel(f), ...r, proj, show: !only || only.has(f) };
@@ -223,13 +267,14 @@ export function check({ target = '.', changed = false, fix = false, unused = fal
     results.push(entry);
   }
 
-  // 專案層：引入
+  // 專案層：引入、寫死的值（要用整個專案的 token）、鎖定的外觀
   const findings = [];
   const add = (file, f) => findings.push({ file, ...f });
   for (const e of results) for (const f of e.raw) add(e, f);
   for (const p of new Set(results.map((e) => e.proj))) {
     const pkgFile = { rel: rel(path.join(p.dir, 'package.json')), ign: [], show: true };
     importsRule.project({ ...p, pkgFile }, (file, line, msg) => add(file, { rule: 'imports', level: 'error', line, msg }));
+    for (const r of [hardCoded, appearance]) r.project({ ...p, pkgFile, rel }, (file, line, msg, fix) => add(file, { rule: r.name, level: r.level, line, msg, fix }));
   }
 
   // 例外註解

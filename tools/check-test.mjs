@@ -5,6 +5,7 @@
 //   4. 速度、輸出大小、explain 長度：印出數字，超過目標就失敗
 // 用法：node tools/check-test.mjs（先跑過 node tools/ai-docs.mjs 產生 check/index.json）
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -63,7 +64,7 @@ for (const fw of FW) {
   const wrong = want.msgs.filter((x) => !res.findings.some((f) => `${rel(f)}:${f.line} ${f.rule}` === x.key && f.msg.includes(x.text)));
   ok(want.msgs.length && !wrong.length, `樣本 ${fw}：建議的元件 ${want.msgs.length - wrong.length}／${want.msgs.length} 正確${wrong.map((x) => `\n    ${x.key} 應建議 ${x.text}：${res.findings.filter((f) => `${rel(f)}:${f.line} ${f.rule}` === x.key).map((f) => f.msg).join('｜') || '沒抓到'}`).join('')}`);
   const rules = new Set([...want].map((x) => x.split(' ')[1]));
-  const lack = RULES.map((r) => r.name).filter((r) => !rules.has(r));
+  const lack = RULES.map((r) => r.name).filter((r) => r !== 'appearance' && !rules.has(r));   // appearance 只在下載包啟用，見 5.
   ok(!lack.length, `樣本 ${fw}：七條規則都有樣本${lack.length ? `（缺 ${lack.join('、')}）` : ''}`);
   const grouped = format(res).length;
   const plain = res.findings.map((f) => `${path.join(dir, rel(f))}:${f.line}: ${f.level} [${f.rule}] ${f.msg}`).join('\n').length;
@@ -107,6 +108,100 @@ for (const n of names) {
 }
 for (const q of ['Switch', 'ccCombo', 'MenuPanel', '開關']) if (execFileSync(process.execPath, [bin, 'explain', q], { encoding: 'utf8' }).startsWith('找不到')) miss.push(q);
 ok(!miss.length && longest <= 10, `explain：${names.length} 個名稱都找得到，最長 ${longest} 行${miss.length ? `（找不到：${miss.join('、')}）` : ''}`);
+
+// 5. 外觀跟著專案：在暫存資料夾組出「已安裝」的套件（不把 node_modules 放進 git）
+const css = fs.readFileSync(path.join(root, 'packages/styles/components.css'), 'utf8');
+const tok = fs.readFileSync(path.join(root, 'packages/tokens/tokens.css'), 'utf8');
+const sha = (s) => createHash('sha256').update(s).digest('hex');
+function project(files, { tokens = tok, lock } = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'amoebic-theme-'));
+  const all = {
+    'package.json': JSON.stringify({ name: 't', dependencies: { '@wucarson/amoebic-react': '*', '@wucarson/amoebic-styles': '*', '@wucarson/amoebic-tokens': '*' } }),
+    'node_modules/@wucarson/amoebic-styles/components.css': css,
+    'node_modules/@wucarson/amoebic-tokens/tokens.css': tokens,
+    'src/main.ts': "import '@wucarson/amoebic-tokens/tokens.css';\nimport '@wucarson/amoebic-styles/components.css';\n",
+    ...(lock ? { 'node_modules/@wucarson/amoebic-styles/appearance.json': JSON.stringify(lock) } : {}),
+    ...files,
+  };
+  for (const [f, text] of Object.entries(all)) { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), text); }
+  return dir;
+}
+const at = (res, file, line) => res.findings.filter((f) => f.file.rel === file && f.line === line).map((f) => f.msg);
+const tmps = [];
+
+// 5a. 紫色主題（沒有鎖定檔）：建議跟著已安裝的 tokens.css
+{
+  const purple = tok.replace('--color-primary: #1a66f0;', '--color-primary: #7c3aed;').replace('--radius-control: 10px;', '--radius-control: 14px;');
+  const dir = project({ 'src/app.css': '.a { color: #7c3aed; }\n.b { border-radius: 14px; }\n.c { color: #1a66f0; }\n' }, { tokens: purple });
+  tmps.push(dir);
+  const res = check({ target: dir, cwd: dir });
+  const [a, b, c] = [1, 2, 3].map((l) => at(res, 'src/app.css', l).join('｜'));
+  ok(a.includes('#7c3aed → var(--color-primary)') && b.includes('14px → var(--radius-control)') && !c.includes('→ var(--color-primary)'),
+    `紫色主題：#7c3aed 建議「${a}」、14px 建議「${b}」、原本的藍色「${c}」`);
+  check({ target: dir, cwd: dir, fix: true });
+  const after = fs.readFileSync(path.join(dir, 'src/app.css'), 'utf8');
+  ok(after.includes('.a { color: var(--color-primary); }') && after.includes('.b { border-radius: var(--radius-control); }'), `紫色主題 --fix：${after.split('\n').slice(0, 2).join(' ')}`);
+}
+
+// 5b. 專案自己在 :root 改主色：其他檔案的同色要建議 var(--color-primary)
+{
+  const dir = project({ 'src/theme.css': ':root { --color-primary: #e11d48; }\n', 'src/app.css': '.a { color: #e11d48; }\n' });
+  tmps.push(dir);
+  const res = check({ target: dir, cwd: dir });
+  const a = at(res, 'src/app.css', 1).join('｜');
+  ok(a.includes('#e11d48 → var(--color-primary)') && res.findings.length === 1, `專案自訂主色：#e11d48 建議「${a}」，共 ${res.findings.length} 項`);
+}
+
+// 5c. 下載包（appearance.json 鎖定）：@expect appearance 的行要抓到，其他不抓
+{
+  const lock = { schemaVersion: 1, locked: true, source: '元件展示牆下載', exportedAt: '2026-12-04', attributes: { 'data-ui': 'flat' }, sha256: { 'components.css': sha(css), 'tokens.css': sha(tok) } };
+  const files = {
+    'index.html': '<!doctype html>\n<html lang="zh-Hant"> <!-- @expect appearance:data-ui="flat" -->\n<body><div id="app"></div></body></html>\n',
+    'public/ok.html': '<!doctype html>\n<html lang="zh-Hant" data-ui="flat"><body></body></html>\n',
+    'src/theme.css': [
+      ':root {',
+      '  --color-primary: #e11d48; /* @expect appearance:--color-primary */',
+      '  --radius-control: var(--radius-sm); /* @expect appearance:--radius-control */',
+      '}',
+      '.danger-zone { --state-checked: var(--color-danger); }',
+      '.tight { --radius-control: 4px; } /* @expect appearance */',
+      '.mine { --color-brand-x: #123456; }',
+      '[data-theme="dark"] { --color-surface: #000; } /* @expect appearance */',
+      '',
+    ].join('\n'),
+    'src/look.ts': [
+      "document.documentElement.style.setProperty('--color-primary', pick); // @expect appearance:setProperty",
+      "el.style.setProperty('--my-width', '1px');",
+      "document.documentElement.setAttribute('data-ui', 'flat');",
+      "document.documentElement.setAttribute('data-ui', mode); // @expect appearance:固定 data-ui=\"flat\"",
+      'document.documentElement.dataset.ui = mode; // @expect appearance',
+      "document.documentElement.setAttribute('data-theme', 'dark');",
+      '',
+    ].join('\n'),
+    'src/Panel.tsx': "import React from 'react';\nexport const P = () => <div data-ui=\"y2k\">x</div>; // @expect appearance\n",
+  };
+  const dir = project(files, { lock });
+  tmps.push(dir);
+  const res = check({ target: dir, cwd: dir });
+  const got = new Set(res.findings.map((f) => `${f.file.rel}:${f.line} ${f.rule}`));
+  const want = expected(dir);
+  const missing = [...want].filter((x) => !got.has(x)), extra = [...got].filter((x) => !want.has(x));
+  const wrong = want.msgs.filter((x) => !res.findings.some((f) => `${f.file.rel}:${f.line} ${f.rule}` === x.key && f.msg.includes(x.text)));
+  ok(!missing.length && !extra.length && !wrong.length, `下載包鎖定：預期 ${want.size} 項，抓到 ${got.size} 項${missing.length ? `\n    漏抓：${missing.join('\n          ')}` : ''}${extra.length ? `\n    誤報：${extra.join('\n          ')}` : ''}${wrong.map((x) => `\n    ${x.key} 應含 ${x.text}`).join('')}`);
+
+  // 改過套件的 tokens.css：sha256 不符
+  const t = path.join(dir, 'node_modules/@wucarson/amoebic-tokens/tokens.css');
+  fs.appendFileSync(t, '\n:root { --color-primary: #e11d48; }\n');
+  const tampered = check({ target: dir, cwd: dir }).findings.filter((f) => f.msg.includes('tokens.css 被改過'));
+  ok(tampered.length === 1, `下載包鎖定：改過 tokens.css → ${tampered.map((f) => `${f.file.rel}:${f.line} ${f.msg}`).join('｜') || '沒抓到'}`);
+  fs.writeFileSync(t, tok);
+
+  // 拿掉鎖定檔：一般 npm 套件照舊可以換主題，上面那些都不報
+  fs.rmSync(path.join(dir, 'node_modules/@wucarson/amoebic-styles/appearance.json'));
+  const free = check({ target: dir, cwd: dir });
+  ok(!free.findings.length, `沒有鎖定檔：${free.findings.length} 個問題${free.findings.length ? '\n    ' + format(free).replace(/\n/g, '\n    ') : ''}`);
+}
+for (const d of tmps) fs.rmSync(d, { recursive: true, force: true });
 
 console.log(bad ? `\n${bad} 項失敗` : '\n全部通過');
 process.exit(bad ? 1 : 0);

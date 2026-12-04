@@ -20,6 +20,7 @@ description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的�
   - 全站：在 `:root` 改。
   - 局部：在元件外層改。
   - 狀態用 `--state-*`，尺寸用 `--control-*`，改一次所有元件一起變。
+  - 下載包（`node_modules/@wucarson/amoebic-styles/appearance.json` 寫 `locked: true`）的外觀已鎖定：不要改 token、`data-ui`、套件樣式檔；要換外觀回元件牆調好再下載。
 - 必填的 `label`／`aria-label` 一定要給。
 - 單選、勾選清單、日期要標籤或錯誤訊息：用表單欄位的群組用法（`group`），不要自己拼標籤。
 - 表格儲存格要放徽章等元件：用 DataTable 的自訂儲存格（React `cells`、Vue `#cell-欄位`、Angular `ccCell`），不要自己做表格。

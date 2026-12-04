@@ -125,3 +125,28 @@ export function shown(ix, spec, fw) {
 
 /** 元素有沒有讀屏名稱 */
 export const named = (el, ...extra) => ['aria-label', 'aria-labelledby', 'ariaLabel', ...extra].some((k) => el.a[k]);
+
+/**
+ * CSS 裡的 token 值：選擇器剛好是 :root 的區塊（第一次出現為準，略過後面 @media 的覆寫），
+ * 再疊上 extra 選擇器的區塊（例：鎖定的 :root[data-ui="flat"]，後面的蓋前面）
+ */
+export function rootTokens(text, extra = []) {
+  const out = {}, over = {};
+  const css = text.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const [, sel, body] of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+    const s = sel.trim().split('\n').pop().trim().replace(/'/g, '"');
+    const base = s === ':root', more = extra.includes(s);
+    if (!base && !more) continue;
+    for (const [, k, v] of body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);?/g)) {
+      if (base && !(k in out)) out[k] = v.trim();
+      if (more) over[k] = v.trim();
+    }
+  }
+  return Object.assign(out, over);
+}
+
+/** components.css 用到的全部 class */
+export function cssClasses(text) {
+  const css = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\([^)]*\)/g, '');
+  return new Set([...css.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)].map((m) => m[1]));
+}

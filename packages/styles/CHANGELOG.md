@@ -1,5 +1,11 @@
 # @wucarson/amoebic-styles
 
+## 0.7.0
+
+### Minor Changes
+
+- `npx amoebic check` 跟著專案實際的外觀：寫死的值改用專案已安裝的 tokens.css（加上專案自己在 `:root` 改的值）比對，下載紫色主色、14px 圓角時建議與 `--fix` 都換對；元件 class 也改讀已安裝的 components.css。新增 `appearance` 規則：下載包附 `appearance.json`（`locked: true`）時，擋下重新定義套件 token、改 `data-ui` 等風格屬性、`<html>` 少了下載時的風格、改過套件樣式檔；一般 npm 安裝不受影響。
+
 ## 0.6.0
 
 ### Minor Changes

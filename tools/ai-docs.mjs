@@ -133,7 +133,7 @@ for (const [fw, f] of Object.entries(FW)) {
 1. **用套件，不要重刻**：下表有的元件一律從 \`${f.pkg}\` 引入。不要自己寫同樣的元件，也不要用其他 UI 函式庫或 Tailwind 重做外觀。
 2. **安裝與引入**：${INSTALL(f.pkg)}。入口各引入一次 \`@wucarson/amoebic-tokens/tokens.css\` 和 \`@wucarson/amoebic-styles\`（見範例）。不要覆寫元件的 class。
 3. **顏色、尺寸用 token**：寫版面或自訂樣式時用 CSS 變數（\`--color-*\`、\`--radius-*\`、\`--space-*\`、\`--text-*\`、\`--shadow-*\`），不要寫死色碼與數值。
-4. **要改外觀就改 token**：在 \`:root\` 或元件外層改值，元件會一起變。
+4. **要改外觀就改 token**：在 \`:root\` 或元件外層改值，元件會一起變。下載包（\`node_modules/@wucarson/amoebic-styles/appearance.json\` 寫 \`locked: true\`）的外觀已鎖定：不要改 token、\`data-ui\`、套件樣式檔；要換外觀回元件牆調好再下載。
    - 狀態：\`--state-hover-bg\`、\`--state-selected-bg\`、\`--state-selected-fg\`、\`--state-checked\`、\`--state-disabled-*\`、\`--state-focus-ring\`
    - 控制項：\`--control-height-sm|md|lg\`、\`--control-padding-x\`、\`--control-radius\`
 5. **套件沒有的元件**：用上面同一套 token 做，狀態 class 照慣例（\`.on\` 選中、\`.open\` 展開、\`.dis\` 停用、\`.bad\` 錯誤），滑過與聚焦用 \`:hover\`、\`:focus-visible\`。
@@ -165,15 +165,7 @@ console.log(`已產生 packages/styles/contracts（${specs.length} 份）、pack
 
 // 4. 專案檢查資料 packages/styles/check/index.json（npx amoebic check 讀這個檔；全部從現有來源產生）
 {
-  // token：tokens.css 裡淺色 :root 的值
-  const tokens = {};
-  for (const [, sel, body] of read('packages', 'tokens', 'tokens.css').matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
-    if (sel.trim().split('\n').pop().trim() !== ':root') continue;
-    for (const [, k, v] of body.matchAll(/(--[\w-]+):\s*([^;]+);/g)) if (!(k in tokens)) tokens[k] = v.trim();
-  }
-  // 套件 class：components.css 用到的全部 class
-  const css = read('packages', 'styles', 'components.css').replace(/\/\*[\s\S]*?\*\//g, '');
-  const classes = [...new Set([...css.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)].map((m) => m[1]).filter((c) => !/^\d/.test(c)))].sort();
+  // 外觀（token、元件 class）不放這裡：檢查時讀專案實際安裝的 tokens.css、components.css
   // Angular：屬性 → 類別、限定標籤
   const ng = {}, ngRequired = {};
   for (const f of fs.readdirSync(at('packages', 'angular', 'src'))) {
@@ -211,12 +203,12 @@ console.log(`已產生 packages/styles/contracts（${specs.length} 份）、pack
     version: pkgVersion,
     packages: { react: '@wucarson/amoebic-react', vue: '@wucarson/amoebic-vue', angular: '@wucarson/amoebic-angular' },
     exports: { react: [...FW.react.names], vue: [...FW.vue.names] },
-    ng, names, parts, classes, tokens, native, label, group,
+    ng, names, parts, native, label, group,
     specs: Object.fromEntries(specs.map((s) => [s.name, { title: s.title, use: s.use || s.description || '', instead: s.instead || [], form: s.form || null, keyboard: s.keyboard || null }])),
   };
   fs.mkdirSync(at('packages', 'styles', 'check'), { recursive: true });
   fs.writeFileSync(at('packages', 'styles', 'check', 'index.json'), JSON.stringify(index) + '\n');
-  console.log(`已產生 packages/styles/check/index.json（${parts.length} 個部件、${classes.length} 個 class、${Object.keys(tokens).length} 個 token）`);
+  console.log(`已產生 packages/styles/check/index.json（${parts.length} 個部件）`);
 }
 
 // 5. llms.txt（GitHub Pages 根目錄）：給 AI 讀的網站索引

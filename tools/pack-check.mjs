@@ -72,6 +72,22 @@ const fixedCss = fs.readFileSync(path.join(app, 'src/bad.css'), 'utf8');
 ok(r.code === 0 && fixedCss.includes('var(--color-primary)') && fixedCss.includes('var(--radius-control)'), `npx amoebic check --fix：換成 token（${fixedCss.trim()}）`);
 r = amoebic('explain Switch');
 ok(r.code === 0 && r.out.includes('Switch') && r.out.trim().split('\n').length <= 10, 'npx amoebic explain Switch：10 行內');
+// 已安裝的 tokens.css 換成紫色：建議要跟著實際的值
+const tokFile = path.join(app, 'node_modules/@wucarson/amoebic-tokens/tokens.css');
+fs.writeFileSync(tokFile, fs.readFileSync(tokFile, 'utf8').replace('--color-primary: #1a66f0;', '--color-primary: #7c3aed;'));
+fs.writeFileSync(path.join(app, 'src/bad.css'), '.card { color: #7c3aed; }\n');
+r = amoebic('check src');
+ok(r.code === 2 && r.out.includes('#7c3aed → var(--color-primary)'), `npx amoebic check：主色改紫色後，建議跟著已安裝的 tokens.css（${r.out.trim().split('\n')[0]}）`);
+// 下載包鎖定：appearance.json 寫 locked，重新定義主色要被擋
+fs.rmSync(path.join(app, 'src/bad.css'));
+fs.writeFileSync(path.join(app, 'src/theme.css'), ':root { --color-primary: #e11d48; }\n');
+const lockFile = path.join(app, 'node_modules/@wucarson/amoebic-styles/appearance.json');
+fs.writeFileSync(lockFile, JSON.stringify({ schemaVersion: 1, locked: true, attributes: {}, sha256: {} }));
+r = amoebic('check src');
+ok(r.code === 2 && r.out.includes('appearance') && r.out.includes('--color-primary'), `npx amoebic check：下載包鎖定時改主色會被擋（${r.out.trim().split('\n')[0]}）`);
+fs.rmSync(lockFile);
+r = amoebic('check src');
+ok(r.code === 0, `npx amoebic check：沒有鎖定檔時照舊可以改主色（${r.out.trim().split('\n').pop()}）`);
 
 console.log(bad ? `\n${bad} 項失敗（暫存資料夾：${tmp}）` : '\n全部通過');
 if (!bad) fs.rmSync(tmp, { recursive: true, force: true });

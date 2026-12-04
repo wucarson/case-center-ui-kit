@@ -1,5 +1,11 @@
 # @wucarson/amoebic-angular
 
+## 0.7.0
+
+### Minor Changes
+
+- 跟著 styles 0.7.0：AI.md 加「下載包的外觀已鎖定，要換外觀回元件牆重新下載」。
+
 ## 0.6.0
 
 ### Minor Changes

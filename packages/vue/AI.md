@@ -6,7 +6,7 @@
 1. **用套件，不要重刻**：下表有的元件一律從 `@wucarson/amoebic-vue` 引入。不要自己寫同樣的元件，也不要用其他 UI 函式庫或 Tailwind 重做外觀。
 2. **安裝與引入**：`npm i @wucarson/amoebic-vue @wucarson/amoebic-styles @wucarson/amoebic-tokens`（三個都要列在 package.json；套件在 GitHub Packages，專案要有 `.npmrc`）。入口各引入一次 `@wucarson/amoebic-tokens/tokens.css` 和 `@wucarson/amoebic-styles`（見範例）。不要覆寫元件的 class。
 3. **顏色、尺寸用 token**：寫版面或自訂樣式時用 CSS 變數（`--color-*`、`--radius-*`、`--space-*`、`--text-*`、`--shadow-*`），不要寫死色碼與數值。
-4. **要改外觀就改 token**：在 `:root` 或元件外層改值，元件會一起變。
+4. **要改外觀就改 token**：在 `:root` 或元件外層改值，元件會一起變。下載包（`node_modules/@wucarson/amoebic-styles/appearance.json` 寫 `locked: true`）的外觀已鎖定：不要改 token、`data-ui`、套件樣式檔；要換外觀回元件牆調好再下載。
    - 狀態：`--state-hover-bg`、`--state-selected-bg`、`--state-selected-fg`、`--state-checked`、`--state-disabled-*`、`--state-focus-ring`
    - 控制項：`--control-height-sm|md|lg`、`--control-padding-x`、`--control-radius`
 5. **套件沒有的元件**：用上面同一套 token 做，狀態 class 照慣例（`.on` 選中、`.open` 展開、`.dis` 停用、`.bad` 錯誤），滑過與聚焦用 `:hover`、`:focus-visible`。

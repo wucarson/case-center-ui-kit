@@ -1,6 +1,6 @@
 // 從各套件的 CHANGELOG.md 合併出 releases.json（展示牆頂部的版本號與更新紀錄讀這個檔）。
-// 每版只取各條目的第一行，依「；」拆成重點；不同套件寫法相同的合併成一條；
-// 三個框架同一主題寫法不同（各自的語法）時，只留「：」前的主題。
+// 摘要由 release-summaries.json 維護；完整工程細節保留各套件該版 CHANGELOG 原文。
+// items 保留既有合併格式，供舊版展示頁讀取。
 // 日期：已寫過的保留；新版本用 git 裡版本號第一次出現的日期，查不到用今天。
 // 用法：node tools/releases.mjs（export.mjs、build:packages 會自動執行）
 import { execSync } from 'node:child_process';
@@ -12,6 +12,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PKGS = ['react', 'vue', 'angular', 'styles', 'tokens', 'core'];
 const SKIP = /^(README|版本對齊|跟著 |Updated dependencies)/;   // 「跟著 styles x.y.z」只是框架套件轉述，網站上不重複列
 const file = path.join(root, 'releases.json');
+const summaries = JSON.parse(fs.readFileSync(path.join(root, 'release-summaries.json'), 'utf8'));
+const details = new Map();
 
 const old = {};
 try { for (const r of JSON.parse(fs.readFileSync(file, 'utf8'))) old[r.version] = r.date; } catch {}
@@ -28,6 +30,12 @@ const byVer = new Map();
 for (const pkg of PKGS) {
   const md = fs.readFileSync(path.join(root, 'packages', pkg, 'CHANGELOG.md'), 'utf8').replace(/\r/g, '');
   for (const [, ver, body] of md.matchAll(/^## (\d+\.\d+\.\d+)\n([\s\S]*?)(?=^## |(?![\s\S]))/gm)) {
+    const notes = body.trim();
+    const entries = details.get(ver) || [];
+    const same = entries.find((entry) => entry.notes === notes);
+    if (same) same.packages.push('@wucarson/amoebic-' + pkg);
+    else if (notes) entries.push({ packages: ['@wucarson/amoebic-' + pkg], notes });
+    details.set(ver, entries);
     const topics = byVer.get(ver) || new Map();
     byVer.set(ver, topics);
     for (const [, line] of body.matchAll(/^- (.+)$/gm)) {
@@ -56,6 +64,10 @@ const releases = [...byVer]
   .map(([version, topics]) => ({
     version,
     date: old[version] || gitDate(version) || today(),
+    title: summaries[version]?.title || '元件與工具更新',
+    summary: summaries[version]?.summary || '查看本版元件、樣式與工具的調整。',
+    highlights: summaries[version]?.highlights || [],
+    details: details.get(version) || [],
     items: [...topics].map(([topic, t]) => (t.bodies.size > 1 ? topic : t.text)),
   }))
   .filter((r) => r.items.length);

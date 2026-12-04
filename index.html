@@ -1945,26 +1945,51 @@ body.top-stuck .top-fade { opacity: 1; }
 .lang-m button[aria-selected="true"] { color: var(--selected-fg); font-weight: 600; }
 .lang-m button[aria-selected="true"]::after { content: ""; width: 9px; height: 5px; margin: -3px 2px 0 0; border: solid var(--primary); border-width: 0 0 2px 2px; rotate: -45deg; }
 /* 版本號＋更新紀錄（資料：releases.json，由 tools/releases.mjs 從各套件 CHANGELOG 產生；讀不到就不顯示） */
-/* 版號：主色底標籤；點了開更新紀錄彈窗（沿用分享彈窗 .sh 的外框、遮罩與動畫） */
+/* 版號入口與更新紀錄：摘要優先，完整工程細節可展開（沿用分享彈窗外框與動畫） */
 /* 跳到主要內容：平常藏在畫面外，用 Tab 聚焦時才出現在左上角 */
 .skip { position: fixed; z-index: 60; top: 12px; left: 16px; padding: 8px 14px; border-radius: var(--r-md); background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: var(--shadow-pop); translate: 0 calc(-100% - 24px); opacity: 0; }
 .skip:focus-visible { translate: 0 0; opacity: 1; outline: 3px solid var(--focus); outline-offset: 1px; }
 [role="main"]:focus { outline: none; }
-.ver { flex: none; height: 24px; margin-left: -6px; padding: 0 9px; border: 0; border-radius: var(--r-pill); background: var(--primary); color: var(--on-primary); font: inherit; font-size: 12px; font-weight: 600; line-height: 24px; font-variant-numeric: tabular-nums; cursor: pointer; transition: background calc(.15s * var(--dur)), scale calc(.2s * var(--dur)) var(--spring); }
-.ver:hover { background: color-mix(in srgb, var(--primary) 88%, var(--ink)); }
+.ver { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; margin-left: -6px; padding: 0 9px; border: 1px solid var(--line-subtle); border-radius: var(--r-pill); background: var(--soft); color: var(--muted); font: inherit; font-size: 12px; font-weight: 500; line-height: 24px; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; transition: background calc(.15s * var(--dur)), scale calc(.2s * var(--dur)) var(--spring); }
+.ver:hover { background: var(--hover); color: var(--ink); }
+.ver:focus-visible, .ver-d summary:focus-visible, .ver-a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .ver:active { scale: .96; }
 .ver[hidden] { display: none; }
-@media (max-width: 760px) { .ver { display: none; } }   /* 手機頂部列放不下 */
-.sh.ver-d { width: min(520px, calc(100vw - 32px)); max-height: min(640px, calc(100dvh - 32px)); gap: 12px; }
-.ver-l { min-height: 0; overflow: auto; margin: 0 -18px; padding: 0 18px; }
-.ver-l section + section { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-subtle); }
-.ver-h { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--weak); font-variant-numeric: tabular-nums; }
-.ver-h b { height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: var(--soft); color: var(--ink); font-size: 11.5px; font-weight: 600; line-height: 20px; }
-.ver-l section:first-child .ver-h b { background: var(--primary); color: var(--on-primary); }
-.ver-l ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.65; }
-.ver-l li + li { margin-top: 3px; }
-.ver-l code { padding: 0 4px; border-radius: var(--r-xs); background: var(--soft); font: 500 .92em 'JetBrains Mono', ui-monospace, monospace; white-space: nowrap; }
-.ver-a { align-self: flex-start; color: var(--primary); font-size: 12px; text-decoration: none; }
+.ver-label { display: inline-flex; align-items: center; gap: 6px; }
+.ver-label::before { content: '·'; color: var(--label); }
+@media (max-width: 760px) {
+  .ver-label { display: none; }
+  .top:has(> .ver:not([hidden])) h1 { align-self: flex-start; margin-top: 1px; }
+  .ver { position: absolute; top: 27px; left: 16px; margin: 0; min-height: 24px; padding: 0 7px; font-size: 11px; line-height: 20px; }
+}
+.sh.ver-d { width: min(560px, calc(100vw - 32px)); max-height: min(720px, calc(100dvh - 32px)); gap: 16px; }
+.ver-d .sh-h > div:first-child { display: block; }
+.ver-d .sh-h b { font-size: 20px; line-height: 28px; letter-spacing: 0; }
+.ver-d .sh-h small { display: block; margin-top: 4px; }
+.ver-d .sh-h small::before { display: none; }
+.ver-l { min-height: 0; overflow: auto; overscroll-behavior: contain; margin: 0 -18px; padding: 0 18px; scrollbar-gutter: stable; }
+.ver-release + .ver-release { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-subtle); }
+.ver-release > summary { position: relative; padding-right: 28px; list-style: none; cursor: pointer; border-radius: var(--r-xs); }
+.ver-release > summary::-webkit-details-marker, .ver-engineering > summary::-webkit-details-marker { display: none; }
+.ver-chevron { position: absolute; right: 2px; top: 3px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; color: var(--weak); }
+.ver-release[open] > summary .ver-chevron { rotate: 180deg; }
+.ver-h { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--weak); font-variant-numeric: tabular-nums; }
+.ver-version { color: var(--ink); font-size: 13px; font-weight: 600; }
+.ver-latest { padding: 1px 7px; border-radius: var(--r-pill); background: var(--tint); color: var(--primary-dark); font-size: 11px; font-weight: 600; }
+.ver-title { display: block; margin-top: 6px; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink); }
+.ver-summary { margin: 10px 0 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
+.ver-l ul { margin: 10px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.65; color: var(--ink); }
+.ver-l li + li { margin-top: 6px; }
+.ver-l code { padding: 1px 4px; border-radius: var(--r-xs); background: var(--soft); font: 500 .92em 'JetBrains Mono', ui-monospace, monospace; overflow-wrap: anywhere; }
+.ver-engineering { margin-top: 14px; }
+.ver-engineering > summary { display: flex; align-items: center; gap: 7px; width: fit-content; min-height: 32px; list-style: none; cursor: pointer; color: var(--primary-dark); font-size: 13px; font-weight: 600; border-radius: var(--r-xs); }
+.ver-engineering > summary::after { content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; margin: -3px 3px 0; }
+.ver-engineering[open] > summary::after { rotate: 225deg; margin-top: 3px; }
+.ver-notes { margin-top: 8px; padding: 14px; border: 1px solid var(--line-subtle); border-radius: var(--r-md); background: var(--soft); }
+.ver-notes section + section { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.ver-notes h3 { margin: 0 0 8px; font-size: 12px; line-height: 1.6; font-weight: 600; color: var(--weak); overflow-wrap: anywhere; }
+.ver-note-body { margin: 0; font: inherit; font-size: 13px; line-height: 1.75; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ver-a { align-self: flex-start; color: var(--primary-dark); font-size: 13px; text-decoration: none; }
 .ver-a:hover { text-decoration: underline; }
 /* 切換預覽語言：畫面上的標題逐字淡入上浮（只動透明度與位移，不用模糊） */
 .lt { display: inline-block; opacity: 0; translate: 0 .3em; animation: lt-in calc(.42s * var(--dur, 1)) var(--ease-sheet) forwards; animation-delay: calc(min(var(--i), 20) * 30ms * var(--dur, 1)); }
@@ -3401,7 +3426,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
   </div>
 </div>
 <div class="ck-bd" id="ver-bd" hidden></div>
-<div class="sh ver-d" id="ver-d" role="dialog" aria-modal="true" aria-labelledby="ver-t" hidden>
+<div class="sh ver-d" id="ver-d" role="dialog" aria-modal="true" aria-labelledby="ver-t" aria-describedby="ver-sub" hidden>
   <div class="sh-h">
     <div><b id="ver-t">更新紀錄</b><small id="ver-sub"></small></div>
     <button class="sh-x" type="button" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -7084,29 +7109,39 @@ void main(){
       const m = $$('[role="main"]').find((x) => x.getClientRects().length);
       if (m) { m.tabIndex = -1; m.focus(); }
     });
-    // 版號標籤＋更新紀錄彈窗：讀 releases.json（最近 5 版）；讀不到（例如本機直接開檔）就不顯示。Esc、遮罩、關閉鈕關閉，焦點留在彈窗裡
+    // 版號入口＋更新紀錄：最新版本展開，舊版收合；各套件 CHANGELOG 原文保留在工程細節。
     (async () => {
       let rel;
       try { const r = await fetch('releases.json', { cache: 'no-cache' }); if (!r.ok) return; rel = await r.json(); } catch { return; }
       if (!Array.isArray(rel) || !rel.length) return;
       const btn = $('#ver'), dlg = $('#ver-d'), bd = $('#ver-bd');
       const t = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
-      const md = (s) => t(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/[、（]/g, (c) => (c === '、' ? '、<wbr>' : '<wbr>（'));   // 程式碼不斷行，改在頓號後、括號前換行
-      btn.textContent = 'v' + rel[0].version;
-      btn.setAttribute('aria-label', '版本 ' + rel[0].version + '：更新紀錄');
-      $('#ver-sub').textContent = '最近 ' + Math.min(5, rel.length) + ' 版';
-      $('#ver-l').innerHTML = rel.slice(0, 5).map((r) => `<section><div class="ver-h"><b>v${t(r.version)}</b><time datetime="${t(r.date)}">${t(r.date)}</time></div><ul>${r.items.map((i) => `<li>${md(i)}</li>`).join('')}</ul></section>`).join('');
+      const md = (s) => t(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+      btn.innerHTML = `<span>v${t(rel[0].version)}</span><span class="ver-label">更新紀錄</span>`;
+      btn.setAttribute('aria-label', '元件庫版本 ' + rel[0].version + '：更新紀錄');
+      btn.setAttribute('aria-controls', 'ver-d');
+      btn.setAttribute('aria-expanded', 'false');
+      $('#ver-sub').textContent = '元件庫版本 · 最近 ' + Math.min(5, rel.length) + ' 版';
+      $('#ver-l').innerHTML = rel.slice(0, 5).map((r, i) => {
+        const notes = r.details?.length ? r.details : [{ packages: ['工程更新紀錄'], notes: (r.items || []).join('\n\n') }];
+        return `<details class="ver-release"${i === 0 ? ' open' : ''}>
+          <summary><span class="ver-h"><span class="ver-version">v${t(r.version)}</span>${i === 0 ? '<span class="ver-latest">最新</span>' : ''}<time datetime="${t(r.date)}">${t(r.date)}</time></span><span class="ver-title">${t(r.title || '元件與工具更新')}</span><svg class="ver-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="ver-summary">${md(r.summary || '查看本版元件、樣式與工具的調整。')}</p>
+          ${r.highlights?.length ? `<ul>${r.highlights.map((h) => `<li>${md(h)}</li>`).join('')}</ul>` : ''}
+          <details class="ver-engineering"><summary>完整工程細節<span class="lt-sr">，v${t(r.version)}</span></summary><div class="ver-notes">${notes.map((n) => `<section><h3>${n.packages.map(t).join(' · ')}</h3><pre class="ver-note-body">${md(n.notes)}</pre></section>`).join('')}</div></details>
+        </details>`;
+      }).join('');
       btn.hidden = false;
       const dur = () => 200 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur')) || 1);
-      const open = () => { if (!dlg.hidden) return; dlg.hidden = bd.hidden = false; void dlg.offsetWidth; dlg.classList.add('open'); bd.classList.add('open'); $('.sh-x', dlg).focus(); };
-      const close = () => { if (dlg.hidden) return; dlg.classList.remove('open'); bd.classList.remove('open'); setTimeout(() => { dlg.hidden = bd.hidden = true; }, dur()); btn.focus({ preventScroll: true }); };
+      const open = () => { if (!dlg.hidden) return; dlg.hidden = bd.hidden = false; btn.setAttribute('aria-expanded', 'true'); void dlg.offsetWidth; dlg.classList.add('open'); bd.classList.add('open'); $('.sh-x', dlg).focus(); };
+      const close = () => { if (dlg.hidden) return; dlg.classList.remove('open'); bd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); setTimeout(() => { dlg.hidden = bd.hidden = true; }, dur()); btn.focus({ preventScroll: true }); };
       btn.addEventListener('click', open);
       $('.sh-x', dlg).addEventListener('click', close);
       bd.addEventListener('click', close);
       dlg.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
         if (e.key !== 'Tab') return;
-        const f = $$('button, a[href]', dlg), first = f[0], last = f[f.length - 1];
+        const f = $$('button, a[href], summary', dlg).filter((el) => el.checkVisibility()), first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       });

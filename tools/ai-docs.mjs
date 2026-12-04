@@ -186,3 +186,6 @@ ${specs.map((s) => `- [${s.title}（${s.name}）](${SITE}/contracts/${s.name}.js
 `;
 fs.writeFileSync(at('llms.txt'), llms);
 console.log('已產生 llms.txt');
+
+// 5. releases.json（展示牆頂部的版本號與更新紀錄）
+await import('./releases.mjs');

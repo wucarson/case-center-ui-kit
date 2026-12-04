@@ -1,0 +1,38 @@
+[
+  {
+    "version": "0.5.0",
+    "date": "2026-12-04",
+    "items": [
+      "表單欄位加群組用法（group）",
+      "資料表格加自訂儲存格",
+      "規格檔：form-field 加群組標籤（group-label），data-table 說明自訂儲存格；COMPONENTS.md 加兩個變體"
+    ]
+  },
+  {
+    "version": "0.4.0",
+    "date": "2026-12-03",
+    "items": [
+      "附 `AI.md`（給 AI 的使用規則與元件清單）",
+      "元件樣式接上公開 token（`--color-*`、`--radius-*`、`--state-*`、`--control-*`），改 token 外觀跟著變（預設外觀不變）",
+      "附規格檔 `contracts/*.json`（新增 `states`、`properties`）與 `COMPONENTS.md`",
+      "元件共用 token：狀態 `--state-*`、控制項 `--control-*`（CSS 與 `componentVars`）"
+    ]
+  },
+  {
+    "version": "0.3.0",
+    "date": "2026-12-03",
+    "items": [
+      "套件由 `@wucarson/facet-*` 改名為 `@wucarson/amoebic-*`，用法不變"
+    ]
+  },
+  {
+    "version": "0.2.0",
+    "date": "2026-11-26",
+    "items": [
+      "React 表單整合：11 個會產生值的元件支援受控與非受控兩種用法，可直接接原生 `<form>` 與 React Hook Form（`Controller`）",
+      "停用樣式：下拉、多選、日期、時間、標籤搜尋、分段切換、期間選擇停用時顯示同表單欄位的停用樣式（淡灰底、淡邊框、無陰影、文字改次要色），根元素加 `.dis`",
+      "Vue 表單整合：11 個會產生值的元件支援標準 `v-model`（`modelValue`）；原本的 `v-model:value`、`v-model:checked` 照常可用",
+      "Angular 表單整合：11 個會產生值的元件（文字欄位、下拉、多選、日期、期間、時間、勾選、單選、開關、分段切換、標籤搜尋）支援 `formControlName`、`formControl`、`ngModel`"
+    ]
+  }
+]

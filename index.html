@@ -1942,6 +1942,23 @@ body.top-stuck .top-fade { opacity: 1; }
 .lang-m button:hover, .lang-m button:focus-visible { background: var(--hover); outline: none; }
 .lang-m button[aria-selected="true"] { color: var(--selected-fg); font-weight: 600; }
 .lang-m button[aria-selected="true"]::after { content: ""; width: 9px; height: 5px; margin: -3px 2px 0 0; border: solid var(--primary); border-width: 0 0 2px 2px; rotate: -45deg; }
+/* 版本號＋更新紀錄（資料：releases.json，由 tools/releases.mjs 從各套件 CHANGELOG 產生；讀不到就不顯示） */
+.ver-w { position: relative; display: flex; flex: none; margin-left: -6px; }
+.ver-w[hidden] { display: none; }
+.ver { height: 24px; padding: 0 8px; border: 0; border-radius: var(--r-pill); background: none; color: var(--muted); font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; cursor: pointer; transition: background calc(.15s * var(--dur)), color calc(.15s * var(--dur)); }
+.ver:hover, .ver[aria-expanded="true"] { background: var(--hover); color: var(--ink); }
+.ver-m { position: absolute; z-index: 40; top: calc(100% + 8px); left: 0; width: min(340px, calc(100vw - 32px)); max-height: min(440px, 70vh); overflow: auto; padding: 14px 16px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-pop); transform-origin: top left; animation: langIn calc(150ms * var(--dur)) var(--ease); }
+.ver-m[hidden] { display: none; }
+.ver-m h2 { margin: 0 0 10px; font-size: 13px; font-weight: 600; }
+.ver-m section + section { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-subtle); }
+.ver-h { display: flex; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ver-h time { color: var(--muted); font-size: 12px; font-weight: 400; }
+.ver-m ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink); font-size: 12.5px; line-height: 1.6; }
+.ver-m li + li { margin-top: 2px; }
+.ver-m code { padding: 0 4px; border-radius: var(--r-xs); background: var(--soft); font: 500 .92em 'JetBrains Mono', ui-monospace, monospace; white-space: nowrap; }
+.ver-a { display: inline-block; margin-top: 12px; color: var(--primary); font-size: 12px; text-decoration: none; }
+.ver-a:hover { text-decoration: underline; }
+@media (max-width: 760px) { .ver-w { display: none; } }
 /* 切換預覽語言：畫面上的標題逐字淡入上浮（只動透明度與位移，不用模糊） */
 .lt { display: inline-block; opacity: 0; translate: 0 .3em; animation: lt-in calc(.42s * var(--dur, 1)) var(--ease-sheet) forwards; animation-delay: calc(min(var(--i), 20) * 30ms * var(--dur, 1)); }
 @keyframes lt-in { to { opacity: 1; translate: 0 0; } }
@@ -2952,6 +2969,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
   <i class="top-sentinel" aria-hidden="true"></i>
   <div class="top" data-ic="flat">
     <h1>Amoebic UI</h1>
+    <div class="ver-w" hidden><button class="ver" id="ver" type="button" aria-expanded="false" aria-controls="ver-m"></button><div class="ver-m" id="ver-m" hidden></div></div>
     <i class="top-sep" aria-hidden="true"></i>
     <div class="vsw" role="tablist" aria-label="檢視"><button type="button" role="tab" data-v="wall" aria-selected="true" aria-label="元件" title="元件"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" role="tab" data-v="icons" aria-selected="false" aria-label="圖示" title="圖示"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="3.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><path d="M7.5 13.5l4 6.5h-8z"/><path d="M14 17h6M17 14v6"/></svg></button></div>
     <div class="wq" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="wq" type="search" placeholder="篩選元件" aria-label="篩選元件（名稱、英文、程式名稱）" autocomplete="off" spellcheck="false" enterkeyhint="search"><kbd class="wq-k" aria-hidden="true">Ctrl K</kbd><button class="wq-x" id="wq-x" type="button" aria-label="清除篩選" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
@@ -7043,6 +7061,24 @@ void main(){
       else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); langOpen(false, true); }
       else if (e.key === 'Tab') langOpen(false); });
     document.addEventListener('pointerdown', (e) => { if (!langMenu.hidden && !e.target.closest('.lang-w')) langOpen(false); });
+    // 版本號＋更新紀錄：讀 releases.json（最近 5 版）；讀不到（例如本機直接開檔）就整塊不顯示。Esc、點外面關閉
+    (async () => {
+      let rel;
+      try { const r = await fetch('releases.json', { cache: 'no-cache' }); if (!r.ok) return; rel = await r.json(); } catch { return; }
+      if (!Array.isArray(rel) || !rel.length) return;
+      const w = $('.ver-w'), btn = $('#ver'), m = $('#ver-m');
+      const t = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+      const md = (s) => t(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/[、（]/g, (c) => (c === '、' ? '、<wbr>' : '<wbr>（'));   // 程式碼不斷行，改在頓號後、括號前換行
+      btn.textContent = 'v' + rel[0].version;
+      btn.setAttribute('aria-label', '版本 ' + rel[0].version + '：更新紀錄');
+      m.innerHTML = '<h2>更新紀錄</h2>' + rel.slice(0, 5).map((r) => `<section><div class="ver-h">v${t(r.version)}<time datetime="${t(r.date)}">${t(r.date)}</time></div><ul>${r.items.map((i) => `<li>${md(i)}</li>`).join('')}</ul></section>`).join('')
+        + '<a class="ver-a" href="https://github.com/wucarson/case-center-ui-kit/releases" target="_blank" rel="noopener">GitHub 完整紀錄</a>';
+      w.hidden = false;
+      const open = (on, back) => { m.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (!on && back) btn.focus(); };
+      btn.addEventListener('click', () => open(m.hidden));
+      w.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) { e.preventDefault(); e.stopPropagation(); open(false, true); } });
+      document.addEventListener('pointerdown', (e) => { if (!m.hidden && !e.target.closest('.ver-w')) open(false); });
+    })();
     const PRIMARY_SWATCHES = [['#1f6fff', '藍'], ['#4f46e5', '靛'], ['#7c3aed', '紫'], ['#0f9d58', '綠'], ['#ea580c', '橘'], ['#e11d48', '紅']];
     window.__wallStyle = { list: STYLES.map(([k, n]) => [k, n]), get: () => theme.style.ui || 'standard',
       set: (k) => { const st = STYLES.find((x) => x[0] === k); if (!st) return; theme.style.ui = k; theme.shape = clone(st[2].shape); theme.depth = clone(st[2].depth); changed(); if (cz.classList.contains('open')) renderAll(); dispatchEvent(new CustomEvent('wall-style')); } };

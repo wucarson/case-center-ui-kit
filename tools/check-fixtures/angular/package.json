@@ -1,0 +1,10 @@
+{
+  "name": "check-fixture-angular",
+  "private": true,
+  "dependencies": {
+    "@angular/core": "*",
+    "@wucarson/amoebic-angular": "*",
+    "@wucarson/amoebic-styles": "*",
+    "@wucarson/amoebic-tokens": "*"
+  }
+}

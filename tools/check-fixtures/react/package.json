@@ -1,0 +1,10 @@
+{
+  "name": "check-fixture-react",
+  "private": true,
+  "dependencies": {
+    "@wucarson/amoebic-react": "*",
+    "@wucarson/amoebic-styles": "*",
+    "@wucarson/amoebic-tokens": "*",
+    "react": "*"
+  }
+}

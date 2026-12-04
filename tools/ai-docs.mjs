@@ -140,6 +140,7 @@ for (const [fw, f] of Object.entries(FW)) {
 6. **常見組合**：單選、勾選清單、日期要標籤或錯誤訊息時，包在表單欄位的群組用法（group）裡，不要自己拼標籤；表格儲存格要放徽章等元件時用自訂儲存格（見範例），不要自己做表格。
 7. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 \`label\`／\`aria-label\` 一定要給。
 8. ${BIND[fw]}
+9. **完成前跑 \`npx amoebic check --changed\`**：照訊息 \`→\` 後面的修法改到 \`✓ 沒有問題\`；寫死的值等於 token 時 \`--fix\` 自動換；看不懂規則用 \`npx amoebic explain <規則>\`。刻意的例外寫 \`// amoebic-ignore <規則>: 原因\`。
 
 ## 範例
 ${EXAMPLE[fw]}
@@ -150,10 +151,11 @@ ${EXAMPLE[fw]}
 ${rows}
 
 ## 細節去哪裡查
-| 要查什麼 | 檔案 |
+| 要查什麼 | 去哪裡 |
 |---|---|
-| 狀態、鍵盤、可調 token、表單值 | \`node_modules/@wucarson/amoebic-styles/contracts/<元件>.json\` |
-| HTML 結構、參數 | \`node_modules/@wucarson/amoebic-styles/COMPONENTS.md\` |
+| 元件重點（用法、改用時機、讀屏名稱、表單值、鍵盤） | \`npx amoebic explain <元件>\`（十行內，先用這個） |
+| 狀態、可調 token | \`node_modules/@wucarson/amoebic-styles/contracts/<元件>.json\` |
+| HTML 結構、參數 | \`node_modules/@wucarson/amoebic-styles/COMPONENTS.md\`：搜尋 \`## <元件中文名>\` 只讀那一段（整份約 15 萬字） |
 | 全部 token | \`node_modules/@wucarson/amoebic-tokens/tokens.css\` |
 | 參數型別 | 套件的 \`.d.ts\` |
 `;
@@ -161,13 +163,69 @@ ${rows}
 }
 console.log(`已產生 packages/styles/contracts（${specs.length} 份）、packages/{react,vue,angular}/AI.md`);
 
-// 4. llms.txt（GitHub Pages 根目錄）：給 AI 讀的網站索引
+// 4. 專案檢查資料 packages/styles/check/index.json（npx amoebic check 讀這個檔；全部從現有來源產生）
+{
+  // token：tokens.css 裡淺色 :root 的值
+  const tokens = {};
+  for (const [, sel, body] of read('packages', 'tokens', 'tokens.css').matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+    if (sel.trim().split('\n').pop().trim() !== ':root') continue;
+    for (const [, k, v] of body.matchAll(/(--[\w-]+):\s*([^;]+);/g)) if (!(k in tokens)) tokens[k] = v.trim();
+  }
+  // 套件 class：components.css 用到的全部 class
+  const css = read('packages', 'styles', 'components.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const classes = [...new Set([...css.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)].map((m) => m[1]).filter((c) => !/^\d/.test(c)))].sort();
+  // Angular：屬性 → 類別、限定標籤
+  const ng = {}, ngRequired = {};
+  for (const f of fs.readdirSync(at('packages', 'angular', 'src'))) {
+    const src = read('packages', 'angular', 'src', f);
+    for (const [, sel, cls, body] of src.matchAll(/selector:\s*'([^']+)'[\s\S]*?export class (\w+)([\s\S]*?)(?=\n@|$)/g)) {
+      for (const one of sel.split(',')) {
+        const m = one.trim().match(/^([\w-]*)\[(\w+)\]$/);
+        if (m) (ng[m[2]] ||= { name: cls, tags: [] }).tags.push(m[1] || '*');
+      }
+      const req = [...body.matchAll(/readonly (\w+) = input\.required/g)].map((m) => m[1]);
+      if (req.length) ngRequired[cls] = req;
+    }
+  }
+  // 規格名 → 各框架元件名
+  const names = {};
+  for (const s of specs) names[s.name] = { react: comps(s.name, 'react'), vue: comps(s.name, 'vue'), angular: comps(s.name, 'angular').map((n) => NG[n] || n) };
+  const parts = specs.flatMap((s) => s.parts.map((p) => ({ c: s.name, n: p.name, s: p.selector, e: p.element, cls: Object.keys(p.classes || {}), attrs: p.attrs || {}, sync: p.sync || [], label: !!p.label })));
+  // 原生元素、role → 套件元件（規格名）
+  // 一般對話框（<dialog>、role="dialog"）不列：套件只有確認對話框，表單彈窗不該被要求換掉
+  const native = [
+    { tag: 'button', use: 'button' }, { tag: 'select', use: 'combo' }, { tag: 'table', use: 'data-table' },
+    { tag: 'input', type: 'checkbox', use: 'checkbox' }, { tag: 'input', type: 'radio', use: 'radio-group' }, { tag: 'input', type: 'date', use: 'date-picker' },
+    { tag: 'input', type: 'time', use: 'time-picker' }, { tag: 'input', type: 'file', use: 'upload' },
+    { role: 'switch', use: 'switch' }, { role: 'checkbox', use: 'checkbox' }, { role: 'radiogroup', use: 'radio-group' }, { role: 'tablist', use: 'tabs' },
+    { role: 'alertdialog', use: 'dialog' }, { role: 'menu', use: 'menu' }, { role: 'listbox', use: 'combo' },
+  ];
+  const label = {
+    either: ['Switch', 'Checkbox'],    // 規格檔 label 欄位：沒有可見文字時要 aria-label
+    iconOnly: ['Button'],              // 只有圖示時要 aria-label
+    required: Object.entries(ngRequired).filter(([, r]) => r.includes('label')).map(([c]) => c),
+  };
+  const group = { field: 'FormField', inner: ['RadioGroup', 'CheckboxList', 'DatePicker'] };
+  const pkgVersion = JSON.parse(read('packages', 'styles', 'package.json')).version;
+  const index = {
+    version: pkgVersion,
+    packages: { react: '@wucarson/amoebic-react', vue: '@wucarson/amoebic-vue', angular: '@wucarson/amoebic-angular' },
+    exports: { react: [...FW.react.names], vue: [...FW.vue.names] },
+    ng, names, parts, classes, tokens, native, label, group,
+    specs: Object.fromEntries(specs.map((s) => [s.name, { title: s.title, use: s.use || s.description || '', instead: s.instead || [], form: s.form || null, keyboard: s.keyboard || null }])),
+  };
+  fs.mkdirSync(at('packages', 'styles', 'check'), { recursive: true });
+  fs.writeFileSync(at('packages', 'styles', 'check', 'index.json'), JSON.stringify(index) + '\n');
+  console.log(`已產生 packages/styles/check/index.json（${parts.length} 個部件、${classes.length} 個 class、${Object.keys(tokens).length} 個 token）`);
+}
+
+// 5. llms.txt（GitHub Pages 根目錄）：給 AI 讀的網站索引
 const SITE = 'https://wucarson.github.io/case-center-ui-kit';
 const llms = `# Amoebic UI
 
 > 個人用的介面元件庫：35 個元件，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 \`@wucarson/amoebic-*\` 發佈在 GitHub Packages。
 
-用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；顏色、尺寸用 token；要改外觀就改 \`--state-*\`、\`--control-*\`、\`--color-*\`。
+用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；顏色、尺寸用 token；要改外觀就改 \`--state-*\`、\`--control-*\`、\`--color-*\`；完成前跑 \`npx amoebic check --changed\`。
 
 ## 使用規則
 - [React](${SITE}/packages/react/AI.md)：規則、範例、元件清單
@@ -187,5 +245,5 @@ ${specs.map((s) => `- [${s.title}（${s.name}）](${SITE}/contracts/${s.name}.js
 fs.writeFileSync(at('llms.txt'), llms);
 console.log('已產生 llms.txt');
 
-// 5. releases.json（展示牆頂部的版本號與更新紀錄）
+// 6. releases.json（展示牆頂部的版本號與更新紀錄）
 await import('./releases.mjs');

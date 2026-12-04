@@ -13,6 +13,7 @@
 6. **常見組合**：單選、勾選清單、日期要標籤或錯誤訊息時，包在表單欄位的群組用法（group）裡，不要自己拼標籤；表格儲存格要放徽章等元件時用自訂儲存格（見範例），不要自己做表格。
 7. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 `label`／`aria-label` 一定要給。
 8. 表單值一律 `v-model`（勾選類綁 `checked`，其餘綁 `value`）。
+9. **完成前跑 `npx amoebic check --changed`**：照訊息 `→` 後面的修法改到 `✓ 沒有問題`；寫死的值等於 token 時 `--fix` 自動換；看不懂規則用 `npx amoebic explain <規則>`。刻意的例外寫 `// amoebic-ignore <規則>: 原因`。
 
 ## 範例
 ```vue
@@ -80,9 +81,10 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 檔案上傳（upload） | `Upload` | 案件、工單附件。 | 大量檔案管理 → 文件頁籤 |
 
 ## 細節去哪裡查
-| 要查什麼 | 檔案 |
+| 要查什麼 | 去哪裡 |
 |---|---|
-| 狀態、鍵盤、可調 token、表單值 | `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json` |
-| HTML 結構、參數 | `node_modules/@wucarson/amoebic-styles/COMPONENTS.md` |
+| 元件重點（用法、改用時機、讀屏名稱、表單值、鍵盤） | `npx amoebic explain <元件>`（十行內，先用這個） |
+| 狀態、可調 token | `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json` |
+| HTML 結構、參數 | `node_modules/@wucarson/amoebic-styles/COMPONENTS.md`：搜尋 `## <元件中文名>` 只讀那一段（整份約 15 萬字） |
 | 全部 token | `node_modules/@wucarson/amoebic-tokens/tokens.css` |
 | 參數型別 | 套件的 `.d.ts` |

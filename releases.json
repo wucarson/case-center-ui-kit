@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.6.0",
+    "date": "2026-12-04",
+    "items": [
+      "新增專案檢查 `npx amoebic check`：抓手刻元件（依內容建議元件：選項數量、可否複選、是否一段期間）、寫死的色碼與圓角陰影、覆寫元件 class、自拼結構不符規格、缺讀屏名稱、群組欄位沒加 group、引入錯誤；看得懂 React／Vue／Angular 元件寫法，純 Node、不開瀏覽器；`--changed` 只列改過的檔案、`--fix` 自動換成 token、`npx amoebic explain <規則或元件>` 十行內說明"
+    ]
+  },
+  {
     "version": "0.5.1",
     "date": "2026-12-04",
     "items": [

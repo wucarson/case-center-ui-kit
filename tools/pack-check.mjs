@@ -59,6 +59,20 @@ fs.writeFileSync(path.join(app, 'tsconfig.json'), JSON.stringify({ compilerOptio
 try { sh('npx tsc -p .', app); ok(true, '型別檢查：React、Vue、Angular 用法都通過'); }
 catch (e) { ok(false, '型別檢查失敗：\n' + (e.stdout || e.stderr).split('\n').slice(0, 15).join('\n')); }
 
+// 5. 專案檢查：npx amoebic 從安裝檔執行（bin 有連結、check 資料有打包）
+fs.writeFileSync(path.join(app, 'src/main.ts'), "import '@wucarson/amoebic-tokens/tokens.css';\nimport '@wucarson/amoebic-styles/components.css';\n");
+const amoebic = (args) => { try { return { code: 0, out: sh(`npx --no-install amoebic ${args}`, app) }; } catch (e) { return { code: e.status, out: (e.stdout || '') + (e.stderr || '') }; } };
+let r = amoebic('check src');
+ok(r.code === 0 && r.out.includes('✓'), `npx amoebic check：照文件寫的專案沒有問題（${r.out.trim().split('\n').pop()}）`);
+fs.writeFileSync(path.join(app, 'src/bad.css'), '.card { color: #1a66f0; border-radius: 10px; }\n');
+r = amoebic('check src');
+ok(r.code === 2 && r.out.includes('var(--color-primary)'), 'npx amoebic check：寫死色碼會被抓到，結束代碼 2');
+r = amoebic('check src --fix');
+const fixedCss = fs.readFileSync(path.join(app, 'src/bad.css'), 'utf8');
+ok(r.code === 0 && fixedCss.includes('var(--color-primary)') && fixedCss.includes('var(--radius-control)'), `npx amoebic check --fix：換成 token（${fixedCss.trim()}）`);
+r = amoebic('explain Switch');
+ok(r.code === 0 && r.out.includes('Switch') && r.out.trim().split('\n').length <= 10, 'npx amoebic explain Switch：10 行內');
+
 console.log(bad ? `\n${bad} 項失敗（暫存資料夾：${tmp}）` : '\n全部通過');
 if (!bad) fs.rmSync(tmp, { recursive: true, force: true });
 process.exit(bad ? 1 : 0);

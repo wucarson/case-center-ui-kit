@@ -1,5 +1,11 @@
 # @wucarson/amoebic-vue
 
+## 0.6.0
+
+### Minor Changes
+
+- 跟著 styles 0.6.0：AI.md 加「完成前跑 `npx amoebic check --changed`」，查元件改用 `npx amoebic explain`，COMPONENTS.md 只搜尋需要的段落。
+
 ## 0.5.1
 
 ### Patch Changes

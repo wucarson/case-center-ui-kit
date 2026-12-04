@@ -13,4 +13,6 @@
 4. 要改外觀就改 token（`--state-*`、`--control-*`），不要改元件樣式。
 5. 單選、勾選清單、日期要標籤或錯誤訊息：用表單欄位的群組用法（group）；表格儲存格放徽章等元件：用 DataTable 的自訂儲存格。
 6. 套件沒有的元件，用同一套 token 做，狀態 class 照 `.on`、`.open`、`.dis`、`.bad`。
-7. 元件細節（狀態、鍵盤、表單值）查 `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json`。
+7. 查元件：`npx amoebic explain <元件>`（十行內的重點）；細節再查 `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json`。
+
+完成前：跑 `npx amoebic check --changed`，照訊息修到 `✓ 沒有問題`（`--fix` 自動換成 token；看不懂規則用 `npx amoebic explain <規則>`）。

@@ -1,0 +1,22 @@
+/* ── 該抓的 ── */
+.card { color: #1a66f0; } /* @expect hard-coded */
+.card-title { color: #123456; } /* @expect hard-coded */
+.panel { border-radius: 10px; } /* @expect hard-coded */
+.panel-2 { border-radius: 9px; } /* @expect hard-coded */
+.pop { box-shadow: 0 2px 4px rgba(0, 0, 0, .2); } /* @expect hard-coded */
+.hint { color: white; } /* @expect hard-coded */
+.btn:hover { background: var(--color-primary-dark); } /* @expect class-override */
+.seg .on { font-weight: 700; } /* @expect class-override */
+.toolbar .b2 { padding: 0 20px; } /* @expect class-override */
+
+/* ── 不該抓的 ── */
+:root { --color-primary: #e11d48; --radius-control: 6px; }
+.danger-zone { --state-checked: var(--color-danger); }
+.toolbar > .btn { margin-left: auto; width: 100%; }
+.layout { display: grid; gap: var(--space-4); color: var(--color-ink); background: var(--color-surface, #fff); }
+.avatar { border-radius: 50%; }
+.icon { mask: url(#fade); }
+.tb .my-cell { color: var(--color-muted); }
+@media (max-width: 600px) { .layout { gap: var(--space-2); } }
+/* amoebic-ignore hard-coded: 品牌商標的指定色 */
+.logo { color: #ff6600; }

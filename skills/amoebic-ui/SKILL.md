@@ -1,6 +1,6 @@
 ---
 name: amoebic-ui
-description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的專案裡寫介面時使用：挑元件、引入方式、用 token 調外觀、做套件沒有的元件。專案的 package.json 有 @wucarson/amoebic-* 時就用這份。
+description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的專案裡寫介面時使用：挑元件、引入方式、用 token 調外觀、做套件沒有的元件、完成前用 npx amoebic check 檢查。專案的 package.json 有 @wucarson/amoebic-* 時就用這份。
 ---
 
 # Amoebic UI
@@ -8,11 +8,9 @@ description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的�
 ## 先做
 1. 看 `package.json` 用哪個框架套件：`@wucarson/amoebic-react`、`-vue` 或 `-angular`。`@wucarson/amoebic-styles`、`@wucarson/amoebic-tokens` 也要列在 package.json，沒有就一起裝。
 2. 讀 `node_modules/@wucarson/amoebic-<框架>/AI.md`：規則、範例、35 個元件清單與「不適合時改用」。
-3. 用到某個元件時，查 `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json`：
+3. 用到某個元件時，先跑 `npx amoebic explain <元件>`（例：`Switch`、`ccCombo`、`開關`）：十行內列出用法、改用時機、讀屏名稱、表單值、鍵盤。不夠再查 `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json`：
    - `states`：狀態怎麼標（例：選中 `.on`＋`aria-selected="true"`）
-   - `keyboard`：要支援的按鍵
    - `properties`：這個元件讀哪些 token
-   - `form`：表單值型別與綁定方式
 
 ## 規則
 - **清單裡有的元件一律用套件**，不要自己刻，也不要用其他 UI 函式庫或 Tailwind 重做。
@@ -36,9 +34,11 @@ description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的�
   - 高度 `--control-height-md`
   - 圓角 `--control-radius`
 - 狀態 class 照慣例：`.on` 選中、`.open` 展開、`.dis` 停用、`.bad` 錯誤；滑過與聚焦用 `:hover`、`:focus-visible`。
-- 先看 `COMPONENTS.md` 有沒有相近元件的 HTML 結構可以照著排。
+- 要參考相近元件的 HTML 結構：在 `node_modules/@wucarson/amoebic-styles/COMPONENTS.md` 搜尋標題（例：`## 開關`），只讀那一段，不要整份讀（約 15 萬字）。
 
 ## 完成前檢查
-- 沒有手寫的按鈕、下拉、表格、對話框等清單裡已有的元件。
-- 沒有新的色碼（`#xxxxxx`、`rgb()`），除非是資料本身的顏色。
-- 表單元件都綁好值，並有 label。
+1. 跑 `npx amoebic check --changed`（只列這次改過的檔案；整個專案用 `npx amoebic check`）。
+2. 有錯誤就照訊息 `→` 後面的修法改；寫死的值完全等於 token 時，`npx amoebic check --fix` 會自動換。
+3. 看不懂某條規則：`npx amoebic explain <規則>`，不要去讀整份文件。
+4. 真的要例外（例：資料本身的顏色），在那一行或上一行寫原因：`// amoebic-ignore hard-coded: 使用者自選的標籤色`。沒寫原因不算數。
+5. 重跑到 `✓ 沒有問題` 才算完成。

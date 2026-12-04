@@ -1,0 +1,8 @@
+/* npx amoebic check 測試樣本：行尾 @expect <規則> 表示這一行一定要被抓到；沒標的行一定不能被抓。 */
+@import '@wucarson/amoebic-tokens/tokens.css';
+@import '@wucarson/amoebic-styles';
+
+.page { padding: var(--space-6); color: var(--color-ink); }
+.pg nav > span { color: rgb(26 102 240); } /* @expect class-override hard-coded */
+.ff-l { font-size: 13px; } /* @expect class-override */
+.case > .dd { width: 100%; align-self: start; }

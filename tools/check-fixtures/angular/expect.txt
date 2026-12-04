@@ -1,0 +1,2 @@
+# JSON 不能寫註解，預期結果寫在這裡：<檔案>:<行> <規則>
+angular.json:7 imports

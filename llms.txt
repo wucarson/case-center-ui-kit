@@ -2,7 +2,7 @@
 
 > 個人用的介面元件庫：35 個元件，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
 
-用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；顏色、尺寸用 token；要改外觀就改 `--state-*`、`--control-*`、`--color-*`。
+用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；顏色、尺寸用 token；要改外觀就改 `--state-*`、`--control-*`、`--color-*`；完成前跑 `npx amoebic check --changed`。
 
 ## 使用規則
 - [React](https://wucarson.github.io/case-center-ui-kit/packages/react/AI.md)：規則、範例、元件清單

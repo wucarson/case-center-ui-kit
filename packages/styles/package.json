@@ -1,6 +1,6 @@
 {
   "name": "@wucarson/amoebic-styles",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "元件樣式（components.css，含預設 token），三個框架共用",
   "license": "UNLICENSED",
   "repository": {
@@ -12,13 +12,18 @@
     "registry": "https://npm.pkg.github.com"
   },
   "style": "components.css",
+  "bin": {
+    "amoebic": "./bin/amoebic.mjs"
+  },
   "sideEffects": [
     "*.css"
   ],
   "files": [
     "components.css",
     "COMPONENTS.md",
-    "contracts"
+    "contracts",
+    "bin",
+    "check"
   ],
   "exports": {
     ".": {
@@ -27,5 +32,8 @@
     },
     "./components.css": "./components.css",
     "./contracts/*": "./contracts/*"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

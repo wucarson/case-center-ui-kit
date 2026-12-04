@@ -1,4 +1,4 @@
-# 每個 PR 與 main 的推送：建置、安裝測試、契約檢查、表單整合、逐像素比對。任何一項失敗就不能合併。
+# 每個 PR 與 main 的推送：建置、專案檢查工具測試、安裝測試、契約檢查、表單整合、逐像素比對。任何一項失敗就不能合併。
 name: CI
 
 on:
@@ -22,6 +22,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:packages
+      - name: 專案檢查（npx amoebic check：示範專案零誤報、樣本全部抓到、--fix、速度）
+        run: node tools/check-test.mjs
       - run: npm run build:apps
       - run: npm run pack:check
 

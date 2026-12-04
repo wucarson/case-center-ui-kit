@@ -1,0 +1,9 @@
+{
+  "name": "check-fixture-vue",
+  "private": true,
+  "dependencies": {
+    "@wucarson/amoebic-vue": "*",
+    "@wucarson/amoebic-styles": "*",
+    "vue": "*"
+  }
+}

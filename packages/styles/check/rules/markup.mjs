@@ -1,6 +1,8 @@
 // 自己用套件 class 拼的結構：對照規格檔（contracts/*.json）的標籤、class、屬性、class 與 aria 同步
 import { compounds } from '../util.mjs';
 
+/** 套件 class，或專案元件草稿（amoebic-custom）的 class */
+const known = (ix, c) => ix.$classes.has(c) || !!ix.$custom?.has(c);
 const native = (el) => /^[a-z][a-z0-9]*$/.test(el.tag) && !el.comp;
 
 function matchCompound(el, c) {
@@ -35,13 +37,13 @@ export default {
   level: 'error',
   explain: [
     '抓：自己用套件 class 拼的結構不符規格檔：標籤不對、class 不屬於該部件或不存在（例：btn-primary）、缺必要屬性、屬性值不對、.on 等 class 沒同步 aria-*、缺讀屏名稱。',
-    '修：照訊息改；規格在 node_modules/@wucarson/amoebic-styles/contracts/<元件>.json 的 parts。',
+    '修：照訊息改；規格在 node_modules/@wucarson/amoebic-styles/contracts/<元件>.json 的 parts（元件草稿：amoebic-custom/<名稱>.json）。',
     '更好的做法：直接用框架元件（npx amoebic explain <元件>），結構與無障礙都由元件處理。',
     '不抓：class 是變數（:class、className={…}）時只檢查看得到的部分；屬性用展開（{...p}、v-bind="p"）時不檢查缺屬性。',
   ],
   check(m, ix, report) {
     for (const el of m.els) {
-      if (!native(el) || !el.cls.length || !el.cls.some((c) => ix.$classes.has(c))) continue;
+      if (!native(el) || !el.cls.length || !el.cls.some((c) => known(ix, c))) continue;
       const hit = ix.$parts.filter((p) => p.alts.some((cs) => matches(el, cs)));
       if (!hit.length) continue;
       const where = `.${hit[0].alts[0].at(-1).cls[0] || el.cls[0]}`;
@@ -49,7 +51,7 @@ export default {
       const allowed = new Set(hit.flatMap((p) => p.cls));
       for (const c of el.cls) {
         if (allowed.has(c)) continue;
-        if (ix.$classes.has(c)) {
+        if (known(ix, c)) {
           // 屬於同一元件其他部件的 class 也可能出現在這裡（例：一個元素同時是兩個部件），只抓不屬於這個元件的
           if (!ix.$parts.some((p) => hit.some((h) => h.c === p.c) && p.cls.includes(c) && p.alts.some((cs) => matches(el, cs)))) report({ at: el.at, msg: `${where} 不能加 class「${c}」→ 可用：${[...allowed].join('、')}` });
         } else if ([...allowed].some((a) => c.startsWith(a + '-'))) report({ at: el.at, msg: `class「${c}」不存在 → 可用：${[...allowed].join('、')}` });

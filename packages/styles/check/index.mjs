@@ -14,10 +14,11 @@ import a11yName from './rules/a11y-name.mjs';
 import pattern from './rules/pattern.mjs';
 import importsRule from './rules/imports.mjs';
 import appearance from './rules/appearance.mjs';
+import custom, { classesOf, rootClass, validate } from './rules/custom.mjs';
 
-export const RULES = [handMade, hardCoded, classOverride, markup, a11yName, pattern, importsRule, appearance];
+export const RULES = [handMade, hardCoded, classOverride, markup, a11yName, pattern, importsRule, appearance, custom];
 const FILE_RULES = RULES.filter((r) => r.check);
-const ENGINE = 2;   // 解析或規則改了就加一，讓快取失效
+const ENGINE = 3;   // 解析或規則改了就加一，讓快取失效
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'out', 'coverage', '.git', '.angular', '.next', '.nuxt', '.output', '.svelte-kit', '.turbo', '.cache', '.vite', 'vendor']);
 const EXT = /\.(tsx|jsx|ts|mts|js|mjs|vue|html|css|scss|less)$/;
@@ -81,6 +82,34 @@ export function loadTheme(dir) {
   return theme;
 }
 
+// ── 元件草稿：專案根目錄 amoebic-custom/*.json（套件沒有的元件） ──
+function withDrafts(p) {
+  const dir = path.join(p.dir, 'amoebic-custom'), theme = p.theme;
+  let names = [];
+  try { names = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort(); } catch {}
+  p.drafts = names.map((f) => {
+    const file = path.join(dir, f), text = read(file);
+    const d = { file, text, spec: null, bad: null };
+    try { d.spec = JSON.parse(text); } catch (e) { d.bad = e.message; }
+    d.errors = validate(d, theme.ix, theme.classes);
+    return d;
+  });
+  p.ix = theme.ix; p.key = theme.key;
+  const ok = p.drafts.filter((d) => !d.errors.length);
+  if (ok.length) {
+    // 寫對的草稿加進 markup 檢查；草稿自己的 class 不算套件 class（專案可以自己寫樣式，也不算手刻）
+    const parts = ok.flatMap((d) => d.spec.parts.map((x) => ({ c: d.spec.name, n: x.name, s: x.selector, e: x.element, cls: Object.keys(x.classes || {}), attrs: x.attrs || {}, sync: x.sync || [], label: !!x.label })));
+    const own = new Set(ok.flatMap((d) => classesOf(d.spec)).filter((c) => !theme.classes.has(c)));
+    p.ix = Object.assign(Object.create(theme.ix), {
+      $parts: [...theme.ix.$parts, ...parts.map((x) => ({ ...x, alts: x.s.split(',').map((sel) => compounds(sel)) }))],
+      $custom: own,
+      $roots: new Map(ok.map((d) => [rootClass(d.spec), d.spec.name]).filter(([c]) => c)),
+    });
+  }
+  if (names.length) p.key += ':' + crypto.createHash('sha1').update(names.map((f) => f + '@' + mtime(path.join(dir, f))).join('|')).digest('hex').slice(0, 8);
+  return p;
+}
+
 // ── 專案（最近的 package.json） ─────────────────────────
 const projects = new Map();
 function projectOf(dir) {
@@ -95,10 +124,11 @@ function projectOf(dir) {
       const has = (n) => deps?.has(n);
       const fw = has('@wucarson/amoebic-angular') || has('@angular/core') ? 'angular' : has('@wucarson/amoebic-vue') || has('vue') ? 'vue' : 'react';
       const p = { dir: d, deps, fw, fwDep: ['react', 'vue', 'angular'].some((f) => has('@wucarson/amoebic-' + f)), files: [], theme: loadTheme(d) };
+      withDrafts(p);
       for (const s of seen) projects.set(s, p);
       return p;
     }
-    if (path.dirname(d) === d) { const p = { dir, deps: null, fw: 'react', fwDep: false, files: [], theme: loadTheme(dir) }; for (const s of seen) projects.set(s, p); return p; }
+    if (path.dirname(d) === d) { const p = { dir, deps: null, fw: 'react', fwDep: false, files: [], theme: loadTheme(dir), drafts: [] }; p.ix = p.theme.ix; p.key = p.theme.key; for (const s of seen) projects.set(s, p); return p; }
   }
 }
 
@@ -185,6 +215,8 @@ export function analyze(rel, text, fw, ix = loadTheme(process.cwd()).ix) {
     r.check(m, ix, (f) => raw.push({ rule: r.name, level: r.level, line: m.line(f.at), msg: f.msg, fix: f.fix }));
   }
   const facts = { ...importsRule.facts(m), lits: hardCoded.facts(m), look: appearance.facts(m) };
+  // 用到哪些元件草稿（根部件的 class）：npx amoebic missing 算「用在幾處」
+  if (ix.$roots) facts.drafts = m.els.flatMap((el) => { const c = [...(el.cls || []), ...(el.maybe || [])].find((k) => ix.$roots.has(k)); return c ? [ix.$roots.get(c)] : []; });
   const ign = P.ignores(text, m.line);
   return { raw, facts, ign, fw: m.fw };
 }
@@ -257,9 +289,9 @@ export function check({ target = '.', changed = false, fix = false, unused = fal
     const proj = projectOf(path.dirname(f));
     const id = path.relative(home, f);
     let r = cache.files[id];
-    if (!r || r.m !== st.mtimeMs || r.s !== st.size || r.p !== proj.fw || r.t !== proj.theme.key) {
+    if (!r || r.m !== st.mtimeMs || r.s !== st.size || r.p !== proj.fw || r.t !== proj.key) {
       const text = fs.readFileSync(f, 'utf8');
-      r = { m: st.mtimeMs, s: st.size, p: proj.fw, t: proj.theme.key, ...(path.basename(f) === 'angular.json' ? angularJson(text) : analyze(rel(f), text, proj.fw, proj.theme.ix)) };
+      r = { m: st.mtimeMs, s: st.size, p: proj.fw, t: proj.key, ...(path.basename(f) === 'angular.json' ? angularJson(text) : analyze(rel(f), text, proj.fw, proj.ix)) };
     }
     next.files[id] = r;
     const entry = { abs: f, rel: rel(f), ...r, proj, show: !only || only.has(f) };
@@ -274,7 +306,7 @@ export function check({ target = '.', changed = false, fix = false, unused = fal
   for (const p of new Set(results.map((e) => e.proj))) {
     const pkgFile = { rel: rel(path.join(p.dir, 'package.json')), ign: [], show: true };
     importsRule.project({ ...p, pkgFile }, (file, line, msg) => add(file, { rule: 'imports', level: 'error', line, msg }));
-    for (const r of [hardCoded, appearance]) r.project({ ...p, pkgFile, rel }, (file, line, msg, fix) => add(file, { rule: r.name, level: r.level, line, msg, fix }));
+    for (const r of [hardCoded, appearance, custom]) r.project({ ...p, pkgFile, rel }, (file, line, msg, fix) => add(file, { rule: r.name, level: r.level, line, msg, fix }));
   }
 
   // 例外註解
@@ -311,7 +343,12 @@ export function check({ target = '.', changed = false, fix = false, unused = fal
     }
     if (fixed) { const again = check({ target, changed, fix: false, unused, cwd }); again.fixed = fixed; again.ms = performance.now() - t0; return again; }
   }
-  return { findings: shown, files: results.length, ms: performance.now() - t0, fixed };
+  // 元件草稿清單（npx amoebic missing）
+  const drafts = [...new Set(results.map((e) => e.proj))].flatMap((p) => p.drafts.map((d) => ({
+    ...(d.spec || {}), name: d.spec?.name || path.basename(d.file, '.json'), file: rel(d.file), errors: d.errors.length,
+    uses: p.files.reduce((n, f) => n + (f.facts.drafts || []).filter((x) => x === d.spec?.name).length, 0),
+  })));
+  return { findings: shown, files: results.length, ms: performance.now() - t0, fixed, drafts };
 }
 
 /** 文字輸出：同一檔案、同一規則、同一訊息合併成一行 */

@@ -12,6 +12,8 @@
     "description": { "type": "string" },
     "use": { "type": "string", "description": "使用時機" },
     "instead": { "type": "array", "items": { "type": "object", "required": ["when", "use"], "properties": { "when": { "type": "string" }, "use": { "type": "string" } } } },
+    "considered": { "type": "array", "description": "只用在元件草稿（專案的 amoebic-custom/*.json，不需要 tier）：考慮過哪些套件元件、為什麼不適合", "items": { "type": "object", "required": ["use", "reason"], "properties": { "use": { "type": "string" }, "reason": { "type": "string" } } } },
+    "status": { "enum": ["draft"], "description": "只用在元件草稿" },
     "parts": {
       "type": "array",
       "items": {

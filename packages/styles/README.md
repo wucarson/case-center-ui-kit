@@ -30,6 +30,7 @@ npx amoebic check              # 整個專案
 npx amoebic check --changed    # 只列 git 有改動的檔案（AI 改完程式後用這個）
 npx amoebic check --fix        # 寫死的值完全等於 token 時自動換
 npx amoebic explain Switch     # 規則或元件的重點說明（十行內）
+npx amoebic missing            # 列出元件草稿（套件沒有的元件）
 ```
 
 | 規則 | 抓什麼 |
@@ -42,11 +43,18 @@ npx amoebic explain Switch     # 規則或元件的重點說明（十行內）
 | `pattern`（警告） | 單選／勾選清單／日期放 `FormField` 沒加 `group`；表格儲存格塞 HTML 字串 |
 | `imports` | 元件樣式、tokens.css 沒引入或重複引入；用到的套件沒列在 package.json |
 | `appearance` | 只在下載包啟用：改了套件的 token、`data-ui` 等風格屬性、套件樣式檔 |
+| `custom` | 元件草稿 `amoebic-custom/*.json` 寫不完整：缺欄位、沒寫 `considered`、用到套件的 class、與套件元件同名 |
 
 - 輸出一行一個問題，同檔案同問題合併成一行，`→` 後面是修法。結束代碼：0 沒有錯誤、1 無法執行、2 有錯誤。
 - 例外：在那一行或上一行寫 `// amoebic-ignore <規則>: 原因`（CSS 用 `/* */`、HTML 用 `<!-- -->`），原因必填；整個檔案用 `amoebic-ignore-file`。`--report-unused-ignores` 列出沒擋到問題的例外。
 - 不檢查：`node_modules`、`dist` 等輸出資料夾，`*.generated.*`、`*.spec.*`、`*.test.*`、`*.stories.*`、`*.min.*`。
 - 其他參數：`--json`（給程式讀）。
+
+## 套件沒有的元件：草稿 → 回報 → 確認
+1. 專案根目錄寫 `amoebic-custom/<名稱>.json`，格式同 `contracts/*.json`（不需要 `tier`），多寫 `considered`：考慮過哪些套件元件、為什麼不適合。
+2. 照草稿做元件：class 用專案前綴（`x-`），狀態 class 沿用 `.on`、`.open`、`.dis`、`.bad`。`check` 會用草稿檢查結構、狀態同步、讀屏名稱；草稿的 class 不算覆寫元件、也不算手刻。
+3. `npx amoebic missing` 列出草稿：用途、考慮過的元件、用在幾處。
+4. 使用者確認要提需求後，`npx amoebic missing --issue <名稱>` 印出 GitHub issue 內文（只含草稿內容，不含路徑與專案名稱），看過再送出。收進元件牆後才會變成套件元件。
 
 ## 下載包的外觀鎖定
 元件牆下載的套件在 `appearance.json` 記下載時的外觀；有這個檔且 `locked: true` 時，`appearance` 規則會擋下改外觀的寫法。一般 npm 安裝沒有這個檔，照舊可以改 token。

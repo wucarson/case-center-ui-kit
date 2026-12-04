@@ -9,7 +9,7 @@
 4. **要改外觀就改 token**：在 `:root` 或元件外層改值，元件會一起變。下載包（`node_modules/@wucarson/amoebic-styles/appearance.json` 寫 `locked: true`）的外觀已鎖定：不要改 token、`data-ui`、套件樣式檔；要換外觀回元件牆調好再下載。
    - 狀態：`--state-hover-bg`、`--state-selected-bg`、`--state-selected-fg`、`--state-checked`、`--state-disabled-*`、`--state-focus-ring`
    - 控制項：`--control-height-sm|md|lg`、`--control-padding-x`、`--control-radius`
-5. **套件沒有的元件**：用上面同一套 token 做，狀態 class 照慣例（`.on` 選中、`.open` 展開、`.dis` 停用、`.bad` 錯誤），滑過與聚焦用 `:hover`、`:focus-visible`。
+5. **套件沒有的元件**：先寫草稿 `amoebic-custom/<名稱>.json`（格式同規格檔，多寫 `considered`：考慮過哪些元件、為什麼不適合；說明：`npx amoebic explain custom`），照草稿用上面同一套 token 做，狀態 class 照慣例（`.on` 選中、`.open` 展開、`.dis` 停用、`.bad` 錯誤），滑過與聚焦用 `:hover`、`:focus-visible`。完成時跑 `npx amoebic missing` 回報給使用者；使用者同意前不要送 issue。
 6. **常見組合**：單選、勾選清單、日期要標籤或錯誤訊息時，包在表單欄位的群組用法（group）裡，不要自己拼標籤；表格儲存格要放徽章等元件時用自訂儲存格（見範例），不要自己做表格。
 7. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 `label`／`aria-label` 一定要給。
 8. 表單值：`value`＋`onChange`（受控）或 `defaultValue`＋`name`（非受控）；勾選類用 `checked`。

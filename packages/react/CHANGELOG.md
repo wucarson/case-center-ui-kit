@@ -1,5 +1,11 @@
 # @wucarson/amoebic-react
 
+## 0.8.0
+
+### Minor Changes
+
+- 跟著 styles 0.8.0：AI.md 的「套件沒有的元件」改成先寫草稿、完成時 `npx amoebic missing` 回報，使用者同意前不送 issue。
+
 ## 0.7.0
 
 ### Minor Changes

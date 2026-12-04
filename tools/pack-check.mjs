@@ -88,6 +88,13 @@ ok(r.code === 2 && r.out.includes('appearance') && r.out.includes('--color-prima
 fs.rmSync(lockFile);
 r = amoebic('check src');
 ok(r.code === 0, `npx amoebic check：沒有鎖定檔時照舊可以改主色（${r.out.trim().split('\n').pop()}）`);
+// 元件草稿：amoebic-custom/*.json → npx amoebic missing 列出、--issue 產生內文
+fs.mkdirSync(path.join(app, 'amoebic-custom'), { recursive: true });
+fs.writeFileSync(path.join(app, 'amoebic-custom/rating.json'), JSON.stringify({ name: 'rating', title: '評分', use: '給 1–5 顆星的評分。', considered: [{ use: 'segmented', reason: '要能半顆星' }], parts: [{ name: 'root', selector: '.x-rating', element: 'div', classes: { 'x-rating': '外層' } }] }));
+fs.writeFileSync(path.join(app, 'src/Rating.tsx'), 'export const R = () => <div className="x-rating">★</div>;\n');
+r = amoebic('missing');
+const issueOut = amoebic('missing --issue rating');
+ok(r.code === 0 && r.out.includes('評分（rating）') && r.out.includes('用在 1 處') && issueOut.code === 0 && issueOut.out.includes('[元件需求] 評分'), `npx amoebic missing：${r.out.trim().split('\n')[0]}`);
 
 console.log(bad ? `\n${bad} 項失敗（暫存資料夾：${tmp}）` : '\n全部通過');
 if (!bad) fs.rmSync(tmp, { recursive: true, force: true });

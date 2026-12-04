@@ -28,8 +28,9 @@ export default {
     const groups = new Map(), done = new Set();   // 同一組的單選、勾選、並排日期只回報第一個
     const native = m.els.filter((el) => {
       if (el.comp || !/^[a-z][a-z0-9]*$/.test(el.tag)) return false;
-      if ([...el.cls, ...el.maybe].some((c) => ix.$distinct.has(c))) return false;
-      for (let p = el.parent; p; p = p.parent) if (p.cls && p.cls.some((c) => ix.$distinct.has(c))) return false;
+      const ours = (c) => ix.$distinct.has(c) || !!ix.$custom?.has(c);   // 套件結構，或專案元件草稿（amoebic-custom）
+      if ([...el.cls, ...el.maybe].some(ours)) return false;
+      for (let p = el.parent; p; p = p.parent) if (p.cls && p.cls.some(ours)) return false;
       return true;
     });
     const keyOf = (el, t) => (t === 'date' ? el.parent : groupKey(el));

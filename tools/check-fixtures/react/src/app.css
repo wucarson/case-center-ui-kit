@@ -20,3 +20,5 @@
 @media (max-width: 600px) { .layout { gap: var(--space-2); } }
 /* amoebic-ignore hard-coded: 品牌商標的指定色 */
 .logo { color: #ff6600; }
+.x-rating { display: inline-flex; gap: var(--space-1); }
+.x-rating .x-star { color: var(--color-primary); background: none; }

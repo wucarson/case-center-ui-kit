@@ -1,0 +1,9 @@
+{
+  "name": "bad-chip",
+  "title": "標籤晶片",
+  "use": "可移除的標籤。",
+  "considered": [],
+  "parts": [
+    { "name": "root", "selector": ".btn", "element": "span" }
+  ]
+}

@@ -1,5 +1,11 @@
 # @wucarson/amoebic-styles
 
+## 0.8.0
+
+### Minor Changes
+
+- 套件沒有的元件改成「草稿 → 回報 → 確認」：專案寫 `amoebic-custom/<名稱>.json`（格式同規格檔，多 `considered`：考慮過哪些元件、為什麼不適合），`npx amoebic check` 用草稿檢查結構、狀態同步、讀屏名稱，新規則 `custom` 檢查草稿本身；新指令 `npx amoebic missing` 列出草稿，`--issue <名稱>` 產生不含路徑與專案名稱的 issue 內文。`explain` 名稱比對先找完全相同（segmented 不再對到 segmented-bar）。
+
 ## 0.7.0
 
 ### Minor Changes

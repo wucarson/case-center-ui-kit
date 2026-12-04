@@ -1,0 +1,35 @@
+{
+  "name": "rating",
+  "title": "評分",
+  "status": "draft",
+  "description": "1–5 顆星，可以半顆。",
+  "use": "給 1–5 顆星的評分。",
+  "considered": [
+    { "use": "segmented", "reason": "要能半顆星，分段切換做不到" },
+    { "use": "Combo", "reason": "評分要一眼看到星數，下拉要點開才看得到" }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".x-rating",
+      "element": "div",
+      "classes": { "x-rating": "外層", "dis": "停用" },
+      "attrs": {
+        "role": { "values": ["slider"], "required": true },
+        "aria-valuenow": { "required": true },
+        "aria-disabled": { "values": ["true"] },
+        "aria-label": {}
+      },
+      "sync": [{ "class": "dis", "attr": "aria-disabled", "value": "true" }],
+      "label": "沒有可見標籤時要給 aria-label"
+    },
+    {
+      "name": "star",
+      "selector": ".x-rating > .x-star",
+      "element": "button",
+      "classes": { "x-star": "一顆星", "on": "已選" }
+    }
+  ],
+  "states": [{ "on": ".x-rating", "name": "disabled", "mark": ".dis ＋ aria-disabled=\"true\"", "description": "停用" }],
+  "keyboard": [{ "keys": "←→", "action": "減少／增加半顆星" }]
+}

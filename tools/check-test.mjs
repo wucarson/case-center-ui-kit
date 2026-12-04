@@ -64,7 +64,8 @@ for (const fw of FW) {
   const wrong = want.msgs.filter((x) => !res.findings.some((f) => `${rel(f)}:${f.line} ${f.rule}` === x.key && f.msg.includes(x.text)));
   ok(want.msgs.length && !wrong.length, `樣本 ${fw}：建議的元件 ${want.msgs.length - wrong.length}／${want.msgs.length} 正確${wrong.map((x) => `\n    ${x.key} 應建議 ${x.text}：${res.findings.filter((f) => `${rel(f)}:${f.line} ${f.rule}` === x.key).map((f) => f.msg).join('｜') || '沒抓到'}`).join('')}`);
   const rules = new Set([...want].map((x) => x.split(' ')[1]));
-  const lack = RULES.map((r) => r.name).filter((r) => r !== 'appearance' && !rules.has(r));   // appearance 只在下載包啟用，見 5.
+  // appearance 只在下載包啟用（見 5.）；元件草稿與框架無關，只在 react 樣本放（見 6.）
+  const lack = RULES.map((r) => r.name).filter((r) => r !== 'appearance' && !(r === 'custom' && fw !== 'react') && !rules.has(r));
   ok(!lack.length, `樣本 ${fw}：七條規則都有樣本${lack.length ? `（缺 ${lack.join('、')}）` : ''}`);
   const grouped = format(res).length;
   const plain = res.findings.map((f) => `${path.join(dir, rel(f))}:${f.line}: ${f.level} [${f.rule}] ${f.msg}`).join('\n').length;
@@ -202,6 +203,22 @@ const tmps = [];
   ok(!free.findings.length, `沒有鎖定檔：${free.findings.length} 個問題${free.findings.length ? '\n    ' + format(free).replace(/\n/g, '\n    ') : ''}`);
 }
 for (const d of tmps) fs.rmSync(d, { recursive: true, force: true });
+
+// 6. 元件草稿（tools/check-fixtures/react/amoebic-custom）：missing 清單、issue 內文不帶專案資訊
+{
+  const dir = path.join(root, 'tools/check-fixtures/react');
+  const run = (...a) => { try { return { code: 0, out: execFileSync(process.execPath, [bin, ...a], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) }; } catch (e) { return { code: e.status, out: (e.stdout || '') + (e.stderr || '') }; } };
+  const list = run('missing').out;
+  const rating = list.split('\n').find((l) => l.startsWith('評分（rating）')) || '';
+  ok(rating.includes('segmented（') && rating.includes('combo（') && rating.includes('用在 4 處') && /bad-chip.*草稿有 2 個錯誤/.test(list),
+    `missing：${rating || '沒列出 rating'}`);
+  const is = run('missing', '--issue', 'rating');
+  const leak = ['src/', 'amoebic-custom', 'check-fixture-react', dir, root].filter((x) => is.out.includes(x));
+  ok(is.code === 0 && is.out.startsWith('標題：[元件需求] 評分（rating）') && is.out.includes('分段切換（segmented）') && !leak.length,
+    `missing --issue：${is.out.split('\n').length} 行${leak.length ? `，含專案資訊：${leak.join('、')}` : '，不含路徑與專案名稱'}`);
+  const badIssue = run('missing', '--issue', 'bad-chip');
+  ok(badIssue.code === 1 && badIssue.out.includes('有 2 個錯誤'), `missing --issue：草稿有錯時不產生（${badIssue.out.trim()}）`);
+}
 
 console.log(bad ? `\n${bad} 項失敗` : '\n全部通過');
 process.exit(bad ? 1 : 0);

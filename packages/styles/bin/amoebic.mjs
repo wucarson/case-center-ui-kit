@@ -2,8 +2,10 @@
 // Amoebic UI 專案檢查
 //   npx amoebic check [路徑] [--changed] [--fix] [--json] [--report-unused-ignores]
 //   npx amoebic explain <規則或元件>
+//   npx amoebic missing [路徑]｜npx amoebic missing --issue <名稱> [路徑]
 // 結束代碼：0 沒有錯誤、1 無法執行、2 有錯誤
 import { RULES, check, format, loadIndex } from '../check/index.mjs';
+import { kitSpec } from '../check/rules/custom.mjs';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const flags = new Set(rest.filter((a) => a.startsWith('--')));
@@ -15,6 +17,8 @@ const HELP = `用法：
     --fix                        自動換掉「完全等於 token」的寫死值
     --json                       JSON 輸出
     --report-unused-ignores      列出沒擋到問題的例外註解
+  npx amoebic missing [路徑]     列出元件草稿（amoebic-custom/*.json：套件沒有的元件）
+    --issue <名稱>               產生 GitHub issue 內文（使用者同意後才用）
   npx amoebic explain <名稱>     規則（${RULES.map((r) => r.name).join('、')}）或元件（Switch、ccSwitch、switch、開關）的重點說明`;
 
 function explain(q) {
@@ -23,10 +27,7 @@ function explain(q) {
   if (rule) return [`${rule.name}（${rule.level === 'error' ? '錯誤' : '警告'}）`, ...rule.explain, `例外：// amoebic-ignore ${rule.name}: 原因`].join('\n');
   const ix = loadIndex();
   const k = q.replace(/^</, '').replace(/>$/, '').replace(/^\[|\]$/g, '');
-  const low = k.toLowerCase();
-  const spec = Object.keys(ix.specs).find((s) => s === low || ix.specs[s].title === k
-    || ['react', 'vue'].some((fw) => ix.names[s][fw].some((n) => n.toLowerCase() === low))
-    || ix.names[s].angular.some((n) => n.toLowerCase().includes(low.startsWith('cc') ? low : 'cc' + low)));
+  const spec = kitSpec(ix, k);
   if (!spec) return `找不到「${q}」。規則：${RULES.map((r) => r.name).join('、')}；元件：${Object.keys(ix.specs).join('、')}`;
   const s = ix.specs[spec], n = ix.names[spec];
   const out = [`${s.title}（${spec}）：${s.use}`];
@@ -45,8 +46,51 @@ function explain(q) {
   return out.join('\n');
 }
 
+// ── 元件草稿 ──────────────────────────────────────────
+const cut = (t, n = 30) => (String(t).length > n ? String(t).slice(0, n) + '…' : String(t));
+const kitName = (ix, q) => { const k = kitSpec(ix, q); return k ? `${ix.specs[k].title}（${k}）` : q; };
+
+function missing(drafts) {
+  if (!drafts.length) return '沒有元件草稿（amoebic-custom/*.json）';
+  const ix = loadIndex();
+  const out = drafts.map((d) => {
+    const why = (d.considered || []).map((c) => `${kitSpec(ix, c.use) || c.use}（${cut(c.reason, 20)}）`).join('、');
+    const state = d.errors ? `草稿有 ${d.errors} 個錯誤 → npx amoebic check` : `用在 ${d.uses} 處`;
+    return `${d.title || d.name}（${d.name}）：${cut(d.use || '')}｜考慮過 ${why || '（沒寫）'}｜${state}｜${d.file}`;
+  });
+  out.push(`共 ${drafts.length} 個元件草稿。回報給使用者確認；使用者同意後才 npx amoebic missing --issue <名稱> 產生 issue 內文。`);
+  return out.join('\n');
+}
+
+// issue 內文：只用草稿欄位（公開 repo，不放路徑、專案名稱）
+function issue(d) {
+  const ix = loadIndex();
+  const out = [`標題：[元件需求] ${d.title}（${d.name}）`, '', '## 用途', d.use + (d.description ? `\n${d.description}` : ''), '', '## 為什麼現有元件不適合'];
+  for (const c of d.considered) out.push(`- ${kitName(ix, c.use)}：${c.reason}`);
+  out.push('', '## 結構');
+  for (const p of d.parts) {
+    const cls = Object.entries(p.classes || {}).map(([k, v]) => `${k}（${v}）`).join('、');
+    const attrs = Object.entries(p.attrs || {}).map(([k, r]) => `${k}${r.values ? `="${r.values.join('|')}"` : ''}${r.required ? '（必填）' : ''}`).join('、');
+    out.push(`- ${p.name} \`${p.selector}\`（<${p.element}>）${cls ? `：class ${cls}` : ''}${attrs ? `；屬性 ${attrs}` : ''}${p.label ? `；讀屏名稱：${p.label}` : ''}`);
+  }
+  if (d.states?.length) { out.push('', '## 狀態'); for (const x of d.states) out.push(`- ${x.name}：${x.mark}${x.description ? `（${x.description}）` : ''}`); }
+  if (d.keyboard?.length) { out.push('', '## 鍵盤'); for (const k of d.keyboard) out.push(`- ${k.keys}：${k.action}`); }
+  out.push('', '---', '送出前確認內文沒有專案名稱、客戶或個人資料。');
+  return out.join('\n');
+}
+
 try {
-  if (cmd === 'check') {
+  if (cmd === 'missing') {
+    const name = flags.has('--issue') ? args[0] : null;
+    const res = check({ target: (name ? args[1] : args[0]) || '.' });
+    if (!name) console.log(missing(res.drafts));
+    else {
+      const d = res.drafts.find((x) => x.name === name);
+      if (!d) { console.error(`amoebic：找不到元件草稿「${name}」（${res.drafts.map((x) => x.name).join('、') || '沒有草稿'}）`); process.exitCode = 1; }
+      else if (d.errors) { console.error(`amoebic：草稿「${name}」有 ${d.errors} 個錯誤，先修好（npx amoebic check）`); process.exitCode = 1; }
+      else console.log(issue(d));
+    }
+  } else if (cmd === 'check') {
     const res = check({ target: args[0] || '.', changed: flags.has('--changed'), fix: flags.has('--fix'), unused: flags.has('--report-unused-ignores') });
     if (flags.has('--json')) console.log(JSON.stringify({ files: res.files, ms: Math.round(res.ms), fixed: res.fixed, findings: res.findings.map((f) => ({ file: f.file.rel, line: f.line, rule: f.rule, level: f.level, message: f.msg, fixable: !!f.fix })) }));
     else console.log(format(res));

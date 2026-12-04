@@ -5,6 +5,7 @@ import { SR_ONLY_STYLE, fieldClass, fieldInputClass, fieldMark, leftField } from
 
 /** 自己就是輸入框區（.ff-i）的元件（放在欄位裡的下拉、多選）：欄位外框就不再包一層 */
 export const FIELD_BOX = new InjectionToken<unknown>('FIELD_BOX');
+let seq = 0;
 
 /**
  * 表單欄位外框：標籤＋輸入框＋說明／錯誤。輸入框聚焦時整框換主色並加光圈。
@@ -14,6 +15,8 @@ export const FIELD_BOX = new InjectionToken<unknown>('FIELD_BOX');
  *   </div>
  * 下拉、多選直接放進來（它們自己就是輸入框區）：
  *   <div ccFormField label="所屬專案" required><div ccCombo [items]="projects" label="所屬專案"></div></div>
+ * 單選、勾選清單、日期等元件加 group：不包輸入框外框，外框改 role="group"：
+ *   <div ccFormField label="分組方式" [required]="true" [group]="true"><div ccRadioGroup [options]="groups" aria-label="分組方式"></div></div>
  * 裡面的控制項接了表單（formControlName／ngModel）時，自動帶入：
  *   停用（control.disable()）、錯誤樣式（驗證不通過且碰過）、必填星號（有 Validators.required）。
  *   錯誤訊息文字仍由 error 給：<div ccFormField label="名稱" [error]="f.controls.name.invalid && f.controls.name.touched ? '請輸入名稱' : ''">
@@ -21,8 +24,8 @@ export const FIELD_BOX = new InjectionToken<unknown>('FIELD_BOX');
 @Component({
   selector: '[ccFormField]',
   imports: [NgTemplateOutlet],
-  host: { '[class]': 'cls()', '(focusin)': 'focus.set(true)', '(focusout)': 'onOut($event)' },
-  template: `<ng-template #content><ng-content /></ng-template><label class="ff-l" [attr.for]="htmlFor() ?? null">{{ label() }}@if (mark() === 'req') {<span class="req" aria-hidden="true">*</span>} @else if (mark() === 'opt') {<span class="opt">（選填）</span>}@if (isRequired()) {<span class="sr-only" [style]="srOnly">必填</span>}@if (empty()) {<span class="ff-e">{{ emptyLabel() }}</span>}</label>@if (box()) {<ng-container *ngTemplateOutlet="content" />} @else {<div [class]="boxCls()"><ng-container *ngTemplateOutlet="content" /></div>}@if (!error()) {<div class="ff-h"><span>{{ help() }}</span>@if (counter()) {<span class="cnt" aria-live="polite">{{ counter() }}</span>}</div>}<div class="ff-x" [attr.role]="error() ? 'alert' : null">{{ error() }}</div>`,
+  host: { '[class]': 'cls()', '[attr.role]': "group() ? 'group' : null", '[attr.aria-labelledby]': 'group() ? lid : null', '[attr.aria-describedby]': 'group() && error() ? xid : null', '(focusin)': 'focus.set(true)', '(focusout)': 'onOut($event)' },
+  template: `<ng-template #content><ng-content /></ng-template><ng-template #mk>{{ label() }}@if (mark() === 'req') {<span class="req" aria-hidden="true">*</span>} @else if (mark() === 'opt') {<span class="opt">（選填）</span>}@if (isRequired()) {<span class="sr-only" [style]="srOnly">必填</span>}@if (empty()) {<span class="ff-e">{{ emptyLabel() }}</span>}</ng-template>@if (group()) {<span class="ff-l" [id]="lid"><ng-container *ngTemplateOutlet="mk" /></span>} @else {<label class="ff-l" [attr.for]="htmlFor() ?? null"><ng-container *ngTemplateOutlet="mk" /></label>}@if (box() || group()) {<ng-container *ngTemplateOutlet="content" />} @else {<div [class]="boxCls()"><ng-container *ngTemplateOutlet="content" /></div>}@if (!error()) {<div class="ff-h"><span>{{ help() }}</span>@if (counter()) {<span class="cnt" aria-live="polite">{{ counter() }}</span>}</div>}<div class="ff-x" [attr.id]="group() ? xid : null" [attr.role]="error() ? 'alert' : null">{{ error() }}</div>`,
 })
 export class FormField {
   readonly label = input.required<string>();
@@ -45,7 +48,12 @@ export class FormField {
   readonly multiline = input(false);
   /** 給 label 對應的輸入框 id */
   readonly htmlFor = input<string>();
+  /** 群組：放單選、勾選清單、日期等元件，不包輸入框外框；外框改 role="group"，標籤用 aria-labelledby 對應 */
+  readonly group = input(false);
 
+  private readonly id = `cc-ff-${++seq}`;
+  protected readonly lid = this.id + 'l';
+  protected readonly xid = this.id + 'x';
   protected readonly focus = signal(false);
   protected readonly srOnly = SR_ONLY_STYLE;
   protected readonly box = contentChild(FIELD_BOX);
@@ -59,7 +67,7 @@ export class FormField {
   readonly isDisabled = computed(() => this.disabled() || this.ctlDisabled());
   readonly hasError = computed(() => !!this.error() || this.ctlInvalid());
   readonly isRequired = computed(() => this.required() || this.ctlRequired());
-  protected readonly cls = computed(() => fieldClass({ readOnly: this.readOnly(), disabled: this.isDisabled(), error: this.hasError(), focus: this.focus() }));
+  protected readonly cls = computed(() => fieldClass({ readOnly: this.readOnly(), disabled: this.isDisabled(), error: this.hasError(), focus: this.focus() && !this.group() }));
 
   constructor() {
     effect((onCleanup) => {

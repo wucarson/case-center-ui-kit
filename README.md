@@ -55,7 +55,7 @@
 3. **加 `.npmrc`**：把本 repo 的 [`.npmrc.example`](.npmrc.example) 複製到專案根目錄，改名 `.npmrc`。
 4. **安裝**：
    ```sh
-   npm i @wucarson/amoebic-react     # Vue、Angular 換成 amoebic-vue、amoebic-angular；樣式（amoebic-styles）會一起裝
+   npm i @wucarson/amoebic-react @wucarson/amoebic-styles @wucarson/amoebic-tokens   # Vue、Angular 換第一個
    ```
 
 CI 也一樣：`actions/setup-node` 設 `registry-url: https://npm.pkg.github.com`、`scope: '@wucarson'`，並把 `NODE_AUTH_TOKEN` 設為有 `read:packages` 的 token。

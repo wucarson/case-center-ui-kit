@@ -23,7 +23,7 @@ const exportsOf = (file) => new Set([...read(file).matchAll(/export\s*\{([^}]*)\
 const NG = {};   // Angular 類別名 → 標記
 for (const f of fs.readdirSync(at('packages', 'angular', 'src'))) {
   for (const [, sel, cls] of read('packages', 'angular', 'src', f).matchAll(/selector:\s*'([^']+)'[\s\S]*?export class (\w+)/g)) {
-    const m = sel.split(',')[0].trim().match(/^(\w*)\[(\w+)\]$/);
+    const m = sel.split(',')[0].trim().match(/^([\w-]*)\[(\w+)\]$/);
     if (m) NG[cls] = `<${m[1] || 'div'} ${m[2]}>`;
   }
 }
@@ -36,7 +36,7 @@ const FW = {
 // 規格名 → 元件名（同名的照 PascalCase；例外列在這裡）
 const pascal = (s) => s.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
 const MAIN = { dialog: 'ConfirmDialog', 'hold-to-confirm': 'HoldConfirm', toast: 'Toaster' };
-const EXTRA = { checkbox: ['CheckboxList'], menu: ['MenuPanel'], 'form-field': ['TextField', 'FieldControl'], 'data-table': ['DueCell', 'SortTh'], toast: ['toast()'] };
+const EXTRA = { checkbox: ['CheckboxList'], menu: ['MenuPanel'], 'form-field': ['TextField', 'FieldControl'], 'data-table': ['DueCell', 'SortTh', 'TableCell'], toast: ['toast()'] };
 const comps = (name, fw) => [MAIN[name] || pascal(name), ...(EXTRA[name] || [])].filter((n) => n.endsWith('()') || FW[fw].names.has(n));
 const shown = (n, fw) => (fw === 'angular' && NG[n] ? `\`${NG[n]}\`（${n}）` : `\`${n}\``);
 const nameOf = Object.fromEntries(specs.map((s) => [s.name, s]));
@@ -49,43 +49,74 @@ if (missing.length) { console.error('找不到元件：' + missing.join(', ')); 
 // 3. 每個框架的範例與 AI.md
 const EXAMPLE = {
   react: `\`\`\`tsx
-import '@wucarson/amoebic-styles/components.css';   // 入口引入一次（含預設 token）
-import { Button, Combo, FormField, TextField } from '@wucarson/amoebic-react';
+import '@wucarson/amoebic-tokens/tokens.css';        // 入口引入一次：token（自訂樣式用）
+import '@wucarson/amoebic-styles/components.css';    // 入口引入一次：元件樣式
+import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField, type BadgeTone } from '@wucarson/amoebic-react';
 
 <TextField label="案件名稱" required value={title} onChange={(e) => setTitle(e.target.value)} />
-<FormField label="案件類型" required>
-  <Combo inField label="案件類型" items={types} value={type} onChange={setType} />
+<FormField label="所屬專案" required>
+  <Combo inField label="所屬專案" items={projects} value={project} onChange={setProject} />
+</FormField>
+{/* 單選、勾選清單、日期：FormField 加 group，不再包一層框 */}
+<FormField label="案件類型" required group error={typeError}>
+  <RadioGroup aria-label="案件類型" options={types} value={type} onChange={setType} />
 </FormField>
 <Button variant="primary" onClick={save}>儲存</Button>
+
+{/* 儲存格放元件：cells＝欄位 key → 內容 */}
+<DataTable label="案件列表" columns={columns} rows={rows}
+  cells={{ status: (row) => <StatusBadge label={String(row.status)} tone={row.tone as BadgeTone} /> }} />
 \`\`\``,
   vue: `\`\`\`vue
 <script setup lang="ts">
-import '@wucarson/amoebic-styles/components.css';   // 入口引入一次（含預設 token）
-import { Button, Combo, FormField, TextField } from '@wucarson/amoebic-vue';
+import '@wucarson/amoebic-tokens/tokens.css';        // 入口引入一次：token（自訂樣式用）
+import '@wucarson/amoebic-styles/components.css';    // 入口引入一次：元件樣式
+import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField } from '@wucarson/amoebic-vue';
 </script>
 
 <template>
   <TextField label="案件名稱" required v-model="title" />
-  <FormField label="案件類型" required>
-    <Combo in-field label="案件類型" :items="types" v-model="type" />
+  <FormField label="所屬專案" required>
+    <Combo in-field label="所屬專案" :items="projects" v-model="project" />
+  </FormField>
+  <!-- 單選、勾選清單、日期：FormField 加 group，不再包一層框 -->
+  <FormField label="案件類型" required group :error="typeError">
+    <RadioGroup aria-label="案件類型" :options="types" v-model="type" />
   </FormField>
   <Button variant="primary" @click="save">儲存</Button>
+
+  <!-- 儲存格放元件：插槽 #cell-欄位 key -->
+  <DataTable label="案件列表" :columns="columns" :rows="rows">
+    <template #cell-status="{ row }"><StatusBadge :label="row.status" :tone="row.tone" /></template>
+  </DataTable>
 </template>
 \`\`\``,
   angular: `\`\`\`ts
-// styles.css：@import '@wucarson/amoebic-styles';（含預設 token）
-import { Button, Combo, FieldControl, FormField } from '@wucarson/amoebic-angular';
-@Component({ imports: [Button, Combo, FieldControl, FormField, FormsModule], template: \`
+// styles.css：
+//   @import '@wucarson/amoebic-tokens/tokens.css';   token（自訂樣式用）
+//   @import '@wucarson/amoebic-styles';              元件樣式
+import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBadge, TableCell } from '@wucarson/amoebic-angular';
+@Component({ imports: [Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBadge, TableCell, FormsModule], template: \`
   <div ccFormField label="案件名稱" [required]="true" htmlFor="title">
     <input ccFieldControl id="title" [(ngModel)]="title">
   </div>
-  <div ccFormField label="案件類型" [required]="true">
-    <div ccCombo label="案件類型" [items]="types" [(value)]="type"></div>
+  <div ccFormField label="所屬專案" [required]="true">
+    <div ccCombo label="所屬專案" [items]="projects" [(value)]="project"></div>
+  </div>
+  <!-- 單選、勾選清單、日期：加 [group]="true"，不再包一層框 -->
+  <div ccFormField label="案件類型" [required]="true" [group]="true" [error]="typeError">
+    <div ccRadioGroup aria-label="案件類型" [options]="types" [(value)]="type"></div>
   </div>
   <button ccButton variant="primary" (click)="save()">儲存</button>
+
+  <!-- 儲存格放元件：ng-template ccCell="欄位 key" -->
+  <div ccDataTable label="案件列表" [columns]="columns" [rows]="rows">
+    <ng-template ccCell="status" let-row><span ccStatusBadge [label]="row.status" [tone]="row.tone"></span></ng-template>
+  </div>
 \` })
 \`\`\``,
 };
+const INSTALL = (pkg) => `\`npm i ${pkg} @wucarson/amoebic-styles @wucarson/amoebic-tokens\`（三個都要列在 package.json；套件在 GitHub Packages，專案要有 \`.npmrc\`）`;
 const BIND = {
   react: '表單值：`value`＋`onChange`（受控）或 `defaultValue`＋`name`（非受控）；勾選類用 `checked`。',
   vue: '表單值一律 `v-model`（勾選類綁 `checked`，其餘綁 `value`）。',
@@ -100,14 +131,15 @@ for (const [fw, f] of Object.entries(FW)) {
 
 ## 規則
 1. **用套件，不要重刻**：下表有的元件一律從 \`${f.pkg}\` 引入。不要自己寫同樣的元件，也不要用其他 UI 函式庫或 Tailwind 重做外觀。
-2. **樣式引入一次**：入口引入 \`@wucarson/amoebic-styles\`（元件樣式＋預設 token）。不要覆寫元件的 class。
-3. **顏色、尺寸用 token**：寫版面或自訂樣式時用 CSS 變數（\`--color-*\`、\`--radius-*\`、\`--space-*\`、\`--text-*\`、\`--shadow-*\`），不要寫死色碼與數值。這些變數在 \`@wucarson/amoebic-tokens\`：另外安裝，入口引入 \`@wucarson/amoebic-tokens/tokens.css\`。
+2. **安裝與引入**：${INSTALL(f.pkg)}。入口各引入一次 \`@wucarson/amoebic-tokens/tokens.css\` 和 \`@wucarson/amoebic-styles\`（見範例）。不要覆寫元件的 class。
+3. **顏色、尺寸用 token**：寫版面或自訂樣式時用 CSS 變數（\`--color-*\`、\`--radius-*\`、\`--space-*\`、\`--text-*\`、\`--shadow-*\`），不要寫死色碼與數值。
 4. **要改外觀就改 token**：在 \`:root\` 或元件外層改值，元件會一起變。
    - 狀態：\`--state-hover-bg\`、\`--state-selected-bg\`、\`--state-selected-fg\`、\`--state-checked\`、\`--state-disabled-*\`、\`--state-focus-ring\`
    - 控制項：\`--control-height-sm|md|lg\`、\`--control-padding-x\`、\`--control-radius\`
 5. **套件沒有的元件**：用上面同一套 token 做，狀態 class 照慣例（\`.on\` 選中、\`.open\` 展開、\`.dis\` 停用、\`.bad\` 錯誤），滑過與聚焦用 \`:hover\`、\`:focus-visible\`。
-6. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 \`label\`／\`aria-label\` 一定要給。
-7. ${BIND[fw]}
+6. **常見組合**：單選、勾選清單、日期要標籤或錯誤訊息時，包在表單欄位的群組用法（group）裡，不要自己拼標籤；表格儲存格要放徽章等元件時用自訂儲存格（見範例），不要自己做表格。
+7. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 \`label\`／\`aria-label\` 一定要給。
+8. ${BIND[fw]}
 
 ## 範例
 ${EXAMPLE[fw]}

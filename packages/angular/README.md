@@ -3,7 +3,7 @@
 Amoebic UI 的 Angular 元件（Angular 22，standalone）。
 
 ```sh
-npm i @wucarson/amoebic-angular
+npm i @wucarson/amoebic-angular @wucarson/amoebic-styles @wucarson/amoebic-tokens
 ```
 
 套件發佈在 GitHub Packages：專案根目錄要有 `.npmrc`，並設好 `GITHUB_TOKEN`（見 [安裝說明](https://github.com/wucarson/case-center-ui-kit#安裝)）。樣式在 `styles.css` 引入一次：`@import '@wucarson/amoebic-styles';`

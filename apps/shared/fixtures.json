@@ -86,6 +86,10 @@
       [
         "唯讀 Read-only",
         "<div class=\"ff ro\">\n      <div class=\"ff-l\">所屬專案</div>\n      <div class=\"ff-i\"><span>變電站季度保養</span><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9.5\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg></div>\n      <div class=\"ff-h\"><span>由所屬案件帶入</span></div>\n      <div class=\"ff-x\"></div></div>"
+      ],
+      [
+        "群組 Group",
+        "<div class=\"ff \" role=\"group\">\n      <div class=\"ff-l\">分組方式<span class=\"req\">*</span></div>\n      <div class=\"rads\" style=\"width:100%\"><div class=\"rad on\"><i></i>依部門</div><div class=\"rad\"><i></i>依專案</div><div class=\"rad\"><i></i>依成員</div></div>\n      <div class=\"ff-h\"><span>列表依這個欄位分組</span></div>\n      <div class=\"ff-x\"></div></div>"
       ]
     ],
     "states": [
@@ -604,6 +608,10 @@
       [
         "到期欄 Due cell",
         "<div class=\"dues\"><span class=\"due-r\">11-09<span class=\"tagx d\">逾期 3 天</span></span><span class=\"due-r\">11-12<span class=\"tagx w\">今天</span></span><span class=\"due-r\">11-14<span class=\"tagx w\">2 天內</span></span><span class=\"due-r\">11-28</span></div>"
+      ],
+      [
+        "自訂儲存格 Custom cell",
+        "<div class=\"tb\" style=\"width:100%\"><div class=\"tr hd\" style=\"grid-template-columns:76px minmax(0,1fr) 84px\"><span>案號</span><span>名稱</span><span>狀態</span></div><div class=\"tr\" style=\"grid-template-columns:76px minmax(0,1fr) 84px\"><span class=\"id\">C-1042</span><span>官網改版</span><span><span class=\"bdg t-a \"><i></i>進行中</span></span></div><div class=\"tr\" style=\"grid-template-columns:76px minmax(0,1fr) 84px\"><span class=\"id\">C-1038</span><span>機房巡檢</span><span><span class=\"bdg t-c \"><i></i>已結案</span></span></div></div>"
       ]
     ],
     "states": [

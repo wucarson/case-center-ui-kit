@@ -8997,9 +8997,9 @@ ${stamp()}
     const IC = (d) => `<svg class="ic" viewBox="0 0 24 24">${d}</svg>`;
     const I_TRASH = IC('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'), I_PLUS = IC('<path d="M12 5v14M5 12h14"/>'), I_SEARCH = IC('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>'), I_LOCK = IC('<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>');
     // 表單欄位樣本：o = { label, mark: 'req'|'opt'|'', empty, cls, input, help, cnt, err }
-    const FF = (o) => `<div class="ff ${o.cls || ''}">
+    const FF = (o) => `<div class="ff ${o.cls || ''}"${o.group ? ' role="group"' : ''}>
       <div class="ff-l">${o.label}${o.mark === 'req' ? '<span class="req">*</span>' : o.mark === 'opt' ? '<span class="opt">（選填）</span>' : ''}${o.empty ? '<span class="ff-e">尚未填寫</span>' : ''}</div>
-      <div class="ff-i${o.ta ? ' ta' : ''}">${o.input}</div>
+      ${o.group ? o.input : `<div class="ff-i${o.ta ? ' ta' : ''}">${o.input}</div>`}
       ${o.err ? '' : `<div class="ff-h"><span>${o.help || ''}</span>${o.cnt ? `<span class="cnt">${o.cnt}</span>` : ''}</div>`}
       <div class="ff-x">${o.err || ''}</div></div>`;
     const PH = (t) => `<span class="ph">${t}</span>`, Q = (t) => `<span class="q">${t}</span>`;
@@ -9182,6 +9182,12 @@ ${stamp()}
   [readonly]="true" help="由所屬案件帶入">
   <input id="wo-proj" readonly [value]="project().name" />
 </app-form-field>`],
+          ['群組 Group', '單選、勾選清單、日期這類自己有框或沒有輸入框的元件：只借標籤、說明與錯誤，不再包一層框', FF({ label: '分組方式', mark: 'req', group: true, input: '<div class="rads" style="width:100%"><div class="rad on"><i></i>依部門</div><div class="rad"><i></i>依專案</div><div class="rad"><i></i>依成員</div></div>', help: '列表依這個欄位分組' }), `<!-- group：外框變成 role="group"，標籤用 aria-labelledby 對應 -->
+<div ccFormField label="分組方式" [required]="true" [group]="true"
+     help="列表依這個欄位分組" [error]="groupError">
+  <div ccRadioGroup [options]="groups" [(value)]="groupBy"
+       aria-label="分組方式"></div>
+</div>`],
         ],
         s: [
           ['Default', FF({ label: '工單名稱', mark: 'req', input: PH('例如：機房巡檢') })],
@@ -9520,6 +9526,14 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
           ['到期欄 Due cell', '逾期紅、3 天內與今天琥珀；已結案只顯示日期', `<div class="dues">${DUE('11-09', '逾期 3 天', 'd')}${DUE('11-12', '今天', 'w')}${DUE('11-14', '2 天內', 'w')}${DUE('11-28')}</div>`, `<td>
   <app-due-cell [due]="c.due" [closed]="c.status === '已結案'" />
 </td>`],
+          ['自訂儲存格 Custom cell', '儲存格放元件（例：狀態徽章）；其他欄照常顯示文字', `<div class="tb" style="width:100%"><div class="tr hd" style="grid-template-columns:76px minmax(0,1fr) 84px"><span>案號</span><span>名稱</span><span>狀態</span></div><div class="tr" style="grid-template-columns:76px minmax(0,1fr) 84px"><span class="id">C-1042</span><span>官網改版</span><span>${BDG('進行中', 't-a')}</span></div><div class="tr" style="grid-template-columns:76px minmax(0,1fr) 84px"><span class="id">C-1038</span><span>機房巡檢</span><span>${BDG('已結案', 't-c')}</span></div></div>`, `<!-- 欄位 key 對應一個範本；沒有範本的欄照常顯示文字 -->
+<div ccDataTable label="案件列表" [columns]="cols" [rows]="cases">
+  <ng-template ccCell="status" let-row>
+    <span ccStatusBadge [label]="row.status" [tone]="row.tone"></span>
+  </ng-template>
+</div>
+<!-- React：cells={{ status: (row) => <StatusBadge … /> }}
+     Vue：<template #cell-status="{ row }"><StatusBadge … /></template> -->`],
         ],
         s: [
           ['Sort none', TH('到期日', 'none')],
@@ -9795,6 +9809,7 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
         ['emptyLabel', 'string', "'尚未填寫'", '換掉「尚未填寫」的文字，例如下拉用「尚未選擇」'],
         ['help', 'string', "''", '說明文字；出現錯誤時隱藏'],
         ['error', 'string', "''", '錯誤訊息，role=alert；位置先留好，出現時欄位不跳動'],
+        ['group', 'boolean', 'false', '放單選、勾選清單、日期等元件：不包輸入框外框，外框改 role="group"'],
         ['[fieldCounter]', '內容投影', '—', '字數，放在說明列右側；加 aria-live="polite"'],
       ],
       'c-dd': [
@@ -9865,6 +9880,7 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
         ['sort', 'TableSort', '—（必填）', '排序狀態，同一張表的表頭共用'],
         ['app-due-cell due', 'string', '—（必填）', '到期日'],
         ['app-due-cell closed', 'boolean', 'false', '已結案：只顯示日期，不標逾期'],
+        ['ccCell', 'ng-template', '—', '自訂儲存格：ccCell="欄位 key"，let-row 拿到整列（React：cells；Vue：#cell-欄位 key 插槽）'],
       ],
       'c-pg': [
         ['total', 'number', '—（必填）', '總筆數'],

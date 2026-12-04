@@ -5,6 +5,10 @@ import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDia
 
 // 放在 FormField 裡的下拉／多選：field 是外框的設定
 const inField = (C: Component) => (p: Record<string, any>) => { const { field, ...rest } = p; return h(FormField, field, () => h(C, { ...rest, inField: true })); };
+// 群組外框裡放單選：radio 是 RadioGroup 的設定
+const groupField = (p: Record<string, any>) => { const { radio, ...rest } = p; return h(FormField, { ...rest, group: true } as any, () => h(RadioGroup, radio)); };
+// 自訂儲存格：badge 欄用插槽放狀態徽章
+const badgeTable = (p: Record<string, any>) => { const { badge, ...rest } = p; return h(DataTable, rest as any, { ['cell-' + badge]: ({ row }: { row: Record<string, any> }) => h(StatusBadge, { label: row[badge], tone: row.tone }) }); };
 
 /** 展示頁：把 shared/cases.ts 的每個案例用元件畫出來，給 tools/compare.mjs 截圖比對 */
 const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
@@ -13,7 +17,7 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   checkbox: (p) => (p.list ? CheckboxList : Checkbox),
   'radio-group': () => RadioGroup,
   segmented: () => Segmented,
-  'form-field': () => TextField,
+  'form-field': (p) => (p.radio ? (groupField as unknown as Component) : TextField),
   combo: (p) => (p.field ? (inField(Combo) as unknown as Component) : Combo),
   'multi-select': (p) => (p.field ? (inField(MultiSelect) as unknown as Component) : MultiSelect),
   menu: (p) => (p.inline ? MenuPanel : Menu),
@@ -42,7 +46,7 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   'filter-chips': () => FilterChips,
   'stat-row': () => StatRow,
   'segmented-bar': () => SegmentedBar,
-  'data-table': (p) => (p.columns ? DataTable : p.state ? SortTh : DueCell),
+  'data-table': (p) => (p.badge ? (badgeTable as unknown as Component) : p.columns ? DataTable : p.state ? SortTh : DueCell),
 };
 const only = new URLSearchParams(location.search).get('c');
 const list = Object.entries(CASES).filter(([n]) => (!only || n === only) && RENDER[n]).flatMap(([n, cs]) => cs.map((c) => ({ n, c })));

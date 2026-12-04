@@ -7,7 +7,10 @@ import type { StyleProp } from './util';
 
 export type TableRow = Record<string, string | number | boolean | undefined> & { key?: string; closed?: boolean };
 
-/** 資料表格：點表頭排序，換順序時各列滑到新位置；到期欄自動標逾期與即將到期。v-model:sort。規則在 core/table.ts。 */
+/**
+ * 資料表格：點表頭排序，換順序時各列滑到新位置；到期欄自動標逾期與即將到期。v-model:sort。規則在 core/table.ts。
+ * 自訂儲存格：插槽 #cell-欄位key="{ row, value }"，例：<template #cell-status="{ row }"><StatusBadge … /></template>
+ */
 const props = withDefaults(defineProps<{
   /** 表格名稱（讀屏用） */
   label: string;
@@ -41,5 +44,5 @@ const sortBy = (key: string) => {
 </script>
 
 <template>
-  <div ref="root" class="tb" role="table" :aria-label="label" :style="style as any"><div v-if="header" :class="rowClass(true)" role="row" :style="grid"><template v-for="c in columns" :key="c.key"><SortTh v-if="c.sortable" :label="c.label" :state="thState(cur, c.key)" @sort="sortBy(c.key)" /><span v-else role="columnheader" :class="c.cell === 'nm' ? 'nm' : undefined">{{ c.label }}</span></template></div><div v-for="(r, i) in sorted" :key="keyOf(r)" :data-k="keyOf(r)" :class="rowClass()" role="row" :style="!header && i === 0 ? { ...grid, borderTop: 0 } : grid"><template v-for="c in columns" :key="c.key"><DueCell v-if="c.cell === 'due'" :due="String(r[c.key] ?? '')" :today="today" :closed="!!r.closed" in-row /><span v-else :class="c.cell" role="cell">{{ r[c.key] }}</span></template></div></div>
+  <div ref="root" class="tb" role="table" :aria-label="label" :style="style as any"><div v-if="header" :class="rowClass(true)" role="row" :style="grid"><template v-for="c in columns" :key="c.key"><SortTh v-if="c.sortable" :label="c.label" :state="thState(cur, c.key)" @sort="sortBy(c.key)" /><span v-else role="columnheader" :class="c.cell === 'nm' ? 'nm' : undefined">{{ c.label }}</span></template></div><div v-for="(r, i) in sorted" :key="keyOf(r)" :data-k="keyOf(r)" :class="rowClass()" role="row" :style="!header && i === 0 ? { ...grid, borderTop: 0 } : grid"><template v-for="c in columns" :key="c.key"><DueCell v-if="c.cell === 'due'" :due="String(r[c.key] ?? '')" :today="today" :closed="!!r.closed" in-row /><span v-else :class="c.cell" role="cell"><slot :name="'cell-' + c.key" :row="r" :value="r[c.key]">{{ r[c.key] }}</slot></span></template></div></div>
 </template>

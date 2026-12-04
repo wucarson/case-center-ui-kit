@@ -4,27 +4,39 @@
 
 ## 規則
 1. **用套件，不要重刻**：下表有的元件一律從 `@wucarson/amoebic-angular` 引入。不要自己寫同樣的元件，也不要用其他 UI 函式庫或 Tailwind 重做外觀。
-2. **樣式引入一次**：入口引入 `@wucarson/amoebic-styles`（元件樣式＋預設 token）。不要覆寫元件的 class。
-3. **顏色、尺寸用 token**：寫版面或自訂樣式時用 CSS 變數（`--color-*`、`--radius-*`、`--space-*`、`--text-*`、`--shadow-*`），不要寫死色碼與數值。這些變數在 `@wucarson/amoebic-tokens`：另外安裝，入口引入 `@wucarson/amoebic-tokens/tokens.css`。
+2. **安裝與引入**：`npm i @wucarson/amoebic-angular @wucarson/amoebic-styles @wucarson/amoebic-tokens`（三個都要列在 package.json；套件在 GitHub Packages，專案要有 `.npmrc`）。入口各引入一次 `@wucarson/amoebic-tokens/tokens.css` 和 `@wucarson/amoebic-styles`（見範例）。不要覆寫元件的 class。
+3. **顏色、尺寸用 token**：寫版面或自訂樣式時用 CSS 變數（`--color-*`、`--radius-*`、`--space-*`、`--text-*`、`--shadow-*`），不要寫死色碼與數值。
 4. **要改外觀就改 token**：在 `:root` 或元件外層改值，元件會一起變。
    - 狀態：`--state-hover-bg`、`--state-selected-bg`、`--state-selected-fg`、`--state-checked`、`--state-disabled-*`、`--state-focus-ring`
    - 控制項：`--control-height-sm|md|lg`、`--control-padding-x`、`--control-radius`
 5. **套件沒有的元件**：用上面同一套 token 做，狀態 class 照慣例（`.on` 選中、`.open` 展開、`.dis` 停用、`.bad` 錯誤），滑過與聚焦用 `:hover`、`:focus-visible`。
-6. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 `label`／`aria-label` 一定要給。
-7. 表單值：`[(value)]`／`[(checked)]`，或 `ngModel`、`formControlName`（都實作 ControlValueAccessor）。
+6. **常見組合**：單選、勾選清單、日期要標籤或錯誤訊息時，包在表單欄位的群組用法（group）裡，不要自己拼標籤；表格儲存格要放徽章等元件時用自訂儲存格（見範例），不要自己做表格。
+7. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 `label`／`aria-label` 一定要給。
+8. 表單值：`[(value)]`／`[(checked)]`，或 `ngModel`、`formControlName`（都實作 ControlValueAccessor）。
 
 ## 範例
 ```ts
-// styles.css：@import '@wucarson/amoebic-styles';（含預設 token）
-import { Button, Combo, FieldControl, FormField } from '@wucarson/amoebic-angular';
-@Component({ imports: [Button, Combo, FieldControl, FormField, FormsModule], template: `
+// styles.css：
+//   @import '@wucarson/amoebic-tokens/tokens.css';   token（自訂樣式用）
+//   @import '@wucarson/amoebic-styles';              元件樣式
+import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBadge, TableCell } from '@wucarson/amoebic-angular';
+@Component({ imports: [Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBadge, TableCell, FormsModule], template: `
   <div ccFormField label="案件名稱" [required]="true" htmlFor="title">
     <input ccFieldControl id="title" [(ngModel)]="title">
   </div>
-  <div ccFormField label="案件類型" [required]="true">
-    <div ccCombo label="案件類型" [items]="types" [(value)]="type"></div>
+  <div ccFormField label="所屬專案" [required]="true">
+    <div ccCombo label="所屬專案" [items]="projects" [(value)]="project"></div>
+  </div>
+  <!-- 單選、勾選清單、日期：加 [group]="true"，不再包一層框 -->
+  <div ccFormField label="案件類型" [required]="true" [group]="true" [error]="typeError">
+    <div ccRadioGroup aria-label="案件類型" [options]="types" [(value)]="type"></div>
   </div>
   <button ccButton variant="primary" (click)="save()">儲存</button>
+
+  <!-- 儲存格放元件：ng-template ccCell="欄位 key" -->
+  <div ccDataTable label="案件列表" [columns]="columns" [rows]="rows">
+    <ng-template ccCell="status" let-row><span ccStatusBadge [label]="row.status" [tone]="row.tone"></span></ng-template>
+  </div>
 ` })
 ```
 
@@ -36,14 +48,14 @@ import { Button, Combo, FieldControl, FormField } from '@wucarson/amoebic-angula
 | 提示訊息（callout） | `<div ccCallout>`（Callout） | 說明、提醒、載入失敗等需要留在頁面上的訊息。 | 操作結果的短暫回饋 → `<div ccToaster>`（Toaster） |
 | 核取方塊（checkbox） | `<div ccCheckbox>`（Checkbox）、`<div ccCheckboxList>`（CheckboxList） | 從清單中勾選多個項目，送出後才生效。 | 切換後立即生效 → `<div ccSwitch>`（Switch）；只能選一個 → `<div ccRadioGroup>`（RadioGroup） |
 | 下拉選單（combo） | `<div ccCombo>`（Combo） | 選項超過 5 個、或要能打字找的單選。 | 選項 2–5 個且都要看得到 → `<div ccRadioGroup>`（RadioGroup）；要選多個 → `<div ccMultiSelect>`（MultiSelect） |
-| 資料表格（data-table） | `<div ccDataTable>`（DataTable）、`<span ccDueCell>`（DueCell）、`<span ccSortTh>`（SortTh） | 案件、工單、專案列表。 | 少於 5 筆且欄位少 → 卡片清單 |
+| 資料表格（data-table） | `<div ccDataTable>`（DataTable）、`<span ccDueCell>`（DueCell）、`<span ccSortTh>`（SortTh）、`<ng-template ccCell>`（TableCell） | 案件、工單、專案列表。 | 少於 5 筆且欄位少 → 卡片清單 |
 | 日期選擇（date-picker） | `<div ccDatePicker>`（DatePicker） | 選一天，例：到期日、結束日期。 | 要選一段期間 → `<div ccPeriodPicker>`（PeriodPicker） |
 | 詳情頁籤（detail-tabs） | `<div ccDetailTabs>`（DetailTabs） | 專案、案件詳情頁的主要分區。 | 列表的篩選分類 → `<div ccTabs>`（Tabs） |
 | 確認對話框（dialog） | `<div ccConfirmDialog>`（ConfirmDialog） | 刪除、結案等不能復原或影響範圍大的動作。 | 可以復原 → toast（附「復原」） |
 | 拖移排序（drag-sort） | `<div ccDragSort>`（DragSort） | 欄位顯示順序、覆核順序。 | 跨群組移動 → menu（「移動到…」） |
 | 空狀態（empty-state） | `<div ccEmptyState>`（EmptyState） | 列表、表格、面板沒有資料時。 | 只是某一個欄位沒有值 → 直接顯示「—」 |
 | 篩選標籤（filter-chips） | `<div ccFilterChips>`（FilterChips） | 列表頁的篩選列。 | 選擇條件本身 → `<div ccMultiSelect>`（MultiSelect） |
-| 表單欄位（form-field） | `<div ccFormField>`（FormField）、`<input ccFieldControl>`（FieldControl） | 表單裡的文字輸入；下拉、多選放進來時也用同一個外框。 | 系統帶入、不能修改的值 → form-field 的唯讀狀態（.ro）；從固定選項挑一個 → `<div ccCombo>`（Combo） |
+| 表單欄位（form-field） | `<div ccFormField>`（FormField）、`<input ccFieldControl>`（FieldControl） | 表單裡的文字輸入；下拉、多選放進來時也用同一個外框。單選、勾選清單、日期要標籤與錯誤訊息時，用群組（group）。 | 系統帶入、不能修改的值 → form-field 的唯讀狀態（.ro）；從固定選項挑一個 → `<div ccCombo>`（Combo） |
 | 按住確認（hold-to-confirm） | `<div ccHoldConfirm>`（HoldConfirm） | 結案、送出審核這類不可逆、但不需要輸入資訊的動作。 | 偶爾才做的刪除 → `<div ccConfirmDialog>`（ConfirmDialog） |
 | 資訊提示（info-popover） | `<div ccInfoPopover>`（InfoPopover） | 指標的算法、欄位的意思等補充說明。 | 一定要讀到的資訊 → callout，直接寫在畫面上 |
 | 操作選單（menu） | `<div ccMenu>`（Menu）、`<div ccMenuPanel>`（MenuPanel） | 一列或一張卡片上的次要動作，常用動作仍放在外面。 | 只有一到兩個動作 → `<button ccButton>`（Button）；是在選一個值，不是執行動作 → `<div ccCombo>`（Combo） |

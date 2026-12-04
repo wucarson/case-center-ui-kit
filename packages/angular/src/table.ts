@@ -1,4 +1,5 @@
-import { Component, ElementRef, Injector, afterNextRender, computed, inject, input, model, output } from '@angular/core';
+import { Component, Directive, ElementRef, Injector, TemplateRef, afterNextRender, computed, contentChildren, inject, input, model, output } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   dueTag, dueText, flipRows, isSortKey, measureRows, nextSort, rowClass, sortRows, tagClass, thLabel, thState, todayIso,
   type TableColumn, type TableSort, type ThState,
@@ -52,14 +53,25 @@ export class DueCell {
 }
 
 /**
+ * 自訂儲存格：放在 ccDataTable 裡，ccCell＝欄位 key；let-row 拿到整列、let-value 拿到這格的值。
+ *   <ng-template ccCell="status" let-row><span ccStatusBadge [label]="row.status" [tone]="row.tone"></span></ng-template>
+ */
+@Directive({ selector: 'ng-template[ccCell]' })
+export class TableCell {
+  readonly key = input.required<string>({ alias: 'ccCell' });
+  readonly tpl = inject<TemplateRef<{ $implicit: TableRow; value: unknown }>>(TemplateRef);
+}
+
+/**
  * 資料表格：點表頭排序，換順序時各列滑到新位置；到期欄自動標逾期與即將到期。
  *   <div ccDataTable label="案件列表" [columns]="cols" [rows]="cases" [(sort)]="sort"></div>
+ * 儲存格要放元件時，裡面加 <ng-template ccCell="欄位 key" let-row>…</ng-template>。
  */
 @Component({
   selector: 'div[ccDataTable]',
-  imports: [SortTh, DueCell],
+  imports: [SortTh, DueCell, NgTemplateOutlet],
   host: { class: 'tb', role: 'table', '[attr.aria-label]': 'label()' },
-  template: `@if (header()) {<div [class]="rowCls(true)" role="row" [style.grid-template-columns]="cols()">@for (c of columns(); track c.key) {@if (c.sortable) {<span ccSortTh [label]="c.label" [state]="th(c.key)" (sort)="sortBy(c.key)"></span>} @else {<span role="columnheader" [class.nm]="c.cell === 'nm'">{{ c.label }}</span>}}</div>}@for (r of sorted(); track keyOf(r); let i = $index) {<div [class]="rowCls(false)" role="row" [attr.data-k]="keyOf(r)" [style.grid-template-columns]="cols()" [style.border-top]="!header() && i === 0 ? '0' : null">@for (c of columns(); track c.key) {@if (c.cell === 'due') {<span ccDueCell [due]="str(r[c.key])" [today]="today()" [closed]="!!r.closed" [inRow]="true"></span>} @else {<span [class]="c.cell ?? ''" role="cell">{{ r[c.key] }}</span>}}</div>}`,
+  template: `@if (header()) {<div [class]="rowCls(true)" role="row" [style.grid-template-columns]="cols()">@for (c of columns(); track c.key) {@if (c.sortable) {<span ccSortTh [label]="c.label" [state]="th(c.key)" (sort)="sortBy(c.key)"></span>} @else {<span role="columnheader" [class.nm]="c.cell === 'nm'">{{ c.label }}</span>}}</div>}@for (r of sorted(); track keyOf(r); let i = $index) {<div [class]="rowCls(false)" role="row" [attr.data-k]="keyOf(r)" [style.grid-template-columns]="cols()" [style.border-top]="!header() && i === 0 ? '0' : null">@for (c of columns(); track c.key) {@if (c.cell === 'due') {<span ccDueCell [due]="str(r[c.key])" [today]="today()" [closed]="!!r.closed" [inRow]="true"></span>} @else {<span [class]="c.cell ?? ''" role="cell">@if (tplOf(c.key); as t) {<ng-container *ngTemplateOutlet="t; context: { $implicit: r, value: r[c.key] }" />} @else {<ng-container>{{ r[c.key] }}</ng-container>}</span>}}</div>}`,
 })
 export class DataTable {
   /** 表格名稱（讀屏用） */
@@ -75,6 +87,8 @@ export class DataTable {
   /** 到期欄的「今天」 */
   readonly today = input<string>();
 
+  private readonly cellDefs = contentChildren(TableCell);
+  protected tplOf(key: string) { return this.cellDefs().find((d) => d.key() === key)?.tpl ?? null; }
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
   protected readonly sorted = computed(() => sortRows(this.rows(), this.sort()));

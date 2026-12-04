@@ -4,28 +4,39 @@
 
 ## 規則
 1. **用套件，不要重刻**：下表有的元件一律從 `@wucarson/amoebic-vue` 引入。不要自己寫同樣的元件，也不要用其他 UI 函式庫或 Tailwind 重做外觀。
-2. **樣式引入一次**：入口引入 `@wucarson/amoebic-styles`（元件樣式＋預設 token）。不要覆寫元件的 class。
-3. **顏色、尺寸用 token**：寫版面或自訂樣式時用 CSS 變數（`--color-*`、`--radius-*`、`--space-*`、`--text-*`、`--shadow-*`），不要寫死色碼與數值。這些變數在 `@wucarson/amoebic-tokens`：另外安裝，入口引入 `@wucarson/amoebic-tokens/tokens.css`。
+2. **安裝與引入**：`npm i @wucarson/amoebic-vue @wucarson/amoebic-styles @wucarson/amoebic-tokens`（三個都要列在 package.json；套件在 GitHub Packages，專案要有 `.npmrc`）。入口各引入一次 `@wucarson/amoebic-tokens/tokens.css` 和 `@wucarson/amoebic-styles`（見範例）。不要覆寫元件的 class。
+3. **顏色、尺寸用 token**：寫版面或自訂樣式時用 CSS 變數（`--color-*`、`--radius-*`、`--space-*`、`--text-*`、`--shadow-*`），不要寫死色碼與數值。
 4. **要改外觀就改 token**：在 `:root` 或元件外層改值，元件會一起變。
    - 狀態：`--state-hover-bg`、`--state-selected-bg`、`--state-selected-fg`、`--state-checked`、`--state-disabled-*`、`--state-focus-ring`
    - 控制項：`--control-height-sm|md|lg`、`--control-padding-x`、`--control-radius`
 5. **套件沒有的元件**：用上面同一套 token 做，狀態 class 照慣例（`.on` 選中、`.open` 展開、`.dis` 停用、`.bad` 錯誤），滑過與聚焦用 `:hover`、`:focus-visible`。
-6. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 `label`／`aria-label` 一定要給。
-7. 表單值一律 `v-model`（勾選類綁 `checked`，其餘綁 `value`）。
+6. **常見組合**：單選、勾選清單、日期要標籤或錯誤訊息時，包在表單欄位的群組用法（group）裡，不要自己拼標籤；表格儲存格要放徽章等元件時用自訂儲存格（見範例），不要自己做表格。
+7. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 `label`／`aria-label` 一定要給。
+8. 表單值一律 `v-model`（勾選類綁 `checked`，其餘綁 `value`）。
 
 ## 範例
 ```vue
 <script setup lang="ts">
-import '@wucarson/amoebic-styles/components.css';   // 入口引入一次（含預設 token）
-import { Button, Combo, FormField, TextField } from '@wucarson/amoebic-vue';
+import '@wucarson/amoebic-tokens/tokens.css';        // 入口引入一次：token（自訂樣式用）
+import '@wucarson/amoebic-styles/components.css';    // 入口引入一次：元件樣式
+import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField } from '@wucarson/amoebic-vue';
 </script>
 
 <template>
   <TextField label="案件名稱" required v-model="title" />
-  <FormField label="案件類型" required>
-    <Combo in-field label="案件類型" :items="types" v-model="type" />
+  <FormField label="所屬專案" required>
+    <Combo in-field label="所屬專案" :items="projects" v-model="project" />
+  </FormField>
+  <!-- 單選、勾選清單、日期：FormField 加 group，不再包一層框 -->
+  <FormField label="案件類型" required group :error="typeError">
+    <RadioGroup aria-label="案件類型" :options="types" v-model="type" />
   </FormField>
   <Button variant="primary" @click="save">儲存</Button>
+
+  <!-- 儲存格放元件：插槽 #cell-欄位 key -->
+  <DataTable label="案件列表" :columns="columns" :rows="rows">
+    <template #cell-status="{ row }"><StatusBadge :label="row.status" :tone="row.tone" /></template>
+  </DataTable>
 </template>
 ```
 
@@ -44,7 +55,7 @@ import { Button, Combo, FormField, TextField } from '@wucarson/amoebic-vue';
 | 拖移排序（drag-sort） | `DragSort` | 欄位顯示順序、覆核順序。 | 跨群組移動 → menu（「移動到…」） |
 | 空狀態（empty-state） | `EmptyState` | 列表、表格、面板沒有資料時。 | 只是某一個欄位沒有值 → 直接顯示「—」 |
 | 篩選標籤（filter-chips） | `FilterChips` | 列表頁的篩選列。 | 選擇條件本身 → `MultiSelect` |
-| 表單欄位（form-field） | `FormField`、`TextField` | 表單裡的文字輸入；下拉、多選放進來時也用同一個外框。 | 系統帶入、不能修改的值 → form-field 的唯讀狀態（.ro）；從固定選項挑一個 → `Combo` |
+| 表單欄位（form-field） | `FormField`、`TextField` | 表單裡的文字輸入；下拉、多選放進來時也用同一個外框。單選、勾選清單、日期要標籤與錯誤訊息時，用群組（group）。 | 系統帶入、不能修改的值 → form-field 的唯讀狀態（.ro）；從固定選項挑一個 → `Combo` |
 | 按住確認（hold-to-confirm） | `HoldConfirm` | 結案、送出審核這類不可逆、但不需要輸入資訊的動作。 | 偶爾才做的刪除 → `ConfirmDialog` |
 | 資訊提示（info-popover） | `InfoPopover` | 指標的算法、欄位的意思等補充說明。 | 一定要讀到的資訊 → callout，直接寫在畫面上 |
 | 操作選單（menu） | `Menu`、`MenuPanel` | 一列或一張卡片上的次要動作，常用動作仍放在外面。 | 只有一到兩個動作 → `Button`；是在選一個值，不是執行動作 → `Combo` |

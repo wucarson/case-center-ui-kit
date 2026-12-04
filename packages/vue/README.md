@@ -4,7 +4,7 @@ Amoebic UI 的 Vue 元件（Vue 3.3 以上），共 35 個。外觀和[元件展
 
 ## 安裝
 ```sh
-npm i @wucarson/amoebic-vue
+npm i @wucarson/amoebic-vue @wucarson/amoebic-styles @wucarson/amoebic-tokens
 ```
 套件發佈在 GitHub Packages：專案根目錄要有 `.npmrc`，並設好 `GITHUB_TOKEN`（見 [安裝說明](https://github.com/wucarson/case-center-ui-kit#安裝)）。
 

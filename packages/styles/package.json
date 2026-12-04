@@ -1,6 +1,6 @@
 {
   "name": "@wucarson/amoebic-styles",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "元件樣式（components.css，含預設 token），三個框架共用",
   "license": "UNLICENSED",
   "repository": {

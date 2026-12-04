@@ -1,5 +1,11 @@
 # @wucarson/amoebic-styles
 
+## 0.5.0
+
+### Minor Changes
+
+- 規格檔：form-field 加群組標籤（group-label），data-table 說明自訂儲存格；COMPONENTS.md 加兩個變體。
+
 ## 0.4.0
 
 ### Minor Changes

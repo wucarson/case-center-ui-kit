@@ -44,6 +44,8 @@ const STAT3 = [{ label: '進行中案件', value: 42, unit: '件', hot: true }, 
 // 資料表格：表頭（案號、名稱、到期日）、滑過列、到期欄（今天＝11-12）
 const TB_COLS = [{ key: 'id', label: '案號', sortable: true }, { key: 'nm', label: '名稱' }, { key: 'due', label: '到期日', sortable: true }];
 const TB_ROW = [{ key: 'id', label: '案號', cell: 'id' }, { key: 'nm', label: '名稱' }];
+// 自訂儲存格：status 欄放狀態徽章（badge＝要換成徽章的欄位 key；徽章文字、色調取自同一列的 status、tone）
+const TB_BADGE = { label: '案件列表', columns: [{ key: 'id', label: '案號', cell: 'id' }, { key: 'nm', label: '名稱' }, { key: 'status', label: '狀態' }], rows: [{ id: 'C-1042', nm: '官網改版', status: '進行中', tone: 'active' }, { id: 'C-1038', nm: '機房巡檢', status: '已結案', tone: 'closed' }], cols: '76px minmax(0,1fr) 84px', badge: 'status', style: 'width:100%' };
 const DUE = (due: string) => ({ due, today: '2026-11-12' });
 const SEG4 = [{ label: '進行中', value: 43 }, { label: '待審核', value: 18 }, { label: '已完成', value: 55 }, { label: '未開始', value: 12 }];
 
@@ -117,6 +119,8 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v3', props: { label: '預估工時', required: true, value: '12', suffix: '小時' } },
     { id: 'v4', props: { label: '指派對象', required: true, prefix: 'search', placeholder: '搜尋姓名或部門', value: '' } },
     { id: 'v5', props: { label: '所屬專案', readOnly: true, value: '變電站季度保養', help: '由所屬案件帶入' } },
+    // 群組：外框放單選（radio 是 RadioGroup 的設定）
+    { id: 'v6', props: { label: '分組方式', required: true, help: '列表依這個欄位分組', radio: { value: 'dept', style: 'width:100%', 'aria-label': '分組方式', options: [{ value: 'dept', label: '依部門' }, { value: 'project', label: '依專案' }, { value: 'member', label: '依成員' }] } } },
     { id: 's0', props: { label: '工單名稱', required: true, placeholder: '例如：機房巡檢', value: '' } },
     { id: 's1', props: { label: '工單名稱', required: true, placeholder: '例如：機房巡檢', value: '' }, interact: { type: 'hover' } },
     { id: 's2', props: { label: '工單名稱', required: true, placeholder: '例如：機房巡檢', value: '' }, interact: { type: 'focus' } },
@@ -344,6 +348,7 @@ export const CASES: Record<string, Case[]> = {
   'data-table': [
     { id: 'v0', props: { label: '案件列表', columns: TB_COLS, rows: [], sort: { key: 'due', dir: 'asc' }, cols: '1fr 1fr 1fr', style: 'width:100%' } },
     { id: 'v1', group: [DUE('11-09'), DUE('11-12'), DUE('11-14'), DUE('11-28')], wrap: 'display:flex;flex-direction:column;gap:8px;align-self:center' },
+    { id: 'v2', props: TB_BADGE },
     { id: 's0', props: { label: '到期日', state: 'none' } },
     { id: 's1', props: { label: '到期日', state: 'asc' } },
     { id: 's2', props: { label: '到期日', state: 'desc' } },

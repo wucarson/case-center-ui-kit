@@ -368,6 +368,13 @@
   [readonly]="true" help="由所屬案件帶入">
   <input id="wo-proj" readonly [value]="project().name" />
 </app-form-field>
+
+<!-- 群組 Group：單選、勾選清單、日期這類自己有框或沒有輸入框的元件：只借標籤、說明與錯誤，不再包一層框。group：外框變成 role="group"，標籤用 aria-labelledby 對應 -->
+<div ccFormField label="分組方式" [required]="true" [group]="true"
+     help="列表依這個欄位分組" [error]="groupError">
+  <div ccRadioGroup [options]="groups" [(value)]="groupBy"
+       aria-label="分組方式"></div>
+</div>
 ```
 
 ### 參數
@@ -381,6 +388,7 @@
 | `emptyLabel` | `string` | `'尚未填寫'` | 換掉「尚未填寫」的文字，例如下拉用「尚未選擇」 |
 | `help` | `string` | `''` | 說明文字；出現錯誤時隱藏 |
 | `error` | `string` | `''` | 錯誤訊息，role=alert；位置先留好，出現時欄位不跳動 |
+| `group` | `boolean` | `false` | 放單選、勾選清單、日期等元件：不包輸入框外框，外框改 role="group" |
 | `[fieldCounter]` | `內容投影` | `—` | 字數，放在說明列右側；加 aria-live="polite" |
 
 ---
@@ -759,6 +767,15 @@ tabs = computed<DetailTabItem[]>(() => [
 <td>
   <app-due-cell [due]="c.due" [closed]="c.status === '已結案'" />
 </td>
+
+<!-- 自訂儲存格 Custom cell：儲存格放元件（例：狀態徽章）；其他欄照常顯示文字。欄位 key 對應一個範本；沒有範本的欄照常顯示文字 -->
+<div ccDataTable label="案件列表" [columns]="cols" [rows]="cases">
+  <ng-template ccCell="status" let-row>
+    <span ccStatusBadge [label]="row.status" [tone]="row.tone"></span>
+  </ng-template>
+</div>
+<!-- React：cells={{ status: (row) => <StatusBadge … /> }}
+     Vue：<template #cell-status="{ row }"><StatusBadge … /></template> -->
 ```
 
 ### 參數
@@ -768,6 +785,7 @@ tabs = computed<DetailTabItem[]>(() => [
 | `sort` | `TableSort` | `—（必填）` | 排序狀態，同一張表的表頭共用 |
 | `app-due-cell due` | `string` | `—（必填）` | 到期日 |
 | `app-due-cell closed` | `boolean` | `false` | 已結案：只顯示日期，不標逾期 |
+| `ccCell` | `ng-template` | `—` | 自訂儲存格：ccCell="欄位 key"，let-row 拿到整列（React：cells；Vue：#cell-欄位 key 插槽） |
 
 ---
 

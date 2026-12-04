@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import {
   dueTag, dueText, flipRows, isSortKey, measureRows, nextSort, rowClass, sortRows, tagClass, thAriaSort, thLabel, thState, todayIso,
   type TableColumn, type TableSort, type ThState,
@@ -67,12 +67,14 @@ export interface DataTableProps {
   header?: boolean;
   /** 到期欄的「今天」 */
   today?: string;
+  /** 自訂儲存格：欄位 key → 畫出內容（例：狀態徽章）；沒給的欄照常顯示文字 */
+  cells?: Record<string, (row: TableRow) => ReactNode>;
   className?: string;
   style?: string | CSSProperties;
 }
 
 /** 資料表格：點表頭排序，換順序時各列滑到新位置；到期欄自動標逾期與即將到期。 */
-export function DataTable({ label, columns, rows, sort: sortProp, onSortChange, cols, header = true, today, className, style }: DataTableProps) {
+export function DataTable({ label, columns, rows, sort: sortProp, onSortChange, cols, header = true, today, cells, className, style }: DataTableProps) {
   const [own, setOwn] = useState<TableSort>({ key: null, dir: 'asc' });
   const sort = sortProp ?? own;
   const root = useRef<HTMLDivElement>(null);
@@ -101,7 +103,7 @@ export function DataTable({ label, columns, rows, sort: sortProp, onSortChange, 
         <div key={keyOf(r)} data-k={keyOf(r)} className={rowClass()} role="row" style={!header && i === 0 ? { ...grid, borderTop: 0 } : grid}>
           {columns.map((c) => c.cell === 'due'
             ? <DueCell key={c.key} due={String(r[c.key] ?? '')} today={today} closed={!!r.closed} inRow />
-            : <span key={c.key} className={c.cell} role="cell">{r[c.key] as string}</span>)}
+            : <span key={c.key} className={c.cell} role="cell">{cells?.[c.key] ? cells[c.key](r) : (r[c.key] as string)}</span>)}
         </div>
       ))}
     </div>

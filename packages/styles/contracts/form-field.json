@@ -4,8 +4,8 @@
   "title": "表單欄位",
   "tier": "logic",
   "logic": "core/field.ts",
-  "description": "標籤＋輸入框＋說明／錯誤；輸入框聚焦時整框換主色並加光圈。錯誤訊息位置先留好，出現時欄位不跳動。",
-  "use": "表單裡的文字輸入；下拉、多選放進來時也用同一個外框。",
+  "description": "標籤＋輸入框＋說明／錯誤；輸入框聚焦時整框換主色並加光圈。錯誤訊息位置先留好，出現時欄位不跳動。群組（group）用法不包輸入框外框，給單選、勾選清單、日期等元件。",
+  "use": "表單裡的文字輸入；下拉、多選放進來時也用同一個外框。單選、勾選清單、日期要標籤與錯誤訊息時，用群組（group）。",
   "instead": [
     {
       "when": "系統帶入、不能修改的值",
@@ -32,14 +32,34 @@
         "bad": "有錯誤",
         "dis": "停用",
         "focus": "輸入框聚焦中"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "group"
+          ]
+        }
       }
     },
     {
       "name": "label",
-      "selector": ".ff > .ff-l",
+      "selector": ".ff:not([role=\"group\"]) > .ff-l",
       "element": "label",
       "classes": {
         "ff-l": "標籤"
+      }
+    },
+    {
+      "name": "group-label",
+      "selector": ".ff[role=\"group\"] > .ff-l",
+      "element": "span",
+      "classes": {
+        "ff-l": "標籤（群組：外框用 aria-labelledby 對應）"
+      },
+      "attrs": {
+        "id": {
+          "required": true
+        }
       }
     },
     {

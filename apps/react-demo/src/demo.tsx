@@ -14,7 +14,8 @@ const RENDER: Record<string, ComponentType<any>> = {
   checkbox: (p: any) => (p.list ? <CheckboxList {...p} /> : <Checkbox {...p} />),
   'radio-group': RadioGroup,
   segmented: Segmented,
-  'form-field': TextField,
+  // radio：群組外框裡放單選
+  'form-field': ({ radio, ...p }: any) => (radio ? <FormField {...p} group><RadioGroup {...radio} /></FormField> : <TextField {...p} />),
   // 放在 FormField 裡的下拉／多選：field 是外框的設定
   combo: ({ field, ...p }: any) => (field ? <FormField {...field}><Combo {...p} inField /></FormField> : <Combo {...p} />),
   'multi-select': ({ field, ...p }: any) => (field ? <FormField {...field}><MultiSelect {...p} inField /></FormField> : <MultiSelect {...p} />),
@@ -44,7 +45,7 @@ const RENDER: Record<string, ComponentType<any>> = {
   'filter-chips': FilterChips,
   'stat-row': StatRow,
   'segmented-bar': SegmentedBar,
-  'data-table': (p: any) => (p.columns ? <DataTable {...p} /> : p.state ? <SortTh {...p} /> : <DueCell {...p} />),
+  'data-table': ({ badge, ...p }: any) => (p.columns ? <DataTable {...p} cells={badge ? { [badge]: (r: any) => <StatusBadge label={r[badge]} tone={r.tone} /> } : undefined} /> : p.state ? <SortTh {...p} /> : <DueCell {...p} />),
 };
 
 function CaseView({ name, c }: { name: string; c: Case }) {

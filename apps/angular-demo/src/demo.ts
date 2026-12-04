@@ -19,7 +19,7 @@ import { HoldConfirm } from '@wucarson/amoebic-angular';
 import { FilterChips, SegmentedBar, StatRow, Upload } from '@wucarson/amoebic-angular';
 import { TagSearch } from '@wucarson/amoebic-angular';
 import { DragSort } from '@wucarson/amoebic-angular';
-import { DataTable, DueCell, SortTh } from '@wucarson/amoebic-angular';
+import { DataTable, DueCell, SortTh, TableCell } from '@wucarson/amoebic-angular';
 import { fieldCount } from '@wucarson/amoebic-core/field';
 import { Icon } from '@wucarson/amoebic-angular';
 
@@ -35,7 +35,7 @@ const only = new URLSearchParams(location.search).get('c');
     NgTemplateOutlet, Button, Callout, Checkbox, CheckboxList, DetailTabs, EmptyState, Menu, MenuPanel, Pagination, RadioGroup, Segmented,
     Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TimePicker, Timeline,
     AvatarGroup, Combo, ConfirmDialog, DatePicker, FieldControl, FormField, Icon, InfoPopover, MultiSelect, PeriodPicker, Sidebar, Toast,
-    DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh,
+    DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh, TableCell,
   ],
   host: { style: 'display: block' },
   template: `@let refs = { switch: tSwitch, menu: tMenu, button: tButton, 'status-badge': tBadge, callout: tCallout, 'empty-state': tEmpty, timeline: tTimeline, skeleton: tSkeleton, stepper: tStepper, checkbox: tCheckbox, 'radio-group': tRadio, segmented: tSegmented, tabs: tTabs, 'detail-tabs': tDetailTabs, 'star-toggle': tStar, pagination: tPagination, 'time-picker': tTime, 'form-field': tField, combo: tCombo, 'multi-select': tMulti, dialog: tDialog, toast: tToast, 'info-popover': tPopover, 'date-picker': tDate, 'period-picker': tPeriod, sidebar: tSidebar, 'avatar-group': tAvatar, 'tag-search': tTagSearch, 'hold-to-confirm': tHold, 'drag-sort': tDrag, upload: tUpload, 'filter-chips': tChips, 'stat-row': tStat, 'segmented-bar': tSeg, 'data-table': tTable };
@@ -89,7 +89,7 @@ const only = new URLSearchParams(location.search).get('c');
   <ng-template #tStar let-p><span ccStarToggle [on]="p.on" [label]="p.label"></span></ng-template>
   <ng-template #tPagination let-p><div ccPagination [total]="p.total" [page]="p.page" [pageSize]="p.pageSize" [showSize]="p.showSize ?? true" [style]="p.style ?? null"></div></ng-template>
   <ng-template #tTime let-p><div ccTimePicker [disabled]="!!p.disabled" [value]="p.value" [label]="p.label"></div></ng-template>
-  <ng-template #tField let-p>@let fid = fieldId(p);<div ccFormField [label]="p.label" [required]="!!p.required" [optional]="!!p.optional" [readOnly]="!!p.readOnly" [disabled]="!!p.disabled" [empty]="!!p.empty" [help]="p.help" [error]="p.error" [multiline]="!!p.multiline" [counter]="count(p)" [htmlFor]="fid">@if (p.prefix) {<svg [ccIcon]="p.prefix"></svg>}@if (p.multiline) {<textarea ccFieldControl [id]="fid" [value]="p.value" [attr.placeholder]="p.placeholder ?? null" [attr.maxlength]="p.maxLength ?? null"></textarea>} @else {<input ccFieldControl [id]="fid" [value]="p.value" [attr.placeholder]="p.placeholder ?? null" [attr.maxlength]="p.maxLength ?? null" />}@if (p.suffix) {<span class="unit">{{ p.suffix }}</span>}@if (p.readOnly) {<svg ccIcon="lock"></svg>}</div></ng-template>
+  <ng-template #tField let-p>@if (p.radio) {<div ccFormField [label]="p.label" [required]="!!p.required" [help]="p.help" [error]="p.error" [group]="true"><div ccRadioGroup [options]="p.radio.options" [value]="p.radio.value" [style]="p.radio.style ?? null"></div></div>} @else {@let fid = fieldId(p);<div ccFormField [label]="p.label" [required]="!!p.required" [optional]="!!p.optional" [readOnly]="!!p.readOnly" [disabled]="!!p.disabled" [empty]="!!p.empty" [help]="p.help" [error]="p.error" [multiline]="!!p.multiline" [counter]="count(p)" [htmlFor]="fid">@if (p.prefix) {<svg [ccIcon]="p.prefix"></svg>}@if (p.multiline) {<textarea ccFieldControl [id]="fid" [value]="p.value" [attr.placeholder]="p.placeholder ?? null" [attr.maxlength]="p.maxLength ?? null"></textarea>} @else {<input ccFieldControl [id]="fid" [value]="p.value" [attr.placeholder]="p.placeholder ?? null" [attr.maxlength]="p.maxLength ?? null" />}@if (p.suffix) {<span class="unit">{{ p.suffix }}</span>}@if (p.readOnly) {<svg ccIcon="lock"></svg>}</div>}</ng-template>
   <ng-template #tCombo let-p>
     @if (p.field) {<div ccFormField [label]="p.field.label" [required]="!!p.field.required" [error]="p.field.error"><div ccCombo [items]="p.items" [value]="p.value ?? ''" [label]="p.label" [placeholder]="p.placeholder" [invalid]="!!p.invalid"></div></div>}
     @else {<div ccCombo [disabled]="!!p.disabled" [items]="p.items" [value]="p.value ?? ''" [label]="p.label" [placeholder]="p.placeholder" [selfLabelled]="!!p.selfLabelled" [invalid]="!!p.invalid" [inlineMenu]="!!p.inlineMenu" [open]="!!p.defaultOpen" [defaultQuery]="p.defaultQuery"></div>}
@@ -112,7 +112,7 @@ const only = new URLSearchParams(location.search).get('c');
   <ng-template #tChips let-p><div ccFilterChips [items]="p.items"></div></ng-template>
   <ng-template #tStat let-p><div ccStatRow [items]="p.items"></div></ng-template>
   <ng-template #tSeg let-p><div ccSegmentedBar [segments]="p.segments" [unit]="p.unit"></div></ng-template>
-  <ng-template #tTable let-p>@if (p.columns) {<div ccDataTable [label]="p.label" [columns]="p.columns" [rows]="p.rows" [sort]="p.sort ?? { key: null, dir: 'asc' }" [cols]="p.cols" [header]="p.header ?? true" [today]="p.today" [style]="p.style ?? null"></div>} @else if (p.state) {<span ccSortTh [label]="p.label" [state]="p.state"></span>} @else {<span ccDueCell [due]="p.due" [today]="p.today" [closed]="!!p.closed"></span>}</ng-template>`,
+  <ng-template #tTable let-p>@if (p.badge) {<div ccDataTable [label]="p.label" [columns]="p.columns" [rows]="p.rows" [cols]="p.cols" [style]="p.style ?? null"><ng-template [ccCell]="p.badge" let-row><span ccStatusBadge [label]="row[p.badge]" [tone]="row.tone"></span></ng-template></div>} @else if (p.columns) {<div ccDataTable [label]="p.label" [columns]="p.columns" [rows]="p.rows" [sort]="p.sort ?? { key: null, dir: 'asc' }" [cols]="p.cols" [header]="p.header ?? true" [today]="p.today" [style]="p.style ?? null"></div>} @else if (p.state) {<span ccSortTh [label]="p.label" [state]="p.state"></span>} @else {<span ccDueCell [due]="p.due" [today]="p.today" [closed]="!!p.closed"></span>}</ng-template>`,
 })
 export class Demo {
   /** 有 Angular 外殼的元件（名稱＝shared/cases.ts 的 key；樣板對照在 template 的 refs） */

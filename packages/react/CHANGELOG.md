@@ -1,5 +1,11 @@
 # @wucarson/amoebic-react
 
+## 0.5.0
+
+### Minor Changes
+
+- 表單欄位加群組用法（group）：放單選、勾選清單、日期等元件，不包輸入框外框，外框改 role="group"、標籤用 aria-labelledby 對應；資料表格加自訂儲存格：`cells={{ 欄位: (row) => … }}`。
+
 ## 0.4.0
 
 ### Minor Changes

@@ -1,5 +1,11 @@
 # @wucarson/amoebic-tokens
 
+## 0.5.0
+
+### Minor Changes
+
+- 版本對齊（無變更）。
+
 ## 0.4.0
 
 ### Minor Changes

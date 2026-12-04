@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { SR_ONLY_STYLE, fieldClass, fieldInputClass, fieldMark, leftField } from '@wucarson/amoebic-core/field';
 import type { StyleProp } from './util';
 
@@ -24,13 +24,17 @@ const props = withDefaults(defineProps<{
   /** 多行（輸入框較高、文字靠上） */
   multiline?: boolean;
   htmlFor?: string;
+  /** 群組：放單選、勾選清單、日期等元件，不包輸入框外框；外框改 role="group"，標籤用 aria-labelledby 對應 */
+  group?: boolean;
   style?: StyleProp;
 }>(), { emptyLabel: '尚未填寫' });
 const focus = ref(false);
+const ids = useId();
+const lid = ids + 'l', xid = ids + 'x';
 const mark = computed(() => fieldMark(props));
 const onFocusOut = (e: FocusEvent) => { if (leftField(e.currentTarget as HTMLElement, e.relatedTarget)) focus.value = false; };
 </script>
 
 <template>
-  <div :class="fieldClass({ readOnly, disabled, error, focus })" :style="style" @focusin="focus = true" @focusout="onFocusOut"><label class="ff-l" :for="htmlFor">{{ label }}<span v-if="mark === 'req'" class="req" aria-hidden="true">*</span><span v-else-if="mark === 'opt'" class="opt">（選填）</span><span v-if="required" class="sr-only" :style="SR_ONLY_STYLE">必填</span><span v-if="empty" class="ff-e">{{ emptyLabel }}</span></label><div :class="fieldInputClass(multiline)"><slot /></div><div v-if="!error" class="ff-h"><span>{{ help }}</span><span v-if="counter" class="cnt" aria-live="polite">{{ counter }}</span></div><div class="ff-x" :role="error ? 'alert' : undefined">{{ error }}</div></div>
+  <div :class="fieldClass({ readOnly, disabled, error, focus: focus && !group })" :style="style" :role="group ? 'group' : undefined" :aria-labelledby="group ? lid : undefined" :aria-describedby="group && error ? xid : undefined" @focusin="focus = true" @focusout="onFocusOut"><component :is="group ? 'span' : 'label'" class="ff-l" :id="group ? lid : undefined" :for="group ? undefined : htmlFor">{{ label }}<span v-if="mark === 'req'" class="req" aria-hidden="true">*</span><span v-else-if="mark === 'opt'" class="opt">（選填）</span><span v-if="required" class="sr-only" :style="SR_ONLY_STYLE">必填</span><span v-if="empty" class="ff-e">{{ emptyLabel }}</span></component><slot v-if="group" /><div v-else :class="fieldInputClass(multiline)"><slot /></div><div v-if="!error" class="ff-h"><span>{{ help }}</span><span v-if="counter" class="cnt" aria-live="polite">{{ counter }}</span></div><div class="ff-x" :id="group ? xid : undefined" :role="error ? 'alert' : undefined">{{ error }}</div></div>
 </template>

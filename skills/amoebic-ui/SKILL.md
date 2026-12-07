@@ -7,7 +7,7 @@ description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的�
 
 ## 先做
 1. 看 `package.json` 用哪個框架套件：`@wucarson/amoebic-react`、`-vue` 或 `-angular`。`@wucarson/amoebic-styles`、`@wucarson/amoebic-tokens` 也要列在 package.json，沒有就一起裝。
-2. 讀 `node_modules/@wucarson/amoebic-<框架>/AI.md`：規則、範例、35 個元件清單與「不適合時改用」。
+2. 讀 `node_modules/@wucarson/amoebic-<框架>/AI.md`：規則、範例、36 個元件清單與「不適合時改用」。
 3. 用到某個元件時，先跑 `npx amoebic explain <元件>`（例：`Switch`、`ccCombo`、`開關`）：十行內列出用法、改用時機、讀屏名稱、表單值、鍵盤。不夠再查 `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json`：
    - `states`：狀態怎麼標（例：選中 `.on`＋`aria-selected="true"`）
    - `properties`：這個元件讀哪些 token
@@ -24,6 +24,13 @@ description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的�
 - 必填的 `label`／`aria-label` 一定要給。
 - 單選、勾選清單、日期要標籤或錯誤訊息：用表單欄位的群組用法（`group`），不要自己拼標籤。
 - 表格儲存格要放徽章等元件：用 DataTable 的自訂儲存格（React `cells`、Vue `#cell-欄位`、Angular `ccCell`），不要自己做表格。
+
+## 版面（版型）
+整頁怎麼排有五種版型：外框（shell）、清單頁、詳情頁、表單頁、儀表板。
+1. **新頁面**：先跑 `npx amoebic explain 清單頁`（換成要做的版型），照「區域」由上到下排，外框與區域用 `.ly-*` class（`ly-page`＋`data-layout`、`ly-head`、`ly-filters`、`ly-body`…），區域裡放套件元件；不另外寫版面樣式，間距用 `--layout-gap`、`--layout-gutter`。
+2. **改既有頁面**：先跑 `npx amoebic layout <頁面或資料夾>`，看判成哪種版型、哪幾條不符，照訊息與規格的 `migrate` 步驟改；人工驗收項目用 `--review` 列出。
+3. 一列一則訊息（通知、公告）用列表項目 `ListItem`；欄位多、要排序比對用 `DataTable`。
+4. 規格在 `node_modules/@wucarson/amoebic-styles/layouts/<版型>.json`（區域、規則、窄螢幕、狀態、骨架）。
 
 ## 套件沒有的元件
 先記錄、回報，使用者確認後才會加進元件庫；不要自己把元件加進套件或元件牆。

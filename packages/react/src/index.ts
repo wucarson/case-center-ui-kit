@@ -11,6 +11,7 @@ export { EmptyState, type EmptyStateProps, type EmptyTone } from './EmptyState';
 export { FormField, TextField, type FormFieldProps, type TextFieldProps } from './FormField';
 export { Icon } from './Icon';
 export { InfoPopover, type InfoPopoverProps } from './InfoPopover';
+export { ListItem, type ListItemProps, type ListTone } from './ListItem';
 export { Menu, MenuPanel, type MenuItem, type MenuProps } from './Menu';
 export { MultiSelect, type MultiSelectProps } from './MultiSelect';
 export { Pagination, type PaginationProps } from './Pagination';

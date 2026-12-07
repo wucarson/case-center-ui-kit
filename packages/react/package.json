@@ -1,6 +1,6 @@
 {
   "name": "@wucarson/amoebic-react",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "案管中心元件（React）",
   "license": "UNLICENSED",
   "repository": {
@@ -31,8 +31,8 @@
     "react-dom": ">=18"
   },
   "dependencies": {
-    "@wucarson/amoebic-core": "0.8.0",
-    "@wucarson/amoebic-styles": "0.8.0"
+    "@wucarson/amoebic-core": "0.9.0",
+    "@wucarson/amoebic-styles": "0.9.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",

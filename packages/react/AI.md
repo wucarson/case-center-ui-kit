@@ -13,7 +13,8 @@
 6. **常見組合**：單選、勾選清單、日期要標籤或錯誤訊息時，包在表單欄位的群組用法（group）裡，不要自己拼標籤；表格儲存格要放徽章等元件時用自訂儲存格（見範例），不要自己做表格。
 7. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 `label`／`aria-label` 一定要給。
 8. 表單值：`value`＋`onChange`（受控）或 `defaultValue`＋`name`（非受控）；勾選類用 `checked`。
-9. **完成前跑 `npx amoebic check --changed`**：照訊息 `→` 後面的修法改到 `✓ 沒有問題`；寫死的值等於 token 時 `--fix` 自動換；看不懂規則用 `npx amoebic explain <規則>`。刻意的例外寫 `// amoebic-ignore <規則>: 原因`。
+9. **版面照版型**：新頁面先看 `npx amoebic explain 清單頁`（或詳情頁、表單頁、儀表板、外框），外框與區域用 `.ly-*` class（`ly-page`＋`data-layout`、`ly-head`、`ly-filters`、`ly-body`…），間距用 `--layout-gap`、`--layout-gutter`；改既有頁面前先跑 `npx amoebic layout <頁面>`，照報告與 `migrate` 步驟改。
+10. **完成前跑 `npx amoebic check --changed`**：照訊息 `→` 後面的修法改到 `✓ 沒有問題`；寫死的值等於 token 時 `--fix` 自動換；看不懂規則用 `npx amoebic explain <規則>`。刻意的例外寫 `// amoebic-ignore <規則>: 原因`。
 
 ## 範例
 ```tsx
@@ -36,7 +37,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
   cells={{ status: (row) => <StatusBadge label={String(row.status)} tone={row.tone as BadgeTone} /> }} />
 ```
 
-## 元件（35 個）
+## 元件（36 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
 |---|---|---|---|
 | 頭像群組（avatar-group） | `AvatarGroup` | 列表、卡片上的負責人、成員。 | 需要看到完整名單 → `DataTable` |
@@ -54,6 +55,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 表單欄位（form-field） | `FormField`、`TextField` | 表單裡的文字輸入；下拉、多選放進來時也用同一個外框。單選、勾選清單、日期要標籤與錯誤訊息時，用群組（group）。 | 系統帶入、不能修改的值 → form-field 的唯讀狀態（.ro）；從固定選項挑一個 → `Combo` |
 | 按住確認（hold-to-confirm） | `HoldConfirm` | 結案、送出審核這類不可逆、但不需要輸入資訊的動作。 | 偶爾才做的刪除 → `ConfirmDialog` |
 | 資訊提示（info-popover） | `InfoPopover` | 指標的算法、欄位的意思等補充說明。 | 一定要讀到的資訊 → callout，直接寫在畫面上 |
+| 列表項目（list-item） | `ListItem` | 通知、公告、活動紀錄這類一列一則訊息的資料。 | 欄位多、要排序或比對 → `DataTable`；案件、工單的變更紀錄 → `Timeline` |
 | 操作選單（menu） | `Menu`、`MenuPanel` | 一列或一張卡片上的次要動作，常用動作仍放在外面。 | 只有一到兩個動作 → `Button`；是在選一個值，不是執行動作 → `Combo` |
 | 多選下拉（multi-select） | `MultiSelect` | 篩選條件（部門、客戶），可複選。 | 只能選一個 → `Combo` |
 | 分頁（pagination） | `Pagination` | 列表、表格超過一頁時。 | 資料不多 → 一次顯示完，不分頁 |
@@ -81,5 +83,6 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 元件重點（用法、改用時機、讀屏名稱、表單值、鍵盤） | `npx amoebic explain <元件>`（十行內，先用這個） |
 | 狀態、可調 token | `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json` |
 | HTML 結構、參數 | `node_modules/@wucarson/amoebic-styles/COMPONENTS.md`：搜尋 `## <元件中文名>` 只讀那一段（整份約 15 萬字） |
+| 版型（區域、規則、窄螢幕、骨架） | `npx amoebic explain <版型>`；完整規格 `node_modules/@wucarson/amoebic-styles/layouts/<版型>.json` |
 | 全部 token | `node_modules/@wucarson/amoebic-tokens/tokens.css` |
 | 參數型別 | 套件的 `.d.ts` |

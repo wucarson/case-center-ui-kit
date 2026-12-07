@@ -1,0 +1,29 @@
+<!-- 清單頁：標題列（唯一主要操作）→ 篩選 → 表格＋分頁；篩選沒結果給「清除篩選」。下方另示範一列一則訊息用列表項目。 -->
+<div class="ly-page" data-layout="list-page">
+  <header class="ly-head">
+    <h1>案件</h1>
+    <div class="ly-tools"><button ccButton variant="outline">匯出</button><button ccButton>新增案件</button></div>
+  </header>
+  <div class="ly-filters">
+    <div ccTagSearch label="搜尋案件" placeholder="搜尋案號、名稱" [tags]="tags" [(value)]="q"></div>
+    <div ccFilterChips [(items)]="filters" aria-label="已套用的篩選"></div>
+  </div>
+  <section class="ly-body">
+    @if (rows().length) {
+      <div ccDataTable label="案件列表" [columns]="cols" [rows]="rows()" [(sort)]="sort" [today]="today">
+        <ng-template ccCell="status" let-row><span ccStatusBadge [label]="row.status" [tone]="row.tone"></span></ng-template>
+      </div>
+      <div ccPagination [total]="56" [(page)]="page" [(pageSize)]="pageSize"></div>
+    } @else {
+      <div ccEmptyState tone="warn" heading="找不到符合的案件" text="試試放寬篩選條件" action="清除篩選" (act)="clear()"></div>
+    }
+    <section class="ly-panel" aria-labelledby="notice-h">
+      <h2 id="notice-h">最新通知</h2>
+      <ul class="lst">
+        @for (n of notices; track n.id) {
+          <li ccListItem [heading]="n.heading" [text]="n.text" [time]="n.time" [icon]="n.icon" [tone]="n.tone" [unread]="!!n.unread" [href]="'#notice-' + n.id"></li>
+        }
+      </ul>
+    </section>
+  </section>
+</div>

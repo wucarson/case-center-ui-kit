@@ -42,6 +42,21 @@ export type TimelineType = 'edit' | 'done' | 'due';
 export const TIMELINE_CLS: Record<TimelineType, string> = { edit: 'a', done: 'b', due: 'c' };
 export const TIMELINE_ICON: Record<TimelineType, IconName> = { edit: 'edit', done: 'check', due: 'due' };
 
+/* ---- 列表項目 list-item：一列一筆（通知、公告、活動），放在 <ul class="lst"> 裡 ---- */
+/** 前置圖示底色：neutral＝灰；其他對應語意色 */
+export type ListTone = 'neutral' | 'info' | 'ok' | 'warn' | 'danger';
+export interface ListItemState {
+  /** 未讀：淡主色底＋圓點，標題加粗 */
+  unread?: boolean;
+  /** 選中：目前開啟的那一筆 */
+  selected?: boolean;
+  disabled?: boolean;
+}
+export const listItemClass = ({ unread, selected, disabled }: ListItemState = {}) => cx('lit', unread && 'new', selected && 'on', disabled && 'dis');
+export const listMarkClass = (tone: ListTone = 'neutral') => cx('lit-m', tone !== 'neutral' && tone);
+/** 整列可點：有連結、沒有另外的操作按鈕（有按鈕時整列不可點，避免按鈕包在連結裡） */
+export const listItemLink = (href?: string, action?: string) => !!href && !action;
+
 /* ---- 骨架 skeleton ---- */
 export const skeletonClass = (loading: boolean) => cx('sk', !loading && 'loaded');
 /** 頭像底色：分類色 1–4 */

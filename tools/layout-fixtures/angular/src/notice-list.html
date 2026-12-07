@@ -1,0 +1,12 @@
+<!-- @layout list-page  @expect layout:empty-state -->
+<!-- 不符合 UX 的清單頁（原生列表，不是表格）：主要按鈕在列表下方、沒有空狀態 -->
+<main>
+  <h1>通知</h1>
+  <input type="search" placeholder="搜尋通知" aria-label="搜尋通知" />
+  <ul>
+    @for (n of items; track n.id) {
+      <li>{{ n.title }}</li>
+    }
+  </ul>
+  <button class="btn btn-primary">全部標為已讀</button> <!-- @expect layout:primary-in-head -->
+</main>

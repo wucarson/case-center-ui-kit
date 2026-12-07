@@ -1,5 +1,17 @@
 # @wucarson/amoebic-angular
 
+## 0.9.0
+
+### Minor Changes
+
+- 新增版型與列表項目：五種版型（外框、清單頁、詳情頁、表單頁、儀表板）的規格隨 styles 發佈到 `layouts/`，components.css 加 `.ly-*` 版面 class，tokens 加 `--layout-gutter`、`--layout-gap`、`--layout-max`；新指令 `npx amoebic layout [路徑]` 判斷每頁的版型並列出不符的規則（`--review` 人工驗收、`--json`），`npx amoebic explain 清單頁` 十行內說明版型；錯誤頁、展示頁標「不適用」。新元件列表項目（React／Vue `ListItem`、Angular `li[ccListItem]`）：通知、公告這類一列一則訊息，未讀用淡底加圓點。示範專案加四個版型範例頁（`?page=list-page` 等）。
+
+### Patch Changes
+
+- Updated dependencies
+  - @wucarson/amoebic-core@0.9.0
+  - @wucarson/amoebic-styles@0.9.0
+
 ## 0.8.0
 
 ### Minor Changes

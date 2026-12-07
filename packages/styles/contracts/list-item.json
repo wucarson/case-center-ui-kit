@@ -1,0 +1,155 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "list-item",
+  "title": "列表項目",
+  "tier": "class",
+  "logic": "core/display.ts",
+  "description": "一列一筆：前置圖示或頭像＋標題＋說明＋時間或一個操作；未讀用淡底加圓點。",
+  "use": "通知、公告、活動紀錄這類一列一則訊息的資料。",
+  "instead": [
+    {
+      "when": "欄位多、要排序或比對",
+      "use": "data-table"
+    },
+    {
+      "when": "案件、工單的變更紀錄",
+      "use": "timeline"
+    }
+  ],
+  "parts": [
+    {
+      "name": "list",
+      "selector": ".lst",
+      "element": "ul",
+      "classes": {
+        "lst": "列表"
+      }
+    },
+    {
+      "name": "row",
+      "selector": ".lst > li > a.lit",
+      "element": "a",
+      "classes": {
+        "lit": "一列（整列可點）",
+        "new": "未讀",
+        "on": "選中",
+        "dis": "停用"
+      },
+      "attrs": {
+        "href": {},
+        "aria-current": {
+          "values": [
+            "true"
+          ]
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "sync": [
+        {
+          "class": "on",
+          "attr": "aria-current",
+          "value": "true"
+        },
+        {
+          "class": "dis",
+          "attr": "aria-disabled",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "name": "row-static",
+      "selector": ".lst > li > div.lit",
+      "element": "div",
+      "classes": {
+        "lit": "一列（有操作按鈕，整列不可點）",
+        "new": "未讀",
+        "on": "選中",
+        "dis": "停用"
+      },
+      "attrs": {
+        "aria-current": {
+          "values": [
+            "true"
+          ]
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "sync": [
+        {
+          "class": "on",
+          "attr": "aria-current",
+          "value": "true"
+        },
+        {
+          "class": "dis",
+          "attr": "aria-disabled",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "name": "mark",
+      "selector": ".lit > .lit-m",
+      "element": "span",
+      "classes": {
+        "lit-m": "前置圖示底",
+        "info": "資訊",
+        "ok": "完成",
+        "warn": "提醒",
+        "danger": "錯誤"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ]
+        }
+      }
+    },
+    {
+      "name": "body",
+      "selector": ".lit > .lit-b",
+      "element": "span",
+      "classes": {
+        "lit-b": "標題＋說明"
+      }
+    },
+    {
+      "name": "time",
+      "selector": ".lit > .lit-t",
+      "element": "span",
+      "classes": {
+        "lit-t": "時間"
+      }
+    },
+    {
+      "name": "unread",
+      "selector": ".lit > .lit-d",
+      "element": "i",
+      "classes": {
+        "lit-d": "未讀圓點"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "img"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    }
+  ],
+  "example": "<ul class=\"lst\"><li><a class=\"lit new\" href=\"/orders/1024\"><span class=\"lit-m info\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\">…</svg></span><span class=\"lit-b\"><b title=\"王小明 指派工單 D-1024 給你\">王小明 指派工單 D-1024 給你</b><small>機房設備巡檢・明天 10:00 前完成</small></span><span class=\"lit-t\">剛剛</span><i class=\"lit-d\" role=\"img\" aria-label=\"未讀\"></i></a></li></ul>"
+}

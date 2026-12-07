@@ -761,6 +761,50 @@
       ]
     ]
   },
+  "list-item": {
+    "title": "列表項目",
+    "wide": true,
+    "variants": [
+      [
+        "通知 Notification",
+        "<ul class=\"lst\" style=\"width:100%\"><li><a class=\"lit new\" href=\"#list-item\"><span class=\"lit-m info\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"/></svg></span><span class=\"lit-b\"><b title=\"王小明 指派工單 D-1024 給你\">王小明 指派工單 D-1024 給你</b><small>機房設備巡檢・明天 10:00 前完成</small></span><span class=\"lit-t\">剛剛</span><i class=\"lit-d\" role=\"img\" aria-label=\"未讀\"></i></a></li><li><a class=\"lit\" href=\"#list-item\"><span class=\"lit-m ok\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span><span class=\"lit-b\"><b title=\"案件 C-2087 已結案\">案件 C-2087 已結案</b><small>陳大文 完成驗收</small></span><span class=\"lit-t\">10:24</span></a></li><li><a class=\"lit\" href=\"#list-item\"><span class=\"lit-m warn\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"/></svg></span><span class=\"lit-b\"><b title=\"工單 D-0998 明天到期\">工單 D-0998 明天到期</b><small>李小美 負責</small></span><span class=\"lit-t\">昨天</span></a></li></ul>"
+      ],
+      [
+        "公告 Plain",
+        "<ul class=\"lst\" style=\"width:100%\"><li><a class=\"lit\" href=\"#list-item\"><span class=\"lit-b\"><b title=\"12 月系統維護公告\">12 月系統維護公告</b><small>12-20（六）22:00–24:00 暫停服務，期間無法登入與送出表單，請提早完成作業。</small></span><span class=\"lit-t\">12-05</span></a></li><li><a class=\"lit\" href=\"#list-item\"><span class=\"lit-b\"><b title=\"年終盤點作業說明\">年終盤點作業說明</b><small>各部門請在 12-27 前完成盤點表。</small></span><span class=\"lit-t\">12-01</span></a></li></ul>"
+      ],
+      [
+        "有操作 Action",
+        "<ul class=\"lst\" style=\"width:100%\"><li><div class=\"lit\"><span class=\"lit-m info\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"/></svg></span><span class=\"lit-b\"><b title=\"陳大文 邀請你加入專案「北區機房」\">陳大文 邀請你加入專案「北區機房」</b></span><span class=\"lit-t\">剛剛</span><button type=\"button\" class=\"b2\">接受</button></div></li><li><div class=\"lit\"><span class=\"lit-m warn\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"/></svg></span><span class=\"lit-b\"><b title=\"李小美 請你審核工時\">李小美 請你審核工時</b></span><span class=\"lit-t\">09:12</span><button type=\"button\" class=\"b2\">審核</button></div></li></ul>"
+      ]
+    ],
+    "states": [
+      [
+        "Default",
+        "<ul class=\"lst\" style=\"width:100%\"><li><a class=\"lit\" href=\"#list-item\"><span class=\"lit-m ok\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span><span class=\"lit-b\"><b title=\"案件 C-2087 已結案\">案件 C-2087 已結案</b><small>陳大文 完成驗收</small></span><span class=\"lit-t\">10:24</span></a></li></ul>"
+      ],
+      [
+        "Hover",
+        "<ul class=\"lst\" style=\"width:100%\"><li><a class=\"lit hv\" href=\"#list-item\"><span class=\"lit-m ok\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span><span class=\"lit-b\"><b title=\"案件 C-2087 已結案\">案件 C-2087 已結案</b><small>陳大文 完成驗收</small></span><span class=\"lit-t\">10:24</span></a></li></ul>"
+      ],
+      [
+        "Focus",
+        "<ul class=\"lst\" style=\"width:100%\"><li><a class=\"lit is-focus\" href=\"#list-item\"><span class=\"lit-m ok\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span><span class=\"lit-b\"><b title=\"案件 C-2087 已結案\">案件 C-2087 已結案</b><small>陳大文 完成驗收</small></span><span class=\"lit-t\">10:24</span></a></li></ul>"
+      ],
+      [
+        "Unread",
+        "<ul class=\"lst\" style=\"width:100%\"><li><a class=\"lit new\" href=\"#list-item\"><span class=\"lit-m info\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"/></svg></span><span class=\"lit-b\"><b title=\"王小明 指派工單 D-1024 給你\">王小明 指派工單 D-1024 給你</b><small>機房設備巡檢・明天 10:00 前完成</small></span><span class=\"lit-t\">剛剛</span><i class=\"lit-d\" role=\"img\" aria-label=\"未讀\"></i></a></li></ul>"
+      ],
+      [
+        "Selected",
+        "<ul class=\"lst\" style=\"width:100%\"><li><a class=\"lit on\" href=\"#list-item\" aria-current=\"true\"><span class=\"lit-m ok\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span><span class=\"lit-b\"><b title=\"案件 C-2087 已結案\">案件 C-2087 已結案</b><small>陳大文 完成驗收</small></span><span class=\"lit-t\">10:24</span></a></li></ul>"
+      ],
+      [
+        "Disabled",
+        "<ul class=\"lst\" style=\"width:100%\"><li><a class=\"lit dis\" aria-disabled=\"true\"><span class=\"lit-m ok\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span><span class=\"lit-b\"><b title=\"案件 C-2087 已結案\">案件 C-2087 已結案</b><small>陳大文 完成驗收</small></span><span class=\"lit-t\">10:24</span></a></li></ul>"
+      ]
+    ]
+  },
   "timeline": {
     "title": "歷程",
     "wide": true,

@@ -1,0 +1,9 @@
+<!-- @layout dashboard -->
+<!-- 不符合 UX 的儀表板（套件元件）：兩個 h1、數字卡在圖表下方 -->
+<main>
+  <h1>業績</h1> <!-- @expect layout:page-title -->
+  <canvas aria-label="業績趨勢"></canvas> <!-- @expect layout:kpi-first -->
+  <div ccStatRow [items]="kpis"></div>
+  <h1>本月</h1>
+  <div ccSegmentedBar [items]="parts"></div>
+</main>

@@ -1,0 +1,27 @@
+{
+  "name": "form-page",
+  "title": "表單頁",
+  "use": "新增或修改一筆資料（例：新增案件）。欄位 6 個以下可改用表單彈窗，規則相同。",
+  "instead": [{ "when": "主要是看資料、偶爾改一兩個欄位", "use": "detail-page" }],
+  "regions": [
+    { "name": "head", "class": "ly-head", "purpose": "頁面標題（h1）：新增 XX／編輯 XX", "required": true },
+    { "name": "body", "class": "ly-body", "purpose": "欄位一欄為主；超過 8 個欄位分組，每組有標題；錯誤摘要放最上方", "components": ["form-field", "combo", "date-picker", "radio-group", "checkbox", "upload", "callout"], "required": true },
+    { "name": "actions", "class": "ly-actions", "purpose": "送出（主要）＋取消，放在最後一個欄位之後；長表單固定在底部", "components": ["button"], "required": true }
+  ],
+  "rules": [
+    { "id": "page-title", "do": "一個頁面標題（h1）：新增 XX／編輯 XX", "dont": "沒有標題", "severity": "高", "check": "auto" },
+    { "id": "one-primary", "do": "主要按鈕只有送出", "dont": "儲存草稿、預覽也用主要按鈕", "severity": "高", "check": "auto" },
+    { "id": "submit-at-end", "do": "送出鈕在最後一個欄位之後", "dont": "送出鈕在表單上方或中間", "severity": "中", "check": "auto" },
+    { "id": "submit-not-disabled", "do": "送出鈕保持可按，按下才驗證並指出要修的欄位；送出中才停用", "dont": "欄位沒填完就停用送出鈕，使用者不知道差什麼", "severity": "中", "check": "auto" },
+    { "id": "groups", "do": "欄位超過 8 個時分組，每組有標題", "dont": "十幾個欄位一路排下去", "severity": "中", "check": "auto" },
+    { "id": "error-summary", "do": "送出失敗時最上方列出錯誤摘要並移過去焦點，每項連到欄位；欄位旁也有錯誤", "dont": "只在欄位旁顯示，長表單看不到上面的錯", "severity": "高", "check": "review" },
+    { "id": "one-column", "do": "一欄為主；兩欄只放成對的短欄位（開始／結束）", "dont": "三欄以上的表單", "severity": "中", "check": "review" },
+    { "id": "unsaved", "do": "有修改時離開要確認", "dont": "按到導覽就丟掉輸入", "severity": "高", "check": "review" },
+    { "id": "keep-input", "do": "送出失敗保留所有輸入，只標出要修的欄位", "dont": "清空表單重來", "severity": "高", "check": "review" }
+  ],
+  "skeleton": "<form class=\"ly-page\" data-layout=\"form-page\">\n  <header class=\"ly-head\"><h1>新增工單</h1></header>\n  <div class=\"ly-body\">\n    <fieldset class=\"ly-panel\"><legend>基本資料</legend><!-- FormField × N --></fieldset>\n  </div>\n  <footer class=\"ly-actions\"><!-- Button（次要）取消、Button（主要，type=\"submit\"）建立 --></footer>\n</form>",
+  "responsive": ["768px 以下：全部一欄；送出列固定在底部"],
+  "states": ["送出中：送出鈕顯示載入、停用，避免重複送出", "送出失敗：錯誤摘要＋欄位錯誤，保留輸入", "成功：回詳情頁或清單，顯示 Toast"],
+  "review": ["瞇眼看：標題、各組標題、送出鈕依序最明顯", "必填有標示；選填不用每個都標", "故意送出空表單：錯誤摘要出現、焦點移過去、每項可點到欄位", "改了欄位再按導覽：會問要不要離開"],
+  "migrate": ["欄位改成一欄，成對的短欄位才並排", "超過 8 個欄位依主題分組，每組加標題", "送出與取消移到最後一個欄位之後，送出是唯一的主要按鈕", "拿掉「沒填完就停用送出」，改成按下才驗證並顯示錯誤摘要"]
+}

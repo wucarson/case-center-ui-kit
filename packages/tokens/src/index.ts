@@ -1,5 +1,5 @@
 /**
- * 設計 token —— 主題：案管中心預設・匯出自元件展示牆 2026-12-04
+ * 設計 token —— 主題：案管中心預設・匯出自元件展示牆 2026-12-07
  * 和 tokens.css 同一份值：JS 端（圖表、動畫、行內樣式）讀這裡，樣式表讀 CSS 變數。
  */
 export const tokens = {
@@ -146,6 +146,7 @@ export const tokens = {
 export const componentVars = {
   state: { hoverBg: 'var(--state-hover-bg)', selectedBg: 'var(--state-selected-bg)', selectedFg: 'var(--state-selected-fg)', checked: 'var(--state-checked)', checkedFg: 'var(--state-checked-fg)', disabledBg: 'var(--state-disabled-bg)', disabledFg: 'var(--state-disabled-fg)', disabledBorder: 'var(--state-disabled-border)', focusRing: 'var(--state-focus-ring)' },
   control: { heightSm: 'var(--control-height-sm)', heightMd: 'var(--control-height-md)', heightLg: 'var(--control-height-lg)', paddingX: 'var(--control-padding-x)', radius: 'var(--control-radius)' },
+  layout: { gutter: 'var(--layout-gutter)', gap: 'var(--layout-gap)', max: 'var(--layout-max)' },
 } as const;
 
 export type Tokens = typeof tokens;

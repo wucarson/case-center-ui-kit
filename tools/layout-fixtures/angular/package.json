@@ -1,0 +1,8 @@
+{
+  "name": "layout-fixture-angular",
+  "private": true,
+  "dependencies": {
+    "@angular/core": "*",
+    "@wucarson/amoebic-angular": "*"
+  }
+}

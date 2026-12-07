@@ -1,4 +1,4 @@
-/* 主題：案管中心預設・匯出自元件展示牆 2026-12-04 */
+/* 主題：案管中心預設・匯出自元件展示牆 2026-12-07 */
 :root {
   --radius-xs: 6px;
   --radius-sm: 8px;
@@ -179,6 +179,11 @@
   --duration-base: 420ms;
   --duration-slow: 560ms;
   --press-scale: 0.96;
+
+  /* 版型（.ly-*）：頁面左右留白、區域間距、內容最大寬 */
+  --layout-gutter: 24px;   /* 頁面左右留白（768px 以下固定 16px） */
+  --layout-gap: 20px;   /* 區域之間的間距 */
+  --layout-max: 1280px;   /* 內容最大寬 */
 }
 
 /* 元件共用 token：狀態與控制項尺寸（元件樣式 components.css 用同樣的名稱） */

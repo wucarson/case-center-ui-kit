@@ -1,0 +1,20 @@
+<!-- 詳情頁：名稱＋狀態＋唯一主要操作 → 摘要 → 頁籤 → 內容區塊 -->
+<div class="ly-page" data-layout="detail-page">
+  <header class="ly-head">
+    <h1>{{ d.id }} {{ d.name }}</h1>
+    <span ccStatusBadge [label]="d.status" [tone]="d.tone" appearance="outline"></span>
+    <div class="ly-tools"><button ccButton variant="outline">更多</button><button ccButton>編輯</button></div>
+  </header>
+  <dl class="ly-summary">
+    @for (s of d.summary; track s[0]) {
+      <div><dt>{{ s[0] }}</dt><dd>{{ s[1] }}</dd></div>
+    }
+  </dl>
+  <nav class="ly-tabs" aria-label="內容分區"><div ccDetailTabs [tabs]="d.tabs" [(value)]="tab"></div></nav>
+  <section class="ly-body">
+    <section class="ly-panel" aria-labelledby="history-h">
+      <h2 id="history-h">歷程</h2>
+      <div ccTimeline [items]="d.history" aria-label="案件歷程"></div>
+    </section>
+  </section>
+</div>

@@ -1,0 +1,8 @@
+{
+  "name": "layout-fixture-vue",
+  "private": true,
+  "dependencies": {
+    "@wucarson/amoebic-vue": "*",
+    "vue": "*"
+  }
+}

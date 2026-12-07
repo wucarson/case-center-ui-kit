@@ -1,0 +1,19 @@
+<!-- 儀表板：標題＋期間（影響整頁）→ 3–5 個重點數字 → 圖表與待處理清單 -->
+<div class="ly-page" data-layout="dashboard">
+  <header class="ly-head">
+    <h1>營運總覽</h1>
+    <div class="ly-tools"><div ccPeriodPicker [(value)]="period" [today]="today"></div></div>
+  </header>
+  <section class="ly-kpi" aria-label="重點數字"><div ccStatRow [items]="stats"></div></section>
+  <section class="ly-body">
+    <section class="ly-panel ly-wide" aria-labelledby="seg-h"><h2 id="seg-h">工單狀態</h2><div ccSegmentedBar [segments]="segments" unit="件工單"></div></section>
+    <section class="ly-panel" aria-labelledby="due-h">
+      <h2 id="due-h">需要處理</h2>
+      <ul class="lst">
+        @for (n of notices; track n.id) {
+          <li ccListItem [heading]="n.heading" [time]="n.time" [icon]="n.icon" [tone]="n.tone" [unread]="!!n.unread" [href]="'#notice-' + n.id"></li>
+        }
+      </ul>
+    </section>
+  </section>
+</div>

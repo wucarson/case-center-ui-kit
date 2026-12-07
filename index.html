@@ -993,7 +993,18 @@ button.wx-site:hover { background: var(--hover); }
 .stk.focus .stk-bar i:not(.on) { opacity: .3; }
 
 /* 電力潮流圖：節點＋線路；光段沿線流動表示流向，顏色與速度表示負載率（正常／接近上限／過載） */
-.pf { flex: 1; min-height: 0; position: relative; align-self: stretch; }
+/* 無陰影風格的潮流圖：畫布、設備與摘要由底色和實體邊框分層；匯出器會保留這些 token。 */
+:root[data-ui="swiss"] { --pf-radius: 0px; }
+:root:is([data-ui="flat"], [data-ui="swiss"]) {
+  --pf-canvas-bg: var(--soft);
+  --pf-canvas-outline: 1px solid var(--line);
+  --pf-node-border: 1px solid var(--line-strong);
+  --pf-node-shadow: none;
+  --pf-hover-shadow: 0 0 0 transparent;
+  --pf-hover-lift: 0px;
+  --pf-summary-border: 1px solid var(--line);
+}
+.pf { flex: 1; min-height: 0; position: relative; align-self: stretch; background: var(--pf-canvas-bg, transparent); outline: var(--pf-canvas-outline, none); border-radius: var(--pf-radius, var(--r-lg)); }
 .pf > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pf-w { --wc: var(--success); transition: opacity calc(.4s * var(--dur)) var(--ease); }
 .pf-w.warn { --wc: var(--warn); }
@@ -1018,33 +1029,45 @@ button.wx-site:hover { background: var(--hover); }
 .pf.focus .pf-w:not(.on) { opacity: .25; }
 .pf.focus .pf-n:not(.on) { opacity: .5; }
 /* 節點卡片：圖示＋名稱、P／Q、母線電壓；電壓越限時整張換淡底色 */
-.pf-n { position: absolute; left: 0; top: 0; width: 140px; display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; gap: 2px 8px; padding: 8px 10px 9px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--ink); transition: opacity calc(.3s * var(--dur)) var(--ease), background calc(.4s * var(--dur)) var(--ease); }
-.pf-n.warn { background: color-mix(in srgb, var(--warn-bg) 55%, var(--surface)); }
-.pf-n.bad { background: color-mix(in srgb, var(--danger-bg) 70%, var(--surface)); }
-.pf-n > b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--line-subtle) 70%, transparent); color: var(--label); }
-.pf-n > b .ic { width: 14px; height: 14px; }
+.pf-n { --pf-tone: var(--primary); --pf-hover-bg: var(--tint); position: absolute; left: 0; top: 0; width: 140px; display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 2px 8px; padding: 8px 10px 9px; border-radius: var(--pf-radius, var(--r-lg)); background: var(--surface); border: var(--pf-node-border, 0 solid transparent); box-shadow: var(--pf-node-shadow, var(--shadow)); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--ink); transition: opacity calc(.18s * var(--dur)) var(--ease), background-color calc(.18s * var(--dur)) var(--ease), border-color calc(.18s * var(--dur)) var(--ease), box-shadow calc(.18s * var(--dur)) var(--ease), translate calc(.18s * var(--dur)) var(--ease); }
+.pf-n.warn { --pf-tone: var(--warn-fg); --pf-hover-bg: var(--warn-bg); background: color-mix(in srgb, var(--warn-bg) 55%, var(--surface)); }
+.pf-n.bad { --pf-tone: var(--danger-fg); --pf-hover-bg: var(--danger-bg); background: color-mix(in srgb, var(--danger-bg) 70%, var(--surface)); }
+.pf-n > b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--pf-radius, var(--r-sm)); background: color-mix(in srgb, var(--line-subtle) 70%, transparent); color: var(--ink); transition: background-color calc(.18s * var(--dur)) var(--ease), color calc(.18s * var(--dur)) var(--ease); }
+.pf-n > b .ic { width: 20px; height: 20px; fill: currentColor; stroke: none; }
+.pf-n.on > b, .pf-n:hover > b { background: var(--tint); color: var(--primary); }
+.pf-n.warn > b { background: var(--warn-bg); color: var(--warn-fg); }
+.pf-n.bad > b { background: var(--danger-bg); color: var(--danger-fg); }
 .pf-n > i { position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--wc, var(--success)); opacity: 0; pointer-events: none; }
 .pf-n > span { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pf-n > small { grid-column: 1 / -1; font-size: calc(11px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--label); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pf-n > small:empty { display: none; }
-.pf-n > small.v { justify-self: start; display: inline-flex; align-items: center; gap: 3px; border-radius: var(--r-pill); }
+.pf-n > small.v { justify-self: start; display: inline-flex; align-items: center; gap: 3px; border-radius: var(--pf-radius, var(--r-pill)); }
 .pf-n > small.v.warn { padding: 0 6px; margin-left: -6px; background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
 .pf-n > small.v.bad { padding: 0 6px; margin-left: -6px; background: var(--danger-bg); color: var(--danger-fg); font-weight: 600; }
-.pf.narrow .pf-n { width: 88px; padding: 6px 7px 7px; grid-template-columns: 18px minmax(0, 1fr); gap: 2px 5px; }
-.pf.narrow .pf-n > b { width: 18px; height: 18px; }
-.pf.narrow .pf-n > b .ic { width: 12px; height: 12px; }
+.pf.narrow .pf-n { width: 88px; padding: 6px 7px 7px; grid-template-columns: 28px minmax(0, 1fr); gap: 2px 5px; }
+.pf.narrow .pf-n > b { width: 28px; height: 28px; }
+.pf.narrow .pf-n > b .ic { width: 18px; height: 18px; }
+.pf-n.on { background: var(--pf-hover-bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--pf-tone) 55%, transparent), var(--pf-node-shadow, var(--shadow)); }
+@media (hover: hover) {
+  .pf-n:hover { border-color: var(--pf-tone); z-index: 1; translate: 0 var(--pf-hover-lift, -2px); background: var(--pf-hover-bg); box-shadow: 0 0 0 2px var(--pf-tone), var(--pf-hover-shadow, var(--shadow-pop)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-n, .pf-n > b { transition: none; }
+  .pf-n:hover { translate: none; }
+}
+.pf-n:is(.warn, .bad) { border-color: var(--pf-tone); }
 .pf svg.st { width: 9px; height: 9px; fill: currentColor; flex: none; }
 .pf-t small { display: block; white-space: pre; opacity: .75; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-variant-numeric: tabular-nums; }
-.pf-l { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: var(--r-pill); background: var(--surface); box-shadow: 0 0 0 1px var(--line-subtle); color: var(--ink); font-size: calc(11px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; transition: opacity calc(.4s * var(--dur)) var(--ease), background calc(.4s * var(--dur)), color calc(.4s * var(--dur)); }
+.pf-l { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: var(--pf-radius, var(--r-pill)); background: var(--surface); box-shadow: 0 0 0 1px var(--line-subtle); color: var(--ink); font-size: calc(11px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; transition: opacity calc(.4s * var(--dur)) var(--ease), background calc(.4s * var(--dur)), color calc(.4s * var(--dur)); }
 .pf-l.warn { background: var(--warn-bg); color: var(--warn-fg); box-shadow: none; }
 .pf-l.bad { background: var(--danger-bg); color: var(--danger-fg); box-shadow: none; }
 .pf-l.off, .pf.narrow .pf-l.ok { opacity: 0; }
 .pf.focus .pf-l:not(.on) { opacity: .25; }
 /* 越限摘要：頻率・過載・電壓越限・更新時間 */
 .pf-s { position: absolute; top: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 6px; max-width: 100%; font-size: calc(11px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); color: var(--label); font-variant-numeric: tabular-nums; pointer-events: none; }
-.pf-s > span { padding: 0 7px; border-radius: var(--r-pill); background: var(--fill, color-mix(in srgb, var(--line-subtle) 60%, transparent)); white-space: nowrap; }
+.pf-s > span { border: var(--pf-summary-border, 0 solid transparent); padding: 0 7px; border-radius: var(--pf-radius, var(--r-pill)); background: var(--fill, color-mix(in srgb, var(--line-subtle) 60%, transparent)); white-space: nowrap; }
 .pf-s > span.bad { background: var(--danger-bg); color: var(--danger-fg); font-weight: 600; }
-.pf-t { position: absolute; z-index: 2; left: 0; top: 0; padding: 6px 10px; border-radius: var(--r-md); background: var(--ink); color: var(--surface); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(17px * var(--fs-k) * var(--rk, 1)); white-space: nowrap; box-shadow: var(--shadow-pop); pointer-events: none; opacity: 0; transition: opacity calc(.2s * var(--dur)); }
+.pf-t { position: absolute; z-index: 2; left: 0; top: 0; padding: 6px 10px; border-radius: var(--pf-radius, var(--r-md)); background: var(--ink); color: var(--surface); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(17px * var(--fs-k) * var(--rk, 1)); white-space: nowrap; box-shadow: var(--shadow-pop); pointer-events: none; opacity: 0; transition: opacity calc(.2s * var(--dur)); }
 .pf-t b { display: block; font-size: calc(15px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); font-weight: 600; font-variant-numeric: tabular-nums; }
 .pf-t.show { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .pf-w :is(.k, .kh) { display: none; } }
@@ -6241,15 +6264,15 @@ void main(){
     // [代號, 名稱, x, y, 母線額定 kV, 圖示]
     const NODES = [
       ['gen', '發電廠', .1, .22, 345, '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],
-      ['sto', '儲能', .1, .8, 22.8, '<rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4"/>'],
-      ['sub', '變電站', .5, .5, 161, '<rect x="9" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M12 9v3M6 15v-3h12v3"/>'],
-      ['ind', '工業區', .9, .22, 161, '<path d="M3 21V11l5 3v-3l5 3V7l8 4v10z"/><path d="M8 17h1M13 17h1M17 17h1"/>'],
-      ['res', '住宅區', .9, .8, 161, '<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>'],
+      ['sto', '儲能', .1, .8, 22.8, '<path fill-rule="evenodd" d="M4 6h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm2 3v6h2V9H6Zm5 0v6h2V9h-2Z"/><rect x="21" y="9" width="2" height="6" rx="1"/>'],
+      ['sub', '變電站', .5, .5, 161, '<rect x="8" y="2" width="8" height="8" rx="2"/><rect x="2" y="14" width="8" height="8" rx="2"/><rect x="14" y="14" width="8" height="8" rx="2"/><path d="M11 9h2v2h6v4h-2v-2H7v2H5v-4h6Z"/>'],
+      ['ind', '工業區', .9, .22, 161, '<path fill-rule="evenodd" d="M3 21V11l5 3v-3l5 3V7l8 4v10H3Zm3-4v2h3v-2H6Zm5 0v2h3v-2h-3Zm5 0v2h3v-2h-3Z"/>'],
+      ['res', '住宅區', .9, .8, 161, '<path d="m12 2 10 9-1.4 1.5L19 11v10h-5v-6h-4v6H5V11l-1.6 1.5L2 11Z"/>'],
     ];
     const NAME = Object.fromEntries(NODES.map(([k, n]) => [k, n])), KV = Object.fromEntries(NODES.map(([k, , , , kv]) => [k, kv]));
     const node = {};
     NODES.forEach(([k, n, , , , d]) => {
-      pf.insertAdjacentHTML('beforeend', `<div class="pf-n" data-n="${k}"><b>${icSvg(d)}</b><span>${n}</span><small class="pq num"></small><small class="v num"></small><i></i></div>`);
+      pf.insertAdjacentHTML('beforeend', `<div class="pf-n" data-n="${k}"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true">${d}</svg></b><span>${n}</span><small class="pq num"></small><small class="v num"></small><i></i></div>`);
       node[k] = pf.lastElementChild;
     });
     // 狀態圖示：警戒三角形、緊急方形（不只靠顏色）
@@ -9100,7 +9123,7 @@ ${body}
     }
     // 每個元件：說明、用法、狀態、無障礙、HTML 結構（目前畫面上的實際結構）、規格頁籤的變體程式碼
     function aiComponents(only) {
-      const cellsNow = only ? [document.getElementById(only)].filter(Boolean) : $$('#wall > .cell');
+      const cellsNow = only ? [document.getElementById(only)].filter(Boolean) : Object.keys(DOC).map((id) => document.getElementById(id)).filter(Boolean); // 詳情頁會把元件移出 #wall，仍須完整匯出
       const parts = cellsNow.filter((c) => DOC[c.id] && !DOC[c.id].ly).map((c) => {
         const d = DOC[c.id], clone = c.cloneNode(true);
         clone.querySelectorAll('header, .cell-doc').forEach((x) => x.remove());

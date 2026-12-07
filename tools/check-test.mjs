@@ -223,7 +223,7 @@ for (const d of tmps) fs.rmSync(d, { recursive: true, force: true });
 // 7. 版型診斷（tools/layout-fixtures/<框架>/）：第一行 @layout <版型> 要判斷對；@expect layout:<規則> 的行要抓到，其他不抓
 {
   const { layout, formatLayout, loadLayouts } = await import('../packages/styles/check/layout.mjs');
-  const layoutExpected = (dir) => new Set(fs.readdirSync(path.join(dir, 'src')).flatMap((f) => fs.readFileSync(path.join(dir, 'src', f), 'utf8').split('\n').flatMap((line, i) => {
+  const layoutExpected = (dir) => new Set(fs.readdirSync(path.join(dir, 'src')).flatMap((f) => fs.readFileSync(path.join(dir, 'src', f), 'utf8').split(/\r?\n/).flatMap((line, i) => {
     const m = line.match(/@expect (.*)$/);
     return m ? [...m[1].matchAll(/layout:([\w-]+)/g)].map((x) => `src/${f}:${i + 1} layout:${x[1]}`) : [];
   })));

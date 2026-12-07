@@ -986,6 +986,60 @@ button.wx-site:hover { background: var(--state-hover-bg); }
 .stk-bar i:last-child { border-radius: 7px 7px 3px 3px; }
 .stk-bar b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 2px; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); font-weight: 600; color: var(--ink); }
 .stk.focus .stk-bar i:not(.on) { opacity: 0.3; }
+.pf { flex: 1 1 0%; min-height: 0px; position: relative; align-self: stretch; }
+.pf > svg { position: absolute; inset: 0px; width: 100%; height: 100%; overflow: visible; }
+.pf-w { --wc: var(--success); transition: opacity calc(.4s * var(--dur)) var(--ease); }
+.pf-w.warn { --wc: var(--warn); }
+.pf-w.bad { --wc: var(--danger); }
+.pf-w.off { opacity: 0; }
+.pf-w path,
+.pf-w circle { transition: stroke calc(.5s * var(--dur)) var(--ease), fill calc(.5s * var(--dur)) var(--ease), opacity calc(.5s * var(--dur)) var(--ease); }
+.pf-w path { fill: none; stroke-linecap: round; }
+.pf-w .g { stroke: var(--wc); stroke-width: calc(var(--sw, 2.5px) * 2.6); opacity: 0.16; }
+.pf-w .c { stroke: var(--wc); stroke-width: var(--sw, 2.5px); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--wc) 70%, transparent)); }
+.pf-w :is(.k, .kh) { opacity: 0; }
+.pf-w .k { stroke: var(--wc); stroke-width: calc(var(--sw, 2.5px) + 2px); filter: drop-shadow(0 0 5px var(--wc)); }
+.pf-w .kh { stroke: rgb(255, 255, 255); stroke-width: var(--sw, 2.5px); filter: drop-shadow(0 0 4px var(--wc)); }
+.pf.run .pf-w:not(.idle) :is(.k, .kh) { opacity: 1; }
+.pf-w .h { stroke: transparent; stroke-width: 16; pointer-events: stroke; }
+.pf-w .pt { fill: var(--wc); stroke: var(--surface); stroke-width: 2; filter: drop-shadow(0 0 4px var(--wc)); }
+.pf-w.idle .g { opacity: 0; }
+.pf-w.idle .c { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 4, 5; filter: none; }
+.pf-w.idle .pt { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; filter: none; }
+.pf.focus .pf-w:not(.on) { opacity: 0.25; }
+.pf.focus .pf-n:not(.on) { opacity: 0.5; }
+.pf-n { position: absolute; left: 0px; top: 0px; width: 140px; display: grid; grid-template-columns: 22px minmax(0px, 1fr); align-items: center; gap: 2px 8px; padding: 8px 10px 9px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--ink); transition: opacity calc(.3s * var(--dur)) var(--ease), background calc(.4s * var(--dur)) var(--ease); }
+.pf-n.warn { background: color-mix(in srgb, var(--warn-bg) 55%, var(--surface)); }
+.pf-n.bad { background: color-mix(in srgb, var(--danger-bg) 70%, var(--surface)); }
+.pf-n > b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--line-subtle) 70%, transparent); color: var(--label); }
+.pf-n > b .ic { width: 14px; height: 14px; }
+.pf-n > i { position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--wc, var(--success)); opacity: 0; pointer-events: none; }
+.pf-n > span { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-n > small { grid-column: 1 / -1; font-size: calc(11px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--label); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pf-n > small:empty { display: none; }
+.pf-n > small.v { justify-self: start; display: inline-flex; align-items: center; gap: 3px; border-radius: var(--r-pill); }
+.pf-n > small.v.warn { padding: 0px 6px; margin-left: -6px; background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+.pf-n > small.v.bad { padding: 0px 6px; margin-left: -6px; background: var(--danger-bg); color: var(--danger-fg); font-weight: 600; }
+.pf.narrow .pf-n { width: 88px; padding: 6px 7px 7px; grid-template-columns: 18px minmax(0px, 1fr); gap: 2px 5px; }
+.pf.narrow .pf-n > b { width: 18px; height: 18px; }
+.pf.narrow .pf-n > b .ic { width: 12px; height: 12px; }
+.pf svg.st { width: 9px; height: 9px; fill: currentcolor; flex: 0 0 auto; }
+.pf-t small { display: block; white-space: pre; opacity: 0.75; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-variant-numeric: tabular-nums; }
+.pf-l { position: absolute; left: 0px; top: 0px; display: inline-flex; align-items: center; gap: 4px; padding: 0px 7px; border-radius: var(--r-pill); background: var(--surface); box-shadow: 0 0 0 1px var(--line-subtle); color: var(--ink); font-size: calc(11px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; transition: opacity calc(.4s * var(--dur)) var(--ease), background calc(.4s * var(--dur)), color calc(.4s * var(--dur)); }
+.pf-l.warn { background: var(--warn-bg); color: var(--warn-fg); box-shadow: none; }
+.pf-l.bad { background: var(--danger-bg); color: var(--danger-fg); box-shadow: none; }
+.pf-l.off,
+.pf.narrow .pf-l.ok { opacity: 0; }
+.pf.focus .pf-l:not(.on) { opacity: 0.25; }
+.pf-s { position: absolute; top: 0px; right: 0px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 6px; max-width: 100%; font-size: calc(11px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); color: var(--label); font-variant-numeric: tabular-nums; pointer-events: none; }
+.pf-s > span { padding: 0px 7px; border-radius: var(--r-pill); background: var(--fill, color-mix(in srgb, var(--line-subtle) 60%, transparent)); white-space: nowrap; }
+.pf-s > span.bad { background: var(--danger-bg); color: var(--danger-fg); font-weight: 600; }
+.pf-t { position: absolute; z-index: 2; left: 0px; top: 0px; padding: 6px 10px; border-radius: var(--r-md); background: var(--ink); color: var(--surface); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(17px * var(--fs-k) * var(--rk, 1)); white-space: nowrap; box-shadow: var(--shadow-pop); pointer-events: none; opacity: 0; transition: opacity calc(.2s * var(--dur)); }
+.pf-t b { display: block; font-size: calc(15px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pf-t.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .pf-w :is(.k, .kh) { display: none; }
+}
 .dp { align-self: stretch; display: flex; flex-direction: column; gap: 8px; }
 .dp-f { width: min(100%, 280px); height: var(--control-height-md); padding: 0px var(--control-padding-x); border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--field); box-shadow: var(--inset); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: calc(15px * var(--fs-k) * var(--rk, 1)); font-variant-numeric: tabular-nums; transition: border-color calc(.2s * var(--dur)), box-shadow calc(.2s * var(--dur)); }
 .dp-f svg { color: var(--muted); }

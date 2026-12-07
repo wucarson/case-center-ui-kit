@@ -992,6 +992,63 @@ button.wx-site:hover { background: var(--hover); }
 .stk-bar b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 2px; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); font-weight: 600; color: var(--ink); }
 .stk.focus .stk-bar i:not(.on) { opacity: .3; }
 
+/* 電力潮流圖：節點＋線路；光段沿線流動表示流向，顏色與速度表示負載率（正常／接近上限／過載） */
+.pf { flex: 1; min-height: 0; position: relative; align-self: stretch; }
+.pf > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pf-w { --wc: var(--success); transition: opacity calc(.4s * var(--dur)) var(--ease); }
+.pf-w.warn { --wc: var(--warn); }
+.pf-w.bad { --wc: var(--danger); }
+.pf-w.off { opacity: 0; }
+.pf-w path, .pf-w circle { transition: stroke calc(.5s * var(--dur)) var(--ease), fill calc(.5s * var(--dur)) var(--ease), opacity calc(.5s * var(--dur)) var(--ease); }
+.pf-w path { fill: none; stroke-linecap: round; }
+/* 發光管線：外層柔光＋細亮芯；彗星光沿線跑過表示流向 */
+.pf-w .g { stroke: var(--wc); stroke-width: calc(var(--sw, 2.5px) * 2.6); opacity: .16; }
+.pf-w .c { stroke: var(--wc); stroke-width: var(--sw, 2.5px); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--wc) 70%, transparent)); }
+.pf-w :is(.k, .kh) { opacity: 0; }
+.pf-w .k { stroke: var(--wc); stroke-width: calc(var(--sw, 2.5px) + 2px); filter: drop-shadow(0 0 5px var(--wc)); }
+.pf-w .kh { stroke: #fff; stroke-width: var(--sw, 2.5px); filter: drop-shadow(0 0 4px var(--wc)); }
+.pf.run .pf-w:not(.idle) :is(.k, .kh) { opacity: 1; }
+.pf-w .h { stroke: transparent; stroke-width: 16; pointer-events: stroke; }
+/* 接點：通電發光、未通電灰色空心 */
+.pf-w .pt { fill: var(--wc); stroke: var(--surface); stroke-width: 2; filter: drop-shadow(0 0 4px var(--wc)); }
+/* 未通電（新連線）：細灰虛線 */
+.pf-w.idle .g { opacity: 0; }
+.pf-w.idle .c { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 4 5; filter: none; }
+.pf-w.idle .pt { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; filter: none; }
+.pf.focus .pf-w:not(.on) { opacity: .25; }
+.pf.focus .pf-n:not(.on) { opacity: .5; }
+/* 節點卡片：圖示＋名稱、P／Q、母線電壓；電壓越限時整張換淡底色 */
+.pf-n { position: absolute; left: 0; top: 0; width: 140px; display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; gap: 2px 8px; padding: 8px 10px 9px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--ink); transition: opacity calc(.3s * var(--dur)) var(--ease), background calc(.4s * var(--dur)) var(--ease); }
+.pf-n.warn { background: color-mix(in srgb, var(--warn-bg) 55%, var(--surface)); }
+.pf-n.bad { background: color-mix(in srgb, var(--danger-bg) 70%, var(--surface)); }
+.pf-n > b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--line-subtle) 70%, transparent); color: var(--label); }
+.pf-n > b .ic { width: 14px; height: 14px; }
+.pf-n > i { position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--wc, var(--success)); opacity: 0; pointer-events: none; }
+.pf-n > span { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-n > small { grid-column: 1 / -1; font-size: calc(11px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--label); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pf-n > small:empty { display: none; }
+.pf-n > small.v { justify-self: start; display: inline-flex; align-items: center; gap: 3px; border-radius: var(--r-pill); }
+.pf-n > small.v.warn { padding: 0 6px; margin-left: -6px; background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+.pf-n > small.v.bad { padding: 0 6px; margin-left: -6px; background: var(--danger-bg); color: var(--danger-fg); font-weight: 600; }
+.pf.narrow .pf-n { width: 88px; padding: 6px 7px 7px; grid-template-columns: 18px minmax(0, 1fr); gap: 2px 5px; }
+.pf.narrow .pf-n > b { width: 18px; height: 18px; }
+.pf.narrow .pf-n > b .ic { width: 12px; height: 12px; }
+.pf svg.st { width: 9px; height: 9px; fill: currentColor; flex: none; }
+.pf-t small { display: block; white-space: pre; opacity: .75; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-variant-numeric: tabular-nums; }
+.pf-l { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: var(--r-pill); background: var(--surface); box-shadow: 0 0 0 1px var(--line-subtle); color: var(--ink); font-size: calc(11px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; transition: opacity calc(.4s * var(--dur)) var(--ease), background calc(.4s * var(--dur)), color calc(.4s * var(--dur)); }
+.pf-l.warn { background: var(--warn-bg); color: var(--warn-fg); box-shadow: none; }
+.pf-l.bad { background: var(--danger-bg); color: var(--danger-fg); box-shadow: none; }
+.pf-l.off, .pf.narrow .pf-l.ok { opacity: 0; }
+.pf.focus .pf-l:not(.on) { opacity: .25; }
+/* 越限摘要：頻率・過載・電壓越限・更新時間 */
+.pf-s { position: absolute; top: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 6px; max-width: 100%; font-size: calc(11px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); color: var(--label); font-variant-numeric: tabular-nums; pointer-events: none; }
+.pf-s > span { padding: 0 7px; border-radius: var(--r-pill); background: var(--fill, color-mix(in srgb, var(--line-subtle) 60%, transparent)); white-space: nowrap; }
+.pf-s > span.bad { background: var(--danger-bg); color: var(--danger-fg); font-weight: 600; }
+.pf-t { position: absolute; z-index: 2; left: 0; top: 0; padding: 6px 10px; border-radius: var(--r-md); background: var(--ink); color: var(--surface); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(17px * var(--fs-k) * var(--rk, 1)); white-space: nowrap; box-shadow: var(--shadow-pop); pointer-events: none; opacity: 0; transition: opacity calc(.2s * var(--dur)); }
+.pf-t b { display: block; font-size: calc(15px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pf-t.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .pf-w :is(.k, .kh) { display: none; } }
+
 /* 提案標記 */
 .cell > header em.prop { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
 
@@ -3394,6 +3451,11 @@ body.reduce #wall > .cell::after { animation: none !important; }
     <section class="cell w2" id="c-stk">
       <header>堆疊圖<em class="lg"><span><i style="--c:var(--c1)"></i>已完成</span><span><i style="--c:var(--c2)"></i>進行中</span><span><i style="--c:var(--c4)"></i>待處理</span></em></header>
       <div class="body"><div class="stk"></div></div>
+    </section>
+
+    <section class="cell w2 h2" id="c-pf">
+      <header>電力潮流圖<em class="lg"><span><i style="--c:var(--success)"></i>正常</span><span><i style="--c:var(--warn)"></i>接近上限</span><span><i style="--c:var(--danger)"></i>過載</span></em></header>
+      <div class="pf" role="img"><svg aria-hidden="true"></svg><div class="pf-s"></div><div class="pf-t"></div></div>
     </section>
 
     <section class="cell w2" id="c-ht">
@@ -6169,6 +6231,207 @@ void main(){
     });
   }
 
+  /* 電力潮流圖：發光管線＋彗星光表示流向；線寬＝流量（MW）、顏色＝負載率；線上標潮流、節點標 P／Q 與母線電壓
+     示範：正常供電 → 住宅區用電升高（線路過載、母線電壓跌破 0.95 pu）→ 儲能接上（灰色虛線 → 亮起）分擔 → 回到初始 */
+  {
+    const ID = 'c-pf', sleep = own(ID), loop = (d, fn) => loopOn(sleep, d, fn);
+    const pf = $('#c-pf .pf'), svg = $('svg', pf), sum = $('.pf-s', pf), tip = $('.pf-t', pf);
+    // [代號, 名稱, x, y, 母線額定 kV, 圖示]
+    const NODES = [
+      ['gen', '發電廠', .1, .22, 345, '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],
+      ['sto', '儲能', .1, .8, 22.8, '<rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4"/>'],
+      ['sub', '變電站', .5, .5, 161, '<rect x="9" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M12 9v3M6 15v-3h12v3"/>'],
+      ['ind', '工業區', .9, .22, 161, '<path d="M3 21V11l5 3v-3l5 3V7l8 4v10z"/><path d="M8 17h1M13 17h1M17 17h1"/>'],
+      ['res', '住宅區', .9, .8, 161, '<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>'],
+    ];
+    const NAME = Object.fromEntries(NODES.map(([k, n]) => [k, n])), KV = Object.fromEntries(NODES.map(([k, , , , kv]) => [k, kv]));
+    const node = {};
+    NODES.forEach(([k, n, , , , d]) => {
+      pf.insertAdjacentHTML('beforeend', `<div class="pf-n" data-n="${k}"><b>${icSvg(d)}</b><span>${n}</span><small class="pq num"></small><small class="v num"></small><i></i></div>`);
+      node[k] = pf.lastElementChild;
+    });
+    // 狀態圖示：警戒三角形、緊急方形（不只靠顏色）
+    const ST = { warn: '<svg class="st" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2L11.2 10.6H.8z"/></svg>', bad: '<svg class="st" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5"/></svg>' };
+    // [起, 迄, 負載 %, 容量 MW, Q／P 比]；負載 >0 通電、0 不顯示、-1 已接上未通電（灰色虛線）；發電廠到變電站由下游用量推算
+    const BASE = [['gen', 'sub', 0, 180, .22], ['sub', 'ind', 55, 80, .33], ['sub', 'res', 64, 75, .33], ['sto', 'res', 0, 50, 0]];
+    const wires = BASE.map(([a, b, , cap, q], i) => {
+      svg.insertAdjacentHTML('beforeend', '<g class="pf-w"><path class="g"/><path class="c"/><path class="k"/><path class="kh"/><circle class="pt" r="4"/><circle class="pt" r="4"/><path class="h"/></g>');
+      pf.insertAdjacentHTML('beforeend', '<span class="pf-l"></span>');
+      return { a, b, cap, q, load: null, el: svg.lastElementChild, lb: pf.lastElementChild, L: 0, t0: -i * 700 };
+    });
+    const W = Object.fromEntries(wires.map((x) => [x.a + '-' + x.b, x]));
+    const tone = (v) => v >= 90 ? 'bad' : v >= 70 ? 'warn' : 'ok';
+    const TONE_TEXT = { ok: '正常', warn: '接近上限', bad: '過載' };
+    // 潮流數值：送端 P＝負載率×容量；損失約與負載平方成正比；受端＝送端−損失
+    const flow = (x) => {
+      if (!(x.load > 0)) return { p: 0, q: 0, loss: 0, pr: 0, qr: 0 };
+      const f = x.load / 100, p = f * x.cap, loss = f * f * x.cap * .02, q = p * x.q;
+      return { p, q, loss, pr: p - loss, qr: Math.max(0, q - loss * 2) };
+    };
+    // 母線電壓（pu）：線路越滿，受端電壓越低；儲能放電時住宅區母線回升
+    const pu = {
+      gen: () => 1.02,
+      sto: () => 1.00,
+      sub: () => 1.015 - .02 * (W['gen-sub'].load / 100) ** 2,
+      ind: () => 1.03 - .098 * (W['sub-ind'].load / 100) ** 2,
+      res: () => 1.03 - .098 * (W['sub-res'].load / 100) ** 2 + (W['sto-res'].load > 0 ? .01 : 0),
+    };
+    const vTone = (v) => v < .95 || v > 1.05 ? 'bad' : v < .97 || v > 1.03 ? 'warn' : 'ok';
+    // 彗星光：跑完一趟的時間、兩道之間的間隔（負載越高越頻繁、越快）
+    const TRAVEL = { ok: 1200, warn: 900, bad: 650 }, PERIOD = { ok: 2800, warn: 1800, bad: 1100 }, TAIL = 46, HEAD = 10;
+    const VAR = { ok: 'var(--success)', warn: 'var(--warn)', bad: 'var(--danger)' };
+    const n1 = (v) => v.toFixed(1), pad = (v) => String(v).padStart(2, '0');
+    let w = 0, h = 0, hz = 60, narrow = false;
+    const VERT = { gen: [.28, .12], sto: [.76, .12], sub: [.28, .5], ind: [.2, .88], res: [.76, .88] };
+    const at = (wire, f) => $('.c', wire.el).getPointAtLength(Math.max(0, Math.min(1, f)) * wire.L);
+    const placeLabels = () => wires.forEach((x) => {
+      if (!w || !x.L) return;
+      const p = at(x, .5);
+      x.lb.style.transform = `translate(${Math.min(Math.max(p.x - x.lb.offsetWidth / 2, 0), w - x.lb.offsetWidth)}px, ${p.y - x.lb.offsetHeight / 2}px)`;
+    });
+    const paint = () => {
+      // 線路：線寬依流量、線上標送端 MW（警戒、過載加圖示與負載率）
+      wires.forEach((x) => {
+        const f = flow(x), t = x.load > 0 ? tone(x.load) : 'ok';
+        x.el.style.setProperty('--sw', Math.min(4, 1.5 + f.p / 45).toFixed(2) + 'px');
+        const html = x.load > 0 ? (t === 'ok' ? `${Math.round(f.p)} MW` : `${ST[t]}${Math.round(f.p)} MW・${x.load}%`) : '';
+        if (x.lb.dataset.h !== html) { x.lb.dataset.h = html; x.lb.innerHTML = html; }
+        x.lb.className = 'pf-l ' + (x.load > 0 ? t : 'off');
+      });
+      placeLabels();
+      // 節點：P／Q（發電＝送出、用電＝受端總和、儲能＝放電量）、母線電壓 kV・pu
+      const g = flow(W['gen-sub']), i = flow(W['sub-ind']), r = flow(W['sub-res']), s = flow(W['sto-res']);
+      const pq = { gen: [g.p, g.q], ind: [i.pr, i.qr], res: [r.pr + s.pr, r.qr + s.qr], sto: W['sto-res'].load > 0 ? [s.p, 0] : null, sub: null };
+      let vBad = 0;
+      NODES.forEach(([k]) => {
+        const e = $('.pq', node[k]), ve = $('.v', node[k]);
+        // 窄卡片：只留 MW 與 pu，避免和線上數字重疊
+        const t1 = k === 'sto' && !pq.sto ? '待命' : pq[k] ? (k === 'sto' ? `放電 ${Math.round(pq[k][0])} MW` : narrow ? `${Math.round(pq[k][0])} MW` : `${Math.round(pq[k][0])} MW／${Math.round(pq[k][1])} MVar`) : '';
+        if (e.textContent !== t1) e.textContent = t1;
+        const v = pu[k](), vt = vTone(v); if (vt === 'bad') vBad++;
+        const t2 = `${vt === 'ok' ? '' : ST[vt]}${narrow ? '' : n1(KV[k] * v) + ' kV・'}${v.toFixed(2)} pu`;
+        if (ve.dataset.h !== t2) { ve.dataset.h = t2; ve.innerHTML = t2; ve.className = 'v num ' + vt; }
+        node[k].classList.toggle('warn', vt === 'warn'); node[k].classList.toggle('bad', vt === 'bad');
+      });
+      // 越限摘要
+      const over = wires.filter((x) => x.load > 0 && tone(x.load) === 'bad').length;
+      const d = new Date(), time = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      const html = `<span>${hz.toFixed(2)} Hz</span><span class="${over ? 'bad' : ''}">過載 ${over}</span><span class="${vBad ? 'bad' : ''}">電壓越限 ${vBad}</span><span>${time}</span>`;
+      if (sum.dataset.h !== html) { sum.dataset.h = html; sum.innerHTML = html; }
+      // 讀屏摘要
+      pf.setAttribute('aria-label', '電力潮流：' + wires.filter((x) => x.load > 0).map((x) => `${NAME[x.a]}到${NAME[x.b]} ${Math.round(flow(x).p)} MW、負載 ${x.load}%（${TONE_TEXT[tone(x.load)]}）`).join('；')
+        + '。母線電壓：' + NODES.map(([k]) => `${NAME[k]} ${pu[k]().toFixed(2)} pu${vTone(pu[k]()) === 'bad' ? '（越限）' : ''}`).join('、') + `。過載 ${over}、電壓越限 ${vBad}`);
+    };
+    const apply = (wire, v) => {
+      v = Math.round(v); if (v === wire.load) return false;
+      wire.load = v;
+      const c = wire.el.classList, t = v > 0 ? tone(v) : 'ok';
+      c.toggle('off', v === 0); c.toggle('idle', v < 0);
+      c.remove('ok', 'warn', 'bad'); c.add(t); wire.t = t;
+      return true;
+    };
+    const setLoad = (wire, v) => {
+      if (!apply(wire, v)) return;
+      const g = W['gen-sub'];
+      apply(g, (flow(W['sub-ind']).p + flow(W['sub-res']).p) / g.cap * 100);
+      paint();
+    };
+    const layout = () => {
+      w = pf.clientWidth; h = pf.clientHeight; if (!w || !h) return;
+      if (narrow !== w < 480) { narrow = w < 480; pf.classList.toggle('narrow', narrow); paint(); }
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const pos = {};
+      NODES.forEach(([k, , fx, fy]) => {
+        // 卡片以中心定位；上方留給越限摘要。窄卡片改由上往下：電源在上、變電站在中、用電端在下
+        [fx, fy] = narrow ? VERT[k] : [fx, fy];
+        const hw = node[k].offsetWidth / 2, hh = node[k].offsetHeight / 2;
+        const x = Math.min(Math.max(fx * w, hw + 2), w - hw - 2), y = Math.min(Math.max(fy * h, hh + 30), h - hh - 2);
+        pos[k] = [x, y, hw, hh]; node[k].style.transform = `translate(${x - hw}px, ${y - hh}px)`;
+      });
+      wires.forEach((wire) => {
+        // 接點：左右排在卡片左右兩側；上下排在卡片上下緣
+        const [ax, ay, aw, ah] = pos[wire.a], [bx, by, bw, bh] = pos[wire.b];
+        const [x1, y1, x2, y2] = narrow ? [ax, ay + ah, bx, by - bh] : [ax + aw, ay, bx - bw, by];
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        const d = narrow ? `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}` : `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+        $$('.g, .c, .k, .kh, .h', wire.el).forEach((p) => p.setAttribute('d', d));
+        const [p1, p2] = $$('.pt', wire.el);
+        p1.setAttribute('cx', x1); p1.setAttribute('cy', y1); p2.setAttribute('cx', x2); p2.setAttribute('cy', y2);
+        wire.L = $('.c', wire.el).getTotalLength();
+        $('.k', wire.el).style.strokeDasharray = `${TAIL} ${wire.L + TAIL}`;
+        $('.kh', wire.el).style.strokeDasharray = `${HEAD} ${wire.L + TAIL}`;
+      });
+      placeLabels();
+    };
+    wires.forEach((x, i) => setLoad(x, BASE[i][2]));
+    layout(); paint(); new ResizeObserver(layout).observe(pf);
+    // 彗星光位置：s 從 0 跑到 L＋尾巴長；只在卡片播放時跑（整面牆不會一直在動）
+    const comet = (wire, now) => {
+      if (wire.load <= 0) return;
+      if (now - wire.t0 >= PERIOD[wire.t]) wire.t0 = now;
+      const s = Math.min(1, Math.max(0, (now - wire.t0) / TRAVEL[wire.t])) * (wire.L + TAIL);
+      $('.k', wire.el).style.strokeDashoffset = TAIL - s;
+      $('.kh', wire.el).style.strokeDashoffset = HEAD - s;
+    };
+    let raf = 0, tick = 0;
+    const frame = (now) => { wires.forEach((x) => comet(x, now)); raf = pf.classList.contains('run') ? requestAnimationFrame(frame) : 0; };
+    setInterval(() => {
+      const on = !paused && !hush && isAwake(ID);
+      pf.classList.toggle('run', on);
+      if (on && !raf) raf = requestAnimationFrame(frame);
+      // 播放時每秒更新頻率與時間（過載時頻率略降）
+      if (on && ++tick % 3 === 0) {
+        const over = wires.some((x) => x.load > 0 && tone(x.load) === 'bad');
+        hz = 60 - (over ? .03 : 0) + (Math.round(Math.random() * 2) - 1) / 100;
+        paint();
+      }
+    }, 300);
+    const flash = (k, t) => {
+      const ring = $(':scope > i', node[k]);
+      ring.style.setProperty('--wc', VAR[t]);
+      ring.animate([{ opacity: .9, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.45)' }], { duration: D(700), easing: 'cubic-bezier(.22,1,.36,1)' });
+      pop($('b', node[k]), .92);
+    };
+    // 送一道彗星光到下一個節點，抵達時節點閃一下
+    const run = async (wire) => { wire.t0 = performance.now(); await wait(TRAVEL[wire.t]); flash(wire.b, wire.t); };
+    const res = W['sub-res'], sto = W['sto-res'];
+    loop(600, async () => {
+      await run(W['gen-sub']); await sleep(200);
+      await run(res); await sleep(900);
+      await tween(64, 96, 1600, (v) => setLoad(res, v), (x) => x);   // 住宅區用電升高：線路過載、母線電壓跌破 0.95 pu
+      await sleep(1700);
+      setLoad(sto, -1); await sleep(900);                              // 儲能接上：先是灰色虛線
+      setLoad(sto, 42); await run(sto);                                // 通電亮起，分擔住宅區
+      await tween(96, 78, 1200, (v) => setLoad(res, v));
+      await sleep(1900);
+      setLoad(sto, 0); await tween(78, 64, 900, (v) => setLoad(res, v));
+      await sleep(1400);
+    });
+    // 暫停後：滑過線路看送端、受端潮流與損失；滑過節點只亮相連的線路
+    live(ID, (signal) => {
+      const showTip = (e, wire) => {
+        const r = pf.getBoundingClientRect(), t = tone(wire.load), f = flow(wire);
+        tip.innerHTML = `${NAME[wire.a]} → ${NAME[wire.b]}<b>負載 ${wire.load}%・${TONE_TEXT[t]}</b><small>送端 ${n1(f.p)} MW／${n1(f.q)} MVar\n受端 ${n1(f.pr)} MW／${n1(f.qr)} MVar\n損失 ${n1(f.loss)} MW・${KV[wire.b]} kV</small>`;
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        tip.style.transform = `translate(${Math.min(Math.max(x - tip.offsetWidth / 2, 0), w - tip.offsetWidth)}px, ${Math.max(0, y - tip.offsetHeight - 14)}px)`;
+        tip.classList.add('show');
+      };
+      wires.forEach((wire) => {
+        const hit = $('.h', wire.el);
+        hit.addEventListener('pointermove', (e) => { if (wire.load > 0) showTip(e, wire); }, { signal });
+        hit.addEventListener('pointerleave', () => tip.classList.remove('show'), { signal });
+      });
+      NODES.forEach(([k]) => {
+        node[k].addEventListener('pointerenter', () => {
+          pf.classList.add('focus'); node[k].classList.add('on');
+          wires.forEach((x) => { const on = x.load > 0 && (x.a === k || x.b === k); x.el.classList.toggle('on', on); x.lb.classList.toggle('on', on); if (on) node[x.a === k ? x.b : x.a].classList.add('on'); });
+        }, { signal });
+        node[k].addEventListener('pointerleave', () => { pf.classList.remove('focus'); $$('.on', pf).forEach((x) => x.classList.remove('on')); }, { signal });
+      });
+      signal.addEventListener('abort', () => { tip.classList.remove('show'); pf.classList.remove('focus'); $$('.on', pf).forEach((x) => x.classList.remove('on')); });
+    });
+  }
+
   /* 日期選擇（提案）：開啟 → 點快捷或日期 → 選取方塊滑過去 → 關閉、欄位滾動成新日期 */
   {
     const sleep = own('c-dp'), loop = (d, fn) => loopOn(sleep, d, fn);
@@ -6904,7 +7167,7 @@ void main(){
     btn.addEventListener('click', () => { theme.motion.autoplay = !paused; lastAuto = theme.motion.autoplay; saveDraft(); renderPanes(); renderLib(); });
 
     /* ---- 元件格：名稱、類別、顯示與順序 ---- */
-    const CAT = { 輸入: ['c-dd', 'c-search', 'c-btn', 'c-seg', 'c-tg', 'c-hold', 'c-drag', 'c-ff', 'c-ms', 'c-ck', 'c-rad', 'c-chips', 'c-tp', 'c-dp', 'c-ps'], 導覽: ['c-tabs', 'c-dtab', 'c-side', 'c-pg', 'c-fl', 'c-mn', 'c-icon'], 狀態: ['c-co', 'c-nt', 'c-bdg', 'c-star', 'c-toast', 'c-sk', 'c-up', 'c-av', 'c-es', 'c-ip', 'c-dl'], 資料: ['c-tb', 'c-li', 'c-stat', 'c-sb', 'c-ht', 'c-wx'], 圖表: ['c-bars', 'c-pie', 'c-line', 'c-stk'], 版型: ['l-shell', 'l-list', 'l-detail', 'l-form', 'l-dash'] };
+    const CAT = { 輸入: ['c-dd', 'c-search', 'c-btn', 'c-seg', 'c-tg', 'c-hold', 'c-drag', 'c-ff', 'c-ms', 'c-ck', 'c-rad', 'c-chips', 'c-tp', 'c-dp', 'c-ps'], 導覽: ['c-tabs', 'c-dtab', 'c-side', 'c-pg', 'c-fl', 'c-mn', 'c-icon'], 狀態: ['c-co', 'c-nt', 'c-bdg', 'c-star', 'c-toast', 'c-sk', 'c-up', 'c-av', 'c-es', 'c-ip', 'c-dl'], 資料: ['c-tb', 'c-li', 'c-stat', 'c-sb', 'c-ht', 'c-wx'], 圖表: ['c-bars', 'c-pie', 'c-line', 'c-stk', 'c-pf'], 版型: ['l-shell', 'l-list', 'l-detail', 'l-form', 'l-dash'] };
     const catOf = (id) => Object.keys(CAT).find((k) => CAT[k].includes(id)) || '其他';
     const cells = $$('#wall > .cell').map((el) => ({ id: el.id, el, name: (el.querySelector('header')?.firstChild?.textContent || el.id).trim(), cat: catOf(el.id) }));
     const naturalOrder = cells.map((c) => c.id);
@@ -7854,6 +8117,7 @@ void main(){
       "c-pie": "<circle class=\"t\" cx=\"24\" cy=\"16\" r=\"11\"/><path class=\"p\" d=\"M24 16V5a11 11 0 0 1 10.5 14.3z\"/>",
       "c-line": "<path class=\"hr\" d=\"M4 27h40\"/><path class=\"pl\" d=\"M5 23l8-6 7 3 9-10 7 4 7-6\"/>",
       "c-stk": "<rect class=\"t\" x=\"7\" y=\"10\" width=\"6\" height=\"8\"/><rect class=\"p\" x=\"7\" y=\"18\" width=\"6\" height=\"10\"/><rect class=\"t\" x=\"16\" y=\"6\" width=\"6\" height=\"8\"/><rect class=\"p\" x=\"16\" y=\"14\" width=\"6\" height=\"14\"/><rect class=\"t\" x=\"25\" y=\"13\" width=\"6\" height=\"6\"/><rect class=\"p\" x=\"25\" y=\"19\" width=\"6\" height=\"9\"/><rect class=\"t\" x=\"34\" y=\"9\" width=\"6\" height=\"7\"/><rect class=\"p\" x=\"34\" y=\"16\" width=\"6\" height=\"12\"/>",
+      "c-pf": "<path class=\"hr\" d=\"M10 10C18 10 18 16 24 16M24 16C30 16 30 8 38 8M24 16C30 16 30 24 38 24\"/><path class=\"pl\" d=\"M10 10C18 10 18 16 24 16\"/><circle class=\"p\" cx=\"10\" cy=\"10\" r=\"3\"/><circle class=\"p\" cx=\"24\" cy=\"16\" r=\"3\"/><circle class=\"t\" cx=\"38\" cy=\"8\" r=\"3\"/><circle class=\"t\" cx=\"38\" cy=\"24\" r=\"3\"/>",
       "c-wx": "<rect class=\"f\" x=\"4\" y=\"4\" width=\"26\" height=\"13\" rx=\"3\"/><circle class=\"p\" cx=\"11\" cy=\"10.5\" r=\"3\"/><path class=\"l\" d=\"M18 9h8M18 13h6M6 22h4M14 22h4M22 22h4\"/><path class=\"pl\" d=\"M6 27l6-2 6 1 6-3\"/><path class=\"l\" d=\"M34 6h10M34 11h10M34 16h10M34 21h10M34 26h10\"/>",
       "c-ht": "<rect class=\"p\" x=\"5\" y=\"6\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.25\"/><rect class=\"p\" x=\"11.5\" y=\"6\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.6\"/><rect class=\"p\" x=\"18\" y=\"6\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.9\"/><rect class=\"p\" x=\"24.5\" y=\"6\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.4\"/><rect class=\"p\" x=\"31\" y=\"6\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.15\"/><rect class=\"p\" x=\"37.5\" y=\"6\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.7\"/><rect class=\"p\" x=\"5\" y=\"13\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.5\"/><rect class=\"p\" x=\"11.5\" y=\"13\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"1\"/><rect class=\"p\" x=\"18\" y=\"13\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.3\"/><rect class=\"p\" x=\"24.5\" y=\"13\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.8\"/><rect class=\"p\" x=\"31\" y=\"13\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.2\"/><rect class=\"p\" x=\"37.5\" y=\"13\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.55\"/><rect class=\"p\" x=\"5\" y=\"20\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.1\"/><rect class=\"p\" x=\"11.5\" y=\"20\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.45\"/><rect class=\"p\" x=\"18\" y=\"20\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.75\"/><rect class=\"p\" x=\"24.5\" y=\"20\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.35\"/><rect class=\"p\" x=\"31\" y=\"20\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.95\"/><rect class=\"p\" x=\"37.5\" y=\"20\" width=\"5.5\" height=\"6\" rx=\"1\" opacity=\"0.25\"/>",
       "c-pg": "<rect class=\"f\" x=\"4\" y=\"11\" width=\"8\" height=\"10\" rx=\"2\"/><rect class=\"p\" x=\"14\" y=\"11\" width=\"8\" height=\"10\" rx=\"2\"/><rect class=\"f\" x=\"24\" y=\"11\" width=\"8\" height=\"10\" rx=\"2\"/><rect class=\"f\" x=\"34\" y=\"11\" width=\"10\" height=\"10\" rx=\"2\"/><path class=\"l\" d=\"M9 14l-2 2 2 2M38 14l2 2-2 2\"/>",
@@ -9233,6 +9497,7 @@ ${stamp()}
       'c-pie': { s: '穩定', d: '整體的組成比例，中央顯示目前項目。', u: ['各部門工時占比'], x: ['類別超過 5 個或比例接近：用長條圖'], st: 'Hover、Focus、Center value', a: ['圖例列出數值與百分比'], r: 'app-chart・shared/components/chart', k: 'pie donut chart 圓餅圖 圖表' },
       'c-line': { s: '穩定', d: '看隨時間的趨勢，可疊去年虛線比較。', u: ['每月完成件數'], x: ['類別比較：用長條圖'], st: 'Draw、Hover cursor、Legend', a: ['提供重點數字摘要'], r: 'app-chart・shared/components/chart', k: 'line chart trend 折線圖 趨勢 圖表' },
       'c-stk': { s: '穩定', d: '同時看總量與各狀態組成。', u: ['每週各狀態件數'], x: ['只看單一指標：用長條圖'], st: 'Grow、Hover segment', a: ['圖例與數值要能讀'], r: 'app-chart・shared/components/chart', k: 'stacked bar chart 堆疊圖 圖表' },
+      'c-pf': { s: '提案', d: '節點與線路：彗星光表示流向、線寬表示流量、顏色表示負載率；線上標潮流 MW，節點標 P／Q 與母線電壓，越限加圖示，右上角彙總頻率、過載與電壓越限。', u: ['電網、配電、能源監控的流向與負載', '要一眼看出哪條線路快滿載'], x: ['看隨時間的趨勢：用折線圖', '比較各類別數量：用長條圖', '節點超過 8 個：改用表格列出線路與負載'], st: 'Flow、Warn、Overload、Voltage violation、Idle line、Hover wire、Hover node', a: ['外層 role="img"，aria-label 寫出每條線的起訖與負載', '不只靠顏色：過載另標文字，提示框寫出起訖與負載', '減少動態效果時不流動，流向由左到右排列與讀屏摘要表示', '附一份線路與負載的數值表格'], r: 'app-power-flow・shared/components/chart', k: 'power flow energy grid sankey 電力 潮流 電網 能源 流向 負載 圖表' },
       'c-wx': { s: '提案', d: '外勤地點的現在天氣，可切換當日逐時（時間、溫度、降雨率）與當週圖表（降雨面積＋溫度折線，每天早／午／晚）。右側的高鐵車窗用 WebGL 畫出當地天氣景象，切換地點時拉窗簾換景。', u: ['工單、案件旁：排外勤前看現場天氣', '色帶看出今天哪段時間適合出門'], x: ['地圖、雷達、空氣品質：用專門的天氣服務', '只要溫度一個數字：用標籤'], st: 'OK、Warn、Danger；景象：晴、多雲、雨、高溫、低溫、颱風', a: ['逐時每格、當週圖表都有完整文字說明', '當日／當週用 tablist／tab', '車窗是裝飾（aria-hidden），減少動態時停止移動'], r: 'app-weather・shared/components/weather.ts', k: 'weather forecast rain alert 天氣 預報 降雨 外勤' },
       'c-ht': { s: '穩定', d: '人×時間的矩陣，用深淺看高低。', u: ['成員每週達成率'], x: ['精確數字比較：用表格'], st: 'Scale (5 levels)、Hover row／column', a: ['格子內要有數字'], r: 'reports/member-performance', k: 'heatmap matrix 熱度表 熱圖' },
       'c-pg': { s: '穩定', d: '分頁切換，顯示目前範圍。', u: ['報表、列表超過一頁'], x: ['資料不多：一次顯示完'], st: 'Current、Previous／Next、Disabled', a: ['nav 加 aria-label，目前頁 aria-current'], r: 'app-report-pager・shared/components/report-pager.ts', k: 'pagination pager 分頁' },
@@ -9260,7 +9525,7 @@ ${stamp()}
       const j = LY_DATA[name]; if (!j) continue;
       DOC[id] = { s: '穩定', d: j.use, u: [j.use], x: (j.instead || []).map((i) => i.when + '：用' + lyTitle(i.use)), st: '', a: [], r: 'layouts/' + name + '.json・npx amoebic explain ' + j.title, k: 'layout page template 版型 版面 頁面 ' + name, ly: j };
     }
-    const SLUG = { 'c-icon': 'icon', 'c-wx': 'weather', 'c-dd': 'combo', 'c-search': 'tag-search', 'c-btn': 'button', 'c-seg': 'segmented', 'c-tg': 'switch', 'c-hold': 'hold-to-confirm', 'c-drag': 'drag-sort', 'c-ff': 'form-field', 'c-ms': 'multi-select', 'c-mn': 'menu', 'c-tabs': 'tabs', 'c-dtab': 'detail-tabs', 'c-side': 'sidebar', 'c-co': 'callout', 'c-nt': 'timeline', 'c-tb': 'data-table', 'c-bdg': 'status-badge', 'c-star': 'star-toggle', 'c-stat': 'stat-row', 'c-sb': 'segmented-bar', 'c-fl': 'stepper', 'c-ck': 'checkbox', 'c-rad': 'radio-group', 'c-bars': 'bar-chart', 'c-pie': 'pie-chart', 'c-line': 'line-chart', 'c-stk': 'stacked-chart', 'c-ht': 'heatmap', 'c-pg': 'pagination', 'c-up': 'upload', 'c-chips': 'filter-chips', 'c-tp': 'time-picker', 'c-dp': 'date-picker', 'c-ps': 'period-picker', 'c-av': 'avatar-group', 'c-toast': 'toast', 'c-dl': 'dialog', 'c-es': 'empty-state', 'c-li': 'list-item', 'c-ip': 'info-popover', 'c-sk': 'skeleton', 'l-shell': 'shell', 'l-list': 'list-page', 'l-detail': 'detail-page', 'l-form': 'form-page', 'l-dash': 'dashboard' };
+    const SLUG = { 'c-icon': 'icon', 'c-wx': 'weather', 'c-dd': 'combo', 'c-search': 'tag-search', 'c-btn': 'button', 'c-seg': 'segmented', 'c-tg': 'switch', 'c-hold': 'hold-to-confirm', 'c-drag': 'drag-sort', 'c-ff': 'form-field', 'c-ms': 'multi-select', 'c-mn': 'menu', 'c-tabs': 'tabs', 'c-dtab': 'detail-tabs', 'c-side': 'sidebar', 'c-co': 'callout', 'c-nt': 'timeline', 'c-tb': 'data-table', 'c-bdg': 'status-badge', 'c-star': 'star-toggle', 'c-stat': 'stat-row', 'c-sb': 'segmented-bar', 'c-fl': 'stepper', 'c-ck': 'checkbox', 'c-rad': 'radio-group', 'c-bars': 'bar-chart', 'c-pie': 'pie-chart', 'c-line': 'line-chart', 'c-stk': 'stacked-chart', 'c-pf': 'power-flow', 'c-ht': 'heatmap', 'c-pg': 'pagination', 'c-up': 'upload', 'c-chips': 'filter-chips', 'c-tp': 'time-picker', 'c-dp': 'date-picker', 'c-ps': 'period-picker', 'c-av': 'avatar-group', 'c-toast': 'toast', 'c-dl': 'dialog', 'c-es': 'empty-state', 'c-li': 'list-item', 'c-ip': 'info-popover', 'c-sk': 'skeleton', 'l-shell': 'shell', 'l-list': 'list-page', 'l-detail': 'detail-page', 'l-form': 'form-page', 'l-dash': 'dashboard' };
     const BY_SLUG = Object.fromEntries(Object.entries(SLUG).map(([k, v]) => [v, k]));
     const TITLE = {};
     $$('#wall > .cell').forEach((c) => {
@@ -10345,6 +10610,7 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
       'c-pie': '<path d="M12 4a8 8 0 1 0 8 8h-8z"/><path d="M15 3.6A8 8 0 0 1 20.4 9H15z"/>',
       'c-line': '<path d="M4 20h16"/><path d="M4 15l5-5 4 3 7-7"/>',
       'c-stk': '<path d="M4 20h16"/><rect x="6" y="10" width="4" height="7"/><rect x="14" y="6" width="4" height="11"/><path d="M6 13.5h4M14 11h4"/>',
+      'c-pf': '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
       'c-wx': '<path d="M7 18.5h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 11.5 3.5 3.5 0 0 0 7 18.5z"/><path d="M15 4.5v1M19.2 6.3l-.7.7M21 10.5h-1"/>',
       'c-ht': '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>',
       'c-pg': '<path d="M7 9l-3 3 3 3M17 9l3 3-3 3M10 12h.01M14 12h.01"/>',

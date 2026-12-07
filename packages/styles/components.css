@@ -1214,7 +1214,8 @@ a.lit.new.hv { background: color-mix(in srgb, var(--primary) 12%, var(--surface)
 }
 .lit > .b2 { flex: 0 0 auto; }
 .ly-shell { display: grid; grid-template-columns: auto minmax(0px, 1fr); grid-template-rows: auto 1fr; min-height: 100dvh; background: var(--page); color: var(--ink); }
-.ly-nav { grid-row: 1 / -1; position: sticky; top: 0px; height: 100dvh; overflow-y: auto; transition: transform calc(.42s * var(--dur)) var(--ease-sheet), box-shadow calc(.42s * var(--dur)) var(--ease); }
+:where(body:has(> .ly-shell), body:has(> * > .ly-shell), body:has(> * > * > .ly-shell)) { margin: 0px; }
+.ly-nav { grid-row: 1 / -1; position: sticky; top: 0px; height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; transition: transform calc(.42s * var(--dur)) var(--ease-sheet), box-shadow calc(.42s * var(--dur)) var(--ease); }
 .ly-top { position: sticky; top: 0px; z-index: 5; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px var(--layout-gutter); background: color-mix(in srgb, var(--page) 84%, transparent); backdrop-filter: saturate(1.6) blur(16px); }
 .ly-top > :first-child:not(:only-child) { margin-right: auto; }
 .ly-main { min-width: 0px; padding: var(--layout-gutter); }

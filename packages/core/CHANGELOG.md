@@ -1,5 +1,11 @@
 # @wucarson/amoebic-core
 
+## 0.9.1
+
+### Patch Changes
+
+- 修正外框版型放進專案後跑版（#26）：外框當整頁用時去掉瀏覽器預設的 body 邊距，四周不再露出白邊；`.ly-nav` 改成直排 flex，側邊選單撐滿整個高度。React 套件入口加上 `'use client'`（#24），Next.js App Router 的 Server Component 可以直接引入，不用再自己包一層；Vite 等其他打包工具會忽略這行（可能出現一則可忽略的提示）。
+
 ## 0.9.0
 
 ### Minor Changes

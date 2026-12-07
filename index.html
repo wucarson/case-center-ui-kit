@@ -1224,7 +1224,10 @@ a.lit.new.hv { background: color-mix(in srgb, var(--primary) 12%, var(--surface)
 
 /* 版型（repo layouts/*.json）：外框 .ly-shell＋頁面 .ly-page[data-layout]＋區域；只用 token。規格：npx amoebic explain 清單頁；診斷：npx amoebic layout */
 .ly-shell { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 100dvh; background: var(--page); color: var(--ink); }
-.ly-nav { grid-row: 1 / -1; position: sticky; top: 0; height: 100dvh; overflow-y: auto; transition: transform calc(.42s * var(--dur)) var(--ease-sheet), box-shadow calc(.42s * var(--dur)) var(--ease); }
+/* 外框當整頁用時（body 底下兩層內），去掉瀏覽器預設的 body 8px 邊距，底色才蓋得到邊緣 */
+:where(body:has(> .ly-shell), body:has(> * > .ly-shell), body:has(> * > * > .ly-shell)) { margin: 0; }
+/* flex 直排：側邊選單（.sd-app 的 flex: 1）撐滿整個高度 */
+.ly-nav { grid-row: 1 / -1; position: sticky; top: 0; height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; transition: transform calc(.42s * var(--dur)) var(--ease-sheet), box-shadow calc(.42s * var(--dur)) var(--ease); }
 .ly-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px var(--layout-gutter); background: color-mix(in srgb, var(--page) 84%, transparent); backdrop-filter: saturate(1.6) blur(16px); }
 .ly-top > :first-child:not(:only-child) { margin-right: auto; }
 .ly-main { min-width: 0; padding: var(--layout-gutter); }
@@ -1256,7 +1259,6 @@ fieldset.ly-panel { margin: 0; border: 0; }
 .cell .lym-z { width: 1120px; padding: 28px 32px; zoom: var(--lz, .5); pointer-events: none; }
 .cell .lym-z .ly-shell { min-height: 0; height: 760px; margin: -28px -32px; }
 .cell .lym-z .ly-nav { position: static; height: auto; }
-.cell .lym-z .ly-nav .sd-app, .cell .lym-z .ly-nav .sd { height: 100%; }
 @media (max-width: 1024px) {   /* 卡片裡是 1120px 寬的桌機頁面：不套窄螢幕規則 */
   .cell .lym-z .ly-page[data-layout="dashboard"] > .ly-body { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cell .lym-z .ly-page[data-layout="dashboard"] .ly-wide { grid-column: span 2; }

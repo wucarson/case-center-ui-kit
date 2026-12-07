@@ -26,6 +26,7 @@ for (const [k, dir] of Object.entries(PKGS)) {
 ok(files.core.includes('dist/table.d.ts'), 'core 有型別檔');
 ok(files.react.includes('dist/index.d.ts') && files.vue.includes('dist/index.d.ts'), 'react、vue 有型別檔');
 ok(files.angular.some((f) => f.startsWith('fesm2022/')), 'angular 是 Angular 套件格式（fesm2022）');
+ok(/^['"]use client['"];/.test(fs.readFileSync(path.join(root, 'packages/react/dist/index.js'), 'utf8')), "react 入口第一行是 'use client'（Next.js Server Component 可直接引入）");
 
 // 2. 全新專案安裝（只裝安裝檔與框架本身）
 const tarballs = fs.readdirSync(tgz).map((f) => `"${path.join(tgz, f)}"`).join(' ');

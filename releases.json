@@ -1,5 +1,36 @@
 [
   {
+    "version": "0.9.1",
+    "date": "2026-12-07",
+    "title": "外框版型與 Next.js 修正",
+    "summary": "外框放進專案不再跑版，React 套件可直接用在 Next.js 的 Server Component。",
+    "highlights": [
+      "外框四周不再露出白邊，側邊選單撐滿整個高度。",
+      "React 套件入口加上 'use client'，Next.js App Router 不用再自己包一層。"
+    ],
+    "details": [
+      {
+        "packages": [
+          "@wucarson/amoebic-react",
+          "@wucarson/amoebic-vue",
+          "@wucarson/amoebic-angular"
+        ],
+        "notes": "### Patch Changes\n\n- 修正外框版型放進專案後跑版（#26）：外框當整頁用時去掉瀏覽器預設的 body 邊距，四周不再露出白邊；`.ly-nav` 改成直排 flex，側邊選單撐滿整個高度。React 套件入口加上 `'use client'`（#24），Next.js App Router 的 Server Component 可以直接引入，不用再自己包一層；Vite 等其他打包工具會忽略這行（可能出現一則可忽略的提示）。\n- Updated dependencies\n  - @wucarson/amoebic-core@0.9.1\n  - @wucarson/amoebic-styles@0.9.1"
+      },
+      {
+        "packages": [
+          "@wucarson/amoebic-styles",
+          "@wucarson/amoebic-tokens",
+          "@wucarson/amoebic-core"
+        ],
+        "notes": "### Patch Changes\n\n- 修正外框版型放進專案後跑版（#26）：外框當整頁用時去掉瀏覽器預設的 body 邊距，四周不再露出白邊；`.ly-nav` 改成直排 flex，側邊選單撐滿整個高度。React 套件入口加上 `'use client'`（#24），Next.js App Router 的 Server Component 可以直接引入，不用再自己包一層；Vite 等其他打包工具會忽略這行（可能出現一則可忽略的提示）。"
+      }
+    ],
+    "items": [
+      "修正外框版型放進專案後跑版（#26）：外框當整頁用時去掉瀏覽器預設的 body 邊距，四周不再露出白邊；`.ly-nav` 改成直排 flex，側邊選單撐滿整個高度。React 套件入口加上 `'use client'`（#24），Next.js App Router 的 Server Component 可以直接引入，不用再自己包一層；Vite 等其他打包工具會忽略這行（可能出現一則可忽略的提示）"
+    ]
+  },
+  {
     "version": "0.9.0",
     "date": "2026-12-07",
     "title": "新增版型與列表項目",

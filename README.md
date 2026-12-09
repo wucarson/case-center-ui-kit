@@ -13,7 +13,7 @@
 - 元件詳細頁：點卡片進入，含互動示範（可單獨暫停；按鈕、表單欄位暫停後可直接操作）、使用時機、禁止使用、無障礙、repo 對應；每個元件有自己的網址（例如 `#form-field`），可複製連結分享
 - 按鈕、表單欄位另有「規格」頁籤（`#button/specs`）：變體預覽／程式碼、狀態對照、參數表
 - 搜尋：⌘K／Ctrl+K 或 `/`，可用中文、英文、程式名稱找元件
-- 版型：外框、清單頁、詳情頁、表單頁、儀表板五種整頁排法（分類「版型」），詳細頁列出區域、規則、驗收清單與骨架程式碼（例如 `#list-page`）
+- 版型：外框、清單頁、詳情頁、表單頁、儀表板、登入頁、錯誤頁七種整頁排法（分類「版型」），詳細頁列出區域、規則、驗收清單與骨架程式碼（例如 `#list-page`）
 - 字型七級：display、headline、title、body、label、caption、numeric
 - 淺色／深色主題、多國語言切換
 - 自訂面板（基本／進階／顯示）：調整風格、字型、主色、圓角、動畫，並匯出 `case-center.css`
@@ -110,7 +110,7 @@ import { Button, DataTable } from '@wucarson/amoebic-angular';
 
 ### 版型
 
-整頁怎麼排有五種版型，規格在 [`layouts/`](layouts/)（隨 `@wucarson/amoebic-styles` 發佈到 `layouts/`）：外框（shell）、清單頁（list-page）、詳情頁（detail-page）、表單頁（form-page）、儀表板（dashboard）。外框與區域用 components.css 的 `.ly-*` class，間距用 `--layout-gutter`、`--layout-gap`、`--layout-max`：
+整頁怎麼排有七種版型，規格在 [`layouts/`](layouts/)（隨 `@wucarson/amoebic-styles` 發佈到 `layouts/`）：外框（shell）、清單頁（list-page）、詳情頁（detail-page）、表單頁（form-page）、儀表板（dashboard）、登入頁（auth-page，整頁置中、不放外框）、錯誤頁（error-page，404、403、500、維護中、離線）。外框與區域用 components.css 的 `.ly-*` class，間距用 `--layout-gutter`、`--layout-gap`、`--layout-max`：
 
 ```html
 <div class="ly-page" data-layout="list-page">

@@ -1,5 +1,17 @@
 # @wucarson/amoebic-vue
 
+## 0.10.0
+
+### Minor Changes
+
+- 新增第 6、7 種版型「登入頁」（auth-page）與「錯誤頁」（error-page）。登入頁：整頁置中一張卡片，`.ly-auth*` class、規格 `layouts/auth-page.json`，帳密都填好才可按登入，`npx amoebic layout` 會檢查 autocomplete、導覽與主要按鈕。錯誤頁：404、403、500、維護中、離線五種情況，`.ly-error*` class、規格 `layouts/error-page.json`，工具會檢查標題、主要按鈕數與有沒有出路（not-found、500 等頁面不再標「不適用」）。外框補上頂部列：`.ly-top-start`／`.ly-top-end` 左右兩組、系統狀態、通知數字，工具會檢查頂部列圖示按鈕的名稱。圖示新增 `eye`、`eyeOff`、`menu`、`bell`、`refresh`、`wifiOff`。Vue `TextField` 的 `name`、`type`、`autocomplete` 等屬性改放到輸入框上（同 React），`class` 仍在外框。
+
+### Patch Changes
+
+- Updated dependencies
+  - @wucarson/amoebic-core@0.10.0
+  - @wucarson/amoebic-styles@0.10.0
+
 ## 0.9.1
 
 ### Patch Changes

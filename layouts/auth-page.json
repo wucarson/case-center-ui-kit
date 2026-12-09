@@ -1,0 +1,26 @@
+{
+  "name": "auth-page",
+  "title": "登入頁",
+  "use": "帳號密碼登入（例：系統登入）。整頁置中一張卡片，不放外框與導覽。",
+  "instead": [{ "when": "登入後要填的設定或資料", "use": "form-page" }],
+  "regions": [
+    { "name": "brand", "class": "ly-auth-brand", "purpose": "標誌＋系統名稱（h1）＋環境或單位（選填）", "required": true },
+    { "name": "card", "class": "ly-auth-card", "purpose": "錯誤訊息（平常不顯示）→ 帳號 → 密碼（顯示密碼鈕）→ 記住我＋忘記密碼連結 → 登入鈕（撐滿）", "components": ["callout", "form-field", "checkbox", "button"], "required": true },
+    { "name": "foot", "class": "ly-auth-foot", "purpose": "版本、客服電話等次要資訊", "required": false }
+  ],
+  "rules": [
+    { "id": "page-title", "do": "一個頁面標題（h1）：系統名稱", "dont": "沒有標題，或卡片裡再放一個 h1", "severity": "高", "check": "auto" },
+    { "id": "one-primary", "do": "主要按鈕只有登入；忘記密碼用連結", "dont": "註冊、忘記密碼也用主要按鈕", "severity": "高", "check": "auto" },
+    { "id": "submit-when-filled", "do": "帳號、密碼都填好才可按登入（只有空白不算填好）；清空任一欄立即停用；送出中顯示載入並停用", "dont": "空白也能按，按下才報錯", "severity": "中", "check": "review" },
+    { "id": "password-autocomplete", "do": "帳號 autocomplete=\"username\"、密碼 autocomplete=\"current-password\"", "dont": "沒有 autocomplete，密碼管理工具填不進去", "severity": "高", "check": "auto" },
+    { "id": "no-nav", "do": "登入頁不放外框、側邊選單、導覽列", "dont": "還沒登入就顯示系統選單", "severity": "中", "check": "auto" },
+    { "id": "generic-error", "do": "錯誤訊息寫「帳號或密碼錯誤」，放卡片最上方（Callout danger，會被讀屏讀出）", "dont": "分開說帳號不存在或密碼錯誤", "severity": "高", "check": "review" },
+    { "id": "keep-account", "do": "登入失敗保留帳號、清空密碼，焦點移到密碼欄", "dont": "清空全部欄位重來", "severity": "中", "check": "review" },
+    { "id": "enter-submits", "do": "用原生 form＋type=\"submit\"，兩欄都填好時任一欄位按 Enter 就能登入", "dont": "只有點按鈕才能登入", "severity": "中", "check": "review" }
+  ],
+  "skeleton": "<main class=\"ly-auth\" data-layout=\"auth-page\">\n  <div class=\"ly-auth-box\">\n    <header class=\"ly-auth-brand\"><span class=\"ly-auth-logo\" aria-hidden=\"true\">案</span><h1>案管中心</h1><p>正式環境</p></header>\n    <form class=\"ly-auth-card\">\n      <!-- 登入失敗才顯示：Callout danger「帳號或密碼錯誤」 -->\n      <!-- FormField 帳號：<input autocomplete=\"username\"> -->\n      <!-- FormField 密碼：<input type=\"password\" autocomplete=\"current-password\"> ＋ Button（ghost，icon=\"eye\"，class=\"ly-auth-reveal\"，aria-pressed，aria-label=\"顯示密碼\"） -->\n      <div class=\"ly-auth-row\"><!-- Checkbox 記住我 --><a href=\"/forgot\">忘記密碼？</a></div>\n      <!-- Button（主要，type=\"submit\"）登入 -->\n    </form>\n    <p class=\"ly-auth-foot\">v2.4.0・客服 02-1234-5678</p>\n  </div>\n</main>",
+  "responsive": ["480px 以下：卡片撐滿寬度、去掉陰影；手機鍵盤彈出時可捲動"],
+  "states": ["未填完：帳號或密碼空白（只有空白也算）時登入鈕停用，填好立即可按", "送出中：登入鈕顯示載入、停用，避免重複送出", "登入失敗：卡片最上方顯示錯誤，保留帳號、清空密碼", "帳號鎖定：Callout warn「請聯絡管理員」，不再顯示剩餘次數"],
+  "review": ["瞇眼看：系統名稱、帳號、登入鈕依序最明顯", "密碼管理工具（瀏覽器、1Password）能自動填入", "故意打錯密碼：錯誤出現在最上方、讀屏念出、焦點在密碼欄", "顯示密碼鈕切換時，讀屏念出目前狀態（aria-pressed）", "清空任一欄，登入鈕立即停用；兩欄填好立即可按"],
+  "migrate": ["拿掉登入頁上的外框、側邊選單與導覽列", "帳號、密碼欄位補上 autocomplete", "手刻的錯誤框改成 Callout danger，文字改成「帳號或密碼錯誤」", "註冊、忘記密碼改成連結，登入是唯一的主要按鈕"]
+}

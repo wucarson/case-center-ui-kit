@@ -1,4 +1,4 @@
-/* 元件樣式 —— 主題：案管中心預設・匯出自元件展示牆 2026-12-07
+/* 元件樣式 —— 主題：案管中心預設・匯出自元件展示牆 2026-12-09
    從元件展示牆畫面直接抽出：每個元件的所有狀態（滑過、聚焦、選中、展開、停用、錯誤）與動畫都在這裡，
    變數已解析成實際值。React／Vue 元件只要輸出 COMPONENTS.md 裡的 HTML 結構與 class，外觀就和展示牆一致。
    深色模式：<html data-theme="dark">，或跟隨系統。 */
@@ -1239,10 +1239,20 @@ a.lit.new.hv { background: color-mix(in srgb, var(--primary) 12%, var(--surface)
 }
 .lit > .b2 { flex: 0 0 auto; }
 .ly-shell { display: grid; grid-template-columns: auto minmax(0px, 1fr); grid-template-rows: auto 1fr; min-height: 100dvh; background: var(--page); color: var(--ink); }
-:where(body:has(> .ly-shell), body:has(> * > .ly-shell), body:has(> * > * > .ly-shell)) { margin: 0px; }
+:where(body:has(> :is(.ly-shell, .ly-auth)), body:has(> * > :is(.ly-shell, .ly-auth)), body:has(> * > * > :is(.ly-shell, .ly-auth))) { margin: 0px; }
 .ly-nav { grid-row: 1 / -1; position: sticky; top: 0px; height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; transition: transform calc(.42s * var(--dur)) var(--ease-sheet), box-shadow calc(.42s * var(--dur)) var(--ease); }
 .ly-top { position: sticky; top: 0px; z-index: 5; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px var(--layout-gutter); background: color-mix(in srgb, var(--page) 84%, transparent); backdrop-filter: saturate(1.6) blur(16px); }
 .ly-top > :first-child:not(:only-child) { margin-right: auto; }
+.ly-top-start,
+.ly-top-end { display: flex; align-items: center; gap: 8px; min-width: 0px; }
+.ly-top-end { margin-left: auto; }
+.ly-top-menu { display: none; }
+.ly-top .ly-top-search,
+.ly-top .ly-top-search > :first-child { width: 280px; max-width: 100%; }
+.ly-top-status { display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; font-size: calc(12px * var(--fs-k)); color: var(--weak); white-space: nowrap; }
+.ly-top-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+.ly-top-bell { position: relative; }
+.ly-top-bell[data-count]::after { content: attr(data-count); position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; padding: 0px 4px; box-sizing: border-box; border-radius: var(--r-pill); background: var(--danger); color: rgb(255, 255, 255); font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; pointer-events: none; }
 .ly-main { min-width: 0px; padding: var(--layout-gutter); }
 .ly-page { max-width: var(--layout-max); margin-inline: auto; display: flex; flex-direction: column; gap: var(--layout-gap); }
 .ly-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-height: 48px; }
@@ -1266,6 +1276,57 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
 .ly-page[data-layout="dashboard"] .ly-wide { grid-column: span 2; }
 @media (max-width: 1024px) {
   .ly-page[data-layout="dashboard"] > .ly-body { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+}
+.ly-auth { box-sizing: border-box; min-height: 100dvh; display: grid; place-items: center; padding: var(--layout-gutter); background: var(--page); color: var(--ink); }
+.ly-auth-box { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 24px; }
+.ly-auth-brand { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.ly-auth-logo { width: 48px; height: 48px; margin-bottom: 12px; display: grid; place-items: center; border-radius: var(--r-lg); background: var(--grad); color: var(--on-primary); font-size: 20px; font-weight: 700; box-shadow: 0 8px 16px -6px var(--glow); }
+.ly-auth-brand h1 { margin: 0px; font-size: calc(24px * var(--fs-k) * var(--k-display)); line-height: var(--t-display-lh); font-weight: var(--t-display-w); letter-spacing: var(--t-display-ls); overflow-wrap: anywhere; }
+.ly-auth-brand p { margin: 0px; font-size: calc(13px * var(--fs-k)); color: var(--weak); }
+.ly-auth-card { display: flex; flex-direction: column; gap: 4px; padding: 28px 24px 24px; border-radius: var(--r-2xl); background: var(--surface); box-shadow: var(--shadow); }
+.ly-auth-card > .co { margin-bottom: 12px; }
+.ly-auth-card > .btn { align-self: stretch; margin-top: 8px; }
+.ly-auth-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; font-size: calc(13px * var(--fs-k)); }
+.ly-auth-row a { color: var(--primary); font-weight: 500; text-decoration: none; border-radius: 4px; }
+.ly-auth-row a:hover { text-decoration: underline; }
+.ly-auth-row a:focus-visible,
+.ff-i > .ly-auth-reveal:focus-visible { outline: 3px solid var(--state-focus-ring); outline-offset: 1px; }
+.ff-i > .ly-auth-reveal { flex: 0 0 auto; width: 32px; height: 32px; min-width: 0px; margin-right: -8px; display: grid; place-items: center; padding: 0px; border: 0px; border-radius: var(--r-sm); background: none; box-shadow: none; color: var(--weak); cursor: pointer; transition: background calc(.2s * var(--dur)) var(--ease), color calc(.2s * var(--dur)) var(--ease); }
+.ff-i > .ly-auth-reveal:hover { background: var(--state-hover-bg); color: var(--ink); }
+.ff-i > .ly-auth-reveal[aria-pressed="true"] { color: var(--primary); }
+.ff-i > .ly-auth-reveal svg { width: 18px; height: 18px; fill: none; stroke: currentcolor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ly-auth-foot { margin: 0px; text-align: center; font-size: calc(12px * var(--fs-k)); color: var(--weak); }
+.ly-error-page { box-sizing: border-box; min-height: 100dvh; display: grid; place-items: center; padding: var(--layout-gutter); background: var(--page); color: var(--ink); }
+.ly-page.ly-error { max-width: 480px; min-height: min(560px, 70dvh); justify-content: center; align-items: center; gap: 0px; text-align: center; }
+.ly-error-code { margin: 0px 0px 8px; font-size: calc(72px * var(--fs-k)); line-height: 1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--ink) 14%, transparent); }
+.ly-error-icon { width: 48px; height: 48px; margin-bottom: 16px; display: grid; place-items: center; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); color: var(--weak); }
+.ly-error-icon svg { width: 24px; height: 24px; fill: none; stroke: currentcolor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ly-error-title { margin: 0px; font-size: calc(24px * var(--fs-k) * var(--k-display)); line-height: var(--t-display-lh); font-weight: var(--t-display-w); letter-spacing: var(--t-display-ls); overflow-wrap: anywhere; }
+.ly-error-msg { margin: 8px 0px 0px; max-width: 40ch; font-size: calc(14px * var(--fs-k)); line-height: 1.7; color: var(--weak); }
+.ly-error-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.ly-error-actions a:not([class]) { padding: 8px; color: var(--primary); font-weight: 500; text-decoration: none; border-radius: 4px; }
+.ly-error-actions a:not([class]):hover { text-decoration: underline; }
+.ly-error-actions a:not([class]):focus-visible { outline: 3px solid var(--state-focus-ring); outline-offset: 1px; }
+.ly-error-foot { margin: 24px 0px 0px; font-size: calc(12px * var(--fs-k)); color: var(--weak); }
+.ly-error-foot code { padding: 2px 6px; border-radius: var(--r-sm); background: var(--state-hover-bg); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); user-select: all; }
+@media (max-width: 1024px) {
+  .ly-top-status > span { display: none; }
+  .ly-top-status { margin-right: 0px; }
+}
+@media (max-width: 768px) {
+  .ly-top-menu { display: inline-flex; }
+  .ly-top .ly-top-search,
+  .ly-top .ly-top-search > :first-child { width: 160px; }
+}
+@media (max-width: 480px) {
+  .ly-error-actions { flex-direction: column-reverse; align-items: stretch; width: 100%; }
+  .ly-error-actions > * { justify-content: center; text-align: center; }
+  .ly-error-code { font-size: calc(56px * var(--fs-k)); }
+  .ly-auth { place-items: start center; padding: 40px 16px 24px; }
+  .ly-auth-card { padding: 20px 16px; box-shadow: none; border: 1px solid var(--line-subtle); }
+}
+@media (max-width: 1024px) {
+  .ly-top-search { width: 280px; }
 }
 @media (max-width: 768px) {
   .ly-shell { grid-template-columns: minmax(0px, 1fr); }

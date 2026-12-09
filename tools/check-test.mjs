@@ -235,7 +235,7 @@ for (const d of tmps) fs.rmSync(d, { recursive: true, force: true });
     const types = res.pages.map((p) => [p.file, p.type, (fs.readFileSync(path.join(dir, p.file), 'utf8').match(/@layout ([\w/-]+)/) || [])[1]]);
     const wrongType = types.filter(([, t, w]) => t !== w);
     const missed = [...want].filter((k) => !got.has(k)), extra = [...got].filter((k) => !want.has(k));
-    ok(res.pages.length === 6 && !wrongType.length && !missed.length && !extra.length,
+    ok(res.pages.length === fs.readdirSync(path.join(dir, "src")).length && !wrongType.length && !missed.length && !extra.length,
       `版型診斷 ${fw}：${res.pages.length} 頁、版型${wrongType.length ? '判錯 ' + wrongType.map((x) => `${x[0]}（${x[1]}≠${x[2]}）`).join('、') : '全對'}、規則 ${got.size} 項${missed.length ? `、漏抓 ${missed.join('、')}` : ''}${extra.length ? `、誤報 ${extra.join('、')}` : ''}`);
     if (missed.length || extra.length) console.log(formatLayout(res).replace(/^/gm, '    '));
   }

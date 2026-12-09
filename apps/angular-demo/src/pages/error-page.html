@@ -1,0 +1,16 @@
+<!-- 錯誤頁：狀態碼（淡、讀屏不念）→ 標題 → 說明 → 一個主要＋一個次要 → 追蹤編號 -->
+<main [class]="full ? 'ly-error-page' : 'ly-main'">
+  <div class="ly-page ly-error" data-layout="error-page">
+    @if (e.code) {<p class="ly-error-code" aria-hidden="true">{{ e.code }}</p>} @else if (e.icon) {<span class="ly-error-icon"><svg [ccIcon]="e.icon"></svg></span>}
+    <h1 class="ly-error-title">{{ e.title }}</h1>
+    <p class="ly-error-msg">{{ e.msg }}</p>
+    @if (e.primary || e.secondary || e.link) {
+      <div class="ly-error-actions">
+        @if (e.secondary; as s) {<button ccButton variant="outline" size="lg" (click)="run(s)">{{ s.label }}</button>}
+        @if (e.link; as l) {<a [href]="l.href">{{ l.label }}</a>}
+        @if (e.primary; as p) {<button ccButton size="lg" [icon]="p.icon" (click)="run(p)">{{ p.label }}</button>}
+      </div>
+    }
+    @if (e.trace) {<p class="ly-error-foot">追蹤編號 <code>{{ trace.id }}</code>・{{ trace.time }}</p>}
+  </div>
+</main>

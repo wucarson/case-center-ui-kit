@@ -51,3 +51,27 @@ export const PAGES = [
   { key: 'form-page', title: '表單頁' },
   { key: 'dashboard', title: '儀表板' },
 ] as const;
+
+/** 錯誤頁的五種情況（?page=error-page&code=404｜403｜500｜maintenance｜offline） */
+export type ErrorCode = '404' | '403' | '500' | 'maintenance' | 'offline';
+export interface ErrorAction { label: string; icon?: 'home' | 'refresh' | 'chevronLeft'; href?: string; act?: 'back' | 'reload' }
+export interface ErrorCase { code?: string; icon?: 'lock' | 'clock' | 'wifiOff'; title: string; msg: string; primary?: ErrorAction; secondary?: ErrorAction; link?: ErrorAction; trace?: boolean }
+export const ERRORS: Record<ErrorCode, ErrorCase> = {
+  '404': { code: '404', title: '找不到這個頁面', msg: '網址可能打錯，或頁面已經移除。', primary: { label: '回首頁', icon: 'home', href: '/' }, secondary: { label: '返回上一頁', act: 'back' } },
+  '403': { code: '403', title: '你沒有權限查看這個頁面', msg: '需要權限的話，請聯絡管理員開通。', primary: { label: '回首頁', icon: 'home', href: '/' }, link: { label: '聯絡管理員', href: 'mailto:admin@example.com' } },
+  '500': { code: '500', title: '系統發生錯誤', msg: '請重新整理再試一次；一直發生的話，把追蹤編號告訴管理員。', primary: { label: '重新整理', icon: 'refresh', act: 'reload' }, secondary: { label: '回首頁', href: '/' }, trace: true },
+  maintenance: { icon: 'clock', title: '系統維護中', msg: '預計 12 月 20 日（六）24:00 恢復，造成不便請見諒。', link: { label: '查看系統狀態', href: '#status' } },
+  offline: { icon: 'wifiOff', title: '網路連線中斷', msg: '請檢查網路；恢復連線後會自動重新載入。', primary: { label: '重試', icon: 'refresh', act: 'reload' } },
+};
+export const ERROR_TRACE = { id: 'A7F3-21C9', time: '2026/12/09 14:32' };
+
+/** 外框範例（?page=shell）：側欄（帳號在底部）＋頂部列＋內容區放儀表板 */
+export const SHELL = {
+  groups: [
+    { label: '工作', items: [{ key: 'home', label: '首頁', icon: 'home' as const }, { key: 'cases', label: '案件', icon: 'cases' as const, count: 43 }, { key: 'dispatch', label: '工單', icon: 'dispatch' as const, count: 12 }] },
+    { label: '管理', items: [{ key: 'reports', label: '報表', icon: 'docs' as const }] },
+  ],
+  brand: { logo: '案', name: '案管中心' },
+  user: { name: '王小明', initial: '王' },
+  notices: 3,
+};

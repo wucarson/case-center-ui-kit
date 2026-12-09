@@ -1,5 +1,5 @@
-<!-- @layout n/a -->
-<!-- 錯誤頁：不套版型，診斷標「不適用」 -->
+<!-- @layout error-page -->
+<!-- 錯誤頁：有標題、有出路，沒有不符 -->
 <template>
   <main>
     <div class="empty-state">

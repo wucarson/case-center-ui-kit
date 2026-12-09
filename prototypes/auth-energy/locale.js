@@ -7,7 +7,7 @@
     ['大寫鎖定已開啟','Caps Lock is on','Caps Lock がオンです'],['聯絡管理員','Contact administrator','管理者に連絡'],['連線正常','Connected','接続済み'],['網路中斷','Offline','オフライン'],
     ['返回登入','Back to sign in','ログインに戻る'],
     ['重設密碼','Reset password','パスワードを再設定'],['輸入帳號綁定的電子郵件。','Enter the email linked to your account.','アカウントに登録したメールアドレスを入力してください。'],['電子郵件','Email','メールアドレス'],['寄送重設連結','Send reset link','再設定リンクを送信'],
-    ['設計預覽','Design preview','デザインプレビュー'],['切換設計','Switch design','デザインを切り替え'],['能流','Energy flow','エネルギーフロー'],['能網','Energy grid','エネルギー網'],['暫停動畫','Pause animation','アニメーションを停止'],['播放動畫','Play animation','アニメーションを再生'],['預覽設定','Preview settings','プレビュー設定'],
+    ['設計預覽','Design preview','デザインプレビュー'],['切換設計','Switch design','デザインを切り替え'],['能流','Energy flow','エネルギーフロー'],['能網','Energy grid','エネルギー網'],['切換為淺色模式','Switch to light mode','ライトモードに切り替え'],['切換為深色模式','Switch to dark mode','ダークモードに切り替え'],['暫停動畫','Pause animation','アニメーションを停止'],['播放動畫','Play animation','アニメーションを再生'],['預覽設定','Preview settings','プレビュー設定'],
     ['主色','Brand color','ブランドカラー'],['預覽登入進場','Preview sign-in','ログイン演出を確認'],['重新播放','Replay entrance','入場演出を再生'],['慢速檢視','Slow motion','スロー再生'],
     ['示範帳號：energy','Demo account: energy','デモアカウント：energy'],['密碼：demo1234','Password: demo1234','パスワード：demo1234'],
     ['主選單','Main navigation','メインナビゲーション'],['總覽','Overview','概要'],['設備','Devices','設備'],['能源','Energy','エネルギー'],['事件','Events','イベント'],['王小明','Xiao-Ming Wang','王小明'],['登出','Sign out','ログアウト'],

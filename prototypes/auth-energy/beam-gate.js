@@ -181,6 +181,6 @@ globalThis.EnergyBeamShader=`
     vec3 background=base(uv);
     vec3 contacts=contactLight(uv,uContact0,1.,aspect)+contactLight(uv,uContact1,2.,aspect)+contactLight(uv,uContact2,3.,aspect);
     vec3 color=vec3(1.)-exp(-(finish(background,uv)+light+contacts)*1.16);
-    gl_FragColor=vec4(color,1.);
+    gl_FragColor=vec4(toTheme(color),1.);
   }
 `;

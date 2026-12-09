@@ -108,7 +108,7 @@ for(const file of ['locale.js','circuit-board.js','beam-gate.js','renderer.js','
   check('語言選單採元件庫下拉樣式',()=>{const t=$('#language'),m=$('#language-list');assert.equal(t.tagName,'BUTTON');assert.ok(t.classList.contains('dd-t'));assert.equal(m.getAttribute('role'),'listbox');assert.equal(m.querySelectorAll('[role=option]').length,3);
     t.click();assert.ok(t.closest('.dd').classList.contains('open'));assert.equal(t.getAttribute('aria-expanded'),'true');
     m.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert.ok(!t.closest('.dd').classList.contains('open'));});
-  check('連線燈號、密碼眼睛不使用主色',()=>{const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8');assert.ok(css.includes('.connection i{background:var(--status-ok)'));assert.ok(css.includes('.reveal[aria-pressed=true]{background:#ffffff0a;color:var(--ink)}'));});
+  check('連線燈號、密碼眼睛不使用主色',()=>{const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8');assert.ok(css.includes('.connection i{background:var(--status-ok)'));assert.ok(css.includes('.reveal[aria-pressed=true]{background:color-mix(in srgb,var(--wash) 3.9%,transparent);color:var(--ink)}'));});
   $('#language').click();$('#language-en').click();await settle();
   check('從選單選英文會切換語言',()=>{assert.equal(d.documentElement.lang,'en');assert.equal($('#language-current').textContent,'English');assert.equal($('#language-en').getAttribute('aria-selected'),'true');});
   w.EnergyLocale.set('zh-Hant');await settle();

@@ -64,10 +64,12 @@
   function setBrand(hex){
     if(!/^#[\da-f]{6}$/i.test(hex))return;
     const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16));
+    const isLight=root.dataset.theme==='light';
     const lum=rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
     // The identity uses the seed; controls get an accessible light tint on the dark surface.
-    const action=lum<.3?'#'+rgb.map(v=>Math.round(v*.45+255*.55).toString(16).padStart(2,'0')).join(''):hex;
-    root.style.setProperty('--brand',action);root.style.setProperty('--action',action);field.setBrand(hex);$('#brand').value=hex;
+    // 淺色主題：主色本身夠深，直接用；太亮就壓暗，白底上才看得清
+    const action=isLight?(lum>.25?'#'+rgb.map(v=>Math.round(v*.55).toString(16).padStart(2,'0')).join(''):hex):lum<.3?'#'+rgb.map(v=>Math.round(v*.45+255*.55).toString(16).padStart(2,'0')).join(''):hex;
+    root.style.setProperty('--brand',action);root.style.setProperty('--action',action);field.setBrand(isLight?hex:action);$('#brand').value=hex;
     const asHex=values=>'#'+values.map(value=>Math.round(value).toString(16).padStart(2,'0')).join('');
     root.style.setProperty('--brand-upstream',asHex(rgb.map((value,i)=>value*.18+rgb[(i+2)%3]*.82)));
     root.style.setProperty('--brand-downstream',asHex(rgb.map((_,i)=>rgb[(i+1)%3]*.78+[255,232,189][i]*.22)));
@@ -123,6 +125,19 @@
     if(changed)revealForm($('#'+next),from,$('.auth-forms').getBoundingClientRect().height);
     syncAuthControls();
     updateQuiet();
+  }
+  // 深淺色：預設跟系統；按過切換鈕就記住，系統再改也不跟
+  const themeQuery=matchMedia('(prefers-color-scheme: light)');
+  function applyTheme(next){
+    root.dataset.theme=next;field.setTheme?.(next);setBrand($('#brand').value);
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content',next==='light'?'#f2f5f9':'#06090f');
+    $('#theme').setAttribute('aria-label',next==='light'?'切換為深色模式':'切換為淺色模式');
+  }
+  // 切換時整頁（含背景畫布）交叉淡化；不支援或減少動態時直接切換
+  function switchTheme(next){
+    if(!document.startViewTransition||media.matches){applyTheme(next);return;}
+    root.classList.add('theme-switching');
+    document.startViewTransition(()=>applyTheme(next)).finished.finally(()=>root.classList.remove('theme-switching'));
   }
   function showPause(){
     $('#pause').setAttribute('aria-pressed',String(paused));$('#pause').setAttribute('aria-label',paused?'播放動畫':'暫停動畫');
@@ -236,7 +251,9 @@
   }
   $('#logout').addEventListener('click',logout);$('#preview').addEventListener('click',enter);$('#skip').addEventListener('click',finishEntry);
   $('#replay').addEventListener('click',()=>{if(entering)finishEntry();logout();enter();});
-  $('#pause').addEventListener('click',()=>{paused=!paused;showPause();});$('#brand').addEventListener('input',e=>setBrand(e.target.value));
+  $('#pause').addEventListener('click',()=>{paused=!paused;showPause();});
+  $('#theme').addEventListener('click',()=>{const next=root.dataset.theme==='light'?'dark':'light';write(localStorage,'energy-theme',next);switchTheme(next);});
+  themeQuery.addEventListener('change',e=>{if(!read(localStorage,'energy-theme'))switchTheme(e.matches?'light':'dark');});$('#brand').addEventListener('input',e=>setBrand(e.target.value));
   $$('[data-design]').forEach(button=>button.addEventListener('click',()=>setScene(button.dataset.design)));
   // 戰情室互動（元件庫結構）：側欄、期間切換、告警篩選、開關都只更新畫面狀態，不串資料
   const navItems=$$('#workspace .sd-it');
@@ -282,6 +299,6 @@
   $('#password').addEventListener('focus',()=>setTimeout(prewarmWorkspace,0),{once:true});   // 很快就輸入密碼的人，在聚焦密碼欄時先排版
   // 對外版本只留暫停（自動播放動畫須可停止）與語言；場景切換、主色、慢速等設計工具加 ?tools 才顯示
   if(!new URLSearchParams(location.search).has('tools'))$$('.scene-switch,.settings').forEach(element=>element.hidden=true);
-  root.dataset.screen='auth';setScene(scene);setBrand($('#brand').value);showPause();connectionState();syncAuthControls();updateQuiet();playIntro(true);
+  root.dataset.screen='auth';setScene(scene);applyTheme(root.dataset.theme==='light'?'light':'dark');showPause();connectionState();syncAuthControls();updateQuiet();playIntro(true);
   window.EnergyPreview={enter,logout,setScene,setBrand,field,get state(){return{scene,step,entering,entryProgress,webgl:field.available};}};
 })();

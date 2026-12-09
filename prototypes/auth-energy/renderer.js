@@ -16,7 +16,7 @@
   const VS='attribute vec2 aPosition;void main(){gl_Position=vec4(aPosition,0.,1.);}';
   const COMMON=`precision highp float;
     uniform vec2 uResolution,uGate;
-    uniform float uTime,uEntry,uIntent,uMobile,uFocus,uPanelRadius;
+    uniform float uTime,uEntry,uIntent,uMobile,uFocus,uPanelRadius,uLight;
     uniform vec3 uBrand;
     uniform vec4 uQuiet,uPanel,uFlow;
     uniform vec2 uIntro;
@@ -34,7 +34,9 @@
       color*=vignette;
       color+=vec3((hash(gl_FragCoord.xy+uTime)-.5)/255.);
       return pow(max(color,vec3(0.)),vec3(.92));
-    }`;
+    }
+    // 淺色主題：深色畫面的亮度當成墨量，淺底上畫出同色系的深藍光線
+    vec3 toTheme(vec3 c){if(uLight<.5)return c;float g=clamp(max(c.r,max(c.g,c.b))*1.3-.05,0.,1.);vec3 paper=mix(vec3(.953,.961,.973),uBrand,.05);return mix(paper,uBrand*.9,pow(g,1.2)*.9);}`;
   const FLOW=COMMON+scope.EnergyBeamShader;
   const MESH=COMMON+`
     void main(){
@@ -80,7 +82,7 @@
       color+=uBrand*(grid+aura)+hot*nodes;
       float echo=exp(-length(p*vec2(1.,1.8))*5.)*.018;
       color+=uBrand*echo;
-      gl_FragColor=vec4(finish(color,uv),1.);
+      gl_FragColor=vec4(toTheme(finish(color,uv)),1.);
     }`;
   function create(canvas,linesCanvas){
     const listeners=[],createdAt=performance.now();
@@ -89,7 +91,7 @@
     // 開頁效能：WebGL 等第一次繪製之後才建立，著色器用平行編譯，只編譯目前場景；這段期間頁面與進場動畫照常顯示
     let gl=null,parallel=null,ready=false,failed=false,readyAt=0,quality=1;const perf={sum:0,n:0};
     let destroyed=false,contextLost=false,scene='flow',raf=0,last=0,clock=0,userPaused=false,entry=0,intent=0,targetIntent=0;
-    let brand=[.4,.867,.776],quiet=[0,0,0,0],gate=[.65,.5],width=1,height=1;
+    let brand=[.4,.867,.776],quiet=[0,0,0,0],gate=[.65,.5],width=1,height=1;let light=false;
     let contacts=[[0,0,0,0],[0,0,0,0],[0,0,0,0]],focus=0,panel=[.5,.5,.2,.25],panelRadius=.04;
     const media=matchMedia('(prefers-reduced-motion: reduce)');
     let reduce=media.matches,programs={};
@@ -108,7 +110,7 @@
       const entry=programs[key];if(entry.uniforms)return true;
       if(parallel&&!wait&&!gl.getProgramParameter(entry.program,parallel.COMPLETION_STATUS_KHR))return false;
       if(!gl.getProgramParameter(entry.program,gl.LINK_STATUS))throw new Error(gl.getShaderInfoLog(entry.frag)||gl.getShaderInfoLog(entry.vs)||gl.getProgramInfoLog(entry.program));
-      entry.uniforms=Object.fromEntries(['uResolution','uGate','uTime','uEntry','uIntent','uMobile','uFocus','uPanelRadius','uBrand','uQuiet','uPanel','uFlow','uIntro','uSources','uContact0','uContact1','uContact2'].map(name=>[name,gl.getUniformLocation(entry.program,name)]));
+      entry.uniforms=Object.fromEntries(['uResolution','uGate','uTime','uEntry','uIntent','uMobile','uFocus','uPanelRadius','uBrand','uLight','uQuiet','uPanel','uFlow','uIntro','uSources','uContact0','uContact1','uContact2'].map(name=>[name,gl.getUniformLocation(entry.program,name)]));
       return true;
     }
     function release(){if(!gl)return;shaders.forEach(s=>gl.deleteShader(s));resources.forEach(resource=>{try{if(gl.isBuffer(resource))gl.deleteBuffer(resource);else gl.deleteProgram(resource);}catch{}});}
@@ -149,7 +151,7 @@
         canvas.dataset.flowPhase=flow.uniforms[1].toFixed(4);
         canvas.dataset.flowProgress=String(Math.min(10,Math.max(0,Math.floor(flow.progress*10))));
       }
-      gl.uniform2f(u.uResolution,width,height);gl.uniform2fv(u.uGate,gate);gl.uniform1f(u.uTime,clock);gl.uniform1f(u.uEntry,entry);gl.uniform1f(u.uIntent,intent);gl.uniform1f(u.uMobile,innerWidth<=800?1:0);gl.uniform1f(u.uFocus,focus);gl.uniform3fv(u.uBrand,brand);gl.uniform2fv(u.uIntro,introState());gl.uniform4fv(u.uQuiet,quiet);gl.uniform4fv(u.uContact0,contacts[0]);gl.uniform4fv(u.uContact1,contacts[1]);gl.uniform4fv(u.uContact2,contacts[2]);gl.drawArrays(gl.TRIANGLES,0,3);
+      gl.uniform2f(u.uResolution,width,height);gl.uniform2fv(u.uGate,gate);gl.uniform1f(u.uTime,clock);gl.uniform1f(u.uEntry,entry);gl.uniform1f(u.uIntent,intent);gl.uniform1f(u.uMobile,innerWidth<=800?1:0);gl.uniform1f(u.uFocus,focus);gl.uniform3fv(u.uBrand,brand);gl.uniform1f(u.uLight,light?1:0);gl.uniform2fv(u.uIntro,introState());gl.uniform4fv(u.uQuiet,quiet);gl.uniform4fv(u.uContact0,contacts[0]);gl.uniform4fv(u.uContact1,contacts[1]);gl.uniform4fv(u.uContact2,contacts[2]);gl.drawArrays(gl.TRIANGLES,0,3);
       if(scene==='flow')circuit?.draw(lineGl?{width:lineWidth,height:lineHeight,dpr:lineDpr,time:clock,panel,brand,entry}:{width,height,dpr:width/innerWidth,time:clock,panel,brand,entry});
       else circuit?.clear();
     }
@@ -195,6 +197,7 @@
       get available(){return!failed;},
       setScene(value){if(value!=='flow'&&value!=='mesh')return;scene=value;if(!ready)return;try{if(!programs[value])buildProgram(value);finishProgram(value,true);}catch(error){fail(error);return;}draw();},
       setBrand(hex){if(!/^#[\da-f]{6}$/i.test(hex))return;brand=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255);draw();},
+      setTheme(value){light=value==='light';draw();},
       setIntent(value){targetIntent=Math.max(0,Math.min(1,value));if(reduce){intent=targetIntent;draw();}},
       setQuiet(rect){quiet=rect;draw();},setGate(value){gate=value;draw();},setEntry(value){entry=Math.max(0,Math.min(1,value));if(!running()||entry===0||entry===1)draw();},   // 動畫迴圈在跑時交給它繪製，避免同一幀重畫兩次
       setContacts(value){contacts=value;draw();},setFocus(value){focus=value;draw();},

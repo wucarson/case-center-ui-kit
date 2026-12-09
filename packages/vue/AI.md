@@ -13,7 +13,7 @@
 6. **常見組合**：單選、勾選清單、日期要標籤或錯誤訊息時，包在表單欄位的群組用法（group）裡，不要自己拼標籤；表格儲存格要放徽章等元件時用自訂儲存格（見範例），不要自己做表格。
 7. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 `label`／`aria-label` 一定要給。
 8. 表單值一律 `v-model`（勾選類綁 `checked`，其餘綁 `value`）。
-9. **版面照版型**：新頁面先看 `npx amoebic explain 清單頁`（或詳情頁、表單頁、儀表板、登入頁、錯誤頁、外框），外框與區域用 `.ly-*` class（`ly-page`＋`data-layout`、`ly-head`、`ly-filters`、`ly-body`…），間距用 `--layout-gap`、`--layout-gutter`；改既有頁面前先跑 `npx amoebic layout <頁面>`，照報告與 `migrate` 步驟改。
+9. **版面照版型**：新頁面先看 `npx amoebic explain 清單頁`（或詳情頁、表單頁、儀表板、錯誤頁、外框），外框與區域用 `.ly-*` class（`ly-page`＋`data-layout`、`ly-head`、`ly-filters`、`ly-body`…），間距用 `--layout-gap`、`--layout-gutter`；改既有頁面前先跑 `npx amoebic layout <頁面>`，照報告與 `migrate` 步驟改。
 10. **完成前跑 `npx amoebic check --changed`**：照訊息 `→` 後面的修法改到 `✓ 沒有問題`；寫死的值等於 token 時 `--fix` 自動換；看不懂規則用 `npx amoebic explain <規則>`。刻意的例外寫 `// amoebic-ignore <規則>: 原因`。
 
 ## 範例

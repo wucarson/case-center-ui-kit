@@ -2,7 +2,7 @@
   "name": "error-page",
   "title": "錯誤頁",
   "use": "找不到頁面、沒有權限、系統錯誤、維護中或離線時顯示。說清楚發生什麼、給一條出路。",
-  "instead": [{ "when": "清單或搜尋沒有資料", "use": "list-page" }, { "when": "帳號密碼錯誤", "use": "auth-page" }],
+  "instead": [{ "when": "清單或搜尋沒有資料", "use": "list-page" }],
   "regions": [
     { "name": "code", "class": "ly-error-code", "purpose": "狀態碼（例：404），大字淡色、aria-hidden；維護中、離線不放", "required": false },
     { "name": "title", "class": "ly-error-title", "purpose": "頁面標題（h1）：一句話說發生什麼", "required": true },

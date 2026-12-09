@@ -14,6 +14,6 @@
 5. 單選、勾選清單、日期要標籤或錯誤訊息：用表單欄位的群組用法（group）；表格儲存格放徽章等元件：用 DataTable 的自訂儲存格。
 6. 套件沒有的元件：先寫草稿 `amoebic-custom/<名稱>.json`（格式同規格檔，多寫 `considered`：考慮過哪些元件、為什麼不適合），照草稿用同一套 token 做，狀態 class 照 `.on`、`.open`、`.dis`、`.bad`；完成時跑 `npx amoebic missing` 回報給使用者，使用者同意前不要送 issue。
 7. 查元件：`npx amoebic explain <元件>`（十行內的重點）；細節再查 `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json`。
-8. 版面：新頁面先看 `npx amoebic explain 清單頁`（或詳情頁、表單頁、儀表板、登入頁、錯誤頁、外框），照區域用 `.ly-*` class 排；改既有頁面前先跑 `npx amoebic layout <頁面>`，照報告和 `migrate` 步驟改，不另外寫版面樣式。
+8. 版面：新頁面先看 `npx amoebic explain 清單頁`（或詳情頁、表單頁、儀表板、錯誤頁、外框），照區域用 `.ly-*` class 排；改既有頁面前先跑 `npx amoebic layout <頁面>`，照報告和 `migrate` 步驟改，不另外寫版面樣式。
 
 完成前：跑 `npx amoebic check --changed`，照訊息修到 `✓ 沒有問題`（`--fix` 自動換成 token；看不懂規則用 `npx amoebic explain <規則>`）。

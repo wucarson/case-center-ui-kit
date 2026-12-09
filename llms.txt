@@ -1,6 +1,6 @@
 # Amoebic UI
 
-> 個人用的介面元件庫：36 個元件、7 種版型，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
+> 個人用的介面元件庫：36 個元件、6 種版型，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
 
 用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；顏色、尺寸用 token；要改外觀就改 `--state-*`、`--control-*`、`--color-*`；完成前跑 `npx amoebic check --changed`。
 
@@ -50,7 +50,6 @@
 - [檔案上傳（upload）](https://wucarson.github.io/case-center-ui-kit/contracts/upload.json)：案件、工單附件。
 
 ## 版型
-- [登入頁（auth-page）](https://wucarson.github.io/case-center-ui-kit/layouts/auth-page.json)：帳號密碼登入（例：系統登入）。整頁置中一張卡片，不放外框與導覽。
 - [儀表板（dashboard）](https://wucarson.github.io/case-center-ui-kit/layouts/dashboard.json)：一眼看整體數字、趨勢與需要處理的項目（例：報表、戰情室）。
 - [詳情頁（detail-page）](https://wucarson.github.io/case-center-ui-kit/layouts/detail-page.json)：看一筆資料的完整內容並處理它（例：案件詳情）。
 - [錯誤頁（error-page）](https://wucarson.github.io/case-center-ui-kit/layouts/error-page.json)：找不到頁面、沒有權限、系統錯誤、維護中或離線時顯示。說清楚發生什麼、給一條出路。

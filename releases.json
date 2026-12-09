@@ -2,13 +2,12 @@
   {
     "version": "0.10.0",
     "date": "2026-12-07",
-    "title": "新增登入頁、錯誤頁版型",
-    "summary": "登入頁、錯誤頁有固定排法可照著做，外框補上頂部列，工具也能檢查常見問題。",
+    "title": "新增錯誤頁版型",
+    "summary": "錯誤頁有固定排法可照著做，外框補上頂部列，工具也能檢查常見問題。",
     "highlights": [
-      "整頁置中的登入卡片：錯誤訊息、帳號、密碼（可顯示密碼）、記住我、忘記密碼與登入鈕；帳密都填好才可按。",
       "錯誤頁涵蓋找不到頁面、沒有權限、系統錯誤、維護中與離線，每種都有標題、說明與出路。",
       "外框頂部列：左邊選單鈕，右邊系統狀態、搜尋與通知數字。",
-      "npx amoebic layout 會判斷登入頁與錯誤頁，檢查自動填入、主要按鈕、出路與頂部列圖示按鈕的名稱。",
+      "npx amoebic layout 會判斷錯誤頁，檢查主要按鈕、出路與頂部列圖示按鈕的名稱；登入頁標「不適用」。",
       "Vue 文字欄位的 name、autocomplete 等屬性會放到輸入框上，瀏覽器才能自動填入。"
     ],
     "details": [
@@ -18,7 +17,7 @@
           "@wucarson/amoebic-vue",
           "@wucarson/amoebic-angular"
         ],
-        "notes": "### Minor Changes\n\n- 新增第 6、7 種版型「登入頁」（auth-page）與「錯誤頁」（error-page）。登入頁：整頁置中一張卡片，`.ly-auth*` class、規格 `layouts/auth-page.json`，帳密都填好才可按登入，`npx amoebic layout` 會檢查 autocomplete、導覽與主要按鈕。錯誤頁：404、403、500、維護中、離線五種情況，`.ly-error*` class、規格 `layouts/error-page.json`，工具會檢查標題、主要按鈕數與有沒有出路（not-found、500 等頁面不再標「不適用」）。外框補上頂部列：`.ly-top-start`／`.ly-top-end` 左右兩組、系統狀態、通知數字，工具會檢查頂部列圖示按鈕的名稱。圖示新增 `eye`、`eyeOff`、`menu`、`bell`、`refresh`、`wifiOff`。Vue `TextField` 的 `name`、`type`、`autocomplete` 等屬性改放到輸入框上（同 React），`class` 仍在外框。\n\n### Patch Changes\n\n- Updated dependencies\n  - @wucarson/amoebic-core@0.10.0\n  - @wucarson/amoebic-styles@0.10.0"
+        "notes": "### Minor Changes\n\n- 新增第 6 種版型「錯誤頁」（error-page）：404、403、500、維護中、離線五種情況，`.ly-error*` class、規格 `layouts/error-page.json`，工具會檢查標題、主要按鈕數與有沒有出路（not-found、500 等頁面不再標「不適用」）。外框補上頂部列：`.ly-top-start`／`.ly-top-end` 左右兩組、系統狀態、通知數字，工具會檢查頂部列圖示按鈕的名稱。登入頁、註冊頁等不在版型範圍，工具標「不適用」。圖示新增 `eye`、`eyeOff`、`menu`、`bell`、`refresh`、`wifiOff`。Vue `TextField` 的 `name`、`type`、`autocomplete` 等屬性改放到輸入框上（同 React），`class` 仍在外框。\n\n### Patch Changes\n\n- Updated dependencies\n  - @wucarson/amoebic-core@0.10.0\n  - @wucarson/amoebic-styles@0.10.0"
       },
       {
         "packages": [
@@ -26,11 +25,11 @@
           "@wucarson/amoebic-tokens",
           "@wucarson/amoebic-core"
         ],
-        "notes": "### Minor Changes\n\n- 新增第 6、7 種版型「登入頁」（auth-page）與「錯誤頁」（error-page）。登入頁：整頁置中一張卡片，`.ly-auth*` class、規格 `layouts/auth-page.json`，帳密都填好才可按登入，`npx amoebic layout` 會檢查 autocomplete、導覽與主要按鈕。錯誤頁：404、403、500、維護中、離線五種情況，`.ly-error*` class、規格 `layouts/error-page.json`，工具會檢查標題、主要按鈕數與有沒有出路（not-found、500 等頁面不再標「不適用」）。外框補上頂部列：`.ly-top-start`／`.ly-top-end` 左右兩組、系統狀態、通知數字，工具會檢查頂部列圖示按鈕的名稱。圖示新增 `eye`、`eyeOff`、`menu`、`bell`、`refresh`、`wifiOff`。Vue `TextField` 的 `name`、`type`、`autocomplete` 等屬性改放到輸入框上（同 React），`class` 仍在外框。"
+        "notes": "### Minor Changes\n\n- 新增第 6 種版型「錯誤頁」（error-page）：404、403、500、維護中、離線五種情況，`.ly-error*` class、規格 `layouts/error-page.json`，工具會檢查標題、主要按鈕數與有沒有出路（not-found、500 等頁面不再標「不適用」）。外框補上頂部列：`.ly-top-start`／`.ly-top-end` 左右兩組、系統狀態、通知數字，工具會檢查頂部列圖示按鈕的名稱。登入頁、註冊頁等不在版型範圍，工具標「不適用」。圖示新增 `eye`、`eyeOff`、`menu`、`bell`、`refresh`、`wifiOff`。Vue `TextField` 的 `name`、`type`、`autocomplete` 等屬性改放到輸入框上（同 React），`class` 仍在外框。"
       }
     ],
     "items": [
-      "新增第 6、7 種版型「登入頁」（auth-page）與「錯誤頁」（error-page）。登入頁：整頁置中一張卡片，`.ly-auth*` class、規格 `layouts/auth-page.json`，帳密都填好才可按登入，`npx amoebic layout` 會檢查 autocomplete、導覽與主要按鈕。錯誤頁：404、403、500、維護中、離線五種情況，`.ly-error*` class、規格 `layouts/error-page.json`，工具會檢查標題、主要按鈕數與有沒有出路（not-found、500 等頁面不再標「不適用」）。外框補上頂部列：`.ly-top-start`／`.ly-top-end` 左右兩組、系統狀態、通知數字，工具會檢查頂部列圖示按鈕的名稱。圖示新增 `eye`、`eyeOff`、`menu`、`bell`、`refresh`、`wifiOff`。Vue `TextField` 的 `name`、`type`、`autocomplete` 等屬性改放到輸入框上（同 React），`class` 仍在外框"
+      "新增第 6 種版型「錯誤頁」（error-page）：404、403、500、維護中、離線五種情況，`.ly-error*` class、規格 `layouts/error-page.json`，工具會檢查標題、主要按鈕數與有沒有出路（not-found、500 等頁面不再標「不適用」）。外框補上頂部列：`.ly-top-start`／`.ly-top-end` 左右兩組、系統狀態、通知數字，工具會檢查頂部列圖示按鈕的名稱。登入頁、註冊頁等不在版型範圍，工具標「不適用」。圖示新增 `eye`、`eyeOff`、`menu`、`bell`、`refresh`、`wifiOff`。Vue `TextField` 的 `name`、`type`、`autocomplete` 等屬性改放到輸入框上（同 React），`class` 仍在外框"
     ]
   },
   {

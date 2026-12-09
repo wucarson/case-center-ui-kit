@@ -10,7 +10,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'out', 'coverage', '.git', '.angular', '.next', '.nuxt', '.output', '.svelte-kit', '.turbo', '.cache', '.vite', 'vendor']);
 const SKIP_FILE = /^\._|\.generated\.|\.(d\.ts|spec\.[jt]sx?|test\.[jt]sx?|stories\.[jt]sx?)$/;
 const DEPTH = 4;
-const TYPES = ['list-page', 'detail-page', 'form-page', 'dashboard', 'auth-page', 'error-page', 'shell'];
+const TYPES = ['list-page', 'detail-page', 'form-page', 'dashboard', 'error-page', 'shell'];
 
 // ── 版型規格 ───────────────────────────────────────────
 let SPECS;
@@ -414,7 +414,7 @@ function signals(nodes) {
 const NA = /(^|[/._-])(ui-states|demo|playground|showcase|styleguide|sandbox)([/._-]|$)/i;
 const ERR = /(^|[/._-])(not-?found|404|403|500|503|forbidden|unauthori[sz]ed|server-?error|maintenance|offline|errors?)([/._-]|$)/i;
 const MAINT = /(^|[/._-])(maintenance|offline|503)([/._-]|$)/i;
-const HINT = [[/(^|[/._-])(login|signin|sign-in|logon|auth)([/._-]|$)/i, 'auth-page'], [/(^|[/._-])(new|create|edit|add|form|editor)([/._-]|$)/i, 'form-page'], [/(^|[/._-])(list|index|search)([/._-]|$)/i, 'list-page'], [/(^|[/._-])(detail|details|view|show|profile)([/._-]|$)/i, 'detail-page'], [/(dashboard|report|stats|statistics|overview|war-room|analytics)/i, 'dashboard']];
+const HINT = [[/(^|[/._-])(login|signin|sign-in|logon|auth)([/._-]|$)/i, 'login'], [/(^|[/._-])(new|create|edit|add|form|editor)([/._-]|$)/i, 'form-page'], [/(^|[/._-])(list|index|search)([/._-]|$)/i, 'list-page'], [/(^|[/._-])(detail|details|view|show|profile)([/._-]|$)/i, 'detail-page'], [/(dashboard|report|stats|statistics|overview|war-room|analytics)/i, 'dashboard']];
 
 function classify(s, rel) {
   const cands = new Set();
@@ -423,15 +423,14 @@ function classify(s, rel) {
   const hint = HINT.find(([re]) => re.test(rel))?.[1];
   if (s.fields.length >= 3 && (s.forms.length || s.submits.length || hint === 'form-page')) cands.add('form-page');
   if (s.tabs.length || s.dt >= 6) cands.add('detail-page');
-  // 登入頁：剛好一個密碼欄（註冊、改密碼有兩個以上）、欄位 4 個以內、有表單或送出鈕
+  // 登入頁不在版型範圍：剛好一個密碼欄（註冊、改密碼有兩個以上）、欄位 4 個以內、有表單或送出鈕 → 不適用
   const newPw = s.passwords.some((e) => /new-password/.test(autoOf(e.el)));
-  if (s.passwords.length === 1 && !newPw && s.fields.length <= 4 && (s.forms.length || s.submits.length || hint === 'auth-page')) cands.add('auth-page');
+  if (s.passwords.length === 1 && !newPw && s.fields.length <= 4 && (s.forms.length || s.submits.length || hint === 'login')) return { type: 'n/a', cands: [], why: ['登入頁'] };
   let type = null;
-  if (ERR.test(rel) && !cands.has('auth-page')) return { type: 'error-page', cands: ['error-page'], why: ['路徑像錯誤頁'] };
+  if (ERR.test(rel)) return { type: 'error-page', cands: ['error-page'], why: ['路徑像錯誤頁'] };
   // 外框檔（.ly-shell）：裡面嵌的頁面另外檢查，這裡只看外框規則
-  if (!cands.has('auth-page') && s.shell.some((e) => has(e.el, /(^|-)(ly-shell|app-shell|layout-shell)$/i))) return { type: 'shell', cands: ['shell'], why: ['外框'] };
-  if (cands.has('auth-page')) type = 'auth-page';
-  else if (hint && cands.has(hint)) type = hint;
+  if (s.shell.some((e) => has(e.el, /(^|-)(ly-shell|app-shell|layout-shell)$/i))) return { type: 'shell', cands: ['shell'], why: ['外框'] };
+  if (hint && cands.has(hint)) type = hint;
   else if (cands.size === 1) type = [...cands][0];
   else if (cands.has('detail-page') && s.detailTabs.length) type = 'detail-page';
   else if (cands.has('dashboard') && s.statW >= 3) type = 'dashboard';
@@ -455,7 +454,7 @@ function rules(type, s, rel = '') {
   if (type === 'shell') return out;
   if (s.h1.length === 0) add('page-title', [], '沒有頁面標題（h1）→ 加一個 h1 說明這頁是什麼');
   else if (s.h1.length > 1) add('page-title', s.h1, `頁面標題（h1）有 ${s.h1.length} 個（${lines(s.h1)}）→ 只留一個，其他改 h2`);
-  if (s.primary.length > 1) add('one-primary', s.primary, `主要按鈕 ${s.primary.length} 個（${lines(s.primary)}）→ ${type === 'auth-page' ? '只留登入，註冊、忘記密碼改成連結' : '留一個放標題列右側，其他改次要（outline）或收進操作選單'}`);
+  if (s.primary.length > 1) add('one-primary', s.primary, `主要按鈕 ${s.primary.length} 個（${lines(s.primary)}）→ ${'留一個放標題列右側，其他改次要（outline）或收進操作選單'}`);
   const first = (list) => list.reduce((a, e) => (!a || e.i < a.i ? e : a), null);
   // 送出鈕沒填完就停用（表單頁）；登入頁相反：帳密都填好才可按，由人工檢查（submit-when-filled）
   const notDisabled = (subs) => {
@@ -490,13 +489,6 @@ function rules(type, s, rel = '') {
     notDisabled(subs);
     const inForm = s.fields.filter(scope), groups = s.heads.filter(scope);
     if (inForm.length > 8 && groups.length < 2) add('groups', [], `表單欄位 ${inForm.length} 個、分組標題 ${groups.length} 個 → 依主題分組，每組加標題`);
-  }
-  if (type === 'auth-page') {
-    const pw = s.passwords[0];
-    if (!/current-password/.test(autoOf(pw.el))) add('password-autocomplete', [pw], `密碼欄沒有 autocomplete="current-password"（${pw.where}）→ 補上，密碼管理工具才填得進去`);
-    const acc = s.inputs.filter((e) => e.i < pw.i).pop();
-    if (acc && !/username|email/.test(autoOf(acc.el))) add('password-autocomplete', [acc], `帳號欄沒有 autocomplete="username"（${acc.where}）→ 補上，瀏覽器才記得住帳號`);
-    if (s.navs.length) add('no-nav', s.navs, `登入頁有導覽（${lines(s.navs)}）→ 拿掉外框、側邊選單與導覽列`);
   }
   if (type === 'error-page' && !s.exits.length && !MAINT.test(rel)) add('way-out', [], '錯誤頁沒有按鈕或連結 → 至少給一條出路（回首頁、重新整理、返回上一頁）');
   if (type === 'detail-page') {
@@ -570,12 +562,12 @@ export function layout({ target = '.', cwd = process.cwd() } = {}) {
 
 export function formatLayout(res, { review = false } = {}) {
   const out = [];
-  const count = { 'list-page': 0, 'detail-page': 0, 'form-page': 0, dashboard: 0, 'auth-page': 0, 'error-page': 0, shell: 0, 'n/a': 0, none: 0 };
+  const count = { 'list-page': 0, 'detail-page': 0, 'form-page': 0, dashboard: 0, 'error-page': 0, shell: 0, 'n/a': 0, none: 0 };
   let bad = 0;
   for (const p of res.pages) {
     count[p.type || 'none']++;
     bad += p.findings.length;
-    if (p.type === 'n/a') { out.push(`${p.file}  不適用（展示頁或只有空狀態）`); continue; }
+    if (p.type === 'n/a') { out.push(`${p.file}  不適用（${p.why?.[0] === '登入頁' ? '登入頁不在版型範圍' : '展示頁或只有空狀態'}）`); continue; }
     if (!p.type) { out.push(`${p.file}  判斷不出 → 人工確認（${p.cands.length > 1 ? '像' + p.cands.map((c) => loadLayouts()[c].title).join('也像') : p.why.join('、') || '訊號不足'}）`); continue; }
     if (p.ignored) { out.push(`${p.file}  ${p.title}  已略過（amoebic-ignore-file layout）`); continue; }
     out.push(`${p.file}  ${p.title}  ${p.findings.length ? `${p.findings.length} 項不符` : '✓'}`);

@@ -10,12 +10,11 @@ import ListPage from './pages/list-page';
 import DetailPage from './pages/detail-page';
 import FormPage from './pages/form-page';
 import Dashboard from './pages/dashboard';
-import AuthPage from './pages/auth-page';
 import ErrorPage from './pages/error-page';
 import Shell from './pages/shell';
 
-// 版型範例頁（?page=list-page｜detail-page｜form-page｜dashboard｜auth-page｜error-page｜shell）；登入頁、錯誤頁、外框自己決定外層，不包 ly-main
-const PAGE_VIEWS: Record<string, () => JSX.Element> = { 'list-page': ListPage, 'detail-page': DetailPage, 'form-page': FormPage, dashboard: Dashboard, 'auth-page': AuthPage, 'error-page': ErrorPage, shell: Shell };
+// 版型範例頁（?page=list-page｜detail-page｜form-page｜dashboard｜error-page｜shell）；錯誤頁、外框自己決定外層，不包 ly-main
+const PAGE_VIEWS: Record<string, () => JSX.Element> = { 'list-page': ListPage, 'detail-page': DetailPage, 'form-page': FormPage, dashboard: Dashboard, 'error-page': ErrorPage, shell: Shell };
 const PageView = PAGE_VIEWS[new URLSearchParams(location.search).get('page') || ''];
 
 /** 展示頁：把 shared/cases.ts 的每個案例用元件畫出來，給 tools/compare.mjs 截圖比對 */
@@ -72,7 +71,7 @@ function CaseView({ name, c }: { name: string; c: Case }) {
 
 const only = new URLSearchParams(location.search).get('c');
 // ?forms：表單整合測試頁；其餘是比對工具截圖用的展示頁
-createRoot(document.getElementById('root')!).render(PageView ? ([AuthPage, ErrorPage, Shell].includes(PageView) ? <PageView /> : <main className="ly-main"><PageView /></main>) : new URLSearchParams(location.search).has('forms') ? <FormsDemo /> :
+createRoot(document.getElementById('root')!).render(PageView ? ([ErrorPage, Shell].includes(PageView) ? <PageView /> : <main className="ly-main"><PageView /></main>) : new URLSearchParams(location.search).has('forms') ? <FormsDemo /> :
   <main className="cases">
     {Object.entries(CASES).filter(([n]) => (!only || n === only) && RENDER[n]).flatMap(([n, list]) => list.map((c) => <CaseView key={n + c.id} name={n} c={c} />))}
   </main>,

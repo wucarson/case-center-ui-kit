@@ -26,7 +26,7 @@ description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的�
 - 表格儲存格要放徽章等元件：用 DataTable 的自訂儲存格（React `cells`、Vue `#cell-欄位`、Angular `ccCell`），不要自己做表格。
 
 ## 版面（版型）
-整頁怎麼排有七種版型：外框（shell）、清單頁、詳情頁、表單頁、儀表板、登入頁（不放外框）、錯誤頁（404、403、500、維護中、離線）。
+整頁怎麼排有六種版型：外框（shell）、清單頁、詳情頁、表單頁、儀表板、錯誤頁（404、403、500、維護中、離線）。
 1. **新頁面**：先跑 `npx amoebic explain 清單頁`（換成要做的版型），照「區域」由上到下排，外框與區域用 `.ly-*` class（`ly-page`＋`data-layout`、`ly-head`、`ly-filters`、`ly-body`…），區域裡放套件元件；不另外寫版面樣式，間距用 `--layout-gap`、`--layout-gutter`。
 2. **改既有頁面**：先跑 `npx amoebic layout <頁面或資料夾>`，看判成哪種版型、哪幾條不符，照訊息與規格的 `migrate` 步驟改；人工驗收項目用 `--review` 列出。
 3. 一列一則訊息（通知、公告）用列表項目 `ListItem`；欄位多、要排序比對用 `DataTable`。

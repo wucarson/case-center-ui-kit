@@ -4,17 +4,19 @@
   "use": "所有頁面共用：左側導覽、頂部列、內容區。每頁只換內容區。",
   "regions": [
     { "name": "nav", "class": "ly-nav", "purpose": "主要導覽，目前頁面要有選中狀態；項目超過 7 個要分組", "components": ["sidebar"], "required": true },
-    { "name": "top", "class": "ly-top", "purpose": "全域功能：搜尋、通知、帳號；不放頁面自己的操作", "components": ["button", "menu"] },
-    { "name": "main", "class": "ly-main", "purpose": "內容區：放清單頁、詳情頁、表單頁或儀表板；左右內距 --layout-gutter，內文最大寬度 --layout-max", "required": true }
+    { "name": "top", "class": "ly-top", "purpose": "全域功能，高 56px、捲動時固定。左（.ly-top-start）：窄螢幕選單鈕、麵包屑（選填）；右（.ly-top-end）：系統狀態（選填）→ 搜尋 → 通知。帳號放側欄底部（Sidebar user）。不放頁面自己的操作", "components": ["button", "tag-search"] },
+    { "name": "main", "class": "ly-main", "purpose": "內容區：放清單頁、詳情頁、表單頁、儀表板或錯誤頁；左右內距 --layout-gutter，內文最大寬度 --layout-max", "required": true }
   ],
   "rules": [
     { "id": "nav-current", "do": "目前頁面在導覽有選中狀態（aria-current=\"page\"）", "dont": "只靠網址或標題讓人猜在哪一頁", "severity": "高", "check": "review" },
     { "id": "page-actions-in-page", "do": "頁面自己的操作放在內容區的標題列", "dont": "放在全域頂部列", "severity": "中", "check": "review" },
+    { "id": "top-icon-labels", "do": "頂部列只有圖示的按鈕都有 aria-label；通知數字寫進 label（「通知 3 則」）", "dont": "圖示按鈕沒有名稱，讀屏只念「按鈕」", "severity": "高", "check": "auto" },
+    { "id": "top-account", "do": "帳號與登出放側欄底部（Sidebar user），頂部列不重複放", "dont": "頂部列與側欄各放一個帳號，或登出藏在別頁", "severity": "中", "check": "review" },
     { "id": "skip-link", "do": "頁面最前面有「跳到主要內容」連結，內容區用 <main>", "dont": "鍵盤要先按過整個導覽才到內容", "severity": "中", "check": "review" }
   ],
-  "skeleton": "<div class=\"ly-shell\">\n  <aside class=\"ly-nav\"><!-- Sidebar --></aside>\n  <header class=\"ly-top\"><!-- 窄螢幕的選單鈕、TagSearch、通知、帳號 --></header>\n  <main class=\"ly-main\"><!-- 頁面：<div class=\"ly-page\" data-layout=\"…\"> --></main>\n</div>",
-  "responsive": ["1024px 以下：側欄收成圖示列；768px 以下：側欄改成抽屜，由頂部列的選單鈕開關"],
-  "states": ["載入：內容區骨架屏，外框不閃爍", "沒有權限：內容區顯示說明與返回連結，外框保留"],
-  "review": ["換頁時只有內容區變，外框不跳動", "鍵盤順序：跳到內容 → 導覽 → 頂部列 → 內容", "目前頁面在導覽一眼看得出來"],
-  "migrate": ["導覽、頂部列、內容區拆成三塊，內容區包 <main class=\"ly-main\">", "導覽改用 Sidebar，目前頁面加 aria-current", "頁面自己的按鈕從頂部列移回各頁標題列"]
+  "skeleton": "<div class=\"ly-shell\">\n  <aside class=\"ly-nav\"><!-- Sidebar --></aside>\n  <header class=\"ly-top\">\n    <div class=\"ly-top-start\"><!-- 768px 以下的選單鈕（ghost、icon=\"menu\"、aria-label=\"開啟選單\"）、麵包屑（選填） --></div>\n    <div class=\"ly-top-end\"><!-- 系統狀態（選填）→ TagSearch → 通知（ghost、icon=\"bell\"、class=\"ly-top-bell\"、data-count=\"3\"、aria-label=\"通知 3 則\"） --></div>\n  </header>\n  <main class=\"ly-main\"><!-- 頁面：<div class=\"ly-page\" data-layout=\"…\"> --></main>\n</div>",
+  "responsive": ["1024px 以下：側欄收成圖示列；768px 以下：側欄改成抽屜，由頂部列的選單鈕開關；頂部列的系統狀態文字隱藏，只留燈號；搜尋框縮短"],
+  "states": ["載入：內容區骨架屏，外框不閃爍", "沒有權限：內容區放錯誤頁（403），外框保留"],
+  "review": ["換頁時只有內容區變，外框不跳動", "頂部列捲動時固定，高度不隨頁面改變", "讀屏逐一念出頂部列按鈕：選單、搜尋、通知幾則", "鍵盤順序：跳到內容 → 導覽 → 頂部列 → 內容", "目前頁面在導覽一眼看得出來"],
+  "migrate": ["導覽、頂部列、內容區拆成三塊，內容區包 <main class=\"ly-main\">", "導覽改用 Sidebar，目前頁面加 aria-current", "頁面自己的按鈕從頂部列移回各頁標題列", "頂部列分成左右兩組（.ly-top-start／.ly-top-end），圖示按鈕補 aria-label"]
 }

@@ -7,13 +7,16 @@ import { ListPage } from './pages/list-page';
 import { DetailPage } from './pages/detail-page';
 import { FormPage } from './pages/form-page';
 import { Dashboard } from './pages/dashboard';
+import { AuthPage } from './pages/auth-page';
+import { ErrorPage } from './pages/error-page';
+import { Shell } from './pages/shell';
 
 // ?page=…：版型範例頁；?forms：表單整合測試頁；其餘是比對工具截圖用的展示頁
-const PAGES: Record<string, Type<unknown>> = { 'list-page': ListPage, 'detail-page': DetailPage, 'form-page': FormPage, dashboard: Dashboard };
+const PAGES: Record<string, Type<unknown>> = { 'list-page': ListPage, 'detail-page': DetailPage, 'form-page': FormPage, dashboard: Dashboard, 'auth-page': AuthPage, 'error-page': ErrorPage, shell: Shell };
 const q = new URLSearchParams(location.search), view = PAGES[q.get('page') || ''];
 
-@Component({ selector: 'cc-demo', imports: [NgComponentOutlet], template: `<main class="ly-main"><ng-container *ngComponentOutlet="view" /></main>` })
-class PageHost { protected readonly view = view; }
+@Component({ selector: 'cc-demo', imports: [NgComponentOutlet], template: `@if (full) {<ng-container *ngComponentOutlet="view" />} @else {<main class="ly-main"><ng-container *ngComponentOutlet="view" /></main>}` })
+class PageHost { protected readonly view = view; protected readonly full = ([AuthPage, ErrorPage, Shell] as Type<unknown>[]).includes(view); }   // 登入頁、錯誤頁、外框自己決定外層，不包 ly-main
 
 const root = view ? PageHost : q.has('forms') ? FormsDemo : Demo;
 bootstrapApplication(root, { providers: [provideZonelessChangeDetection()] }).catch((e) => console.error(e));

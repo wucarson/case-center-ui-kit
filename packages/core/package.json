@@ -1,6 +1,6 @@
 {
   "name": "@wucarson/amoebic-core",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "元件共用邏輯（class、aria、鍵盤規則、圖示），不依賴任何框架",
   "license": "UNLICENSED",
   "repository": {

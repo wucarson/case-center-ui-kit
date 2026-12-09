@@ -1,6 +1,6 @@
 {
   "name": "@wucarson/amoebic-vue",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "案管中心元件（Vue 3）",
   "license": "UNLICENSED",
   "repository": {
@@ -30,8 +30,8 @@
     "vue": "^3.3.0"
   },
   "dependencies": {
-    "@wucarson/amoebic-core": "0.9.1",
-    "@wucarson/amoebic-styles": "0.9.1"
+    "@wucarson/amoebic-core": "0.10.0",
+    "@wucarson/amoebic-styles": "0.10.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",

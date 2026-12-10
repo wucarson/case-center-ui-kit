@@ -3,6 +3,7 @@ export * from './button';
 export * from './choice';
 export * from './date';
 export * from './display';
+export * from './error-art';
 export * from './field';
 export * from './hold';
 export * from './icon';

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Button, Icon } from '@wucarson/amoebic-react';
+import { Button, ErrorArt, Icon } from '@wucarson/amoebic-react';
 import { ERRORS, ERROR_TRACE, copyPageUrl, isFullPageError, type ErrorAction, type ErrorCode } from '../../../shared/pages';
 
-/** 錯誤頁：狀態碼（淡、讀屏不念）→ 標題 → 說明 → 一個主要＋一個次要 → 追蹤編號。?code=見 ERROR_CODES */
+/** 錯誤頁：主視覺（光點組成狀態碼或圖示，讀屏不念）→ 標題 → 說明 → 一個主要＋一個次要 → 追蹤編號。?code=見 ERROR_CODES */
 export default function ErrorPage() {
   const code = (new URLSearchParams(location.search).get('code') || '404') as ErrorCode;
   const e = ERRORS[code] || ERRORS['404'];
@@ -24,7 +24,7 @@ export default function ErrorPage() {
   const primaryLabel = p && (left > 0 ? `${p.label}（${left} 秒）` : copied ? '已複製網址' : p.label);
   const page = (
     <div className="ly-page ly-error" data-layout="error-page">
-      {e.code ? <p className="ly-error-code" aria-hidden="true">{e.code}</p> : e.icon && <span className="ly-error-icon"><Icon name={e.icon} /></span>}
+      <ErrorArt code={code}>{e.code ? <p className="ly-error-code">{e.code}</p> : e.icon && <span className="ly-error-icon"><Icon name={e.icon} /></span>}</ErrorArt>
       <h1 className="ly-error-title">{e.title}</h1>
       <p className="ly-error-msg">{e.msg}</p>
       {(p || e.secondary || e.link) && (

@@ -22,6 +22,7 @@ export { Sidebar, type SidebarGroup, type SidebarItem, type SidebarProps } from 
 export { Stepper, type StepperProps, type StepperStep } from './Stepper';
 export { Skeleton, type SkeletonProps } from './Skeleton';
 export { StarToggle, type StarToggleProps } from './StarToggle';
+export { ErrorArt, type ErrorArtProps } from './ErrorArt';
 export { StatusBadge, type BadgeTone, type StatusBadgeProps } from './StatusBadge';
 export { Switch, type SwitchProps } from './Switch';
 export { Tabs, type TabItem, type TabsProps } from './Tabs';

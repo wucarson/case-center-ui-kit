@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from 'vue';
-import { Button, Icon } from '@wucarson/amoebic-vue';
+import { Button, ErrorArt, Icon } from '@wucarson/amoebic-vue';
 import { ERRORS, ERROR_TRACE, copyPageUrl, isFullPageError, type ErrorAction, type ErrorCode } from '../../../shared/pages';
 
-/** 錯誤頁：狀態碼（淡、讀屏不念）→ 標題 → 說明 → 一個主要＋一個次要 → 追蹤編號。?code=見 ERROR_CODES */
+/** 錯誤頁：主視覺（光點組成狀態碼或圖示，讀屏不念）→ 標題 → 說明 → 一個主要＋一個次要 → 追蹤編號。?code=見 ERROR_CODES */
 const code = (new URLSearchParams(location.search).get('code') || '404') as ErrorCode;
 const e = ERRORS[code] || ERRORS['404'];
 // 還沒進系統或整個服務停擺：整頁置中；其他放在外框的內容區
@@ -25,8 +25,10 @@ const run = (a: ErrorAction) => {
 <template>
   <main :class="full ? 'ly-error-page' : 'ly-main'">
     <div class="ly-page ly-error" data-layout="error-page">
-      <p v-if="e.code" class="ly-error-code" aria-hidden="true">{{ e.code }}</p>
-      <span v-else-if="e.icon" class="ly-error-icon"><Icon :name="e.icon" /></span>
+      <ErrorArt :code="code">
+        <p v-if="e.code" class="ly-error-code">{{ e.code }}</p>
+        <span v-else-if="e.icon" class="ly-error-icon"><Icon :name="e.icon" /></span>
+      </ErrorArt>
       <h1 class="ly-error-title">{{ e.title }}</h1>
       <p class="ly-error-msg">{{ e.msg }}</p>
       <div v-if="e.primary || e.secondary || e.link" class="ly-error-actions">

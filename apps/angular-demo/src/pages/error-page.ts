@@ -1,15 +1,15 @@
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { Button, Icon } from '@wucarson/amoebic-angular';
+import { Button, ErrorArt, Icon } from '@wucarson/amoebic-angular';
 import { ERRORS, ERROR_TRACE, copyPageUrl, isFullPageError, type ErrorAction, type ErrorCode } from '../../../shared/pages';
 
 /** 錯誤頁：狀態碼（淡、讀屏不念）→ 標題 → 說明 → 一個主要＋一個次要 → 追蹤編號。?code=見 ERROR_CODES */
 @Component({
   selector: 'app-error-page',
-  imports: [Button, Icon],
+  imports: [Button, ErrorArt, Icon],
   templateUrl: './error-page.html',
 })
 export class ErrorPage {
-  private readonly code = (new URLSearchParams(location.search).get('code') || '404') as ErrorCode;
+  protected readonly code = (new URLSearchParams(location.search).get('code') || '404') as ErrorCode;
   protected readonly e = ERRORS[this.code] || ERRORS['404'];
   protected readonly trace = ERROR_TRACE;
   /** 還沒進系統或整個服務停擺：整頁置中；其他放在外框的內容區 */

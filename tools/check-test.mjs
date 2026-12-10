@@ -220,5 +220,31 @@ for (const d of tmps) fs.rmSync(d, { recursive: true, force: true });
   ok(badIssue.code === 1 && badIssue.out.includes('有 2 個錯誤'), `missing --issue：草稿有錯時不產生（${badIssue.out.trim()}）`);
 }
 
+// 7. 版型診斷（tools/layout-fixtures/<框架>/）：第一行 @layout <版型> 要判斷對；@expect layout:<規則> 的行要抓到，其他不抓
+{
+  const { layout, formatLayout, loadLayouts } = await import('../packages/styles/check/layout.mjs');
+  const layoutExpected = (dir) => new Set(fs.readdirSync(path.join(dir, 'src')).flatMap((f) => fs.readFileSync(path.join(dir, 'src', f), 'utf8').split('\n').flatMap((line, i) => {
+    const m = line.match(/@expect (.*)$/);
+    return m ? [...m[1].matchAll(/layout:([\w-]+)/g)].map((x) => `src/${f}:${i + 1} layout:${x[1]}`) : [];
+  })));
+  for (const fw of FW) {
+    const dir = path.join(root, 'tools/layout-fixtures', fw);
+    const res = layout({ target: dir, cwd: dir });
+    const want = layoutExpected(dir);
+    const got = new Set(res.pages.flatMap((p) => p.findings.map((f) => `${p.file}:${f.line} layout:${f.rule}`)));
+    const types = res.pages.map((p) => [p.file, p.type, (fs.readFileSync(path.join(dir, p.file), 'utf8').match(/@layout ([\w/-]+)/) || [])[1]]);
+    const wrongType = types.filter(([, t, w]) => t !== w);
+    const missed = [...want].filter((k) => !got.has(k)), extra = [...got].filter((k) => !want.has(k));
+    ok(res.pages.length === 6 && !wrongType.length && !missed.length && !extra.length,
+      `版型診斷 ${fw}：${res.pages.length} 頁、版型${wrongType.length ? '判錯 ' + wrongType.map((x) => `${x[0]}（${x[1]}≠${x[2]}）`).join('、') : '全對'}、規則 ${got.size} 項${missed.length ? `、漏抓 ${missed.join('、')}` : ''}${extra.length ? `、誤報 ${extra.join('、')}` : ''}`);
+    if (missed.length || extra.length) console.log(formatLayout(res).replace(/^/gm, '    '));
+  }
+  // 每條自動規則三個框架都要有樣本
+  const auto = new Set(Object.values(loadLayouts()).flatMap((s) => s.rules.filter((r) => r.check === 'auto').map((r) => r.id)));
+  const covered = new Set(FW.flatMap((fw) => [...layoutExpected(path.join(root, 'tools/layout-fixtures', fw))].map((k) => k.split(' layout:')[1])));
+  const gap = [...auto].filter((r) => !covered.has(r));
+  ok(!gap.length, `版型自動規則都有樣本：${auto.size} 條${gap.length ? `，缺 ${gap.join('、')}` : ''}`);
+}
+
 console.log(bad ? `\n${bad} 項失敗` : '\n全部通過');
 process.exit(bad ? 1 : 0);

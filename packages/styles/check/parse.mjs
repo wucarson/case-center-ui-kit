@@ -152,7 +152,9 @@ export function markup(text, mode, base = 0) {
         }
       }
       const m = /^<([A-Za-z][\w.:-]*)/.exec(text.slice(i, i + 120));
-      if (m && (!jsx || JSX_BEFORE.has(prev) || /(^|[^\w$])(return|yield|default)\s*$/.test(text.slice(Math.max(0, i - 12), i)))) {
+      // JSX 子元素文字後面接標籤：<label>客戶<input /></label>（文字是非 ASCII 時才算，避免把 a<b 當標籤）
+      const afterText = jsx && stack.length > 1 && prev.charCodeAt(0) > 127;
+      if (m && (!jsx || afterText || JSX_BEFORE.has(prev) || /(^|[^\w$])(return|yield|default)\s*$/.test(text.slice(Math.max(0, i - 12), i)))) {
         const r = attrsAt(text, i + m[0].length, jsx);
         if (r) {
           const parent = stack[stack.length - 1];

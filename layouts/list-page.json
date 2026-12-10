@@ -1,0 +1,27 @@
+{
+  "name": "list-page",
+  "title": "清單頁",
+  "use": "查找、篩選、批次處理同一類資料（例：案件清單、工單清單）。",
+  "instead": [{ "when": "只看一筆的完整內容", "use": "detail-page" }, { "when": "看整體數字與趨勢", "use": "dashboard" }],
+  "regions": [
+    { "name": "head", "class": "ly-head", "purpose": "頁面標題（h1）＋唯一的主要操作放右側（例：新增案件）", "components": ["button", "menu"], "required": true },
+    { "name": "filters", "class": "ly-filters", "purpose": "搜尋與篩選，放在它篩的表格上方；已套用的條件看得到、可清除", "components": ["tag-search", "filter-chips", "segmented", "combo", "period-picker"] },
+    { "name": "body", "class": "ly-body", "purpose": "資料表（或列表項目）＋分頁；沒資料、篩選沒結果、載入中各有狀態", "components": ["data-table", "list-item", "pagination", "empty-state", "skeleton"], "required": true }
+  ],
+  "rules": [
+    { "id": "page-title", "do": "一個頁面標題（h1），說明這是什麼清單", "dont": "沒有標題，或好幾個 h1", "severity": "高", "check": "auto" },
+    { "id": "one-primary", "do": "主要按鈕一頁一個", "dont": "標題列、表格上方都放主要按鈕；每列都用主要按鈕", "severity": "高", "check": "auto" },
+    { "id": "primary-in-head", "do": "主要按鈕放標題列右側，在表格之前", "dont": "放在表格下方或頁尾", "severity": "中", "check": "auto" },
+    { "id": "filters-above", "do": "篩選放在表格上方", "dont": "篩選在表格下方", "severity": "高", "check": "auto" },
+    { "id": "empty-state", "do": "沒資料、篩選沒結果都有說明與下一步（例：清除篩選、新增）", "dont": "只剩空白表頭", "severity": "中", "check": "auto" },
+    { "id": "table-or-list", "do": "欄位多、要排序比對用表格；一列一則訊息（通知、公告）用列表項目", "dont": "通知硬塞進表格欄位，或多欄資料擠成一列文字", "severity": "中", "check": "review" },
+    { "id": "loading-height", "do": "載入時用骨架屏保留表格高度", "dont": "載入完內容把頁面往下推", "severity": "中", "check": "review" },
+    { "id": "narrow-table", "do": "窄螢幕表格橫向捲動，第一欄固定", "dont": "整頁橫向捲動、欄位被擠到看不到", "severity": "中", "check": "review" },
+    { "id": "long-text", "do": "長名稱截斷時能看到全文（title 或點進詳情）", "dont": "截斷後無處可看完整內容", "severity": "中", "check": "review" },
+    { "id": "bulk-actions", "do": "勾選後才出現批次操作，放表格上方", "dont": "批次按鈕一直顯示但不能按", "severity": "低", "check": "review" }
+  ],
+  "responsive": ["768px 以下：篩選收成一個「篩選」按鈕＋抽屜；表格橫向捲動、第一欄固定"],
+  "states": ["載入：骨架屏保留表格高度", "沒資料：EmptyState＋新增", "篩選沒結果：說明＋清除篩選", "錯誤：說明＋重試，保留篩選條件"],
+  "review": ["瞇眼看：標題、主要操作、表格依序最明顯", "篩選和表格靠在一起，和標題列分開", "用最長的名稱、0 筆、1,000 筆各看一次不跑版", "Tab 順序：標題列 → 篩選 → 表格 → 分頁"],
+  "migrate": ["頁面標題與主要操作放最上方一列，其他按鈕改次要（outline）或收進操作選單", "搜尋、篩選移到表格正上方，已套用的條件用 FilterChips 顯示", "表格改用 DataTable，補上沒資料、篩選沒結果兩種空狀態", "分頁放表格正下方"]
+}

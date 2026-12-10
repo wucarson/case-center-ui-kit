@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { h, type Component } from 'vue';
 import { CASES } from '../../shared/cases';
-import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-vue';
+import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-vue';
 
 // 放在 FormField 裡的下拉／多選：field 是外框的設定
 const inField = (C: Component) => (p: Record<string, any>) => { const { field, ...rest } = p; return h(FormField, field, () => h(C, { ...rest, inField: true })); };
 // 群組外框裡放單選：radio 是 RadioGroup 的設定
 const groupField = (p: Record<string, any>) => { const { radio, ...rest } = p; return h(FormField, { ...rest, group: true } as any, () => h(RadioGroup, radio)); };
+// 列表項目：items 每一列放進同一個 <ul class="lst">
+const listItems = (p: Record<string, any>) => h('ul', { class: 'lst', style: 'width:100%' }, (p.items as Record<string, any>[]).map((it) => h(ListItem, it as any)));
 // 自訂儲存格：badge 欄用插槽放狀態徽章
 const badgeTable = (p: Record<string, any>) => { const { badge, ...rest } = p; return h(DataTable, rest as any, { ['cell-' + badge]: ({ row }: { row: Record<string, any> }) => h(StatusBadge, { label: row[badge], tone: row.tone }) }); };
 
@@ -35,6 +37,7 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   callout: () => Callout,
   'empty-state': () => EmptyState,
   timeline: () => Timeline,
+  'list-item': () => listItems as unknown as Component,
   'avatar-group': () => AvatarGroup,
   skeleton: () => Skeleton,
   'star-toggle': () => StarToggle,

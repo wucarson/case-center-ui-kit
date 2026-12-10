@@ -3,7 +3,7 @@ import type { ComponentType } from 'react';
 import { CASES, type Case } from '../../shared/cases';
 import '@wucarson/amoebic-styles/components.css';
 import '../../shared/case.css';
-import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-react';
+import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-react';
 import { styleOf } from './style';
 import { FormsDemo } from './forms';
 
@@ -34,6 +34,7 @@ const RENDER: Record<string, ComponentType<any>> = {
   callout: Callout,
   'empty-state': EmptyState,
   timeline: Timeline,
+  'list-item': ({ items }: any) => <ul className="lst" style={{ width: '100%' }}>{items.map((p: any, i: number) => <ListItem key={i} {...p} />)}</ul>,
   'avatar-group': AvatarGroup,
   skeleton: Skeleton,
   'star-toggle': StarToggle,

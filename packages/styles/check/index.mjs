@@ -1,6 +1,7 @@
 // npx amoebic check 的主程式：找檔案 → 解析 → 跑規則 → 套例外 → 合併輸出。純 Node，不開瀏覽器、不需建置。
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
+import { validateAppearance, appearancePayload } from './appearance-contract.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +19,7 @@ import custom, { classesOf, rootClass, validate } from './rules/custom.mjs';
 
 export const RULES = [handMade, hardCoded, classOverride, markup, a11yName, pattern, importsRule, appearance, custom];
 const FILE_RULES = RULES.filter((r) => r.check);
-const ENGINE = 3;   // 解析或規則改了就加一，讓快取失效
+const ENGINE = 4;   // 解析或規則改了就加一，讓快取失效
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'out', 'coverage', '.git', '.angular', '.next', '.nuxt', '.output', '.svelte-kit', '.turbo', '.cache', '.vite', 'vendor']);
 const EXT = /\.(tsx|jsx|ts|mts|js|mjs|vue|html|css|scss|less)$/;
@@ -62,6 +63,7 @@ export function loadTheme(dir) {
   let lock = null;
   if (fs.existsSync(lockFile)) {
     try { lock = JSON.parse(read(lockFile)); } catch { lock = { locked: true, bad: true }; }
+    if (lock?.locked === true && (validateAppearance(lock).length || (lock.contractVersion && crypto.createHash('sha256').update(appearancePayload(lock)).digest('hex') !== lock.appearanceId))) lock.bad = true;
     if (lock?.locked !== true) lock = null;
   }
   const attrs = Object.entries(lock?.attributes || {});
@@ -310,7 +312,7 @@ export function check({ target = '.', changed = false, fix = false, unused = fal
   }
 
   // 例外註解
-  const RULE_NAMES = new Set(RULES.map((r) => r.name));
+  const RULE_NAMES = new Set([...RULES.map((r) => r.name), 'layout']);   // layout：npx amoebic layout 用的例外
   const kept = [];
   for (const f of findings) {
     const ig = (f.file.ign || []).find((g) => (g.rules.includes(f.rule) || g.rules.includes('*')) && (g.file || g.line === f.line || g.line === f.line - 1));
@@ -321,7 +323,7 @@ export function check({ target = '.', changed = false, fix = false, unused = fal
     const bad = g.rules.filter((r) => r !== '*' && !RULE_NAMES.has(r));
     if (bad.length) kept.push({ file: e, rule: 'ignore', level: 'error', line: g.line, msg: `沒有這條規則：${bad.join('、')}（可用：${[...RULE_NAMES].join('、')}）` });
     else if (!g.reason) kept.push({ file: e, rule: 'ignore', level: 'error', line: g.line, msg: '例外註解要寫原因 → amoebic-ignore <規則>: 原因' });
-    else if (unused && !g.used) kept.push({ file: e, rule: 'ignore', level: 'warn', line: g.line, msg: `沒擋到任何問題 → 刪掉這個例外（${g.rules.join(',')}）` });
+    else if (unused && !g.used && !g.rules.every((r) => r === 'layout')) kept.push({ file: e, rule: 'ignore', level: 'warn', line: g.line, msg: `沒擋到任何問題 → 刪掉這個例外（${g.rules.join(',')}）` });
   }
 
   if (fs.existsSync(path.join(home, 'node_modules'))) try { fs.mkdirSync(cacheDir, { recursive: true }); fs.writeFileSync(cacheFile, JSON.stringify(next)); } catch {}

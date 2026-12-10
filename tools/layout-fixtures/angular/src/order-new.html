@@ -1,0 +1,18 @@
+<!-- @layout form-page  @expect layout:groups -->
+<!-- 不符合 UX 的表單頁（原生元素）：送出鈕在欄位前面、沒填完就停用、兩個主要按鈕、十個欄位沒分組 -->
+<main>
+  <h1>新增訂單</h1>
+  <form [formGroup]="form">
+    <button type="button" class="btn btn-primary">存草稿</button> <!-- @expect layout:one-primary -->
+    <button type="submit" class="btn btn-primary" [disabled]="form.invalid">送出</button> <!-- @expect layout:submit-at-end layout:submit-not-disabled -->
+    <label>客戶<input formControlName="customer" /></label>
+    <label>聯絡人<input formControlName="contact" /></label>
+    <label>電話<input formControlName="phone" /></label>
+    <label>地址<input formControlName="address" /></label>
+    <label>品項<select formControlName="item"><option>A</option></select></label>
+    <label>數量<input formControlName="qty" type="number" /></label>
+    <label>單價<input formControlName="price" type="number" /></label>
+    <label>交期<input formControlName="due" type="date" /></label>
+    <label>備註<textarea formControlName="note"></textarea></label>
+  </form>
+</main>

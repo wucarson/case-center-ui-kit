@@ -5,7 +5,7 @@ import { colorsIn, compounds } from '../util.mjs';
 
 const TOKENISH = /^--(color|radius|space|text|shadow|font|state|control|duration|ease|press)-/;
 const ROOT = /^(?::root|html|body)(?![\w-])|^\[data-(?:theme|ui)\b/;
-const LOOK_ATTR = /^data-(ui|density|tabs|ic)$/;
+const LOOK_ATTR = /^data-(ui|density|tabs|ic|cues)$/;
 const AGAIN = '要換外觀回元件牆調好再下載';
 
 /** 值去掉 var(...) 後還有沒有寫死的色碼或數值 */

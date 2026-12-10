@@ -27,6 +27,7 @@
 - [表單欄位（form-field）](https://wucarson.github.io/case-center-ui-kit/contracts/form-field.json)：表單裡的文字輸入；下拉、多選放進來時也用同一個外框。單選、勾選清單、日期要標籤與錯誤訊息時，用群組（group）。
 - [按住確認（hold-to-confirm）](https://wucarson.github.io/case-center-ui-kit/contracts/hold-to-confirm.json)：結案、送出審核這類不可逆、但不需要輸入資訊的動作。
 - [資訊提示（info-popover）](https://wucarson.github.io/case-center-ui-kit/contracts/info-popover.json)：指標的算法、欄位的意思等補充說明。
+- [列表項目（list-item）](https://wucarson.github.io/case-center-ui-kit/contracts/list-item.json)：通知、公告、活動紀錄這類一列一則訊息的資料。
 - [操作選單（menu）](https://wucarson.github.io/case-center-ui-kit/contracts/menu.json)：一列或一張卡片上的次要動作，常用動作仍放在外面。
 - [多選下拉（multi-select）](https://wucarson.github.io/case-center-ui-kit/contracts/multi-select.json)：篩選條件（部門、客戶），可複選。
 - [分頁（pagination）](https://wucarson.github.io/case-center-ui-kit/contracts/pagination.json)：列表、表格超過一頁時。

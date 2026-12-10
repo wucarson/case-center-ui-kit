@@ -1,0 +1,8 @@
+{
+  "name": "layout-fixture-react",
+  "private": true,
+  "dependencies": {
+    "@wucarson/amoebic-react": "*",
+    "react": "*"
+  }
+}

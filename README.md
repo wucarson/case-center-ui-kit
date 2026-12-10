@@ -123,13 +123,15 @@ import { Button, DataTable } from '@wucarson/amoebic-angular';
 - 新頁面：`npx amoebic explain 清單頁`（十行內：區域、必守規則、改法、窄螢幕）
 - 既有頁面：`npx amoebic layout [路徑]` 判斷每頁是哪種版型、列出不符的規則；`--review` 列人工驗收項目，`--json` 給工具用。只報告、不擋建置。
 - 範例：三個示範專案的 `src/pages/`，開 `?page=list-page`（或 `detail-page`、`form-page`、`dashboard`）
+- 積木：區域裡怎麼排用排列積木（`.ly-stack`、`.ly-row`、`.ly-grid`、`.ly-panel`、`.ly-panel-head`，間距 `data-gap`）；常見組合（篩選列、卡片頁首、區塊標題＋動作、表單操作列、表格批次列）照 `blocks/*.json` 的固定拼法。`npx amoebic explain 篩選列 --code` 印出專案框架的範例；範例頁 `?page=blocks`
 
 ### 給 AI
 
 讓 AI 直接用套件元件、不要重刻：
 
-- 把 [`templates/AGENTS.md`](templates/AGENTS.md) 複製到專案根目錄（Claude Code 也可放 [`skills/amoebic-ui/`](skills/amoebic-ui/SKILL.md) 到 `.claude/skills/`）
-- 套件內附 `AI.md`（規則、元件清單、什麼時候改用別的元件）；`@wucarson/amoebic-styles` 內附規格檔 `contracts/` 與 `COMPONENTS.md`
+- AI skill 隨 `@wucarson/amoebic-styles` 發佈：專案執行 `npx skills sync -y`（[skills](https://github.com/vercel-labs/skills) 工具；只給 Claude Code 用加 `-a claude-code`），會把 [`skills/amoebic-ui/`](skills/amoebic-ui/SKILL.md) 連結到 `.claude/skills/` 等資料夾，套件升級時跟著更新。想每次安裝後自動同步，在 `package.json` 的 `prepare` 加 `skills sync -y`
+- 不用 skill 的工具：把 [`templates/AGENTS.md`](templates/AGENTS.md) 複製到專案根目錄
+- 套件內附 `AI.md`（規則、積木、元件清單、什麼時候改用別的元件）；`@wucarson/amoebic-styles` 內附規格檔 `contracts/`、`blocks/` 與 `COMPONENTS.md`
 - 網站根目錄有 [`llms.txt`](https://wucarson.github.io/case-center-ui-kit/llms.txt)
 
 這些檔案由 `tools/ai-docs.mjs` 從規格檔與套件原始碼產生（`npm run build:packages` 會先跑）。

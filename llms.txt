@@ -1,14 +1,14 @@
 # Amoebic UI
 
-> 個人用的介面元件庫：36 個元件、6 種版型，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
+> 個人用的介面元件庫：36 個元件、6 種版型、10 個積木，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
 
-用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；顏色、尺寸用 token；要改外觀就改 `--state-*`、`--control-*`、`--color-*`；完成前跑 `npx amoebic check --changed`。
+用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；畫面用版型＋積木＋元件拼，不寫自訂 CSS；顏色、間距、字級用 token；要改外觀就改 `--state-*`、`--control-*`、`--color-*`；完成前跑 `npx amoebic check --changed`。
 
 ## 使用規則
 - [React](https://wucarson.github.io/case-center-ui-kit/packages/react/AI.md)：規則、範例、元件清單
 - [Vue](https://wucarson.github.io/case-center-ui-kit/packages/vue/AI.md)
 - [Angular](https://wucarson.github.io/case-center-ui-kit/packages/angular/AI.md)
-- [AI skill](https://raw.githubusercontent.com/wucarson/case-center-ui-kit/main/skills/amoebic-ui/SKILL.md)：放進專案的 .claude/skills/amoebic-ui/
+- [AI skill](https://raw.githubusercontent.com/wucarson/case-center-ui-kit/main/skills/amoebic-ui/SKILL.md)：隨 @wucarson/amoebic-styles 發佈；專案執行 `npx skills sync -y` 連結到 .claude/skills/ 等 AI 工具的資料夾，套件升級時跟著更新
 - [AGENTS.md 範本](https://wucarson.github.io/case-center-ui-kit/templates/AGENTS.md)：複製到專案根目錄
 
 ## 元件規格
@@ -56,6 +56,18 @@
 - [表單頁（form-page）](https://wucarson.github.io/case-center-ui-kit/layouts/form-page.json)：新增或修改一筆資料（例：新增案件）。欄位 6 個以下可改用表單彈窗，規則相同。
 - [清單頁（list-page）](https://wucarson.github.io/case-center-ui-kit/layouts/list-page.json)：查找、篩選、批次處理同一類資料（例：案件清單、工單清單）。
 - [外框（shell）](https://wucarson.github.io/case-center-ui-kit/layouts/shell.json)：所有頁面共用：左側導覽、頂部列、內容區。每頁只換內容區。
+
+## 積木
+- [堆疊（stack）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/stack.json)：`.ly-stack`，直向一個接一個排：區塊、欄位群、卡片內的段落。
+- [橫排（row）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/row.json)：`.ly-row`，橫向並排、空間不夠自動換行：一組按鈕、標籤、徽章＋文字。
+- [格線（grid）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/grid.json)：`.ly-grid`，多張等寬卡片或區塊：寬度不夠自動減少欄數，手機一欄。
+- [區塊卡片（panel）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/panel.json)：`.ly-panel`，一組相關內容：底色、圓角、陰影、內距都由元件庫決定。標題用 h2（或 .ly-panel-head）。
+- [區塊標題列（panel-head）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/panel-head.json)：`.ly-panel-head`，卡片最上方一列：標題（h2）、狀態、右側動作；下一行可放一句說明（p）。
+- [篩選列（filter-bar）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/filter-bar.json)：清單上方的搜尋與篩選：一個搜尋框、幾個篩選、檢視切換，已套用的條件可清除。
+- [表格批次列（bulk-bar）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/bulk-bar.json)：勾選表格列之後才出現：已選幾筆＋批次動作，放在表格正上方。
+- [卡片頁首（card-head）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/card-head.json)：一筆資料的卡片：名稱、狀態、次要動作收進操作選單。
+- [區塊標題＋動作（section-actions）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/section-actions.json)：卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。
+- [表單操作列（form-actions）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/form-actions.json)：表單最後一列：取消（次要）在左、送出（主要）在右，靠右對齊。對話框也一樣。
 
 ## 參考
 - [元件 HTML 結構與參數](https://wucarson.github.io/case-center-ui-kit/packages/styles/COMPONENTS.md)

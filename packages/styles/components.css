@@ -494,7 +494,7 @@ svg.ic .icx-alt path { stroke: none; }
 .btn .roll { position: relative; z-index: 2; }
 .btn.wide { align-self: stretch; }
 .btns { display: flex; gap: 8px; margin-top: 10px; }
-.b2 { height: var(--control-height-sm); padding: 0px 12px; border-radius: var(--control-radius); border: 1px solid var(--line); background: var(--tile); box-shadow: var(--raise); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; transition: background calc(.2s * var(--dur)), border-color calc(.2s * var(--dur)); }
+.b2 { height: var(--control-height-sm); padding: 0px 12px; border-radius: var(--control-radius); border: 1px solid var(--line); background: var(--tile); box-shadow: var(--raise); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background calc(.2s * var(--dur)), border-color calc(.2s * var(--dur)); }
 .b2.dng { color: var(--danger-fg); border-color: color-mix(in srgb, var(--danger-fg) 40%, transparent); }
 .b2.ico { width: 32px; padding: 0px; justify-content: center; color: var(--muted); }
 .b2.hv { background: var(--tint); border-color: var(--primary); }
@@ -1265,6 +1265,28 @@ a.lit.new.hv { background: color-mix(in srgb, var(--primary) 12%, var(--surface)
 fieldset.ly-panel { margin: 0px; border: 0px; }
 .ly-panel > legend { float: left; width: 100%; padding: 0px; margin: 0px 0px 12px; font-size: calc(14px * var(--fs-k) * var(--k-headline)); line-height: var(--t-headline-lh); font-weight: var(--t-headline-w); }
 .ly-panel > legend + * { clear: both; }
+/* 排列積木（repo blocks/*.json）：區域裡面怎麼排。用 class＋data 屬性，不寫自訂排版 CSS；間距只有 --space-* 級距。說明：npx amoebic explain 堆疊 */
+.ly-stack, .ly-row, .ly-grid { --ly-g: var(--layout-gap); min-width: 0; gap: var(--ly-g); }
+.ly-stack { display: flex; flex-direction: column; }
+.ly-row { --ly-g: var(--space-2, 8px); display: flex; flex-wrap: wrap; align-items: center; }
+.ly-row[data-align="start"] { align-items: flex-start; }
+.ly-row[data-align="end"] { justify-content: flex-end; }
+.ly-row[data-align="between"] { justify-content: space-between; }
+.ly-grid { --ly-cols: 3; --ly-min: 220px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--ly-min), (100% - (var(--ly-cols) - 1) * var(--ly-g)) / var(--ly-cols))), 1fr)); }
+.ly-grid[data-cols="2"] { --ly-cols: 2; --ly-min: 280px; }
+.ly-grid[data-cols="4"] { --ly-cols: 4; --ly-min: 180px; }
+:is(.ly-stack, .ly-row, .ly-grid)[data-gap="1"] { --ly-g: var(--space-1, 4px); }
+:is(.ly-stack, .ly-row, .ly-grid)[data-gap="2"] { --ly-g: var(--space-2, 8px); }
+:is(.ly-stack, .ly-row, .ly-grid)[data-gap="3"] { --ly-g: var(--space-3, 12px); }
+:is(.ly-stack, .ly-row, .ly-grid)[data-gap="4"] { --ly-g: var(--space-4, 16px); }
+:is(.ly-stack, .ly-row, .ly-grid)[data-gap="5"] { --ly-g: var(--space-5, 20px); }
+:is(.ly-stack, .ly-row, .ly-grid)[data-gap="6"] { --ly-g: var(--space-6, 24px); }
+:is(.ly-stack, .ly-row, .ly-grid)[data-gap="8"] { --ly-g: var(--space-8, 32px); }
+.ly-panel-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; min-height: 32px; margin: 0 0 12px; }
+.ly-panel-head > :is(h2, h3) { margin: 0; min-width: 0; font-size: calc(14px * var(--fs-k) * var(--k-headline)); line-height: var(--t-headline-lh); font-weight: var(--t-headline-w); overflow-wrap: anywhere; }
+/* 分段切換本身撐滿容器；放進橫排時照文字寬，每段左右留白 */
+:is(.ly-row, .ly-tools, .ly-filters) > .seg > span { padding-inline: 14px; }
+.ly-panel-head > p { order: 1; flex-basis: 100%; margin: 0; font-size: calc(12px * var(--fs-k)); line-height: 18px; color: var(--weak); }
 .ly-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 24px; margin: 0px; }
 .ly-summary dt { font-size: calc(12px * var(--fs-k) * var(--k-label)); line-height: 18px; font-weight: var(--t-label-w); color: var(--label); }
 .ly-summary dd { margin: 2px 0px 0px; min-width: 0px; overflow-wrap: anywhere; }
@@ -1324,7 +1346,7 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
   .ly-kpi { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(160px, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; }
   .ly-kpi > * { scroll-snap-align: start; }
   .ly-summary { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
-  .ly-actions { position: sticky; bottom: 0px; z-index: 4; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--page) 88%, transparent); backdrop-filter: saturate(1.6) blur(16px); }
+  .ly-page > .ly-actions { position: sticky; bottom: 0px; z-index: 4; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--page) 88%, transparent); backdrop-filter: saturate(1.6) blur(16px); }
   .ly-actions > * { flex: 1 1 0%; }
 }
 .ip { position: relative; align-self: stretch; }

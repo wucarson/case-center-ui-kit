@@ -1,0 +1,35 @@
+{
+  "name": "section-actions",
+  "title": "區塊標題＋動作",
+  "kind": "combo",
+  "use": "卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。",
+  "where": [
+    "dashboard .ly-body",
+    "detail-page .ly-body"
+  ],
+  "parts": [
+    {
+      "use": "panel-head",
+      "required": true
+    },
+    {
+      "use": "button",
+      "required": true,
+      "note": "outline 或 ghost、size sm；不用主要按鈕"
+    }
+  ],
+  "rules": [
+    {
+      "id": "no-primary-in-panel",
+      "do": "區塊裡的動作用 outline／ghost",
+      "dont": "每塊都放主要按鈕，和頁面主要操作搶",
+      "check": "auto"
+    }
+  ],
+  "html": "<section class=\"ly-panel\" aria-labelledby=\"s1-h\">\n  <header class=\"ly-panel-head\">\n    <h2 id=\"s1-h\">即將到期</h2>\n    <div class=\"ly-tools\"><!-- Button（outline、sm）：查看全部 --></div>\n    <p>7 天內到期的工單</p>\n  </header>\n  <!-- 內容 -->\n</section>",
+  "examples": {
+    "react": "import { Button, ListItem } from '@wucarson/amoebic-react';\n<section className=\"ly-panel\" aria-labelledby=\"due-h\">\n  <header className=\"ly-panel-head\">\n    <h2 id=\"due-h\">即將到期</h2>\n    <div className=\"ly-tools\"><Button variant=\"outline\" size=\"sm\">查看全部</Button></div>\n    <p>7 天內到期的工單</p>\n  </header>\n  <ul className=\"lst\">\n    {BLOCK.due.map((d) => <ListItem key={d.id} heading={d.heading} text={d.text} time={d.time} icon={d.icon} tone={d.tone} />)}\n  </ul>\n</section>",
+    "vue": "import { Button, ListItem } from '@wucarson/amoebic-vue';\n<section class=\"ly-panel\" aria-labelledby=\"due-h\">\n  <header class=\"ly-panel-head\">\n    <h2 id=\"due-h\">即將到期</h2>\n    <div class=\"ly-tools\"><Button variant=\"outline\" size=\"sm\">查看全部</Button></div>\n    <p>7 天內到期的工單</p>\n  </header>\n  <ul class=\"lst\">\n    <ListItem v-for=\"d in BLOCK.due\" :key=\"d.id\" :heading=\"d.heading\" :text=\"d.text\" :time=\"d.time\" :icon=\"d.icon\" :tone=\"d.tone\" />\n  </ul>\n</section>",
+    "angular": "// imports: [Button, ListItem]（@wucarson/amoebic-angular）\n<section class=\"ly-panel\" aria-labelledby=\"due-h\">\n  <header class=\"ly-panel-head\">\n    <h2 id=\"due-h\">即將到期</h2>\n    <div class=\"ly-tools\"><button ccButton variant=\"outline\" size=\"sm\">查看全部</button></div>\n    <p>7 天內到期的工單</p>\n  </header>\n  <ul class=\"lst\">\n    @for (d of b.due; track d.id) {\n      <li ccListItem [heading]=\"d.heading\" [text]=\"d.text\" [time]=\"d.time\" [icon]=\"d.icon\" [tone]=\"d.tone\"></li>\n    }\n  </ul>\n</section>"
+  }
+}

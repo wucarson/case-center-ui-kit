@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Button, Combo, DataTable, DatePicker, FormField, RadioGroup, StatusBadge, Switch, TextField } from '@wucarson/amoebic-vue';
+import { Button, Combo, DataTable, DatePicker, FormField, RadioGroup, StatusBadge, Switch, TagSearch, TextField } from '@wucarson/amoebic-vue';
 import { tokens } from '@wucarson/amoebic-tokens'; // @expect imports
 
 const on = ref(false);
@@ -34,7 +34,21 @@ const cols = [{ key: 'status', label: '狀態' }];
       <template #cell-status="{ row }"><span v-html="row.status" /></template> <!-- @expect pattern -->
     </DataTable>
 
+    <div :style="{ marginTop: '24px' }">間距</div> <!-- @expect hard-coded:var(--space-6) -->
+    <div class="ly-filters">
+      <TagSearch label="搜尋" />
+      <TagSearch label="再一個" /> <!-- @expect pattern:一個 .ly-filters -->
+    </div>
+    <header class="ly-panel-head"><h2>工單</h2><Button variant="primary">新增</Button></header> <!-- @expect pattern:區塊標題列 -->
+    <footer class="ly-actions">
+      <Button type="submit">送出</Button> <!-- @expect pattern:不在最後 -->
+      <Button variant="outline">取消</Button> <!-- @expect pattern:一大一小 -->
+    </footer>
+
     <!-- ── 不該抓的 ── -->
+    <div class="ly-filters"><TagSearch label="搜尋" /></div>
+    <header class="ly-panel-head"><h2>工單</h2><div class="ly-tools"><Button variant="ghost" size="sm">新增</Button></div></header>
+    <footer class="ly-actions"><Button variant="outline" size="lg">取消</Button><Button type="submit" size="lg">送出</Button></footer>
     <Button>儲存</Button>
     <Button icon="trash" aria-label="刪除" variant="ghost" />
     <Switch label="通知" v-model:checked="on" />
@@ -51,7 +65,7 @@ const cols = [{ key: 'status', label: '狀態' }];
       <template #cell-status="{ row }"><StatusBadge :label="row.status" tone="ok" /></template>
     </DataTable>
     <div class="seg" role="radiogroup" aria-label="期間"><i></i><span :class="{ on }" role="radio" :aria-checked="on" tabindex="0">日</span></div>
-    <div :style="{ width: '100%', padding: 8 }">{{ on ? 'a < b' : '' }}</div>
+    <div :style="{ width: '100%', padding: '2px' }">{{ on ? 'a < b' : '' }}</div>
     <!-- amoebic-ignore hand-made: 第三方地圖的縮放按鈕 -->
     <button type="button">＋</button>
   </main>
@@ -64,6 +78,17 @@ const cols = [{ key: 'status', label: '狀態' }];
   &:hover .btn { opacity: .8; } /* @expect class-override */
 }
 .layout { gap: var(--space-4); } /* @expect imports */
+.list { margin-top: 16px; } /* @expect hard-coded:var(--space-4) */
+.title { font-size: 14px; } /* @expect hard-coded:var(--text-body) */
+.box { padding: 10px 6px; } /* @expect hard-coded:≈ var(--space- */
+.toolbar-x { display: flex; gap: var(--space-2); align-items: center; } /* @expect layout-css:ly-row */
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); } /* @expect layout-css:ly-grid */
+.my-card { background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-5); } /* @expect layout-css:ly-panel */
+.hair { margin-top: -1px; padding: 2px; }
+.calc { padding: calc(var(--space-4) + 2px); }
+.stack-x { display: flex; flex-direction: column; gap: var(--space-3); color: var(--color-ink); }
+.chip-x { display: inline-flex; gap: var(--space-1); }
+.wide { padding: var(--space-4); width: 50%; }
 // SCSS 單行註解裡的 .btn { color: red } 不算
 .wrap > .ff { width: 100%; }
 </style>

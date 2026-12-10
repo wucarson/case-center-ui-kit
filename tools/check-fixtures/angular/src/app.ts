@@ -25,7 +25,21 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, Switch, 
       <ng-template ccCell="status" let-row><span [innerHTML]="row.status"></span></ng-template> <!-- @expect pattern -->
     </div>
 
+    <div style="margin-top: 24px">間距</div> <!-- @expect hard-coded:var(--space-6) -->
+    <div class="ly-filters">
+      <div ccTagSearch label="搜尋"></div>
+      <div ccTagSearch label="再一個"></div> <!-- @expect pattern:一個 .ly-filters -->
+    </div>
+    <header class="ly-panel-head"><h2>工單</h2><button ccButton>新增</button></header> <!-- @expect pattern:區塊標題列 -->
+    <footer class="ly-actions">
+      <button ccButton type="submit">送出</button> <!-- @expect pattern:不在最後 -->
+      <button ccButton variant="outline" type="button">取消</button> <!-- @expect pattern:一大一小 -->
+    </footer>
+
     <!-- ── 不該抓的 ── -->
+    <div class="ly-filters"><div ccTagSearch label="搜尋"></div></div>
+    <header class="ly-panel-head"><h2>工單</h2><div class="ly-tools"><button ccButton variant="outline" size="sm">新增</button></div></header>
+    <footer class="ly-actions"><button ccButton variant="outline" size="lg" type="button">取消</button><button ccButton type="submit">送出</button></footer>
     <button ccButton (click)="save()">儲存</button>
     <button ccButton icon="trash" variant="ghost" [attr.aria-label]="'刪除'"></button>
     <div ccSwitch label="通知" [(checked)]="on"></div>

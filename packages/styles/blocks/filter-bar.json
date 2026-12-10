@@ -1,0 +1,48 @@
+{
+  "name": "filter-bar",
+  "title": "篩選列",
+  "kind": "combo",
+  "use": "清單上方的搜尋與篩選：一個搜尋框、幾個篩選、檢視切換，已套用的條件可清除。",
+  "where": [
+    "list-page .ly-filters"
+  ],
+  "parts": [
+    {
+      "use": "tag-search",
+      "required": true,
+      "note": "一個，放最前面"
+    },
+    {
+      "use": "multi-select",
+      "note": "篩選條件（部門、負責人），0–3 個"
+    },
+    {
+      "use": "filter-chips",
+      "note": "已套用的條件，可清除；接在篩選後面"
+    },
+    {
+      "use": "segmented",
+      "note": "檢視或範圍切換，放在 .ly-tools 推到右側"
+    }
+  ],
+  "rules": [
+    {
+      "id": "one-search",
+      "do": "一個篩選列只放一個搜尋框",
+      "dont": "每個欄位各一個搜尋框",
+      "check": "auto"
+    },
+    {
+      "id": "chips-show-applied",
+      "do": "已套用的條件用 FilterChips 顯示，可清除",
+      "dont": "條件藏在下拉選單裡看不到",
+      "check": "review"
+    }
+  ],
+  "html": "<div class=\"ly-filters\">\n  <!-- TagSearch -->\n  <!-- MultiSelect × 0–3 -->\n  <!-- FilterChips（選用） -->\n  <div class=\"ly-tools\"><!-- Segmented（選用） --></div>\n</div>",
+  "examples": {
+    "react": "import { FilterChips, MultiSelect, Segmented, TagSearch } from '@wucarson/amoebic-react';\n<div className=\"ly-filters\">\n  <TagSearch label=\"搜尋案件\" placeholder=\"搜尋案號、名稱\" tags={CASE_TAGS} value={q} onChange={setQ} />\n  <MultiSelect noun=\"部門\" options={BLOCK.depts} value={depts} onChange={setDepts} />\n  <FilterChips items={filters} onChange={setFilters} aria-label=\"已套用的篩選\" />\n  <div className=\"ly-tools\"><Segmented aria-label=\"檢視方式\" options={BLOCK.views} value={view} onChange={setView} size=\"sm\" /></div>\n</div>",
+    "vue": "import { FilterChips, MultiSelect, Segmented, TagSearch } from '@wucarson/amoebic-vue';\n<div class=\"ly-filters\">\n  <TagSearch v-model:value=\"q\" label=\"搜尋案件\" placeholder=\"搜尋案號、名稱\" :tags=\"CASE_TAGS\" />\n  <MultiSelect v-model=\"depts\" noun=\"部門\" :options=\"BLOCK.depts\" />\n  <FilterChips v-model:items=\"filters\" aria-label=\"已套用的篩選\" />\n  <div class=\"ly-tools\"><Segmented v-model=\"view\" aria-label=\"檢視方式\" :options=\"BLOCK.views\" size=\"sm\" /></div>\n</div>",
+    "angular": "// imports: [FilterChips, MultiSelect, Segmented, TagSearch]（@wucarson/amoebic-angular）\n<div class=\"ly-filters\">\n  <div ccTagSearch label=\"搜尋案件\" placeholder=\"搜尋案號、名稱\" [tags]=\"tags\" [(value)]=\"q\"></div>\n  <div ccMultiSelect noun=\"部門\" [options]=\"b.depts\" [(value)]=\"depts\"></div>\n  <div ccFilterChips [(items)]=\"filters\" aria-label=\"已套用的篩選\"></div>\n  <div class=\"ly-tools\"><div ccSegmented aria-label=\"檢視方式\" [options]=\"b.views\" [(value)]=\"view\" size=\"sm\"></div></div>\n</div>"
+  }
+}

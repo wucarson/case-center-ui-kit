@@ -1,0 +1,47 @@
+{
+  "name": "form-actions",
+  "title": "表單操作列",
+  "kind": "combo",
+  "use": "表單最後一列：取消（次要）在左、送出（主要）在右，靠右對齊。對話框也一樣。",
+  "where": [
+    "form-page .ly-actions"
+  ],
+  "parts": [
+    {
+      "use": "button",
+      "required": true,
+      "note": "次要（outline、size lg）：取消"
+    },
+    {
+      "use": "button",
+      "required": true,
+      "note": "主要（size lg）：送出，放最後"
+    }
+  ],
+  "rules": [
+    {
+      "id": "primary-last",
+      "do": "主要按鈕放最後（最右）",
+      "dont": "主要按鈕在取消前面",
+      "check": "auto"
+    },
+    {
+      "id": "same-size",
+      "do": "兩個按鈕一樣大：都用 size=\"lg\"（48px）",
+      "dont": "主要 48、取消 32，一大一小",
+      "check": "auto"
+    },
+    {
+      "id": "one-primary",
+      "do": "只有送出是主要按鈕",
+      "dont": "儲存草稿也用主要按鈕",
+      "check": "review"
+    }
+  ],
+  "html": "<footer class=\"ly-actions\">\n  <!-- Button（outline、size lg）：取消 -->\n  <!-- Button（主要、size lg、type=\"submit\"）：建立 -->\n</footer>",
+  "examples": {
+    "react": "import { Button, TextField } from '@wucarson/amoebic-react';\n<form className=\"ly-panel\" aria-labelledby=\"form-h\" noValidate onSubmit={(e) => e.preventDefault()}>\n  <h2 id=\"form-h\">快速新增</h2>\n  <div className=\"ly-stack\" data-gap=\"3\">\n    <TextField label=\"工單名稱\" required placeholder=\"例如：機房巡檢\" />\n    <TextField label=\"地點\" optional placeholder=\"例如：北區機房\" />\n  </div>\n  <footer className=\"ly-actions\">\n    <Button variant=\"outline\" size=\"lg\">取消</Button>\n    <Button type=\"submit\" size=\"lg\">建立</Button>\n  </footer>\n</form>",
+    "vue": "import { Button, TextField } from '@wucarson/amoebic-vue';\n<form class=\"ly-panel\" aria-labelledby=\"form-h\" novalidate @submit.prevent>\n  <h2 id=\"form-h\">快速新增</h2>\n  <div class=\"ly-stack\" data-gap=\"3\">\n    <TextField label=\"工單名稱\" required placeholder=\"例如：機房巡檢\" />\n    <TextField label=\"地點\" optional placeholder=\"例如：北區機房\" />\n  </div>\n  <footer class=\"ly-actions\">\n    <Button variant=\"outline\" size=\"lg\">取消</Button>\n    <Button type=\"submit\" size=\"lg\">建立</Button>\n  </footer>\n</form>",
+    "angular": "// imports: [Button, FieldControl, FormField]（@wucarson/amoebic-angular）\n<form class=\"ly-panel\" aria-labelledby=\"form-h\" novalidate>\n  <h2 id=\"form-h\">快速新增</h2>\n  <div class=\"ly-stack\" data-gap=\"3\">\n    <div ccFormField label=\"工單名稱\" [required]=\"true\" htmlFor=\"bk-title\"><input ccFieldControl id=\"bk-title\" placeholder=\"例如：機房巡檢\"></div>\n    <div ccFormField label=\"地點\" [optional]=\"true\" htmlFor=\"bk-place\"><input ccFieldControl id=\"bk-place\" placeholder=\"例如：北區機房\"></div>\n  </div>\n  <footer class=\"ly-actions\">\n    <button ccButton variant=\"outline\" size=\"lg\" type=\"button\">取消</button>\n    <button ccButton size=\"lg\" type=\"submit\">建立</button>\n  </footer>\n</form>"
+  }
+}

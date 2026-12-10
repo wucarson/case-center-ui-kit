@@ -88,3 +88,14 @@ export const SHELL = {
   user: { name: '王小明', initial: '王' },
   notices: 3,
 };
+
+/** 積木範例頁（?page=blocks）：blocks/*.json 的組合積木；頁面裡 @block 標記之間的程式碼會被 tools/ai-docs.mjs 抽出當範例 */
+export const BLOCK = {
+  depts: ['工務部', '資訊部', '客服部'],
+  views: ['清單', '看板'],
+  menu: [{ label: '編輯' }, { label: '複製連結' }, { separator: true as const }, { label: '封存', danger: true }],
+  due: [
+    { id: 'd1', heading: '工單 D-0998 明天到期', text: '李小美 負責', time: '12-08', icon: 'due' as const, tone: 'warn' as const },
+    { id: 'd2', heading: '工單 D-1003 後天到期', text: '王小明 負責', time: '12-09', icon: 'due' as const, tone: 'warn' as const },
+  ],
+};

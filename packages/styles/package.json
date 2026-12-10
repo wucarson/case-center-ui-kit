@@ -24,7 +24,9 @@
     "contracts",
     "bin",
     "check",
-    "layouts"
+    "layouts",
+    "blocks",
+    "skills"
   ],
   "exports": {
     ".": {

@@ -1,0 +1,51 @@
+{
+  "name": "grid",
+  "title": "格線",
+  "kind": "arrange",
+  "class": "ly-grid",
+  "use": "多張等寬卡片或區塊：寬度不夠自動減少欄數，手機一欄。",
+  "instead": [
+    {
+      "when": "數字卡（KPI）",
+      "use": "stat-row"
+    },
+    {
+      "when": "寬度不等的兩欄",
+      "use": "stack"
+    }
+  ],
+  "params": [
+    {
+      "attr": "data-cols",
+      "values": [
+        "2",
+        "3",
+        "4"
+      ],
+      "note": "最多幾欄（預設 3）；每欄最窄 280／220／180px，不夠就換行"
+    },
+    {
+      "attr": "data-gap",
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "note": "間距級距，對應 --space-1…8（4、8、12、16、20、24、32px）",
+      "default": "--layout-gap（20px）"
+    }
+  ],
+  "rules": [
+    {
+      "id": "no-template",
+      "do": "欄數用 data-cols",
+      "dont": "自己寫 grid-template-columns 或 @media 切欄數",
+      "check": "auto"
+    }
+  ],
+  "html": "<div class=\"ly-grid\" data-cols=\"3\">\n  <section class=\"ly-panel\">…</section>\n  <section class=\"ly-panel\">…</section>\n  <section class=\"ly-panel\">…</section>\n</div>"
+}

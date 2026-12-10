@@ -1,0 +1,29 @@
+{
+  "name": "panel",
+  "title": "區塊卡片",
+  "kind": "arrange",
+  "class": "ly-panel",
+  "use": "一組相關內容：底色、圓角、陰影、內距都由元件庫決定。標題用 h2（或 .ly-panel-head）。",
+  "instead": [
+    {
+      "when": "表單裡的一組欄位",
+      "use": "<fieldset class=\"ly-panel\"> ＋ <legend>"
+    }
+  ],
+  "params": [],
+  "rules": [
+    {
+      "id": "no-card-css",
+      "do": "卡片外觀只用 .ly-panel",
+      "dont": "自己寫 background、border-radius、box-shadow、padding 做卡片",
+      "check": "auto"
+    },
+    {
+      "id": "has-title",
+      "do": "每張卡片有標題（h2）",
+      "dont": "沒有標題，只靠位置分辨",
+      "check": "review"
+    }
+  ],
+  "html": "<section class=\"ly-panel\" aria-labelledby=\"p1-h\">\n  <h2 id=\"p1-h\">即將到期</h2>\n  <!-- 內容 -->\n</section>"
+}

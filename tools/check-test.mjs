@@ -1,6 +1,6 @@
 // npx amoebic check 的測試（不需要瀏覽器、不需要安裝）：
 //   1. 零誤報：三個示範專案（apps/*-demo）必須 0 個問題
-//   2. 全部抓到：tools/check-fixtures/<框架>/ 行尾標 @expect <規則> 的行一定要被抓，沒標的行一定不能被抓；七條規則三個框架都要有樣本
+//   2. 全部抓到：tools/check-fixtures/<框架>/ 行尾標 @expect <規則> 的行一定要被抓，沒標的行一定不能被抓；每條規則三個框架都要有樣本
 //   3. --fix：只換「完全等於 token」的值，換完重跑那幾項要消失、其他不變
 //   4. 速度、輸出大小、explain 長度：印出數字，超過目標就失敗
 // 用法：node tools/check-test.mjs（先跑過 node tools/ai-docs.mjs 產生 check/index.json）
@@ -66,7 +66,7 @@ for (const fw of FW) {
   const rules = new Set([...want].map((x) => x.split(' ')[1]));
   // appearance 只在下載包啟用（見 5.）；元件草稿與框架無關，只在 react 樣本放（見 6.）
   const lack = RULES.map((r) => r.name).filter((r) => r !== 'appearance' && !(r === 'custom' && fw !== 'react') && !rules.has(r));
-  ok(!lack.length, `樣本 ${fw}：七條規則都有樣本${lack.length ? `（缺 ${lack.join('、')}）` : ''}`);
+  ok(!lack.length, `樣本 ${fw}：每條規則都有樣本${lack.length ? `（缺 ${lack.join('、')}）` : ''}`);
   const grouped = format(res).length;
   const plain = res.findings.map((f) => `${path.join(dir, rel(f))}:${f.line}: ${f.level} [${f.rule}] ${f.msg}`).join('\n').length;
   sizes.push({ fw, n: res.findings.length, grouped, plain });
@@ -100,14 +100,14 @@ for (const s of sizes) console.log(`  輸出 ${s.fw}：${s.n} 個問題，合併
 
 // 4c. explain：每條規則、每個元件都在 10 行內
 const ix = loadIndex();
-const names = [...RULES.map((r) => r.name), ...Object.keys(ix.specs)];
+const names = [...RULES.map((r) => r.name), ...Object.keys(ix.specs), ...Object.keys(ix.blocks), ...Object.values(ix.blocks).map((b) => b.title)];
 let longest = 0, miss = [];
 for (const n of names) {
   const out = execFileSync(process.execPath, [bin, 'explain', n], { encoding: 'utf8' }).trim();
   if (out.startsWith('找不到')) miss.push(n);
   longest = Math.max(longest, out.split('\n').length);
 }
-for (const q of ['Switch', 'ccCombo', 'MenuPanel', '開關']) if (execFileSync(process.execPath, [bin, 'explain', q], { encoding: 'utf8' }).startsWith('找不到')) miss.push(q);
+for (const q of ['Switch', 'ccCombo', 'MenuPanel', '開關', '.ly-grid', 'ly-panel-head']) if (execFileSync(process.execPath, [bin, 'explain', q], { encoding: 'utf8' }).startsWith('找不到')) miss.push(q);
 ok(!miss.length && longest <= 10, `explain：${names.length} 個名稱都找得到，最長 ${longest} 行${miss.length ? `（找不到：${miss.join('、')}）` : ''}`);
 
 // 5. 外觀跟著專案：在暫存資料夾組出「已安裝」的套件（不把 node_modules 放進 git）

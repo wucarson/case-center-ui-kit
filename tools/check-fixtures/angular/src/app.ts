@@ -36,6 +36,11 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, Switch, 
       <button ccButton variant="outline" type="button">取消</button> <!-- @expect pattern:一大一小 -->
     </footer>
 
+    <header class="ly-head"><h1>案件</h1><button ccButton type="button">編輯</button></header>
+    <form class="ly-panel">
+      <footer class="ly-actions"><button ccButton variant="outline" size="lg" type="button">取消</button><button ccButton size="lg" type="submit">儲存</button></footer> <!-- @expect pattern:已有主要按鈕 -->
+    </form>
+
     <!-- ── 不該抓的 ── -->
     <div class="ly-filters"><div ccTagSearch label="搜尋"></div></div>
     <header class="ly-panel-head"><h2>工單</h2><div class="ly-tools"><button ccButton variant="outline" size="sm">新增</button></div></header>

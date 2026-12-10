@@ -10,7 +10,7 @@
     {
       "use": "tag-search",
       "required": true,
-      "note": "一個，放最前面"
+      "note": "一個，放最前面；搜尋案號、名稱等文字。tags 放常用搜尋詞或分類（不放每筆資料的名稱），沒有就給空陣列"
     },
     {
       "use": "multi-select",

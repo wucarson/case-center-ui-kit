@@ -2,9 +2,11 @@
   "name": "form-actions",
   "title": "表單操作列",
   "kind": "combo",
-  "use": "表單最後一列：取消（次要）在左、送出（主要）在右，靠右對齊。對話框也一樣。",
+  "use": "表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。",
   "where": [
-    "form-page .ly-actions"
+    "form-page .ly-actions",
+    "dialog footer",
+    ".ly-panel 裡的小表單"
   ],
   "parts": [
     {
@@ -15,7 +17,7 @@
     {
       "use": "button",
       "required": true,
-      "note": "主要（size lg）：送出，放最後"
+      "note": "送出，放最後：整頁表單、對話框用主要（size lg）；頁面標題列已有主要按鈕時改 outline（和取消一樣大）"
     }
   ],
   "rules": [
@@ -33,9 +35,9 @@
     },
     {
       "id": "one-primary",
-      "do": "只有送出是主要按鈕",
-      "dont": "儲存草稿也用主要按鈕",
-      "check": "review"
+      "do": "一頁只有一個主要按鈕：頁面標題列已有主要按鈕時，卡片裡的送出改 outline",
+      "dont": "標題列有「編輯」（主要），卡片裡的「儲存」也用主要",
+      "check": "auto"
     }
   ],
   "html": "<footer class=\"ly-actions\">\n  <!-- Button（outline、size lg）：取消 -->\n  <!-- Button（主要、size lg、type=\"submit\"）：建立 -->\n</footer>"

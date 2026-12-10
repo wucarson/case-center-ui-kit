@@ -49,6 +49,11 @@ export function App() {
         <Button variant="outline">取消</Button> {/* @expect pattern:一大一小 */}
       </footer>
 
+      <header className="ly-head"><h1>案件</h1><Button>編輯</Button></header>
+      <form className="ly-panel">
+        <footer className="ly-actions"><Button variant="outline" size="lg">取消</Button><Button size="lg">儲存</Button></footer> {/* @expect pattern:已有主要按鈕 */}
+      </form>
+
       {/* ── 不該抓的 ── */}
       <div className="ly-filters"><TagSearch label="搜尋" value="" onChange={() => {}} /></div>
       <header className="ly-panel-head"><h2>工單</h2><div className="ly-tools"><Button variant="outline" size="sm">新增</Button></div></header>

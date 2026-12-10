@@ -57,7 +57,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 表格批次列（bulk-bar） | `.ly-row`＋`<button ccButton>`（Button） | 勾選表格列之後才出現：已選幾筆＋批次動作，放在表格正上方。 |
 | 卡片頁首（card-head） | `.ly-panel-head`＋`<span ccStatusBadge>`（StatusBadge）＋`<div ccMenu>`（Menu） | 一筆資料的卡片：名稱、狀態、次要動作收進操作選單。 |
 | 區塊標題＋動作（section-actions） | `.ly-panel-head`＋`<button ccButton>`（Button） | 卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。 |
-| 表單操作列（form-actions） | `<button ccButton>`（Button）＋`<button ccButton>`（Button） | 表單最後一列：取消（次要）在左、送出（主要）在右，靠右對齊。對話框也一樣。 |
+| 表單操作列（form-actions） | `<button ccButton>`（Button）＋`<button ccButton>`（Button） | 表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。 |
 
 ## 元件（36 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
@@ -93,7 +93,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 流程步驟（stepper） | `<div ccStepper>`（Stepper） | 案件、工單的處理階段。 | 步驟可以任意跳著填 → `<div ccTabs>`（Tabs） |
 | 開關（switch） | `<div ccSwitch>`（Switch） | 設定開或關，切換後馬上生效。 | 要按儲存才生效 → `<div ccCheckbox>`（Checkbox）；兩個以上選項，而且選項要看得到 → `<div ccSegmented>`（Segmented） |
 | 頁籤（tabs） | `<div ccTabs>`（Tabs） | 列表的篩選分類，例：全部、待處理、提及。 | 專案、案件詳情頁的主要分區 → `<div ccDetailTabs>`（DetailTabs） |
-| 搜尋與標籤建議（tag-search） | `<div ccTagSearch>`（TagSearch） | 公告、知識庫的標題與標籤搜尋。 | 結構化篩選（部門、狀態） → `<div ccCombo>`（Combo） |
+| 搜尋與標籤建議（tag-search） | `<div ccTagSearch>`（TagSearch） | 清單、公告、知識庫的關鍵字搜尋（案號、名稱、標題），打字時建議常用標籤。 | 結構化篩選（部門、狀態） → `<div ccCombo>`（Combo） |
 | 時間選擇（time-picker） | `<div ccTimePicker>`（TimePicker） | 選一個時間點，例：開始時間、提醒時間。 | 要選一段期間 → `<div ccPeriodPicker>`（PeriodPicker） |
 | 歷程（timeline） | `<div ccTimeline>`（Timeline） | 案件、工單的變更紀錄。 | 需要有人處理的待辦 → toast 提醒，或另外的通知中心 |
 | 提示（toast） | `<div ccToaster>`（Toaster）、`toast()` | 儲存、送出、移除之後告知結果；可附「復原」。 | 要使用者先確認才繼續 → `<div ccConfirmDialog>`（ConfirmDialog） |

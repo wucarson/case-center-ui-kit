@@ -19,7 +19,7 @@ description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的�
 ## 規則
 - **清單裡有的元件一律用套件**，不要自己刻，也不要用其他 UI 函式庫或 Tailwind 重做。
 - **不寫自訂排版與卡片 CSS**：排列用排列積木（`.ly-stack`、`.ly-row`、`.ly-grid`，間距用 `data-gap`），卡片用 `.ly-panel`＋`.ly-panel-head`。真的要寫樣式，先跟使用者說明原因。
-- 入口各引入一次 `@wucarson/amoebic-tokens/tokens.css` 和 `@wucarson/amoebic-styles`；**不要覆寫元件 class**。
+- 入口各引入一次 token 和元件樣式：JS 寫 `import '@wucarson/amoebic-tokens/tokens.css'`、`import '@wucarson/amoebic-styles/components.css'`；Angular 的 styles.css 寫 `@import '@wucarson/amoebic-tokens/tokens.css'`、`@import '@wucarson/amoebic-styles'`；**不要覆寫元件 class**。
 - 自訂樣式用 token（`--color-*`、`--radius-*`、`--space-*`、`--text-*`、`--shadow-*`），**不寫死色碼、間距、字級**（檢查會抓 margin、padding、gap、font-size 的 px）。
 - 要改外觀就改 token：
   - 全站：在 `:root` 改。

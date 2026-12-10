@@ -64,7 +64,7 @@
 邊打字邊列出相符的標籤或標題，可直接選建議。
 
 - 實作來源（Angular 參考）：app-tag-search・shared/components/tag-search.ts
-- 使用時機：公告、知識庫的標題與標籤搜尋
+- 使用時機：清單、公告、知識庫的關鍵字搜尋（案號、名稱、標題），打字時建議常用標籤
 - 不要用：結構化篩選（部門、狀態）：用下拉或篩選標籤
 - 狀態：Empty、Hover、Typing、Suggestions、No results
 - 無障礙：建議清單用方向鍵瀏覽；結果數量要告知讀屏

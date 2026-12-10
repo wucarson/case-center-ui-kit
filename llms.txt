@@ -43,7 +43,7 @@
 - [流程步驟（stepper）](https://wucarson.github.io/case-center-ui-kit/contracts/stepper.json)：案件、工單的處理階段。
 - [開關（switch）](https://wucarson.github.io/case-center-ui-kit/contracts/switch.json)：設定開或關，切換後馬上生效。
 - [頁籤（tabs）](https://wucarson.github.io/case-center-ui-kit/contracts/tabs.json)：列表的篩選分類，例：全部、待處理、提及。
-- [搜尋與標籤建議（tag-search）](https://wucarson.github.io/case-center-ui-kit/contracts/tag-search.json)：公告、知識庫的標題與標籤搜尋。
+- [搜尋與標籤建議（tag-search）](https://wucarson.github.io/case-center-ui-kit/contracts/tag-search.json)：清單、公告、知識庫的關鍵字搜尋（案號、名稱、標題），打字時建議常用標籤。
 - [時間選擇（time-picker）](https://wucarson.github.io/case-center-ui-kit/contracts/time-picker.json)：選一個時間點，例：開始時間、提醒時間。
 - [歷程（timeline）](https://wucarson.github.io/case-center-ui-kit/contracts/timeline.json)：案件、工單的變更紀錄。
 - [提示（toast）](https://wucarson.github.io/case-center-ui-kit/contracts/toast.json)：儲存、送出、移除之後告知結果；可附「復原」。
@@ -67,7 +67,7 @@
 - [表格批次列（bulk-bar）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/bulk-bar.json)：勾選表格列之後才出現：已選幾筆＋批次動作，放在表格正上方。
 - [卡片頁首（card-head）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/card-head.json)：一筆資料的卡片：名稱、狀態、次要動作收進操作選單。
 - [區塊標題＋動作（section-actions）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/section-actions.json)：卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。
-- [表單操作列（form-actions）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/form-actions.json)：表單最後一列：取消（次要）在左、送出（主要）在右，靠右對齊。對話框也一樣。
+- [表單操作列（form-actions）](https://wucarson.github.io/case-center-ui-kit/packages/styles/blocks/form-actions.json)：表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。
 
 ## 參考
 - [元件 HTML 結構與參數](https://wucarson.github.io/case-center-ui-kit/packages/styles/COMPONENTS.md)

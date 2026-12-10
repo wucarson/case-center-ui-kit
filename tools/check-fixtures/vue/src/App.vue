@@ -45,6 +45,11 @@ const cols = [{ key: 'status', label: '狀態' }];
       <Button variant="outline">取消</Button> <!-- @expect pattern:一大一小 -->
     </footer>
 
+    <header class="ly-head"><h1>案件</h1><Button>編輯</Button></header>
+    <form class="ly-panel">
+      <footer class="ly-actions"><Button variant="outline" size="lg">取消</Button><Button size="lg">儲存</Button></footer> <!-- @expect pattern:已有主要按鈕 -->
+    </form>
+
     <!-- ── 不該抓的 ── -->
     <div class="ly-filters"><TagSearch label="搜尋" /></div>
     <header class="ly-panel-head"><h2>工單</h2><div class="ly-tools"><Button variant="ghost" size="sm">新增</Button></div></header>

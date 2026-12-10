@@ -1627,7 +1627,7 @@ body.top-stuck .top-fade { opacity: 1; }
 .sp .is-focus { outline: 3px solid var(--focus); outline-offset: 2px; }
 .sp .is-load { gap: 8px; }
 .sp .is-load .spin { width: 14px; height: 14px; }
-.sp .btn.is-off { background: var(--soft); color: var(--label); box-shadow: none; }
+.sp .btn.is-off, .lym-z .btn.is-off { background: var(--soft); color: var(--label); box-shadow: none; }
 .sp .b2.is-off { background: var(--soft); color: var(--label); border-color: var(--line-subtle); box-shadow: none; }
 /* 表單欄位樣本 */
 .sp .ff-i { gap: 8px; }
@@ -1733,6 +1733,10 @@ body.top-stuck .top-fade { opacity: 1; }
 .dt-dev button[aria-pressed="true"] { background: var(--tile); box-shadow: var(--raise); color: var(--ink); }
 .dt-dev button:focus-visible, .dt-open:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .dt-bar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dt-ly-cases { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
+.dt-ly-cases .dt-dev { flex-wrap: wrap; }
+.dt-ly-cases .dt-dev button { width: auto; padding: 0 10px; font: 500 13px/1 inherit; white-space: nowrap; }
+.dt-ly-where { font-size: 12px; color: var(--weak); }
 .dt-dev-w { font: 500 12px/1 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--weak); font-variant-numeric: tabular-nums; }
 /* 工具列裡的播放／暫停：一直顯示、和新分頁鈕同尺寸 */
 .dt-bar .dt-play { position: static; opacity: 1; scale: 1; translate: 0 0; filter: none; pointer-events: auto; transition: none; }
@@ -10770,15 +10774,44 @@ ${j.skeleton || ''}
       };
       const TOP = `<div class="ly-top-start"><span class="b2 ico gh ly-top-menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div><div class="ly-top-end"><span class="ly-top-status"><span>連線正常</span></span>${SEARCH('搜尋（⌘K）', 320)}<span class="b2 ico gh ly-top-bell" data-count="3"><svg class="ic" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></span></div>`;
       PAGE.shell = `<div class="ly-shell">${R('ly-nav', sp('c-side'), 'aside')}${R('ly-top', TOP, 'header')}${R('ly-main', PAGE['list-page'].replace(/ data-r="[^"]*"/g, ''), 'main')}</div>`;
-      PAGE['error-page'] = `<div class="ly-page ly-error" data-layout="error-page">${R('ly-error-code', '404', 'p')}${R('ly-error-title', '找不到這個頁面', 'h1')}${R('ly-error-msg', '網址可能打錯，或頁面已經移除。', 'p')}${R('ly-error-actions', '<span class="b2 lg">返回上一頁</span><span class="btn">回首頁</span>')}</div>`;
+      // 錯誤頁的各種情況：牆上固定 404，詳細頁可切換（c 狀態碼／i 圖示、s 次要、l 連結、p 主要、off 停用、tr 追蹤編號、full 整頁置中）
+      const EI = { lock: '<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', wifiOff: '<path d="M3.5 3.5l17 17M8.5 15.5a5 5 0 0 1 5.6-.9M5.2 12.1a9.6 9.6 0 0 1 3.2-2.1M12 19.5v.01M16.6 11a9.6 9.6 0 0 1 2.2 1.1M2 8.8a14.6 14.6 0 0 1 3.7-2.3M10.7 5.1A14.5 14.5 0 0 1 22 8.8"/>', warn: '<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.5"/>' };
+      const ERR_CASES = [
+        ['400', '400 連結有誤', { c: '400', t: '這個連結無法開啟', m: '連結可能不完整或已經失效，請回到原頁重新點選。', s: '返回上一頁', p: '回首頁' }],
+        ['401', '401 登入逾時', { i: 'lock', t: '登入已逾時', m: '為了保護資料，閒置一段時間後需要重新登入；登入後會回到這一頁。', p: '重新登入', full: 1 }],
+        ['403', '403 沒有權限', { c: '403', t: '你沒有權限查看這個頁面', m: '需要權限的話，請聯絡管理員開通。', l: '聯絡管理員', p: '回首頁' }],
+        ['404', '404 找不到', { c: '404', t: '找不到這個頁面', m: '網址可能打錯，或頁面已經移除。', s: '返回上一頁', p: '回首頁' }],
+        ['429', '429 太頻繁', { c: '429', t: '操作太頻繁，請稍候', m: '為了系統穩定，短時間內的操作次數有上限，稍等一下就能繼續。', p: '重試（30 秒）', off: 1 }],
+        ['500', '500 系統錯誤', { c: '500', t: '系統發生錯誤', m: '請重新整理再試一次；一直發生的話，把追蹤編號告訴管理員。', s: '回首頁', p: '重新整理', tr: 1 }],
+        ['502', '502／504 沒回應', { c: '502', t: '伺服器暫時沒有回應', m: '可能是連線不穩或伺服器忙碌，請稍後再試；一直發生的話，把追蹤編號告訴管理員。', s: '回首頁', p: '重試', tr: 1 }],
+        ['503', '503 忙碌', { c: '503', t: '系統忙碌中', m: '目前使用的人比較多，請稍後再試。', p: '重試', full: 1 }],
+        ['maintenance', '維護中', { i: 'clock', t: '系統維護中', m: '預計 12 月 20 日（六）24:00 恢復，造成不便請見諒。', l: '查看系統狀態', full: 1 }],
+        ['offline', '離線', { i: 'wifiOff', t: '網路連線中斷', m: '請檢查網路；恢復連線後會自動重新載入。', p: '重試', full: 1 }],
+        ['browser', '不支援瀏覽器', { i: 'warn', t: '不支援這個瀏覽器', m: '請改用 Chrome、Edge、Safari 或 Firefox 的最新版本開啟。', p: '複製網址', full: 1 }],
+      ];
+      const errOf = (k) => (ERR_CASES.find((x) => x[0] === k) || ERR_CASES[3])[2];
+      const errPage = (k) => {
+        const e = errOf(k), acts = (e.s ? `<span class="b2 lg">${e.s}</span>` : '') + (e.l ? `<a>${e.l}</a>` : '') + (e.p ? `<span class="btn${e.off ? ' is-off' : ''}">${e.p}</span>` : '');
+        return `<div class="ly-page ly-error" data-layout="error-page">${e.c ? R('ly-error-code', e.c, 'p') : `<span class="ly-error-icon"><svg viewBox="0 0 24 24">${EI[e.i]}</svg></span>`}${R('ly-error-title', e.t, 'h1')}${R('ly-error-msg', e.m, 'p')}${acts ? R('ly-error-actions', acts) : ''}${e.tr ? R('ly-error-foot', '追蹤編號 <code>A7F3-21C9</code>・2026/12/09 14:32', 'p') : ''}</div>`;
+      };
+      PAGE['error-page'] = errPage('404');
+      // 詳細頁、預覽頁換情況：換掉縮圖內容，新頁面淡入上移（同清單頁表格／列表輪替）
+      window.__lyErr = {
+        cases: ERR_CASES.map(([k, n, e]) => [k, n, !!e.full]),
+        set(k, anim) {
+          const z = $('#l-error .lym-z'); if (!z) return;
+          z.innerHTML = errPage(k);
+          if (anim) z.firstElementChild.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: D(420), easing: SPRING });
+        },
+      };
       for (const box of $$('.cell .lym')) {
         const name = box.dataset.ly, z = document.createElement('div'); z.className = 'lym-z'; z.setAttribute('aria-hidden', 'true'); z.innerHTML = PAGE[name] || ''; box.append(z);
         const fit = () => box.style.setProperty('--lz', (box.clientWidth / 1120).toFixed(4));
         fit(); new ResizeObserver(fit).observe(box); requestAnimationFrame(() => settleIndicators(z));   // 側欄、期間切換的選中片照實際位置
-        const id = box.closest('.cell').id, sleep = own(id), regs = $$('[data-r]', z).filter((r) => !r.parentElement.closest('[data-r]') || name !== 'shell');
+        const id = box.closest('.cell').id, sleep = own(id), regsOf = () => $$('[data-r]', z).filter((r) => !r.parentElement.closest('[data-r]') || name !== 'shell');
         const a = $('.lym-a', z), b = $('.lym-b', z);
         loopOn(sleep, 900, async () => {
-          for (const r of regs) { r.classList.add('ly-on'); await sleep(1500); r.classList.remove('ly-on'); await sleep(260); }
+          for (const r of regsOf()) { r.classList.add('ly-on'); await sleep(1500); r.classList.remove('ly-on'); await sleep(260); }
           if (a && b) {   // 清單頁：表格和列表項目兩種寫法輪流
             const [o, n] = a.hidden ? [b, a] : [a, b];
             o.hidden = true; n.hidden = false; n.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: D(420), easing: SPRING });
@@ -10863,6 +10896,7 @@ ${aiComponents(id)}`;
       if (!slot) return;
       const cell = $('#' + dtId);
       if (cell) { cell.style.width = cell.style.height = cell.style.minHeight = ''; slot.replaceWith(cell); cellHeading(cell, true); }
+      if (dtId === 'l-error' && lyErrCase !== '404') { lyErrCase = '404'; window.__lyErr?.set('404', false); }
       slot = null;
     }
     /* 預覽尺寸：桌機＝牆上的卡片直接搬進來（可暫停、操作）；平板、手機＝內嵌單一元件預覽頁，寬度 768／375，
@@ -10874,7 +10908,26 @@ ${aiComponents(id)}`;
     document.addEventListener('click', (e) => { const b = e.target.closest('.dt-pc button'); if (!b || !window.__wallPrimary) return; window.__wallPrimary.set(b.dataset.c); dtPcPaint(); });
     addEventListener('wall-primary', dtPcPaint);
     const DEVS = [[0, '桌機', '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/></svg>'], [768, '平板（768）', '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg>'], [375, '手機（375）', '<svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="18" rx="2"/><path d="M11 18h2"/></svg>']];
-    const pvUrl = (id) => { const u = new URL(location.href); u.hash = ''; u.search = '?preview=' + SLUG[id]; return u.href; };
+    let lyErrCase = '404';   // 錯誤頁詳細頁目前選的情況
+    const pvUrl = (id) => { const u = new URL(location.href); u.hash = ''; u.search = '?preview=' + SLUG[id] + (id === 'l-error' && lyErrCase !== '404' ? '&case=' + lyErrCase : ''); return u.href; };
+    // 錯誤頁詳細頁：展示台下方切換錯誤情況（網址記住：#error-page?case=429）
+    const lyErrWhere = () => { const c = window.__lyErr?.cases.find(([k]) => k === lyErrCase), w = dt && $('.dt-ly-where', dt); if (c && w) w.textContent = c[2] ? '整頁置中（不含外框）' : '放在外框的內容區'; };
+    function lyErrBar() {
+      const L = window.__lyErr; if (!L) return;
+      const q = new URLSearchParams(decodeURIComponent(location.hash).split('?')[1] || '').get('case');
+      lyErrCase = L.cases.some(([k]) => k === q) ? q : '404';
+      const bar = document.createElement('div'); bar.className = 'dt-ly-cases';
+      bar.innerHTML = `<div class="dt-dev" role="group" aria-label="錯誤情況">${L.cases.map(([k, n]) => `<button type="button" data-errcase="${k}" aria-pressed="${k === lyErrCase}">${esc(n)}</button>`).join('')}</div><span class="dt-ly-where" aria-live="polite"></span>`;
+      $('.dt-stage', dt).after(bar); L.set(lyErrCase, false); lyErrWhere();
+    }
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-errcase]'); if (!b || !window.__lyErr || b.dataset.errcase === lyErrCase) return;
+      lyErrCase = b.dataset.errcase;
+      $$('[data-errcase]', dt).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      window.__lyErr.set(lyErrCase, true); lyErrWhere();
+      history.replaceState(null, '', location.hash.split('?')[0] + (lyErrCase === '404' ? '' : '?case=' + lyErrCase));
+      const f = $('.dt-frame', dt); if (f) f.src = pvUrl(dtId);   // 手機／平板預覽也換
+    });
     let devW = 0;
     const syncFrame = (f) => { try { f.contentWindow?.postMessage({ type: 'wall-sync', ...window.__wallState?.() }, '*'); } catch (e) {} };
     const paintDevW = () => { const st = dt && $('.dt-stage', dt), lb = st && $('.dt-dev-w', st); if (lb) lb.textContent = (devW || Math.round(st.clientWidth)) + 'px'; };
@@ -10942,7 +10995,8 @@ ${aiComponents(id)}`;
         cell.style.width = w + 'px'; cell.style.height = 'auto'; cell.style.minHeight = h + 'px';   // 高度不限：至少牆上的高度，內容多就長高
         $('.dt-stage', dt).append(cell); cellHeading(cell, false);   // 詳細頁已有 H1，示範卡片的標題不再當標題
       }
-      dtId = id; wall.classList.add('ready'); setTab(tab); paintPlay(); setDev(devW);
+      dtId = id; if (id === 'l-error') lyErrBar();
+      wall.classList.add('ready'); setTab(tab); paintPlay(); setDev(devW);
       shell.classList.add('on-detail'); dt.hidden = false; dtEnter();
       document.title = `${TITLE[id]}・${BASE_TITLE}`;
       scroller().scrollTop = 0;
@@ -11034,6 +11088,7 @@ ${aiComponents(id)}`;
       const id = BY_SLUG[new URLSearchParams(location.search).get('preview')], cell = id && $('#' + id);
       if (cell) {
         cell.hidden = false; cell.classList.add('pv-on'); document.title = TITLE[id] + '・預覽';
+        if (id === 'l-error') window.__lyErr?.set(new URLSearchParams(location.search).get('case') || '404', false);
         const fit = () => {   // 尺寸照牆上這個寬度時的實際大小：暫時拿掉預覽模式量一次（同一個工作內，不會畫出來）
           const de = document.documentElement; cell.style.width = cell.style.height = cell.style.minHeight = ''; de.classList.remove('pv-mode');
           const r = cell.getBoundingClientRect(); de.classList.add('pv-mode');

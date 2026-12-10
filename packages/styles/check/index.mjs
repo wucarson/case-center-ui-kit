@@ -19,7 +19,7 @@ import layoutCss from './rules/layout-css.mjs';
 
 export const RULES = [handMade, hardCoded, classOverride, layoutCss, markup, a11yName, pattern, importsRule, appearance, custom];
 const FILE_RULES = RULES.filter((r) => r.check);
-const ENGINE = 5;   // 解析或規則改了就加一，讓快取失效
+const ENGINE = 6;   // 解析或規則改了就加一，讓快取失效
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'out', 'coverage', '.git', '.angular', '.next', '.nuxt', '.output', '.svelte-kit', '.turbo', '.cache', '.vite', 'vendor']);
 const EXT = /\.(tsx|jsx|ts|mts|js|mjs|vue|html|css|scss|less)$/;
@@ -216,6 +216,8 @@ export function analyze(rel, text, fw, ix = loadTheme(process.cwd()).ix) {
     r.check(m, ix, (f) => raw.push({ rule: r.name, level: r.level, line: m.line(f.at), msg: f.msg, fix: f.fix }));
   }
   const facts = { ...importsRule.facts(m), lits: hardCoded.facts(m), look: appearance.facts(m) };
+  // npx amoebic info：用了哪些套件元件、版型與積木 class、宣告的版型
+  facts.kit = { comps: m.els.map((el) => el.comp).filter(Boolean), ly: m.els.flatMap((el) => (el.cls || []).filter((c) => /^ly-/.test(c))), layouts: m.els.map((el) => el.a?.['data-layout']?.v).filter(Boolean) };
   // 用到哪些元件草稿（根部件的 class）：npx amoebic missing 算「用在幾處」
   if (ix.$roots) facts.drafts = m.els.flatMap((el) => { const c = [...(el.cls || []), ...(el.maybe || [])].find((k) => ix.$roots.has(k)); return c ? [ix.$roots.get(c)] : []; });
   const ign = P.ignores(text, m.line);
@@ -349,7 +351,15 @@ export function check({ target = '.', changed = false, fix = false, unused = fal
     ...(d.spec || {}), name: d.spec?.name || path.basename(d.file, '.json'), file: rel(d.file), errors: d.errors.length,
     uses: p.files.reduce((n, f) => n + (f.facts.drafts || []).filter((x) => x === d.spec?.name).length, 0),
   })));
-  return { findings: shown, files: results.length, ms: performance.now() - t0, fixed, drafts };
+  const usage = { comps: {}, ly: {}, layouts: [] };
+  for (const e of results) {
+    const k = e.facts?.kit; if (!k) continue;
+    for (const c of k.comps) usage.comps[c] = (usage.comps[c] || 0) + 1;
+    for (const c of k.ly) usage.ly[c] = (usage.ly[c] || 0) + 1;
+    for (const l of k.layouts) usage.layouts.push({ layout: l, file: e.rel });
+  }
+  usage.styles = results.some((e) => e.facts?.styles?.length); usage.tokens = results.some((e) => e.facts?.tokens?.length);
+  return { findings: shown, files: results.length, ms: performance.now() - t0, fixed, drafts, usage };
 }
 
 /** 文字輸出：同一檔案、同一規則、同一訊息合併成一行 */

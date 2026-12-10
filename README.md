@@ -120,6 +120,7 @@ import { Button, DataTable } from '@wucarson/amoebic-angular';
 </div>
 ```
 
+- 專案狀態：`npx amoebic info`（框架、套件版本、引入、skill 是否和套件一致、已用元件與版型；`--json` 給工具用）
 - 新頁面：`npx amoebic explain 清單頁`（十行內：區域、必守規則、改法、窄螢幕）
 - 既有頁面：`npx amoebic layout [路徑]` 判斷每頁是哪種版型、列出不符的規則；`--review` 列人工驗收項目，`--json` 給工具用。只報告、不擋建置。
 - 範例：三個示範專案的 `src/pages/`，開 `?page=list-page`（或 `detail-page`、`form-page`、`dashboard`）

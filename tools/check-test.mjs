@@ -110,6 +110,13 @@ for (const n of names) {
 for (const q of ['Switch', 'ccCombo', 'MenuPanel', '開關', '.ly-grid', 'ly-panel-head']) if (execFileSync(process.execPath, [bin, 'explain', q], { encoding: 'utf8' }).startsWith('找不到')) miss.push(q);
 ok(!miss.length && longest <= 10, `explain：${names.length} 個名稱都找得到，最長 ${longest} 行${miss.length ? `（找不到：${miss.join('、')}）` : ''}`);
 
+// 4d. info：三個框架都判對、列得出用了哪些元件
+const infos = ['react', 'vue', 'angular'].map((fw) => {
+  const j = JSON.parse(execFileSync(process.execPath, [bin, 'info', 'src', '--json'], { encoding: 'utf8', cwd: path.join(root, 'tools/check-fixtures', fw) }));
+  return { fw, ok: j.framework === fw && j.components.Button > 0 && j.imports.styles && j.errors > 0, n: Object.keys(j.components).length };
+});
+ok(infos.every((x) => x.ok), `info：${infos.map((x) => `${x.fw} ${x.ok ? `✓（${x.n} 種元件）` : '✗'}`).join('、')}`);
+
 // 5. 外觀跟著專案：在暫存資料夾組出「已安裝」的套件（不把 node_modules 放進 git）
 const css = fs.readFileSync(path.join(root, 'packages/styles/components.css'), 'utf8');
 const tok = fs.readFileSync(path.join(root, 'packages/tokens/tokens.css'), 'utf8');

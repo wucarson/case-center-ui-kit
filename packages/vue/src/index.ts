@@ -12,6 +12,7 @@ export { default as EmptyState } from './EmptyState.vue';
 export { default as FormField } from './FormField.vue';
 export { default as Icon } from './Icon.vue';
 export { default as InfoPopover } from './InfoPopover.vue';
+export { default as ListItem } from './ListItem.vue';
 export { default as Menu } from './Menu.vue';
 export { default as MenuPanel } from './MenuPanel.vue';
 export { default as MultiSelect } from './MultiSelect.vue';

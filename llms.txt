@@ -1,6 +1,6 @@
 # Amoebic UI
 
-> 個人用的介面元件庫：35 個元件，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
+> 個人用的介面元件庫：36 個元件、5 種版型，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
 
 用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；顏色、尺寸用 token；要改外觀就改 `--state-*`、`--control-*`、`--color-*`；完成前跑 `npx amoebic check --changed`。
 
@@ -27,6 +27,7 @@
 - [表單欄位（form-field）](https://wucarson.github.io/case-center-ui-kit/contracts/form-field.json)：表單裡的文字輸入；下拉、多選放進來時也用同一個外框。單選、勾選清單、日期要標籤與錯誤訊息時，用群組（group）。
 - [按住確認（hold-to-confirm）](https://wucarson.github.io/case-center-ui-kit/contracts/hold-to-confirm.json)：結案、送出審核這類不可逆、但不需要輸入資訊的動作。
 - [資訊提示（info-popover）](https://wucarson.github.io/case-center-ui-kit/contracts/info-popover.json)：指標的算法、欄位的意思等補充說明。
+- [列表項目（list-item）](https://wucarson.github.io/case-center-ui-kit/contracts/list-item.json)：通知、公告、活動紀錄這類一列一則訊息的資料。
 - [操作選單（menu）](https://wucarson.github.io/case-center-ui-kit/contracts/menu.json)：一列或一張卡片上的次要動作，常用動作仍放在外面。
 - [多選下拉（multi-select）](https://wucarson.github.io/case-center-ui-kit/contracts/multi-select.json)：篩選條件（部門、客戶），可複選。
 - [分頁（pagination）](https://wucarson.github.io/case-center-ui-kit/contracts/pagination.json)：列表、表格超過一頁時。
@@ -47,6 +48,13 @@
 - [歷程（timeline）](https://wucarson.github.io/case-center-ui-kit/contracts/timeline.json)：案件、工單的變更紀錄。
 - [提示（toast）](https://wucarson.github.io/case-center-ui-kit/contracts/toast.json)：儲存、送出、移除之後告知結果；可附「復原」。
 - [檔案上傳（upload）](https://wucarson.github.io/case-center-ui-kit/contracts/upload.json)：案件、工單附件。
+
+## 版型
+- [儀表板（dashboard）](https://wucarson.github.io/case-center-ui-kit/layouts/dashboard.json)：一眼看整體數字、趨勢與需要處理的項目（例：報表、戰情室）。
+- [詳情頁（detail-page）](https://wucarson.github.io/case-center-ui-kit/layouts/detail-page.json)：看一筆資料的完整內容並處理它（例：案件詳情）。
+- [表單頁（form-page）](https://wucarson.github.io/case-center-ui-kit/layouts/form-page.json)：新增或修改一筆資料（例：新增案件）。欄位 6 個以下可改用表單彈窗，規則相同。
+- [清單頁（list-page）](https://wucarson.github.io/case-center-ui-kit/layouts/list-page.json)：查找、篩選、批次處理同一類資料（例：案件清單、工單清單）。
+- [外框（shell）](https://wucarson.github.io/case-center-ui-kit/layouts/shell.json)：所有頁面共用：左側導覽、頂部列、內容區。每頁只換內容區。
 
 ## 參考
 - [元件 HTML 結構與參數](https://wucarson.github.io/case-center-ui-kit/packages/styles/COMPONENTS.md)

@@ -18,6 +18,11 @@ export interface Case {
   interact?: Interact;
 }
 
+// 列表項目的示意資料（和展示牆樣本相同）
+const LI_HREF = '#list-item';
+const LI_NEW = { heading: '王小明 指派工單 D-1024 給你', text: '機房設備巡檢・明天 10:00 前完成', time: '剛剛', icon: 'edit', tone: 'info', href: LI_HREF, unread: true };
+const LI_DONE = { heading: '案件 C-2087 已結案', text: '陳大文 完成驗收', time: '10:24', icon: 'check', tone: 'ok', href: LI_HREF };
+
 // 側邊選單的示意資料（和展示牆樣本相同）
 const SIDE_WORK = { label: '工作', items: [{ key: 'home', label: '首頁', icon: 'home' }, { key: 'cases', label: '案件', icon: 'cases', count: 43 }, { key: 'dispatch', label: '工單', icon: 'dispatch', count: 12 }, { key: 'projects', label: '專案', icon: 'folder' }] };
 const SIDE_WORK2 = { ...SIDE_WORK, items: SIDE_WORK.items.slice(0, 2) };
@@ -273,6 +278,18 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v2', props: { tone: 'danger', heading: '載入失敗', text: '網路不穩，請稍後再試', action: '重試' } },
     { id: 's0', props: { tone: 'info', heading: '還沒有工單', text: '建立第一張工單開始派工', action: '新增工單' } },
     { id: 's1', props: { tone: 'info', heading: '還沒有工單', text: '建立第一張工單開始派工', action: '新增工單' }, interact: { type: 'hover', selector: 'button' } },
+  ],
+  // 列表項目：items 是同一個 <ul class="lst"> 裡的每一列
+  'list-item': [
+    { id: 'v0', props: { items: [LI_NEW, LI_DONE, { heading: '工單 D-0998 明天到期', text: '李小美 負責', time: '昨天', icon: 'due', tone: 'warn', href: LI_HREF }] } },
+    { id: 'v1', props: { items: [{ heading: '12 月系統維護公告', text: '12-20（六）22:00–24:00 暫停服務，期間無法登入與送出表單，請提早完成作業。', time: '12-05', href: LI_HREF }, { heading: '年終盤點作業說明', text: '各部門請在 12-27 前完成盤點表。', time: '12-01', href: LI_HREF }] } },
+    { id: 'v2', props: { items: [{ heading: '陳大文 邀請你加入專案「北區機房」', time: '剛剛', icon: 'edit', tone: 'info', action: '接受' }, { heading: '李小美 請你審核工時', time: '09:12', icon: 'due', tone: 'warn', action: '審核' }] } },
+    { id: 's0', props: { items: [LI_DONE] } },
+    { id: 's1', props: { items: [LI_DONE] }, interact: { type: 'hover', selector: '.lit' } },
+    { id: 's2', props: { items: [LI_DONE] }, interact: { type: 'focus', selector: '.lit' } },
+    { id: 's3', props: { items: [LI_NEW] } },
+    { id: 's4', props: { items: [{ ...LI_DONE, selected: true }] } },
+    { id: 's5', props: { items: [{ ...LI_DONE, disabled: true }] } },
   ],
   timeline: [
     { id: 'v0', props: { style: 'width:100%', items: [{ type: 'edit', text: '李小美 變更狀態為「進行中」', time: '剛剛' }, { type: 'done', text: '陳大文 完成工單 D-2207', time: '2 分鐘前' }, { type: 'due', text: '林小華 將到期日改為 11-20', time: '10 分鐘前' }] } },

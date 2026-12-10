@@ -18,6 +18,24 @@ fs.mkdirSync(out, { recursive: true });
 for (const f of contracts) fs.copyFileSync(at('contracts', f), path.join(out, f));
 const specs = contracts.filter((f) => f !== 'contract.schema.json').map((f) => JSON.parse(read('contracts', f)));
 
+// 版型規格：layouts/*.json → packages/styles/layouts/（npx amoebic layout／explain 讀這份），並嵌進元件牆的「版型」區
+const lyFiles = fs.readdirSync(at('layouts')).filter((f) => f.endsWith('.json')).sort();
+const lyOut = at('packages', 'styles', 'layouts');
+fs.rmSync(lyOut, { recursive: true, force: true });
+fs.mkdirSync(lyOut, { recursive: true });
+for (const f of lyFiles) fs.copyFileSync(at('layouts', f), path.join(lyOut, f));
+{
+  const data = Object.fromEntries(lyFiles.map((f) => { const j = JSON.parse(read('layouts', f)); return [j.name, j]; }));
+  const wall = read('index.html');
+  const open = '<script type="application/json" id="ly-data">', close = '</script>';
+  const a = wall.indexOf(open), b = a < 0 ? -1 : wall.indexOf(close, a);
+  if (a < 0 || b < 0) throw new Error('index.html 找不到 <script id="ly-data">');
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  const next = wall.slice(0, a + open.length) + json + wall.slice(b);
+  if (next !== wall) fs.writeFileSync(at('index.html'), next);
+  console.log(`已產生 packages/styles/layouts（${lyFiles.length} 份），並同步到元件牆`);
+}
+
 // 2. 各框架實際匯出的元件名稱
 const exportsOf = (file) => new Set([...read(file).matchAll(/export\s*\{([^}]*)\}/g)].flatMap(([, s]) => s.split(',').map((x) => x.trim()).filter((x) => x && !x.startsWith('type ')).map((x) => x.split(/\s+as\s+/).pop())));
 const NG = {};   // Angular 類別名 → 標記
@@ -140,7 +158,8 @@ for (const [fw, f] of Object.entries(FW)) {
 6. **常見組合**：單選、勾選清單、日期要標籤或錯誤訊息時，包在表單欄位的群組用法（group）裡，不要自己拼標籤；表格儲存格要放徽章等元件時用自訂儲存格（見範例），不要自己做表格。
 7. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 \`label\`／\`aria-label\` 一定要給。
 8. ${BIND[fw]}
-9. **完成前跑 \`npx amoebic check --changed\`**：照訊息 \`→\` 後面的修法改到 \`✓ 沒有問題\`；寫死的值等於 token 時 \`--fix\` 自動換；看不懂規則用 \`npx amoebic explain <規則>\`。刻意的例外寫 \`// amoebic-ignore <規則>: 原因\`。
+9. **版面照版型**：新頁面先看 \`npx amoebic explain 清單頁\`（或詳情頁、表單頁、儀表板、外框），外框與區域用 \`.ly-*\` class（\`ly-page\`＋\`data-layout\`、\`ly-head\`、\`ly-filters\`、\`ly-body\`…），間距用 \`--layout-gap\`、\`--layout-gutter\`；改既有頁面前先跑 \`npx amoebic layout <頁面>\`，照報告與 \`migrate\` 步驟改。
+10. **完成前跑 \`npx amoebic check --changed\`**：照訊息 \`→\` 後面的修法改到 \`✓ 沒有問題\`；寫死的值等於 token 時 \`--fix\` 自動換；看不懂規則用 \`npx amoebic explain <規則>\`。刻意的例外寫 \`// amoebic-ignore <規則>: 原因\`。
 
 ## 範例
 ${EXAMPLE[fw]}
@@ -156,6 +175,7 @@ ${rows}
 | 元件重點（用法、改用時機、讀屏名稱、表單值、鍵盤） | \`npx amoebic explain <元件>\`（十行內，先用這個） |
 | 狀態、可調 token | \`node_modules/@wucarson/amoebic-styles/contracts/<元件>.json\` |
 | HTML 結構、參數 | \`node_modules/@wucarson/amoebic-styles/COMPONENTS.md\`：搜尋 \`## <元件中文名>\` 只讀那一段（整份約 15 萬字） |
+| 版型（區域、規則、窄螢幕、骨架） | \`npx amoebic explain <版型>\`；完整規格 \`node_modules/@wucarson/amoebic-styles/layouts/<版型>.json\` |
 | 全部 token | \`node_modules/@wucarson/amoebic-tokens/tokens.css\` |
 | 參數型別 | 套件的 \`.d.ts\` |
 `;
@@ -215,7 +235,7 @@ console.log(`已產生 packages/styles/contracts（${specs.length} 份）、pack
 const SITE = 'https://wucarson.github.io/case-center-ui-kit';
 const llms = `# Amoebic UI
 
-> 個人用的介面元件庫：35 個元件，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 \`@wucarson/amoebic-*\` 發佈在 GitHub Packages。
+> 個人用的介面元件庫：${specs.length} 個元件、5 種版型，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 \`@wucarson/amoebic-*\` 發佈在 GitHub Packages。
 
 用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；顏色、尺寸用 token；要改外觀就改 \`--state-*\`、\`--control-*\`、\`--color-*\`；完成前跑 \`npx amoebic check --changed\`。
 
@@ -228,6 +248,9 @@ const llms = `# Amoebic UI
 
 ## 元件規格
 ${specs.map((s) => `- [${s.title}（${s.name}）](${SITE}/contracts/${s.name}.json)：${s.use || s.description || ''}`).join('\n')}
+
+## 版型
+${lyFiles.map((f) => { const j = JSON.parse(read('layouts', f)); return `- [${j.title}（${j.name}）](${SITE}/layouts/${j.name}.json)：${j.use}`; }).join('\n')}
 
 ## 參考
 - [元件 HTML 結構與參數](${SITE}/packages/styles/COMPONENTS.md)

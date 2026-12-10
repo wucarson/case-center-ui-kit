@@ -3,9 +3,11 @@
 //   npx amoebic check [路徑] [--changed] [--fix] [--json] [--report-unused-ignores]
 //   npx amoebic explain <規則或元件>
 //   npx amoebic missing [路徑]｜npx amoebic missing --issue <名稱> [路徑]
+//   npx amoebic layout [路徑] [--review] [--json]：診斷頁面版面（只出報告，結束代碼 0）
 // 結束代碼：0 沒有錯誤、1 無法執行、2 有錯誤
 import { RULES, check, format, loadIndex } from '../check/index.mjs';
 import { kitSpec } from '../check/rules/custom.mjs';
+import { formatLayout, layout, layoutOf, loadLayouts } from '../check/layout.mjs';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const flags = new Set(rest.filter((a) => a.startsWith('--')));
@@ -19,16 +21,21 @@ const HELP = `用法：
     --report-unused-ignores      列出沒擋到問題的例外註解
   npx amoebic missing [路徑]     列出元件草稿（amoebic-custom/*.json：套件沒有的元件）
     --issue <名稱>               產生 GitHub issue 內文（使用者同意後才用）
-  npx amoebic explain <名稱>     規則（${RULES.map((r) => r.name).join('、')}）或元件（Switch、ccSwitch、switch、開關）的重點說明`;
+  npx amoebic layout [路徑]      診斷頁面版面：判斷版型、列出不符的規則與改法（只出報告）
+    --review                     加列人工驗收項目
+    --json                       JSON 輸出
+  npx amoebic explain <名稱>     版型（清單頁、list-page）、規則（${RULES.map((r) => r.name).join('、')}）或元件（Switch、ccSwitch、switch、開關）的重點說明`;
 
 function explain(q) {
   if (!q) return HELP;
   const rule = RULES.find((r) => r.name === q);
   if (rule) return [`${rule.name}（${rule.level === 'error' ? '錯誤' : '警告'}）`, ...rule.explain, `例外：// amoebic-ignore ${rule.name}: 原因`].join('\n');
+  const ly = layoutOf(q);
+  if (ly) return explainLayout(ly);
   const ix = loadIndex();
   const k = q.replace(/^</, '').replace(/>$/, '').replace(/^\[|\]$/g, '');
   const spec = kitSpec(ix, k);
-  if (!spec) return `找不到「${q}」。規則：${RULES.map((r) => r.name).join('、')}；元件：${Object.keys(ix.specs).join('、')}`;
+  if (!spec) return `找不到「${q}」。版型：${Object.values(loadLayouts()).map((s) => s.title).join('、')}；規則：${RULES.map((r) => r.name).join('、')}；元件：${Object.keys(ix.specs).join('、')}`;
   const s = ix.specs[spec], n = ix.names[spec];
   const out = [`${s.title}（${spec}）：${s.use}`];
   out.push(`React：${n.react.map((x) => `<${x}>`).join('、')}｜Vue：${n.vue.map((x) => `<${x}>`).join('、')}｜Angular：${n.angular.join('、')}`);
@@ -43,6 +50,19 @@ function explain(q) {
   if (s.form) out.push(`表單值：${s.form.value}（${s.form.prop}）`);
   if (s.keyboard?.length) out.push('鍵盤：' + s.keyboard.map((x) => `${x.keys} ${x.action}`).join('；'));
   out.push(`規格：node_modules/@wucarson/amoebic-styles/contracts/${spec}.json`);
+  return out.join('\n');
+}
+
+// 版型：10 行內說完區域、高嚴重度規則、改法、規格檔
+function explainLayout(s) {
+  const out = [`${s.title}（${s.name}）：${s.use}`];
+  if (s.instead?.length) out.push('不適合時：' + s.instead.map((x) => `${x.when} → ${loadLayouts()[x.use]?.title || x.use}`).join('；'));
+  out.push('區域：' + s.regions.map((r) => `${r.name}（.${r.class}${r.required ? '' : '，選用'}）${r.purpose.split('；')[0]}`).join('｜'));
+  const high = s.rules.filter((r) => r.severity === '高');
+  if (high.length) out.push('必守：' + high.map((r) => r.do).join('；'));
+  if (s.migrate?.length) out.push('從既有頁面改：' + s.migrate.map((m, i) => `${i + 1}. ${m}`).join(' '));
+  if (s.responsive?.length) out.push('窄螢幕：' + s.responsive.join('；'));
+  out.push(`規格：node_modules/@wucarson/amoebic-styles/layouts/${s.file}｜診斷：npx amoebic layout <頁面>`);
   return out.join('\n');
 }
 
@@ -95,6 +115,10 @@ try {
     if (flags.has('--json')) console.log(JSON.stringify({ files: res.files, ms: Math.round(res.ms), fixed: res.fixed, findings: res.findings.map((f) => ({ file: f.file.rel, line: f.line, rule: f.rule, level: f.level, message: f.msg, fixable: !!f.fix })) }));
     else console.log(format(res));
     process.exitCode = res.findings.some((f) => f.level === 'error') ? 2 : 0;
+  } else if (cmd === 'layout') {
+    const res = layout({ target: args[0] || '.' });
+    if (flags.has('--json')) console.log(JSON.stringify({ ms: Math.round(res.ms), pages: res.pages.map(({ debug, ...p }) => p) }));
+    else console.log(formatLayout(res, { review: flags.has('--review') }));
   } else if (cmd === 'explain') {
     console.log(explain(args[0]));
   } else {

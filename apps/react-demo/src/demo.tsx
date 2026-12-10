@@ -3,9 +3,17 @@ import type { ComponentType } from 'react';
 import { CASES, type Case } from '../../shared/cases';
 import '@wucarson/amoebic-styles/components.css';
 import '../../shared/case.css';
-import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-react';
+import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-react';
 import { styleOf } from './style';
 import { FormsDemo } from './forms';
+import ListPage from './pages/list-page';
+import DetailPage from './pages/detail-page';
+import FormPage from './pages/form-page';
+import Dashboard from './pages/dashboard';
+
+// 版型範例頁（?page=list-page｜detail-page｜form-page｜dashboard）
+const PAGE_VIEWS: Record<string, () => JSX.Element> = { 'list-page': ListPage, 'detail-page': DetailPage, 'form-page': FormPage, dashboard: Dashboard };
+const PageView = PAGE_VIEWS[new URLSearchParams(location.search).get('page') || ''];
 
 /** 展示頁：把 shared/cases.ts 的每個案例用元件畫出來，給 tools/compare.mjs 截圖比對 */
 const RENDER: Record<string, ComponentType<any>> = {
@@ -34,6 +42,7 @@ const RENDER: Record<string, ComponentType<any>> = {
   callout: Callout,
   'empty-state': EmptyState,
   timeline: Timeline,
+  'list-item': ({ items }: any) => <ul className="lst" style={{ width: '100%' }}>{items.map((p: any, i: number) => <ListItem key={i} {...p} />)}</ul>,
   'avatar-group': AvatarGroup,
   skeleton: Skeleton,
   'star-toggle': StarToggle,
@@ -60,7 +69,7 @@ function CaseView({ name, c }: { name: string; c: Case }) {
 
 const only = new URLSearchParams(location.search).get('c');
 // ?forms：表單整合測試頁；其餘是比對工具截圖用的展示頁
-createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('forms') ? <FormsDemo /> :
+createRoot(document.getElementById('root')!).render(PageView ? <main className="ly-main"><PageView /></main> : new URLSearchParams(location.search).has('forms') ? <FormsDemo /> :
   <main className="cases">
     {Object.entries(CASES).filter(([n]) => (!only || n === only) && RENDER[n]).flatMap(([n, list]) => list.map((c) => <CaseView key={n + c.id} name={n} c={c} />))}
   </main>,

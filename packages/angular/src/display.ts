@@ -1,9 +1,11 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import {
   CALLOUT_ICON, EMPTY_ICON, TIMELINE_CLS, TIMELINE_ICON, avatarBg, badgeClass, badgeDot, calloutClass, calloutRole, emptyClass, emptyRole,
-  avatarNames, avatarRest, avatarShown, avatarStackClass, avatarTotal, skeletonClass, stepNote, stepState,
-  type AvatarPerson, type BadgeAppearance, type BadgeTone, type CalloutTone, type EmptyTone, type TimelineType,
+  avatarNames, avatarRest, avatarShown, avatarStackClass, avatarTotal, listItemClass, listItemLink, listMarkClass, skeletonClass, stepNote, stepState,
+  type AvatarPerson, type BadgeAppearance, type BadgeTone, type CalloutTone, type EmptyTone, type ListTone, type TimelineType,
 } from '@wucarson/amoebic-core/display';
+import type { IconName } from '@wucarson/amoebic-core/icons';
+import { NgTemplateOutlet } from '@angular/common';
 import { Button } from './button';
 import { Icon } from './icon';
 
@@ -132,6 +134,41 @@ export class Timeline {
   readonly items = input.required<TimelineItem[]>();
   protected readonly cls = TIMELINE_CLS;
   protected readonly icon = TIMELINE_ICON;
+}
+
+/**
+ * 列表項目：一列一筆（通知、公告、活動），放在 <ul class="lst"> 裡。自訂前置內容（例：頭像）加 lead 屬性投影進來。
+ *   <ul class="lst"><li ccListItem heading="王小明 指派工單給你" time="剛剛" icon="dispatch" tone="info" href="/orders/1024" [unread]="true"></li></ul>
+ */
+@Component({
+  selector: 'li[ccListItem]',
+  imports: [Button, Icon, NgTemplateOutlet],
+  template: `<ng-template #body><ng-content select="[lead]" />@if (icon(); as i) {<span [class]="markCls()" aria-hidden="true"><svg [ccIcon]="i"></svg></span>}<span class="lit-b"><b [attr.title]="heading()">{{ heading() }}</b>@if (text(); as t) {<small>{{ t }}</small>}</span>@if (time(); as t) {<span class="lit-t">{{ t }}</span>}@if (unread()) {<i class="lit-d" role="img" aria-label="未讀"></i>}@if (action(); as a) {<button ccButton variant="outline" [disabled]="disabled()" (click)="act.emit()">{{ a }}</button>}</ng-template>@if (link()) {<a [class]="cls()" [attr.href]="disabled() ? null : href()" [attr.aria-current]="selected() ? 'true' : null" [attr.aria-disabled]="disabled() || null"><ng-container [ngTemplateOutlet]="body" /></a>} @else {<div [class]="cls()" [attr.aria-current]="selected() ? 'true' : null" [attr.aria-disabled]="disabled() || null"><ng-container [ngTemplateOutlet]="body" /></div>}`,
+})
+export class ListItem {
+  /** 標題：單行，太長截斷（全文放 title） */
+  readonly heading = input.required<string>();
+  /** 說明：最多 2 行 */
+  readonly text = input<string>();
+  /** 時間，例：「剛剛」「10:24」「昨天」 */
+  readonly time = input<string>();
+  /** 前置圖示 */
+  readonly icon = input<IconName>();
+  /** 前置圖示底色 */
+  readonly tone = input<ListTone>('neutral');
+  /** 整列可點時的連結；有 action 時整列不可點 */
+  readonly href = input<string>();
+  /** 一個次要操作（按鈕文字），例：「接受」 */
+  readonly action = input<string>();
+  readonly unread = input(false);
+  /** 目前開啟的那一筆 */
+  readonly selected = input(false);
+  readonly disabled = input(false);
+  readonly act = output<void>();
+
+  protected readonly link = computed(() => listItemLink(this.href(), this.action()));
+  protected readonly cls = computed(() => listItemClass({ unread: this.unread(), selected: this.selected(), disabled: this.disabled() }));
+  protected readonly markCls = computed(() => listMarkClass(this.tone()));
 }
 
 /**

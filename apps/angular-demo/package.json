@@ -13,9 +13,9 @@
     "@angular/core": "^22.1.0",
     "@angular/forms": "^22.1.0",
     "@angular/platform-browser": "^22.1.0",
-    "@wucarson/amoebic-angular": "0.8.0",
-    "@wucarson/amoebic-core": "0.8.0",
-    "@wucarson/amoebic-styles": "0.8.0",
+    "@wucarson/amoebic-angular": "0.9.0",
+    "@wucarson/amoebic-core": "0.9.0",
+    "@wucarson/amoebic-styles": "0.9.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

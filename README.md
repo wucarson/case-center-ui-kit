@@ -8,11 +8,12 @@
 
 ## 內容
 
-- 40 組元件：按鈕、分段切換、頁籤、詳情頁籤、下拉選單、多選下拉、搜尋、表單欄位、勾選、單選、開關、拖移排序、操作選單、對話框、說明氣泡、空狀態、徽章、提示框、通知、Toast、日期／時間選擇、上傳、分頁、頭像、骨架屏、圖表等
+- 41 組元件：按鈕、列表項目、分段切換、頁籤、詳情頁籤、下拉選單、多選下拉、搜尋、表單欄位、勾選、單選、開關、拖移排序、操作選單、對話框、說明氣泡、空狀態、徽章、提示框、通知、Toast、日期／時間選擇、上傳、分頁、頭像、骨架屏、圖表等
 - 繁中、英、日、泰、德五種語言，外文版另有短字與欄寬調整，避免跑版
 - 元件詳細頁：點卡片進入，含互動示範（可單獨暫停；按鈕、表單欄位暫停後可直接操作）、使用時機、禁止使用、無障礙、repo 對應；每個元件有自己的網址（例如 `#form-field`），可複製連結分享
 - 按鈕、表單欄位另有「規格」頁籤（`#button/specs`）：變體預覽／程式碼、狀態對照、參數表
 - 搜尋：⌘K／Ctrl+K 或 `/`，可用中文、英文、程式名稱找元件
+- 版型：外框、清單頁、詳情頁、表單頁、儀表板五種整頁排法（分類「版型」），詳細頁列出區域、規則、驗收清單與骨架程式碼（例如 `#list-page`）
 - 字型七級：display、headline、title、body、label、caption、numeric
 - 淺色／深色主題、多國語言切換
 - 自訂面板（基本／進階／顯示）：調整風格、字型、主色、圓角、動畫，並匯出 `case-center.css`
@@ -106,6 +107,22 @@ import { Button, DataTable } from '@wucarson/amoebic-angular';
 ```
 
 可調的 token 列在各元件規格檔的 `properties`。
+
+### 版型
+
+整頁怎麼排有五種版型，規格在 [`layouts/`](layouts/)（隨 `@wucarson/amoebic-styles` 發佈到 `layouts/`）：外框（shell）、清單頁（list-page）、詳情頁（detail-page）、表單頁（form-page）、儀表板（dashboard）。外框與區域用 components.css 的 `.ly-*` class，間距用 `--layout-gutter`、`--layout-gap`、`--layout-max`：
+
+```html
+<div class="ly-page" data-layout="list-page">
+  <header class="ly-head"><h1>案件</h1><div class="ly-tools"><!-- 主要按鈕 --></div></header>
+  <div class="ly-filters"><!-- TagSearch、FilterChips --></div>
+  <section class="ly-body"><!-- DataTable＋Pagination；一列一則訊息改用 ListItem --></section>
+</div>
+```
+
+- 新頁面：`npx amoebic explain 清單頁`（十行內：區域、必守規則、改法、窄螢幕）
+- 既有頁面：`npx amoebic layout [路徑]` 判斷每頁是哪種版型、列出不符的規則；`--review` 列人工驗收項目，`--json` 給工具用。只報告、不擋建置。
+- 範例：三個示範專案的 `src/pages/`，開 `?page=list-page`（或 `detail-page`、`form-page`、`dashboard`）
 
 ### 給 AI
 

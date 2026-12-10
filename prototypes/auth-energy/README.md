@@ -25,6 +25,31 @@ node serve.cjs            # http://127.0.0.1:4318/?scene=flow
 - 連續失敗 5 次鎖定：「帳號已鎖定，請聯絡管理員。」，不顯示倒數或剩餘次數
 - autocomplete、Enter 送出、只有一個主要按鈕、不放導覽
 
+## 工程師導入清單
+
+整個資料夾是純 HTML／CSS／JS，不需框架，直接用畫面就一模一樣。下列是原型裡的示範邏輯，上線前要換掉。
+
+**必改**
+
+- [ ] **登入驗證**：`app.js` 的 `#login` 送出處，刪掉 `wait(450)` 與寫死的示範帳密，改呼叫登入 API；成功才呼叫 `enter()`，失敗沿用現有錯誤訊息
+- [ ] **帳號鎖定**：改由後端判斷；前端的 `attempts` 只是示範，重新整理就歸零。收到鎖定回應時顯示「帳號已鎖定，請聯絡管理員。」
+- [ ] **忘記密碼**：`#recovery` 送出處改呼叫寄信 API，並拿掉訊息裡的「示範：」
+- [ ] **登入後去向**：原型會進入戰情室示範（`#workspace`）。改成轉到系統首頁，並刪除 `#workspace`、`amoebic.generated.css`；不要進場動畫的話，`flow-journey.js` 也可刪
+
+**依需求決定**
+
+- [ ] **記住帳號**：存在 localStorage `energy-account`，依資安政策保留或移除
+- [ ] **設計工具**：場景切換、主色等只在網址加 `?tools` 時出現，正式環境可刪 `.scene-switch`、`.settings`
+
+**放進現有系統**
+
+- [ ] 建議做成獨立的登入頁（或獨立路由），登入成功再轉進主系統；不建議拆進 Angular／Vue／React 元件，JS 是依序載入的全域 script（`locale` → `circuit-board` → `beam-gate` → `renderer` → `flow-journey` → `app`）
+
+**驗收**
+
+- [ ] `node verify.cjs`、`node verify-flow.cjs` 通過
+- [ ] 深淺色、減少動態、無 WebGL 時的替代畫面都正常
+
 ## 檔案
 
 | 檔案 | 內容 |

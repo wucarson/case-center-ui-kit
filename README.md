@@ -17,6 +17,16 @@
 - 淺色／深色主題、多國語言切換
 - 自訂面板（基本／進階／顯示）：調整風格、字型、主色、圓角、動畫，並匯出 `case-center.css`
 
+## 將目前外觀交給新系統
+
+外觀面板的「分享 → React／Vue／Angular → 整包下載」會包含該框架的元件原始碼、共用邏輯、下載當下的外觀與深淺色樣式、設計規格、可操作展示頁及 `reference.html`。解壓後依 README 執行 `npm install`、`npm run build`、`npm run dev`；本機 workspace 會連結 Amoebic 套件，不需要 GitHub Packages token。
+
+AI 應直接使用包內元件組裝畫面。`delivery.json` 記錄外觀、原始碼指紋與展示案例範圍；有案例不代表所有風格、狀態都已完成像素驗收。分享包的系統字型依作業系統而異，自訂 Google Fonts 需要網路。
+
+目前另有圖示元件但未設展示案例；天氣、長條圖、圓餅圖、折線圖、堆疊圖與熱力圖尚未提供框架元件。清單會放入 `delivery.json` 的 `specificationsWithoutFrameworkComponent`，不能把這份分享包宣稱為整面展示牆已完整移植。
+
+修改框架元件、共用邏輯、契約或展示頁後，執行 `npm run portable:build` 更新 `portable/sources.js`，CI 以 `npm run portable:check` 防止分享出去的程式碼落後。
+
 ## 套件
 
 展示牆的元件與圖示打包成 7 個 npm 套件，統稱 **Amoebic UI**，React、Vue、Angular 專案直接安裝使用。外觀以展示牆為準，用逐像素比對驗證一致。

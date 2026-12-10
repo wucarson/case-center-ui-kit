@@ -3425,6 +3425,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
   </div>
 </aside>
 
+<script src="portable/project.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 (() => {
@@ -8414,6 +8415,11 @@ const { colors, setPreference } = useTheme();
       return top.map((x) => x.trim()).map((x) => {
         let pre = '', t = x; for (const p of DARK_PRE) if (t.startsWith(p)) { pre = p; t = t.slice(p.length); }
         if (t.startsWith('.sp ')) t = t.slice(4);
+        // 保留根元素的風格／密度／頁籤條件；元件專案會一起帶走對應 data-*。
+        // 根元素的變數宣告仍由 snapshot 統一提供，展示牆自己的容器不匯出。
+        const rootPrefix = t.match(/^:root(?:\[[^\]]*\]|:not\([^)]*\))*\s+/)?.[0] || '';
+        if (rootPrefix) { pre += rootPrefix; t = t.slice(rootPrefix.length); if (t.startsWith('.sp ')) t = t.slice(4); }
+        t = t.replace(/\.sp\s+/g, '');
         if (t.startsWith(':root') || t.startsWith(':is(.cell') || AI_EXCL.test(t.replace(/^:is\(/, ''))) return '';
         return pre + t;
       }).filter(Boolean).join(',\n');
@@ -8590,35 +8596,18 @@ ${stamp()}
 
 ${parts.join('\n---\n\n')}`;
     }
-    const aiPrompt = (fw) => `# 給 AI 的指令（${fw === 'react' ? 'React' : 'Vue'}）
-
-${stamp()}
-
-把這個資料夾交給 AI（Claude、ChatGPT、Copilot…），並貼上下面這段：
-
----
-
-請用 **${fw === 'react' ? 'React 18＋TypeScript（函式元件、hooks）' : 'Vue 3＋TypeScript（<script setup>、組合式 API）'}** 實作 components/COMPONENTS.md 裡的全部元件，放在 components/ 資料夾，規則：
-
-1. **外觀必須和元件展示牆完全一致**：直接引入 \`components/components.css\`，元件輸出的 HTML 結構、class 名稱要和 COMPONENTS.md 的「HTML 結構」一模一樣；不要改寫或新增樣式，不要用其他 UI 函式庫（MUI、Ant Design、Vuetify、Element…）或 Tailwind 重做外觀。
-2. **狀態用 class 切換**：選中加 \`.on\`、展開加 \`.open\`、停用加 \`.dis\`、錯誤加 \`.bad\`；滑過與聚焦用瀏覽器的 :hover、:focus-visible（COMPONENTS.md 裡的 \`.hv\`、\`.focus\` 只是示範）。
-3. **互動照「狀態」與「無障礙」欄位**：鍵盤操作、role、aria-*、焦點管理都要做；動畫時長與曲線已經在 components.css，不要另外寫。
-4. **參數**：有「參數」表的元件照表定義 props；沒有的照「使用時機」設計最少的 props。
-5. **資料**：COMPONENTS.md 的文字與數字是示意資料，改成 props 或插槽（children／slot）。
-6. 每個元件一個檔案，附一個展示頁把所有元件與狀態排出來，方便和展示牆比對。
-7. 主題（深淺色、token）沿用同資料夾的 ${fw === 'react' ? 'ThemeProvider.tsx' : 'plugin.ts'} 與 tokens.ts，不要另外建一套。
-
----
-
-## 檔案
-| 檔案 | 內容 |
-|---|---|
-| components/components.css | 全部元件樣式（含深色模式、所有狀態、動畫），變數已解析 |
-| components/COMPONENTS.md | 每個元件的說明、狀態、無障礙、HTML 結構、變體、參數 |
-| tokens.ts／tokens.css | 設計 token（顏色、圓角、字級、陰影、間距、動態、圖表） |
-| ${fw === 'react' ? 'ThemeProvider.tsx' : 'plugin.ts'} | 主題切換 |
-| GUIDELINES.md | 設計規範重點 |
-`;
+    const aiPrompt = (fw) => window.AmoebicPortable.instructions(fw);
+    function portableSnapshot() {
+      const attributes = Object.fromEntries(['data-ui', 'data-density', 'data-tabs', 'data-theme'].filter(k => root.hasAttribute(k)).map(k => [k, root.getAttribute(k)]));
+      return { ...window.__wallExport(), componentNames: Object.keys(DOC).map(k => SLUG[k] || k), svgDefs: document.getElementById('ic-gm')?.closest('svg')?.outerHTML || '', attributes, appearance: clone(theme), tokensJson: EXPORT.json()[1], components: aiComponents(), guidelines: guidelines(), fontUrl: webFontOf(theme.type) ? gfUrl(webFontOf(theme.type)) : null, chart: PKG_CHART, motion: PKG_MOTION };
+    }
+    // 下載前先凍結目前外觀，再非同步讀取元件來源；載入期間調整面板不影響這一包。
+    async function portableFiles(fw) {
+      const snap = portableSnapshot();
+      return window.AmoebicPortable.assemble(await window.AmoebicPortable.load(), fw, snap);
+    }
+    window.__wallPortable = portableFiles;
+    const portablePreview = fw => [[fw + '/AI_INSTRUCTIONS.md', aiPrompt(fw)], [fw + '/docs/COMPONENTS.md', aiComponents()], [fw + '/packages/styles/components.css', aiCss()], [fw + '/theme/tokens.json', EXPORT.json()[1]]];
     // 供 tools/export.mjs 讀取：元件專案用的樣式、token，以及規格頁每個變體與狀態的樣本（像素比對的標準答案）
     // 樣本放進畫面外的容器排版、量好選中片位置，再取出 HTML
     function settleHtml(h) {
@@ -8666,14 +8655,15 @@ ${stamp()}
       try { await navigator.clipboard.writeText(textFallback); say(`這裡不能下載檔案，已把 ${name} 的內容複製到剪貼簿（下方也有一份）。`); }
       catch (e) { outBox.select(); say(`這裡不能下載檔案；${name} 的內容在下方，已全選，按 Ctrl＋C 複製。`); }
     }
-    const README = () => `# 設計 token 匯出\n\n${stamp()}\n\n| 檔案 | 用途 |\n|---|---|\n| react/、vue/ | React、Vue 套件（TypeScript）：主題（tokens、ThemeProvider／外掛、動態、圖表）＋ 元件規格（components.css、COMPONENTS.md）＋ 給 AI 的指令（AI_INSTRUCTIONS.md），用來產出和展示牆一模一樣的元件 |
+    const README = () => `# 設計 token 匯出\n\n${stamp()}\n\n| 檔案 | 用途 |\n|---|---|\n| react/、vue/、angular/ | 可建置的元件原始碼專案、目前主題、規格、可操作展示頁與靜態對照頁。AI 直接使用現成元件；各專案的 delivery.json 說明展示案例範圍 |
 | tokens.json | W3C Design Tokens 格式：Figma Tokens Studio、Style Dictionary 可讀；也能在元件展示牆「⋯ › 匯入」載回來繼續調 |\n| theme.css | 通用 CSS 變數（淺色＋深色），任何網頁系統直接引入，用 var(--color-primary) 等取值 |\n| tailwind-theme.css | Tailwind v4：貼在 @import "tailwindcss"; 之後，產生 bg-primary、rounded-card、shadow-raise 等 class |\n| case-center.css | 案管中心 repo：貼在 case-center-ui-redesign/src/styles.css 最後面，覆寫展示牆樣式的值 |\n\n深色模式：theme.css 與 tailwind-theme.css 跟著系統設定，或在 <html> 加 data-theme="dark"。\n`;
     async function exportAll() {
       const files = Object.values(EXPORT).map((f) => f());
       if (typeof JSZip === 'undefined') { await deliver('tokens.json', files[0][1], files[0][1]); return; }
       const zip = new JSZip();
       for (const [name, data] of files) zip.file(name, data);
-      for (const make of Object.values(PKG)) for (const [name, data] of make()) zip.file(name, data);
+      const snap = portableSnapshot(), source = await window.AmoebicPortable.load();
+      for (const fw of ['react', 'vue', 'angular']) for (const [name, data] of window.AmoebicPortable.assemble(source, fw, snap)) zip.file(fw + '/' + name, data);
       zip.file('GUIDELINES.md', guidelines());
       zip.file('README.md', README());
       const blob = await zip.generateAsync({ type: 'blob' });
@@ -8692,10 +8682,10 @@ ${stamp()}
     const SH_ITEMS = [
       { k: 'guide', g: 'Docs', t: 'Guidelines', n: 'Design Guidelines', d: '設計基礎與各元件的使用時機、不要用的情境、無障礙', files: () => [['GUIDELINES.md', guidelines()]] },
       { k: 'tokens', g: 'Docs', t: 'Tokens', n: 'Design Tokens', d: 'tokens.json 給 Figma Tokens Studio、Style Dictionary；theme.css 是 CSS 變數', files: () => [EXPORT.json(), EXPORT.css()] },
-      { k: 'react', g: 'Frameworks', n: 'React', d: 'TypeScript 套件：主題＋元件規格；把 AI_INSTRUCTIONS.md 交給 AI 產出元件', files: () => PKG.react(), pkg: true },
-      { k: 'vue', g: 'Frameworks', n: 'Vue', d: 'Vue 3 TypeScript 套件：主題＋元件規格；把 AI_INSTRUCTIONS.md 交給 AI 產出元件', files: () => PKG.vue(), pkg: true },
+      { k: 'react', g: 'Frameworks', n: 'React', d: '整包下載：React 元件原始碼、目前外觀與展示頁；AI 直接使用現成元件', files: () => portablePreview('react'), framework: 'react', pkg: true },
+      { k: 'vue', g: 'Frameworks', n: 'Vue', d: '整包下載：Vue 元件原始碼、目前外觀與展示頁；AI 直接使用現成元件', files: () => portablePreview('vue'), framework: 'vue', pkg: true },
       { k: 'tw', g: 'Frameworks', n: 'Tailwind', d: 'Tailwind v4 的 @theme 主題，貼在 @import "tailwindcss"; 之後', files: () => [EXPORT.tw()] },
-      { k: 'cc', g: 'Frameworks', n: 'Angular', d: '案管中心（Angular）：直接套進 styles.css', files: () => [EXPORT.cc()] },
+      { k: 'cc', g: 'Frameworks', n: 'Angular', d: '整包下載：Angular 元件原始碼、目前外觀與展示頁；AI 直接使用現成元件', files: () => portablePreview('angular'), framework: 'angular', pkg: true },
     ];
     const SH_IC = {"guide":"<path d=\"M6.5 3.5h8l4 4v13h-12z\"/><path d=\"M14.5 3.5v4h4M9.5 12h5M9.5 16h3.5\"/>","tokens":"<path d=\"M12 3.5a8.5 8.5 0 1 0 0 17c1 0 1.5-.7 1.5-1.5 0-1-.8-1.3-.8-2.2 0-.9.7-1.5 1.6-1.5h2.2a4 4 0 0 0 4-4c0-4.3-3.8-7.8-8.5-7.8z\"/><circle cx=\"7.8\" cy=\"11.2\" r=\"1\"/><circle cx=\"10.3\" cy=\"7.4\" r=\"1\"/><circle cx=\"14.8\" cy=\"7.6\" r=\"1\"/>","react":"<ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"3.6\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"3.6\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"3.6\" transform=\"rotate(120 12 12)\"/><circle cx=\"12\" cy=\"12\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/>","vue":"<path d=\"M2.5 4.5h4L12 14l5.5-9.5h4L12 20.5z\"/><path d=\"M7.5 4.5L12 12l4.5-7.5\"/>","tw":"<path d=\"M7 10.5c.9-2.8 2.7-4.1 5.4-3.7 1.7.3 2.7 2 4.5 2 1.4 0 2.5-.7 3.6-2-.9 2.8-2.7 4.1-5.4 3.7-1.7-.3-2.7-2-4.5-2-1.4 0-2.5.7-3.6 2zM3 16.5c.9-2.8 2.7-4.1 5.4-3.7 1.7.3 2.7 2 4.5 2 1.4 0 2.5-.7 3.6-2-.9 2.8-2.7 4.1-5.4 3.7-1.7-.3-2.7-2-4.5-2-1.4 0-2.5.7-3.6 2z\"/>","cc":"<path d=\"M12 2.8l8.5 3-1.3 11L12 21.2l-7.2-4.4-1.3-11z\"/><path d=\"M8.6 16L12 7.5l3.4 8.5M9.9 13h4.2\"/>"};
     const SH_FL = {"guide":"<path fill-rule=\"evenodd\" d=\"M6 2.5h8.6l5 5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5zM8.5 11.2h7v1.6h-7zM8.5 15.2h4.5v1.6H8.5z\"/>","tokens":"<path fill-rule=\"evenodd\" d=\"M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-1-.8-1.3-.8-2.1 0-.8.6-1.4 1.5-1.4h2.3A4.3 4.3 0 0 0 21 11.5C21 6.8 17 3 12 3zM7.8 10a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4zM10.3 6.2a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4zM14.8 6.4a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4z\"/>","react":"<g style=\"fill:none;stroke:currentColor;stroke-width:2.3\"><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"3.6\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"3.6\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"3.6\" transform=\"rotate(120 12 12)\"/></g><circle cx=\"12\" cy=\"12\" r=\"2.2\"/>","vue":"<path d=\"M1.8 4h4.5L12 13.8 17.7 4h4.5L12 21.2z\"/>","tw":"<path d=\"M7 10.5c.9-2.8 2.7-4.1 5.4-3.7 1.7.3 2.7 2 4.5 2 1.4 0 2.5-.7 3.6-2-.9 2.8-2.7 4.1-5.4 3.7-1.7-.3-2.7-2-4.5-2-1.4 0-2.5.7-3.6 2zM3 16.5c.9-2.8 2.7-4.1 5.4-3.7 1.7.3 2.7 2 4.5 2 1.4 0 2.5-.7 3.6-2-.9 2.8-2.7 4.1-5.4 3.7-1.7-.3-2.7-2-4.5-2-1.4 0-2.5.7-3.6 2z\"/>","cc":"<path fill-rule=\"evenodd\" d=\"M12 2.3l9 3.2-1.4 11.6L12 21.7l-7.6-4.6L3 5.5zM12 6.6L8 16.4h1.9l.85-2.2h2.5l.85 2.2H16zM12 9.7l.85 2.8h-1.7z\"/>"};
@@ -8812,7 +8802,7 @@ ${stamp()}
       // 名稱＋格式：多檔＝React (zip)；單檔＝Tailwind.css
       const nm = it.t || it.n;
       $('#sh-pkg span').textContent = shFiles.length > 1 ? `${nm} (zip)` : nm + shFiles[0][0].slice(shFiles[0][0].lastIndexOf('.')); delete $('#sh-pkg').dataset.label;
-      $('#sh-pkg').title = shFiles.length > 1 ? `${shFiles.length} 個檔案打包成 .zip` : '下載 ' + shFiles[0][0].split('/').pop();
+      $('#sh-pkg').title = it.framework ? '下載元件原始碼專案、目前外觀、規格與展示頁' : shFiles.length > 1 ? `${shFiles.length} 個檔案打包成 .zip` : '下載 ' + shFiles[0][0].split('/').pop();
       // 套件預設先看給 AI 的說明檔
       shPick(Math.max(0, shFiles.findIndex(([n]) => n.endsWith('AI_INSTRUCTIONS.md'))));
     }
@@ -8884,13 +8874,19 @@ ${stamp()}
         return;
       }
       let ok;
+      const item = shItem();
+      if ((act === 'all' || act === 'pkg' && item.framework) && typeof JSZip === 'undefined') { say('壓縮工具尚未載入，請確認網路後重新開啟頁面。', true); return; }
+      b.disabled = true;
+      try {
       if (act === 'all') ok = await exportAll();
       else if (act === 'pkg' && shFiles.length > 1 && typeof JSZip !== 'undefined') {
         // 目前這一項的整包
-        const zip = new JSZip(); for (const [n, d] of shFiles) zip.file(n, d);
-        ok = await deliver(shItem().n.toLowerCase().replace(/\s+/g, '-') + '.zip', await zip.generateAsync({ type: 'blob' }), null);
+        const zip = new JSZip(), files = item.framework ? await portableFiles(item.framework) : shFiles; for (const [n, d] of files) zip.file(n, d);
+        ok = await deliver(item.n.toLowerCase().replace(/\s+/g, '-') + '.zip', await zip.generateAsync({ type: 'blob' }), null);
       } else { const [n, d] = act === 'pkg' ? shFiles[0] : shFile; ok = await deliver(n.split('/').pop(), d, null); }
       if (ok) shFlash(b, '已下載');
+      } catch (err) { say('下載未完成：' + err.message, true); }
+      finally { b.disabled = false; }
     }));
     $('#cz-import-btn').addEventListener('click', () => { closeMenus(); $('#cz-import').click(); });
     $('#cz-import').addEventListener('change', async (e) => {

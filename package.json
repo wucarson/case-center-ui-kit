@@ -23,7 +23,9 @@
     "release": "npm run build:packages && npm run icons:install && npm run build --prefix packages/icons && node tools/publish.mjs",
     "icons:install": "npm ci --prefix packages/icons",
     "icons:build": "npm run bundle --prefix packages/icons",
-    "icons:preview": "node packages/icons/tools/serve.mjs"
+    "icons:preview": "node packages/icons/tools/serve.mjs",
+    "portable:build": "node tools/portable.mjs",
+    "portable:check": "node tools/portable.mjs --check"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.1"

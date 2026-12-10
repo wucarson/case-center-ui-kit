@@ -21,6 +21,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run portable:check
       - run: npm run build:packages
       - run: npm run build:apps
       - run: npm run pack:check
@@ -52,6 +53,10 @@ jobs:
       # 參考樣本在這台機器重新匯出：樣本裡的寬度、位置是照字型量的，要和比對時用同一套字型
       - name: 從展示牆匯出樣本
         run: node export.mjs
+        working-directory: tools
+      - name: 元件專案分享下載
+        if: matrix.fw == 'react'
+        run: node portable-check.mjs
         working-directory: tools
       - run: npm run build:packages
       - run: npm run build -w apps/${{ matrix.fw }}-demo

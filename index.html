@@ -1733,10 +1733,19 @@ body.top-stuck .top-fade { opacity: 1; }
 .dt-dev button[aria-pressed="true"] { background: var(--tile); box-shadow: var(--raise); color: var(--ink); }
 .dt-dev button:focus-visible, .dt-open:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .dt-bar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.dt-ly-cases { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
-.dt-ly-cases .dt-dev { flex-wrap: wrap; }
-.dt-ly-cases .dt-dev button { width: auto; padding: 0 10px; font: 500 13px/1 inherit; white-space: nowrap; }
-.dt-ly-where { font-size: 12px; color: var(--weak); }
+/* 錯誤頁詳細頁：工具列的錯誤情況下拉（沿用 .dd，縮成工具列高度；選單靠右往下蓋在示範區上） */
+.dt-err.dd { height: auto; align-self: center; }
+.dt-err .dd-t { height: 32px; min-width: 188px; gap: 8px; padding: 0 8px 0 5px; font: 500 13px/1 inherit; color: var(--ink); cursor: pointer; }
+.dt-err .dd-t .roll { flex: 1; justify-items: start; }
+.dt-err .dd-t > i, .dt-err [role="option"] > i { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: max(2px, calc(var(--r-sm) - 2px)); background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
+.dt-err.dd .dd-t > i svg, .dt-err.dd [role="option"] > i svg { width: 14px; height: 14px; opacity: 1; transform: none; color: inherit; }   /* 蓋過 .dd 的箭頭旋轉、選項勾號預設隱藏 */
+.dt-err .dt-err-c { display: none; }
+.dt-err .dd-m { left: auto; right: 0; top: 40px; z-index: 5; width: 248px; max-height: min(70vh, 520px); overflow: auto; outline: none; }
+.dt-err .dd-m b { display: block; padding: 10px 10px 4px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--weak); }
+.dt-err .dd-m b:first-child { padding-top: 6px; }
+.dt-err [role="option"] { justify-content: flex-start; gap: 10px; cursor: pointer; }
+.dt-err [role="option"] > span { flex: 1; }
+@media (max-width: 640px) { .dt-err .dd-t { min-width: 0; } .dt-err .dd-t .roll { display: none; } .dt-err .dt-err-c { display: inline; } .dt-err .dd-m { right: -96px; } }
 .dt-dev-w { font: 500 12px/1 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--weak); font-variant-numeric: tabular-nums; }
 /* 工具列裡的播放／暫停：一直顯示、和新分頁鈕同尺寸 */
 .dt-bar .dt-play { position: static; opacity: 1; scale: 1; translate: 0 0; filter: none; pointer-events: auto; transition: none; }
@@ -10789,6 +10798,19 @@ ${j.skeleton || ''}
         ['offline', '離線', { i: 'wifiOff', t: '網路連線中斷', m: '請檢查網路；恢復連線後會自動重新載入。', p: '重試', full: 1 }],
         ['browser', '不支援瀏覽器', { i: 'warn', t: '不支援這個瀏覽器', m: '請改用 Chrome、Edge、Safari 或 Firefox 的最新版本開啟。', p: '複製網址', full: 1 }],
       ];
+      // 選單圖示（元件牆圖示；403 禁止圈同樣線寬）
+      const ERR_ICON = {
+        400: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+        401: EI.lock,
+        403: '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
+        404: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+        429: '<path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+        500: '<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/>',
+        502: '<path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
+        503: '<rect x="3" y="10" width="3.5" height="10" rx="1"/><rect x="10.25" y="4" width="3.5" height="16" rx="1"/><rect x="17.5" y="13" width="3.5" height="7" rx="1"/>',
+        maintenance: EI.clock, offline: EI.wifiOff,
+        browser: '<rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/>',
+      };
       const errOf = (k) => (ERR_CASES.find((x) => x[0] === k) || ERR_CASES[3])[2];
       const errPage = (k) => {
         const e = errOf(k), acts = (e.s ? `<span class="b2 lg">${e.s}</span>` : '') + (e.l ? `<a>${e.l}</a>` : '') + (e.p ? `<span class="btn${e.off ? ' is-off' : ''}">${e.p}</span>` : '');
@@ -10796,12 +10818,22 @@ ${j.skeleton || ''}
       };
       PAGE['error-page'] = errPage('404');
       // 詳細頁、預覽頁換情況：換掉縮圖內容，新頁面淡入上移（同清單頁表格／列表輪替）
+      let errTok = 0;
       window.__lyErr = {
-        cases: ERR_CASES.map(([k, n, e]) => [k, n, !!e.full]),
+        cases: ERR_CASES.map(([k, n, e]) => ({ k, n, full: !!e.full, ic: ERR_ICON[k] })),
+        // 舊畫面淡出上移 → 新畫面彈簧上浮進場 → 狀態碼／圖示最後彈一下（減少動態時 D() 為 0，直接切換）
         set(k, anim) {
           const z = $('#l-error .lym-z'); if (!z) return;
-          z.innerHTML = errPage(k);
-          if (anim) z.firstElementChild.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: D(420), easing: SPRING });
+          const t = ++errTok, old = z.firstElementChild;
+          const go = () => {
+            if (t !== errTok) return;
+            z.innerHTML = errPage(k); if (!anim) return;
+            const pg = z.firstElementChild, hero = $('.ly-error-code, .ly-error-icon', pg);
+            pg.animate([{ opacity: 0, transform: 'translateY(22px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: D(560), easing: SPRING });
+            hero?.animate([{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1)' }], { duration: D(620), delay: D(110), easing: SPRING, fill: 'backwards' });
+          };
+          if (!anim || !old) return go();
+          old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-12px)' }], { duration: D(130), easing: 'ease-in', fill: 'forwards' }).onfinish = go;
         },
       };
       for (const box of $$('.cell .lym')) {
@@ -10910,23 +10942,57 @@ ${aiComponents(id)}`;
     const DEVS = [[0, '桌機', '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/></svg>'], [768, '平板（768）', '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg>'], [375, '手機（375）', '<svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="18" rx="2"/><path d="M11 18h2"/></svg>']];
     let lyErrCase = '404';   // 錯誤頁詳細頁目前選的情況
     const pvUrl = (id) => { const u = new URL(location.href); u.hash = ''; u.search = '?preview=' + SLUG[id] + (id === 'l-error' && lyErrCase !== '404' ? '&case=' + lyErrCase : ''); return u.href; };
-    // 錯誤頁詳細頁：展示台下方切換錯誤情況（網址記住：#error-page?case=429）
-    const lyErrWhere = () => { const c = window.__lyErr?.cases.find(([k]) => k === lyErrCase), w = dt && $('.dt-ly-where', dt); if (c && w) w.textContent = c[2] ? '整頁置中（不含外框）' : '放在外框的內容區'; };
-    function lyErrBar() {
-      const L = window.__lyErr; if (!L) return;
+    // 錯誤頁詳細頁：工具列的錯誤情況下拉（沿用 .dd 下拉；分「外框內」「整頁」兩組；網址記住 #error-page?case=429）
+    const errCase = (k) => window.__lyErr?.cases.find((c) => c.k === k);
+    const errIc = (c) => `<i aria-hidden="true"><svg viewBox="0 0 24 24">${c.ic}</svg></i>`;
+    const errShort = (c) => c.n.split(' ')[0];
+    function lyErrDd() {
+      const L = window.__lyErr; if (!L) return '';
       const q = new URLSearchParams(decodeURIComponent(location.hash).split('?')[1] || '').get('case');
-      lyErrCase = L.cases.some(([k]) => k === q) ? q : '404';
-      const bar = document.createElement('div'); bar.className = 'dt-ly-cases';
-      bar.innerHTML = `<div class="dt-dev" role="group" aria-label="錯誤情況">${L.cases.map(([k, n]) => `<button type="button" data-errcase="${k}" aria-pressed="${k === lyErrCase}">${esc(n)}</button>`).join('')}</div><span class="dt-ly-where" aria-live="polite"></span>`;
-      $('.dt-stage', dt).after(bar); L.set(lyErrCase, false); lyErrWhere();
+      lyErrCase = errCase(q) ? q : '404';
+      const cur = errCase(lyErrCase);
+      const opt = (c) => `<div role="option" id="dt-err-${c.k}" data-errcase="${c.k}" aria-selected="${c.k === lyErrCase}"${c.k === lyErrCase ? ' class="sel"' : ''}>${errIc(c)}<span>${esc(c.n)}</span>${CHECK_S}</div>`;
+      const group = (name, full) => `<b aria-hidden="true">${name}</b>${L.cases.filter((c) => c.full === full).map(opt).join('')}`;
+      return `<div class="dd dt-err"><button type="button" class="dd-t" aria-haspopup="listbox" aria-expanded="false" aria-label="錯誤情況：${esc(cur.n)}">${errIc(cur)}<span class="roll"><span>${esc(cur.n)}</span></span><span class="dt-err-c">${esc(errShort(cur))}</span><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-m" role="listbox" aria-label="錯誤情況" tabindex="-1">${group('放在外框內', false)}${group('整頁置中', true)}</div></div>`;
+    }
+    const errEls = () => { const dd = dt && $('.dt-err', dt); return dd && { dd, t: $('.dd-t', dd), m: $('.dd-m', dd), opts: $$('[role="option"]', dd) }; };
+    const errHl = (o, i) => { o.opts.forEach((x, j) => x.classList.toggle('hl', j === i)); o.m.setAttribute('aria-activedescendant', o.opts[i]?.id || ''); o.opts[i]?.scrollIntoView({ block: 'nearest' }); };
+    function errOpen(o, on) {
+      if (on === o.dd.classList.contains('open')) return;
+      o.dd.classList.toggle('open', on); o.t.setAttribute('aria-expanded', String(on));
+      if (!on) { o.opts.forEach((x) => x.classList.remove('hl')); return; }
+      errHl(o, o.opts.findIndex((x) => x.dataset.errcase === lyErrCase));
+      o.opts.forEach((x, k) => x.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: D(280), delay: D(40 + k * 20), easing: SPRING, fill: 'backwards' }));   // 由上往下錯開淡入
+      o.m.focus({ preventScroll: true });
+    }
+    function errPick(o, x) {
+      const k = x.dataset.errcase, c = errCase(k), from = o.opts.findIndex((y) => y.dataset.errcase === lyErrCase), to = o.opts.indexOf(x);
+      o.opts.forEach((y) => { const on = y === x; y.classList.toggle('sel', on); y.setAttribute('aria-selected', String(on)); });
+      pop(x, .96); errOpen(o, false); o.t.focus({ preventScroll: true });
+      if (k === lyErrCase) return;
+      lyErrCase = k;
+      roll($('.roll', o.t), esc(c.n), to > from ? 1 : -1); $('.dt-err-c', o.t).textContent = errShort(c); o.t.setAttribute('aria-label', '錯誤情況：' + c.n);
+      const ic = $('i', o.t); ic.innerHTML = `<svg viewBox="0 0 24 24">${c.ic}</svg>`; pop(ic, .5);
+      window.__lyErr.set(k, true);
+      history.replaceState(null, '', location.hash.split('?')[0] + (k === '404' ? '' : '?case=' + k));
+      const f = $('.dt-frame', dt); if (f) f.src = pvUrl(dtId);   // 手機／平板預覽也換
     }
     document.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-errcase]'); if (!b || !window.__lyErr || b.dataset.errcase === lyErrCase) return;
-      lyErrCase = b.dataset.errcase;
-      $$('[data-errcase]', dt).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      window.__lyErr.set(lyErrCase, true); lyErrWhere();
-      history.replaceState(null, '', location.hash.split('?')[0] + (lyErrCase === '404' ? '' : '?case=' + lyErrCase));
-      const f = $('.dt-frame', dt); if (f) f.src = pvUrl(dtId);   // 手機／平板預覽也換
+      const o = errEls(); if (!o) return;
+      if (e.target.closest('.dt-err .dd-t')) return errOpen(o, !o.dd.classList.contains('open'));
+      const x = e.target.closest('.dt-err [role="option"]'); if (x) return errPick(o, x);
+      if (!o.dd.contains(e.target)) errOpen(o, false);
+    });
+    document.addEventListener('mouseover', (e) => { const x = e.target.closest('.dt-err [role="option"]'), o = x && errEls(); if (o) errHl(o, o.opts.indexOf(x)); });
+    document.addEventListener('keydown', (e) => {
+      const o = errEls(); if (!o || !o.dd.contains(document.activeElement)) return;
+      const open = o.dd.classList.contains('open'), i = o.opts.findIndex((x) => x.classList.contains('hl')), n = o.opts.length;
+      if (!open) { if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); errOpen(o, true); } return; }
+      const to = { ArrowDown: (i + 1) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); errHl(o, to); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (o.opts[i]) errPick(o, o.opts[i]); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); errOpen(o, false); o.t.focus({ preventScroll: true }); }
+      else if (e.key === 'Tab') errOpen(o, false);
     });
     let devW = 0;
     const syncFrame = (f) => { try { f.contentWindow?.postMessage({ type: 'wall-sync', ...window.__wallState?.() }, '*'); } catch (e) {} };
@@ -10981,7 +11047,7 @@ ${aiComponents(id)}`;
           <p class="dt-def">${esc(d.d)}</p>${akaHtml(id, d)}
           <div class="doc-code">${d.r.split('・').map((x) => `<code>${esc(x)}</code>`).join('')}</div>
         </header>
-        <section class="dt-stage" aria-label="互動示範"><div class="dt-bar"><div class="dt-dev" role="group" aria-label="預覽尺寸">${DEVS.map(([w, n, ic]) => `<button type="button" data-dev="${w}" aria-pressed="false" aria-label="${n}" title="${n}">${ic}</button>`).join('')}</div><span class="dt-dev-w" aria-live="polite"></span><span class="sp"></span>${dtPrimary()}<i class="dt-sep" aria-hidden="true"></i>${STATIC.has(id) ? '' : '<div class="dt-play"><button type="button" class="dt-pp"></button></div>'}<a class="dt-open" href="${pvUrl(id)}" target="_blank" rel="noopener" aria-label="在新分頁開啟預覽" title="在新分頁開啟"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a></div><div class="dt-grip" role="separator" aria-orientation="vertical" aria-label="預覽寬度（拖曳或用左右鍵調整，雙擊回到全寬）" tabindex="0"><i></i></div></section>
+        <section class="dt-stage" aria-label="互動示範"><div class="dt-bar"><div class="dt-dev" role="group" aria-label="預覽尺寸">${DEVS.map(([w, n, ic]) => `<button type="button" data-dev="${w}" aria-pressed="false" aria-label="${n}" title="${n}">${ic}</button>`).join('')}</div><span class="dt-dev-w" aria-live="polite"></span><span class="sp"></span>${id === 'l-error' ? lyErrDd() : ''}${dtPrimary()}<i class="dt-sep" aria-hidden="true"></i>${STATIC.has(id) ? '' : '<div class="dt-play"><button type="button" class="dt-pp"></button></div>'}<a class="dt-open" href="${pvUrl(id)}" target="_blank" rel="noopener" aria-label="在新分頁開啟預覽" title="在新分頁開啟"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a></div><div class="dt-grip" role="separator" aria-orientation="vertical" aria-label="預覽寬度（拖曳或用左右鍵調整，雙擊回到全寬）" tabindex="0"><i></i></div></section>
         </div>
         ${SPEC[id] ? `<div class="tabs dt-tabs" role="tablist" aria-label="內容"><i></i><button class="tab" type="button" role="tab" id="dt-tab-basic" aria-controls="dt-pn-basic" data-tab="basic">指南</button><button class="tab" type="button" role="tab" id="dt-tab-variants" aria-controls="dt-pn-variants" data-tab="variants">規格</button></div>` : ''}
         <div class="dt-panel" data-panel="basic" id="dt-pn-basic" role="tabpanel" aria-labelledby="dt-tab-basic">${d.ly ? lyHtml(d.ly) : basicHtml(id, d)}</div>
@@ -10995,7 +11061,7 @@ ${aiComponents(id)}`;
         cell.style.width = w + 'px'; cell.style.height = 'auto'; cell.style.minHeight = h + 'px';   // 高度不限：至少牆上的高度，內容多就長高
         $('.dt-stage', dt).append(cell); cellHeading(cell, false);   // 詳細頁已有 H1，示範卡片的標題不再當標題
       }
-      dtId = id; if (id === 'l-error') lyErrBar();
+      dtId = id; if (id === 'l-error') window.__lyErr?.set(lyErrCase, false);
       wall.classList.add('ready'); setTab(tab); paintPlay(); setDev(devW);
       shell.classList.add('on-detail'); dt.hidden = false; dtEnter();
       document.title = `${TITLE[id]}・${BASE_TITLE}`;

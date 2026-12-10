@@ -8,7 +8,7 @@
       <div class="ly-error-actions">
         @if (e.secondary; as s) {<button ccButton variant="outline" size="lg" (click)="run(s)">{{ s.label }}</button>}
         @if (e.link; as l) {<a [href]="l.href">{{ l.label }}</a>}
-        @if (e.primary; as p) {<button ccButton size="lg" [icon]="p.icon" (click)="run(p)">{{ p.label }}</button>}
+        @if (e.primary; as p) {<button ccButton size="lg" [icon]="copied() ? 'check' : p.icon" [disabled]="left() > 0" (click)="run(p)">{{ primaryLabel() }}</button>}
       </div>
     }
     @if (e.trace) {<p class="ly-error-foot">追蹤編號 <code>{{ trace.id }}</code>・{{ trace.time }}</p>}

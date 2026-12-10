@@ -412,7 +412,7 @@ function signals(nodes) {
 }
 
 const NA = /(^|[/._-])(ui-states|demo|playground|showcase|styleguide|sandbox)([/._-]|$)/i;
-const ERR = /(^|[/._-])(not-?found|404|403|500|503|forbidden|unauthori[sz]ed|server-?error|maintenance|offline|errors?)([/._-]|$)/i;
+const ERR = /(^|[/._-])(not-?found|400|401|403|404|429|500|502|503|504|bad-?request|forbidden|unauthori[sz]ed|session-?expired|too-?many-?requests|server-?error|bad-?gateway|gateway-?timeout|maintenance|offline|unsupported(-?browser)?|errors?)([/._-]|$)/i;
 const MAINT = /(^|[/._-])(maintenance|offline|503)([/._-]|$)/i;
 const HINT = [[/(^|[/._-])(login|signin|sign-in|logon|auth)([/._-]|$)/i, 'login'], [/(^|[/._-])(new|create|edit|add|form|editor)([/._-]|$)/i, 'form-page'], [/(^|[/._-])(list|index|search)([/._-]|$)/i, 'list-page'], [/(^|[/._-])(detail|details|view|show|profile)([/._-]|$)/i, 'detail-page'], [/(dashboard|report|stats|statistics|overview|war-room|analytics)/i, 'dashboard']];
 

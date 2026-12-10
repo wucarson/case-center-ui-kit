@@ -1,0 +1,83 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "bar-chart",
+  "title": "長條圖",
+  "tier": "logic",
+  "logic": "core/chart.ts",
+  "description": "一個類別一根長條，最高的一根用主色；滑過顯示數值。讀屏念名稱與每個數值。",
+  "use": "比較各類別的數量（每天告警數、各站點件數）。",
+  "instead": [
+    {
+      "when": "看隨時間的趨勢",
+      "use": "line-chart"
+    },
+    {
+      "when": "每根要再分組成",
+      "use": "stacked-chart"
+    },
+    {
+      "when": "類別超過 12 個或要精確比對",
+      "use": "data-table"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".chart",
+      "element": "div",
+      "classes": {
+        "chart": "圖表外框"
+      }
+    },
+    {
+      "name": "plot",
+      "selector": ".chart > .bars",
+      "element": "div",
+      "classes": {
+        "bars": "長條區"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "img"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "bar",
+      "selector": ".bars > .bar",
+      "element": "div",
+      "classes": {
+        "bar": "一個類別",
+        "max": "最高的一根"
+      }
+    },
+    {
+      "name": "fill",
+      "selector": ".bar > div > i",
+      "element": "i",
+      "classes": {}
+    }
+  ],
+  "states": [
+    {
+      "on": ".bar",
+      "name": "peak",
+      "mark": ".max",
+      "description": "最高值用主色＋粗體標籤"
+    }
+  ],
+  "properties": [
+    {
+      "name": "--color-primary",
+      "default": "#1a66f0",
+      "description": "長條顏色"
+    }
+  ],
+  "example": "<div class=\"chart\"><div class=\"bars\" role=\"img\" aria-label=\"本週告警：週一 42 件、週二 58 件…\"><div class=\"bar\" style=\"--k:0\" title=\"週一：42 件\"><div><i style=\"--h:44%\"></i></div>週一</div><div class=\"bar max\" style=\"--k:3\"><div><i style=\"--h:100%\"></i></div>週四</div>…</div></div>"
+}

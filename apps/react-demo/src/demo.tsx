@@ -12,10 +12,11 @@ import FormPage from './pages/form-page';
 import Dashboard from './pages/dashboard';
 import ErrorPage from './pages/error-page';
 import Blocks from './pages/blocks';
+import Charts from './pages/charts';
 import Shell from './pages/shell';
 
 // 版型範例頁（?page=list-page｜detail-page｜form-page｜dashboard｜error-page｜shell）；錯誤頁、外框自己決定外層，不包 ly-main
-const PAGE_VIEWS: Record<string, () => JSX.Element> = { 'list-page': ListPage, 'detail-page': DetailPage, 'form-page': FormPage, dashboard: Dashboard, 'error-page': ErrorPage, shell: Shell, blocks: Blocks };
+const PAGE_VIEWS: Record<string, () => JSX.Element> = { 'list-page': ListPage, 'detail-page': DetailPage, 'form-page': FormPage, dashboard: Dashboard, 'error-page': ErrorPage, shell: Shell, blocks: Blocks, charts: Charts };
 const PageView = PAGE_VIEWS[new URLSearchParams(location.search).get('page') || ''];
 
 /** 展示頁：把 shared/cases.ts 的每個案例用元件畫出來，給 tools/compare.mjs 截圖比對 */

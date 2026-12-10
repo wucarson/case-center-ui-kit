@@ -1,5 +1,6 @@
 /* @wucarson/amoebic-angular 對外匯出 */
 export * from './button';
+export * from './charts';
 export * from './choice';
 export * from './date';
 export * from './display';

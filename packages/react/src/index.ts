@@ -32,6 +32,7 @@ export { Toast, Toaster, toast, dismiss, type ToastData } from './Toast';
 export { DragSort, type DragSortProps, type SortItem } from './DragSort';
 export { FilterChips, type FilterChipsProps } from './FilterChips';
 export { HoldConfirm, type HoldConfirmProps } from './HoldConfirm';
+export { BarChart, LineChart, PieChart, StackedChart, type BarChartProps, type ChartItem, type ChartSeries, type LineChartProps, type LineSeries, type PieChartProps, type PieItem, type StackedChartProps } from './Charts';
 export { SegmentedBar, StatRow, type BarSegment, type SegmentedBarProps, type StatItem, type StatRowProps } from './Metrics';
 export { TagSearch, type TagSearchProps, type TagSuggestion } from './TagSearch';
 export { Upload, type UploadProps, type UploadStatus } from './Upload';

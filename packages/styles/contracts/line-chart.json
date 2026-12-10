@@ -1,0 +1,149 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "line-chart",
+  "title": "折線圖",
+  "tier": "logic",
+  "logic": "core/chart.ts",
+  "description": "主系列是漸層粗線＋面積，第二個系列是比較用的虛線（例：去年）；滑鼠移動或方向鍵逐點顯示數值。寬度跟著容器。",
+  "use": "看隨時間的趨勢（每月告警數、每小時負載）。",
+  "instead": [
+    {
+      "when": "類別比較、沒有時間順序",
+      "use": "bar-chart"
+    },
+    {
+      "when": "要看組成",
+      "use": "stacked-chart"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".chart",
+      "element": "div",
+      "classes": {
+        "chart": "圖表外框"
+      }
+    },
+    {
+      "name": "legend",
+      "selector": ".chart > .lg",
+      "element": "div",
+      "classes": {
+        "lg": "圖例（有比較線時）"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "plot",
+      "selector": ".chart > .lc",
+      "element": "div",
+      "classes": {
+        "lc": "折線區",
+        "show": "顯示游標與提示"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "img"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "guide",
+      "selector": ".lc > .lc-g",
+      "element": "i",
+      "classes": {
+        "lc-g": "游標線"
+      }
+    },
+    {
+      "name": "dot",
+      "selector": ".lc > .lc-d",
+      "element": "i",
+      "classes": {
+        "lc-d": "目前的點"
+      }
+    },
+    {
+      "name": "tip",
+      "selector": ".lc > .lc-t",
+      "element": "div",
+      "classes": {
+        "lc-t": "提示"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "on": ".lc",
+      "name": "show",
+      "mark": ".show",
+      "description": "滑鼠在圖上或鍵盤聚焦時，顯示游標線、點與提示"
+    }
+  ],
+  "properties": [
+    {
+      "name": "--color-c1",
+      "default": "#1a66f0",
+      "description": "系列色 1（主色系）"
+    },
+    {
+      "name": "--color-c2",
+      "default": "#00a3b8",
+      "description": "系列色 2"
+    },
+    {
+      "name": "--color-c3",
+      "default": "#8b5cf6",
+      "description": "系列色 3"
+    },
+    {
+      "name": "--color-c4",
+      "default": "#f59e0b",
+      "description": "系列色 4"
+    },
+    {
+      "name": "--chart-h",
+      "default": "220px",
+      "description": "圖的高度（也可用 height 參數）"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "←、→",
+      "action": "上一個、下一個點"
+    },
+    {
+      "keys": "Home、End",
+      "action": "第一個、最後一個點"
+    }
+  ],
+  "example": "<div class=\"chart\"><div class=\"lg\" aria-hidden=\"true\"><span><i class=\"ln grd\"></i>今年</span><span><i class=\"ln dsh\" style=\"--c:var(--line-strong)\"></i>去年</span></div><div class=\"lc\" role=\"img\" tabindex=\"0\" aria-label=\"告警趨勢：今年 1月 42 件、…；去年 …\"><svg aria-hidden=\"true\">…</svg><i class=\"lc-g\"></i><i class=\"lc-d\"></i><div class=\"lc-t\" aria-hidden=\"true\"></div></div></div>"
+}

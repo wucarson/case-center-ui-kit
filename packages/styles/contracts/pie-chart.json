@@ -1,0 +1,136 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "pie-chart",
+  "title": "圓餅圖",
+  "tier": "logic",
+  "logic": "core/chart.ts",
+  "description": "環狀圖，中央顯示總數；滑過扇形或聚焦圖例列，那一段外推加粗，中央改顯示佔比。圖例列出數值與百分比。",
+  "use": "一個整體的組成比例（各類告警佔比），2–5 個部分。",
+  "instead": [
+    {
+      "when": "部分超過 5 個或比例接近",
+      "use": "bar-chart"
+    },
+    {
+      "when": "只是狀態分布、不需要圓形",
+      "use": "segmented-bar"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".chart",
+      "element": "div",
+      "classes": {
+        "chart": "圖表外框"
+      }
+    },
+    {
+      "name": "wrap",
+      "selector": ".chart > .pie",
+      "element": "div",
+      "classes": {
+        "pie": "圓餅圖",
+        "focus": "聚焦一段"
+      }
+    },
+    {
+      "name": "ring",
+      "selector": ".pie > .pie-c",
+      "element": "div",
+      "classes": {
+        "pie-c": "環"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "img"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "slice",
+      "selector": ".pie-c svg > .sg",
+      "element": "path",
+      "classes": {
+        "sg": "一段",
+        "on": "聚焦"
+      }
+    },
+    {
+      "name": "center",
+      "selector": ".pie-c > .pie-m",
+      "element": "div",
+      "classes": {
+        "pie-m": "中央數字"
+      }
+    },
+    {
+      "name": "legend",
+      "selector": ".pie > .pie-l",
+      "element": "div",
+      "classes": {
+        "pie-l": "圖例"
+      }
+    },
+    {
+      "name": "row",
+      "selector": ".pie-l > .pie-r",
+      "element": "div",
+      "classes": {
+        "pie-r": "一列",
+        "on": "聚焦"
+      },
+      "attrs": {
+        "tabindex": {
+          "values": [
+            "0"
+          ],
+          "required": true
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "on": ".pie-r",
+      "name": "focus",
+      "mark": ".on（.pie 加 .focus、對應的 .sg 加 .on）",
+      "description": "滑過或鍵盤聚焦：外推加粗，中央顯示佔比"
+    }
+  ],
+  "properties": [
+    {
+      "name": "--color-c1",
+      "default": "#1a66f0",
+      "description": "系列色 1（主色系）"
+    },
+    {
+      "name": "--color-c2",
+      "default": "#00a3b8",
+      "description": "系列色 2"
+    },
+    {
+      "name": "--color-c3",
+      "default": "#8b5cf6",
+      "description": "系列色 3"
+    },
+    {
+      "name": "--color-c4",
+      "default": "#f59e0b",
+      "description": "系列色 4"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "逐列聚焦圖例，中央顯示那一段的佔比"
+    }
+  ],
+  "example": "<div class=\"chart\"><div class=\"pie\"><div class=\"pie-c\" role=\"img\" aria-label=\"各類告警：共 120 件，設備 48 件（40%）…\"><svg viewBox=\"0 0 120 120\" aria-hidden=\"true\">…<path class=\"sg\" d=\"…\"></path></svg><div class=\"pie-m\" aria-hidden=\"true\"><b class=\"num\">120</b><small>告警</small></div></div><div class=\"pie-l\"><div class=\"pie-r\" tabindex=\"0\"><i style=\"--c:var(--c1)\"></i><span>設備</span><b>48</b><em>40%</em></div>…</div></div></div>"
+}

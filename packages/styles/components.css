@@ -1368,7 +1368,7 @@ a.lit.new.hv { background: color-mix(in srgb, var(--primary) 12%, var(--surface)
 .ly-top-user > i { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--primary) 18%, transparent); color: var(--primary); font-style: normal; font-size: calc(12px * var(--fs-k)); font-weight: 600; }
 .ly-top-user > svg { width: 14px; height: 14px; fill: none; stroke: var(--weak); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ly-main { min-width: 0px; padding: var(--layout-gutter); }
-.ly-page { max-width: var(--layout-max); margin-inline: auto; display: flex; flex-direction: column; gap: var(--layout-gap); }
+.ly-page { max-width: var(--layout-max); margin-inline: 0; display: flex; flex-direction: column; gap: var(--layout-gap); }
 .ly-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-height: 48px; }
 .ly-head h1 { margin: 0px; min-width: 0px; font-size: calc(28px * var(--fs-k) * var(--k-display)); line-height: var(--t-display-lh); font-weight: var(--t-display-w); letter-spacing: var(--t-display-ls); overflow-wrap: anywhere; }
 .ly-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-left: auto; }
@@ -1406,6 +1406,11 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
 .ly-summary dd { margin: 2px 0px 0px; min-width: 0px; overflow-wrap: anywhere; }
 .ly-tabs { min-width: 0px; overflow-x: auto; }
 .ly-page[data-layout="form-page"] { max-width: 760px; }
+/* 大螢幕：總覽與列表撐滿內容欄（卡片網格自動多排幾欄）；詳情、表單限寬並靠左，起點與頂部列對齊 */
+.ly-page:is([data-layout="dashboard"], [data-layout="list-page"]) { max-width: none; }
+.ly-page[data-layout="error-page"] { margin-inline: auto; }   /* 錯誤頁維持置中 */
+/* 總覽的統計卡和內容區塊在同一層：用同一套圓角、陰影、底色（放在區塊裡時仍是小格子） */
+.ly-kpi .stat { padding: 16px 20px; border-color: transparent; border-radius: var(--r-2xl); background: var(--surface); box-shadow: var(--shadow); }
 .ly-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line-subtle); }
 .ly-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .ly-page[data-layout="dashboard"] > .ly-body { display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); }
@@ -1468,11 +1473,11 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
   .ly-actions > * { flex: 1 1 0%; }
 }
 /* 頂部列區塊：浮起的圓角區塊（卡片底色），撐滿內容欄、與側欄和畫面邊緣各留 12px；捲動時固定，上方空隙用頁面底色遮住 */
-.ly-top { --top-gap: 12px; --top-x: 12px; top: var(--top-gap); box-sizing: border-box; width: auto; min-height: 56px; margin: var(--top-gap) var(--top-x) 0; padding: 0 calc(var(--layout-gutter) - var(--top-x) - 1px); border: 1px solid var(--line-subtle); border-radius: 16px; background: color-mix(in srgb, var(--card) 86%, transparent); box-shadow: var(--shadow); }
+.ly-top { --top-gap: 12px; --top-x: 12px; top: var(--top-gap); box-sizing: border-box; width: auto; min-height: 56px; margin: var(--top-gap) var(--top-x) 0; padding: 0 calc(var(--layout-gutter) - var(--top-x) - 1px); border: 1px solid transparent; border-radius: var(--r-2xl); background: color-mix(in srgb, var(--card) 86%, transparent); box-shadow: var(--shadow); }
 .ly-top::before { content: ''; position: absolute; z-index: -1; left: calc(-1 * var(--top-x) - 1px); right: calc(-1 * var(--top-x) - 1px); bottom: calc(100% + 1px); height: calc(var(--top-gap) + 1px); background: var(--page); pointer-events: none; }
 /* 側欄區塊：離畫面邊緣 12px，圓角、卡片邊框與陰影；品牌列與頂部列中線對齊 */
 .ly-nav { box-sizing: border-box; padding: 12px 0 12px 12px; overflow: visible; }
-.ly-nav > .sd-app { border-radius: 16px; box-shadow: var(--shadow); overflow: visible; }   /* 收合時的名稱提示要能伸出側欄 */
+.ly-nav > .sd-app { border-color: transparent; border-radius: var(--r-2xl); background: var(--surface); box-shadow: var(--shadow); overflow: visible; }   /* 收合時的名稱提示要能伸出側欄 */
 .ly-nav .sd { padding-top: 14px; border-right: 0; border-radius: inherit; }
 .ly-top .ly-top-search .search { height: var(--control-height-sm, 32px); }   /* 搜尋與頂部列按鈕同高 */
 .ly-top-menu { display: inline-flex; }   /* 769px 以上：收合／展開側欄；768px 以下：開關側欄抽屜 */
@@ -1486,10 +1491,11 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
 }
 @media (max-width: 768px) {   /* 手機：區塊離左右 12px；搜尋收成圖示鈕，點開才展開成整列 */
   .ly-shell { --layout-gutter: 16px; }
-  .ly-top { --top-gap: 8px; --top-x: 16px; top: calc(var(--top-gap) + env(safe-area-inset-top, 0px)); min-height: 52px; margin: calc(var(--top-gap) + env(safe-area-inset-top, 0px)) var(--top-x) 0; padding: 0 6px; border-radius: 14px; }
+  .ly-top { --top-gap: 8px; --top-x: 16px; top: calc(var(--top-gap) + env(safe-area-inset-top, 0px)); min-height: 52px; margin: calc(var(--top-gap) + env(safe-area-inset-top, 0px)) var(--top-x) 0; padding: 0 6px; border-radius: 16px; }
   .ly-top::before { height: calc(var(--top-gap) + env(safe-area-inset-top, 0px) + 1px); }
   .ly-nav { padding: calc(8px + env(safe-area-inset-top, 0px)) 0 8px 16px; }
-  .ly-nav > .sd-app { border-radius: 14px; }
+  .ly-nav > .sd-app, .ly-panel, .ly-kpi .stat { border-radius: 16px; }   /* 手機：頁面上的區塊一律 16px */
+  .ly-kpi .stat { padding: 12px 14px; }
   .ly-nav .sd { padding-top: 10px; }
   .ly-nav.open { box-shadow: none; }
   .ly-nav.open > .sd-app { box-shadow: var(--shadow-pop); }

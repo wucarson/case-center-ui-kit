@@ -1,0 +1,10 @@
+<div class="ly-page" data-layout="dashboard">
+  <header class="ly-head"><h1>圖表</h1></header>
+  <section class="ly-kpi" aria-label="重點數字"><div ccStatRow [items]="c.stats"></div></section>
+  <section class="ly-body">
+    <section class="ly-panel ly-wide" aria-labelledby="ch-line"><h2 id="ch-line">告警趨勢</h2><div ccLineChart label="每月告警數" [labels]="c.months" [series]="c.trend" unit="件"></div></section>
+    <section class="ly-panel" aria-labelledby="ch-pie"><h2 id="ch-pie">告警類型</h2><div ccPieChart label="告警類型佔比" [items]="c.kinds" unit="件" totalLabel="本月告警"></div></section>
+    <section class="ly-panel ly-wide" aria-labelledby="ch-stk"><h2 id="ch-stk">各區告警</h2><div ccStackedChart label="各區告警依等級" [labels]="c.areas" [series]="c.levels" unit="件"></div></section>
+    <section class="ly-panel" aria-labelledby="ch-bar"><h2 id="ch-bar">本週告警</h2><div ccBarChart label="本週每日告警數" [items]="c.week" unit="件"></div></section>
+  </section>
+</div>

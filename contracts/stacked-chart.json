@@ -1,0 +1,128 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "stacked-chart",
+  "title": "堆疊圖",
+  "tier": "logic",
+  "logic": "core/chart.ts",
+  "description": "每個類別一根長條，分段是各系列、頂端寫總數；圖例在上方，滑過圖例只看那個系列。",
+  "use": "同時看總量與組成（各區告警依等級）。",
+  "instead": [
+    {
+      "when": "只有一個系列",
+      "use": "bar-chart"
+    },
+    {
+      "when": "只看一個整體的組成",
+      "use": "pie-chart"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".chart",
+      "element": "div",
+      "classes": {
+        "chart": "圖表外框"
+      }
+    },
+    {
+      "name": "legend",
+      "selector": ".chart > .lg",
+      "element": "div",
+      "classes": {
+        "lg": "圖例"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "plot",
+      "selector": ".chart > .stk",
+      "element": "div",
+      "classes": {
+        "stk": "堆疊區",
+        "focus": "只看一個系列"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "img"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "column",
+      "selector": ".stk > .stk-c",
+      "element": "div",
+      "classes": {
+        "stk-c": "一個類別"
+      }
+    },
+    {
+      "name": "bar",
+      "selector": ".stk-p > .stk-bar",
+      "element": "div",
+      "classes": {
+        "stk-bar": "長條"
+      }
+    },
+    {
+      "name": "total",
+      "selector": ".stk-bar > b",
+      "element": "b",
+      "classes": {
+        "num": "總數"
+      }
+    },
+    {
+      "name": "segment",
+      "selector": ".stk-bar > i",
+      "element": "i",
+      "classes": {
+        "on": "聚焦的系列"
+      }
+    }
+  ],
+  "states": [
+    {
+      "on": ".stk",
+      "name": "focus",
+      "mark": ".focus（分段 .on 的系列保持亮）",
+      "description": "滑過圖例時只看一個系列"
+    }
+  ],
+  "properties": [
+    {
+      "name": "--color-c1",
+      "default": "#1a66f0",
+      "description": "系列色 1（主色系）"
+    },
+    {
+      "name": "--color-c2",
+      "default": "#00a3b8",
+      "description": "系列色 2"
+    },
+    {
+      "name": "--color-c3",
+      "default": "#8b5cf6",
+      "description": "系列色 3"
+    },
+    {
+      "name": "--color-c4",
+      "default": "#f59e0b",
+      "description": "系列色 4"
+    }
+  ],
+  "example": "<div class=\"chart\"><div class=\"lg\" aria-hidden=\"true\"><span><i style=\"--c:var(--c1)\"></i>緊急</span>…</div><div class=\"stk\" role=\"img\" aria-label=\"各區告警：北區 共 30 件（緊急 18、重要 8、一般 4）；…\"><div class=\"stk-c\" style=\"--k:0\"><div class=\"stk-p\"><div class=\"stk-bar\" style=\"--h:75%\"><b class=\"num\">30</b><i style=\"--c:var(--c1);--f:18\"></i>…</div></div><span>北區</span></div>…</div></div>"
+}

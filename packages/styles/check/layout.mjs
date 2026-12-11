@@ -244,7 +244,8 @@ function kinds(el, ix) {
   if (role(el) === 'tabpanel' || ['TabPanel', 'TabsContent'].includes(comp) || /^(mat-tab|nz-tab|el-tab-pane|a-tab-pane|v-window-item|p-tabpanel)$/.test(tag)) k.add('panel');
   if (role(el) === 'tablist' || ['Tabs', 'DetailTabs'].includes(comp) || /^(mat-tab-group|nz-tabset|el-tabs|a-tabs|v-tabs|p-tabview|p-tabs)$/.test(tag) || has(el, /(^|-)(detail-)?tabs$|^tabs?-(list|nav)$|^nav-tabs$/i)) k.add('tabs');
   if (['StatRow', 'SegmentedBar', 'MetricNum'].includes(comp) || has(el, /(^|-)(kpi|kpis|stat|stats|metric|metrics|statistic|scorecard)(-|$)/i)) k.add('stat');
-  if (/(^|-)(segmented-?bar|progress-?bar|meter)$/i.test(tag)) k.add('chart');   // 比例條、進度條：圖例的 <ul> 不算資料列表
+  if (/(^|-)(segmented-?bar|progress-?bar|meter)$/i.test(tag)) k.add('chart');
+  if (['BarChart', 'LineChart', 'PieChart', 'StackedChart'].includes(comp)) k.add('chart');   // 套件圖表（Angular 是 ccBarChart 屬性）   // 比例條、進度條：圖例的 <ul> 不算資料列表
   if (tag === 'canvas' || !/^(th|td|tr|li|span|p|a|button|label)$/.test(tag) && has(el,/(^|-)(chart|charts|echarts?|apexchart|highcharts?|ngx-charts[\w-]*|sparkline)(-|$)/i) || /Chart$/.test(el.tag) || attr(el, 'echarts') !== undefined) k.add('chart');
   if (/^h[1-6]$/.test(tag)) k.add('h' + tag[1]);
   else if (role(el) === 'heading') k.add('h' + (av(el, 'aria-level') || '2'));

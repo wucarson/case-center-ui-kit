@@ -99,3 +99,24 @@ export const BLOCK = {
     { id: 'd2', heading: '工單 D-1003 後天到期', text: '王小明 負責', time: '12-09', icon: 'due' as const, tone: 'warn' as const },
   ],
 };
+
+/** 圖表範例頁（?page=charts）：戰情室情境的假資料 */
+export const CHART = {
+  stats: [{ label: '未處理告警', value: 23, unit: '件', hot: true }, { label: '本月告警', value: 120, unit: '件' }, { label: '平均處理時間', value: 18, unit: '分鐘' }],
+  week: [
+    { label: '週一', value: 42 }, { label: '週二', value: 58 }, { label: '週三', value: 75 }, { label: '週四', value: 96 },
+    { label: '週五', value: 64 }, { label: '週六', value: 30 }, { label: '週日', value: 22 },
+  ],
+  months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+  trend: [
+    { name: '今年', values: [42, 48, 45, 58, 62, 55, 70, 76, 72, 84, 90, 96] },
+    { name: '去年', values: [32, 35, 38, 40, 44, 46, 50, 52, 55, 58, 61, 64] },
+  ],
+  kinds: [{ label: '設備異常', value: 48 }, { label: '通訊中斷', value: 32 }, { label: '電力', value: 24 }, { label: '環境', value: 16 }],
+  areas: ['北區', '中區', '南區', '東區', '離島'],
+  levels: [
+    { name: '緊急', values: [6, 4, 8, 3, 1] },
+    { name: '重要', values: [12, 9, 14, 6, 3] },
+    { name: '一般', values: [18, 15, 20, 9, 5] },
+  ],
+};

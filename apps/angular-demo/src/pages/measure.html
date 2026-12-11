@@ -1,0 +1,11 @@
+<div class="ly-page" data-layout="dashboard">
+  <header class="ly-head"><h1>量測</h1></header>
+  <section class="ly-kpi" aria-label="重點數字"><div ccStatTrend [items]="m.stats"></div></section>
+  <section class="ly-body">
+    <section class="ly-panel ly-wide" aria-labelledby="ms-gg"><h2 id="ms-gg">即時負載</h2><div class="gauges">@for (g of m.gauges; track g.label) {<div ccGauge [label]="g.label" [value]="g.value" [min]="g.min" [max]="g.max" [warn]="g.warn" [danger]="g.danger" [unit]="g.unit"></div>}</div></section>
+    <section class="ly-panel" aria-labelledby="ms-mt"><h2 id="ms-mt">使用量</h2><div class="mts">@for (x of m.meters; track x.label) {<div ccMeter [label]="x.label" [value]="x.value" [warn]="x.warn" [danger]="x.danger"></div>}<div ccMeter [label]="m.blocks.label" [value]="m.blocks.value" [warn]="m.blocks.warn" [danger]="m.blocks.danger" [variant]="m.blocks.variant"></div><div ccMeter [label]="m.signal.label" [value]="m.signal.value" [steps]="m.signal.steps"></div></div></section>
+    <section class="ly-panel ly-wide" aria-labelledby="ms-sp"><h2 id="ms-sp">各區負載・近 24 小時</h2>
+      <div class="spl">@for (l of m.loads; track l.label) {<div class="spr" [class.hi]="last(l.values) >= m.threshold"><span>{{ l.label }}</span><div ccSparkline [values]="l.values" [min]="40" [max]="92" [threshold]="m.threshold"></div><b class="num">{{ last(l.values) }}%</b></div>}</div>
+    </section>
+  </section>
+</div>

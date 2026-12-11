@@ -120,3 +120,28 @@ export const CHART = {
     { name: '一般', values: [18, 15, 20, 9, 5] },
   ],
 };
+
+/** 量測範例頁（?page=measure）：趨勢統計卡、儀表、量表、迷你趨勢線，戰情室情境的假資料 */
+const load = (k: number) => Array.from({ length: 24 }, (_, s) => Math.round([64, 58, 72, 54][k] + [11, 9, 8, 8][k] * Math.sin(s / 2.2 + k * 1.7) + (k === 2 ? 9 * Math.max(0, Math.sin(s / 4)) : 0) + ((s * 7 + k * 3) % 5) - 2));
+export const MEASURE = {
+  stats: [
+    { label: '未處理告警', value: 23, unit: '件', delta: 15, better: 'down' as const, trend: [12, 14, 13, 15, 17, 16, 18, 20, 19, 21, 20, 23], baseline: 17 },
+    { label: '平均處理時間', value: 18, unit: '分鐘', delta: -8, better: 'down' as const, trend: [26, 25, 26, 24, 23, 23, 22, 21, 20, 20, 19, 18], baseline: 22 },
+    { label: '本月結案', value: 842, unit: '件', target: 1000 },
+  ],
+  gauges: [
+    { label: 'CPU 負載', value: 64, unit: '%', min: 0, max: 100, warn: 70, danger: 90 },
+    { label: '機房溫度', value: 31, unit: '°C', min: 15, max: 40, warn: 30, danger: 35 },
+    { label: 'UPS 負載', value: 45, unit: '%', min: 0, max: 100, warn: 75, danger: 90 },
+  ],
+  meters: [
+    { label: '磁碟空間', value: 62, warn: 75, danger: 90 },
+    { label: '記憶體', value: 78, warn: 75, danger: 90 },
+    { label: '頻寬使用', value: 93, warn: 75, danger: 90 },
+  ],
+  signal: { label: '訊號強度', value: 3, steps: 4 },
+  /** 方塊版：10 格，一格 10% */
+  blocks: { label: 'CPU 負載', value: 64, warn: 70, danger: 90, variant: 'blocks' as const },
+  threshold: 85,
+  loads: ['北區負載', '中區負載', '南區負載', '東區負載'].map((label, k) => ({ label, values: load(k) })),
+};

@@ -6,9 +6,12 @@ import {
   countUp, legendDotStyle, segmentBarLabel, segmentStyle, segmentTotal, statClass, statsStyle, type BarSegment, type StatItem,
 } from '@wucarson/amoebic-core/metrics';
 import { fileTone, uploadBarLabel, uploadClass, uploadText, uploadWidth, type UploadStatus } from '@wucarson/amoebic-core/upload';
+import { fmtNum } from '@wucarson/amoebic-core/chart';
+import { DELTA_ARROW, deltaClass, deltaLabel, deltaText, targetPct, targetStyle, trendStatsStyle, type TrendStat } from '@wucarson/amoebic-core/measure';
 import { SvgPath } from './icon';
+import { Sparkline } from './measure';
 
-export type { BarSegment, StatItem, UploadStatus };
+export type { BarSegment, StatItem, TrendStat, UploadStatus };
 
 /** { '--c': 'x' } → '--c: x'（CSS 變數用 attr.style 綁，各版本行為一致） */
 const css = (o: Record<string, string>) => Object.entries(o).map(([k, v]) => k + ': ' + v).join('; ');
@@ -47,6 +50,31 @@ export class StatRow {
   readonly animate = input(false);
   protected readonly style = computed(() => css(statsStyle(this.items().length)));
   protected readonly cls = statClass;
+}
+
+/**
+ * 趨勢統計卡：數字＋和前期比較的變化（箭頭＝增減、顏色＝好壞）＋迷你趨勢線或目標進度。
+ *   <div ccStatTrend [items]="stats"></div>
+ */
+@Component({
+  selector: '[ccStatTrend]',
+  imports: [MetricNum, Sparkline, SvgPath],
+  host: { class: 'stats', role: 'list', '[attr.style]': 'style()' },
+  template: `@for (s of items(); track s.label) {<div class="stat" role="listitem"><span>{{ s.label }}</span><div class="st-m"><p><b [ccNum]="s.value" [animate]="animate()"></b>@if (s.unit) {<small>{{ s.unit }}</small>}</p>@if (s.trend && s.target == null) {<div ccSparkline [values]="s.trend" [baseline]="s.baseline"></div>}</div>@if (s.delta != null) {<p class="st-dr"><strong [class]="dCls(s)" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" [ccPath]="arrow"></svg><i class="num">{{ dText(s.delta) }}</i></strong><em aria-hidden="true">{{ s.compare ?? '較昨日' }}</em><em class="st-sr">{{ dLabel(s) }}</em></p>}@if (s.target != null) {<div class="st-t" [attr.style]="tStyle(s)"><i></i><p class="st-tc"><strong class="num">{{ tPct(s) }}%</strong><em>已達成</em><em class="r">目標</em><strong class="num">{{ num(s.target) }}</strong></p></div>}</div>}`,
+})
+export class StatTrend {
+  /** 2–4 個數字；每個可加變化（delta）、近期走勢（trend）或目標（target） */
+  readonly items = input.required<TrendStat[]>();
+  /** 數字變動時滾動更新 */
+  readonly animate = input(false);
+  protected readonly style = computed(() => css(trendStatsStyle(this.items().length)));
+  protected readonly arrow = DELTA_ARROW;
+  protected readonly num = fmtNum;
+  protected readonly dText = deltaText;
+  protected dCls(s: TrendStat) { return deltaClass(s.delta ?? 0, s.better); }
+  protected dLabel(s: TrendStat) { return deltaLabel(s.delta ?? 0, s.better, s.compare); }
+  protected tStyle(s: TrendStat) { return css(targetStyle(s.value, s.target ?? 0)); }
+  protected tPct(s: TrendStat) { return targetPct(s.value, s.target ?? 0); }
 }
 
 /**

@@ -1,0 +1,86 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "sparkline",
+  "title": "迷你趨勢線",
+  "tier": "logic",
+  "logic": "core/measure.ts",
+  "description": "沒有座標軸的小折線；可加門檻（灰色虛線）或基準線（灰色點線），右端圓點是目前值。平常用主色，超過門檻時由頁面改 tone=\"bad\"。",
+  "use": "表格、清單、統計卡或句子裡看走勢（各站點負載、近 24 小時）。",
+  "instead": [
+    {
+      "when": "要讀精確數值或比較多條線",
+      "use": "line-chart"
+    },
+    {
+      "when": "只看目前值落在哪個區間",
+      "use": "gauge"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".spk",
+      "element": "div",
+      "classes": {
+        "spk": "迷你趨勢線",
+        "ok": "線色：成功",
+        "warn": "線色：警示",
+        "bad": "線色：危險",
+        "sm": "句子裡的小尺寸（標籤用 span）"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "img"
+          ]
+        },
+        "aria-hidden": {
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "label": "單獨使用時用 role=\"img\" 寫出走勢與目前值；旁邊已有數字時 aria-hidden"
+    },
+    {
+      "name": "line",
+      "selector": ".spk .spk-l",
+      "element": "path",
+      "classes": {
+        "spk-l": "線"
+      }
+    },
+    {
+      "name": "threshold",
+      "selector": ".spk .spk-th",
+      "element": "line",
+      "classes": {
+        "spk-th": "門檻（灰色虛線）"
+      }
+    },
+    {
+      "name": "baseline",
+      "selector": ".spk .spk-bl",
+      "element": "line",
+      "classes": {
+        "spk-bl": "基準線（灰色點線）"
+      }
+    },
+    {
+      "name": "dot",
+      "selector": ".spk > .spk-d",
+      "element": "i",
+      "classes": {
+        "spk-d": "目前值（右端圓點）"
+      }
+    }
+  ],
+  "properties": [
+    {
+      "name": "--spk-c",
+      "default": "var(--primary)",
+      "description": "線色（tone 會改這個）"
+    }
+  ],
+  "example": "<div class=\"spk\" aria-hidden=\"true\"><svg viewBox=\"0 0 100 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><defs>…</defs><line class=\"spk-th\" x1=\"0\" x2=\"100\" y1=\"5.8\" y2=\"5.8\"/><g><path fill=\"url(#spk1)\" d=\"…\"/><path class=\"spk-l\" d=\"M0,13.8L9.1,12.8…\"/></g></svg><i class=\"spk-d\" style=\"top:12.97%\"></i></div>"
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "stat-trend",
+  "title": "趨勢統計卡",
+  "tier": "logic",
+  "logic": "core/measure.ts",
+  "description": "統計卡加上和前期比較的變化（箭頭是增減、顏色是好壞，不分好壞用中性灰），以及迷你趨勢線或目標進度。",
+  "use": "戰情室、總覽頁最上方的重點數字，要看出比之前好或壞。",
+  "instead": [
+    {
+      "when": "只要數字、不用比較",
+      "use": "stat-row"
+    },
+    {
+      "when": "超過 4 個數字",
+      "use": "data-table"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".stats",
+      "element": "div",
+      "classes": {
+        "stats": "統計卡列"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "list"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "stat",
+      "selector": ".stats > .stat",
+      "element": "div",
+      "classes": {
+        "stat": "一張卡"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "listitem"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "main",
+      "selector": ".stat > .st-m",
+      "element": "div",
+      "classes": {
+        "st-m": "數字＋迷你趨勢線"
+      }
+    },
+    {
+      "name": "delta",
+      "selector": ".st-dr > .st-d",
+      "element": "strong",
+      "classes": {
+        "st-d": "變化",
+        "up": "增加（箭頭朝上）",
+        "down": "減少（箭頭朝下）",
+        "good": "變好（成功色）",
+        "bad": "變差（危險色）",
+        "neu": "不分好壞（中性灰）"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "sr",
+      "selector": ".st-dr > .st-sr",
+      "element": "em",
+      "classes": {
+        "st-sr": "讀屏文字：比昨日增加 15%，變差"
+      }
+    },
+    {
+      "name": "target",
+      "selector": ".stat > .st-t",
+      "element": "div",
+      "classes": {
+        "st-t": "目標進度"
+      }
+    }
+  ],
+  "states": [
+    {
+      "on": ".st-d",
+      "name": "good",
+      "mark": ".good",
+      "description": "往好的方向變"
+    },
+    {
+      "on": ".st-d",
+      "name": "bad",
+      "mark": ".bad",
+      "description": "往壞的方向變"
+    }
+  ],
+  "example": "<div class=\"stats\" role=\"list\" style=\"--n:3\"><div class=\"stat\" role=\"listitem\"><span>未處理告警</span><div class=\"st-m\"><p><b class=\"num\">23</b><small>件</small></p><div class=\"spk\" aria-hidden=\"true\">…</div></div><p class=\"st-dr\"><strong class=\"st-d up bad\" aria-hidden=\"true\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 1.5l4.2 6.5H.8z\"/></svg><i class=\"num\">15%</i></strong><em aria-hidden=\"true\">較昨日</em><em class=\"st-sr\">比昨日增加 15%，變差</em></p></div>…</div>"
+}

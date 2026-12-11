@@ -1,0 +1,119 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "gauge",
+  "title": "儀表",
+  "tier": "logic",
+  "logic": "core/measure.ts",
+  "description": "240° 半環看目前值落在哪個區間；軌道上的小點是警告、危險門檻（數值越過時填背景色）。跨過門檻整個儀表換色，數字下方寫出狀態。",
+  "use": "CPU、溫度、負載率等有上下限的即時值；一個畫面 3–4 個以內。",
+  "instead": [
+    {
+      "when": "沒有上限或要看變化",
+      "use": "stat-trend"
+    },
+    {
+      "when": "多個項目並排比較、表格列或空間有限",
+      "use": "meter"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".gg",
+      "element": "div",
+      "classes": {
+        "gg": "儀表",
+        "warn": "跨過警告門檻",
+        "bad": "跨過危險門檻",
+        "gg-sm": "小：表格、側欄",
+        "gg-lg": "大：大螢幕的主角"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "meter"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        },
+        "aria-valuemin": {
+          "required": true
+        },
+        "aria-valuemax": {
+          "required": true
+        },
+        "aria-valuenow": {
+          "required": true
+        },
+        "aria-valuetext": {
+          "required": true
+        }
+      },
+      "label": "aria-label 是名稱；aria-valuetext 念出數值、單位與狀態，例：31 °C，警告"
+    },
+    {
+      "name": "value",
+      "selector": ".gg .gg-v",
+      "element": "path",
+      "classes": {
+        "gg-v": "數值弧"
+      }
+    },
+    {
+      "name": "tick",
+      "selector": ".gg .gg-k",
+      "element": "circle",
+      "classes": {
+        "gg-k": "門檻小點（空軌道上稍深灰）",
+        "on": "數值已越過，填背景色"
+      }
+    },
+    {
+      "name": "center",
+      "selector": ".gg .gg-m",
+      "element": "div",
+      "classes": {
+        "gg-m": "中央數字＋單位＋狀態"
+      }
+    },
+    {
+      "name": "status",
+      "selector": ".gg .gg-s",
+      "element": "em",
+      "classes": {
+        "gg-s": "狀態文字：正常／警告／危險（依 class 顯示一個）"
+      }
+    },
+    {
+      "name": "name",
+      "selector": ".gg > .gg-l",
+      "element": "p",
+      "classes": {
+        "gg-l": "名稱"
+      }
+    }
+  ],
+  "states": [
+    {
+      "on": ".gg",
+      "name": "warn",
+      "mark": ".warn",
+      "description": "數值 ≥ 警告門檻：弧線、數字、狀態換警示色"
+    },
+    {
+      "on": ".gg",
+      "name": "danger",
+      "mark": ".bad",
+      "description": "數值 ≥ 危險門檻：換危險色"
+    },
+    {
+      "on": ".gg-k",
+      "name": "passed",
+      "mark": ".on",
+      "description": "數值越過這個門檻：小點填背景色"
+    }
+  ],
+  "example": "<div class=\"gg warn\" role=\"meter\" aria-label=\"機房溫度\" aria-valuemin=\"15\" aria-valuemax=\"40\" aria-valuenow=\"31\" aria-valuetext=\"31 °C，警告\"><div class=\"gg-c\"><svg viewBox=\"0 0 120 100\" aria-hidden=\"true\"><path class=\"gg-tr\" d=\"…\"/><path class=\"gg-v\" d=\"…\" pathLength=\"100\" style=\"stroke-dasharray:64.00 200\"/><circle class=\"gg-k on\" cx=\"83\" cy=\"17\" r=\"2.6\"/><circle class=\"gg-k\" cx=\"104\" cy=\"49\" r=\"2.6\"/>…</svg><div class=\"gg-m\"><b class=\"num\">31</b><small>°C</small><em class=\"gg-s\"><i>正常</i><i>警告</i><i>危險</i></em></div></div><p class=\"gg-l\">機房溫度</p></div>"
+}

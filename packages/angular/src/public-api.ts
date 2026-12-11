@@ -9,6 +9,7 @@ export * from './field';
 export * from './hold';
 export * from './icon';
 export * from './listbox';
+export * from './measure';
 export * from './menu';
 export * from './metrics';
 export * from './overlay';

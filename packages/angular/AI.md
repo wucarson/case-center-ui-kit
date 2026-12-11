@@ -59,7 +59,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 區塊標題＋動作（section-actions） | `.ly-panel-head`＋`<button ccButton>`（Button） | 卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。 |
 | 表單操作列（form-actions） | `<button ccButton>`（Button）＋`<button ccButton>`（Button） | 表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。 |
 
-## 元件（40 個）
+## 元件（44 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
 |---|---|---|---|
 | 頭像群組（avatar-group） | `<div ccAvatarGroup>`（AvatarGroup） | 列表、卡片上的負責人、成員。 | 需要看到完整名單 → `<div ccDataTable>`（DataTable） |
@@ -76,11 +76,13 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 空狀態（empty-state） | `<div ccEmptyState>`（EmptyState） | 列表、表格、面板沒有資料時。 | 只是某一個欄位沒有值 → 直接顯示「—」 |
 | 篩選標籤（filter-chips） | `<div ccFilterChips>`（FilterChips） | 列表頁的篩選列。 | 選擇條件本身 → `<div ccMultiSelect>`（MultiSelect） |
 | 表單欄位（form-field） | `<div ccFormField>`（FormField）、`<input ccFieldControl>`（FieldControl） | 表單裡的文字輸入；下拉、多選放進來時也用同一個外框。單選、勾選清單、日期要標籤與錯誤訊息時，用群組（group）。 | 系統帶入、不能修改的值 → form-field 的唯讀狀態（.ro）；從固定選項挑一個 → `<div ccCombo>`（Combo） |
+| 儀表（gauge） | `<div ccGauge>`（Gauge） | CPU、溫度、負載率等有上下限的即時值；一個畫面 3–4 個以內。 | 沒有上限或要看變化 → `<div ccStatTrend>`（StatTrend）；多個項目並排比較、表格列或空間有限 → `<div ccMeter>`（Meter） |
 | 按住確認（hold-to-confirm） | `<div ccHoldConfirm>`（HoldConfirm） | 結案、送出審核這類不可逆、但不需要輸入資訊的動作。 | 偶爾才做的刪除 → `<div ccConfirmDialog>`（ConfirmDialog） |
 | 資訊提示（info-popover） | `<div ccInfoPopover>`（InfoPopover） | 指標的算法、欄位的意思等補充說明。 | 一定要讀到的資訊 → callout，直接寫在畫面上 |
 | 折線圖（line-chart） | `<div ccLineChart>`（LineChart） | 看隨時間的趨勢（每月告警數、每小時負載）。 | 類別比較、沒有時間順序 → `<div ccBarChart>`（BarChart）；要看組成 → `<div ccStackedChart>`（StackedChart） |
 | 列表項目（list-item） | `<li ccListItem>`（ListItem） | 通知、公告、活動紀錄這類一列一則訊息的資料。 | 欄位多、要排序或比對 → `<div ccDataTable>`（DataTable）；案件、工單的變更紀錄 → `<div ccTimeline>`（Timeline） |
 | 操作選單（menu） | `<div ccMenu>`（Menu）、`<div ccMenuPanel>`（MenuPanel） | 一列或一張卡片上的次要動作，常用動作仍放在外面。 | 只有一到兩個動作 → `<button ccButton>`（Button）；是在選一個值，不是執行動作 → `<div ccCombo>`（Combo） |
+| 量表（meter） | `<div ccMeter>`（Meter） | 磁碟、記憶體、頻寬等使用量；多個項目並排比較；表格列裡的負載。 | 數字本身是重點、只有一兩個值 → `<div ccGauge>`（Gauge）；工作完成多少 → 進度條，不用量表 |
 | 多選下拉（multi-select） | `<div ccMultiSelect>`（MultiSelect） | 篩選條件（部門、客戶），可複選。 | 只能選一個 → `<div ccCombo>`（Combo） |
 | 分頁（pagination） | `<div ccPagination>`（Pagination） | 列表、表格超過一頁時。 | 資料不多 → 一次顯示完，不分頁 |
 | 期間選擇（period-picker） | `<div ccPeriodPicker>`（PeriodPicker） | 報表、儀表板的資料期間。 | 只選一天 → `<div ccDatePicker>`（DatePicker） |
@@ -90,9 +92,11 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 分段切換（segmented） | `<div ccSegmented>`（Segmented） | 切換檢視、時間範圍等短選項。 | 選項文字長或需要說明 → `<div ccRadioGroup>`（RadioGroup） |
 | 側邊選單（sidebar） | `<div ccSidebar>`（Sidebar） | 全站主要導覽。 | 同一頁內切換內容 → `<div ccTabs>`（Tabs） |
 | 骨架（skeleton） | `<div ccSkeleton>`（Skeleton） | 人員列、卡片等載入中的佔位。 | 很快完成的動作（例：儲存） → button 的送出中狀態（.is-load） |
+| 迷你趨勢線（sparkline） | `<div ccSparkline>`（Sparkline） | 表格、清單、統計卡或句子裡看走勢（各站點負載、近 24 小時）。 | 要讀精確數值或比較多條線 → `<div ccLineChart>`（LineChart）；只看目前值落在哪個區間 → `<div ccGauge>`（Gauge） |
 | 堆疊圖（stacked-chart） | `<div ccStackedChart>`（StackedChart） | 同時看總量與組成（各區告警依等級）。 | 只有一個系列 → `<div ccBarChart>`（BarChart）；只看一個整體的組成 → `<div ccPieChart>`（PieChart） |
 | 追蹤星號（star-toggle） | `<span ccStarToggle>`（StarToggle） | 追蹤案件、專案，之後在「我追蹤的」找得到。 | 要打分數 → 另外設計評分元件（star-toggle 只有追蹤／不追蹤） |
 | 統計卡（stat-row） | `<div ccStatRow>`（StatRow） | 報表、總覽頁的 KPI。 | 超過 4 個數字 → 分組或表格 |
+| 趨勢統計卡（stat-trend） | `<div ccStatTrend>`（StatTrend） | 戰情室、總覽頁最上方的重點數字，要看出比之前好或壞。 | 只要數字、不用比較 → `<div ccStatRow>`（StatRow）；超過 4 個數字 → `<div ccDataTable>`（DataTable） |
 | 狀態徽章（status-badge） | `<span ccStatusBadge>`（StatusBadge） | 列表狀態欄、頁首、卡片上的案件或工單狀態。 | 要讓人點選來篩選 → `<div ccFilterChips>`（FilterChips） |
 | 流程步驟（stepper） | `<div ccStepper>`（Stepper） | 案件、工單的處理階段。 | 步驟可以任意跳著填 → `<div ccTabs>`（Tabs） |
 | 開關（switch） | `<div ccSwitch>`（Switch） | 設定開或關，切換後馬上生效。 | 要按儲存才生效 → `<div ccCheckbox>`（Checkbox）；兩個以上選項，而且選項要看得到 → `<div ccSegmented>`（Segmented） |

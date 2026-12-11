@@ -1,0 +1,117 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "meter",
+  "title": "量表",
+  "tier": "logic",
+  "logic": "core/measure.ts",
+  "description": "橫條顯示數值在已知範圍內的位置；門檻是軌道上的灰色刻線，跨過時換色並寫出狀態。方塊版 10 格、一格 10%（不畫刻線）；分段版用在等級（越多越好）。",
+  "use": "磁碟、記憶體、頻寬等使用量；多個項目並排比較；表格列裡的負載。",
+  "instead": [
+    {
+      "when": "數字本身是重點、只有一兩個值",
+      "use": "gauge"
+    },
+    {
+      "when": "工作完成多少",
+      "use": "進度條，不用量表"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".mt",
+      "element": "div",
+      "classes": {
+        "mt": "量表",
+        "warn": "偏高（分段版：普通）",
+        "bad": "過高（分段版：微弱）"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "meter"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        },
+        "aria-valuemin": {
+          "required": true
+        },
+        "aria-valuemax": {
+          "required": true
+        },
+        "aria-valuenow": {
+          "required": true
+        },
+        "aria-valuetext": {
+          "required": true
+        }
+      },
+      "label": "aria-valuetext 念出數值與狀態，例：78%，偏高"
+    },
+    {
+      "name": "status",
+      "selector": ".mt .mt-s",
+      "element": "em",
+      "classes": {
+        "mt-s": "狀態文字（依 class 顯示一個），放在數值左邊"
+      }
+    },
+    {
+      "name": "value",
+      "selector": ".mt > b > i",
+      "element": "i",
+      "classes": {
+        "num": "數值：固定最右、等寬數字，各列對齊"
+      }
+    },
+    {
+      "name": "track",
+      "selector": ".mt > .mt-b",
+      "element": "div",
+      "classes": {
+        "mt-b": "軌道",
+        "steps": "分段版",
+        "blocks": "方塊版：10 格，一格 10%"
+      }
+    },
+    {
+      "name": "fill",
+      "selector": ".mt-b > i",
+      "element": "i",
+      "classes": {
+        "on": "方塊版、分段版亮起的一格"
+      }
+    },
+    {
+      "name": "tick",
+      "selector": ".mt-b > u",
+      "element": "u",
+      "classes": {}
+    }
+  ],
+  "states": [
+    {
+      "on": ".mt",
+      "name": "warn",
+      "mark": ".warn",
+      "description": "跨過警告門檻：數值條與狀態換警示色"
+    },
+    {
+      "on": ".mt",
+      "name": "danger",
+      "mark": ".bad",
+      "description": "跨過危險門檻：換危險色"
+    }
+  ],
+  "example": "<div class=\"mt warn\" role=\"meter\" aria-label=\"記憶體\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"78\" aria-valuetext=\"78%，偏高\"><span>記憶體</span><b><em class=\"mt-s\"><i>正常</i><i>偏高</i><i>過高</i></em><i class=\"num\">78%</i></b><div class=\"mt-b\" style=\"--p:78%\"><i></i><u style=\"--at:75%\"></u><u style=\"--at:90%\"></u></div></div>",
+  "properties": [
+    {
+      "name": "--j",
+      "default": "0",
+      "description": "方塊版每格的順序（依序亮起的延遲）"
+    }
+  ]
+}

@@ -5,8 +5,8 @@
   "instead": [{ "when": "要逐筆查找、處理", "use": "list-page" }],
   "regions": [
     { "name": "head", "class": "ly-head", "purpose": "頁面標題（h1）＋期間切換，期間影響整頁", "components": ["period-picker", "segmented"], "required": true },
-    { "name": "kpi", "class": "ly-kpi", "purpose": "最重要的 3–5 個數字，放最上方", "components": ["stat-row", "segmented-bar"], "required": true },
-    { "name": "body", "class": "ly-body", "purpose": "圖表與需要處理的清單；格線排列，重要的在左上", "components": ["line-chart", "bar-chart", "stacked-chart", "pie-chart", "data-table", "timeline", "empty-state", "skeleton"] }
+    { "name": "kpi", "class": "ly-kpi", "purpose": "最重要的 3–5 個數字，放最上方", "components": ["stat-trend", "stat-row", "segmented-bar"], "required": true },
+    { "name": "body", "class": "ly-body", "purpose": "圖表與需要處理的清單；格線排列，重要的在左上", "components": ["line-chart", "bar-chart", "stacked-chart", "pie-chart", "gauge", "meter", "sparkline", "data-table", "timeline", "empty-state", "skeleton"] }
   ],
   "rules": [
     { "id": "page-title", "do": "一個頁面標題（h1）", "dont": "沒有標題，只有圖表", "severity": "高", "check": "auto" },
@@ -15,7 +15,7 @@
     { "id": "period-control", "do": "期間切換放標題列，影響全頁", "dont": "每張圖表各自切期間，彼此對不上", "severity": "中", "check": "review" },
     { "id": "drill-down", "do": "數字卡、圖表可點進對應清單（帶篩選條件）", "dont": "看到異常數字卻點不進去", "severity": "中", "check": "review" },
     { "id": "chart-states", "do": "圖表有載入、沒資料、錯誤狀態", "dont": "沒資料時畫空座標軸", "severity": "中", "check": "review" },
-    { "id": "trend", "do": "會變動的數字附近期趨勢或與上期比較", "dont": "只有單一數字，看不出好壞", "severity": "低", "check": "review" }
+    { "id": "trend", "do": "會變動的數字附近期趨勢或與上期比較（趨勢統計卡 StatTrend：變化顏色照好壞）", "dont": "只有單一數字，看不出好壞", "severity": "低", "check": "review" }
   ],
   "skeleton": "<div class=\"ly-page\" data-layout=\"dashboard\">\n  <header class=\"ly-head\">\n    <h1>營運總覽</h1>\n    <div class=\"ly-tools\"><!-- PeriodPicker --></div>\n  </header>\n  <section class=\"ly-kpi\"><!-- StatRow：3–5 個數字 --></section>\n  <section class=\"ly-body\">\n    <section class=\"ly-panel ly-wide\"><h2>工單狀態</h2><!-- LineChart、StackedChart 或 SegmentedBar --></section>\n    <section class=\"ly-panel\"><h2>即將到期</h2><!-- ListItem 或 DataTable --></section>\n  </section>\n</div>",
   "responsive": ["1024px 以下：格線改兩欄；768px 以下：一欄，數字卡橫向捲動"],

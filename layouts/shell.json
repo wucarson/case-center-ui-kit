@@ -77,14 +77,14 @@
       "do": "側欄、頂部列、內容區塊離畫面邊緣與彼此都是 16px；內容區塊左右邊緣與頂部列切齊（每種寬度都要）",
       "dont": "頂部列和內容各用不同邊距，大螢幕或手機時邊緣錯開",
       "severity": "高",
-      "check": "review"
+      "check": "measure"
     },
     {
       "id": "same-level-style",
       "do": "頁面上同一層的區塊（側欄、頂部列、數字卡、內容區塊）用同一套圓角、陰影、底色、內距、間距",
       "dont": "把小格子樣式（如統計卡 12px 圓角、輕陰影）直接放在頁面上和大區塊並排",
       "severity": "高",
-      "check": "review"
+      "check": "measure"
     },
     {
       "id": "spacing-8",
@@ -98,49 +98,49 @@
       "do": "內層圓角＝外框圓角 − 間距；可滑過的項目（清單、側欄項目、搜尋框）離外框 8px，圓角跟著算",
       "dont": "內外圓角各自設定，滑過的底色和外框不同心",
       "severity": "中",
-      "check": "review"
+      "check": "measure"
     },
     {
       "id": "text-line",
       "do": "頁面標題、頂部列內容、區塊內文對齊同一條內緣（標題列內縮一個區塊內距）",
       "dont": "標題貼著區塊外緣，比其他文字往左突出",
       "severity": "中",
-      "check": "review"
+      "check": "measure"
     },
     {
       "id": "bar-heights",
       "do": "頂部列裡的元件同高（32px）",
       "dont": "搜尋框 40px、按鈕 32px 高低不齊",
       "severity": "低",
-      "check": "review"
+      "check": "measure"
     },
     {
       "id": "drawer-close",
       "do": "手機側欄抽屜有遮罩（.ly-scrim）：點遮罩、按 Esc、選項目都能關閉",
       "dont": "抽屜蓋住唯一的開關按鈕，打開後關不掉",
       "severity": "高",
-      "check": "review"
+      "check": "auto"
     },
     {
       "id": "scroll-shadow",
       "do": "橫向捲動區（overflow-x）用內距＋負外距預留陰影空間，延伸到畫面邊緣",
       "dont": "直接加 overflow-x: auto，卡片上下陰影被裁掉",
       "severity": "中",
-      "check": "review"
+      "check": "measure"
     },
     {
       "id": "rail",
       "do": "769–1024px 側欄預設收成圖示列，側欄鈕或點品牌列可展開；收合時滑過顯示名稱",
       "dont": "平板寬度仍放完整側欄，內容被擠窄",
       "severity": "中",
-      "check": "review"
+      "check": "measure"
     },
     {
       "id": "page-width",
       "do": "總覽、列表撐滿內容欄；詳情最寬 --layout-max、表單 760px，皆靠左；錯誤頁置中",
       "dont": "所有頁面一律限寬置中，大螢幕和撐滿的頂部列錯開",
       "severity": "中",
-      "check": "review"
+      "check": "measure"
     }
   ],
   "skeleton": "<div class=\"ly-shell\">\n  <aside class=\"ly-nav\"><!-- Sidebar --></aside>\n  <div class=\"ly-scrim\" aria-hidden=\"true\"><!-- 手機抽屜遮罩：點一下關閉 --></div>\n  <header class=\"ly-top\">\n    <div class=\"ly-top-start\">\n      <!-- 側欄鈕（ghost、icon=\"menu\"、class=\"ly-top-menu\"；769px 以上 aria-label=\"收合側欄\"，768px 以下 \"開啟選單\"） -->\n      <nav class=\"ly-crumb\" aria-label=\"麵包屑\"><a href=\"/cases\">案件管理</a><span aria-hidden=\"true\">/</span><span aria-current=\"page\">案件</span></nav>\n    </div>\n    <div class=\"ly-top-end\">\n      <!-- 系統狀態（選填）→ TagSearch（class=\"ly-top-search\"）→ 手機搜尋鈕（ghost、icon=\"search\"、class=\"ly-top-find\"、aria-expanded，點了在 .ly-top 加 .is-search）→ 語言（ghost、icon=\"globe\"、class=\"ly-top-lang\"、aria-label=\"語言：繁體中文\"）→ 深淺色（ghost、icon=\"sun\"／\"moon\"、class=\"ly-top-theme\"、aria-label=\"切換成淺色模式\"）→ 通知（ghost、icon=\"bell\"、class=\"ly-top-bell\"、data-count=\"3\"、aria-label=\"通知 3 則\"） -->\n      <button class=\"ly-top-user\" aria-haspopup=\"menu\" aria-label=\"帳號：王小明\"><i>王</i><span>王小明</span><!-- 下拉箭頭 --></button><!-- Menu：個人設定、登出 -->\n    </div>\n  </header>\n  <main class=\"ly-main\"><!-- 頁面：<div class=\"ly-page\" data-layout=\"…\"> --></main>\n</div>",

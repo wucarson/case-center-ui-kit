@@ -5,10 +5,12 @@
 //   npx amoebic explain <規則、元件、版型或積木> [--code]
 //   npx amoebic missing [路徑]｜npx amoebic missing --issue <名稱> [路徑]
 //   npx amoebic layout [路徑] [--review] [--json]：診斷頁面版面（只出報告，結束代碼 0）
+//   npx amoebic measure <網址…> [--widths 1920,1440,…] [--strict] [--json]：用 Chrome 實際量版面（--strict 有問題時結束代碼 2）
 // 結束代碼：0 沒有錯誤、1 無法執行、2 有錯誤
 import { RULES, check, format, loadIndex } from '../check/index.mjs';
 import { kitSpec } from '../check/rules/custom.mjs';
 import { formatLayout, layout, layoutOf, loadLayouts } from '../check/layout.mjs';
+import { WIDTHS, formatMeasure, measure } from '../check/measure.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -21,7 +23,7 @@ const HELP = `用法：
     --json                       JSON 輸出
   npx amoebic check [路徑]       檢查專案（預設目前資料夾）
     --changed                    只列 git 有改動的檔案
-    --fix                        自動換掉「完全等於 token」的寫死值
+    --fix                        自動換掉「完全等於 token」的寫死值；間距只差 2px 且最接近的 token 只有一個時也換
     --json                       JSON 輸出
     --report-unused-ignores      列出沒擋到問題的例外註解
   npx amoebic missing [路徑]     列出元件草稿（amoebic-custom/*.json：套件沒有的元件）
@@ -29,6 +31,11 @@ const HELP = `用法：
   npx amoebic layout [路徑]      診斷頁面版面：判斷版型、列出不符的規則與改法（只出報告）
     --review                     加列人工驗收項目
     --json                       JSON 輸出
+  npx amoebic measure <網址…>   用 Chrome 實際打開頁面，在 1920／1440／1024／900／768／390 量版面：外框邊緣切齊、文字對齊、同列同高、內外圓角、同層同樣式、陰影裁切、手機抽屜能否關閉（只出報告與改法）
+    --widths 1440,390            只量這些寬度
+    --strict                     有問題時結束代碼 2（CI 用）
+    --json                       JSON 輸出
+    找不到 Chrome 時設環境變數 CHROME=<執行檔路徑>
   npx amoebic explain <名稱>     積木（堆疊、ly-stack、篩選列、filter-bar；--code 印出這個專案框架的範例）、版型（清單頁、list-page）、規則（${RULES.map((r) => r.name).join('、')}）或元件（Switch、ccSwitch、switch、開關）的重點說明`;
 
 function explain(q) {
@@ -86,7 +93,7 @@ function explainBlock(ix, b) {
   else out.push('組成：' + b.parts.map((x) => `${title(x.use)}${x.required ? '' : '（選用）'}${x.note ? '：' + x.note : ''}`).join('＋'));
   if (b.where.length) out.push('放在：' + b.where.join('、'));
   if (b.instead.length) out.push('不適合時：' + b.instead.map((x) => `${x.when} → ${title(x.use)}`).join('；'));
-  out.push('規則：' + b.rules.map((r) => `${r.do}${r.check === 'auto' ? '（自動檢查）' : ''}`).join('；'));
+  out.push('規則：' + b.rules.map((r) => `${r.do}${r.check === 'auto' ? '（自動檢查）' : r.check === 'measure' ? '（自動量測：npx amoebic measure）' : ''}`).join('；'));
   out.push(b.examples ? `範例：npx amoebic explain ${b.name} --code（依專案框架）` : 'HTML：' + b.html.split('\n')[0] + (b.html.includes('\n') ? ' …' : ''));
   out.push(`規格：node_modules/@wucarson/amoebic-styles/blocks/${b.name}.json`);
   return out.join('\n');
@@ -193,6 +200,19 @@ try {
     const res = layout({ target: args[0] || '.' });
     if (flags.has('--json')) console.log(JSON.stringify({ ms: Math.round(res.ms), pages: res.pages.map(({ debug, ...p }) => p) }));
     else console.log(formatLayout(res, { review: flags.has('--review') }));
+  } else if (cmd === 'measure') {
+    // --widths 1440,390 或 --widths=1440,390
+    const wi = rest.findIndex((x) => x.startsWith('--widths'));
+    const wv = wi < 0 ? '' : rest[wi].includes('=') ? rest[wi].split('=')[1] : rest[wi + 1] || '';
+    const widths = wv ? wv.split(',').map(Number).filter((x) => x > 0) : WIDTHS;
+    const urls = args.filter((x) => x !== wv);
+    if (!urls.length) { console.error('amoebic：用法 npx amoebic measure <網址…>（例：http://localhost:4200/cases）'); process.exitCode = 1; }
+    else {
+      const res = await measure({ urls, widths, layouts: loadLayouts() });
+      if (flags.has('--json')) console.log(JSON.stringify(res));
+      else console.log(formatMeasure(res));
+      process.exitCode = flags.has('--strict') && res.pages.some((p) => p.findings.length) ? 2 : 0;
+    }
   } else if (cmd === 'info') {
     console.log(info(args[0] || '.', flags.has('--json')));
   } else if (cmd === 'explain') {

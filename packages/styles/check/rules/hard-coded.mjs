@@ -11,7 +11,7 @@ export default {
   explain: [
     '抓：專案樣式、style 屬性、樣式物件裡寫死的色碼（#hex、rgb()、hsl()、white…）、圓角 px、陰影、間距 px（margin、padding、gap）、字級 px（font-size）。',
     '間距用 var(--space-1…12)（4、8、12、16、20、24、32、40、48px）；排列優先用排列積木的 data-gap（npx amoebic explain 堆疊），字級用 var(--text-body|label|caption|title|headline|display)。',
-    '修：值完全等於 token 時換成 var(--token)（npx amoebic check --fix 自動換）；只是相近時訊息列出最接近的 token，確認後再換。',
+    '修：值完全等於 token 時換成 var(--token)（npx amoebic check --fix 自動換）；間距只差 2px 以內、最接近的 token 只有一個時（例：9px → --space-2），--fix 也會換；剛好在兩個中間（10px、6px）只列出建議，確認後再換。',
     '不抓：自訂變數的定義（--color-primary: #xxx 是改主題的正規做法；下載包另由 appearance 檢查）、var() 的備用值、calc()、負值與 4px 以下的微調、rem／em／%。',
     'token 依專案實際裝的 tokens.css，加上專案自己在 :root 改的值比對。',
     '資料本身的顏色（例：使用者自選的標籤色）寫例外：/* amoebic-ignore hard-coded: 使用者自選色 */',
@@ -55,6 +55,7 @@ export default {
         const T2 = kind === 'space' ? T.space : T.font, what = kind === 'space' ? '間距' : '字級';
         const exact = T2.exact(lit);
         if (exact) report(f, line, `${what} ${lit} → var(${exact})`, fix(range, exact));
+        else if (kind === 'space' && T2.nearOne(lit)) { const n = T2.nearOne(lit); report(f, line, `${what} ${lit} ≈ var(${n.name})（${n.v}，8px 規則）→ --fix 會換成 var(${n.name})`, fix(range, n.name)); }
         else { const n = T2.near(lit); if (n) report(f, line, `${what} ${lit} ≈ var(${n.name})（${n.v}）${kind === 'space' ? '；排列改用積木的 data-gap' : ''}`); }
       } else if (kind === 'radius') {
         const exact = T.radius(lit);

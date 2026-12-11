@@ -63,6 +63,8 @@ export function tokenTables(tokens) {
 const scale = (map) => ({
   exact: (px) => map.get(px),
   near: (px) => { let best; for (const [v, name] of map) { const d = Math.abs(parseFloat(v) - parseFloat(px)); if (!best || d < best.d) best = { name, v, d }; } return best; },
+  /** 只差 2px 以內、而且最接近的只有一個（不是剛好在兩個中間）：--fix 可以放心換 */
+  nearOne: (px) => { const ds = [...map].map(([v, name]) => ({ name, v, d: Math.abs(parseFloat(v) - parseFloat(px)) })).sort((a, b) => a.d - b.d); return ds[0] && ds[0].d <= 2 && (!ds[1] || ds[1].d > ds[0].d) ? ds[0] : null; },
 });
 
 const flat = (v) => v.toLowerCase().replace(/\s+/g, ' ').replace(/\s*([(),/])\s*/g, '$1').trim();

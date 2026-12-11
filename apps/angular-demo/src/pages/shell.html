@@ -1,4 +1,4 @@
-<!-- 外框：側欄＋頂部列區塊（選單鈕、麵包屑｜系統狀態 → 搜尋 → 通知 → 帳號；768px 以下搜尋收成圖示鈕）＋內容區。 -->
+<!-- 外框：側欄＋頂部列區塊（選單鈕、麵包屑｜系統狀態 → 搜尋 → 語言 → 深淺色 → 通知 → 帳號；768px 以下搜尋收成圖示鈕）＋內容區。 -->
 <div class="ly-shell">
   <aside class="ly-nav" [class.open]="open()">
     <div ccSidebar [groups]="shell.groups" [value]="page()" (valueChange)="go($event)" [brand]="shell.brand" aria-label="主選單"></div>
@@ -12,6 +12,8 @@
       <span class="ly-top-status"><span>連線正常</span></span>
       <div ccTagSearch [tags]="tags" label="搜尋案件、工單" placeholder="搜尋（⌘K）" class="ly-top-search"></div>
       <button ccButton variant="ghost" [icon]="find() ? 'x' : 'search'" class="ly-top-find" [attr.aria-label]="find() ? '關閉搜尋' : '搜尋'" [attr.aria-expanded]="find()" (click)="find.set(!find())"></button>
+      <button ccButton variant="ghost" icon="globe" class="ly-top-lang" aria-haspopup="menu" aria-label="語言：繁體中文"></button>
+      <button ccButton variant="ghost" [icon]="theme() === 'dark' ? 'sun' : 'moon'" class="ly-top-theme" [attr.aria-label]="theme() === 'dark' ? '切換成淺色模式' : '切換成深色模式'" (click)="flip()"></button>
       <button ccButton variant="ghost" icon="bell" class="ly-top-bell" [attr.data-count]="shell.notices" [attr.aria-label]="'通知 ' + shell.notices + ' 則'"></button>
       <button ccButton variant="ghost" class="ly-top-user" aria-haspopup="menu" [attr.aria-label]="'帳號：' + shell.user.name"><i>{{ shell.user.initial }}</i><span>{{ shell.user.name }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
     </div>

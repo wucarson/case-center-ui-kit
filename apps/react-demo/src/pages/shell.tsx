@@ -1,13 +1,15 @@
 import { Button, Sidebar, TagSearch } from '@wucarson/amoebic-react';
 import { useState } from 'react';
-import { CASE_TAGS, SHELL, shellPageLabel } from '../../../shared/pages';
+import { CASE_TAGS, SHELL, currentTheme, setTheme, shellPageLabel } from '../../../shared/pages';
 import Dashboard from './dashboard';
 
-/** 外框：側欄＋頂部列區塊（選單鈕、麵包屑｜系統狀態 → 搜尋 → 通知 → 帳號；768px 以下搜尋收成圖示鈕）＋內容區。 */
+/** 外框：側欄＋頂部列區塊（選單鈕、麵包屑｜系統狀態 → 搜尋 → 語言 → 深淺色 → 通知 → 帳號；768px 以下搜尋收成圖示鈕）＋內容區。 */
 export default function Shell() {
   const [page, setPage] = useState('home');
   const [open, setOpen] = useState(false);
   const [find, setFind] = useState(false);
+  const [theme, setT] = useState(currentTheme);
+  const flip = () => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); setT(t); };
   return (
     <div className="ly-shell">
       <aside className={open ? 'ly-nav open' : 'ly-nav'}>
@@ -22,6 +24,8 @@ export default function Shell() {
           <span className="ly-top-status"><span>連線正常</span></span>
           <TagSearch tags={CASE_TAGS} label="搜尋案件、工單" placeholder="搜尋（⌘K）" className="ly-top-search" />
           <Button variant="ghost" icon={find ? 'x' : 'search'} className="ly-top-find" aria-label={find ? '關閉搜尋' : '搜尋'} aria-expanded={find} onClick={() => setFind(!find)} />
+          <Button variant="ghost" icon="globe" className="ly-top-lang" aria-haspopup="menu" aria-label="語言：繁體中文" />
+          <Button variant="ghost" icon={theme === 'dark' ? 'sun' : 'moon'} className="ly-top-theme" aria-label={theme === 'dark' ? '切換成淺色模式' : '切換成深色模式'} onClick={flip} />
           <Button variant="ghost" icon="bell" className="ly-top-bell" data-count={SHELL.notices} aria-label={`通知 ${SHELL.notices} 則`} />
           <Button variant="ghost" className="ly-top-user" aria-haspopup="menu" aria-label={`帳號：${SHELL.user.name}`}><i>{SHELL.user.initial}</i><span>{SHELL.user.name}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></Button>
         </div>

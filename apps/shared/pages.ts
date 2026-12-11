@@ -147,3 +147,7 @@ export const MEASURE = {
   threshold: 85,
   loads: ['北區負載', '中區負載', '南區負載', '東區負載'].map((label, k) => ({ label, values: load(k) })),
 };
+
+/** 外框頂部列的深淺色切換：讀目前主題（data-theme 或系統設定），切成另一個 */
+export const currentTheme = (): 'light' | 'dark' => (document.documentElement.dataset.theme as 'light' | 'dark') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+export const setTheme = (t: 'light' | 'dark') => { document.documentElement.dataset.theme = t; };

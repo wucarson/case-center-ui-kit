@@ -20,7 +20,7 @@
     { "id": "long-text", "do": "長名稱截斷時能看到全文（title 或點進詳情）", "dont": "截斷後無處可看完整內容", "severity": "中", "check": "review" },
     { "id": "bulk-actions", "do": "勾選後才出現批次操作，放表格上方", "dont": "批次按鈕一直顯示但不能按", "severity": "低", "check": "review" }
   ],
-  "skeleton": "<div class=\"ly-page\" data-layout=\"list-page\">\n  <header class=\"ly-head\">\n    <h1>案件</h1>\n    <div class=\"ly-tools\"><!-- Button（主要）：新增案件 --></div>\n  </header>\n  <div class=\"ly-filters\"><!-- TagSearch、FilterChips --></div>\n  <section class=\"ly-body\">\n    <!-- DataTable（一列一則訊息改用 <ul class=\"lst\"> + ListItem）＋ Pagination；沒資料用 EmptyState -->\n  </section>\n</div>",
+  "skeleton": "<div class=\"ly-page\" data-layout=\"list-page\">\n  <header class=\"ly-head\">\n    <h1>案件</h1>\n    <div class=\"ly-tools\"><!-- Button（主要，size=\"sm\"）：新增案件 --></div>\n  </header>\n  <div class=\"ly-filters\"><!-- TagSearch、FilterChips --></div>\n  <section class=\"ly-body\">\n    <!-- DataTable（一列一則訊息改用 <ul class=\"lst\"> + ListItem）＋ Pagination；沒資料用 EmptyState -->\n  </section>\n</div>",
   "responsive": ["768px 以下：篩選收成一個「篩選」按鈕＋抽屜；表格橫向捲動、第一欄固定"],
   "states": ["載入：骨架屏保留表格高度", "沒資料：EmptyState＋新增", "篩選沒結果：說明＋清除篩選", "錯誤：說明＋重試，保留篩選條件"],
   "review": ["瞇眼看：標題、主要操作、表格依序最明顯", "篩選和表格靠在一起，和標題列分開", "用最長的名稱、0 筆、1,000 筆各看一次不跑版", "Tab 順序：標題列 → 篩選 → 表格 → 分頁"],

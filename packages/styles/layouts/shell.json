@@ -3,21 +3,171 @@
   "title": "外框",
   "use": "所有頁面共用：左側導覽、頂部列、內容區。每頁只換內容區。",
   "regions": [
-    { "name": "nav", "class": "ly-nav", "purpose": "主要導覽：浮起的圓角區塊，離畫面左、上、下緣 16px；目前頁面要有選中狀態；項目超過 7 個要分組", "components": ["sidebar"], "required": true },
-    { "name": "top", "class": "ly-top", "purpose": "全域功能：浮起的圓角區塊（與內容區塊同樣式：卡片底色、圓角 --r-2xl、--shadow；手機 16px），撐滿內容欄，與側欄、畫面右緣、頂端各留 16px，高 56px、捲動時固定。左（.ly-top-start）：側欄鈕（.ly-top-menu，769px 以上收合／展開側欄，768px 以下開關抽屜）→ 麵包屑（.ly-crumb，最後一層是目前頁面）；右（.ly-top-end）：系統狀態（選填）→ 搜尋 → 語言（.ly-top-lang，地球圖示，點開語言選單）→ 深淺色（.ly-top-theme，深色時顯示太陽、淺色時顯示月亮）→ 通知 → 帳號（.ly-top-user：頭像＋名稱，點開選單有個人設定、登出）。768px 以下搜尋收成圖示鈕（.ly-top-find），點開時頂部列加 .is-search，搜尋展開成整列。不放頁面自己的操作", "components": ["button", "tag-search", "menu"] },
-    { "name": "main", "class": "ly-main", "purpose": "內容區：放清單頁、詳情頁、表單頁、儀表板或錯誤頁；左右內距 16px，區塊左右邊緣與頂部列對齊，頁面標題列（.ly-head）內縮一個區塊內距（24px，手機 16px），與麵包屑、卡片內文對齊；總覽、列表撐滿，詳情最寬 --layout-max、表單 760px，皆靠左（起點與頂部列對齊）", "required": true }
+    {
+      "name": "nav",
+      "class": "ly-nav",
+      "purpose": "主要導覽：浮起的圓角區塊，離畫面左、上、下緣 16px；目前頁面要有選中狀態；項目超過 7 個要分組",
+      "components": [
+        "sidebar"
+      ],
+      "required": true
+    },
+    {
+      "name": "top",
+      "class": "ly-top",
+      "purpose": "全域功能：浮起的圓角區塊（與內容區塊同樣式：卡片底色、圓角 --r-2xl、--shadow；手機 16px），撐滿內容欄，與側欄、畫面右緣、頂端各留 16px，高 56px、捲動時固定。左（.ly-top-start）：側欄鈕（.ly-top-menu，769px 以上收合／展開側欄，768px 以下開關抽屜）→ 麵包屑（.ly-crumb，最後一層是目前頁面）；右（.ly-top-end）：系統狀態（選填）→ 搜尋 → 語言（.ly-top-lang，地球圖示，點開語言選單）→ 深淺色（.ly-top-theme，深色時顯示太陽、淺色時顯示月亮）→ 通知 → 帳號（.ly-top-user：頭像＋名稱，點開選單有個人設定、登出）。768px 以下搜尋收成圖示鈕（.ly-top-find），點開時頂部列加 .is-search，搜尋展開成整列。不放頁面自己的操作",
+      "components": [
+        "button",
+        "tag-search",
+        "menu"
+      ]
+    },
+    {
+      "name": "main",
+      "class": "ly-main",
+      "purpose": "內容區：放清單頁、詳情頁、表單頁、儀表板或錯誤頁；左右內距 16px，區塊左右邊緣與頂部列對齊，頁面標題列（.ly-head）內縮一個區塊內距（24px，手機 16px），與麵包屑、卡片內文對齊；總覽、列表撐滿，詳情最寬 --layout-max、表單 760px，皆靠左（起點與頂部列對齊）",
+      "required": true
+    }
   ],
   "rules": [
-    { "id": "nav-current", "do": "目前頁面在導覽有選中狀態（aria-current=\"page\"）", "dont": "只靠網址或標題讓人猜在哪一頁", "severity": "高", "check": "review" },
-    { "id": "page-actions-in-page", "do": "頁面自己的操作放在內容區的標題列", "dont": "放在全域頂部列", "severity": "中", "check": "review" },
-    { "id": "top-icon-labels", "do": "頂部列只有圖示的按鈕都有 aria-label；通知數字寫進 label（「通知 3 則」）", "dont": "圖示按鈕沒有名稱，讀屏只念「按鈕」", "severity": "高", "check": "auto" },
-    { "id": "crumb-current", "do": "麵包屑最後一層是目前頁面（aria-current=\"page\"，不是連結），名稱和頁面標題一致", "dont": "麵包屑和頁面標題寫不同名稱，或最後一層也能點", "severity": "中", "check": "review" },
-    { "id": "top-account", "do": "帳號放頂部列最右（.ly-top-user），登出放在它的選單裡；側欄底部不重複放", "dont": "頂部列與側欄各放一個帳號，或登出藏在別頁", "severity": "中", "check": "review" },
-    { "id": "skip-link", "do": "頁面最前面有「跳到主要內容」連結，內容區用 <main>", "dont": "鍵盤要先按過整個導覽才到內容", "severity": "中", "check": "review" }
+    {
+      "id": "nav-current",
+      "do": "目前頁面在導覽有選中狀態（aria-current=\"page\"）",
+      "dont": "只靠網址或標題讓人猜在哪一頁",
+      "severity": "高",
+      "check": "review"
+    },
+    {
+      "id": "page-actions-in-page",
+      "do": "頁面自己的操作放在內容區的標題列",
+      "dont": "放在全域頂部列",
+      "severity": "中",
+      "check": "review"
+    },
+    {
+      "id": "top-icon-labels",
+      "do": "頂部列只有圖示的按鈕都有 aria-label；通知數字寫進 label（「通知 3 則」）",
+      "dont": "圖示按鈕沒有名稱，讀屏只念「按鈕」",
+      "severity": "高",
+      "check": "auto"
+    },
+    {
+      "id": "crumb-current",
+      "do": "麵包屑最後一層是目前頁面（aria-current=\"page\"，不是連結），名稱和頁面標題一致",
+      "dont": "麵包屑和頁面標題寫不同名稱，或最後一層也能點",
+      "severity": "中",
+      "check": "review"
+    },
+    {
+      "id": "top-account",
+      "do": "帳號放頂部列最右（.ly-top-user），登出放在它的選單裡；側欄底部不重複放",
+      "dont": "頂部列與側欄各放一個帳號，或登出藏在別頁",
+      "severity": "中",
+      "check": "review"
+    },
+    {
+      "id": "skip-link",
+      "do": "頁面最前面有「跳到主要內容」連結，內容區用 <main>",
+      "dont": "鍵盤要先按過整個導覽才到內容",
+      "severity": "中",
+      "check": "review"
+    },
+    {
+      "id": "frame-edges",
+      "do": "側欄、頂部列、內容區塊離畫面邊緣與彼此都是 16px；內容區塊左右邊緣與頂部列切齊（每種寬度都要）",
+      "dont": "頂部列和內容各用不同邊距，大螢幕或手機時邊緣錯開",
+      "severity": "高",
+      "check": "review"
+    },
+    {
+      "id": "same-level-style",
+      "do": "頁面上同一層的區塊（側欄、頂部列、數字卡、內容區塊）用同一套圓角、陰影、底色、內距、間距",
+      "dont": "把小格子樣式（如統計卡 12px 圓角、輕陰影）直接放在頁面上和大區塊並排",
+      "severity": "高",
+      "check": "review"
+    },
+    {
+      "id": "spacing-8",
+      "do": "間距照 8px 規則（細部 4px 半格）：區塊間距 --layout-gap（16px，手機 8px）、區塊內距 24px（手機 16px）",
+      "dont": "出現 20、12、9 這類零散值，或元件內建間距與版型間距兩層互蓋",
+      "severity": "中",
+      "check": "review"
+    },
+    {
+      "id": "nested-radius",
+      "do": "內層圓角＝外框圓角 − 間距；可滑過的項目（清單、側欄項目、搜尋框）離外框 8px，圓角跟著算",
+      "dont": "內外圓角各自設定，滑過的底色和外框不同心",
+      "severity": "中",
+      "check": "review"
+    },
+    {
+      "id": "text-line",
+      "do": "頁面標題、頂部列內容、區塊內文對齊同一條內緣（標題列內縮一個區塊內距）",
+      "dont": "標題貼著區塊外緣，比其他文字往左突出",
+      "severity": "中",
+      "check": "review"
+    },
+    {
+      "id": "bar-heights",
+      "do": "頂部列裡的元件同高（32px）",
+      "dont": "搜尋框 40px、按鈕 32px 高低不齊",
+      "severity": "低",
+      "check": "review"
+    },
+    {
+      "id": "drawer-close",
+      "do": "手機側欄抽屜有遮罩（.ly-scrim）：點遮罩、按 Esc、選項目都能關閉",
+      "dont": "抽屜蓋住唯一的開關按鈕，打開後關不掉",
+      "severity": "高",
+      "check": "review"
+    },
+    {
+      "id": "scroll-shadow",
+      "do": "橫向捲動區（overflow-x）用內距＋負外距預留陰影空間，延伸到畫面邊緣",
+      "dont": "直接加 overflow-x: auto，卡片上下陰影被裁掉",
+      "severity": "中",
+      "check": "review"
+    },
+    {
+      "id": "rail",
+      "do": "769–1024px 側欄預設收成圖示列，側欄鈕或點品牌列可展開；收合時滑過顯示名稱",
+      "dont": "平板寬度仍放完整側欄，內容被擠窄",
+      "severity": "中",
+      "check": "review"
+    },
+    {
+      "id": "page-width",
+      "do": "總覽、列表撐滿內容欄；詳情最寬 --layout-max、表單 760px，皆靠左；錯誤頁置中",
+      "dont": "所有頁面一律限寬置中，大螢幕和撐滿的頂部列錯開",
+      "severity": "中",
+      "check": "review"
+    }
   ],
   "skeleton": "<div class=\"ly-shell\">\n  <aside class=\"ly-nav\"><!-- Sidebar --></aside>\n  <div class=\"ly-scrim\" aria-hidden=\"true\"><!-- 手機抽屜遮罩：點一下關閉 --></div>\n  <header class=\"ly-top\">\n    <div class=\"ly-top-start\">\n      <!-- 側欄鈕（ghost、icon=\"menu\"、class=\"ly-top-menu\"；769px 以上 aria-label=\"收合側欄\"，768px 以下 \"開啟選單\"） -->\n      <nav class=\"ly-crumb\" aria-label=\"麵包屑\"><a href=\"/cases\">案件管理</a><span aria-hidden=\"true\">/</span><span aria-current=\"page\">案件</span></nav>\n    </div>\n    <div class=\"ly-top-end\">\n      <!-- 系統狀態（選填）→ TagSearch（class=\"ly-top-search\"）→ 手機搜尋鈕（ghost、icon=\"search\"、class=\"ly-top-find\"、aria-expanded，點了在 .ly-top 加 .is-search）→ 語言（ghost、icon=\"globe\"、class=\"ly-top-lang\"、aria-label=\"語言：繁體中文\"）→ 深淺色（ghost、icon=\"sun\"／\"moon\"、class=\"ly-top-theme\"、aria-label=\"切換成淺色模式\"）→ 通知（ghost、icon=\"bell\"、class=\"ly-top-bell\"、data-count=\"3\"、aria-label=\"通知 3 則\"） -->\n      <button class=\"ly-top-user\" aria-haspopup=\"menu\" aria-label=\"帳號：王小明\"><i>王</i><span>王小明</span><!-- 下拉箭頭 --></button><!-- Menu：個人設定、登出 -->\n    </div>\n  </header>\n  <main class=\"ly-main\"><!-- 頁面：<div class=\"ly-page\" data-layout=\"…\"> --></main>\n</div>",
-  "responsive": ["1280px 以上：搜尋 280px；1279px 以下：搜尋 240px；1024px 以下：側欄預設收成圖示列（側欄鈕或點品牌列可展開），左右邊距 20px，系統狀態只留燈號；768px 以下：側欄改成抽屜，由選單鈕開關；側欄抽屜離邊緣 16px，後面加遮罩（.ly-scrim，點一下或按 Esc 關閉）；頂部列區塊離左右 16px、高 48px、圓角 16px，上方加安全區域；麵包屑只留目前頁面，帳號只留頭像，搜尋收成圖示鈕"],
-  "states": ["載入：內容區骨架屏，外框不閃爍", "沒有權限：內容區放錯誤頁（403），外框保留"],
-  "review": ["換頁時只有內容區變，外框不跳動", "頂部列捲動時固定，高度不隨頁面改變；側欄與頂部列間距 16px，頂部列內的內容與頁面標題、表格對齊", "頂部列由左到右：選單鈕 → 麵包屑，狀態 → 搜尋 → 語言 → 深淺色 → 通知 → 帳號", "讀屏逐一念出頂部列按鈕：選單、搜尋、語言（含目前語言）、切換深淺色、通知幾則、帳號", "鍵盤順序：跳到內容 → 導覽 → 頂部列 → 內容", "目前頁面在導覽一眼看得出來"],
-  "migrate": ["導覽、頂部列、內容區拆成三塊，內容區包 <main class=\"ly-main\">", "導覽改用 Sidebar，目前頁面加 aria-current", "頁面自己的按鈕從頂部列移回各頁標題列", "頂部列分成左右兩組（.ly-top-start／.ly-top-end），圖示按鈕補 aria-label", "帳號從側欄底部移到頂部列右側（.ly-top-user），左側補麵包屑（.ly-crumb）"]
+  "responsive": [
+    "1280px 以上：搜尋 280px；1279px 以下：搜尋 240px；1024px 以下：側欄預設收成圖示列（側欄鈕或點品牌列可展開），左右邊距 20px，系統狀態只留燈號；768px 以下：側欄改成抽屜，由選單鈕開關；側欄抽屜離邊緣 16px，後面加遮罩（.ly-scrim，點一下或按 Esc 關閉）；頂部列區塊離左右 16px、高 48px、圓角 16px，上方加安全區域；麵包屑只留目前頁面，帳號只留頭像，搜尋收成圖示鈕"
+  ],
+  "states": [
+    "載入：內容區骨架屏，外框不閃爍",
+    "沒有權限：內容區放錯誤頁（403），外框保留"
+  ],
+  "review": [
+    "換頁時只有內容區變，外框不跳動",
+    "頂部列捲動時固定，高度不隨頁面改變；側欄與頂部列間距 16px，頂部列內的內容與頁面標題、表格對齊",
+    "頂部列由左到右：選單鈕 → 麵包屑，狀態 → 搜尋 → 語言 → 深淺色 → 通知 → 帳號",
+    "讀屏逐一念出頂部列按鈕：選單、搜尋、語言（含目前語言）、切換深淺色、通知幾則、帳號",
+    "鍵盤順序：跳到內容 → 導覽 → 頂部列 → 內容",
+    "目前頁面在導覽一眼看得出來",
+    "每種寬度（1920、1440、1024、900、768、390）量過：外框邊距、區塊間距、內距、圓角一致，邊緣切齊、無橫向捲動",
+    "同一層區塊圓角、陰影一致；內層圓角＝外框圓角 − 間距",
+    "頁面標題、頂部列內容、區塊內文對齊同一條內緣",
+    "手機抽屜點遮罩、按 Esc 都能關；捲動區的陰影沒有被裁切"
+  ],
+  "migrate": [
+    "導覽、頂部列、內容區拆成三塊，內容區包 <main class=\"ly-main\">",
+    "導覽改用 Sidebar，目前頁面加 aria-current",
+    "頁面自己的按鈕從頂部列移回各頁標題列",
+    "頂部列分成左右兩組（.ly-top-start／.ly-top-end），圖示按鈕補 aria-label",
+    "帳號從側欄底部移到頂部列右側（.ly-top-user），左側補麵包屑（.ly-crumb）"
+  ]
 }

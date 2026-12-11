@@ -30,7 +30,7 @@
     { "id": "art-fallback", "do": "不支援 WebGL 時顯示 .ly-error-art 裡的文字狀態碼或圖示；不支援的瀏覽器範本不放主視覺", "dont": "沒有備用內容，WebGL 失敗時留一塊空白", "severity": "中", "check": "review" },
     { "id": "art-motion", "do": "系統開啟減少動態時，燈管完整點亮、不閃；畫面捲出或分頁切走時暫停", "dont": "減少動態時仍播點燈閃爍、接觸不良閃爍", "severity": "中", "check": "review" }
   ],
-  "skeleton": "<!-- 登入後：放在外框 <main class=\"ly-main\"> 裡；維護中、未登入：外面包 <main class=\"ly-error-page\"> 整頁置中 -->\n<div class=\"ly-page ly-error\" data-layout=\"error-page\">\n  <div class=\"ly-error-art\" aria-hidden=\"true\"><p class=\"ly-error-code\">404</p></div>  <!-- 主視覺（選用）：ErrorArt 元件；不用時只放 <p class=\"ly-error-code\" aria-hidden=\"true\">404</p> -->\n  <h1 class=\"ly-error-title\">找不到這個頁面</h1>\n  <p class=\"ly-error-msg\">網址可能打錯，或頁面已經移除。</p>\n  <div class=\"ly-error-actions\">\n    <!-- Button（主要）回首頁 -->\n    <!-- Button（outline）返回上一頁 -->\n  </div>\n  <!-- 系統錯誤才放：<p class=\"ly-error-foot\">追蹤編號 <code>A7F3-21C9</code>・2026/12/09 14:32</p> -->\n</div>",
+  "skeleton": "<!-- 登入後：放在外框 <main class=\"ly-main\"> 裡；維護中、未登入：外面包 <main class=\"ly-error-page\"> 整頁置中 -->\n<div class=\"ly-page ly-error\" data-layout=\"error-page\">\n  <div class=\"ly-error-art\" aria-hidden=\"true\"><p class=\"ly-error-code\">404</p></div>  <!-- 主視覺（選用）：ErrorArt 元件；不用時只放 <p class=\"ly-error-code\" aria-hidden=\"true\">404</p> -->\n  <h1 class=\"ly-error-title\">找不到這個頁面</h1>\n  <p class=\"ly-error-msg\">網址可能打錯，或頁面已經移除。</p>\n  <div class=\"ly-error-actions\">\n    <!-- Button（主要，size=\"sm\"）回首頁 -->\n    <!-- Button（outline）返回上一頁 -->\n  </div>\n  <!-- 系統錯誤才放：<p class=\"ly-error-foot\">追蹤編號 <code>A7F3-21C9</code>・2026/12/09 14:32</p> -->\n</div>",
   "responsive": [
     "看錯誤頁本身的寬度（容器查詢），不看視窗：放在外框內容區、手機、縮圖都一致",
     "寬度 440px 以下：按鈕撐滿、上下排，主要按鈕在上；主視覺縮成 240×110"
@@ -57,7 +57,7 @@
     "登入逾時：重新登入後回到原本的頁面",
     "操作太頻繁：倒數時重試鈕停用，倒數結束才能按",
     "不支援的瀏覽器：關掉 JavaScript 也看得到內容",
-    "主視覺：手機、平板、桌機的按鈕高度一致（48px），主視覺不擠壓標題",
+    "主視覺：手機、平板、桌機的按鈕高度一致（32px），主視覺不擠壓標題",
     "主視覺：開啟減少動態、停用 WebGL 時都看得到狀態碼或圖示"
   ],
   "migrate": [

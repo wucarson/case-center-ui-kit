@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 // Amoebic UI 專案檢查
 //   npx amoebic check [路徑] [--changed] [--fix] [--json] [--report-unused-ignores]
-//   npx amoebic explain <規則或元件>
+//   npx amoebic explain <規則、元件、版型或積木> [--code]
 //   npx amoebic missing [路徑]｜npx amoebic missing --issue <名稱> [路徑]
 //   npx amoebic layout [路徑] [--review] [--json]：診斷頁面版面（只出報告，結束代碼 0）
 // 結束代碼：0 沒有錯誤、1 無法執行、2 有錯誤
 import { RULES, check, format, loadIndex } from '../check/index.mjs';
 import { kitSpec } from '../check/rules/custom.mjs';
 import { formatLayout, layout, layoutOf, loadLayouts } from '../check/layout.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const flags = new Set(rest.filter((a) => a.startsWith('--')));
@@ -24,7 +26,7 @@ const HELP = `用法：
   npx amoebic layout [路徑]      診斷頁面版面：判斷版型、列出不符的規則與改法（只出報告）
     --review                     加列人工驗收項目
     --json                       JSON 輸出
-  npx amoebic explain <名稱>     版型（清單頁、list-page）、規則（${RULES.map((r) => r.name).join('、')}）或元件（Switch、ccSwitch、switch、開關）的重點說明`;
+  npx amoebic explain <名稱>     積木（堆疊、ly-stack、篩選列、filter-bar；--code 印出這個專案框架的範例）、版型（清單頁、list-page）、規則（${RULES.map((r) => r.name).join('、')}）或元件（Switch、ccSwitch、switch、開關）的重點說明`;
 
 function explain(q) {
   if (!q) return HELP;
@@ -33,9 +35,11 @@ function explain(q) {
   const ly = layoutOf(q);
   if (ly) return explainLayout(ly);
   const ix = loadIndex();
+  const bk = blockOf(ix, q);
+  if (bk) return explainBlock(ix, bk);
   const k = q.replace(/^</, '').replace(/>$/, '').replace(/^\[|\]$/g, '');
   const spec = kitSpec(ix, k);
-  if (!spec) return `找不到「${q}」。版型：${Object.values(loadLayouts()).map((s) => s.title).join('、')}；規則：${RULES.map((r) => r.name).join('、')}；元件：${Object.keys(ix.specs).join('、')}`;
+  if (!spec) return `找不到「${q}」。積木：${Object.values(ix.blocks || {}).map((b) => b.title).join('、')}；版型：${Object.values(loadLayouts()).map((s) => s.title).join('、')}；規則：${RULES.map((r) => r.name).join('、')}；元件：${Object.keys(ix.specs).join('、')}`;
   const s = ix.specs[spec], n = ix.names[spec];
   const out = [`${s.title}（${spec}）：${s.use}`];
   out.push(`React：${n.react.map((x) => `<${x}>`).join('、')}｜Vue：${n.vue.map((x) => `<${x}>`).join('、')}｜Angular：${n.angular.join('、')}`);
@@ -50,6 +54,38 @@ function explain(q) {
   if (s.form) out.push(`表單值：${s.form.value}（${s.form.prop}）`);
   if (s.keyboard?.length) out.push('鍵盤：' + s.keyboard.map((x) => `${x.keys} ${x.action}`).join('；'));
   out.push(`規格：node_modules/@wucarson/amoebic-styles/contracts/${spec}.json`);
+  return out.join('\n');
+}
+
+// 積木：名稱、中文、class（.ly-stack／ly-stack）都查得到
+function blockOf(ix, q) {
+  const k = q.replace(/^\./, '');
+  for (const [name, b] of Object.entries(ix.blocks || {})) if (name === k || b.title === q || b.class === k) return { name, ...b };
+  return null;
+}
+// 專案用哪個框架（看目前資料夾往上第一個 package.json）
+function projectFw() {
+  for (let d = process.cwd(); ; d = path.dirname(d)) {
+    try { const j = JSON.parse(fs.readFileSync(path.join(d, 'package.json'), 'utf8')); const deps = { ...j.dependencies, ...j.devDependencies }; return ['angular', 'vue', 'react'].find((f) => deps['@wucarson/amoebic-' + f] || deps[f === 'angular' ? '@angular/core' : f]) || 'react'; } catch {}
+    if (path.dirname(d) === d) return 'react';
+  }
+}
+// 積木：8 行內；--code 印出專案框架的完整範例
+function explainBlock(ix, b) {
+  const title = (n) => ix.blocks[n]?.title || ix.specs[n]?.title || n;
+  if (flags.has('--code')) {
+    if (!b.examples) return `${b.title}（${b.name}）是排列積木，三個框架寫法一樣：\n${b.html}`;
+    const fw = projectFw();
+    return `${b.title}（${b.name}）範例（${fw}）：\n${b.examples[fw]}`;
+  }
+  const out = [`${b.title}（${b.name}，${b.kind === 'arrange' ? '排列積木' : '組合積木'}）：${b.use}`];
+  if (b.kind === 'arrange') out.push(`寫法：.${b.class}${b.params.map((x) => `｜${x.attr}="${x.values.join('|')}"（${x.note}${x.default ? `；預設 ${x.default}` : ''}）`).join('')}`);
+  else out.push('組成：' + b.parts.map((x) => `${title(x.use)}${x.required ? '' : '（選用）'}${x.note ? '：' + x.note : ''}`).join('＋'));
+  if (b.where.length) out.push('放在：' + b.where.join('、'));
+  if (b.instead.length) out.push('不適合時：' + b.instead.map((x) => `${x.when} → ${title(x.use)}`).join('；'));
+  out.push('規則：' + b.rules.map((r) => `${r.do}${r.check === 'auto' ? '（自動檢查）' : ''}`).join('；'));
+  out.push(b.examples ? `範例：npx amoebic explain ${b.name} --code（依專案框架）` : 'HTML：' + b.html.split('\n')[0] + (b.html.includes('\n') ? ' …' : ''));
+  out.push(`規格：node_modules/@wucarson/amoebic-styles/blocks/${b.name}.json`);
   return out.join('\n');
 }
 

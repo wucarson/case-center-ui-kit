@@ -19,7 +19,7 @@
     { "id": "unsaved", "do": "有修改時離開要確認", "dont": "按到導覽就丟掉輸入", "severity": "高", "check": "review" },
     { "id": "keep-input", "do": "送出失敗保留所有輸入，只標出要修的欄位", "dont": "清空表單重來", "severity": "高", "check": "review" }
   ],
-  "skeleton": "<form class=\"ly-page\" data-layout=\"form-page\">\n  <header class=\"ly-head\"><h1>新增工單</h1></header>\n  <div class=\"ly-body\">\n    <fieldset class=\"ly-panel\"><legend>基本資料</legend><!-- FormField × N --></fieldset>\n  </div>\n  <footer class=\"ly-actions\"><!-- Button（次要）取消、Button（主要，type=\"submit\"）建立 --></footer>\n</form>",
+  "skeleton": "<form class=\"ly-page\" data-layout=\"form-page\">\n  <header class=\"ly-head\"><h1>新增工單</h1></header>\n  <div class=\"ly-body\">\n    <fieldset class=\"ly-panel\"><legend>基本資料</legend><!-- FormField × N --></fieldset>\n  </div>\n  <footer class=\"ly-actions\"><!-- Button（次要）取消、Button（主要，size=\"sm\"，type=\"submit\"）建立 --></footer>\n</form>",
   "responsive": ["768px 以下：全部一欄；送出列固定在底部"],
   "states": ["送出中：送出鈕顯示載入、停用，避免重複送出", "送出失敗：錯誤摘要＋欄位錯誤，保留輸入", "成功：回詳情頁或清單，顯示 Toast"],
   "review": ["瞇眼看：標題、各組標題、送出鈕依序最明顯", "必填有標示；選填不用每個都標", "故意送出空表單：錯誤摘要出現、焦點移過去、每項可點到欄位", "改了欄位再按導覽：會問要不要離開"],

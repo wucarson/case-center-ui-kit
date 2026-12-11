@@ -24,6 +24,9 @@ for (const [k, dir] of Object.entries(PKGS)) {
   ok(!files[k].some((f) => f.startsWith('src/')), `${info.name}：${info.files.length} 個檔案、${(info.size / 1024).toFixed(0)} KB，不含原始碼`);
 }
 ok(files.core.includes('dist/table.d.ts'), 'core 有型別檔');
+const skill = 'skills/amoebic-ui/SKILL.md';
+ok(files.styles.includes(skill) && fs.readFileSync(path.join(root, 'packages/styles', skill), 'utf8') === fs.readFileSync(path.join(root, skill), 'utf8'), 'styles 附 AI skill（npx skills sync 從套件連結），內容和 repo 的 skills/ 一致');
+ok(files.styles.filter((f) => f.startsWith('blocks/')).length === fs.readdirSync(path.join(root, 'blocks')).length, 'styles 有積木規格（blocks/）');
 ok(files.react.includes('dist/index.d.ts') && files.vue.includes('dist/index.d.ts'), 'react、vue 有型別檔');
 ok(files.angular.some((f) => f.startsWith('fesm2022/')), 'angular 是 Angular 套件格式（fesm2022）');
 ok(/^['"]use client['"];/.test(fs.readFileSync(path.join(root, 'packages/react/dist/index.js'), 'utf8')), "react 入口第一行是 'use client'（Next.js Server Component 可直接引入）");

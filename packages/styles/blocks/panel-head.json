@@ -1,0 +1,23 @@
+{
+  "name": "panel-head",
+  "title": "區塊標題列",
+  "kind": "arrange",
+  "class": "ly-panel-head",
+  "use": "卡片最上方一列：標題（h2）、狀態、右側動作；下一行可放一句說明（p）。",
+  "instead": [
+    {
+      "when": "整頁標題",
+      "use": ".ly-head（版型）"
+    }
+  ],
+  "params": [],
+  "rules": [
+    {
+      "id": "one-h2",
+      "do": "標題用 h2（卡片在卡片裡用 h3）",
+      "dont": "用粗體 span 當標題",
+      "check": "review"
+    }
+  ],
+  "html": "<section class=\"ly-panel\" aria-labelledby=\"p1-h\">\n  <header class=\"ly-panel-head\">\n    <h2 id=\"p1-h\">工單</h2>\n    <!-- StatusBadge（選用） -->\n    <div class=\"ly-tools\"><!-- Button（outline、sm）或 Menu --></div>\n    <p>說明（選用）</p>\n  </header>\n  <!-- 內容 -->\n</section>"
+}

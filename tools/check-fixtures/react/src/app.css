@@ -7,7 +7,13 @@
 .hint { color: white; } /* @expect hard-coded */
 .btn:hover { background: var(--color-primary-dark); } /* @expect class-override */
 .seg .on { font-weight: 700; } /* @expect class-override */
-.toolbar .b2 { padding: 0 20px; } /* @expect class-override */
+.toolbar .b2 { padding: 0 20px; } /* @expect class-override hard-coded */
+.list { margin-top: 16px; } /* @expect hard-coded:var(--space-4) */
+.title { font-size: 14px; } /* @expect hard-coded:var(--text-body) */
+.box { padding: 10px 6px; } /* @expect hard-coded:≈ var(--space- */
+.toolbar-x { display: flex; gap: var(--space-2); align-items: center; } /* @expect layout-css:ly-row */
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); } /* @expect layout-css:ly-grid */
+.my-card { background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-5); } /* @expect layout-css:ly-panel */
 
 /* ── 不該抓的 ── */
 :root { --color-primary: #e11d48; --radius-control: 6px; }
@@ -21,4 +27,9 @@
 /* amoebic-ignore hard-coded: 品牌商標的指定色 */
 .logo { color: #ff6600; }
 .x-rating { display: inline-flex; gap: var(--space-1); }
+.hair { margin-top: -1px; padding: 2px; }
+.calc { padding: calc(var(--space-4) + 2px); }
+.stack-x { display: flex; flex-direction: column; gap: var(--space-3); color: var(--color-ink); }
+.chip-x { display: inline-flex; gap: var(--space-1); }
+.wide { padding: var(--space-4); width: 50%; }
 .x-rating .x-star { color: var(--color-primary); background: none; }

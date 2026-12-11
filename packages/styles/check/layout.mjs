@@ -384,6 +384,7 @@ function signals(nodes) {
   const items = vis.filter((e) => e.k.has('list-item') && okList(e));
   if (!lists.length && items.length && (items.length >= 3 || items.some((x) => x.loop))) lists.push(items[0]);
   return {
+    declared: [...new Set(vis.map((e) => av(e.el, 'data-layout')).filter((v) => TYPES.includes(v)))],   // 頁面自己宣告的版型（data-layout="detail-page"）
     lists: lists.sort((a, b) => a.i - b.i),
     tables: top('table').filter((e) => !e.anc.has('chart')),   // 圖表附的讀屏資料表不算
     filters: of('filter', (e) => !e.anc.has('table') && !e.anc.has('filter') && !e.anc.has('top')),   // 頂部列的全域搜尋不算篩選
@@ -430,6 +431,8 @@ function classify(s, rel) {
   if (ERR.test(rel)) return { type: 'error-page', cands: ['error-page'], why: ['路徑像錯誤頁'] };
   // 外框檔（.ly-shell）：裡面嵌的頁面另外檢查，這裡只看外框規則
   if (s.shell.some((e) => has(e.el, /(^|-)(ly-shell|app-shell|layout-shell)$/i))) return { type: 'shell', cands: ['shell'], why: ['外框'] };
+  // 頁面寫了 data-layout 就照宣告（只宣告一種時）；規則照常檢查
+  if (s.declared.length === 1) return { type: s.declared[0], cands: s.declared, why: [`宣告 data-layout="${s.declared[0]}"`] };
   if (hint && cands.has(hint)) type = hint;
   else if (cands.size === 1) type = [...cands][0];
   else if (cands.has('detail-page') && s.detailTabs.length) type = 'detail-page';

@@ -1,0 +1,51 @@
+{
+  "name": "row",
+  "title": "橫排",
+  "kind": "arrange",
+  "class": "ly-row",
+  "use": "橫向並排、空間不夠自動換行：一組按鈕、標籤、徽章＋文字。",
+  "instead": [
+    {
+      "when": "直向排列",
+      "use": "stack"
+    },
+    {
+      "when": "表單送出列",
+      "use": "form-actions"
+    }
+  ],
+  "params": [
+    {
+      "attr": "data-gap",
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "note": "間距級距，對應 --space-1…8（4、8、12、16、20、24、32px）",
+      "default": "--space-2（8px）"
+    },
+    {
+      "attr": "data-align",
+      "values": [
+        "start",
+        "end",
+        "between"
+      ],
+      "note": "預設垂直置中、靠左；end 靠右；between 兩端對齊；start 頂端對齊"
+    }
+  ],
+  "rules": [
+    {
+      "id": "push-right",
+      "do": "要推到右邊的一組包在 .ly-tools",
+      "dont": "用 margin-left: auto 或空白 div 推",
+      "check": "review"
+    }
+  ],
+  "html": "<div class=\"ly-row\">\n  <!-- 左側：StatusBadge、文字 -->\n  <div class=\"ly-tools\"><!-- 右側：Button --></div>\n</div>"
+}

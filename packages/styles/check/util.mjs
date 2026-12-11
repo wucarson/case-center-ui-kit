@@ -30,7 +30,10 @@ const dist = (a, b) => { const rm = (a.r + b.r) / 2, dr = a.r - b.r, dg = a.g - 
 
 /** 依 index.json 的 token 建查表 */
 export function tokenTables(tokens) {
-  const colors = new Map(), solid = [], radius = new Map(), shadows = new Map();
+  const colors = new Map(), solid = [], radius = new Map(), shadows = new Map(), space = new Map(), font = new Map();
+  // 字級：同值時優先建議內文、標籤（例：14px → --text-body，不是 --text-headline）
+  const FONT_ORDER = ['body', 'label', 'caption', 'title', 'headline', 'display', 'numeric'];
+  for (const k of FONT_ORDER) { const v = tokens['--text-' + k]; if (v && /^\d+(\.\d+)?px$/.test(v.trim()) && !font.has(v.trim())) font.set(v.trim(), '--text-' + k); }
   for (const [name, v] of Object.entries(tokens)) {
     if (name.startsWith('--color-')) {
       const c = color(v); if (!c) continue;
@@ -39,6 +42,7 @@ export function tokenTables(tokens) {
     } else if (name.startsWith('--radius-') && /^\d+px$/.test(v)) {
       if (!radius.has(v)) radius.set(v, name);
     } else if (name.startsWith('--shadow-')) shadows.set(flat(v), name);
+    else if (/^--space-\d+$/.test(name) && /^\d+(\.\d+)?px$/.test(v.trim())) { if (!space.has(v.trim())) space.set(v.trim(), name); }
   }
   return {
     exact: (lit) => { const c = color(lit); return c ? colors.get(key(c)) : undefined; },
@@ -50,8 +54,16 @@ export function tokenTables(tokens) {
     radius: (px) => radius.get(px),
     nearRadius: (px) => { let best; for (const [v, name] of radius) { const d = Math.abs(parseFloat(v) - parseFloat(px)); if (!best || d < best.d) best = { name, v, d }; } return best; },
     shadow: (v) => shadows.get(flat(v)),
+    space: scale(space),
+    font: scale(font),
   };
 }
+
+/** 數值級距（間距、字級）：完全相等給 token，否則給最接近的 */
+const scale = (map) => ({
+  exact: (px) => map.get(px),
+  near: (px) => { let best; for (const [v, name] of map) { const d = Math.abs(parseFloat(v) - parseFloat(px)); if (!best || d < best.d) best = { name, v, d }; } return best; },
+});
 
 const flat = (v) => v.toLowerCase().replace(/\s+/g, ' ').replace(/\s*([(),/])\s*/g, '$1').trim();
 

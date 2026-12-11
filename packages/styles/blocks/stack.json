@@ -1,0 +1,48 @@
+{
+  "name": "stack",
+  "title": "堆疊",
+  "kind": "arrange",
+  "class": "ly-stack",
+  "use": "直向一個接一個排：區塊、欄位群、卡片內的段落。",
+  "instead": [
+    {
+      "when": "橫向並排",
+      "use": "row"
+    },
+    {
+      "when": "多張等寬卡片",
+      "use": "grid"
+    }
+  ],
+  "params": [
+    {
+      "attr": "data-gap",
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "note": "間距級距，對應 --space-1…8（4、8、12、16、20、24、32px）",
+      "default": "--layout-gap（20px）"
+    }
+  ],
+  "rules": [
+    {
+      "id": "no-margin",
+      "do": "子項之間的距離交給 data-gap",
+      "dont": "在子項上寫 margin-top／margin-bottom 拉開距離",
+      "check": "review"
+    },
+    {
+      "id": "gap-scale",
+      "do": "同一層用同一個 data-gap；越外層間距越大",
+      "dont": "每個子項各自調距離",
+      "check": "review"
+    }
+  ],
+  "html": "<div class=\"ly-stack\" data-gap=\"3\">\n  <!-- 子項：元件或其他積木 -->\n</div>"
+}

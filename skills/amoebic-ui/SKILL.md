@@ -1,9 +1,13 @@
 ---
 name: amoebic-ui
-description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的專案裡寫介面時使用：挑元件、引入方式、用 token 調外觀、做套件沒有的元件、完成前用 npx amoebic check 檢查。專案的 package.json 有 @wucarson/amoebic-* 時就用這份。
+description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的專案裡寫介面時使用：用版型、積木、元件拼出畫面（不寫自訂 CSS）、引入方式、用 token 調外觀、做套件沒有的元件、完成前用 npx amoebic check 檢查。專案的 package.json 有 @wucarson/amoebic-* 時就用這份。
 ---
 
 # Amoebic UI
+
+畫面像拼積木：**版型**（整頁區域）→ **組合積木**（常見元件組合的固定拼法）→ **排列積木**（區域裡怎麼排）→ **元件**。照這個順序挑，一般頁面不需要寫任何自訂 CSS，外觀就和元件庫一致。
+
+這份 skill 隨 `@wucarson/amoebic-styles` 發佈；專案跑 `npx skills sync -y` 會連結到 AI 工具的 skill 資料夾，套件升級時跟著更新。
 
 ## 先做
 1. 看 `package.json` 用哪個框架套件：`@wucarson/amoebic-react`、`-vue` 或 `-angular`。`@wucarson/amoebic-styles`、`@wucarson/amoebic-tokens` 也要列在 package.json，沒有就一起裝。
@@ -14,8 +18,9 @@ description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的�
 
 ## 規則
 - **清單裡有的元件一律用套件**，不要自己刻，也不要用其他 UI 函式庫或 Tailwind 重做。
-- 入口各引入一次 `@wucarson/amoebic-tokens/tokens.css` 和 `@wucarson/amoebic-styles`；**不要覆寫元件 class**。
-- 版面與自訂樣式用 token（`--color-*`、`--radius-*`、`--space-*`、`--text-*`、`--shadow-*`），**不寫死色碼與數值**。
+- **不寫自訂排版與卡片 CSS**：排列用排列積木（`.ly-stack`、`.ly-row`、`.ly-grid`，間距用 `data-gap`），卡片用 `.ly-panel`＋`.ly-panel-head`。真的要寫樣式，先跟使用者說明原因。
+- 入口各引入一次 token 和元件樣式：JS 寫 `import '@wucarson/amoebic-tokens/tokens.css'`、`import '@wucarson/amoebic-styles/components.css'`；Angular 的 styles.css 寫 `@import '@wucarson/amoebic-tokens/tokens.css'`、`@import '@wucarson/amoebic-styles'`；**不要覆寫元件 class**。
+- 自訂樣式用 token（`--color-*`、`--radius-*`、`--space-*`、`--text-*`、`--shadow-*`），**不寫死色碼、間距、字級**（檢查會抓 margin、padding、gap、font-size 的 px）。
 - 要改外觀就改 token：
   - 全站：在 `:root` 改。
   - 局部：在元件外層改。
@@ -25,12 +30,24 @@ description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的�
 - 單選、勾選清單、日期要標籤或錯誤訊息：用表單欄位的群組用法（`group`），不要自己拼標籤。
 - 表格儲存格要放徽章等元件：用 DataTable 的自訂儲存格（React `cells`、Vue `#cell-欄位`、Angular `ccCell`），不要自己做表格。
 
-## 版面（版型）
+## 版面：版型＋積木
 整頁怎麼排有六種版型：外框（shell）、清單頁、詳情頁、表單頁、儀表板、錯誤頁（404、403、500、維護中、離線）。
-1. **新頁面**：先跑 `npx amoebic explain 清單頁`（換成要做的版型），照「區域」由上到下排，外框與區域用 `.ly-*` class（`ly-page`＋`data-layout`、`ly-head`、`ly-filters`、`ly-body`…），區域裡放套件元件；不另外寫版面樣式，間距用 `--layout-gap`、`--layout-gutter`。
+1. **新頁面**：
+   1. 版型：`npx amoebic explain 清單頁`（換成要做的版型），照「區域」由上到下排，外框與區域用 `.ly-*` class（`ly-page`＋`data-layout`、`ly-head`、`ly-filters`、`ly-body`…）。
+   2. 組合積木：區域裡有常見組合就照固定拼法，`npx amoebic explain <組合> --code` 印出專案框架的範例：
+      - 篩選列（filter-bar）：搜尋＋多選篩選＋檢視切換＋已套用條件
+      - 卡片頁首（card-head）：標題＋狀態徽章＋操作選單
+      - 區塊標題＋動作（section-actions）：標題＋outline 小按鈕
+      - 表單操作列（form-actions）：取消在前、送出（主要）在最後
+      - 表格批次列（bulk-bar）：已選幾筆＋批次動作
+   3. 排列積木：其餘的排列用 class，`npx amoebic explain 堆疊` 看參數：
+      - `.ly-stack` 直向、`.ly-row` 橫向可換行、`.ly-grid data-cols="2|3|4"` 等寬格線（窄時自動減欄，不寫 @media）
+      - 間距 `data-gap="1–8"`（--space-* 級距）；右側一組包 `.ly-tools`
+      - 卡片 `<section class="ly-panel">`，標題列 `<header class="ly-panel-head">`（h2、狀態、`.ly-tools`、說明 p）
+   4. 元件：積木裡放套件元件。
 2. **改既有頁面**：先跑 `npx amoebic layout <頁面或資料夾>`，看判成哪種版型、哪幾條不符，照訊息與規格的 `migrate` 步驟改；人工驗收項目用 `--review` 列出。
 3. 一列一則訊息（通知、公告）用列表項目 `ListItem`；欄位多、要排序比對用 `DataTable`。
-4. 規格在 `node_modules/@wucarson/amoebic-styles/layouts/<版型>.json`（區域、規則、窄螢幕、狀態、骨架）。
+4. 規格：版型 `node_modules/@wucarson/amoebic-styles/layouts/<版型>.json`；積木 `node_modules/@wucarson/amoebic-styles/blocks/<名稱>.json`（組合積木的 `examples` 有三個框架的完整範例）。
 
 ## 套件沒有的元件
 先記錄、回報，使用者確認後才會加進元件庫；不要自己把元件加進套件或元件牆。
@@ -55,7 +72,8 @@ description: 在用 Amoebic UI（@wucarson/amoebic-react／vue／angular）的�
 
 ## 完成前檢查
 1. 跑 `npx amoebic check --changed`（只列這次改過的檔案；整個專案用 `npx amoebic check`）。
-2. 有錯誤就照訊息 `→` 後面的修法改；寫死的值完全等於 token 時，`npx amoebic check --fix` 會自動換。
+2. 有錯誤就照訊息 `→` 後面的修法改；寫死的值完全等於 token 時，`npx amoebic check --fix` 會自動換。警告也要處理：`layout-css`（自己寫排列或卡片 → 改用積木）、`pattern`（組合積木拼錯）。
 3. 看不懂某條規則：`npx amoebic explain <規則>`，不要去讀整份文件。
 4. 真的要例外（例：資料本身的顏色），在那一行或上一行寫原因：`// amoebic-ignore hard-coded: 使用者自選的標籤色`。沒寫原因不算數。
 5. 重跑到 `✓ 沒有問題` 才算完成。
+6. 回報時說明這次寫了哪些自訂樣式、為什麼積木做不到（沒有就寫「沒有自訂樣式」）。

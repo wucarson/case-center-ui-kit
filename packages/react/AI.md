@@ -13,8 +13,9 @@
 6. **常見組合**：單選、勾選清單、日期要標籤或錯誤訊息時，包在表單欄位的群組用法（group）裡，不要自己拼標籤；表格儲存格要放徽章等元件時用自訂儲存格（見範例），不要自己做表格。
 7. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 `label`／`aria-label` 一定要給。
 8. 表單值：`value`＋`onChange`（受控）或 `defaultValue`＋`name`（非受控）；勾選類用 `checked`。
-9. **版面照版型**：新頁面先看 `npx amoebic explain 清單頁`（或詳情頁、表單頁、儀表板、錯誤頁、外框），外框與區域用 `.ly-*` class（`ly-page`＋`data-layout`、`ly-head`、`ly-filters`、`ly-body`…），間距用 `--layout-gap`、`--layout-gutter`；改既有頁面前先跑 `npx amoebic layout <頁面>`，照報告與 `migrate` 步驟改。
-10. **完成前跑 `npx amoebic check --changed`**：照訊息 `→` 後面的修法改到 `✓ 沒有問題`；寫死的值等於 token 時 `--fix` 自動換；看不懂規則用 `npx amoebic explain <規則>`。刻意的例外寫 `// amoebic-ignore <規則>: 原因`。
+9. **畫面用拼的，不寫自訂 CSS**：版型（整頁區域）→ 組合積木（常見元件組合的固定拼法）→ 排列積木（`.ly-stack`、`.ly-row`、`.ly-grid`、`.ly-panel`、`.ly-panel-head`，間距用 `data-gap`）→ 元件。一般頁面不需要任何自訂樣式；真的要寫，先說明原因。
+10. **版面照版型**：新頁面先看 `npx amoebic explain 清單頁`（或詳情頁、表單頁、儀表板、錯誤頁、外框），外框與區域用 `.ly-*` class（`ly-page`＋`data-layout`、`ly-head`、`ly-filters`、`ly-body`…），間距用 `--layout-gap`、`--layout-gutter`；改既有頁面前先跑 `npx amoebic layout <頁面>`，照報告與 `migrate` 步驟改。
+11. **完成前跑 `npx amoebic check --changed`**：照訊息 `→` 後面的修法改到 `✓ 沒有問題`；寫死的值等於 token 時 `--fix` 自動換；看不懂規則用 `npx amoebic explain <規則>`。刻意的例外寫 `// amoebic-ignore <規則>: 原因`。
 
 ## 範例
 ```tsx
@@ -36,6 +37,22 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 <DataTable label="案件列表" columns={columns} rows={rows}
   cells={{ status: (row) => <StatusBadge label={String(row.status)} tone={row.tone as BadgeTone} /> }} />
 ```
+
+## 積木（10 個）
+排列積木是 class，三個框架寫法一樣；組合積木的完整範例：`npx amoebic explain <積木>` 或 `node_modules/@wucarson/amoebic-styles/blocks/<名稱>.json` 的 `examples.react`。
+
+| 積木 | 用法 | 使用時機 |
+|---|---|---|
+| 堆疊（stack） | `.ly-stack` `data-gap` | 直向一個接一個排：區塊、欄位群、卡片內的段落。 |
+| 橫排（row） | `.ly-row` `data-gap` `data-align` | 橫向並排、空間不夠自動換行：一組按鈕、標籤、徽章＋文字。 |
+| 格線（grid） | `.ly-grid` `data-cols` `data-gap` | 多張等寬卡片或區塊：寬度不夠自動減少欄數，手機一欄。 |
+| 區塊卡片（panel） | `.ly-panel` | 一組相關內容：底色、圓角、陰影、內距都由元件庫決定。標題用 h2（或 .ly-panel-head）。 |
+| 區塊標題列（panel-head） | `.ly-panel-head` | 卡片最上方一列：標題（h2）、狀態、右側動作；下一行可放一句說明（p）。 |
+| 篩選列（filter-bar） | `TagSearch`＋`MultiSelect`＋`FilterChips`＋`Segmented` | 清單上方的搜尋與篩選：一個搜尋框、幾個篩選、檢視切換，已套用的條件可清除。 |
+| 表格批次列（bulk-bar） | `.ly-row`＋`Button` | 勾選表格列之後才出現：已選幾筆＋批次動作，放在表格正上方。 |
+| 卡片頁首（card-head） | `.ly-panel-head`＋`StatusBadge`＋`Menu` | 一筆資料的卡片：名稱、狀態、次要動作收進操作選單。 |
+| 區塊標題＋動作（section-actions） | `.ly-panel-head`＋`Button` | 卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。 |
+| 表單操作列（form-actions） | `Button`＋`Button` | 表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。 |
 
 ## 元件（36 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
@@ -71,7 +88,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 流程步驟（stepper） | `Stepper` | 案件、工單的處理階段。 | 步驟可以任意跳著填 → `Tabs` |
 | 開關（switch） | `Switch` | 設定開或關，切換後馬上生效。 | 要按儲存才生效 → `Checkbox`；兩個以上選項，而且選項要看得到 → `Segmented` |
 | 頁籤（tabs） | `Tabs` | 列表的篩選分類，例：全部、待處理、提及。 | 專案、案件詳情頁的主要分區 → `DetailTabs` |
-| 搜尋與標籤建議（tag-search） | `TagSearch` | 公告、知識庫的標題與標籤搜尋。 | 結構化篩選（部門、狀態） → `Combo` |
+| 搜尋與標籤建議（tag-search） | `TagSearch` | 清單、公告、知識庫的關鍵字搜尋（案號、名稱、標題），打字時建議常用標籤。 | 結構化篩選（部門、狀態） → `Combo` |
 | 時間選擇（time-picker） | `TimePicker` | 選一個時間點，例：開始時間、提醒時間。 | 要選一段期間 → `PeriodPicker` |
 | 歷程（timeline） | `Timeline` | 案件、工單的變更紀錄。 | 需要有人處理的待辦 → toast 提醒，或另外的通知中心 |
 | 提示（toast） | `Toaster`、`toast()` | 儲存、送出、移除之後告知結果；可附「復原」。 | 要使用者先確認才繼續 → `ConfirmDialog` |
@@ -83,6 +100,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 元件重點（用法、改用時機、讀屏名稱、表單值、鍵盤） | `npx amoebic explain <元件>`（十行內，先用這個） |
 | 狀態、可調 token | `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json` |
 | HTML 結構、參數 | `node_modules/@wucarson/amoebic-styles/COMPONENTS.md`：搜尋 `## <元件中文名>` 只讀那一段（整份約 15 萬字） |
+| 積木（排列、組合的範例） | `npx amoebic explain <積木>`（例：堆疊、篩選列）；完整規格 `node_modules/@wucarson/amoebic-styles/blocks/<名稱>.json` |
 | 版型（區域、規則、窄螢幕、骨架） | `npx amoebic explain <版型>`；完整規格 `node_modules/@wucarson/amoebic-styles/layouts/<版型>.json` |
 | 全部 token | `node_modules/@wucarson/amoebic-tokens/tokens.css` |
 | 參數型別 | 套件的 `.d.ts` |

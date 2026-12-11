@@ -15,10 +15,11 @@ import pattern from './rules/pattern.mjs';
 import importsRule from './rules/imports.mjs';
 import appearance from './rules/appearance.mjs';
 import custom, { classesOf, rootClass, validate } from './rules/custom.mjs';
+import layoutCss from './rules/layout-css.mjs';
 
-export const RULES = [handMade, hardCoded, classOverride, markup, a11yName, pattern, importsRule, appearance, custom];
+export const RULES = [handMade, hardCoded, classOverride, layoutCss, markup, a11yName, pattern, importsRule, appearance, custom];
 const FILE_RULES = RULES.filter((r) => r.check);
-const ENGINE = 4;   // 解析或規則改了就加一，讓快取失效
+const ENGINE = 5;   // 解析或規則改了就加一，讓快取失效
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'out', 'coverage', '.git', '.angular', '.next', '.nuxt', '.output', '.svelte-kit', '.turbo', '.cache', '.vite', 'vendor']);
 const EXT = /\.(tsx|jsx|ts|mts|js|mjs|vue|html|css|scss|less)$/;

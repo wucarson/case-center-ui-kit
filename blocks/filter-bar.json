@@ -1,0 +1,43 @@
+{
+  "name": "filter-bar",
+  "title": "篩選列",
+  "kind": "combo",
+  "use": "清單上方的搜尋與篩選：一個搜尋框、幾個篩選、檢視切換，已套用的條件可清除。",
+  "where": [
+    "list-page .ly-filters"
+  ],
+  "parts": [
+    {
+      "use": "tag-search",
+      "required": true,
+      "note": "一個，放最前面；搜尋案號、名稱等文字。tags 放常用搜尋詞或分類（不放每筆資料的名稱），沒有就給空陣列"
+    },
+    {
+      "use": "multi-select",
+      "note": "篩選條件（部門、負責人），0–3 個"
+    },
+    {
+      "use": "filter-chips",
+      "note": "已套用的條件，可清除；接在篩選後面"
+    },
+    {
+      "use": "segmented",
+      "note": "檢視或範圍切換，放在 .ly-tools 推到右側"
+    }
+  ],
+  "rules": [
+    {
+      "id": "one-search",
+      "do": "一個篩選列只放一個搜尋框",
+      "dont": "每個欄位各一個搜尋框",
+      "check": "auto"
+    },
+    {
+      "id": "chips-show-applied",
+      "do": "已套用的條件用 FilterChips 顯示，可清除",
+      "dont": "條件藏在下拉選單裡看不到",
+      "check": "review"
+    }
+  ],
+  "html": "<div class=\"ly-filters\">\n  <!-- TagSearch -->\n  <!-- MultiSelect × 0–3 -->\n  <!-- FilterChips（選用） -->\n  <div class=\"ly-tools\"><!-- Segmented（選用） --></div>\n</div>"
+}

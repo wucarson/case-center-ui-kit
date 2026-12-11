@@ -1,6 +1,8 @@
 // 產生套件內給 AI 的說明（不需要瀏覽器，npm run build:packages 會先跑）：
 //   packages/styles/contracts/*.json   規格檔（從 contracts/ 複製）
 //   packages/{react,vue,angular}/AI.md 使用規則＋元件清單（元件名稱從各框架原始碼讀）
+//   packages/styles/blocks/*.json      積木規格（blocks/ 加上從範例頁 ?page=blocks 抽出的三框架範例）
+//   packages/styles/skills/amoebic-ui  AI skill（從 skills/ 複製；npx skills sync 從套件連結）
 // packages/styles/COMPONENTS.md（HTML 結構）由 tools/export.mjs 從展示牆匯出。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,6 +38,14 @@ for (const f of lyFiles) fs.copyFileSync(at('layouts', f), path.join(lyOut, f));
   console.log(`已產生 packages/styles/layouts（${lyFiles.length} 份），並同步到元件牆`);
 }
 
+// 積木規格：blocks/*.json（排列積木＝.ly-* class；組合積木＝元件＋排列積木的固定拼法）
+const bkFiles = fs.readdirSync(at('blocks')).filter((f) => f.endsWith('.json')).sort();
+const blocks = bkFiles.map((f) => JSON.parse(read('blocks', f)));
+// 排列：由內而外；組合：照清單頁、卡片、表單的使用順序
+const BK_ORDER = ['stack', 'row', 'grid', 'panel', 'panel-head', 'filter-bar', 'bulk-bar', 'card-head', 'section-actions', 'form-actions'];
+const bkRank = (b) => (BK_ORDER.includes(b.name) ? BK_ORDER.indexOf(b.name) : 99);
+blocks.sort((a, b) => (a.kind === b.kind ? bkRank(a) - bkRank(b) : a.kind === 'arrange' ? -1 : 1));
+
 // 2. 各框架實際匯出的元件名稱
 const exportsOf = (file) => new Set([...read(file).matchAll(/export\s*\{([^}]*)\}/g)].flatMap(([, s]) => s.split(',').map((x) => x.trim()).filter((x) => x && !x.startsWith('type ')).map((x) => x.split(/\s+as\s+/).pop())));
 const NG = {};   // Angular 類別名 → 標記
@@ -63,6 +73,53 @@ const insteadText = (s, fw) => (s.instead || []).map((x) => `${x.when} → ${nam
 const missing = [];
 for (const s of specs) for (const fw of Object.keys(FW)) if (!comps(s.name, fw).length) missing.push(`${fw}:${s.name}`);
 if (missing.length) { console.error('找不到元件：' + missing.join(', ')); process.exit(1); }
+
+// 組合積木的三框架範例：從範例頁（apps/*-demo 的 pages/blocks）@block <名稱> 到 @end 之間抽出（範例頁會建置、檢查，範例一定能跑）
+{
+  const SRC = { react: 'apps/react-demo/src/pages/blocks.tsx', vue: 'apps/vue-demo/src/pages/blocks.vue', angular: 'apps/angular-demo/src/pages/blocks.html' };
+  const dedent = (s) => { const ls = s.replace(/^\n+|\s+$/g, '').split('\n'); const n = Math.min(...ls.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length)); return ls.map((l) => l.slice(n)).join('\n'); };
+  const ngByAttr = Object.fromEntries(Object.entries(NG).map(([cls, tag]) => [tag.match(/<[\w-]+ (\w+)>/)[1], cls]));
+  const importLine = (fw, code) => {
+    if (fw === 'angular') { const used = [...new Set([...code.matchAll(/\b(cc\w+)/g)].map((m) => ngByAttr[m[1]]).filter(Boolean))].sort(); return used.length ? `// imports: [${used.join(', ')}]（@wucarson/amoebic-angular）` : ''; }
+    const used = [...new Set([...code.matchAll(/<([A-Z]\w+)/g)].map((m) => m[1]).filter((n) => FW[fw].names.has(n)))].sort();
+    return used.length ? `import { ${used.join(', ')} } from '${FW[fw].pkg}';` : '';
+  };
+  const ex = {};
+  for (const [fw, file] of Object.entries(SRC)) {
+    const text = read(file).replace(/\r\n/g, '\n');
+    const re = fw === 'react' ? /\{\/\* @block ([\w-]+) \*\/\}\n([\s\S]*?)\n\s*\{\/\* @end \*\/\}/g : /<!-- @block ([\w-]+) -->\n([\s\S]*?)\n\s*<!-- @end -->/g;
+    for (const [, name, body] of text.matchAll(re)) { const code = dedent(body); (ex[name] ||= {})[fw] = [importLine(fw, code), code].filter(Boolean).join('\n'); }
+  }
+  const bad = [];
+  for (const b of blocks) {
+    for (const x of [...(b.parts || []).map((p) => p.use), ...(b.instead || []).map((i) => i.use)]) if (!/[<.]/.test(x) && !nameOf[x] && !blocks.some((o) => o.name === x)) bad.push(`${b.name}：${x}`);
+    if (b.kind === 'combo') { const miss = Object.keys(SRC).filter((fw) => !ex[b.name]?.[fw]); if (miss.length) bad.push(`${b.name} 缺範例：${miss.join('、')}`); else b.examples = ex[b.name]; }
+  }
+  if (bad.length) { console.error('積木規格有誤：' + bad.join('；')); process.exit(1); }
+  const bkOut = at('packages', 'styles', 'blocks');
+  fs.rmSync(bkOut, { recursive: true, force: true });
+  fs.mkdirSync(bkOut, { recursive: true });
+  for (const b of blocks) fs.writeFileSync(path.join(bkOut, b.name + '.json'), JSON.stringify(b, null, 2) + '\n');
+  // 元件牆的「積木」卡：嵌進 <script id="bk-data">
+  const wall = read('index.html');
+  const open = '<script type="application/json" id="bk-data">', close = '</script>';
+  const a = wall.indexOf(open), z = a < 0 ? -1 : wall.indexOf(close, a);
+  if (a < 0 || z < 0) throw new Error('index.html 找不到 <script id="bk-data">');
+  const next = wall.slice(0, a + open.length) + JSON.stringify(blocks).replace(/</g, '\\u003c') + wall.slice(z);
+  if (next !== wall) fs.writeFileSync(at('index.html'), next);
+  console.log(`已產生 packages/styles/blocks（${blocks.length} 份，範例 ${blocks.filter((b) => b.examples).length} 份），並同步到元件牆`);
+}
+
+// AI skill：skills/amoebic-ui → packages/styles/skills/amoebic-ui（npx skills sync 從已安裝的套件找 skills/<名稱>/SKILL.md）
+{
+  const from = at('skills'), to = at('packages', 'styles', 'skills');
+  fs.rmSync(to, { recursive: true, force: true });
+  fs.cpSync(from, to, { recursive: true });
+  console.log('已複製 skills/ 到 packages/styles/skills');
+}
+
+const bkName = (b) => (b.kind === 'arrange' ? `\`.${b.class}\`` : b.title);
+const bkLine = (b, fw) => `| ${b.title}（${b.name}） | ${b.kind === 'arrange' ? `\`.${b.class}\`${(b.params || []).map((x) => ` \`${x.attr}\``).join('')}` : (b.parts || []).map((x) => (nameOf[x.use] ? comps(x.use, fw).slice(0, 1).map((n) => shown(n, fw)).join('') : blocks.find((o) => o.name === x.use) ? bkName(blocks.find((o) => o.name === x.use)) : x.use)).join('＋')} | ${b.use} |`;
 
 // 3. 每個框架的範例與 AI.md
 const EXAMPLE = {
@@ -158,11 +215,19 @@ for (const [fw, f] of Object.entries(FW)) {
 6. **常見組合**：單選、勾選清單、日期要標籤或錯誤訊息時，包在表單欄位的群組用法（group）裡，不要自己拼標籤；表格儲存格要放徽章等元件時用自訂儲存格（見範例），不要自己做表格。
 7. **無障礙照規格檔**：鍵盤、role、aria 由元件處理；要的 \`label\`／\`aria-label\` 一定要給。
 8. ${BIND[fw]}
-9. **版面照版型**：新頁面先看 \`npx amoebic explain 清單頁\`（或詳情頁、表單頁、儀表板、錯誤頁、外框），外框與區域用 \`.ly-*\` class（\`ly-page\`＋\`data-layout\`、\`ly-head\`、\`ly-filters\`、\`ly-body\`…），間距用 \`--layout-gap\`、\`--layout-gutter\`；改既有頁面前先跑 \`npx amoebic layout <頁面>\`，照報告與 \`migrate\` 步驟改。
-10. **完成前跑 \`npx amoebic check --changed\`**：照訊息 \`→\` 後面的修法改到 \`✓ 沒有問題\`；寫死的值等於 token 時 \`--fix\` 自動換；看不懂規則用 \`npx amoebic explain <規則>\`。刻意的例外寫 \`// amoebic-ignore <規則>: 原因\`。
+9. **畫面用拼的，不寫自訂 CSS**：版型（整頁區域）→ 組合積木（常見元件組合的固定拼法）→ 排列積木（\`.ly-stack\`、\`.ly-row\`、\`.ly-grid\`、\`.ly-panel\`、\`.ly-panel-head\`，間距用 \`data-gap\`）→ 元件。一般頁面不需要任何自訂樣式；真的要寫，先說明原因。
+10. **版面照版型**：新頁面先看 \`npx amoebic explain 清單頁\`（或詳情頁、表單頁、儀表板、錯誤頁、外框），外框與區域用 \`.ly-*\` class（\`ly-page\`＋\`data-layout\`、\`ly-head\`、\`ly-filters\`、\`ly-body\`…），間距用 \`--layout-gap\`、\`--layout-gutter\`；改既有頁面前先跑 \`npx amoebic layout <頁面>\`，照報告與 \`migrate\` 步驟改。
+11. **完成前跑 \`npx amoebic check --changed\`**：照訊息 \`→\` 後面的修法改到 \`✓ 沒有問題\`；寫死的值等於 token 時 \`--fix\` 自動換；看不懂規則用 \`npx amoebic explain <規則>\`。刻意的例外寫 \`// amoebic-ignore <規則>: 原因\`。
 
 ## 範例
 ${EXAMPLE[fw]}
+
+## 積木（${blocks.length} 個）
+排列積木是 class，三個框架寫法一樣；組合積木的完整範例：\`npx amoebic explain <積木>\` 或 \`node_modules/@wucarson/amoebic-styles/blocks/<名稱>.json\` 的 \`examples.${fw}\`。
+
+| 積木 | 用法 | 使用時機 |
+|---|---|---|
+${blocks.map((b) => bkLine(b, fw)).join('\n')}
 
 ## 元件（${specs.length} 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
@@ -175,6 +240,7 @@ ${rows}
 | 元件重點（用法、改用時機、讀屏名稱、表單值、鍵盤） | \`npx amoebic explain <元件>\`（十行內，先用這個） |
 | 狀態、可調 token | \`node_modules/@wucarson/amoebic-styles/contracts/<元件>.json\` |
 | HTML 結構、參數 | \`node_modules/@wucarson/amoebic-styles/COMPONENTS.md\`：搜尋 \`## <元件中文名>\` 只讀那一段（整份約 15 萬字） |
+| 積木（排列、組合的範例） | \`npx amoebic explain <積木>\`（例：堆疊、篩選列）；完整規格 \`node_modules/@wucarson/amoebic-styles/blocks/<名稱>.json\` |
 | 版型（區域、規則、窄螢幕、骨架） | \`npx amoebic explain <版型>\`；完整規格 \`node_modules/@wucarson/amoebic-styles/layouts/<版型>.json\` |
 | 全部 token | \`node_modules/@wucarson/amoebic-tokens/tokens.css\` |
 | 參數型別 | 套件的 \`.d.ts\` |
@@ -224,6 +290,7 @@ console.log(`已產生 packages/styles/contracts（${specs.length} 份）、pack
     packages: { react: '@wucarson/amoebic-react', vue: '@wucarson/amoebic-vue', angular: '@wucarson/amoebic-angular' },
     exports: { react: [...FW.react.names], vue: [...FW.vue.names] },
     ng, names, parts, native, label, group,
+    blocks: Object.fromEntries(blocks.map((b) => [b.name, { title: b.title, kind: b.kind, class: b.class || null, use: b.use, params: b.params || [], parts: b.parts || [], instead: b.instead || [], rules: b.rules, where: b.where || [], html: b.html, examples: b.examples || null }])),
     specs: Object.fromEntries(specs.map((s) => [s.name, { title: s.title, use: s.use || s.description || '', instead: s.instead || [], form: s.form || null, keyboard: s.keyboard || null }])),
   };
   fs.mkdirSync(at('packages', 'styles', 'check'), { recursive: true });
@@ -235,15 +302,15 @@ console.log(`已產生 packages/styles/contracts（${specs.length} 份）、pack
 const SITE = 'https://wucarson.github.io/case-center-ui-kit';
 const llms = `# Amoebic UI
 
-> 個人用的介面元件庫：${specs.length} 個元件、${lyFiles.length} 種版型，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 \`@wucarson/amoebic-*\` 發佈在 GitHub Packages。
+> 個人用的介面元件庫：${specs.length} 個元件、${lyFiles.length} 種版型、${blocks.length} 個積木，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 \`@wucarson/amoebic-*\` 發佈在 GitHub Packages。
 
-用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；顏色、尺寸用 token；要改外觀就改 \`--state-*\`、\`--control-*\`、\`--color-*\`；完成前跑 \`npx amoebic check --changed\`。
+用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；畫面用版型＋積木＋元件拼，不寫自訂 CSS；顏色、間距、字級用 token；要改外觀就改 \`--state-*\`、\`--control-*\`、\`--color-*\`；完成前跑 \`npx amoebic check --changed\`。
 
 ## 使用規則
 - [React](${SITE}/packages/react/AI.md)：規則、範例、元件清單
 - [Vue](${SITE}/packages/vue/AI.md)
 - [Angular](${SITE}/packages/angular/AI.md)
-- [AI skill](https://raw.githubusercontent.com/wucarson/case-center-ui-kit/main/skills/amoebic-ui/SKILL.md)：放進專案的 .claude/skills/amoebic-ui/
+- [AI skill](https://raw.githubusercontent.com/wucarson/case-center-ui-kit/main/skills/amoebic-ui/SKILL.md)：隨 @wucarson/amoebic-styles 發佈；專案執行 \`npx skills sync -y\` 連結到 .claude/skills/ 等 AI 工具的資料夾，套件升級時跟著更新
 - [AGENTS.md 範本](${SITE}/templates/AGENTS.md)：複製到專案根目錄
 
 ## 元件規格
@@ -251,6 +318,9 @@ ${specs.map((s) => `- [${s.title}（${s.name}）](${SITE}/contracts/${s.name}.js
 
 ## 版型
 ${lyFiles.map((f) => { const j = JSON.parse(read('layouts', f)); return `- [${j.title}（${j.name}）](${SITE}/layouts/${j.name}.json)：${j.use}`; }).join('\n')}
+
+## 積木
+${blocks.map((b) => `- [${b.title}（${b.name}）](${SITE}/packages/styles/blocks/${b.name}.json)：${b.kind === 'arrange' ? `\`.${b.class}\`，` : ''}${b.use}`).join('\n')}
 
 ## 參考
 - [元件 HTML 結構與參數](${SITE}/packages/styles/COMPONENTS.md)

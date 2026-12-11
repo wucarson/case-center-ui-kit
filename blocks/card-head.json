@@ -1,0 +1,33 @@
+{
+  "name": "card-head",
+  "title": "卡片頁首",
+  "kind": "combo",
+  "use": "一筆資料的卡片：名稱、狀態、次要動作收進操作選單。",
+  "where": [
+    "dashboard .ly-body",
+    "detail-page .ly-body"
+  ],
+  "parts": [
+    {
+      "use": "panel-head",
+      "required": true
+    },
+    {
+      "use": "status-badge",
+      "note": "名稱後面"
+    },
+    {
+      "use": "menu",
+      "note": "放 .ly-tools，次要動作 2 個以上時"
+    }
+  ],
+  "rules": [
+    {
+      "id": "menu-for-many",
+      "do": "次要動作 2 個以上收進操作選單",
+      "dont": "標題列擠一排小按鈕",
+      "check": "review"
+    }
+  ],
+  "html": "<section class=\"ly-panel\" aria-labelledby=\"c1-h\">\n  <header class=\"ly-panel-head\">\n    <h2 id=\"c1-h\">C-2087 北區機房巡檢</h2>\n    <!-- StatusBadge -->\n    <div class=\"ly-tools\"><!-- Menu --></div>\n  </header>\n  <!-- 內容 -->\n</section>"
+}

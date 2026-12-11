@@ -52,18 +52,31 @@ export const PAGES = [
   { key: 'dashboard', title: '儀表板' },
 ] as const;
 
-/** 錯誤頁的五種情況（?page=error-page&code=404｜403｜500｜maintenance｜offline） */
-export type ErrorCode = '404' | '403' | '500' | 'maintenance' | 'offline';
-export interface ErrorAction { label: string; icon?: 'home' | 'refresh' | 'chevronLeft'; href?: string; act?: 'back' | 'reload' }
-export interface ErrorCase { code?: string; icon?: 'lock' | 'clock' | 'wifiOff'; title: string; msg: string; primary?: ErrorAction; secondary?: ErrorAction; link?: ErrorAction; trace?: boolean }
+/** 錯誤頁的情況（?page=error-page&code=…，見 ERROR_CODES） */
+export type ErrorCode = '400' | '401' | '403' | '404' | '429' | '500' | '502' | '503' | 'maintenance' | 'offline' | 'browser';
+export interface ErrorAction { label: string; icon?: 'home' | 'refresh' | 'chevronLeft' | 'copy'; href?: string; act?: 'back' | 'reload' | 'copy' }
+/** wait：重試前要等的秒數（429 依回應的 Retry-After），倒數時主要按鈕停用 */
+export interface ErrorCase { code?: string; icon?: 'lock' | 'clock' | 'wifiOff' | 'warn'; title: string; msg: string; primary?: ErrorAction; secondary?: ErrorAction; link?: ErrorAction; trace?: boolean; wait?: number }
 export const ERRORS: Record<ErrorCode, ErrorCase> = {
-  '404': { code: '404', title: '找不到這個頁面', msg: '網址可能打錯，或頁面已經移除。', primary: { label: '回首頁', icon: 'home', href: '/' }, secondary: { label: '返回上一頁', act: 'back' } },
+  '400': { code: '400', title: '這個連結無法開啟', msg: '連結可能不完整或已經失效，請回到原頁重新點選。', primary: { label: '回首頁', icon: 'home', href: '/' }, secondary: { label: '返回上一頁', act: 'back' } },
+  '401': { icon: 'lock', title: '登入已逾時', msg: '為了保護資料，閒置一段時間後需要重新登入；登入後會回到這一頁。', primary: { label: '重新登入', href: '/login?next=%2F' } },
   '403': { code: '403', title: '你沒有權限查看這個頁面', msg: '需要權限的話，請聯絡管理員開通。', primary: { label: '回首頁', icon: 'home', href: '/' }, link: { label: '聯絡管理員', href: 'mailto:admin@example.com' } },
+  '404': { code: '404', title: '找不到這個頁面', msg: '網址可能打錯，或頁面已經移除。', primary: { label: '回首頁', icon: 'home', href: '/' }, secondary: { label: '返回上一頁', act: 'back' } },
+  '429': { code: '429', title: '操作太頻繁，請稍候', msg: '為了系統穩定，短時間內的操作次數有上限，稍等一下就能繼續。', primary: { label: '重試', icon: 'refresh', act: 'reload' }, wait: 30 },
   '500': { code: '500', title: '系統發生錯誤', msg: '請重新整理再試一次；一直發生的話，把追蹤編號告訴管理員。', primary: { label: '重新整理', icon: 'refresh', act: 'reload' }, secondary: { label: '回首頁', href: '/' }, trace: true },
+  // 502、504、408 對使用者都一樣（只能再試一次），共用這頁；狀態碼顯示實際回傳值
+  '502': { code: '502', title: '伺服器暫時沒有回應', msg: '可能是連線不穩或伺服器忙碌，請稍後再試；一直發生的話，把追蹤編號告訴管理員。', primary: { label: '重試', icon: 'refresh', act: 'reload' }, secondary: { label: '回首頁', href: '/' }, trace: true },
+  '503': { code: '503', title: '系統忙碌中', msg: '目前使用的人比較多，請稍後再試。', primary: { label: '重試', icon: 'refresh', act: 'reload' } },
   maintenance: { icon: 'clock', title: '系統維護中', msg: '預計 12 月 20 日（六）24:00 恢復，造成不便請見諒。', link: { label: '查看系統狀態', href: '#status' } },
   offline: { icon: 'wifiOff', title: '網路連線中斷', msg: '請檢查網路；恢復連線後會自動重新載入。', primary: { label: '重試', icon: 'refresh', act: 'reload' } },
+  // 正式環境要用不靠框架的靜態 HTML（templates/unsupported-browser.html），這裡只是同一套外觀的示範
+  browser: { icon: 'warn', title: '不支援這個瀏覽器', msg: '請改用 Chrome、Edge、Safari 或 Firefox 的最新版本開啟。', primary: { label: '複製網址', icon: 'copy', act: 'copy' } },
 };
+export const ERROR_CODES = Object.keys(ERRORS) as ErrorCode[];
 export const ERROR_TRACE = { id: 'A7F3-21C9', time: '2026/12/09 14:32' };
+/** 還沒進系統或整個服務停擺：整頁置中；其他放在外框的內容區 */
+export const isFullPageError = (code: ErrorCode) => ['401', '503', 'maintenance', 'offline', 'browser'].includes(code);
+export const copyPageUrl = () => navigator.clipboard?.writeText(location.href) ?? Promise.reject(new Error('無法複製'));
 
 /** 外框範例（?page=shell）：側欄（帳號在底部）＋頂部列＋內容區放儀表板 */
 export const SHELL = {

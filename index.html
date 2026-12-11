@@ -1288,7 +1288,12 @@ fieldset.ly-panel { margin: 0; border: 0; }
 }
 /* 錯誤頁：狀態碼（淡、aria-hidden）→ 標題 h1 → 說明 → 按鈕 → 追蹤編號；登入後放在 .ly-main，維護中／未登入包 .ly-error-page 整頁置中 */
 .ly-error-page { box-sizing: border-box; min-height: 100dvh; display: grid; place-items: center; padding: var(--layout-gutter); background: var(--page); color: var(--ink); }
-.ly-page.ly-error { max-width: 480px; min-height: min(560px, 70dvh); justify-content: center; align-items: center; gap: 0; text-align: center; }
+.ly-page.ly-error { width: 100%; max-width: 480px; min-height: min(560px, 70dvh); justify-content: center; align-items: center; gap: 0; text-align: center; container-type: inline-size; }   /* 窄版看頁面自己的寬度（外框內容區、縮圖、手機都一致） */
+.ly-error-art { position: relative; width: min(320px, 100%); height: 140px; margin: 0 0 12px; display: grid; place-items: center; }   /* 主視覺：WebGL 光點組成狀態碼／圖示；不支援時顯示裡面的文字狀態碼或圖示 */
+.ly-error-art > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.ly-error-art.is-on > canvas { display: block; }
+.ly-error-art.is-on > :not(canvas) { visibility: hidden; }
+.ly-error-art > .ly-error-code, .ly-error-art > .ly-error-icon { margin: 0; }
 .ly-error-code { margin: 0 0 8px; font-size: calc(72px * var(--fs-k)); line-height: 1; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--ink) 14%, transparent); }
 .ly-error-icon { width: 48px; height: 48px; margin-bottom: 16px; display: grid; place-items: center; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); color: var(--weak); }
 .ly-error-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -1308,7 +1313,8 @@ fieldset.ly-panel { margin: 0; border: 0; }
   .ly-top-menu { display: inline-flex; }
   .ly-top .ly-top-search, .ly-top .ly-top-search > :first-child { width: 160px; }
 }
-@media (max-width: 480px) {
+@container (max-width: 440px) {
+  .ly-error-art { width: min(240px, 100%); height: 110px; }
   .ly-error-actions { flex-direction: column-reverse; align-items: stretch; width: 100%; }
   .ly-error-actions > * { justify-content: center; text-align: center; }
   .ly-error-code { font-size: calc(56px * var(--fs-k)); }
@@ -1578,6 +1584,10 @@ body.top-stuck .top-fade { opacity: 1; }
 .dt-stage > .cell:hover { transform: none; }
 @media (max-width: 540px) { .dt-stage { padding: 24px 12px; grid-template-columns: minmax(0, 1fr); } .dt-hero { padding: 14px 14px 18px; } }
 .dt-stage > .cell .cell-doc { display: none; }
+:is(.dt-stage, .pv-mode #wall) > #l-error { width: min(100%, 880px); height: auto; }
+:is(.dt-stage, .pv-mode #wall) > #l-error .lym { flex: none; }
+:is(.dt-stage, .pv-mode #wall) > #l-error .lym-z { width: auto; zoom: 1; padding: clamp(20px, 5vw, 48px) clamp(16px, 4vw, 32px); }
+:is(.dt-stage, .pv-mode #wall) > #l-error .ly-page.ly-error { min-height: 0; }
 .dt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 760px) { .dt-grid { grid-template-columns: 1fr; } }
 /* 四個區塊是說明文字：底色同頁首區塊，不加外框與陰影（加了像可以點的按鈕） */
@@ -1618,7 +1628,7 @@ body.top-stuck .top-fade { opacity: 1; }
 /* 按鈕樣本：32／48 兩級，對齊 repo 的 ctl-sm／ctl-md */
 .sp .btn { min-width: 0; height: 48px; padding: 0 20px; }
 .sp .btn.sm { height: 32px; padding: 0 12px; font-size: calc(13px * var(--fs-k)); box-shadow: 0 4px 10px -5px var(--glow), inset 0 1px 0 rgb(255 255 255 / .3); }
-.sp .b2.lg { height: 48px; padding: 0 20px; font-size: calc(14px * var(--fs-k)); }
+:is(.sp, .lym-z) .b2.lg { height: 48px; padding: 0 20px; font-size: calc(14px * var(--fs-k)); }
 .sp .b2.ico.lg { width: 48px; padding: 0; }
 .sp .b2.gh { border-color: transparent; background: none; box-shadow: none; color: var(--muted); }
 .sp .b2 .ic, .sp .btn .ic { width: 16px; height: 16px; }
@@ -1627,7 +1637,7 @@ body.top-stuck .top-fade { opacity: 1; }
 .sp .is-focus { outline: 3px solid var(--focus); outline-offset: 2px; }
 .sp .is-load { gap: 8px; }
 .sp .is-load .spin { width: 14px; height: 14px; }
-.sp .btn.is-off { background: var(--soft); color: var(--label); box-shadow: none; }
+.sp .btn.is-off, .lym-z .btn.is-off { background: var(--soft); color: var(--label); box-shadow: none; }
 .sp .b2.is-off { background: var(--soft); color: var(--label); border-color: var(--line-subtle); box-shadow: none; }
 /* 表單欄位樣本 */
 .sp .ff-i { gap: 8px; }
@@ -1733,6 +1743,19 @@ body.top-stuck .top-fade { opacity: 1; }
 .dt-dev button[aria-pressed="true"] { background: var(--tile); box-shadow: var(--raise); color: var(--ink); }
 .dt-dev button:focus-visible, .dt-open:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .dt-bar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* 錯誤頁詳細頁：工具列的錯誤情況下拉（沿用 .dd，縮成工具列高度；選單靠右往下蓋在示範區上） */
+.dt-err.dd { height: auto; align-self: center; }
+.dt-err .dd-t { height: 32px; min-width: 188px; gap: 8px; padding: 0 8px 0 5px; font: 500 13px/1 inherit; color: var(--ink); cursor: pointer; }
+.dt-err .dd-t .roll { flex: 1; justify-items: start; }
+.dt-err .dd-t > i, .dt-err [role="option"] > i { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: max(2px, calc(var(--r-sm) - 2px)); background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
+.dt-err.dd .dd-t > i svg, .dt-err.dd [role="option"] > i svg { width: 14px; height: 14px; opacity: 1; transform: none; color: inherit; }   /* 蓋過 .dd 的箭頭旋轉、選項勾號預設隱藏 */
+.dt-err .dt-err-c { display: none; }
+.dt-err .dd-m { left: auto; right: 0; top: 40px; z-index: 5; width: 248px; max-height: min(70vh, 520px); overflow: auto; outline: none; }
+.dt-err .dd-m b { display: block; padding: 10px 10px 4px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--weak); }
+.dt-err .dd-m b:first-child { padding-top: 6px; }
+.dt-err [role="option"] { justify-content: flex-start; gap: 10px; cursor: pointer; }
+.dt-err [role="option"] > span { flex: 1; }
+@media (max-width: 640px) { .dt-err .dd-t { min-width: 0; } .dt-err .dd-t .roll { display: none; } .dt-err .dt-err-c { display: inline; } .dt-err .dd-m { right: -96px; } }
 .dt-dev-w { font: 500 12px/1 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--weak); font-variant-numeric: tabular-nums; }
 /* 工具列裡的播放／暫停：一直顯示、和新分頁鈕同尺寸 */
 .dt-bar .dt-play { position: static; opacity: 1; scale: 1; translate: 0 0; filter: none; pointer-events: auto; transition: none; }
@@ -3760,7 +3783,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
 </aside>
 
 <!-- 版型規格：由 tools/ai-docs.mjs 從 layouts/*.json 同步，不要手改 -->
-<script type="application/json" id="ly-data">{"dashboard":{"name":"dashboard","title":"儀表板","use":"一眼看整體數字、趨勢與需要處理的項目（例：報表、戰情室）。","instead":[{"when":"要逐筆查找、處理","use":"list-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）＋期間切換，期間影響整頁","components":["period-picker","segmented"],"required":true},{"name":"kpi","class":"ly-kpi","purpose":"最重要的 3–5 個數字，放最上方","components":["stat-row","segmented-bar"],"required":true},{"name":"body","class":"ly-body","purpose":"圖表與需要處理的清單；格線排列，重要的在左上","components":["data-table","timeline","empty-state","skeleton"]}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）","dont":"沒有標題，只有圖表","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕最多一個（多半不需要）","dont":"每張卡片都有主要按鈕","severity":"中","check":"auto"},{"id":"kpi-first","do":"數字卡放最上方，圖表、表格在後","dont":"數字卡在圖表下方","severity":"高","check":"auto"},{"id":"period-control","do":"期間切換放標題列，影響全頁","dont":"每張圖表各自切期間，彼此對不上","severity":"中","check":"review"},{"id":"drill-down","do":"數字卡、圖表可點進對應清單（帶篩選條件）","dont":"看到異常數字卻點不進去","severity":"中","check":"review"},{"id":"chart-states","do":"圖表有載入、沒資料、錯誤狀態","dont":"沒資料時畫空座標軸","severity":"中","check":"review"},{"id":"trend","do":"會變動的數字附近期趨勢或與上期比較","dont":"只有單一數字，看不出好壞","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"dashboard\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>營運總覽\u003c/h1>\n    \u003cdiv class=\"ly-tools\">\u003c!-- PeriodPicker -->\u003c/div>\n  \u003c/header>\n  \u003csection class=\"ly-kpi\">\u003c!-- StatRow：3–5 個數字 -->\u003c/section>\n  \u003csection class=\"ly-body\">\n    \u003csection class=\"ly-panel ly-wide\">\u003ch2>工單狀態\u003c/h2>\u003c!-- SegmentedBar、圖表 -->\u003c/section>\n    \u003csection class=\"ly-panel\">\u003ch2>即將到期\u003c/h2>\u003c!-- ListItem 或 DataTable -->\u003c/section>\n  \u003c/section>\n\u003c/div>","responsive":["1024px 以下：格線改兩欄；768px 以下：一欄，數字卡橫向捲動"],"states":["載入：每張卡片骨架屏，保留高度","沒資料：卡片內說明，不畫空圖表","部分失敗：只有失敗的卡片顯示錯誤＋重試"],"review":["瞇眼看：標題、數字卡、最重要的圖表依序最明顯","數字卡和圖表用同一個期間","期間內 0 筆時每張卡片都有合理的樣子","異常數字點得進對應清單"],"migrate":["最重要的 3–5 個數字移到最上方，改用 StatRow","期間切換集中到標題列","圖表依重要性排格線，重要的放左上","每張卡片補上載入、沒資料狀態"]},"detail-page":{"name":"detail-page","title":"詳情頁","use":"看一筆資料的完整內容並處理它（例：案件詳情）。","instead":[{"when":"主要是新增或修改欄位","use":"form-page"},{"when":"要比對多筆","use":"list-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"名稱（h1）、狀態徽章、唯一的主要操作；其他操作收進操作選單","components":["status-badge","button","menu","star-toggle"],"required":true},{"name":"summary","class":"ly-summary","purpose":"最常看的 3–6 項：狀態、負責人、期限、優先度","components":["stat-row","status-badge","avatar-group"]},{"name":"tabs","class":"ly-tabs","purpose":"內容多時用頁籤分區：基本資料、相關項目、附件、歷程","components":["detail-tabs","tabs"]},{"name":"body","class":"ly-body","purpose":"目前頁籤的內容；區塊有標題","components":["timeline","data-table","upload","callout"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1），用這筆資料的名稱","dont":"標題只寫「詳情」","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕一頁一個（這筆資料下一步最常做的事）","dont":"每個區塊都放主要按鈕","severity":"高","check":"auto"},{"id":"primary-in-head","do":"主要按鈕放標題列右側","dont":"放在頁面最下方","severity":"中","check":"auto"},{"id":"sections","do":"欄位多時分區：頁籤或區塊標題","dont":"一長串欄位從上排到下","severity":"高","check":"auto"},{"id":"summary-first","do":"最上方是最常看的 3–6 項","dont":"重要狀態藏在頁籤裡","severity":"高","check":"review"},{"id":"read-edit","do":"唯讀與編輯分開：就地編輯一個欄位，或進表單頁","dont":"整頁同時混著可編輯與唯讀欄位","severity":"中","check":"review"},{"id":"history-last","do":"歷程、附件放後面或獨立頁籤","dont":"歷程把主要內容擠到下面","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"detail-page\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>C-2087 北區機房巡檢\u003c/h1>\u003c!-- StatusBadge -->\n    \u003cdiv class=\"ly-tools\">\u003c!-- Menu（其他操作）、Button（主要） -->\u003c/div>\n  \u003c/header>\n  \u003cdl class=\"ly-summary\">\n    \u003cdiv>\u003cdt>負責人\u003c/dt>\u003cdd>王小明\u003c/dd>\u003c/div>\n    \u003cdiv>\u003cdt>期限\u003c/dt>\u003cdd>12-20\u003c/dd>\u003c/div>\n  \u003c/dl>\n  \u003cnav class=\"ly-tabs\">\u003c!-- DetailTabs -->\u003c/nav>\n  \u003csection class=\"ly-body\">\n    \u003csection class=\"ly-panel\">\u003ch2>歷程\u003c/h2>\u003c!-- Timeline -->\u003c/section>\n  \u003c/section>\n\u003c/div>","responsive":["768px 以下：摘要改成兩欄；頁籤可橫向捲動；主要操作固定在底部"],"states":["載入：標題與摘要骨架屏","找不到這筆：說明＋回清單","沒有權限：說明＋回清單"],"review":["瞇眼看：名稱、狀態、主要操作、摘要依序最明顯","每個頁籤的內容都有區塊標題","最長的名稱、沒有附件、上百筆歷程各看一次不跑版","換頁籤時網址跟著變，可分享"],"migrate":["名稱、狀態、主要操作放最上方一列，其他操作收進操作選單","挑出最常看的 3–6 項放摘要","其餘欄位依主題分頁籤（DetailTabs），每個區塊加標題","歷程、附件移到最後的頁籤"]},"error-page":{"name":"error-page","title":"錯誤頁","use":"找不到頁面、沒有權限、系統錯誤、維護中或離線時顯示。說清楚發生什麼、給一條出路。","instead":[{"when":"清單或搜尋沒有資料","use":"list-page"}],"regions":[{"name":"code","class":"ly-error-code","purpose":"狀態碼（例：404），大字淡色、aria-hidden；維護中、離線不放","required":false},{"name":"title","class":"ly-error-title","purpose":"頁面標題（h1）：一句話說發生什麼","required":true},{"name":"message","class":"ly-error-msg","purpose":"原因＋使用者可以做什麼，1–2 句","required":true},{"name":"actions","class":"ly-error-actions","purpose":"一個主要按鈕（右）＋最多一個次要（outline，左）或連結","components":["button"],"required":true},{"name":"foot","class":"ly-error-foot","purpose":"追蹤編號、發生時間（系統錯誤必放，可複製）","required":false}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）說發生什麼","dont":"只放狀態碼，或沒有標題","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕只有一個（回首頁、重新整理或重試）","dont":"回首頁、返回、聯絡管理員都用主要按鈕","severity":"中","check":"auto"},{"id":"way-out","do":"至少一個按鈕或連結讓人離開（維護中除外）","dont":"只有一段文字，使用者只能關掉分頁","severity":"高","check":"auto"},{"id":"no-blame","do":"用平常的話說明，不怪使用者","dont":"「錯誤的請求」「您的操作無效」等技術或責備用語","severity":"中","check":"review"},{"id":"no-stack","do":"只顯示追蹤編號","dont":"顯示錯誤堆疊、SQL、伺服器路徑","severity":"高","check":"review"},{"id":"real-status","do":"伺服器回應真正的狀態碼（404、403、500、503）","dont":"顯示錯誤頁卻回 200（軟 404），搜尋引擎與監控都看不出來","severity":"中","check":"review"},{"id":"keep-shell","do":"登入後的 404、403、500 放在外框的內容區，導覽保留","dont":"整頁換成錯誤頁，使用者找不到路回去","severity":"中","check":"review"},{"id":"trace-id","do":"系統錯誤顯示可複製的追蹤編號，聯絡管理員時附上","dont":"只寫「發生錯誤」，客服查不到是哪一筆","severity":"中","check":"review"}],"skeleton":"\u003c!-- 登入後：放在外框 \u003cmain class=\"ly-main\"> 裡；維護中、未登入：外面包 \u003cmain class=\"ly-error-page\"> 整頁置中 -->\n\u003cdiv class=\"ly-page ly-error\" data-layout=\"error-page\">\n  \u003cp class=\"ly-error-code\" aria-hidden=\"true\">404\u003c/p>\n  \u003ch1 class=\"ly-error-title\">找不到這個頁面\u003c/h1>\n  \u003cp class=\"ly-error-msg\">網址可能打錯，或頁面已經移除。\u003c/p>\n  \u003cdiv class=\"ly-error-actions\">\n    \u003c!-- Button（主要）回首頁 -->\n    \u003c!-- Button（outline）返回上一頁 -->\n  \u003c/div>\n  \u003c!-- 系統錯誤才放：\u003cp class=\"ly-error-foot\">追蹤編號 \u003ccode>A7F3-21C9\u003c/code>・2026/12/09 14:32\u003c/p> -->\n\u003c/div>","responsive":["480px 以下：按鈕撐滿、上下排，主要按鈕在上"],"states":["404 找不到頁面：「找不到這個頁面」；主要「回首頁」、次要「返回上一頁」","403 沒有權限：「你沒有權限查看這個頁面」；主要「回首頁」、次要連結「聯絡管理員」","500 系統錯誤：「系統發生錯誤」；主要「重新整理」、次要「回首頁」；顯示追蹤編號","維護中：「系統維護中」，寫預計恢復時間；不放按鈕，可放系統狀態頁連結；不顯示狀態碼","離線：「網路連線中斷」；主要「重試」；恢復連線自動重新載入；不顯示狀態碼"],"review":["瞇眼看：標題、主要按鈕依序最明顯，狀態碼只是陪襯","讀屏只念標題與說明，不念狀態碼","登入後打錯網址：導覽還在，可以直接點別頁","系統錯誤的追蹤編號可以選取複製","開發者工具看回應狀態碼與畫面一致"],"migrate":["只有狀態碼的頁面補上 h1 標題與說明","技術訊息（堆疊、例外名稱）拿掉，改成追蹤編號","多個主要按鈕改成一個主要＋一個次要","登入後的錯誤頁移進外框的內容區"]},"form-page":{"name":"form-page","title":"表單頁","use":"新增或修改一筆資料（例：新增案件）。欄位 6 個以下可改用表單彈窗，規則相同。","instead":[{"when":"主要是看資料、偶爾改一兩個欄位","use":"detail-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）：新增 XX／編輯 XX","required":true},{"name":"body","class":"ly-body","purpose":"欄位一欄為主；超過 8 個欄位分組，每組有標題；錯誤摘要放最上方","components":["form-field","combo","date-picker","radio-group","checkbox","upload","callout"],"required":true},{"name":"actions","class":"ly-actions","purpose":"送出（主要）＋取消，放在最後一個欄位之後；長表單固定在底部","components":["button"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）：新增 XX／編輯 XX","dont":"沒有標題","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕只有送出","dont":"儲存草稿、預覽也用主要按鈕","severity":"高","check":"auto"},{"id":"submit-at-end","do":"送出鈕在最後一個欄位之後","dont":"送出鈕在表單上方或中間","severity":"中","check":"auto"},{"id":"submit-not-disabled","do":"送出鈕保持可按，按下才驗證並指出要修的欄位；送出中才停用","dont":"欄位沒填完就停用送出鈕，使用者不知道差什麼","severity":"中","check":"auto"},{"id":"groups","do":"欄位超過 8 個時分組，每組有標題","dont":"十幾個欄位一路排下去","severity":"中","check":"auto"},{"id":"error-summary","do":"送出失敗時最上方列出錯誤摘要並移過去焦點，每項連到欄位；欄位旁也有錯誤","dont":"只在欄位旁顯示，長表單看不到上面的錯","severity":"高","check":"review"},{"id":"one-column","do":"一欄為主；兩欄只放成對的短欄位（開始／結束）","dont":"三欄以上的表單","severity":"中","check":"review"},{"id":"unsaved","do":"有修改時離開要確認","dont":"按到導覽就丟掉輸入","severity":"高","check":"review"},{"id":"keep-input","do":"送出失敗保留所有輸入，只標出要修的欄位","dont":"清空表單重來","severity":"高","check":"review"}],"skeleton":"\u003cform class=\"ly-page\" data-layout=\"form-page\">\n  \u003cheader class=\"ly-head\">\u003ch1>新增工單\u003c/h1>\u003c/header>\n  \u003cdiv class=\"ly-body\">\n    \u003cfieldset class=\"ly-panel\">\u003clegend>基本資料\u003c/legend>\u003c!-- FormField × N -->\u003c/fieldset>\n  \u003c/div>\n  \u003cfooter class=\"ly-actions\">\u003c!-- Button（次要）取消、Button（主要，type=\"submit\"）建立 -->\u003c/footer>\n\u003c/form>","responsive":["768px 以下：全部一欄；送出列固定在底部"],"states":["送出中：送出鈕顯示載入、停用，避免重複送出","送出失敗：錯誤摘要＋欄位錯誤，保留輸入","成功：回詳情頁或清單，顯示 Toast"],"review":["瞇眼看：標題、各組標題、送出鈕依序最明顯","必填有標示；選填不用每個都標","故意送出空表單：錯誤摘要出現、焦點移過去、每項可點到欄位","改了欄位再按導覽：會問要不要離開"],"migrate":["欄位改成一欄，成對的短欄位才並排","超過 8 個欄位依主題分組，每組加標題","送出與取消移到最後一個欄位之後，送出是唯一的主要按鈕","拿掉「沒填完就停用送出」，改成按下才驗證並顯示錯誤摘要"]},"list-page":{"name":"list-page","title":"清單頁","use":"查找、篩選、批次處理同一類資料（例：案件清單、工單清單）。","instead":[{"when":"只看一筆的完整內容","use":"detail-page"},{"when":"看整體數字與趨勢","use":"dashboard"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）＋唯一的主要操作放右側（例：新增案件）","components":["button","menu"],"required":true},{"name":"filters","class":"ly-filters","purpose":"搜尋與篩選，放在它篩的表格上方；已套用的條件看得到、可清除","components":["tag-search","filter-chips","segmented","combo","period-picker"]},{"name":"body","class":"ly-body","purpose":"資料表（或列表項目）＋分頁；沒資料、篩選沒結果、載入中各有狀態","components":["data-table","list-item","pagination","empty-state","skeleton"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1），說明這是什麼清單","dont":"沒有標題，或好幾個 h1","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕一頁一個","dont":"標題列、表格上方都放主要按鈕；每列都用主要按鈕","severity":"高","check":"auto"},{"id":"primary-in-head","do":"主要按鈕放標題列右側，在表格之前","dont":"放在表格下方或頁尾","severity":"中","check":"auto"},{"id":"filters-above","do":"篩選放在表格上方","dont":"篩選在表格下方","severity":"高","check":"auto"},{"id":"empty-state","do":"沒資料、篩選沒結果都有說明與下一步（例：清除篩選、新增）","dont":"只剩空白表頭","severity":"中","check":"auto"},{"id":"table-or-list","do":"欄位多、要排序比對用表格；一列一則訊息（通知、公告）用列表項目","dont":"通知硬塞進表格欄位，或多欄資料擠成一列文字","severity":"中","check":"review"},{"id":"loading-height","do":"載入時用骨架屏保留表格高度","dont":"載入完內容把頁面往下推","severity":"中","check":"review"},{"id":"narrow-table","do":"窄螢幕表格橫向捲動，第一欄固定","dont":"整頁橫向捲動、欄位被擠到看不到","severity":"中","check":"review"},{"id":"long-text","do":"長名稱截斷時能看到全文（title 或點進詳情）","dont":"截斷後無處可看完整內容","severity":"中","check":"review"},{"id":"bulk-actions","do":"勾選後才出現批次操作，放表格上方","dont":"批次按鈕一直顯示但不能按","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"list-page\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>案件\u003c/h1>\n    \u003cdiv class=\"ly-tools\">\u003c!-- Button（主要）：新增案件 -->\u003c/div>\n  \u003c/header>\n  \u003cdiv class=\"ly-filters\">\u003c!-- TagSearch、FilterChips -->\u003c/div>\n  \u003csection class=\"ly-body\">\n    \u003c!-- DataTable（一列一則訊息改用 \u003cul class=\"lst\"> + ListItem）＋ Pagination；沒資料用 EmptyState -->\n  \u003c/section>\n\u003c/div>","responsive":["768px 以下：篩選收成一個「篩選」按鈕＋抽屜；表格橫向捲動、第一欄固定"],"states":["載入：骨架屏保留表格高度","沒資料：EmptyState＋新增","篩選沒結果：說明＋清除篩選","錯誤：說明＋重試，保留篩選條件"],"review":["瞇眼看：標題、主要操作、表格依序最明顯","篩選和表格靠在一起，和標題列分開","用最長的名稱、0 筆、1,000 筆各看一次不跑版","Tab 順序：標題列 → 篩選 → 表格 → 分頁"],"migrate":["頁面標題與主要操作放最上方一列，其他按鈕改次要（outline）或收進操作選單","搜尋、篩選移到表格正上方，已套用的條件用 FilterChips 顯示","表格改用 DataTable，補上沒資料、篩選沒結果兩種空狀態","分頁放表格正下方"]},"shell":{"name":"shell","title":"外框","use":"所有頁面共用：左側導覽、頂部列、內容區。每頁只換內容區。","regions":[{"name":"nav","class":"ly-nav","purpose":"主要導覽，目前頁面要有選中狀態；項目超過 7 個要分組","components":["sidebar"],"required":true},{"name":"top","class":"ly-top","purpose":"全域功能，高 56px、捲動時固定。左（.ly-top-start）：窄螢幕選單鈕、麵包屑（選填）；右（.ly-top-end）：系統狀態（選填）→ 搜尋 → 通知。帳號放側欄底部（Sidebar user）。不放頁面自己的操作","components":["button","tag-search"]},{"name":"main","class":"ly-main","purpose":"內容區：放清單頁、詳情頁、表單頁、儀表板或錯誤頁；左右內距 --layout-gutter，內文最大寬度 --layout-max","required":true}],"rules":[{"id":"nav-current","do":"目前頁面在導覽有選中狀態（aria-current=\"page\"）","dont":"只靠網址或標題讓人猜在哪一頁","severity":"高","check":"review"},{"id":"page-actions-in-page","do":"頁面自己的操作放在內容區的標題列","dont":"放在全域頂部列","severity":"中","check":"review"},{"id":"top-icon-labels","do":"頂部列只有圖示的按鈕都有 aria-label；通知數字寫進 label（「通知 3 則」）","dont":"圖示按鈕沒有名稱，讀屏只念「按鈕」","severity":"高","check":"auto"},{"id":"top-account","do":"帳號與登出放側欄底部（Sidebar user），頂部列不重複放","dont":"頂部列與側欄各放一個帳號，或登出藏在別頁","severity":"中","check":"review"},{"id":"skip-link","do":"頁面最前面有「跳到主要內容」連結，內容區用 \u003cmain>","dont":"鍵盤要先按過整個導覽才到內容","severity":"中","check":"review"}],"skeleton":"\u003cdiv class=\"ly-shell\">\n  \u003caside class=\"ly-nav\">\u003c!-- Sidebar -->\u003c/aside>\n  \u003cheader class=\"ly-top\">\n    \u003cdiv class=\"ly-top-start\">\u003c!-- 768px 以下的選單鈕（ghost、icon=\"menu\"、aria-label=\"開啟選單\"）、麵包屑（選填） -->\u003c/div>\n    \u003cdiv class=\"ly-top-end\">\u003c!-- 系統狀態（選填）→ TagSearch → 通知（ghost、icon=\"bell\"、class=\"ly-top-bell\"、data-count=\"3\"、aria-label=\"通知 3 則\"） -->\u003c/div>\n  \u003c/header>\n  \u003cmain class=\"ly-main\">\u003c!-- 頁面：\u003cdiv class=\"ly-page\" data-layout=\"…\"> -->\u003c/main>\n\u003c/div>","responsive":["1024px 以下：側欄收成圖示列；768px 以下：側欄改成抽屜，由頂部列的選單鈕開關；頂部列的系統狀態文字隱藏，只留燈號；搜尋框縮短"],"states":["載入：內容區骨架屏，外框不閃爍","沒有權限：內容區放錯誤頁（403），外框保留"],"review":["換頁時只有內容區變，外框不跳動","頂部列捲動時固定，高度不隨頁面改變","讀屏逐一念出頂部列按鈕：選單、搜尋、通知幾則","鍵盤順序：跳到內容 → 導覽 → 頂部列 → 內容","目前頁面在導覽一眼看得出來"],"migrate":["導覽、頂部列、內容區拆成三塊，內容區包 \u003cmain class=\"ly-main\">","導覽改用 Sidebar，目前頁面加 aria-current","頁面自己的按鈕從頂部列移回各頁標題列","頂部列分成左右兩組（.ly-top-start／.ly-top-end），圖示按鈕補 aria-label"]}}</script>
+<script type="application/json" id="ly-data">{"dashboard":{"name":"dashboard","title":"儀表板","use":"一眼看整體數字、趨勢與需要處理的項目（例：報表、戰情室）。","instead":[{"when":"要逐筆查找、處理","use":"list-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）＋期間切換，期間影響整頁","components":["period-picker","segmented"],"required":true},{"name":"kpi","class":"ly-kpi","purpose":"最重要的 3–5 個數字，放最上方","components":["stat-row","segmented-bar"],"required":true},{"name":"body","class":"ly-body","purpose":"圖表與需要處理的清單；格線排列，重要的在左上","components":["data-table","timeline","empty-state","skeleton"]}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）","dont":"沒有標題，只有圖表","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕最多一個（多半不需要）","dont":"每張卡片都有主要按鈕","severity":"中","check":"auto"},{"id":"kpi-first","do":"數字卡放最上方，圖表、表格在後","dont":"數字卡在圖表下方","severity":"高","check":"auto"},{"id":"period-control","do":"期間切換放標題列，影響全頁","dont":"每張圖表各自切期間，彼此對不上","severity":"中","check":"review"},{"id":"drill-down","do":"數字卡、圖表可點進對應清單（帶篩選條件）","dont":"看到異常數字卻點不進去","severity":"中","check":"review"},{"id":"chart-states","do":"圖表有載入、沒資料、錯誤狀態","dont":"沒資料時畫空座標軸","severity":"中","check":"review"},{"id":"trend","do":"會變動的數字附近期趨勢或與上期比較","dont":"只有單一數字，看不出好壞","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"dashboard\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>營運總覽\u003c/h1>\n    \u003cdiv class=\"ly-tools\">\u003c!-- PeriodPicker -->\u003c/div>\n  \u003c/header>\n  \u003csection class=\"ly-kpi\">\u003c!-- StatRow：3–5 個數字 -->\u003c/section>\n  \u003csection class=\"ly-body\">\n    \u003csection class=\"ly-panel ly-wide\">\u003ch2>工單狀態\u003c/h2>\u003c!-- SegmentedBar、圖表 -->\u003c/section>\n    \u003csection class=\"ly-panel\">\u003ch2>即將到期\u003c/h2>\u003c!-- ListItem 或 DataTable -->\u003c/section>\n  \u003c/section>\n\u003c/div>","responsive":["1024px 以下：格線改兩欄；768px 以下：一欄，數字卡橫向捲動"],"states":["載入：每張卡片骨架屏，保留高度","沒資料：卡片內說明，不畫空圖表","部分失敗：只有失敗的卡片顯示錯誤＋重試"],"review":["瞇眼看：標題、數字卡、最重要的圖表依序最明顯","數字卡和圖表用同一個期間","期間內 0 筆時每張卡片都有合理的樣子","異常數字點得進對應清單"],"migrate":["最重要的 3–5 個數字移到最上方，改用 StatRow","期間切換集中到標題列","圖表依重要性排格線，重要的放左上","每張卡片補上載入、沒資料狀態"]},"detail-page":{"name":"detail-page","title":"詳情頁","use":"看一筆資料的完整內容並處理它（例：案件詳情）。","instead":[{"when":"主要是新增或修改欄位","use":"form-page"},{"when":"要比對多筆","use":"list-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"名稱（h1）、狀態徽章、唯一的主要操作；其他操作收進操作選單","components":["status-badge","button","menu","star-toggle"],"required":true},{"name":"summary","class":"ly-summary","purpose":"最常看的 3–6 項：狀態、負責人、期限、優先度","components":["stat-row","status-badge","avatar-group"]},{"name":"tabs","class":"ly-tabs","purpose":"內容多時用頁籤分區：基本資料、相關項目、附件、歷程","components":["detail-tabs","tabs"]},{"name":"body","class":"ly-body","purpose":"目前頁籤的內容；區塊有標題","components":["timeline","data-table","upload","callout"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1），用這筆資料的名稱","dont":"標題只寫「詳情」","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕一頁一個（這筆資料下一步最常做的事）","dont":"每個區塊都放主要按鈕","severity":"高","check":"auto"},{"id":"primary-in-head","do":"主要按鈕放標題列右側","dont":"放在頁面最下方","severity":"中","check":"auto"},{"id":"sections","do":"欄位多時分區：頁籤或區塊標題","dont":"一長串欄位從上排到下","severity":"高","check":"auto"},{"id":"summary-first","do":"最上方是最常看的 3–6 項","dont":"重要狀態藏在頁籤裡","severity":"高","check":"review"},{"id":"read-edit","do":"唯讀與編輯分開：就地編輯一個欄位，或進表單頁","dont":"整頁同時混著可編輯與唯讀欄位","severity":"中","check":"review"},{"id":"history-last","do":"歷程、附件放後面或獨立頁籤","dont":"歷程把主要內容擠到下面","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"detail-page\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>C-2087 北區機房巡檢\u003c/h1>\u003c!-- StatusBadge -->\n    \u003cdiv class=\"ly-tools\">\u003c!-- Menu（其他操作）、Button（主要） -->\u003c/div>\n  \u003c/header>\n  \u003cdl class=\"ly-summary\">\n    \u003cdiv>\u003cdt>負責人\u003c/dt>\u003cdd>王小明\u003c/dd>\u003c/div>\n    \u003cdiv>\u003cdt>期限\u003c/dt>\u003cdd>12-20\u003c/dd>\u003c/div>\n  \u003c/dl>\n  \u003cnav class=\"ly-tabs\">\u003c!-- DetailTabs -->\u003c/nav>\n  \u003csection class=\"ly-body\">\n    \u003csection class=\"ly-panel\">\u003ch2>歷程\u003c/h2>\u003c!-- Timeline -->\u003c/section>\n  \u003c/section>\n\u003c/div>","responsive":["768px 以下：摘要改成兩欄；頁籤可橫向捲動；主要操作固定在底部"],"states":["載入：標題與摘要骨架屏","找不到這筆：說明＋回清單","沒有權限：說明＋回清單"],"review":["瞇眼看：名稱、狀態、主要操作、摘要依序最明顯","每個頁籤的內容都有區塊標題","最長的名稱、沒有附件、上百筆歷程各看一次不跑版","換頁籤時網址跟著變，可分享"],"migrate":["名稱、狀態、主要操作放最上方一列，其他操作收進操作選單","挑出最常看的 3–6 項放摘要","其餘欄位依主題分頁籤（DetailTabs），每個區塊加標題","歷程、附件移到最後的頁籤"]},"error-page":{"name":"error-page","title":"錯誤頁","use":"網頁無法正常顯示時用：找不到、沒有權限、登入逾時、連結有誤、操作太頻繁、系統錯誤、伺服器沒回應、系統忙碌、維護中、離線、不支援的瀏覽器。說清楚發生什麼、給一條出路。","instead":[{"when":"清單或搜尋沒有資料","use":"list-page"},{"when":"操作當下的錯誤：資料衝突（409）、檔案太大或格式不符（413、415）、欄位驗證失敗（422）","use":"原畫面的提示訊息（Callout）或欄位錯誤，不換頁"}],"regions":[{"name":"art","class":"ly-error-art","purpose":"主視覺（選用）：WebGL 光點聚成狀態碼或圖示，換情況時炸散再重組；aria-hidden。套件元件 ErrorArt（code 傳狀態碼或 401／maintenance／offline／browser），裡面放下面的狀態碼或圖示當備用","required":false},{"name":"code","class":"ly-error-code","purpose":"狀態碼（例：404），大字淡色、aria-hidden；登入逾時、維護中、離線、不支援的瀏覽器不放，改放圖示（.ly-error-icon）。用主視覺時放在 .ly-error-art 裡當備用","required":false},{"name":"title","class":"ly-error-title","purpose":"頁面標題（h1）：一句話說發生什麼","required":true},{"name":"message","class":"ly-error-msg","purpose":"原因＋使用者可以做什麼，1–2 句","required":true},{"name":"actions","class":"ly-error-actions","purpose":"一個主要按鈕（右）＋最多一個次要（outline，左）或連結","components":["button"],"required":true},{"name":"foot","class":"ly-error-foot","purpose":"追蹤編號、發生時間（系統錯誤、伺服器沒回應必放，可複製）","required":false}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）說發生什麼","dont":"只放狀態碼，或沒有標題","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕只有一個（回首頁、重新整理或重試）","dont":"回首頁、返回、聯絡管理員都用主要按鈕","severity":"中","check":"auto"},{"id":"way-out","do":"至少一個按鈕或連結讓人離開（維護中除外）","dont":"只有一段文字，使用者只能關掉分頁","severity":"高","check":"auto"},{"id":"no-blame","do":"用平常的話說明，不怪使用者","dont":"「錯誤的請求」「您的操作無效」等技術或責備用語","severity":"中","check":"review"},{"id":"no-stack","do":"只顯示追蹤編號","dont":"顯示錯誤堆疊、SQL、伺服器路徑","severity":"高","check":"review"},{"id":"real-status","do":"伺服器回應真正的狀態碼（400、401、403、404、429、500、502、503、504）","dont":"顯示錯誤頁卻回 200（軟 404），搜尋引擎與監控都看不出來","severity":"中","check":"review"},{"id":"keep-shell","do":"登入後的 400、403、404、429、500、502 放在外框的內容區，導覽保留；登入逾時、系統忙碌、維護中、離線、不支援的瀏覽器整頁置中","dont":"整頁換成錯誤頁，使用者找不到路回去","severity":"中","check":"review"},{"id":"trace-id","do":"系統錯誤、伺服器沒回應顯示可複製的追蹤編號，聯絡管理員時附上","dont":"只寫「發生錯誤」，客服查不到是哪一筆","severity":"中","check":"review"},{"id":"login-return","do":"登入逾時：重新登入後回到原本的頁面（網址帶 next）","dont":"登入後一律回首頁，剛才看的頁面要重找","severity":"中","check":"review"},{"id":"retry-wait","do":"操作太頻繁：寫出要等多久，倒數結束才能重試（依回應的 Retry-After）","dont":"重試鈕一直可以按，越按被擋越久","severity":"中","check":"review"},{"id":"static-unsupported","do":"不支援的瀏覽器：用不靠框架的靜態 HTML（範本 templates/unsupported-browser.html），由伺服器依瀏覽器版本導向","dont":"用 React／Vue／Angular 做，舊瀏覽器根本跑不起來，看到的是白畫面","severity":"高","check":"review"},{"id":"art-decor","do":"主視覺只是陪襯：aria-hidden，標題與說明照樣用文字","dont":"把狀態碼或說明只畫在畫布上，讀屏和搜尋都讀不到","severity":"高","check":"review"},{"id":"art-fallback","do":"不支援 WebGL 時顯示 .ly-error-art 裡的文字狀態碼或圖示；不支援的瀏覽器範本不放主視覺","dont":"沒有備用內容，WebGL 失敗時留一塊空白","severity":"中","check":"review"},{"id":"art-motion","do":"系統開啟減少動態時，光點停在組好的畫面；畫面捲出或分頁切走時暫停","dont":"減少動態時仍播炸散、漂移動畫","severity":"中","check":"review"}],"skeleton":"\u003c!-- 登入後：放在外框 \u003cmain class=\"ly-main\"> 裡；維護中、未登入：外面包 \u003cmain class=\"ly-error-page\"> 整頁置中 -->\n\u003cdiv class=\"ly-page ly-error\" data-layout=\"error-page\">\n  \u003cdiv class=\"ly-error-art\" aria-hidden=\"true\">\u003cp class=\"ly-error-code\">404\u003c/p>\u003c/div>  \u003c!-- 主視覺（選用）：ErrorArt 元件；不用時只放 \u003cp class=\"ly-error-code\" aria-hidden=\"true\">404\u003c/p> -->\n  \u003ch1 class=\"ly-error-title\">找不到這個頁面\u003c/h1>\n  \u003cp class=\"ly-error-msg\">網址可能打錯，或頁面已經移除。\u003c/p>\n  \u003cdiv class=\"ly-error-actions\">\n    \u003c!-- Button（主要）回首頁 -->\n    \u003c!-- Button（outline）返回上一頁 -->\n  \u003c/div>\n  \u003c!-- 系統錯誤才放：\u003cp class=\"ly-error-foot\">追蹤編號 \u003ccode>A7F3-21C9\u003c/code>・2026/12/09 14:32\u003c/p> -->\n\u003c/div>","responsive":["看錯誤頁本身的寬度（容器查詢），不看視窗：放在外框內容區、手機、縮圖都一致","寬度 440px 以下：按鈕撐滿、上下排，主要按鈕在上；主視覺縮成 240×110"],"states":["400 連結有誤：「這個連結無法開啟」；主要「回首頁」、次要「返回上一頁」","401 登入逾時：「登入已逾時」，整頁置中、放鎖頭圖示；主要「重新登入」，登入後回到原頁","403 沒有權限：「你沒有權限查看這個頁面」；主要「回首頁」、次要連結「聯絡管理員」","404 找不到頁面：「找不到這個頁面」；主要「回首頁」、次要「返回上一頁」（410 已移除也用這頁）","429 操作太頻繁：「操作太頻繁，請稍候」；主要「重試」，倒數結束才能按","500 系統錯誤：「系統發生錯誤」；主要「重新整理」、次要「回首頁」；顯示追蹤編號","502／504 伺服器沒回應：「伺服器暫時沒有回應」（408 逾時也用這頁，狀態碼顯示實際回傳值）；主要「重試」、次要「回首頁」；顯示追蹤編號","503 系統忙碌：「系統忙碌中」，非預定的流量過大；整頁置中；主要「重試」","503 維護中：「系統維護中」，寫預計恢復時間；不放按鈕，可放系統狀態頁連結；不顯示狀態碼","離線：「網路連線中斷」；主要「重試」；恢復連線自動重新載入；不顯示狀態碼","不支援的瀏覽器：「不支援這個瀏覽器」，列出支援的瀏覽器；主要「複製網址」，方便貼到其他瀏覽器；靜態 HTML"],"review":["瞇眼看：標題、主要按鈕依序最明顯，狀態碼只是陪襯","讀屏只念標題與說明，不念狀態碼","登入後打錯網址：導覽還在，可以直接點別頁","系統錯誤的追蹤編號可以選取複製","開發者工具看回應狀態碼與畫面一致","登入逾時：重新登入後回到原本的頁面","操作太頻繁：倒數時重試鈕停用，倒數結束才能按","不支援的瀏覽器：關掉 JavaScript 也看得到內容","主視覺：手機、平板、桌機的按鈕高度一致（48px），主視覺不擠壓標題","主視覺：開啟減少動態、停用 WebGL 時都看得到狀態碼或圖示"],"migrate":["只有狀態碼的頁面補上 h1 標題與說明","技術訊息（堆疊、例外名稱）拿掉，改成追蹤編號","多個主要按鈕改成一個主要＋一個次要","登入後的錯誤頁移進外框的內容區"]},"form-page":{"name":"form-page","title":"表單頁","use":"新增或修改一筆資料（例：新增案件）。欄位 6 個以下可改用表單彈窗，規則相同。","instead":[{"when":"主要是看資料、偶爾改一兩個欄位","use":"detail-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）：新增 XX／編輯 XX","required":true},{"name":"body","class":"ly-body","purpose":"欄位一欄為主；超過 8 個欄位分組，每組有標題；錯誤摘要放最上方","components":["form-field","combo","date-picker","radio-group","checkbox","upload","callout"],"required":true},{"name":"actions","class":"ly-actions","purpose":"送出（主要）＋取消，放在最後一個欄位之後；長表單固定在底部","components":["button"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）：新增 XX／編輯 XX","dont":"沒有標題","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕只有送出","dont":"儲存草稿、預覽也用主要按鈕","severity":"高","check":"auto"},{"id":"submit-at-end","do":"送出鈕在最後一個欄位之後","dont":"送出鈕在表單上方或中間","severity":"中","check":"auto"},{"id":"submit-not-disabled","do":"送出鈕保持可按，按下才驗證並指出要修的欄位；送出中才停用","dont":"欄位沒填完就停用送出鈕，使用者不知道差什麼","severity":"中","check":"auto"},{"id":"groups","do":"欄位超過 8 個時分組，每組有標題","dont":"十幾個欄位一路排下去","severity":"中","check":"auto"},{"id":"error-summary","do":"送出失敗時最上方列出錯誤摘要並移過去焦點，每項連到欄位；欄位旁也有錯誤","dont":"只在欄位旁顯示，長表單看不到上面的錯","severity":"高","check":"review"},{"id":"one-column","do":"一欄為主；兩欄只放成對的短欄位（開始／結束）","dont":"三欄以上的表單","severity":"中","check":"review"},{"id":"unsaved","do":"有修改時離開要確認","dont":"按到導覽就丟掉輸入","severity":"高","check":"review"},{"id":"keep-input","do":"送出失敗保留所有輸入，只標出要修的欄位","dont":"清空表單重來","severity":"高","check":"review"}],"skeleton":"\u003cform class=\"ly-page\" data-layout=\"form-page\">\n  \u003cheader class=\"ly-head\">\u003ch1>新增工單\u003c/h1>\u003c/header>\n  \u003cdiv class=\"ly-body\">\n    \u003cfieldset class=\"ly-panel\">\u003clegend>基本資料\u003c/legend>\u003c!-- FormField × N -->\u003c/fieldset>\n  \u003c/div>\n  \u003cfooter class=\"ly-actions\">\u003c!-- Button（次要）取消、Button（主要，type=\"submit\"）建立 -->\u003c/footer>\n\u003c/form>","responsive":["768px 以下：全部一欄；送出列固定在底部"],"states":["送出中：送出鈕顯示載入、停用，避免重複送出","送出失敗：錯誤摘要＋欄位錯誤，保留輸入","成功：回詳情頁或清單，顯示 Toast"],"review":["瞇眼看：標題、各組標題、送出鈕依序最明顯","必填有標示；選填不用每個都標","故意送出空表單：錯誤摘要出現、焦點移過去、每項可點到欄位","改了欄位再按導覽：會問要不要離開"],"migrate":["欄位改成一欄，成對的短欄位才並排","超過 8 個欄位依主題分組，每組加標題","送出與取消移到最後一個欄位之後，送出是唯一的主要按鈕","拿掉「沒填完就停用送出」，改成按下才驗證並顯示錯誤摘要"]},"list-page":{"name":"list-page","title":"清單頁","use":"查找、篩選、批次處理同一類資料（例：案件清單、工單清單）。","instead":[{"when":"只看一筆的完整內容","use":"detail-page"},{"when":"看整體數字與趨勢","use":"dashboard"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）＋唯一的主要操作放右側（例：新增案件）","components":["button","menu"],"required":true},{"name":"filters","class":"ly-filters","purpose":"搜尋與篩選，放在它篩的表格上方；已套用的條件看得到、可清除","components":["tag-search","filter-chips","segmented","combo","period-picker"]},{"name":"body","class":"ly-body","purpose":"資料表（或列表項目）＋分頁；沒資料、篩選沒結果、載入中各有狀態","components":["data-table","list-item","pagination","empty-state","skeleton"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1），說明這是什麼清單","dont":"沒有標題，或好幾個 h1","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕一頁一個","dont":"標題列、表格上方都放主要按鈕；每列都用主要按鈕","severity":"高","check":"auto"},{"id":"primary-in-head","do":"主要按鈕放標題列右側，在表格之前","dont":"放在表格下方或頁尾","severity":"中","check":"auto"},{"id":"filters-above","do":"篩選放在表格上方","dont":"篩選在表格下方","severity":"高","check":"auto"},{"id":"empty-state","do":"沒資料、篩選沒結果都有說明與下一步（例：清除篩選、新增）","dont":"只剩空白表頭","severity":"中","check":"auto"},{"id":"table-or-list","do":"欄位多、要排序比對用表格；一列一則訊息（通知、公告）用列表項目","dont":"通知硬塞進表格欄位，或多欄資料擠成一列文字","severity":"中","check":"review"},{"id":"loading-height","do":"載入時用骨架屏保留表格高度","dont":"載入完內容把頁面往下推","severity":"中","check":"review"},{"id":"narrow-table","do":"窄螢幕表格橫向捲動，第一欄固定","dont":"整頁橫向捲動、欄位被擠到看不到","severity":"中","check":"review"},{"id":"long-text","do":"長名稱截斷時能看到全文（title 或點進詳情）","dont":"截斷後無處可看完整內容","severity":"中","check":"review"},{"id":"bulk-actions","do":"勾選後才出現批次操作，放表格上方","dont":"批次按鈕一直顯示但不能按","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"list-page\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>案件\u003c/h1>\n    \u003cdiv class=\"ly-tools\">\u003c!-- Button（主要）：新增案件 -->\u003c/div>\n  \u003c/header>\n  \u003cdiv class=\"ly-filters\">\u003c!-- TagSearch、FilterChips -->\u003c/div>\n  \u003csection class=\"ly-body\">\n    \u003c!-- DataTable（一列一則訊息改用 \u003cul class=\"lst\"> + ListItem）＋ Pagination；沒資料用 EmptyState -->\n  \u003c/section>\n\u003c/div>","responsive":["768px 以下：篩選收成一個「篩選」按鈕＋抽屜；表格橫向捲動、第一欄固定"],"states":["載入：骨架屏保留表格高度","沒資料：EmptyState＋新增","篩選沒結果：說明＋清除篩選","錯誤：說明＋重試，保留篩選條件"],"review":["瞇眼看：標題、主要操作、表格依序最明顯","篩選和表格靠在一起，和標題列分開","用最長的名稱、0 筆、1,000 筆各看一次不跑版","Tab 順序：標題列 → 篩選 → 表格 → 分頁"],"migrate":["頁面標題與主要操作放最上方一列，其他按鈕改次要（outline）或收進操作選單","搜尋、篩選移到表格正上方，已套用的條件用 FilterChips 顯示","表格改用 DataTable，補上沒資料、篩選沒結果兩種空狀態","分頁放表格正下方"]},"shell":{"name":"shell","title":"外框","use":"所有頁面共用：左側導覽、頂部列、內容區。每頁只換內容區。","regions":[{"name":"nav","class":"ly-nav","purpose":"主要導覽，目前頁面要有選中狀態；項目超過 7 個要分組","components":["sidebar"],"required":true},{"name":"top","class":"ly-top","purpose":"全域功能，高 56px、捲動時固定。左（.ly-top-start）：窄螢幕選單鈕、麵包屑（選填）；右（.ly-top-end）：系統狀態（選填）→ 搜尋 → 通知。帳號放側欄底部（Sidebar user）。不放頁面自己的操作","components":["button","tag-search"]},{"name":"main","class":"ly-main","purpose":"內容區：放清單頁、詳情頁、表單頁、儀表板或錯誤頁；左右內距 --layout-gutter，內文最大寬度 --layout-max","required":true}],"rules":[{"id":"nav-current","do":"目前頁面在導覽有選中狀態（aria-current=\"page\"）","dont":"只靠網址或標題讓人猜在哪一頁","severity":"高","check":"review"},{"id":"page-actions-in-page","do":"頁面自己的操作放在內容區的標題列","dont":"放在全域頂部列","severity":"中","check":"review"},{"id":"top-icon-labels","do":"頂部列只有圖示的按鈕都有 aria-label；通知數字寫進 label（「通知 3 則」）","dont":"圖示按鈕沒有名稱，讀屏只念「按鈕」","severity":"高","check":"auto"},{"id":"top-account","do":"帳號與登出放側欄底部（Sidebar user），頂部列不重複放","dont":"頂部列與側欄各放一個帳號，或登出藏在別頁","severity":"中","check":"review"},{"id":"skip-link","do":"頁面最前面有「跳到主要內容」連結，內容區用 \u003cmain>","dont":"鍵盤要先按過整個導覽才到內容","severity":"中","check":"review"}],"skeleton":"\u003cdiv class=\"ly-shell\">\n  \u003caside class=\"ly-nav\">\u003c!-- Sidebar -->\u003c/aside>\n  \u003cheader class=\"ly-top\">\n    \u003cdiv class=\"ly-top-start\">\u003c!-- 768px 以下的選單鈕（ghost、icon=\"menu\"、aria-label=\"開啟選單\"）、麵包屑（選填） -->\u003c/div>\n    \u003cdiv class=\"ly-top-end\">\u003c!-- 系統狀態（選填）→ TagSearch → 通知（ghost、icon=\"bell\"、class=\"ly-top-bell\"、data-count=\"3\"、aria-label=\"通知 3 則\"） -->\u003c/div>\n  \u003c/header>\n  \u003cmain class=\"ly-main\">\u003c!-- 頁面：\u003cdiv class=\"ly-page\" data-layout=\"…\"> -->\u003c/main>\n\u003c/div>","responsive":["1024px 以下：側欄收成圖示列；768px 以下：側欄改成抽屜，由頂部列的選單鈕開關；頂部列的系統狀態文字隱藏，只留燈號；搜尋框縮短"],"states":["載入：內容區骨架屏，外框不閃爍","沒有權限：內容區放錯誤頁（403），外框保留"],"review":["換頁時只有內容區變，外框不跳動","頂部列捲動時固定，高度不隨頁面改變","讀屏逐一念出頂部列按鈕：選單、搜尋、通知幾則","鍵盤順序：跳到內容 → 導覽 → 頂部列 → 內容","目前頁面在導覽一眼看得出來"],"migrate":["導覽、頂部列、內容區拆成三塊，內容區包 \u003cmain class=\"ly-main\">","導覽改用 Sidebar，目前頁面加 aria-current","頁面自己的按鈕從頂部列移回各頁標題列","頂部列分成左右兩組（.ly-top-start／.ly-top-end），圖示按鈕補 aria-label"]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 (() => {
@@ -9087,6 +9110,7 @@ const { colors, setPreference } = useTheme();
             out.push(media ? `${ind}@media (hover: hover) and (pointer: fine) { ${live.replace(/\n/g, ' ')} { ${tok(live, r.style.cssText)} } }` : `${ind}${live.replace(/\n/g, '\n' + ind)} { ${tok(live, r.style.cssText)} }`);
           }
         }
+        else if (window.CSSContainerRule && r instanceof CSSContainerRule) { const inner = aiRules(r.cssRules, ind + '  '); if (inner.length) out.push(`${ind}@container ${r.conditionText} {\n${inner.join('\n')}\n${ind}}`); }
         else if (r instanceof CSSMediaRule) { const inner = aiRules(r.cssRules, ind + '  '); if (inner.length) out.push(`${ind}@media ${r.conditionText} {\n${inner.join('\n')}\n${ind}}`); }
         else if (r instanceof CSSKeyframesRule) { if (!/^(sh-rf|wand|aurora|silk|langIn)/.test(r.name)) out.push(ind + r.cssText); }   // 頁面特效的動畫不匯出
       }
@@ -10770,15 +10794,368 @@ ${j.skeleton || ''}
       };
       const TOP = `<div class="ly-top-start"><span class="b2 ico gh ly-top-menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div><div class="ly-top-end"><span class="ly-top-status"><span>連線正常</span></span>${SEARCH('搜尋（⌘K）', 320)}<span class="b2 ico gh ly-top-bell" data-count="3"><svg class="ic" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></span></div>`;
       PAGE.shell = `<div class="ly-shell">${R('ly-nav', sp('c-side'), 'aside')}${R('ly-top', TOP, 'header')}${R('ly-main', PAGE['list-page'].replace(/ data-r="[^"]*"/g, ''), 'main')}</div>`;
-      PAGE['error-page'] = `<div class="ly-page ly-error" data-layout="error-page">${R('ly-error-code', '404', 'p')}${R('ly-error-title', '找不到這個頁面', 'h1')}${R('ly-error-msg', '網址可能打錯，或頁面已經移除。', 'p')}${R('ly-error-actions', '<span class="b2 lg">返回上一頁</span><span class="btn">回首頁</span>')}</div>`;
+      // 錯誤頁的各種情況：牆上固定 404，詳細頁可切換（c 狀態碼／i 圖示、s 次要、l 連結、p 主要、off 停用、tr 追蹤編號、full 整頁置中）
+      const EI = { lock: '<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', wifiOff: '<path d="M3.5 3.5l17 17M8.5 15.5a5 5 0 0 1 5.6-.9M5.2 12.1a9.6 9.6 0 0 1 3.2-2.1M12 19.5v.01M16.6 11a9.6 9.6 0 0 1 2.2 1.1M2 8.8a14.6 14.6 0 0 1 3.7-2.3M10.7 5.1A14.5 14.5 0 0 1 22 8.8"/>', warn: '<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.5"/>' };
+      const ERR_CASES = [
+        ['400', '400 連結有誤', { c: '400', t: '這個連結無法開啟', m: '連結可能不完整或已經失效，請回到原頁重新點選。', s: '返回上一頁', p: '回首頁' }],
+        ['401', '401 登入逾時', { i: 'lock', t: '登入已逾時', m: '為了保護資料，閒置一段時間後需要重新登入；登入後會回到這一頁。', p: '重新登入', full: 1 }],
+        ['403', '403 沒有權限', { c: '403', t: '你沒有權限查看這個頁面', m: '需要權限的話，請聯絡管理員開通。', l: '聯絡管理員', p: '回首頁' }],
+        ['404', '404 找不到', { c: '404', t: '找不到這個頁面', m: '網址可能打錯，或頁面已經移除。', s: '返回上一頁', p: '回首頁' }],
+        ['429', '429 太頻繁', { c: '429', t: '操作太頻繁，請稍候', m: '為了系統穩定，短時間內的操作次數有上限，稍等一下就能繼續。', p: '重試（30 秒）', off: 1 }],
+        ['500', '500 系統錯誤', { c: '500', t: '系統發生錯誤', m: '請重新整理再試一次；一直發生的話，把追蹤編號告訴管理員。', s: '回首頁', p: '重新整理', tr: 1 }],
+        ['502', '502／504 沒回應', { c: '502', t: '伺服器暫時沒有回應', m: '可能是連線不穩或伺服器忙碌，請稍後再試；一直發生的話，把追蹤編號告訴管理員。', s: '回首頁', p: '重試', tr: 1 }],
+        ['503', '503 忙碌', { c: '503', t: '系統忙碌中', m: '目前使用的人比較多，請稍後再試。', p: '重試', full: 1 }],
+        ['maintenance', '維護中', { i: 'clock', t: '系統維護中', m: '預計 12 月 20 日（六）24:00 恢復，造成不便請見諒。', l: '查看系統狀態', full: 1 }],
+        ['offline', '離線', { i: 'wifiOff', t: '網路連線中斷', m: '請檢查網路；恢復連線後會自動重新載入。', p: '重試', full: 1 }],
+        ['browser', '不支援瀏覽器', { i: 'warn', t: '不支援這個瀏覽器', m: '請改用 Chrome、Edge、Safari 或 Firefox 的最新版本開啟。', p: '複製網址', full: 1 }],
+      ];
+      // 選單圖示（元件牆圖示；403 禁止圈同樣線寬）
+      const ERR_ICON = {
+        400: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+        401: EI.lock,
+        403: '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
+        404: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+        429: '<path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+        500: '<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/>',
+        502: '<path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
+        503: '<rect x="3" y="10" width="3.5" height="10" rx="1"/><rect x="10.25" y="4" width="3.5" height="16" rx="1"/><rect x="17.5" y="13" width="3.5" height="7" rx="1"/>',
+        maintenance: EI.clock, offline: EI.wifiOff,
+        browser: '<rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/>',
+      };
+      // 主視覺：光點組字（同 packages/core/src/error-art.ts，改那邊後重新建置並貼回這裡）
+      const mountErrorArt = (() => {
+        var ERROR_ART_ICONS = {
+          "401": "M7 11h10a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3",
+          maintenance: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 7.5V12l3 2",
+          offline: "M3.5 3.5l17 17M8.5 15.5a5 5 0 0 1 5.6-.9M5.2 12.1a9.6 9.6 0 0 1 3.2-2.1M12 19.5v.01M16.6 11a9.6 9.6 0 0 1 2.2 1.1M2 8.8a14.6 14.6 0 0 1 3.7-2.3M10.7 5.1A14.5 14.5 0 0 1 22 8.8",
+          browser: "M4.5 4.5h15A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5zM9 20h6M12 16.5V20"
+        };
+        var errorArtTone = (code) => /^5\d\d$/.test(code) && code !== "503" ? "danger" : code === "429" || code === "503" ? "warn" : "";
+        var VS = `attribute vec2 p;attribute float m;attribute float a;attribute float s;uniform vec2 R;uniform float Z;varying float vm;varying float va;
+        void main(){vec2 q=p/R*2.-1.;gl_Position=vec4(q.x,-q.y,0.,1.);gl_PointSize=s*Z;vm=m;va=a;}`;
+        var FS = `precision mediump float;uniform vec3 C1;uniform vec3 C2;varying float vm;varying float va;
+        void main(){float d=length(gl_PointCoord-.5);float k=smoothstep(.5,.12,d)*va;gl_FragColor=vec4(mix(C1,C2,vm)*k,k);}`;
+        var parseColor = (s) => {
+          const n = (s.match(/[\d.]+/g) || []).map(Number);
+          if (n.length < 3 || n.slice(0, 3).some(isNaN)) return null;
+          return s.startsWith("color(") ? [n[0], n[1], n[2]] : [n[0] / 255, n[1] / 255, n[2] / 255];
+        };
+        function mountErrorArt(host, opts) {
+          const cv = document.createElement("canvas");
+          const ctx = cv.getContext("webgl", { premultipliedAlpha: true, antialias: false, alpha: true });
+          if (!ctx) return null;
+          const gl = ctx;
+          const sh = (type, src) => {
+            const o = gl.createShader(type);
+            gl.shaderSource(o, src);
+            gl.compileShader(o);
+            return o;
+          };
+          const prog = gl.createProgram();
+          gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+          gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+          gl.linkProgram(prog);
+          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+          gl.useProgram(prog);
+          const buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          ["p", "m", "a", "s"].forEach((name, i) => {
+            const loc = gl.getAttribLocation(prog, name);
+            gl.enableVertexAttribArray(loc);
+            gl.vertexAttribPointer(loc, i ? 1 : 2, gl.FLOAT, false, 20, [0, 8, 12, 16][i]);
+          });
+          const U = (n) => gl.getUniformLocation(prog, n);
+          const uR = U("R"), uZ = U("Z"), uC1 = U("C1"), uC2 = U("C2");
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+          cv.setAttribute("aria-hidden", "true");
+          host.append(cv);
+          host.classList.add("is-on");
+          const motion = () => {
+            const m = typeof opts.motion === "function" ? opts.motion() : opts.motion;
+            return m ?? (matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1);
+          };
+          let code = opts.code, W = 0, H = 0, N = 0, step = 3, raf = 0, seen = true, last = 0, time = 0, tint = 0;
+          let px, py, vx, vy, tx, ty, wait, al, sz, mx, seed;
+          let data = new Float32Array(0);
+          const ptr = { x: 0, y: 0, on: false };
+          function sample(c) {
+            const o = document.createElement("canvas");
+            o.width = W;
+            o.height = H;
+            const g = o.getContext("2d", { willReadFrequently: true });
+            g.fillStyle = g.strokeStyle = "#000";
+            const icon = ERROR_ART_ICONS[c];
+            if (icon) {
+              const k = H * 0.86 / 24;
+              g.translate(W / 2 - 12 * k, H / 2 - 12 * k);
+              g.scale(k, k);
+              g.lineWidth = 3.2;
+              g.lineCap = g.lineJoin = "round";
+              g.stroke(new Path2D(icon));
+            } else {
+              const fam = getComputedStyle(host).fontFamily || "sans-serif";
+              let fs = H * 0.98;
+              g.font = `800 ${fs}px ${fam}`;
+              const w = g.measureText(c).width;
+              if (w > W * 0.94) {
+                fs *= W * 0.94 / w;
+                g.font = `800 ${fs}px ${fam}`;
+              }
+              g.textAlign = "center";
+              g.textBaseline = "middle";
+              g.fillText(c, W / 2, H / 2 + fs * 0.04);
+            }
+            const img = g.getImageData(0, 0, W, H).data, out = [];
+            for (let y = step / 2; y < H; y += step) for (let x = step / 2; x < W; x += step) {
+              if (img[((y | 0) * W + (x | 0)) * 4 + 3] > 120) out.push([x + (Math.random() - 0.5) * step * 0.5, y + (Math.random() - 0.5) * step * 0.5]);
+            }
+            for (let i = out.length - 1; i > 0; i--) {
+              const j = Math.random() * (i + 1) | 0;
+              [out[i], out[j]] = [out[j], out[i]];
+            }
+            return out;
+          }
+          function target(c) {
+            const pts = sample(c), C = pts.length || 1, tone = errorArtTone(c);
+            for (let i = 0; i < N; i++) {
+              const [x, y] = pts[i % C] || [W / 2, H / 2], dust = i >= C;
+              const r = dust ? step * (0.8 + Math.random() * 2.2) : 0, ang = Math.random() * Math.PI * 2;
+              tx[i] = x + Math.cos(ang) * r;
+              ty[i] = y + Math.sin(ang) * r;
+              al[i] = dust ? 0.1 + Math.random() * 0.14 : 0.75 + Math.random() * 0.25;
+              mx[i] = seed[i] < (tone ? 0.32 : 0.22) ? 1 : 0;
+            }
+          }
+          let c1 = [0.1, 0.4, 0.94], c2 = [0.6, 0.75, 1];
+          let needColor = true;
+          function colors() {
+            const read = (v) => {
+              cv.style.color = v;
+              return parseColor(getComputedStyle(cv).color);
+            };
+            const tone = errorArtTone(code);
+            const a = read("var(--primary, #1a66f0)"), b = tone ? read(`var(--${tone}, ${tone === "danger" ? "#ef3340" : "#f59e0b"})`) : read("color-mix(in srgb, var(--primary, #1a66f0) 45%, #fff)");
+            needColor = !a || !b;
+            if (a) c1 = a;
+            if (b) c2 = b;
+          }
+          function draw() {
+            if (needColor) colors();
+            const z = cv.getBoundingClientRect().width / W || 1;
+            for (let i = 0, o = 0; i < N; i++, o += 5) {
+              data[o] = px[i];
+              data[o + 1] = py[i];
+              data[o + 2] = mx[i];
+              data[o + 3] = al[i];
+              data[o + 4] = sz[i];
+            }
+            gl.viewport(0, 0, cv.width, cv.height);
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            gl.uniform2f(uR, W, H);
+            gl.uniform1f(uZ, z * Math.min(2, devicePixelRatio || 1));
+            gl.uniform3fv(uC1, c1);
+            gl.uniform3fv(uC2, c2);
+            gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+            gl.drawArrays(gl.POINTS, 0, N);
+          }
+          function snap() {
+            for (let i = 0; i < N; i++) {
+              px[i] = tx[i];
+              py[i] = ty[i];
+              vx[i] = vy[i] = 0;
+              wait[i] = 0;
+            }
+            draw();
+          }
+          function tick(now) {
+            raf = 0;
+            const sp = motion();
+            if (!sp) {
+              snap();
+              return;
+            }
+            const dt = Math.min(0.05, (now - (last || now)) / 1e3) * sp, f = dt * 60;
+            last = now;
+            time += dt;
+            if ((tint += dt) > 0.5) {
+              tint = 0;
+              colors();
+            }
+            const R = Math.max(28, H * 0.32);
+            for (let i = 0; i < N; i++) {
+              if (wait[i] > 0) {
+                wait[i] -= dt;
+                vx[i] *= Math.pow(0.93, f);
+                vy[i] *= Math.pow(0.93, f);
+              } else {
+                const gx = tx[i] + Math.sin(time * 1.3 + seed[i] * 40) * 0.6, gy = ty[i] + Math.cos(time * 1.1 + seed[i] * 70) * 0.6;
+                vx[i] = (vx[i] + (gx - px[i]) * 0.055 * f) * Math.pow(0.83, f);
+                vy[i] = (vy[i] + (gy - py[i]) * 0.055 * f) * Math.pow(0.83, f);
+              }
+              if (ptr.on) {
+                const dx = px[i] - ptr.x, dy = py[i] - ptr.y, d = Math.hypot(dx, dy);
+                if (d < R && d > 0.01) {
+                  const k = (1 - d / R) * 1.5 * f;
+                  vx[i] += dx / d * k;
+                  vy[i] += dy / d * k;
+                }
+              }
+              px[i] += vx[i] * f;
+              py[i] += vy[i] * f;
+            }
+            draw();
+            loop();
+          }
+          const loop = () => {
+            if (!raf && seen && document.visibilityState === "visible") raf = requestAnimationFrame(tick);
+          };
+          function resize(first) {
+            const nw = host.clientWidth, nh = host.clientHeight;
+            if (!nw || !nh || nw === W && nh === H) return;
+            const sx = W ? nw / W : 1, sy = H ? nh / H : 1;
+            W = nw;
+            H = nh;
+            const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+            cv.width = Math.max(1, Math.round(r.width * dpr));
+            cv.height = Math.max(1, Math.round(r.height * dpr));
+            const n = Math.max(350, Math.min(1800, Math.round(W * H / 26)));
+            step = Math.max(2.2, H / 46);
+            if (n !== N) {
+              const old = { px, py };
+              N = n;
+              data = new Float32Array(N * 5);
+              [px, py, vx, vy, tx, ty, wait, al, sz, mx, seed] = Array.from({ length: 11 }, () => new Float32Array(N));
+              for (let i = 0; i < N; i++) {
+                seed[i] = Math.random();
+                sz[i] = step * (0.9 + Math.random() * 0.5);
+                if (old.px && i < old.px.length) {
+                  px[i] = old.px[i] * sx;
+                  py[i] = old.py[i] * sy;
+                } else {
+                  const a = Math.random() * Math.PI * 2, d = Math.max(W, H) * (0.6 + Math.random() * 0.3);
+                  px[i] = W / 2 + Math.cos(a) * d;
+                  py[i] = H / 2 + Math.sin(a) * d;
+                  wait[i] = first ? Math.random() * 0.35 : 0;
+                }
+              }
+            } else for (let i = 0; i < N; i++) {
+              px[i] *= sx;
+              py[i] *= sy;
+              sz[i] = step * (0.9 + seed[i] * 0.5);
+            }
+            target(code);
+            motion() ? loop() : snap();
+          }
+          const onMove = (e) => {
+            const r = cv.getBoundingClientRect(), z = r.width / W || 1, x = (e.clientX - r.left) / z, y = (e.clientY - r.top) / z, pad = H * 0.4;
+            ptr.on = x > -pad && y > -pad && x < W + pad && y < H + pad;
+            ptr.x = x;
+            ptr.y = y;
+          };
+          const onLeave = () => {
+            ptr.on = false;
+          };
+          const onVis = () => loop();
+          addEventListener("pointermove", onMove, { passive: true });
+          document.addEventListener("pointerleave", onLeave);
+          document.addEventListener("visibilitychange", onVis);
+          const ro = new ResizeObserver(() => resize(false));
+          const io = new IntersectionObserver(([e]) => {
+            seen = e.isIntersecting;
+            if (seen) {
+              last = 0;
+              loop();
+            }
+          });
+          const mo = new MutationObserver(() => {
+            colors();
+            if (!motion()) draw();
+          });
+          mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class", "data-theme"] });
+          colors();
+          resize(true);
+          ro.observe(host);
+          io.observe(host);
+          return {
+            show(next) {
+              if (next === code) return;
+              code = next;
+              colors();
+              target(code);
+              if (!motion()) {
+                snap();
+                return;
+              }
+              for (let i = 0; i < N; i++) {
+                const dx = px[i] - W / 2, dy = py[i] - H / 2, d = Math.hypot(dx, dy) || 1, k = 3 + Math.random() * 5;
+                vx[i] += dx / d * k + (Math.random() - 0.5) * 3;
+                vy[i] += dy / d * k + (Math.random() - 0.5) * 3;
+                wait[i] = 0.12 + Math.random() * 0.26;
+              }
+              last = 0;
+              loop();
+            },
+            destroy() {
+              cancelAnimationFrame(raf);
+              raf = 0;
+              ro.disconnect();
+              io.disconnect();
+              mo.disconnect();
+              removeEventListener("pointermove", onMove);
+              document.removeEventListener("pointerleave", onLeave);
+              document.removeEventListener("visibilitychange", onVis);
+              gl.getExtension("WEBGL_lose_context")?.loseContext();
+              cv.remove();
+              host.classList.remove("is-on");
+            }
+          };
+        }
+        return mountErrorArt;
+      })();
+      const errOf = (k) => (ERR_CASES.find((x) => x[0] === k) || ERR_CASES[3])[2];
+      const errHero = (e) => e.c ? `<p class="ly-error-code">${e.c}</p>` : `<span class="ly-error-icon"><svg viewBox="0 0 24 24">${EI[e.i]}</svg></span>`;
+      const errPage = (k) => {
+        const e = errOf(k), acts = (e.s ? `<span class="b2 lg">${e.s}</span>` : '') + (e.l ? `<a>${e.l}</a>` : '') + (e.p ? `<span class="btn${e.off ? ' is-off' : ''}">${e.p}</span>` : '');
+        return `<div class="ly-page ly-error" data-layout="error-page">${R('ly-error-art', errHero(e), 'div', ' aria-hidden="true"')}${R('ly-error-title', e.t, 'h1')}${R('ly-error-msg', e.m, 'p')}${acts ? R('ly-error-actions', acts) : ''}${e.tr ? R('ly-error-foot', '追蹤編號 <code>A7F3-21C9</code>・2026/12/09 14:32', 'p') : ''}</div>`;
+      };
+      PAGE['error-page'] = errPage('404');
+      // 詳細頁、預覽頁換情況：換掉縮圖內容，新頁面淡入上移（同清單頁表格／列表輪替）
+      let errTok = 0, errArt = null;   // errArt：{ host, api }，整個錯誤頁縮圖共用一組光點
+      const errSpeed = () => (ANIM ? 1 / ANIM : 0);
+      const errMount = (z, k) => { errArt?.api.destroy(); const h = $('.ly-error-art', z), api = h && mountErrorArt(h, { code: k, motion: errSpeed }); errArt = api ? { host: h, api } : null; };
+      const errText = (pg) => [...pg.children].filter((c) => !c.classList.contains('ly-error-art'));
+      window.__lyErr = {
+        cases: ERR_CASES.map(([k, n, e]) => ({ k, n, full: !!e.full, ic: ERR_ICON[k] })),
+        // anim：文字區舊的淡出上移 → 新的錯開彈入；主視覺光點炸散後重組成新字（減少動態時 D() 為 0、光點直接定位）
+        set(k, anim) {
+          const z = $('#l-error .lym-z'); if (!z) return;
+          const t = ++errTok, old = z.firstElementChild;
+          const go = () => {
+            if (t !== errTok) return;
+            const keep = anim && errArt && z.contains(errArt.host) ? errArt : null;
+            z.innerHTML = errPage(k);
+            if (!keep) { errMount(z, k); return; }
+            const slot = $('.ly-error-art', z);
+            [...keep.host.children].forEach((c) => c.tagName !== 'CANVAS' && c.remove());
+            keep.host.prepend(...slot.childNodes); slot.replaceWith(keep.host); keep.api.show(k);
+            errText(z.firstElementChild).forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(14px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: D(520), delay: D(120 + i * 50), easing: SPRING, fill: 'backwards' }));
+          };
+          if (!anim || !old) return go();
+          const outs = errText(old).map((el) => el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-10px)' }], { duration: D(130), easing: 'ease-in', fill: 'forwards' }));
+          outs.length ? (outs[0].onfinish = go) : go();
+        },
+      };
       for (const box of $$('.cell .lym')) {
         const name = box.dataset.ly, z = document.createElement('div'); z.className = 'lym-z'; z.setAttribute('aria-hidden', 'true'); z.innerHTML = PAGE[name] || ''; box.append(z);
+        if (name === 'error-page') errMount(z, '404');
         const fit = () => box.style.setProperty('--lz', (box.clientWidth / 1120).toFixed(4));
         fit(); new ResizeObserver(fit).observe(box); requestAnimationFrame(() => settleIndicators(z));   // 側欄、期間切換的選中片照實際位置
-        const id = box.closest('.cell').id, sleep = own(id), regs = $$('[data-r]', z).filter((r) => !r.parentElement.closest('[data-r]') || name !== 'shell');
+        const id = box.closest('.cell').id, sleep = own(id), regsOf = () => $$('[data-r]', z).filter((r) => !r.parentElement.closest('[data-r]') || name !== 'shell');
         const a = $('.lym-a', z), b = $('.lym-b', z);
         loopOn(sleep, 900, async () => {
-          for (const r of regs) { r.classList.add('ly-on'); await sleep(1500); r.classList.remove('ly-on'); await sleep(260); }
+          for (const r of regsOf()) { r.classList.add('ly-on'); await sleep(1500); r.classList.remove('ly-on'); await sleep(260); }
           if (a && b) {   // 清單頁：表格和列表項目兩種寫法輪流
             const [o, n] = a.hidden ? [b, a] : [a, b];
             o.hidden = true; n.hidden = false; n.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: D(420), easing: SPRING });
@@ -10863,6 +11240,7 @@ ${aiComponents(id)}`;
       if (!slot) return;
       const cell = $('#' + dtId);
       if (cell) { cell.style.width = cell.style.height = cell.style.minHeight = ''; slot.replaceWith(cell); cellHeading(cell, true); }
+      if (dtId === 'l-error' && lyErrCase !== '404') { lyErrCase = '404'; window.__lyErr?.set('404', false); }
       slot = null;
     }
     /* 預覽尺寸：桌機＝牆上的卡片直接搬進來（可暫停、操作）；平板、手機＝內嵌單一元件預覽頁，寬度 768／375，
@@ -10874,7 +11252,60 @@ ${aiComponents(id)}`;
     document.addEventListener('click', (e) => { const b = e.target.closest('.dt-pc button'); if (!b || !window.__wallPrimary) return; window.__wallPrimary.set(b.dataset.c); dtPcPaint(); });
     addEventListener('wall-primary', dtPcPaint);
     const DEVS = [[0, '桌機', '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/></svg>'], [768, '平板（768）', '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg>'], [375, '手機（375）', '<svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="18" rx="2"/><path d="M11 18h2"/></svg>']];
-    const pvUrl = (id) => { const u = new URL(location.href); u.hash = ''; u.search = '?preview=' + SLUG[id]; return u.href; };
+    let lyErrCase = '404';   // 錯誤頁詳細頁目前選的情況
+    const pvUrl = (id) => { const u = new URL(location.href); u.hash = ''; u.search = '?preview=' + SLUG[id] + (id === 'l-error' && lyErrCase !== '404' ? '&case=' + lyErrCase : ''); return u.href; };
+    // 錯誤頁詳細頁：工具列的錯誤情況下拉（沿用 .dd 下拉；分「外框內」「整頁」兩組；網址記住 #error-page?case=429）
+    const errCase = (k) => window.__lyErr?.cases.find((c) => c.k === k);
+    const errIc = (c) => `<i aria-hidden="true"><svg viewBox="0 0 24 24">${c.ic}</svg></i>`;
+    const errShort = (c) => c.n.split(' ')[0];
+    function lyErrDd() {
+      const L = window.__lyErr; if (!L) return '';
+      const q = new URLSearchParams(decodeURIComponent(location.hash).split('?')[1] || '').get('case');
+      lyErrCase = errCase(q) ? q : '404';
+      const cur = errCase(lyErrCase);
+      const opt = (c) => `<div role="option" id="dt-err-${c.k}" data-errcase="${c.k}" aria-selected="${c.k === lyErrCase}"${c.k === lyErrCase ? ' class="sel"' : ''}>${errIc(c)}<span>${esc(c.n)}</span>${CHECK_S}</div>`;
+      const group = (name, full) => `<b aria-hidden="true">${name}</b>${L.cases.filter((c) => c.full === full).map(opt).join('')}`;
+      return `<div class="dd dt-err"><button type="button" class="dd-t" aria-haspopup="listbox" aria-expanded="false" aria-label="錯誤情況：${esc(cur.n)}">${errIc(cur)}<span class="roll"><span>${esc(cur.n)}</span></span><span class="dt-err-c">${esc(errShort(cur))}</span><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-m" role="listbox" aria-label="錯誤情況" tabindex="-1">${group('放在外框內', false)}${group('整頁置中', true)}</div></div>`;
+    }
+    const errEls = () => { const dd = dt && $('.dt-err', dt); return dd && { dd, t: $('.dd-t', dd), m: $('.dd-m', dd), opts: $$('[role="option"]', dd) }; };
+    const errHl = (o, i) => { o.opts.forEach((x, j) => x.classList.toggle('hl', j === i)); o.m.setAttribute('aria-activedescendant', o.opts[i]?.id || ''); o.opts[i]?.scrollIntoView({ block: 'nearest' }); };
+    function errOpen(o, on) {
+      if (on === o.dd.classList.contains('open')) return;
+      o.dd.classList.toggle('open', on); o.t.setAttribute('aria-expanded', String(on));
+      if (!on) { o.opts.forEach((x) => x.classList.remove('hl')); return; }
+      errHl(o, o.opts.findIndex((x) => x.dataset.errcase === lyErrCase));
+      o.opts.forEach((x, k) => x.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: D(280), delay: D(40 + k * 20), easing: SPRING, fill: 'backwards' }));   // 由上往下錯開淡入
+      o.m.focus({ preventScroll: true });
+    }
+    function errPick(o, x) {
+      const k = x.dataset.errcase, c = errCase(k), from = o.opts.findIndex((y) => y.dataset.errcase === lyErrCase), to = o.opts.indexOf(x);
+      o.opts.forEach((y) => { const on = y === x; y.classList.toggle('sel', on); y.setAttribute('aria-selected', String(on)); });
+      pop(x, .96); errOpen(o, false); o.t.focus({ preventScroll: true });
+      if (k === lyErrCase) return;
+      lyErrCase = k;
+      roll($('.roll', o.t), esc(c.n), to > from ? 1 : -1); $('.dt-err-c', o.t).textContent = errShort(c); o.t.setAttribute('aria-label', '錯誤情況：' + c.n);
+      const ic = $('i', o.t); ic.innerHTML = `<svg viewBox="0 0 24 24">${c.ic}</svg>`; pop(ic, .5);
+      window.__lyErr.set(k, true);
+      history.replaceState(null, '', location.hash.split('?')[0] + (k === '404' ? '' : '?case=' + k));
+      const f = $('.dt-frame', dt); if (f) f.src = pvUrl(dtId);   // 手機／平板預覽也換
+    }
+    document.addEventListener('click', (e) => {
+      const o = errEls(); if (!o) return;
+      if (e.target.closest('.dt-err .dd-t')) return errOpen(o, !o.dd.classList.contains('open'));
+      const x = e.target.closest('.dt-err [role="option"]'); if (x) return errPick(o, x);
+      if (!o.dd.contains(e.target)) errOpen(o, false);
+    });
+    document.addEventListener('mouseover', (e) => { const x = e.target.closest('.dt-err [role="option"]'), o = x && errEls(); if (o) errHl(o, o.opts.indexOf(x)); });
+    document.addEventListener('keydown', (e) => {
+      const o = errEls(); if (!o || !o.dd.contains(document.activeElement)) return;
+      const open = o.dd.classList.contains('open'), i = o.opts.findIndex((x) => x.classList.contains('hl')), n = o.opts.length;
+      if (!open) { if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); errOpen(o, true); } return; }
+      const to = { ArrowDown: (i + 1) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); errHl(o, to); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (o.opts[i]) errPick(o, o.opts[i]); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); errOpen(o, false); o.t.focus({ preventScroll: true }); }
+      else if (e.key === 'Tab') errOpen(o, false);
+    });
     let devW = 0;
     const syncFrame = (f) => { try { f.contentWindow?.postMessage({ type: 'wall-sync', ...window.__wallState?.() }, '*'); } catch (e) {} };
     const paintDevW = () => { const st = dt && $('.dt-stage', dt), lb = st && $('.dt-dev-w', st); if (lb) lb.textContent = (devW || Math.round(st.clientWidth)) + 'px'; };
@@ -10928,7 +11359,7 @@ ${aiComponents(id)}`;
           <p class="dt-def">${esc(d.d)}</p>${akaHtml(id, d)}
           <div class="doc-code">${d.r.split('・').map((x) => `<code>${esc(x)}</code>`).join('')}</div>
         </header>
-        <section class="dt-stage" aria-label="互動示範"><div class="dt-bar"><div class="dt-dev" role="group" aria-label="預覽尺寸">${DEVS.map(([w, n, ic]) => `<button type="button" data-dev="${w}" aria-pressed="false" aria-label="${n}" title="${n}">${ic}</button>`).join('')}</div><span class="dt-dev-w" aria-live="polite"></span><span class="sp"></span>${dtPrimary()}<i class="dt-sep" aria-hidden="true"></i>${STATIC.has(id) ? '' : '<div class="dt-play"><button type="button" class="dt-pp"></button></div>'}<a class="dt-open" href="${pvUrl(id)}" target="_blank" rel="noopener" aria-label="在新分頁開啟預覽" title="在新分頁開啟"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a></div><div class="dt-grip" role="separator" aria-orientation="vertical" aria-label="預覽寬度（拖曳或用左右鍵調整，雙擊回到全寬）" tabindex="0"><i></i></div></section>
+        <section class="dt-stage" aria-label="互動示範"><div class="dt-bar"><div class="dt-dev" role="group" aria-label="預覽尺寸">${DEVS.map(([w, n, ic]) => `<button type="button" data-dev="${w}" aria-pressed="false" aria-label="${n}" title="${n}">${ic}</button>`).join('')}</div><span class="dt-dev-w" aria-live="polite"></span><span class="sp"></span>${id === 'l-error' ? lyErrDd() : ''}${dtPrimary()}<i class="dt-sep" aria-hidden="true"></i>${STATIC.has(id) ? '' : '<div class="dt-play"><button type="button" class="dt-pp"></button></div>'}<a class="dt-open" href="${pvUrl(id)}" target="_blank" rel="noopener" aria-label="在新分頁開啟預覽" title="在新分頁開啟"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a></div><div class="dt-grip" role="separator" aria-orientation="vertical" aria-label="預覽寬度（拖曳或用左右鍵調整，雙擊回到全寬）" tabindex="0"><i></i></div></section>
         </div>
         ${SPEC[id] ? `<div class="tabs dt-tabs" role="tablist" aria-label="內容"><i></i><button class="tab" type="button" role="tab" id="dt-tab-basic" aria-controls="dt-pn-basic" data-tab="basic">指南</button><button class="tab" type="button" role="tab" id="dt-tab-variants" aria-controls="dt-pn-variants" data-tab="variants">規格</button></div>` : ''}
         <div class="dt-panel" data-panel="basic" id="dt-pn-basic" role="tabpanel" aria-labelledby="dt-tab-basic">${d.ly ? lyHtml(d.ly) : basicHtml(id, d)}</div>
@@ -10942,7 +11373,8 @@ ${aiComponents(id)}`;
         cell.style.width = w + 'px'; cell.style.height = 'auto'; cell.style.minHeight = h + 'px';   // 高度不限：至少牆上的高度，內容多就長高
         $('.dt-stage', dt).append(cell); cellHeading(cell, false);   // 詳細頁已有 H1，示範卡片的標題不再當標題
       }
-      dtId = id; wall.classList.add('ready'); setTab(tab); paintPlay(); setDev(devW);
+      dtId = id; if (id === 'l-error') window.__lyErr?.set(lyErrCase, false);
+      wall.classList.add('ready'); setTab(tab); paintPlay(); setDev(devW);
       shell.classList.add('on-detail'); dt.hidden = false; dtEnter();
       document.title = `${TITLE[id]}・${BASE_TITLE}`;
       scroller().scrollTop = 0;
@@ -11034,6 +11466,7 @@ ${aiComponents(id)}`;
       const id = BY_SLUG[new URLSearchParams(location.search).get('preview')], cell = id && $('#' + id);
       if (cell) {
         cell.hidden = false; cell.classList.add('pv-on'); document.title = TITLE[id] + '・預覽';
+        if (id === 'l-error') window.__lyErr?.set(new URLSearchParams(location.search).get('case') || '404', false);
         const fit = () => {   // 尺寸照牆上這個寬度時的實際大小：暫時拿掉預覽模式量一次（同一個工作內，不會畫出來）
           const de = document.documentElement; cell.style.width = cell.style.height = cell.style.minHeight = ''; de.classList.remove('pv-mode');
           const r = cell.getBoundingClientRect(); de.classList.add('pv-mode');

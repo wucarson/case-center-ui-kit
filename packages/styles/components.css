@@ -1278,7 +1278,12 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
   .ly-page[data-layout="dashboard"] > .ly-body { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
 }
 .ly-error-page { box-sizing: border-box; min-height: 100dvh; display: grid; place-items: center; padding: var(--layout-gutter); background: var(--page); color: var(--ink); }
-.ly-page.ly-error { max-width: 480px; min-height: min(560px, 70dvh); justify-content: center; align-items: center; gap: 0px; text-align: center; }
+.ly-page.ly-error { width: 100%; max-width: 480px; min-height: min(560px, 70dvh); justify-content: center; align-items: center; gap: 0px; text-align: center; container-type: inline-size; }
+.ly-error-art { position: relative; width: min(320px, 100%); height: 140px; margin: 0px 0px 12px; display: grid; place-items: center; }
+.ly-error-art > canvas { position: absolute; inset: 0px; width: 100%; height: 100%; display: none; }
+.ly-error-art.is-on > canvas { display: block; }
+.ly-error-art.is-on > :not(canvas) { visibility: hidden; }
+.ly-error-art > .ly-error-code, .ly-error-art > .ly-error-icon { margin: 0px; }
 .ly-error-code { margin: 0px 0px 8px; font-size: calc(72px * var(--fs-k)); line-height: 1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--ink) 14%, transparent); }
 .ly-error-icon { width: 48px; height: 48px; margin-bottom: 16px; display: grid; place-items: center; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); color: var(--weak); }
 .ly-error-icon svg { width: 24px; height: 24px; fill: none; stroke: currentcolor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -1299,7 +1304,8 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
   .ly-top .ly-top-search,
   .ly-top .ly-top-search > :first-child { width: 160px; }
 }
-@media (max-width: 480px) {
+@container (max-width: 440px) {
+  .ly-error-art { width: min(240px, 100%); height: 110px; }
   .ly-error-actions { flex-direction: column-reverse; align-items: stretch; width: 100%; }
   .ly-error-actions > * { justify-content: center; text-align: center; }
   .ly-error-code { font-size: calc(56px * var(--fs-k)); }

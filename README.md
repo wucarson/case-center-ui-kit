@@ -201,7 +201,7 @@ cd tools && node form-check.mjs react     # 表單整合（react｜vue｜angular
 | `packages/` | 7 個套件的原始碼（含 icons） |
 | `apps/` | 三個框架的展示頁與共用測試案例（`apps/shared`） |
 | `contracts/` | JSON 契約：每個元件的標籤、class、aria、鍵盤、狀態、可調 token |
-| `skills/`、`templates/`、`llms.txt` | 給 AI 的 skill、AGENTS.md 範本、網站索引 |
+| `skills/`、`templates/`、`llms.txt` | 給 AI 的 skill、AGENTS.md 範本、不支援瀏覽器的靜態錯誤頁範本、網站索引 |
 | `release-summaries.json` | 面向 PM 與工程師的版本標題、摘要與重點；新增版本時補上，避免把工程細節塞進摘要 |
 | `releases.json` | 網站版本與更新紀錄；由 `tools/releases.mjs` 合併摘要及各套件完整 CHANGELOG 原文（`npm run build:packages` 會跟著更新），請勿直接編輯 |
 | `tools/` | 匯出、像素比對、契約檢查、安裝測試 |

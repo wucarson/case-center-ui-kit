@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+  不支援的瀏覽器（錯誤頁版型 error-page 的靜態版）
+  舊瀏覽器跑不動 React／Vue／Angular，所以這頁不靠框架：不用 CSS 變數、只用 ES5，IE 11 也能顯示。
+  用法：伺服器依 User-Agent 判斷版本太舊時回這頁（狀態碼 200 即可，這不是伺服器錯誤）；
+       系統名稱、支援的瀏覽器清單依專案修改。
+-->
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>不支援這個瀏覽器</title>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; padding: 24px; box-sizing: border-box; background: #edf1f7; color: #111a2b; font-family: -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif; text-align: center; }
+    main { max-width: 480px; width: 100%; }
+    .icon { width: 48px; height: 48px; margin: 0 auto 16px; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, .1), 0 4px 10px -3px rgba(16, 24, 40, .14); }
+    .icon svg { width: 24px; height: 24px; margin-top: 12px; fill: none; stroke: #4f5d76; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    h1 { margin: 0; font-size: 24px; line-height: 1.35; font-weight: 700; }
+    p { margin: 8px auto 0; max-width: 40em; font-size: 14px; line-height: 1.7; color: #4f5d76; }
+    ul { margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; }
+    li { display: inline-block; margin: 0 4px 8px; }
+    a { color: #1a66f0; text-decoration: none; padding: 4px; }
+    a:hover { text-decoration: underline; }
+    .url { display: block; width: 100%; box-sizing: border-box; margin-top: 24px; padding: 10px 12px; border: 1px solid #cbd6e4; border-radius: 10px; background: #fff; color: #111a2b; font: 13px/1.4 Consolas, Menlo, monospace; text-align: center; }
+    button { margin-top: 12px; min-height: 44px; padding: 0 24px; border: 0; border-radius: 12px; background: #1a66f0; color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #0f4fd0; }
+    a:focus, button:focus, .url:focus { outline: 3px solid rgba(26, 102, 240, .45); outline-offset: 2px; }
+    @media (max-width: 480px) { button { width: 100%; } }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0c1220; color: #f4f7fc; }
+      .icon, .url { background: #182135; }
+      .icon svg, p { stroke: #aab7cd; color: #aab7cd; }
+      .url { border-color: #2b3750; color: #f4f7fc; }
+      a { color: #6aa8ff; }
+      button { background: #6aa8ff; color: #0c1220; }
+      button:hover { background: #9cc5ff; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg></div>
+    <h1>不支援這個瀏覽器</h1>
+    <p>請改用下列瀏覽器的最新版本開啟。可以先複製網址，再貼到新的瀏覽器。</p>
+    <ul aria-label="支援的瀏覽器">
+      <li><a href="https://www.google.com/chrome/">Chrome</a></li>
+      <li><a href="https://www.microsoft.com/edge">Edge</a></li>
+      <li><a href="https://www.apple.com/safari/">Safari</a></li>
+      <li><a href="https://www.mozilla.org/firefox/">Firefox</a></li>
+    </ul>
+    <label for="url" style="position:absolute;left:-9999px">這一頁的網址</label>
+    <input id="url" class="url" type="text" readonly>
+    <button id="copy" type="button">複製網址</button>
+  </main>
+  <script>
+    (function () {
+      var input = document.getElementById('url');
+      var button = document.getElementById('copy');
+      input.value = location.href;
+      input.onfocus = function () { input.select(); };
+      button.onclick = function () {
+        var ok = false;
+        try {
+          if (window.clipboardData) ok = window.clipboardData.setData('Text', input.value); // IE
+          else { input.select(); ok = document.execCommand('copy'); }
+        } catch (e) { ok = false; }
+        button.innerHTML = ok ? '已複製網址' : '請按 Ctrl＋C 複製';
+        if (!ok) input.select();
+      };
+    })();
+  </script>
+</body>
+</html>

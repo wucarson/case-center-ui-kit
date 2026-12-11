@@ -25,6 +25,7 @@ export { default as Sidebar } from './Sidebar.vue';
 export { default as Stepper } from './Stepper.vue';
 export { default as Skeleton } from './Skeleton.vue';
 export { default as StarToggle } from './StarToggle.vue';
+export { default as ErrorArt } from './ErrorArt.vue';
 export { default as StatusBadge } from './StatusBadge.vue';
 export { default as Switch } from './Switch.vue';
 export { default as Tabs } from './Tabs.vue';

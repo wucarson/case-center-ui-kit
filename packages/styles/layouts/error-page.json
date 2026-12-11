@@ -1,14 +1,18 @@
 {
   "name": "error-page",
   "title": "錯誤頁",
-  "use": "找不到頁面、沒有權限、系統錯誤、維護中或離線時顯示。說清楚發生什麼、給一條出路。",
-  "instead": [{ "when": "清單或搜尋沒有資料", "use": "list-page" }],
+  "use": "網頁無法正常顯示時用：找不到、沒有權限、登入逾時、連結有誤、操作太頻繁、系統錯誤、伺服器沒回應、系統忙碌、維護中、離線、不支援的瀏覽器。說清楚發生什麼、給一條出路。",
+  "instead": [
+    { "when": "清單或搜尋沒有資料", "use": "list-page" },
+    { "when": "操作當下的錯誤：資料衝突（409）、檔案太大或格式不符（413、415）、欄位驗證失敗（422）", "use": "原畫面的提示訊息（Callout）或欄位錯誤，不換頁" }
+  ],
   "regions": [
-    { "name": "code", "class": "ly-error-code", "purpose": "狀態碼（例：404），大字淡色、aria-hidden；維護中、離線不放", "required": false },
+    { "name": "art", "class": "ly-error-art", "purpose": "主視覺（選用）：WebGL 光點聚成狀態碼或圖示，換情況時炸散再重組；aria-hidden。套件元件 ErrorArt（code 傳狀態碼或 401／maintenance／offline／browser），裡面放下面的狀態碼或圖示當備用", "required": false },
+    { "name": "code", "class": "ly-error-code", "purpose": "狀態碼（例：404），大字淡色、aria-hidden；登入逾時、維護中、離線、不支援的瀏覽器不放，改放圖示（.ly-error-icon）。用主視覺時放在 .ly-error-art 裡當備用", "required": false },
     { "name": "title", "class": "ly-error-title", "purpose": "頁面標題（h1）：一句話說發生什麼", "required": true },
     { "name": "message", "class": "ly-error-msg", "purpose": "原因＋使用者可以做什麼，1–2 句", "required": true },
     { "name": "actions", "class": "ly-error-actions", "purpose": "一個主要按鈕（右）＋最多一個次要（outline，左）或連結", "components": ["button"], "required": true },
-    { "name": "foot", "class": "ly-error-foot", "purpose": "追蹤編號、發生時間（系統錯誤必放，可複製）", "required": false }
+    { "name": "foot", "class": "ly-error-foot", "purpose": "追蹤編號、發生時間（系統錯誤、伺服器沒回應必放，可複製）", "required": false }
   ],
   "rules": [
     { "id": "page-title", "do": "一個頁面標題（h1）說發生什麼", "dont": "只放狀態碼，或沒有標題", "severity": "高", "check": "auto" },
@@ -16,25 +20,45 @@
     { "id": "way-out", "do": "至少一個按鈕或連結讓人離開（維護中除外）", "dont": "只有一段文字，使用者只能關掉分頁", "severity": "高", "check": "auto" },
     { "id": "no-blame", "do": "用平常的話說明，不怪使用者", "dont": "「錯誤的請求」「您的操作無效」等技術或責備用語", "severity": "中", "check": "review" },
     { "id": "no-stack", "do": "只顯示追蹤編號", "dont": "顯示錯誤堆疊、SQL、伺服器路徑", "severity": "高", "check": "review" },
-    { "id": "real-status", "do": "伺服器回應真正的狀態碼（404、403、500、503）", "dont": "顯示錯誤頁卻回 200（軟 404），搜尋引擎與監控都看不出來", "severity": "中", "check": "review" },
-    { "id": "keep-shell", "do": "登入後的 404、403、500 放在外框的內容區，導覽保留", "dont": "整頁換成錯誤頁，使用者找不到路回去", "severity": "中", "check": "review" },
-    { "id": "trace-id", "do": "系統錯誤顯示可複製的追蹤編號，聯絡管理員時附上", "dont": "只寫「發生錯誤」，客服查不到是哪一筆", "severity": "中", "check": "review" }
+    { "id": "real-status", "do": "伺服器回應真正的狀態碼（400、401、403、404、429、500、502、503、504）", "dont": "顯示錯誤頁卻回 200（軟 404），搜尋引擎與監控都看不出來", "severity": "中", "check": "review" },
+    { "id": "keep-shell", "do": "登入後的 400、403、404、429、500、502 放在外框的內容區，導覽保留；登入逾時、系統忙碌、維護中、離線、不支援的瀏覽器整頁置中", "dont": "整頁換成錯誤頁，使用者找不到路回去", "severity": "中", "check": "review" },
+    { "id": "trace-id", "do": "系統錯誤、伺服器沒回應顯示可複製的追蹤編號，聯絡管理員時附上", "dont": "只寫「發生錯誤」，客服查不到是哪一筆", "severity": "中", "check": "review" },
+    { "id": "login-return", "do": "登入逾時：重新登入後回到原本的頁面（網址帶 next）", "dont": "登入後一律回首頁，剛才看的頁面要重找", "severity": "中", "check": "review" },
+    { "id": "retry-wait", "do": "操作太頻繁：寫出要等多久，倒數結束才能重試（依回應的 Retry-After）", "dont": "重試鈕一直可以按，越按被擋越久", "severity": "中", "check": "review" },
+    { "id": "static-unsupported", "do": "不支援的瀏覽器：用不靠框架的靜態 HTML（範本 templates/unsupported-browser.html），由伺服器依瀏覽器版本導向", "dont": "用 React／Vue／Angular 做，舊瀏覽器根本跑不起來，看到的是白畫面", "severity": "高", "check": "review" },
+    { "id": "art-decor", "do": "主視覺只是陪襯：aria-hidden，標題與說明照樣用文字", "dont": "把狀態碼或說明只畫在畫布上，讀屏和搜尋都讀不到", "severity": "高", "check": "review" },
+    { "id": "art-fallback", "do": "不支援 WebGL 時顯示 .ly-error-art 裡的文字狀態碼或圖示；不支援的瀏覽器範本不放主視覺", "dont": "沒有備用內容，WebGL 失敗時留一塊空白", "severity": "中", "check": "review" },
+    { "id": "art-motion", "do": "系統開啟減少動態時，光點停在組好的畫面；畫面捲出或分頁切走時暫停", "dont": "減少動態時仍播炸散、漂移動畫", "severity": "中", "check": "review" }
   ],
-  "skeleton": "<!-- 登入後：放在外框 <main class=\"ly-main\"> 裡；維護中、未登入：外面包 <main class=\"ly-error-page\"> 整頁置中 -->\n<div class=\"ly-page ly-error\" data-layout=\"error-page\">\n  <p class=\"ly-error-code\" aria-hidden=\"true\">404</p>\n  <h1 class=\"ly-error-title\">找不到這個頁面</h1>\n  <p class=\"ly-error-msg\">網址可能打錯，或頁面已經移除。</p>\n  <div class=\"ly-error-actions\">\n    <!-- Button（主要）回首頁 -->\n    <!-- Button（outline）返回上一頁 -->\n  </div>\n  <!-- 系統錯誤才放：<p class=\"ly-error-foot\">追蹤編號 <code>A7F3-21C9</code>・2026/12/09 14:32</p> -->\n</div>",
-  "responsive": ["480px 以下：按鈕撐滿、上下排，主要按鈕在上"],
+  "skeleton": "<!-- 登入後：放在外框 <main class=\"ly-main\"> 裡；維護中、未登入：外面包 <main class=\"ly-error-page\"> 整頁置中 -->\n<div class=\"ly-page ly-error\" data-layout=\"error-page\">\n  <div class=\"ly-error-art\" aria-hidden=\"true\"><p class=\"ly-error-code\">404</p></div>  <!-- 主視覺（選用）：ErrorArt 元件；不用時只放 <p class=\"ly-error-code\" aria-hidden=\"true\">404</p> -->\n  <h1 class=\"ly-error-title\">找不到這個頁面</h1>\n  <p class=\"ly-error-msg\">網址可能打錯，或頁面已經移除。</p>\n  <div class=\"ly-error-actions\">\n    <!-- Button（主要）回首頁 -->\n    <!-- Button（outline）返回上一頁 -->\n  </div>\n  <!-- 系統錯誤才放：<p class=\"ly-error-foot\">追蹤編號 <code>A7F3-21C9</code>・2026/12/09 14:32</p> -->\n</div>",
+  "responsive": [
+    "看錯誤頁本身的寬度（容器查詢），不看視窗：放在外框內容區、手機、縮圖都一致",
+    "寬度 440px 以下：按鈕撐滿、上下排，主要按鈕在上；主視覺縮成 240×110"
+  ],
   "states": [
-    "404 找不到頁面：「找不到這個頁面」；主要「回首頁」、次要「返回上一頁」",
+    "400 連結有誤：「這個連結無法開啟」；主要「回首頁」、次要「返回上一頁」",
+    "401 登入逾時：「登入已逾時」，整頁置中、放鎖頭圖示；主要「重新登入」，登入後回到原頁",
     "403 沒有權限：「你沒有權限查看這個頁面」；主要「回首頁」、次要連結「聯絡管理員」",
+    "404 找不到頁面：「找不到這個頁面」；主要「回首頁」、次要「返回上一頁」（410 已移除也用這頁）",
+    "429 操作太頻繁：「操作太頻繁，請稍候」；主要「重試」，倒數結束才能按",
     "500 系統錯誤：「系統發生錯誤」；主要「重新整理」、次要「回首頁」；顯示追蹤編號",
-    "維護中：「系統維護中」，寫預計恢復時間；不放按鈕，可放系統狀態頁連結；不顯示狀態碼",
-    "離線：「網路連線中斷」；主要「重試」；恢復連線自動重新載入；不顯示狀態碼"
+    "502／504 伺服器沒回應：「伺服器暫時沒有回應」（408 逾時也用這頁，狀態碼顯示實際回傳值）；主要「重試」、次要「回首頁」；顯示追蹤編號",
+    "503 系統忙碌：「系統忙碌中」，非預定的流量過大；整頁置中；主要「重試」",
+    "503 維護中：「系統維護中」，寫預計恢復時間；不放按鈕，可放系統狀態頁連結；不顯示狀態碼",
+    "離線：「網路連線中斷」；主要「重試」；恢復連線自動重新載入；不顯示狀態碼",
+    "不支援的瀏覽器：「不支援這個瀏覽器」，列出支援的瀏覽器；主要「複製網址」，方便貼到其他瀏覽器；靜態 HTML"
   ],
   "review": [
     "瞇眼看：標題、主要按鈕依序最明顯，狀態碼只是陪襯",
     "讀屏只念標題與說明，不念狀態碼",
     "登入後打錯網址：導覽還在，可以直接點別頁",
     "系統錯誤的追蹤編號可以選取複製",
-    "開發者工具看回應狀態碼與畫面一致"
+    "開發者工具看回應狀態碼與畫面一致",
+    "登入逾時：重新登入後回到原本的頁面",
+    "操作太頻繁：倒數時重試鈕停用，倒數結束才能按",
+    "不支援的瀏覽器：關掉 JavaScript 也看得到內容",
+    "主視覺：手機、平板、桌機的按鈕高度一致（48px），主視覺不擠壓標題",
+    "主視覺：開啟減少動態、停用 WebGL 時都看得到狀態碼或圖示"
   ],
   "migrate": [
     "只有狀態碼的頁面補上 h1 標題與說明",

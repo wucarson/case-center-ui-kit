@@ -115,6 +115,8 @@ export function gaugeGeometry(min: number, max: number, warn?: number, danger?: 
 }
 /** 門檻小點：空軌道上稍深灰；數值弧越過（數值 >= 門檻）時加 on，填背景色 */
 export const gaugeTickClass = (value: number, at: number) => cx('gg-k', value >= at && 'on');
+/** 數值弧的漸層：左淺右深，顏色跟著區間（--gg-c）；id 每個儀表要不同 */
+export const gaugeGradient = (id: string) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="106" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb, var(--gg-c) 45%, #fff)"/><stop offset="1" style="stop-color:var(--gg-c)"/></linearGradient>`;
 /** 數值弧的長度：stroke-dasharray（pathLength=100） */
 export const gaugeDash = (value: number, min: number, max: number) => `${f2(clamp01((value - min) / (max - min || 1)) * 100)} 200`;
 export const gaugeClass = (z: Zone, size?: 'sm' | 'md' | 'lg') => cx('gg', ZONE_CLASS[z], size === 'sm' && 'gg-sm', size === 'lg' && 'gg-lg');

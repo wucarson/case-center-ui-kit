@@ -5,7 +5,7 @@
   "regions": [
     { "name": "nav", "class": "ly-nav", "purpose": "主要導覽：浮起的圓角區塊，離畫面左、上、下緣 16px；目前頁面要有選中狀態；項目超過 7 個要分組", "components": ["sidebar"], "required": true },
     { "name": "top", "class": "ly-top", "purpose": "全域功能：浮起的圓角區塊（與內容區塊同樣式：卡片底色、圓角 --r-2xl、--shadow；手機 16px），撐滿內容欄，與側欄、畫面右緣、頂端各留 16px，高 56px、捲動時固定。左（.ly-top-start）：側欄鈕（.ly-top-menu，769px 以上收合／展開側欄，768px 以下開關抽屜）→ 麵包屑（.ly-crumb，最後一層是目前頁面）；右（.ly-top-end）：系統狀態（選填）→ 搜尋 → 語言（.ly-top-lang，地球圖示，點開語言選單）→ 深淺色（.ly-top-theme，深色時顯示太陽、淺色時顯示月亮）→ 通知 → 帳號（.ly-top-user：頭像＋名稱，點開選單有個人設定、登出）。768px 以下搜尋收成圖示鈕（.ly-top-find），點開時頂部列加 .is-search，搜尋展開成整列。不放頁面自己的操作", "components": ["button", "tag-search", "menu"] },
-    { "name": "main", "class": "ly-main", "purpose": "內容區：放清單頁、詳情頁、表單頁、儀表板或錯誤頁；左右內距 16px，區塊左右邊緣與頂部列對齊；總覽、列表撐滿，詳情最寬 --layout-max、表單 760px，皆靠左（起點與頂部列對齊）", "required": true }
+    { "name": "main", "class": "ly-main", "purpose": "內容區：放清單頁、詳情頁、表單頁、儀表板或錯誤頁；左右內距 16px，區塊左右邊緣與頂部列對齊，頁面標題列（.ly-head）內縮一個區塊內距（24px，手機 16px），與麵包屑、卡片內文對齊；總覽、列表撐滿，詳情最寬 --layout-max、表單 760px，皆靠左（起點與頂部列對齊）", "required": true }
   ],
   "rules": [
     { "id": "nav-current", "do": "目前頁面在導覽有選中狀態（aria-current=\"page\"）", "dont": "只靠網址或標題讓人猜在哪一頁", "severity": "高", "check": "review" },

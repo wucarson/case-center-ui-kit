@@ -1369,7 +1369,7 @@ a.lit.new.hv { background: color-mix(in srgb, var(--primary) 12%, var(--surface)
 .ly-top-user > svg { width: 14px; height: 14px; fill: none; stroke: var(--weak); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ly-main { min-width: 0px; padding: var(--layout-gutter); }
 .ly-page { max-width: var(--layout-max); margin-inline: 0; display: flex; flex-direction: column; gap: var(--layout-gap); }
-.ly-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-height: 48px; }
+.ly-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-height: 48px;; padding-inline: var(--blk-pad, 24px); }   /* 標題列內縮一個區塊內距：標題與麵包屑、卡片內文對齊 */
 .ly-head h1 { margin: 0px; min-width: 0px; font-size: calc(28px * var(--fs-k) * var(--k-display)); line-height: var(--t-display-lh); font-weight: var(--t-display-w); letter-spacing: var(--t-display-ls); overflow-wrap: anywhere; }
 .ly-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .ly-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: calc(8px - var(--layout-gap)); }

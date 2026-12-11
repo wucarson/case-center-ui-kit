@@ -580,6 +580,8 @@ export function formatLayout(res, { review = false } = {}) {
   if (!res.pages.length) out.push('找不到頁面：指定頁面檔案，例 npx amoebic layout src/app/orders/order-list.html');
   const tally = TYPES.map((t) => `${loadLayouts()[t].title} ${count[t]}`).concat(`判斷不出 ${count.none}`, `不適用 ${count['n/a']}`).join('、');
   out.push(`總覽：${res.pages.length} 頁｜${tally}｜不符 ${bad} 項｜${Math.round(res.ms)}ms`);
-  out.push(`說明：npx amoebic explain 清單頁${review ? '' : '｜人工驗收項目：--review'}`);
+  // 說明：列出這次出現的版型（沒有就舉清單頁為例）
+  const seen = TYPES.filter((t) => count[t]).map((t) => loadLayouts()[t].title);
+  out.push(`說明：npx amoebic explain ${seen.length ? seen.join('｜') : '清單頁'}${review ? '' : '｜人工驗收項目：--review'}`);
   return out.join('\n');
 }

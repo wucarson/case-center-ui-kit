@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Amoebic UI 專案檢查
+//   npx amoebic info [路徑] [--json]：專案狀態（框架、版本、引入、skill、已用元件）
 //   npx amoebic check [路徑] [--changed] [--fix] [--json] [--report-unused-ignores]
 //   npx amoebic explain <規則、元件、版型或積木> [--code]
 //   npx amoebic missing [路徑]｜npx amoebic missing --issue <名稱> [路徑]
@@ -16,6 +17,8 @@ const flags = new Set(rest.filter((a) => a.startsWith('--')));
 const args = rest.filter((a) => !a.startsWith('--'));
 
 const HELP = `用法：
+  npx amoebic info [路徑]        專案狀態：框架、套件版本、引入、skill、已用元件與版型（寫畫面前先跑）
+    --json                       JSON 輸出
   npx amoebic check [路徑]       檢查專案（預設目前資料夾）
     --changed                    只列 git 有改動的檔案
     --fix                        自動換掉「完全等於 token」的寫死值
@@ -102,6 +105,41 @@ function explainLayout(s) {
   return out.join('\n');
 }
 
+// ── 專案資訊（skill 一開始先跑）──────────────────────────
+// 往上找 node_modules/<套件>/package.json 的版本
+function installed(name) {
+  for (let d = process.cwd(); ; d = path.dirname(d)) {
+    try { return JSON.parse(fs.readFileSync(path.join(d, 'node_modules', ...name.split('/'), 'package.json'), 'utf8')).version; } catch {}
+    if (path.dirname(d) === d) return null;
+  }
+}
+function info(target, json) {
+  const fw = projectFw();
+  const pkgs = Object.fromEntries([fw, 'styles', 'tokens'].map((p) => [p, installed('@wucarson/amoebic-' + p)]));
+  const res = check({ target });
+  const u = res.usage;
+  // skill：專案裡連結的版本和套件附的一不一致
+  const here = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', 'skills', 'amoebic-ui', 'SKILL.md');
+  const linked = ['.claude', '.agents'].map((d) => path.join(process.cwd(), d, 'skills', 'amoebic-ui', 'SKILL.md')).find((f) => fs.existsSync(f));
+  let skill = '沒有連結 → npx skills sync -y';
+  if (linked) { try { skill = fs.readFileSync(linked, 'utf8') === fs.readFileSync(here, 'utf8') ? `已連結（${path.relative(process.cwd(), linked).split(path.sep).join('/')}，和套件一致）` : '已連結，但和套件版本不同 → npx skills sync -y'; } catch { skill = '已連結'; } }
+  const errors = res.findings.filter((f) => f.level === 'error').length, warns = res.findings.length - errors;
+  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
+  if (json) return JSON.stringify({ framework: fw, packages: pkgs, imports: { tokens: u.tokens, styles: u.styles }, skill, components: Object.fromEntries(top(u.comps)), classes: Object.fromEntries(top(u.ly)), layouts: u.layouts, drafts: res.drafts.map((d) => d.name), errors, warnings: warns });
+  const v = (p) => pkgs[p] ? `${p} ${pkgs[p]}` : `${p} 沒裝`;
+  const out = [`框架：${fw}｜套件：${[fw, 'styles', 'tokens'].map(v).join('、')}${Object.values(pkgs).some((x) => !x) ? ' → npm i 補齊' : ''}`];
+  out.push(`引入：token ${u.tokens ? '✓' : '✗'}、元件樣式 ${u.styles ? '✓' : '✗'}${u.tokens && u.styles ? '' : ' → npx amoebic explain imports'}`);
+  out.push(`skill：${skill}`);
+  const comps = top(u.comps);
+  out.push(comps.length ? `已用元件（${comps.length}）：${comps.map(([c, n]) => `${c}×${n}`).join('、')}` : '已用元件：還沒有');
+  const ly = top(u.ly);
+  if (ly.length) out.push(`版面 class：${ly.map(([c]) => c).join('、')}`);
+  if (u.layouts.length) out.push(`宣告的版型：${u.layouts.map((x) => `${loadLayouts()[x.layout]?.title || x.layout}（${x.file}）`).join('、')}`);
+  if (res.drafts.length) out.push(`元件草稿：${res.drafts.map((d) => d.name).join('、')}（npx amoebic missing）`);
+  out.push(`檢查：${errors || warns ? `錯誤 ${errors}、警告 ${warns} → npx amoebic check` : '✓ 沒有問題'}｜${res.files} 檔`);
+  return out.join('\n');
+}
+
 // ── 元件草稿 ──────────────────────────────────────────
 const cut = (t, n = 30) => (String(t).length > n ? String(t).slice(0, n) + '…' : String(t));
 const kitName = (ix, q) => { const k = kitSpec(ix, q); return k ? `${ix.specs[k].title}（${k}）` : q; };
@@ -155,6 +193,8 @@ try {
     const res = layout({ target: args[0] || '.' });
     if (flags.has('--json')) console.log(JSON.stringify({ ms: Math.round(res.ms), pages: res.pages.map(({ debug, ...p }) => p) }));
     else console.log(formatLayout(res, { review: flags.has('--review') }));
+  } else if (cmd === 'info') {
+    console.log(info(args[0] || '.', flags.has('--json')));
   } else if (cmd === 'explain') {
     console.log(explain(args[0]));
   } else {

@@ -102,6 +102,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 ## 細節去哪裡查
 | 要查什麼 | 去哪裡 |
 |---|---|
+| 專案狀態（框架、版本、引入、skill、已用元件與版型） | `npx amoebic info`（寫畫面前先跑） |
 | 元件重點（用法、改用時機、讀屏名稱、表單值、鍵盤） | `npx amoebic explain <元件>`（十行內，先用這個） |
 | 狀態、可調 token | `node_modules/@wucarson/amoebic-styles/contracts/<元件>.json` |
 | HTML 結構、參數 | `node_modules/@wucarson/amoebic-styles/COMPONENTS.md`：搜尋 `## <元件中文名>` 只讀那一段（整份約 15 萬字） |

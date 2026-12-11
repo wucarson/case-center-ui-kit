@@ -1,16 +1,19 @@
-<!-- 外框：側欄（帳號在底部）＋頂部列（768px 以下的選單鈕｜系統狀態 → 搜尋 → 通知）＋內容區 -->
+<!-- 外框：側欄＋頂部列區塊（選單鈕、麵包屑｜系統狀態 → 搜尋 → 通知 → 帳號；768px 以下搜尋收成圖示鈕）＋內容區。 -->
 <div class="ly-shell">
   <aside class="ly-nav" [class.open]="open()">
-    <div ccSidebar [groups]="shell.groups" [value]="page()" (valueChange)="go($event)" [brand]="shell.brand" [user]="shell.user" aria-label="主選單"></div>
+    <div ccSidebar [groups]="shell.groups" [value]="page()" (valueChange)="go($event)" [brand]="shell.brand" aria-label="主選單"></div>
   </aside>
-  <header class="ly-top">
+  <header class="ly-top" [class.is-search]="find()">
     <div class="ly-top-start">
       <button ccButton variant="ghost" icon="menu" class="ly-top-menu" [attr.aria-label]="open() ? '關閉選單' : '開啟選單'" [attr.aria-expanded]="open()" (click)="open.set(!open())"></button>
+      <nav class="ly-crumb" aria-label="麵包屑"><a href="#">{{ shell.brand.name }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ label(page()) }}</span></nav>
     </div>
     <div class="ly-top-end">
       <span class="ly-top-status"><span>連線正常</span></span>
       <div ccTagSearch [tags]="tags" label="搜尋案件、工單" placeholder="搜尋（⌘K）" class="ly-top-search"></div>
+      <button ccButton variant="ghost" [icon]="find() ? 'x' : 'search'" class="ly-top-find" [attr.aria-label]="find() ? '關閉搜尋' : '搜尋'" [attr.aria-expanded]="find()" (click)="find.set(!find())"></button>
       <button ccButton variant="ghost" icon="bell" class="ly-top-bell" [attr.data-count]="shell.notices" [attr.aria-label]="'通知 ' + shell.notices + ' 則'"></button>
+      <button ccButton variant="ghost" class="ly-top-user" aria-haspopup="menu" [attr.aria-label]="'帳號：' + shell.user.name"><i>{{ shell.user.initial }}</i><span>{{ shell.user.name }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
     </div>
   </header>
   <main class="ly-main"><app-dashboard /></main>

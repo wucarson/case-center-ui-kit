@@ -88,6 +88,8 @@ export const SHELL = {
   user: { name: '王小明', initial: '王' },
   notices: 3,
 };
+/** 外框麵包屑的目前頁面名稱 */
+export const shellPageLabel = (k: string) => (SHELL.groups as { items: { key: string; label: string }[] }[]).flatMap((g) => g.items).find((i) => i.key === k)?.label ?? '首頁';
 
 /** 積木範例頁（?page=blocks）：blocks/*.json 的組合積木；頁面裡 @block 標記之間的程式碼會被 tools/ai-docs.mjs 抽出當範例 */
 export const BLOCK = {

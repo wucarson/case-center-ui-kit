@@ -2,6 +2,7 @@
 import { h, type Component } from 'vue';
 import { CASES } from '../../shared/cases';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-vue';
+import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-vue';
 
 // 放在 FormField 裡的下拉／多選：field 是外框的設定
 const inField = (C: Component) => (p: Record<string, any>) => { const { field, ...rest } = p; return h(FormField, field, () => h(C, { ...rest, inField: true })); };
@@ -9,6 +10,12 @@ const inField = (C: Component) => (p: Record<string, any>) => { const { field, .
 const groupField = (p: Record<string, any>) => { const { radio, ...rest } = p; return h(FormField, { ...rest, group: true } as any, () => h(RadioGroup, radio)); };
 // 列表項目：items 每一列放進同一個 <ul class="lst">
 const listItems = (p: Record<string, any>) => h('ul', { class: 'lst', style: 'width:100%' }, (p.items as Record<string, any>[]).map((it) => h(ListItem, it as any)));
+// 迷你趨勢線：row＝清單的一列；text＝放在句子裡（字串和線交錯）
+const sparkCase = (p: Record<string, any>) => { const { row, text, ...rest } = p; return row
+  ? h('div', { class: 'spl', style: 'width:100%' }, [h('div', { class: row.hi ? 'spr hi' : 'spr' }, [h('span', row.label), h(Sparkline, rest as any), h('b', { class: 'num' }, row.num)])])
+  : h('p', { class: 'spk-p' }, (text as any[]).map((t) => (typeof t === 'string' ? t : h(Sparkline, t)))); };
+// 量表：外層 .mts
+const meterCase = (p: Record<string, any>) => h('div', { class: 'mts', style: 'width:100%' }, [h(Meter, p as any)]);
 // 自訂儲存格：badge 欄用插槽放狀態徽章
 const badgeTable = (p: Record<string, any>) => { const { badge, ...rest } = p; return h(DataTable, rest as any, { ['cell-' + badge]: ({ row }: { row: Record<string, any> }) => h(StatusBadge, { label: row[badge], tone: row.tone }) }); };
 
@@ -49,6 +56,10 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   'filter-chips': () => FilterChips,
   'stat-row': () => StatRow,
   'segmented-bar': () => SegmentedBar,
+  'stat-trend': () => StatTrend,
+  sparkline: () => sparkCase as unknown as Component,
+  gauge: () => Gauge,
+  meter: () => meterCase as unknown as Component,
   'data-table': (p) => (p.badge ? (badgeTable as unknown as Component) : p.columns ? DataTable : p.state ? SortTh : DueCell),
 };
 const only = new URLSearchParams(location.search).get('c');

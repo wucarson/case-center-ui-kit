@@ -145,6 +145,8 @@ export interface TrendStat {
   unit?: string;
   /** 和前期比的變化（%）；正數＝增加 */
   delta?: number;
+  /** 變化的單位：pt＝個百分點（數字本身是比例時，例：妥善率 89% → 92% 是增加 3 個百分點，不是 3%） */
+  deltaUnit?: '%' | 'pt';
   /** 哪個方向是變好：up＝增加是好事（結案數）、down＝減少是好事（告警、處理時間）；不給＝只看增減，不分好壞 */
   better?: 'up' | 'down';
   /** 比較對象，例：較昨日、較上月 */
@@ -164,12 +166,15 @@ export function deltaMood(delta: number, better?: 'up' | 'down'): DeltaMood {
   return (delta > 0) === (better === 'up') ? 'good' : 'bad';
 }
 export const deltaClass = (delta: number, better?: 'up' | 'down') => cx('st-d', delta < 0 ? 'down' : 'up', deltaMood(delta, better));
-export const deltaText = (delta: number) => fmtNum(Math.abs(delta)) + '%';
+export type DeltaUnit = '%' | 'pt';
+/** 變化的數字：15%；個百分點時只有數字，單位另外寫（DELTA_PT） */
+export const deltaText = (delta: number, unit: DeltaUnit = '%') => fmtNum(Math.abs(delta)) + (unit === 'pt' ? '' : '%');
+export const DELTA_PT = '個百分點';
 /** 讀屏：「比昨日增加 15%，變差」 */
-export function deltaLabel(delta: number, better?: 'up' | 'down', compare = '較昨日') {
+export function deltaLabel(delta: number, better?: 'up' | 'down', compare = '較昨日', unit: DeltaUnit = '%') {
   const mood = deltaMood(delta, better), base = compare.replace(/^較/, '比');
   if (delta === 0) return `${base}持平`;
-  return `${base}${delta > 0 ? '增加' : '減少'} ${deltaText(delta)}${mood === 'neu' ? '' : mood === 'good' ? '，變好' : '，變差'}`;
+  return `${base}${delta > 0 ? '增加' : '減少'} ${deltaText(delta, unit)}${unit === 'pt' ? ' ' + DELTA_PT : ''}${mood === 'neu' ? '' : mood === 'good' ? '，變好' : '，變差'}`;
 }
 /** 目標進度：寬度與達成率 */
 export const targetPct = (value: number, target: number) => (target > 0 ? Math.round((value / target) * 100) : 0);

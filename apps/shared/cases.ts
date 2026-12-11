@@ -361,6 +361,36 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v0', props: { segments: SEG4, unit: '件工單' } },
     { id: 'v1', props: { segments: [{ label: '已完成', value: 32, color: 'var(--success)' }, { label: '未開始', value: 8, color: 'var(--line-strong)' }], unit: '件工單' } },
   ],
+  // 量測（戰情室 2b）：資料和元件牆規格頁相同
+  'stat-trend': [
+    { id: 'v0', props: { items: [{ label: '未處理告警', value: 23, unit: '件', delta: 15, better: 'down', trend: [12, 14, 13, 15, 17, 16, 18, 20, 19, 21, 20, 23], baseline: 17 }], style: 'width:100%' } },
+    { id: 'v1', props: { items: [{ label: '平均處理時間', value: 18, unit: '分鐘', delta: -8, better: 'down', trend: [26, 25, 26, 24, 23, 23, 22, 21, 20, 20, 19, 18], baseline: 22 }], style: 'width:100%' } },
+    { id: 'v2', props: { items: [{ label: '在線設備', value: 1204, unit: '台', delta: 2, trend: [1180, 1195, 1210, 1188, 1202, 1215, 1199, 1206, 1192, 1210, 1198, 1204] }], style: 'width:100%' } },
+    { id: 'v3', props: { items: [{ label: '設備妥善率', value: 92, unit: '%', delta: 3, deltaUnit: 'pt', better: 'up' }], style: 'width:100%' } },
+    { id: 'v4', props: { items: [{ label: '本月結案', value: 842, unit: '件', target: 1000 }], style: 'width:100%' } },
+  ],
+  // 迷你趨勢線：row＝清單的一列（名稱、線、數字）；text＝放在句子裡（字串和線交錯）
+  sparkline: [
+    { id: 'v0', props: { row: { label: '南區負載', num: '88%', hi: true }, values: [70, 72, 71, 75, 78, 76, 80, 79, 83, 82, 86, 88], min: 40, max: 92, threshold: 85 } },
+    { id: 'v1', props: { row: { label: '北區負載', num: '65%' }, values: [58, 62, 66, 61, 57, 60, 68, 72, 69, 64, 63, 65], min: 40, max: 92, baseline: 64 } },
+    { id: 'v2', props: { text: ['本週告警', { values: [12, 13, 12, 15, 16, 18, 21], min: 8, max: 24, size: 'sm', tone: 'bad' }, '持續上升'] } },
+    { id: 'v3', props: { text: [{ values: [5, 6, 5, 7, 6, 8, 9], min: 0, max: 10, size: 'sm', tone: 'ok' }, '正常　', { values: [5, 6, 7, 6, 8, 7, 8], min: 0, max: 10, size: 'sm', tone: 'warn' }, '偏高　', { values: [4, 6, 5, 7, 8, 8, 9], min: 0, max: 10, size: 'sm', tone: 'bad' }, '過高'] } },
+  ],
+  gauge: [
+    { id: 'v0', props: { label: 'CPU 負載', value: 64, unit: '%', warn: 70, danger: 90, size: 'sm' } },
+    { id: 'v1', props: { label: 'CPU 負載', value: 64, unit: '%', warn: 70, danger: 90 } },
+    { id: 'v2', props: { label: 'CPU 負載', value: 64, unit: '%', warn: 70, danger: 90, size: 'lg' } },
+    { id: 'v3', props: { label: '機房溫度', value: 31, unit: '°C', min: 15, max: 40, warn: 30, danger: 35 } },
+    { id: 'v4', props: { label: '機房溫度', value: 36, unit: '°C', min: 15, max: 40, warn: 30, danger: 35 } },
+  ],
+  // 量表：外層 .mts（和清單一樣多列時的容器）
+  meter: [
+    { id: 'v0', props: { label: '磁碟空間', value: 62, warn: 75, danger: 90 } },
+    { id: 'v1', props: { label: '記憶體', value: 78, warn: 75, danger: 90 } },
+    { id: 'v2', props: { label: '頻寬使用', value: 93, warn: 75, danger: 90 } },
+    { id: 'v3', props: { label: '訊號強度', value: 3, steps: 4 } },
+    { id: 'v4', props: { label: 'CPU 負載', value: 77, warn: 75, danger: 90, variant: 'blocks' } },
+  ],
   // 資料表格：columns＝整張表、state＝單獨的排序表頭、due＝單獨的到期日
   'data-table': [
     { id: 'v0', props: { label: '案件列表', columns: TB_COLS, rows: [], sort: { key: 'due', dir: 'asc' }, cols: '1fr 1fr 1fr', style: 'width:100%' } },

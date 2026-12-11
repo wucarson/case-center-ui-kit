@@ -2,24 +2,140 @@
   "name": "dashboard",
   "title": "儀表板",
   "use": "一眼看整體數字、趨勢與需要處理的項目（例：報表、戰情室）。",
-  "instead": [{ "when": "要逐筆查找、處理", "use": "list-page" }],
+  "instead": [
+    {
+      "when": "要逐筆查找、處理",
+      "use": "list-page"
+    }
+  ],
   "regions": [
-    { "name": "head", "class": "ly-head", "purpose": "頁面標題（h1）＋期間切換，期間影響整頁", "components": ["period-picker", "segmented"], "required": true },
-    { "name": "kpi", "class": "ly-kpi", "purpose": "最重要的 3–5 個數字，放最上方", "components": ["stat-trend", "stat-row", "segmented-bar"], "required": true },
-    { "name": "body", "class": "ly-body", "purpose": "圖表與需要處理的清單；格線排列，重要的在左上", "components": ["line-chart", "bar-chart", "stacked-chart", "pie-chart", "gauge", "meter", "sparkline", "data-table", "timeline", "empty-state", "skeleton"] }
+    {
+      "name": "head",
+      "class": "ly-head",
+      "purpose": "頁面標題（h1）＋期間切換，期間影響整頁",
+      "components": [
+        "period-picker",
+        "segmented"
+      ],
+      "required": true
+    },
+    {
+      "name": "kpi",
+      "class": "ly-kpi",
+      "purpose": "最重要的 3–5 個數字，放最上方",
+      "components": [
+        "stat-trend",
+        "stat-row",
+        "segmented-bar"
+      ],
+      "required": true
+    },
+    {
+      "name": "body",
+      "class": "ly-body",
+      "purpose": "圖表與需要處理的清單；格線排列，重要的在左上",
+      "components": [
+        "line-chart",
+        "bar-chart",
+        "stacked-chart",
+        "pie-chart",
+        "gauge",
+        "meter",
+        "sparkline",
+        "data-table",
+        "timeline",
+        "empty-state",
+        "skeleton"
+      ]
+    }
   ],
   "rules": [
-    { "id": "page-title", "do": "一個頁面標題（h1）", "dont": "沒有標題，只有圖表", "severity": "高", "check": "auto" },
-    { "id": "one-primary", "do": "主要按鈕最多一個（多半不需要）", "dont": "每張卡片都有主要按鈕", "severity": "中", "check": "auto" },
-    { "id": "kpi-first", "do": "數字卡放最上方，圖表、表格在後", "dont": "數字卡在圖表下方", "severity": "高", "check": "auto" },
-    { "id": "period-control", "do": "期間切換放標題列，影響全頁", "dont": "每張圖表各自切期間，彼此對不上", "severity": "中", "check": "review" },
-    { "id": "drill-down", "do": "數字卡、圖表可點進對應清單（帶篩選條件）", "dont": "看到異常數字卻點不進去", "severity": "中", "check": "review" },
-    { "id": "chart-states", "do": "圖表有載入、沒資料、錯誤狀態", "dont": "沒資料時畫空座標軸", "severity": "中", "check": "review" },
-    { "id": "trend", "do": "會變動的數字附近期趨勢或與上期比較（趨勢統計卡 StatTrend：變化顏色照好壞）", "dont": "只有單一數字，看不出好壞", "severity": "低", "check": "review" }
+    {
+      "id": "page-title",
+      "do": "一個頁面標題（h1）",
+      "dont": "沒有標題，只有圖表",
+      "severity": "高",
+      "check": "auto"
+    },
+    {
+      "id": "one-primary",
+      "do": "主要按鈕最多一個（多半不需要）",
+      "dont": "每張卡片都有主要按鈕",
+      "severity": "中",
+      "check": "auto"
+    },
+    {
+      "id": "kpi-first",
+      "do": "數字卡放最上方，圖表、表格在後",
+      "dont": "數字卡在圖表下方",
+      "severity": "高",
+      "check": "auto"
+    },
+    {
+      "id": "period-control",
+      "do": "期間切換放標題列，影響全頁",
+      "dont": "每張圖表各自切期間，彼此對不上",
+      "severity": "中",
+      "check": "review"
+    },
+    {
+      "id": "drill-down",
+      "do": "數字卡、圖表可點進對應清單（帶篩選條件）",
+      "dont": "看到異常數字卻點不進去",
+      "severity": "中",
+      "check": "review"
+    },
+    {
+      "id": "chart-states",
+      "do": "圖表有載入、沒資料、錯誤狀態",
+      "dont": "沒資料時畫空座標軸",
+      "severity": "中",
+      "check": "review"
+    },
+    {
+      "id": "trend",
+      "do": "會變動的數字附近期趨勢或與上期比較（趨勢統計卡 StatTrend：變化顏色照好壞）",
+      "dont": "只有單一數字，看不出好壞",
+      "severity": "低",
+      "check": "review"
+    },
+    {
+      "id": "kpi-same-level",
+      "do": "數字卡列（.ly-kpi）和內容區塊同圓角、陰影、內距、間距",
+      "dont": "數字卡間距 10px、區塊 20px，或兩者圓角陰影不同",
+      "severity": "高",
+      "check": "review"
+    },
+    {
+      "id": "no-orphan",
+      "do": "1024px 以下兩欄時，落單的區塊撐滿整列",
+      "dont": "最後一個區塊只佔半列，旁邊留一大塊空白",
+      "severity": "中",
+      "check": "review"
+    }
   ],
   "skeleton": "<div class=\"ly-page\" data-layout=\"dashboard\">\n  <header class=\"ly-head\">\n    <h1>營運總覽</h1>\n    <div class=\"ly-tools\"><!-- PeriodPicker --></div>\n  </header>\n  <section class=\"ly-kpi\"><!-- StatRow：3–5 個數字 --></section>\n  <section class=\"ly-body\">\n    <section class=\"ly-panel ly-wide\"><h2>工單狀態</h2><!-- LineChart、StackedChart 或 SegmentedBar --></section>\n    <section class=\"ly-panel\"><h2>即將到期</h2><!-- ListItem 或 DataTable --></section>\n  </section>\n</div>",
-  "responsive": ["1024px 以下：格線改兩欄；768px 以下：一欄，數字卡橫向捲動"],
-  "states": ["載入：每張卡片骨架屏，保留高度", "沒資料：卡片內說明，不畫空圖表", "部分失敗：只有失敗的卡片顯示錯誤＋重試"],
-  "review": ["瞇眼看：標題、數字卡、最重要的圖表依序最明顯", "數字卡和圖表用同一個期間", "期間內 0 筆時每張卡片都有合理的樣子", "異常數字點得進對應清單"],
-  "migrate": ["最重要的 3–5 個數字移到最上方，改用 StatRow", "期間切換集中到標題列", "圖表依重要性排格線，重要的放左上", "每張卡片補上載入、沒資料狀態"]
+  "responsive": [
+    "1024px 以下：格線改兩欄，落單的區塊撐滿整列；768px 以下：一欄，數字卡橫向捲動，區塊圓角與內距 16px、間距 8px",
+    "數字卡與內容區塊同一層：同圓角、陰影、內距、間距；區塊裡可滑過的項目離邊緣 8px，圓角＝區塊圓角 − 8px"
+  ],
+  "states": [
+    "載入：每張卡片骨架屏，保留高度",
+    "沒資料：卡片內說明，不畫空圖表",
+    "部分失敗：只有失敗的卡片顯示錯誤＋重試"
+  ],
+  "review": [
+    "瞇眼看：標題、數字卡、最重要的圖表依序最明顯",
+    "數字卡和圖表用同一個期間",
+    "期間內 0 筆時每張卡片都有合理的樣子",
+    "異常數字點得進對應清單",
+    "數字卡與下方區塊的間距、內距、圓角、陰影一致",
+    "每種寬度都沒有落單只佔半列的區塊"
+  ],
+  "migrate": [
+    "最重要的 3–5 個數字移到最上方，改用 StatRow",
+    "期間切換集中到標題列",
+    "圖表依重要性排格線，重要的放左上",
+    "每張卡片補上載入、沒資料狀態"
+  ]
 }

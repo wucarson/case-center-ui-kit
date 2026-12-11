@@ -88,6 +88,8 @@ export const SHELL = {
   user: { name: '王小明', initial: '王' },
   notices: 3,
 };
+/** 外框麵包屑的目前頁面名稱 */
+export const shellPageLabel = (k: string) => (SHELL.groups as { items: { key: string; label: string }[] }[]).flatMap((g) => g.items).find((i) => i.key === k)?.label ?? '首頁';
 
 /** 積木範例頁（?page=blocks）：blocks/*.json 的組合積木；頁面裡 @block 標記之間的程式碼會被 tools/ai-docs.mjs 抽出當範例 */
 export const BLOCK = {
@@ -144,4 +146,16 @@ export const MEASURE = {
   blocks: { label: 'CPU 負載', value: 64, warn: 70, danger: 90, variant: 'blocks' as const },
   threshold: 85,
   loads: ['北區負載', '中區負載', '南區負載', '東區負載'].map((label, k) => ({ label, values: load(k) })),
+};
+
+/** 外框頂部列的深淺色切換：讀目前主題（data-theme 或系統設定），切成另一個 */
+export const currentTheme = (): 'light' | 'dark' => (document.documentElement.dataset.theme as 'light' | 'dark') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+export const setTheme = (t: 'light' | 'dark') => { document.documentElement.dataset.theme = t; };
+
+/** 外框尺寸：769–1024px 側欄預設收成圖示列；768px 以下側欄改成抽屜（不收合）。回傳取消監聽 */
+export const watchShellSize = (onRail: (v: boolean) => void, onPhone: (v: boolean) => void) => {
+  const r = matchMedia('(min-width: 769px) and (max-width: 1024px)'), p = matchMedia('(max-width: 768px)');
+  const a = () => onRail(r.matches), b = () => onPhone(p.matches);
+  a(); b(); r.addEventListener('change', a); p.addEventListener('change', b);
+  return () => { r.removeEventListener('change', a); p.removeEventListener('change', b); };
 };

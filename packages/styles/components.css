@@ -41,7 +41,7 @@
   --k-numeric: 1;
   --knob: #ffffff;
   --label: var(--color-label, #5b6880);
-  --layout-gap: 20px;
+  --layout-gap: 16px;
   --layout-gutter: 24px;
   --layout-max: 1280px;
   --line: var(--color-line, #cbd6e4);
@@ -1362,19 +1362,19 @@ a.lit.new.hv { background: color-mix(in srgb, var(--primary) 12%, var(--surface)
 .ly-crumb a { color: inherit; text-decoration: none; border-radius: 4px; }
 .ly-crumb a:hover { color: var(--ink); }
 .ly-crumb [aria-current] { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-weight: 600; }
-.ly-top-user { display: inline-flex; align-items: center; gap: 8px; height: 32px; margin-left: 4px; padding: 0 8px 0 3px; border: 0; border-radius: var(--r-pill); background: none; font: inherit; font-size: calc(13px * var(--fs-k)); font-weight: 500; color: var(--ink); white-space: nowrap; cursor: pointer; }
-.ly-top-user:hover { background: var(--state-hover-bg); }
+.ly-top .ly-top-user { display: inline-flex; align-items: center; gap: 8px; height: 32px; margin-left: 4px; padding: 0 8px 0 3px; border: 0; border-radius: var(--r-pill); background: none; font: inherit; font-size: calc(13px * var(--fs-k)); font-weight: 500; color: var(--ink); white-space: nowrap; cursor: pointer; }
+.ly-top .ly-top-user:hover { background: var(--state-hover-bg); }
 .ly-top-user:focus-visible { outline: 3px solid var(--state-focus-ring); outline-offset: 1px; }
 .ly-top-user > i { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--primary) 18%, transparent); color: var(--primary); font-style: normal; font-size: calc(12px * var(--fs-k)); font-weight: 600; }
 .ly-top-user > svg { width: 14px; height: 14px; fill: none; stroke: var(--weak); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ly-main { min-width: 0px; padding: var(--layout-gutter); }
-.ly-page { max-width: var(--layout-max); margin-inline: auto; display: flex; flex-direction: column; gap: var(--layout-gap); }
-.ly-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-height: 48px; }
+.ly-page { max-width: var(--layout-max); margin-inline: 0; display: flex; flex-direction: column; gap: var(--layout-gap); }
+.ly-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-height: 48px;; padding-inline: var(--blk-pad, 24px); }   /* 標題列內縮一個區塊內距：標題與麵包屑、卡片內文對齊 */
 .ly-head h1 { margin: 0px; min-width: 0px; font-size: calc(28px * var(--fs-k) * var(--k-display)); line-height: var(--t-display-lh); font-weight: var(--t-display-w); letter-spacing: var(--t-display-ls); overflow-wrap: anywhere; }
 .ly-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .ly-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: calc(8px - var(--layout-gap)); }
 .ly-body { min-width: 0px; display: flex; flex-direction: column; gap: var(--layout-gap); }
-.ly-panel { min-width: 0px; padding: 20px; border-radius: var(--r-2xl); background: var(--surface); box-shadow: var(--shadow); }
+.ly-panel { min-width: 0px; padding: var(--blk-pad, 24px); border-radius: var(--blk-r, var(--r-2xl)); background: var(--surface); box-shadow: var(--shadow); }
 .ly-panel > h2 { margin: 0px 0px 12px; font-size: calc(14px * var(--fs-k) * var(--k-headline)); line-height: var(--t-headline-lh); font-weight: var(--t-headline-w); }
 fieldset.ly-panel { margin: 0px; border: 0px; }
 .ly-panel > legend { float: left; width: 100%; padding: 0px; margin: 0px 0px 12px; font-size: calc(14px * var(--fs-k) * var(--k-headline)); line-height: var(--t-headline-lh); font-weight: var(--t-headline-w); }
@@ -1406,12 +1406,30 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
 .ly-summary dd { margin: 2px 0px 0px; min-width: 0px; overflow-wrap: anywhere; }
 .ly-tabs { min-width: 0px; overflow-x: auto; }
 .ly-page[data-layout="form-page"] { max-width: 760px; }
+/* 內外圓角：區塊裡可滑過的項目離區塊邊緣 8px，圓角＝區塊圓角 − 8px；內文仍與區塊標題對齊 */
+.ly-panel .lst { margin-inline: calc(8px - var(--blk-pad, 24px)); }
+.ly-panel .lst .lit { padding-inline: calc(var(--blk-pad, 24px) - 8px); border-radius: calc(var(--blk-r, var(--r-2xl)) - 8px); }
+.ly-nav { --nav-r: var(--r-2xl); }
+.ly-nav .sd :is(.sd-it, .sd-ind, .sd-tg) { border-radius: calc(var(--nav-r) - 8px); }
+.ly-top { --top-r: var(--r-2xl); }
+/* 內容區塊左右邊緣與頂部列對齊（離側欄與畫面右緣 16px）；頂部列內距 24px，內文與區塊內文對齊 */
+.ly-main { padding-inline: 16px; }
+/* 手機側欄抽屜的遮罩：點一下關閉 */
+.ly-scrim { display: none; }
+.ly-top .ly-top-search .search { border-radius: calc(var(--top-r) - 12px); }   /* 搜尋離頂部列上下緣 12px */
+/* 大螢幕：總覽與列表撐滿內容欄（卡片網格自動多排幾欄）；詳情、表單限寬並靠左，起點與頂部列對齊 */
+.ly-page:is([data-layout="dashboard"], [data-layout="list-page"]) { max-width: none; }
+.ly-page[data-layout="error-page"] { margin-inline: auto; }   /* 錯誤頁維持置中 */
+/* 總覽的統計卡和內容區塊在同一層：用同一套圓角、陰影、底色（放在區塊裡時仍是小格子） */
+.ly-kpi .stat { padding: var(--blk-pad, 24px); border-color: transparent; border-radius: var(--blk-r, var(--r-2xl)); background: var(--surface); box-shadow: var(--shadow); }
 .ly-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line-subtle); }
-.ly-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.ly-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--layout-gap); }
+.ly-kpi .stats { gap: var(--layout-gap); }   /* 統計卡之間與內容區塊同間距 */
 .ly-page[data-layout="dashboard"] > .ly-body { display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); }
 .ly-page[data-layout="dashboard"] .ly-wide { grid-column: span 2; }
 @media (max-width: 1024px) {
   .ly-page[data-layout="dashboard"] > .ly-body { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .ly-page[data-layout="dashboard"] > .ly-body > :is(.ly-wide + :last-child, :last-child:nth-child(odd)):not(.ly-wide) { grid-column: 1 / -1; }
 }
 .ly-error-page { box-sizing: border-box; min-height: 100dvh; display: grid; place-items: center; padding: var(--layout-gutter); background: var(--page); color: var(--ink); }
 .ly-page.ly-error { width: 100%; max-width: 480px; min-height: min(560px, 70dvh); justify-content: center; align-items: center; gap: 0px; text-align: center; container-type: inline-size; }
@@ -1461,11 +1479,49 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
   .ly-main { padding-inline: 16px; }
   .ly-page[data-layout="dashboard"] > .ly-body { grid-template-columns: minmax(0px, 1fr); }
   .ly-page[data-layout="dashboard"] .ly-wide { grid-column: auto; }
-  .ly-kpi { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(160px, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; }
+  .ly-kpi { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(160px, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; padding: 4px 16px 32px; margin: -4px -16px -32px; }   /* 捲動區預留陰影空間並延伸到畫面邊緣，陰影不被裁切 */
   .ly-kpi > * { scroll-snap-align: start; }
   .ly-summary { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
   .ly-page > .ly-actions { position: sticky; bottom: 0px; z-index: 4; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--page) 88%, transparent); backdrop-filter: saturate(1.6) blur(16px); }
   .ly-actions > * { flex: 1 1 0%; }
+}
+/* 頂部列區塊：浮起的圓角區塊（卡片底色），撐滿內容欄、與側欄和畫面邊緣各留 12px；捲動時固定，上方空隙用頁面底色遮住 */
+.ly-top { --top-gap: 16px; --top-x: 16px; top: var(--top-gap); box-sizing: border-box; width: auto; min-height: 56px; margin: var(--top-gap) var(--top-x) 0; padding: 0 23px; border: 1px solid transparent; border-radius: var(--top-r, var(--r-2xl)); background: color-mix(in srgb, var(--card) 86%, transparent); box-shadow: var(--shadow); }
+.ly-top::before { content: ''; position: absolute; z-index: -1; left: calc(-1 * var(--top-x) - 1px); right: calc(-1 * var(--top-x) - 1px); bottom: calc(100% + 1px); height: calc(var(--top-gap) + 1px); background: var(--page); pointer-events: none; }
+/* 側欄區塊：離畫面邊緣 16px，圓角、卡片邊框與陰影；品牌列與頂部列中線對齊 */
+.ly-nav { box-sizing: border-box; padding: 16px 0 16px 16px; overflow: visible; }
+.ly-nav > .sd-app { border-color: transparent; border-radius: var(--nav-r, var(--r-2xl)); background: var(--surface); box-shadow: var(--shadow); overflow: visible; }   /* 收合時的名稱提示要能伸出側欄 */
+.ly-nav .sd { padding-top: 14px; padding-inline: 7px; border-right: 0; border-radius: inherit; }   /* 項目離側欄邊緣 8px（內距 7＋框線 1） */
+.ly-nav .sd-app.mini .sd-it { padding-inline: 9px; }   /* 收合時圖示置中 */
+.ly-top .ly-top-search .search { height: var(--control-height-sm, 32px); }   /* 搜尋與頂部列按鈕同高 */
+.ly-top-menu { display: inline-flex; }   /* 769px 以上：收合／展開側欄；768px 以下：開關側欄抽屜 */
+.ly-top-find { display: none; }
+:root[data-density="compact"] .ly-top { min-height: 48px; }
+@media (max-width: 1279px) {
+  .ly-top .ly-top-search, .ly-top .ly-top-search > :first-child { width: 240px; }
+}
+@media (max-width: 1024px) {
+  .ly-shell { --layout-gutter: 20px; }
+}
+@media (max-width: 768px) {   /* 手機：區塊離邊緣 16px；搜尋收成圖示鈕，點開才展開成整列 */
+  .ly-shell { --layout-gutter: 16px; }
+  .ly-top { --top-gap: 16px; --top-x: 16px; top: calc(var(--top-gap) + env(safe-area-inset-top, 0px)); min-height: 48px; margin: calc(var(--top-gap) + env(safe-area-inset-top, 0px)) var(--top-x) 0; padding: 0 7px; --top-r: 16px; }
+  .ly-top .ly-top-search .search { border-radius: calc(var(--top-r) - 8px); }
+  .ly-top::before { height: calc(var(--top-gap) + env(safe-area-inset-top, 0px) + 1px); }
+  .ly-nav { padding: calc(16px + env(safe-area-inset-top, 0px)) 0 16px 16px; }
+  .ly-scrim { display: block; position: fixed; inset: 0; z-index: 29; background: rgb(10 14 24 / .38); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity calc(.3s * var(--dur)) var(--ease); }
+  .ly-nav.open + .ly-scrim { opacity: 1; pointer-events: auto; }
+  .ly-nav { --nav-r: 16px; }
+  .ly-main { padding-inline: 16px; }
+  .ly-page { --layout-gap: 8px; --blk-r: 16px; --blk-pad: 16px; }   /* 手機：區塊圓角、內距 16px，區塊間距 8px */
+  .ly-nav .sd { padding-top: 12px; }
+  .ly-nav.open { box-shadow: none; }
+  .ly-nav.open > .sd-app { box-shadow: var(--shadow-pop); }
+  .ly-top-find { display: inline-flex; }
+  .ly-top:not(.is-search) .ly-top-search { display: none; }
+  .ly-top.is-search > .ly-top-start, .ly-top.is-search .ly-top-end > :not(.ly-top-search):not(.ly-top-find) { display: none; }
+  .ly-top.is-search .ly-top-end { flex: 1; margin-left: 0; }
+  .ly-top.is-search .ly-top-search, .ly-top.is-search .ly-top-search > :first-child { flex: 1; width: auto; }
 }
 .ip { position: relative; align-self: stretch; }
 .ip-l { display: flex; align-items: center; gap: 4px; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; color: var(--muted); }

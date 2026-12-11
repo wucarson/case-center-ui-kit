@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Button, ErrorArt, Icon } from '@wucarson/amoebic-react';
 import { ERRORS, ERROR_TRACE, copyPageUrl, isFullPageError, type ErrorAction, type ErrorCode } from '../../../shared/pages';
 
-/** 錯誤頁：主視覺（光點組成狀態碼或圖示，讀屏不念）→ 標題 → 說明 → 一個主要＋一個次要 → 追蹤編號。?code=見 ERROR_CODES */
+/** 錯誤頁：主視覺（霓虹燈管彎成狀態碼或圖示，讀屏不念）→ 標題 → 說明 → 一個主要＋一個次要 → 追蹤編號。?code=見 ERROR_CODES */
 export default function ErrorPage() {
   const code = (new URLSearchParams(location.search).get('code') || '404') as ErrorCode;
   const e = ERRORS[code] || ERRORS['404'];

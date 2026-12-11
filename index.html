@@ -1328,7 +1328,8 @@ fieldset.ly-panel { margin: 0; border: 0; }
 /* 錯誤頁：狀態碼（淡、aria-hidden）→ 標題 h1 → 說明 → 按鈕 → 追蹤編號；登入後放在 .ly-main，維護中／未登入包 .ly-error-page 整頁置中 */
 .ly-error-page { box-sizing: border-box; min-height: 100dvh; display: grid; place-items: center; padding: var(--layout-gutter); background: var(--page); color: var(--ink); }
 .ly-page.ly-error { width: 100%; max-width: 480px; min-height: min(560px, 70dvh); justify-content: center; align-items: center; gap: 0; text-align: center; container-type: inline-size; }   /* 窄版看頁面自己的寬度（外框內容區、縮圖、手機都一致） */
-.ly-error-art { position: relative; width: min(320px, 100%); height: 140px; margin: 0 0 12px; display: grid; place-items: center; }   /* 主視覺：WebGL 光點組成狀態碼／圖示；不支援時顯示裡面的文字狀態碼或圖示 */
+.ly-error-art { position: relative; width: min(320px, 100%); height: 140px; margin: 0 0 12px; display: grid; place-items: center; }   /* 主視覺：WebGL 霓虹燈管彎成狀態碼／圖示，游標靠近變亮；不支援 WebGL 時顯示裡面的文字狀態碼或圖示 */
+.ly-error-art.is-on { width: min(380px, 100%); height: 170px; }
 .ly-error-art > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
 .ly-error-art.is-on > canvas { display: block; }
 .ly-error-art.is-on > :not(canvas) { visibility: hidden; }
@@ -3837,7 +3838,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
 </aside>
 
 <!-- 版型規格：由 tools/ai-docs.mjs 從 layouts/*.json 同步，不要手改 -->
-<script type="application/json" id="ly-data">{"dashboard":{"name":"dashboard","title":"儀表板","use":"一眼看整體數字、趨勢與需要處理的項目（例：報表、戰情室）。","instead":[{"when":"要逐筆查找、處理","use":"list-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）＋期間切換，期間影響整頁","components":["period-picker","segmented"],"required":true},{"name":"kpi","class":"ly-kpi","purpose":"最重要的 3–5 個數字，放最上方","components":["stat-row","segmented-bar"],"required":true},{"name":"body","class":"ly-body","purpose":"圖表與需要處理的清單；格線排列，重要的在左上","components":["line-chart","bar-chart","stacked-chart","pie-chart","data-table","timeline","empty-state","skeleton"]}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）","dont":"沒有標題，只有圖表","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕最多一個（多半不需要）","dont":"每張卡片都有主要按鈕","severity":"中","check":"auto"},{"id":"kpi-first","do":"數字卡放最上方，圖表、表格在後","dont":"數字卡在圖表下方","severity":"高","check":"auto"},{"id":"period-control","do":"期間切換放標題列，影響全頁","dont":"每張圖表各自切期間，彼此對不上","severity":"中","check":"review"},{"id":"drill-down","do":"數字卡、圖表可點進對應清單（帶篩選條件）","dont":"看到異常數字卻點不進去","severity":"中","check":"review"},{"id":"chart-states","do":"圖表有載入、沒資料、錯誤狀態","dont":"沒資料時畫空座標軸","severity":"中","check":"review"},{"id":"trend","do":"會變動的數字附近期趨勢或與上期比較","dont":"只有單一數字，看不出好壞","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"dashboard\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>營運總覽\u003c/h1>\n    \u003cdiv class=\"ly-tools\">\u003c!-- PeriodPicker -->\u003c/div>\n  \u003c/header>\n  \u003csection class=\"ly-kpi\">\u003c!-- StatRow：3–5 個數字 -->\u003c/section>\n  \u003csection class=\"ly-body\">\n    \u003csection class=\"ly-panel ly-wide\">\u003ch2>工單狀態\u003c/h2>\u003c!-- LineChart、StackedChart 或 SegmentedBar -->\u003c/section>\n    \u003csection class=\"ly-panel\">\u003ch2>即將到期\u003c/h2>\u003c!-- ListItem 或 DataTable -->\u003c/section>\n  \u003c/section>\n\u003c/div>","responsive":["1024px 以下：格線改兩欄；768px 以下：一欄，數字卡橫向捲動"],"states":["載入：每張卡片骨架屏，保留高度","沒資料：卡片內說明，不畫空圖表","部分失敗：只有失敗的卡片顯示錯誤＋重試"],"review":["瞇眼看：標題、數字卡、最重要的圖表依序最明顯","數字卡和圖表用同一個期間","期間內 0 筆時每張卡片都有合理的樣子","異常數字點得進對應清單"],"migrate":["最重要的 3–5 個數字移到最上方，改用 StatRow","期間切換集中到標題列","圖表依重要性排格線，重要的放左上","每張卡片補上載入、沒資料狀態"]},"detail-page":{"name":"detail-page","title":"詳情頁","use":"看一筆資料的完整內容並處理它（例：案件詳情）。","instead":[{"when":"主要是新增或修改欄位","use":"form-page"},{"when":"要比對多筆","use":"list-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"名稱（h1）、狀態徽章、唯一的主要操作；其他操作收進操作選單","components":["status-badge","button","menu","star-toggle"],"required":true},{"name":"summary","class":"ly-summary","purpose":"最常看的 3–6 項：狀態、負責人、期限、優先度","components":["stat-row","status-badge","avatar-group"]},{"name":"tabs","class":"ly-tabs","purpose":"內容多時用頁籤分區：基本資料、相關項目、附件、歷程","components":["detail-tabs","tabs"]},{"name":"body","class":"ly-body","purpose":"目前頁籤的內容；區塊有標題","components":["timeline","data-table","upload","callout"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1），用這筆資料的名稱","dont":"標題只寫「詳情」","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕一頁一個（這筆資料下一步最常做的事）","dont":"每個區塊都放主要按鈕","severity":"高","check":"auto"},{"id":"primary-in-head","do":"主要按鈕放標題列右側","dont":"放在頁面最下方","severity":"中","check":"auto"},{"id":"sections","do":"欄位多時分區：頁籤或區塊標題","dont":"一長串欄位從上排到下","severity":"高","check":"auto"},{"id":"summary-first","do":"最上方是最常看的 3–6 項","dont":"重要狀態藏在頁籤裡","severity":"高","check":"review"},{"id":"read-edit","do":"唯讀與編輯分開：就地編輯一個欄位，或進表單頁","dont":"整頁同時混著可編輯與唯讀欄位","severity":"中","check":"review"},{"id":"history-last","do":"歷程、附件放後面或獨立頁籤","dont":"歷程把主要內容擠到下面","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"detail-page\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>C-2087 北區機房巡檢\u003c/h1>\u003c!-- StatusBadge -->\n    \u003cdiv class=\"ly-tools\">\u003c!-- Menu（其他操作）、Button（主要，size=\"sm\"） -->\u003c/div>\n  \u003c/header>\n  \u003cdl class=\"ly-summary\">\n    \u003cdiv>\u003cdt>負責人\u003c/dt>\u003cdd>王小明\u003c/dd>\u003c/div>\n    \u003cdiv>\u003cdt>期限\u003c/dt>\u003cdd>12-20\u003c/dd>\u003c/div>\n  \u003c/dl>\n  \u003cnav class=\"ly-tabs\">\u003c!-- DetailTabs -->\u003c/nav>\n  \u003csection class=\"ly-body\">\n    \u003csection class=\"ly-panel\">\u003ch2>歷程\u003c/h2>\u003c!-- Timeline -->\u003c/section>\n  \u003c/section>\n\u003c/div>","responsive":["768px 以下：摘要改成兩欄；頁籤可橫向捲動；主要操作固定在底部"],"states":["載入：標題與摘要骨架屏","找不到這筆：說明＋回清單","沒有權限：說明＋回清單"],"review":["瞇眼看：名稱、狀態、主要操作、摘要依序最明顯","每個頁籤的內容都有區塊標題","最長的名稱、沒有附件、上百筆歷程各看一次不跑版","換頁籤時網址跟著變，可分享"],"migrate":["名稱、狀態、主要操作放最上方一列，其他操作收進操作選單","挑出最常看的 3–6 項放摘要","其餘欄位依主題分頁籤（DetailTabs），每個區塊加標題","歷程、附件移到最後的頁籤"]},"error-page":{"name":"error-page","title":"錯誤頁","use":"網頁無法正常顯示時用：找不到、沒有權限、登入逾時、連結有誤、操作太頻繁、系統錯誤、伺服器沒回應、系統忙碌、維護中、離線、不支援的瀏覽器。說清楚發生什麼、給一條出路。","instead":[{"when":"清單或搜尋沒有資料","use":"list-page"},{"when":"操作當下的錯誤：資料衝突（409）、檔案太大或格式不符（413、415）、欄位驗證失敗（422）","use":"原畫面的提示訊息（Callout）或欄位錯誤，不換頁"}],"regions":[{"name":"art","class":"ly-error-art","purpose":"主視覺（選用）：WebGL 光點聚成狀態碼或圖示，換情況時炸散再重組；aria-hidden。套件元件 ErrorArt（code 傳狀態碼或 401／maintenance／offline／browser），裡面放下面的狀態碼或圖示當備用","required":false},{"name":"code","class":"ly-error-code","purpose":"狀態碼（例：404），大字淡色、aria-hidden；登入逾時、維護中、離線、不支援的瀏覽器不放，改放圖示（.ly-error-icon）。用主視覺時放在 .ly-error-art 裡當備用","required":false},{"name":"title","class":"ly-error-title","purpose":"頁面標題（h1）：一句話說發生什麼","required":true},{"name":"message","class":"ly-error-msg","purpose":"原因＋使用者可以做什麼，1–2 句","required":true},{"name":"actions","class":"ly-error-actions","purpose":"一個主要按鈕（右）＋最多一個次要（outline，左）或連結","components":["button"],"required":true},{"name":"foot","class":"ly-error-foot","purpose":"追蹤編號、發生時間（系統錯誤、伺服器沒回應必放，可複製）","required":false}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）說發生什麼","dont":"只放狀態碼，或沒有標題","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕只有一個（回首頁、重新整理或重試）","dont":"回首頁、返回、聯絡管理員都用主要按鈕","severity":"中","check":"auto"},{"id":"way-out","do":"至少一個按鈕或連結讓人離開（維護中除外）","dont":"只有一段文字，使用者只能關掉分頁","severity":"高","check":"auto"},{"id":"no-blame","do":"用平常的話說明，不怪使用者","dont":"「錯誤的請求」「您的操作無效」等技術或責備用語","severity":"中","check":"review"},{"id":"no-stack","do":"只顯示追蹤編號","dont":"顯示錯誤堆疊、SQL、伺服器路徑","severity":"高","check":"review"},{"id":"real-status","do":"伺服器回應真正的狀態碼（400、401、403、404、429、500、502、503、504）","dont":"顯示錯誤頁卻回 200（軟 404），搜尋引擎與監控都看不出來","severity":"中","check":"review"},{"id":"keep-shell","do":"登入後的 400、403、404、429、500、502 放在外框的內容區，導覽保留；登入逾時、系統忙碌、維護中、離線、不支援的瀏覽器整頁置中","dont":"整頁換成錯誤頁，使用者找不到路回去","severity":"中","check":"review"},{"id":"trace-id","do":"系統錯誤、伺服器沒回應顯示可複製的追蹤編號，聯絡管理員時附上","dont":"只寫「發生錯誤」，客服查不到是哪一筆","severity":"中","check":"review"},{"id":"login-return","do":"登入逾時：重新登入後回到原本的頁面（網址帶 next）","dont":"登入後一律回首頁，剛才看的頁面要重找","severity":"中","check":"review"},{"id":"retry-wait","do":"操作太頻繁：寫出要等多久，倒數結束才能重試（依回應的 Retry-After）","dont":"重試鈕一直可以按，越按被擋越久","severity":"中","check":"review"},{"id":"static-unsupported","do":"不支援的瀏覽器：用不靠框架的靜態 HTML（範本 templates/unsupported-browser.html），由伺服器依瀏覽器版本導向","dont":"用 React／Vue／Angular 做，舊瀏覽器根本跑不起來，看到的是白畫面","severity":"高","check":"review"},{"id":"art-decor","do":"主視覺只是陪襯：aria-hidden，標題與說明照樣用文字","dont":"把狀態碼或說明只畫在畫布上，讀屏和搜尋都讀不到","severity":"高","check":"review"},{"id":"art-fallback","do":"不支援 WebGL 時顯示 .ly-error-art 裡的文字狀態碼或圖示；不支援的瀏覽器範本不放主視覺","dont":"沒有備用內容，WebGL 失敗時留一塊空白","severity":"中","check":"review"},{"id":"art-motion","do":"系統開啟減少動態時，光點停在組好的畫面；畫面捲出或分頁切走時暫停","dont":"減少動態時仍播炸散、漂移動畫","severity":"中","check":"review"}],"skeleton":"\u003c!-- 登入後：放在外框 \u003cmain class=\"ly-main\"> 裡；維護中、未登入：外面包 \u003cmain class=\"ly-error-page\"> 整頁置中 -->\n\u003cdiv class=\"ly-page ly-error\" data-layout=\"error-page\">\n  \u003cdiv class=\"ly-error-art\" aria-hidden=\"true\">\u003cp class=\"ly-error-code\">404\u003c/p>\u003c/div>  \u003c!-- 主視覺（選用）：ErrorArt 元件；不用時只放 \u003cp class=\"ly-error-code\" aria-hidden=\"true\">404\u003c/p> -->\n  \u003ch1 class=\"ly-error-title\">找不到這個頁面\u003c/h1>\n  \u003cp class=\"ly-error-msg\">網址可能打錯，或頁面已經移除。\u003c/p>\n  \u003cdiv class=\"ly-error-actions\">\n    \u003c!-- Button（主要，size=\"sm\"）回首頁 -->\n    \u003c!-- Button（outline）返回上一頁 -->\n  \u003c/div>\n  \u003c!-- 系統錯誤才放：\u003cp class=\"ly-error-foot\">追蹤編號 \u003ccode>A7F3-21C9\u003c/code>・2026/12/09 14:32\u003c/p> -->\n\u003c/div>","responsive":["看錯誤頁本身的寬度（容器查詢），不看視窗：放在外框內容區、手機、縮圖都一致","寬度 440px 以下：按鈕撐滿、上下排，主要按鈕在上；主視覺縮成 240×110"],"states":["400 連結有誤：「這個連結無法開啟」；主要「回首頁」、次要「返回上一頁」","401 登入逾時：「登入已逾時」，整頁置中、放鎖頭圖示；主要「重新登入」，登入後回到原頁","403 沒有權限：「你沒有權限查看這個頁面」；主要「回首頁」、次要連結「聯絡管理員」","404 找不到頁面：「找不到這個頁面」；主要「回首頁」、次要「返回上一頁」（410 已移除也用這頁）","429 操作太頻繁：「操作太頻繁，請稍候」；主要「重試」，倒數結束才能按","500 系統錯誤：「系統發生錯誤」；主要「重新整理」、次要「回首頁」；顯示追蹤編號","502／504 伺服器沒回應：「伺服器暫時沒有回應」（408 逾時也用這頁，狀態碼顯示實際回傳值）；主要「重試」、次要「回首頁」；顯示追蹤編號","503 系統忙碌：「系統忙碌中」，非預定的流量過大；整頁置中；主要「重試」","503 維護中：「系統維護中」，寫預計恢復時間；不放按鈕，可放系統狀態頁連結；不顯示狀態碼","離線：「網路連線中斷」；主要「重試」；恢復連線自動重新載入；不顯示狀態碼","不支援的瀏覽器：「不支援這個瀏覽器」，列出支援的瀏覽器；主要「複製網址」，方便貼到其他瀏覽器；靜態 HTML"],"review":["瞇眼看：標題、主要按鈕依序最明顯，狀態碼只是陪襯","讀屏只念標題與說明，不念狀態碼","登入後打錯網址：導覽還在，可以直接點別頁","系統錯誤的追蹤編號可以選取複製","開發者工具看回應狀態碼與畫面一致","登入逾時：重新登入後回到原本的頁面","操作太頻繁：倒數時重試鈕停用，倒數結束才能按","不支援的瀏覽器：關掉 JavaScript 也看得到內容","主視覺：手機、平板、桌機的按鈕高度一致（32px），主視覺不擠壓標題","主視覺：開啟減少動態、停用 WebGL 時都看得到狀態碼或圖示"],"migrate":["只有狀態碼的頁面補上 h1 標題與說明","技術訊息（堆疊、例外名稱）拿掉，改成追蹤編號","多個主要按鈕改成一個主要＋一個次要","登入後的錯誤頁移進外框的內容區"]},"form-page":{"name":"form-page","title":"表單頁","use":"新增或修改一筆資料（例：新增案件）。欄位 6 個以下可改用表單彈窗，規則相同。","instead":[{"when":"主要是看資料、偶爾改一兩個欄位","use":"detail-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）：新增 XX／編輯 XX","required":true},{"name":"body","class":"ly-body","purpose":"欄位一欄為主；超過 8 個欄位分組，每組有標題；錯誤摘要放最上方","components":["form-field","combo","date-picker","radio-group","checkbox","upload","callout"],"required":true},{"name":"actions","class":"ly-actions","purpose":"送出（主要）＋取消，放在最後一個欄位之後；長表單固定在底部","components":["button"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）：新增 XX／編輯 XX","dont":"沒有標題","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕只有送出","dont":"儲存草稿、預覽也用主要按鈕","severity":"高","check":"auto"},{"id":"submit-at-end","do":"送出鈕在最後一個欄位之後","dont":"送出鈕在表單上方或中間","severity":"中","check":"auto"},{"id":"submit-not-disabled","do":"送出鈕保持可按，按下才驗證並指出要修的欄位；送出中才停用","dont":"欄位沒填完就停用送出鈕，使用者不知道差什麼","severity":"中","check":"auto"},{"id":"groups","do":"欄位超過 8 個時分組，每組有標題","dont":"十幾個欄位一路排下去","severity":"中","check":"auto"},{"id":"error-summary","do":"送出失敗時最上方列出錯誤摘要並移過去焦點，每項連到欄位；欄位旁也有錯誤","dont":"只在欄位旁顯示，長表單看不到上面的錯","severity":"高","check":"review"},{"id":"one-column","do":"一欄為主；兩欄只放成對的短欄位（開始／結束）","dont":"三欄以上的表單","severity":"中","check":"review"},{"id":"unsaved","do":"有修改時離開要確認","dont":"按到導覽就丟掉輸入","severity":"高","check":"review"},{"id":"keep-input","do":"送出失敗保留所有輸入，只標出要修的欄位","dont":"清空表單重來","severity":"高","check":"review"}],"skeleton":"\u003cform class=\"ly-page\" data-layout=\"form-page\">\n  \u003cheader class=\"ly-head\">\u003ch1>新增工單\u003c/h1>\u003c/header>\n  \u003cdiv class=\"ly-body\">\n    \u003cfieldset class=\"ly-panel\">\u003clegend>基本資料\u003c/legend>\u003c!-- FormField × N -->\u003c/fieldset>\n  \u003c/div>\n  \u003cfooter class=\"ly-actions\">\u003c!-- Button（次要）取消、Button（主要，size=\"sm\"，type=\"submit\"）建立 -->\u003c/footer>\n\u003c/form>","responsive":["768px 以下：全部一欄；送出列固定在底部"],"states":["送出中：送出鈕顯示載入、停用，避免重複送出","送出失敗：錯誤摘要＋欄位錯誤，保留輸入","成功：回詳情頁或清單，顯示 Toast"],"review":["瞇眼看：標題、各組標題、送出鈕依序最明顯","必填有標示；選填不用每個都標","故意送出空表單：錯誤摘要出現、焦點移過去、每項可點到欄位","改了欄位再按導覽：會問要不要離開"],"migrate":["欄位改成一欄，成對的短欄位才並排","超過 8 個欄位依主題分組，每組加標題","送出與取消移到最後一個欄位之後，送出是唯一的主要按鈕","拿掉「沒填完就停用送出」，改成按下才驗證並顯示錯誤摘要"]},"list-page":{"name":"list-page","title":"清單頁","use":"查找、篩選、批次處理同一類資料（例：案件清單、工單清單）。","instead":[{"when":"只看一筆的完整內容","use":"detail-page"},{"when":"看整體數字與趨勢","use":"dashboard"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）＋唯一的主要操作放右側（例：新增案件）","components":["button","menu"],"required":true},{"name":"filters","class":"ly-filters","purpose":"搜尋與篩選，放在它篩的表格上方；已套用的條件看得到、可清除","components":["tag-search","filter-chips","segmented","combo","period-picker"]},{"name":"body","class":"ly-body","purpose":"資料表（或列表項目）＋分頁；沒資料、篩選沒結果、載入中各有狀態","components":["data-table","list-item","pagination","empty-state","skeleton"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1），說明這是什麼清單","dont":"沒有標題，或好幾個 h1","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕一頁一個","dont":"標題列、表格上方都放主要按鈕；每列都用主要按鈕","severity":"高","check":"auto"},{"id":"primary-in-head","do":"主要按鈕放標題列右側，在表格之前","dont":"放在表格下方或頁尾","severity":"中","check":"auto"},{"id":"filters-above","do":"篩選放在表格上方","dont":"篩選在表格下方","severity":"高","check":"auto"},{"id":"empty-state","do":"沒資料、篩選沒結果都有說明與下一步（例：清除篩選、新增）","dont":"只剩空白表頭","severity":"中","check":"auto"},{"id":"table-or-list","do":"欄位多、要排序比對用表格；一列一則訊息（通知、公告）用列表項目","dont":"通知硬塞進表格欄位，或多欄資料擠成一列文字","severity":"中","check":"review"},{"id":"loading-height","do":"載入時用骨架屏保留表格高度","dont":"載入完內容把頁面往下推","severity":"中","check":"review"},{"id":"narrow-table","do":"窄螢幕表格橫向捲動，第一欄固定","dont":"整頁橫向捲動、欄位被擠到看不到","severity":"中","check":"review"},{"id":"long-text","do":"長名稱截斷時能看到全文（title 或點進詳情）","dont":"截斷後無處可看完整內容","severity":"中","check":"review"},{"id":"bulk-actions","do":"勾選後才出現批次操作，放表格上方","dont":"批次按鈕一直顯示但不能按","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"list-page\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>案件\u003c/h1>\n    \u003cdiv class=\"ly-tools\">\u003c!-- Button（主要，size=\"sm\"）：新增案件 -->\u003c/div>\n  \u003c/header>\n  \u003cdiv class=\"ly-filters\">\u003c!-- TagSearch、FilterChips -->\u003c/div>\n  \u003csection class=\"ly-body\">\n    \u003c!-- DataTable（一列一則訊息改用 \u003cul class=\"lst\"> + ListItem）＋ Pagination；沒資料用 EmptyState -->\n  \u003c/section>\n\u003c/div>","responsive":["768px 以下：篩選收成一個「篩選」按鈕＋抽屜；表格橫向捲動、第一欄固定"],"states":["載入：骨架屏保留表格高度","沒資料：EmptyState＋新增","篩選沒結果：說明＋清除篩選","錯誤：說明＋重試，保留篩選條件"],"review":["瞇眼看：標題、主要操作、表格依序最明顯","篩選和表格靠在一起，和標題列分開","用最長的名稱、0 筆、1,000 筆各看一次不跑版","Tab 順序：標題列 → 篩選 → 表格 → 分頁"],"migrate":["頁面標題與主要操作放最上方一列，其他按鈕改次要（outline）或收進操作選單","搜尋、篩選移到表格正上方，已套用的條件用 FilterChips 顯示","表格改用 DataTable，補上沒資料、篩選沒結果兩種空狀態","分頁放表格正下方"]},"shell":{"name":"shell","title":"外框","use":"所有頁面共用：左側導覽、頂部列、內容區。每頁只換內容區。","regions":[{"name":"nav","class":"ly-nav","purpose":"主要導覽，目前頁面要有選中狀態；項目超過 7 個要分組","components":["sidebar"],"required":true},{"name":"top","class":"ly-top","purpose":"全域功能，高 56px、捲動時固定。左（.ly-top-start）：窄螢幕選單鈕 → 麵包屑（.ly-crumb，最後一層是目前頁面）；右（.ly-top-end）：系統狀態（選填）→ 搜尋 → 通知 → 帳號（.ly-top-user：頭像＋名稱，點開選單有個人設定、登出）。不放頁面自己的操作","components":["button","tag-search","menu"]},{"name":"main","class":"ly-main","purpose":"內容區：放清單頁、詳情頁、表單頁、儀表板或錯誤頁；左右內距 --layout-gutter，內文最大寬度 --layout-max","required":true}],"rules":[{"id":"nav-current","do":"目前頁面在導覽有選中狀態（aria-current=\"page\"）","dont":"只靠網址或標題讓人猜在哪一頁","severity":"高","check":"review"},{"id":"page-actions-in-page","do":"頁面自己的操作放在內容區的標題列","dont":"放在全域頂部列","severity":"中","check":"review"},{"id":"top-icon-labels","do":"頂部列只有圖示的按鈕都有 aria-label；通知數字寫進 label（「通知 3 則」）","dont":"圖示按鈕沒有名稱，讀屏只念「按鈕」","severity":"高","check":"auto"},{"id":"crumb-current","do":"麵包屑最後一層是目前頁面（aria-current=\"page\"，不是連結），名稱和頁面標題一致","dont":"麵包屑和頁面標題寫不同名稱，或最後一層也能點","severity":"中","check":"review"},{"id":"top-account","do":"帳號放頂部列最右（.ly-top-user），登出放在它的選單裡；側欄底部不重複放","dont":"頂部列與側欄各放一個帳號，或登出藏在別頁","severity":"中","check":"review"},{"id":"skip-link","do":"頁面最前面有「跳到主要內容」連結，內容區用 \u003cmain>","dont":"鍵盤要先按過整個導覽才到內容","severity":"中","check":"review"}],"skeleton":"\u003cdiv class=\"ly-shell\">\n  \u003caside class=\"ly-nav\">\u003c!-- Sidebar -->\u003c/aside>\n  \u003cheader class=\"ly-top\">\n    \u003cdiv class=\"ly-top-start\">\n      \u003c!-- 768px 以下的選單鈕（ghost、icon=\"menu\"、aria-label=\"開啟選單\"） -->\n      \u003cnav class=\"ly-crumb\" aria-label=\"麵包屑\">\u003ca href=\"/cases\">案件管理\u003c/a>\u003cspan aria-hidden=\"true\">/\u003c/span>\u003cspan aria-current=\"page\">案件\u003c/span>\u003c/nav>\n    \u003c/div>\n    \u003cdiv class=\"ly-top-end\">\n      \u003c!-- 系統狀態（選填）→ TagSearch → 通知（ghost、icon=\"bell\"、class=\"ly-top-bell\"、data-count=\"3\"、aria-label=\"通知 3 則\"） -->\n      \u003cbutton class=\"ly-top-user\" aria-haspopup=\"menu\" aria-label=\"帳號：王小明\">\u003ci>王\u003c/i>\u003cspan>王小明\u003c/span>\u003c!-- 下拉箭頭 -->\u003c/button>\u003c!-- Menu：個人設定、登出 -->\n    \u003c/div>\n  \u003c/header>\n  \u003cmain class=\"ly-main\">\u003c!-- 頁面：\u003cdiv class=\"ly-page\" data-layout=\"…\"> -->\u003c/main>\n\u003c/div>","responsive":["1024px 以下：側欄收成圖示列；768px 以下：側欄改成抽屜，由頂部列的選單鈕開關；麵包屑只留目前頁面，帳號只留頭像；頂部列的系統狀態文字隱藏，只留燈號；搜尋框縮短"],"states":["載入：內容區骨架屏，外框不閃爍","沒有權限：內容區放錯誤頁（403），外框保留"],"review":["換頁時只有內容區變，外框不跳動","頂部列捲動時固定，高度不隨頁面改變","頂部列由左到右：選單鈕 → 麵包屑，狀態 → 搜尋 → 通知 → 帳號","讀屏逐一念出頂部列按鈕：選單、搜尋、通知幾則、帳號","鍵盤順序：跳到內容 → 導覽 → 頂部列 → 內容","目前頁面在導覽一眼看得出來"],"migrate":["導覽、頂部列、內容區拆成三塊，內容區包 \u003cmain class=\"ly-main\">","導覽改用 Sidebar，目前頁面加 aria-current","頁面自己的按鈕從頂部列移回各頁標題列","頂部列分成左右兩組（.ly-top-start／.ly-top-end），圖示按鈕補 aria-label","帳號從側欄底部移到頂部列右側（.ly-top-user），左側補麵包屑（.ly-crumb）"]}}</script>
+<script type="application/json" id="ly-data">{"dashboard":{"name":"dashboard","title":"儀表板","use":"一眼看整體數字、趨勢與需要處理的項目（例：報表、戰情室）。","instead":[{"when":"要逐筆查找、處理","use":"list-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）＋期間切換，期間影響整頁","components":["period-picker","segmented"],"required":true},{"name":"kpi","class":"ly-kpi","purpose":"最重要的 3–5 個數字，放最上方","components":["stat-row","segmented-bar"],"required":true},{"name":"body","class":"ly-body","purpose":"圖表與需要處理的清單；格線排列，重要的在左上","components":["line-chart","bar-chart","stacked-chart","pie-chart","data-table","timeline","empty-state","skeleton"]}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）","dont":"沒有標題，只有圖表","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕最多一個（多半不需要）","dont":"每張卡片都有主要按鈕","severity":"中","check":"auto"},{"id":"kpi-first","do":"數字卡放最上方，圖表、表格在後","dont":"數字卡在圖表下方","severity":"高","check":"auto"},{"id":"period-control","do":"期間切換放標題列，影響全頁","dont":"每張圖表各自切期間，彼此對不上","severity":"中","check":"review"},{"id":"drill-down","do":"數字卡、圖表可點進對應清單（帶篩選條件）","dont":"看到異常數字卻點不進去","severity":"中","check":"review"},{"id":"chart-states","do":"圖表有載入、沒資料、錯誤狀態","dont":"沒資料時畫空座標軸","severity":"中","check":"review"},{"id":"trend","do":"會變動的數字附近期趨勢或與上期比較","dont":"只有單一數字，看不出好壞","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"dashboard\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>營運總覽\u003c/h1>\n    \u003cdiv class=\"ly-tools\">\u003c!-- PeriodPicker -->\u003c/div>\n  \u003c/header>\n  \u003csection class=\"ly-kpi\">\u003c!-- StatRow：3–5 個數字 -->\u003c/section>\n  \u003csection class=\"ly-body\">\n    \u003csection class=\"ly-panel ly-wide\">\u003ch2>工單狀態\u003c/h2>\u003c!-- LineChart、StackedChart 或 SegmentedBar -->\u003c/section>\n    \u003csection class=\"ly-panel\">\u003ch2>即將到期\u003c/h2>\u003c!-- ListItem 或 DataTable -->\u003c/section>\n  \u003c/section>\n\u003c/div>","responsive":["1024px 以下：格線改兩欄；768px 以下：一欄，數字卡橫向捲動"],"states":["載入：每張卡片骨架屏，保留高度","沒資料：卡片內說明，不畫空圖表","部分失敗：只有失敗的卡片顯示錯誤＋重試"],"review":["瞇眼看：標題、數字卡、最重要的圖表依序最明顯","數字卡和圖表用同一個期間","期間內 0 筆時每張卡片都有合理的樣子","異常數字點得進對應清單"],"migrate":["最重要的 3–5 個數字移到最上方，改用 StatRow","期間切換集中到標題列","圖表依重要性排格線，重要的放左上","每張卡片補上載入、沒資料狀態"]},"detail-page":{"name":"detail-page","title":"詳情頁","use":"看一筆資料的完整內容並處理它（例：案件詳情）。","instead":[{"when":"主要是新增或修改欄位","use":"form-page"},{"when":"要比對多筆","use":"list-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"名稱（h1）、狀態徽章、唯一的主要操作；其他操作收進操作選單","components":["status-badge","button","menu","star-toggle"],"required":true},{"name":"summary","class":"ly-summary","purpose":"最常看的 3–6 項：狀態、負責人、期限、優先度","components":["stat-row","status-badge","avatar-group"]},{"name":"tabs","class":"ly-tabs","purpose":"內容多時用頁籤分區：基本資料、相關項目、附件、歷程","components":["detail-tabs","tabs"]},{"name":"body","class":"ly-body","purpose":"目前頁籤的內容；區塊有標題","components":["timeline","data-table","upload","callout"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1），用這筆資料的名稱","dont":"標題只寫「詳情」","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕一頁一個（這筆資料下一步最常做的事）","dont":"每個區塊都放主要按鈕","severity":"高","check":"auto"},{"id":"primary-in-head","do":"主要按鈕放標題列右側","dont":"放在頁面最下方","severity":"中","check":"auto"},{"id":"sections","do":"欄位多時分區：頁籤或區塊標題","dont":"一長串欄位從上排到下","severity":"高","check":"auto"},{"id":"summary-first","do":"最上方是最常看的 3–6 項","dont":"重要狀態藏在頁籤裡","severity":"高","check":"review"},{"id":"read-edit","do":"唯讀與編輯分開：就地編輯一個欄位，或進表單頁","dont":"整頁同時混著可編輯與唯讀欄位","severity":"中","check":"review"},{"id":"history-last","do":"歷程、附件放後面或獨立頁籤","dont":"歷程把主要內容擠到下面","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"detail-page\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>C-2087 北區機房巡檢\u003c/h1>\u003c!-- StatusBadge -->\n    \u003cdiv class=\"ly-tools\">\u003c!-- Menu（其他操作）、Button（主要，size=\"sm\"） -->\u003c/div>\n  \u003c/header>\n  \u003cdl class=\"ly-summary\">\n    \u003cdiv>\u003cdt>負責人\u003c/dt>\u003cdd>王小明\u003c/dd>\u003c/div>\n    \u003cdiv>\u003cdt>期限\u003c/dt>\u003cdd>12-20\u003c/dd>\u003c/div>\n  \u003c/dl>\n  \u003cnav class=\"ly-tabs\">\u003c!-- DetailTabs -->\u003c/nav>\n  \u003csection class=\"ly-body\">\n    \u003csection class=\"ly-panel\">\u003ch2>歷程\u003c/h2>\u003c!-- Timeline -->\u003c/section>\n  \u003c/section>\n\u003c/div>","responsive":["768px 以下：摘要改成兩欄；頁籤可橫向捲動；主要操作固定在底部"],"states":["載入：標題與摘要骨架屏","找不到這筆：說明＋回清單","沒有權限：說明＋回清單"],"review":["瞇眼看：名稱、狀態、主要操作、摘要依序最明顯","每個頁籤的內容都有區塊標題","最長的名稱、沒有附件、上百筆歷程各看一次不跑版","換頁籤時網址跟著變，可分享"],"migrate":["名稱、狀態、主要操作放最上方一列，其他操作收進操作選單","挑出最常看的 3–6 項放摘要","其餘欄位依主題分頁籤（DetailTabs），每個區塊加標題","歷程、附件移到最後的頁籤"]},"error-page":{"name":"error-page","title":"錯誤頁","use":"網頁無法正常顯示時用：找不到、沒有權限、登入逾時、連結有誤、操作太頻繁、系統錯誤、伺服器沒回應、系統忙碌、維護中、離線、不支援的瀏覽器。說清楚發生什麼、給一條出路。","instead":[{"when":"清單或搜尋沒有資料","use":"list-page"},{"when":"操作當下的錯誤：資料衝突（409）、檔案太大或格式不符（413、415）、欄位驗證失敗（422）","use":"原畫面的提示訊息（Callout）或欄位錯誤，不換頁"}],"regions":[{"name":"art","class":"ly-error-art","purpose":"主視覺（選用）：WebGL 霓虹燈管彎成狀態碼或圖示，顏色跟隨主色；游標靠近變亮，換情況時舊字熄滅、新字一支支點亮；aria-hidden。套件元件 ErrorArt（code 傳狀態碼或 401／maintenance／offline／browser），裡面放下面的狀態碼或圖示當備用","required":false},{"name":"code","class":"ly-error-code","purpose":"狀態碼（例：404），大字淡色、aria-hidden；登入逾時、維護中、離線、不支援的瀏覽器不放，改放圖示（.ly-error-icon）。用主視覺時放在 .ly-error-art 裡當備用","required":false},{"name":"title","class":"ly-error-title","purpose":"頁面標題（h1）：一句話說發生什麼","required":true},{"name":"message","class":"ly-error-msg","purpose":"原因＋使用者可以做什麼，1–2 句","required":true},{"name":"actions","class":"ly-error-actions","purpose":"一個主要按鈕（右）＋最多一個次要（outline，左）或連結","components":["button"],"required":true},{"name":"foot","class":"ly-error-foot","purpose":"追蹤編號、發生時間（系統錯誤、伺服器沒回應必放，可複製）","required":false}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）說發生什麼","dont":"只放狀態碼，或沒有標題","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕只有一個（回首頁、重新整理或重試）","dont":"回首頁、返回、聯絡管理員都用主要按鈕","severity":"中","check":"auto"},{"id":"way-out","do":"至少一個按鈕或連結讓人離開（維護中除外）","dont":"只有一段文字，使用者只能關掉分頁","severity":"高","check":"auto"},{"id":"no-blame","do":"用平常的話說明，不怪使用者","dont":"「錯誤的請求」「您的操作無效」等技術或責備用語","severity":"中","check":"review"},{"id":"no-stack","do":"只顯示追蹤編號","dont":"顯示錯誤堆疊、SQL、伺服器路徑","severity":"高","check":"review"},{"id":"real-status","do":"伺服器回應真正的狀態碼（400、401、403、404、429、500、502、503、504）","dont":"顯示錯誤頁卻回 200（軟 404），搜尋引擎與監控都看不出來","severity":"中","check":"review"},{"id":"keep-shell","do":"登入後的 400、403、404、429、500、502 放在外框的內容區，導覽保留；登入逾時、系統忙碌、維護中、離線、不支援的瀏覽器整頁置中","dont":"整頁換成錯誤頁，使用者找不到路回去","severity":"中","check":"review"},{"id":"trace-id","do":"系統錯誤、伺服器沒回應顯示可複製的追蹤編號，聯絡管理員時附上","dont":"只寫「發生錯誤」，客服查不到是哪一筆","severity":"中","check":"review"},{"id":"login-return","do":"登入逾時：重新登入後回到原本的頁面（網址帶 next）","dont":"登入後一律回首頁，剛才看的頁面要重找","severity":"中","check":"review"},{"id":"retry-wait","do":"操作太頻繁：寫出要等多久，倒數結束才能重試（依回應的 Retry-After）","dont":"重試鈕一直可以按，越按被擋越久","severity":"中","check":"review"},{"id":"static-unsupported","do":"不支援的瀏覽器：用不靠框架的靜態 HTML（範本 templates/unsupported-browser.html），由伺服器依瀏覽器版本導向","dont":"用 React／Vue／Angular 做，舊瀏覽器根本跑不起來，看到的是白畫面","severity":"高","check":"review"},{"id":"art-decor","do":"主視覺只是陪襯：aria-hidden，標題與說明照樣用文字","dont":"把狀態碼或說明只畫在畫布上，讀屏和搜尋都讀不到","severity":"高","check":"review"},{"id":"art-fallback","do":"不支援 WebGL 時顯示 .ly-error-art 裡的文字狀態碼或圖示；不支援的瀏覽器範本不放主視覺","dont":"沒有備用內容，WebGL 失敗時留一塊空白","severity":"中","check":"review"},{"id":"art-motion","do":"系統開啟減少動態時，燈管完整點亮、不閃；畫面捲出或分頁切走時暫停","dont":"減少動態時仍播點燈閃爍、接觸不良閃爍","severity":"中","check":"review"}],"skeleton":"\u003c!-- 登入後：放在外框 \u003cmain class=\"ly-main\"> 裡；維護中、未登入：外面包 \u003cmain class=\"ly-error-page\"> 整頁置中 -->\n\u003cdiv class=\"ly-page ly-error\" data-layout=\"error-page\">\n  \u003cdiv class=\"ly-error-art\" aria-hidden=\"true\">\u003cp class=\"ly-error-code\">404\u003c/p>\u003c/div>  \u003c!-- 主視覺（選用）：ErrorArt 元件；不用時只放 \u003cp class=\"ly-error-code\" aria-hidden=\"true\">404\u003c/p> -->\n  \u003ch1 class=\"ly-error-title\">找不到這個頁面\u003c/h1>\n  \u003cp class=\"ly-error-msg\">網址可能打錯，或頁面已經移除。\u003c/p>\n  \u003cdiv class=\"ly-error-actions\">\n    \u003c!-- Button（主要，size=\"sm\"）回首頁 -->\n    \u003c!-- Button（outline）返回上一頁 -->\n  \u003c/div>\n  \u003c!-- 系統錯誤才放：\u003cp class=\"ly-error-foot\">追蹤編號 \u003ccode>A7F3-21C9\u003c/code>・2026/12/09 14:32\u003c/p> -->\n\u003c/div>","responsive":["看錯誤頁本身的寬度（容器查詢），不看視窗：放在外框內容區、手機、縮圖都一致","寬度 440px 以下：按鈕撐滿、上下排，主要按鈕在上；主視覺縮成 240×110"],"states":["400 連結有誤：「這個連結無法開啟」；主要「回首頁」、次要「返回上一頁」","401 登入逾時：「登入已逾時」，整頁置中、放鎖頭圖示；主要「重新登入」，登入後回到原頁","403 沒有權限：「你沒有權限查看這個頁面」；主要「回首頁」、次要連結「聯絡管理員」","404 找不到頁面：「找不到這個頁面」；主要「回首頁」、次要「返回上一頁」（410 已移除也用這頁）","429 操作太頻繁：「操作太頻繁，請稍候」；主要「重試」，倒數結束才能按","500 系統錯誤：「系統發生錯誤」；主要「重新整理」、次要「回首頁」；顯示追蹤編號","502／504 伺服器沒回應：「伺服器暫時沒有回應」（408 逾時也用這頁，狀態碼顯示實際回傳值）；主要「重試」、次要「回首頁」；顯示追蹤編號","503 系統忙碌：「系統忙碌中」，非預定的流量過大；整頁置中；主要「重試」","503 維護中：「系統維護中」，寫預計恢復時間；不放按鈕，可放系統狀態頁連結；不顯示狀態碼","離線：「網路連線中斷」；主要「重試」；恢復連線自動重新載入；不顯示狀態碼","不支援的瀏覽器：「不支援這個瀏覽器」，列出支援的瀏覽器；主要「複製網址」，方便貼到其他瀏覽器；靜態 HTML"],"review":["瞇眼看：標題、主要按鈕依序最明顯，狀態碼只是陪襯","讀屏只念標題與說明，不念狀態碼","登入後打錯網址：導覽還在，可以直接點別頁","系統錯誤的追蹤編號可以選取複製","開發者工具看回應狀態碼與畫面一致","登入逾時：重新登入後回到原本的頁面","操作太頻繁：倒數時重試鈕停用，倒數結束才能按","不支援的瀏覽器：關掉 JavaScript 也看得到內容","主視覺：手機、平板、桌機的按鈕高度一致（32px），主視覺不擠壓標題","主視覺：開啟減少動態、停用 WebGL 時都看得到狀態碼或圖示"],"migrate":["只有狀態碼的頁面補上 h1 標題與說明","技術訊息（堆疊、例外名稱）拿掉，改成追蹤編號","多個主要按鈕改成一個主要＋一個次要","登入後的錯誤頁移進外框的內容區"]},"form-page":{"name":"form-page","title":"表單頁","use":"新增或修改一筆資料（例：新增案件）。欄位 6 個以下可改用表單彈窗，規則相同。","instead":[{"when":"主要是看資料、偶爾改一兩個欄位","use":"detail-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）：新增 XX／編輯 XX","required":true},{"name":"body","class":"ly-body","purpose":"欄位一欄為主；超過 8 個欄位分組，每組有標題；錯誤摘要放最上方","components":["form-field","combo","date-picker","radio-group","checkbox","upload","callout"],"required":true},{"name":"actions","class":"ly-actions","purpose":"送出（主要）＋取消，放在最後一個欄位之後；長表單固定在底部","components":["button"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）：新增 XX／編輯 XX","dont":"沒有標題","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕只有送出","dont":"儲存草稿、預覽也用主要按鈕","severity":"高","check":"auto"},{"id":"submit-at-end","do":"送出鈕在最後一個欄位之後","dont":"送出鈕在表單上方或中間","severity":"中","check":"auto"},{"id":"submit-not-disabled","do":"送出鈕保持可按，按下才驗證並指出要修的欄位；送出中才停用","dont":"欄位沒填完就停用送出鈕，使用者不知道差什麼","severity":"中","check":"auto"},{"id":"groups","do":"欄位超過 8 個時分組，每組有標題","dont":"十幾個欄位一路排下去","severity":"中","check":"auto"},{"id":"error-summary","do":"送出失敗時最上方列出錯誤摘要並移過去焦點，每項連到欄位；欄位旁也有錯誤","dont":"只在欄位旁顯示，長表單看不到上面的錯","severity":"高","check":"review"},{"id":"one-column","do":"一欄為主；兩欄只放成對的短欄位（開始／結束）","dont":"三欄以上的表單","severity":"中","check":"review"},{"id":"unsaved","do":"有修改時離開要確認","dont":"按到導覽就丟掉輸入","severity":"高","check":"review"},{"id":"keep-input","do":"送出失敗保留所有輸入，只標出要修的欄位","dont":"清空表單重來","severity":"高","check":"review"}],"skeleton":"\u003cform class=\"ly-page\" data-layout=\"form-page\">\n  \u003cheader class=\"ly-head\">\u003ch1>新增工單\u003c/h1>\u003c/header>\n  \u003cdiv class=\"ly-body\">\n    \u003cfieldset class=\"ly-panel\">\u003clegend>基本資料\u003c/legend>\u003c!-- FormField × N -->\u003c/fieldset>\n  \u003c/div>\n  \u003cfooter class=\"ly-actions\">\u003c!-- Button（次要）取消、Button（主要，size=\"sm\"，type=\"submit\"）建立 -->\u003c/footer>\n\u003c/form>","responsive":["768px 以下：全部一欄；送出列固定在底部"],"states":["送出中：送出鈕顯示載入、停用，避免重複送出","送出失敗：錯誤摘要＋欄位錯誤，保留輸入","成功：回詳情頁或清單，顯示 Toast"],"review":["瞇眼看：標題、各組標題、送出鈕依序最明顯","必填有標示；選填不用每個都標","故意送出空表單：錯誤摘要出現、焦點移過去、每項可點到欄位","改了欄位再按導覽：會問要不要離開"],"migrate":["欄位改成一欄，成對的短欄位才並排","超過 8 個欄位依主題分組，每組加標題","送出與取消移到最後一個欄位之後，送出是唯一的主要按鈕","拿掉「沒填完就停用送出」，改成按下才驗證並顯示錯誤摘要"]},"list-page":{"name":"list-page","title":"清單頁","use":"查找、篩選、批次處理同一類資料（例：案件清單、工單清單）。","instead":[{"when":"只看一筆的完整內容","use":"detail-page"},{"when":"看整體數字與趨勢","use":"dashboard"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）＋唯一的主要操作放右側（例：新增案件）","components":["button","menu"],"required":true},{"name":"filters","class":"ly-filters","purpose":"搜尋與篩選，放在它篩的表格上方；已套用的條件看得到、可清除","components":["tag-search","filter-chips","segmented","combo","period-picker"]},{"name":"body","class":"ly-body","purpose":"資料表（或列表項目）＋分頁；沒資料、篩選沒結果、載入中各有狀態","components":["data-table","list-item","pagination","empty-state","skeleton"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1），說明這是什麼清單","dont":"沒有標題，或好幾個 h1","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕一頁一個","dont":"標題列、表格上方都放主要按鈕；每列都用主要按鈕","severity":"高","check":"auto"},{"id":"primary-in-head","do":"主要按鈕放標題列右側，在表格之前","dont":"放在表格下方或頁尾","severity":"中","check":"auto"},{"id":"filters-above","do":"篩選放在表格上方","dont":"篩選在表格下方","severity":"高","check":"auto"},{"id":"empty-state","do":"沒資料、篩選沒結果都有說明與下一步（例：清除篩選、新增）","dont":"只剩空白表頭","severity":"中","check":"auto"},{"id":"table-or-list","do":"欄位多、要排序比對用表格；一列一則訊息（通知、公告）用列表項目","dont":"通知硬塞進表格欄位，或多欄資料擠成一列文字","severity":"中","check":"review"},{"id":"loading-height","do":"載入時用骨架屏保留表格高度","dont":"載入完內容把頁面往下推","severity":"中","check":"review"},{"id":"narrow-table","do":"窄螢幕表格橫向捲動，第一欄固定","dont":"整頁橫向捲動、欄位被擠到看不到","severity":"中","check":"review"},{"id":"long-text","do":"長名稱截斷時能看到全文（title 或點進詳情）","dont":"截斷後無處可看完整內容","severity":"中","check":"review"},{"id":"bulk-actions","do":"勾選後才出現批次操作，放表格上方","dont":"批次按鈕一直顯示但不能按","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"list-page\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>案件\u003c/h1>\n    \u003cdiv class=\"ly-tools\">\u003c!-- Button（主要，size=\"sm\"）：新增案件 -->\u003c/div>\n  \u003c/header>\n  \u003cdiv class=\"ly-filters\">\u003c!-- TagSearch、FilterChips -->\u003c/div>\n  \u003csection class=\"ly-body\">\n    \u003c!-- DataTable（一列一則訊息改用 \u003cul class=\"lst\"> + ListItem）＋ Pagination；沒資料用 EmptyState -->\n  \u003c/section>\n\u003c/div>","responsive":["768px 以下：篩選收成一個「篩選」按鈕＋抽屜；表格橫向捲動、第一欄固定"],"states":["載入：骨架屏保留表格高度","沒資料：EmptyState＋新增","篩選沒結果：說明＋清除篩選","錯誤：說明＋重試，保留篩選條件"],"review":["瞇眼看：標題、主要操作、表格依序最明顯","篩選和表格靠在一起，和標題列分開","用最長的名稱、0 筆、1,000 筆各看一次不跑版","Tab 順序：標題列 → 篩選 → 表格 → 分頁"],"migrate":["頁面標題與主要操作放最上方一列，其他按鈕改次要（outline）或收進操作選單","搜尋、篩選移到表格正上方，已套用的條件用 FilterChips 顯示","表格改用 DataTable，補上沒資料、篩選沒結果兩種空狀態","分頁放表格正下方"]},"shell":{"name":"shell","title":"外框","use":"所有頁面共用：左側導覽、頂部列、內容區。每頁只換內容區。","regions":[{"name":"nav","class":"ly-nav","purpose":"主要導覽，目前頁面要有選中狀態；項目超過 7 個要分組","components":["sidebar"],"required":true},{"name":"top","class":"ly-top","purpose":"全域功能，高 56px、捲動時固定。左（.ly-top-start）：窄螢幕選單鈕 → 麵包屑（.ly-crumb，最後一層是目前頁面）；右（.ly-top-end）：系統狀態（選填）→ 搜尋 → 通知 → 帳號（.ly-top-user：頭像＋名稱，點開選單有個人設定、登出）。不放頁面自己的操作","components":["button","tag-search","menu"]},{"name":"main","class":"ly-main","purpose":"內容區：放清單頁、詳情頁、表單頁、儀表板或錯誤頁；左右內距 --layout-gutter，內文最大寬度 --layout-max","required":true}],"rules":[{"id":"nav-current","do":"目前頁面在導覽有選中狀態（aria-current=\"page\"）","dont":"只靠網址或標題讓人猜在哪一頁","severity":"高","check":"review"},{"id":"page-actions-in-page","do":"頁面自己的操作放在內容區的標題列","dont":"放在全域頂部列","severity":"中","check":"review"},{"id":"top-icon-labels","do":"頂部列只有圖示的按鈕都有 aria-label；通知數字寫進 label（「通知 3 則」）","dont":"圖示按鈕沒有名稱，讀屏只念「按鈕」","severity":"高","check":"auto"},{"id":"crumb-current","do":"麵包屑最後一層是目前頁面（aria-current=\"page\"，不是連結），名稱和頁面標題一致","dont":"麵包屑和頁面標題寫不同名稱，或最後一層也能點","severity":"中","check":"review"},{"id":"top-account","do":"帳號放頂部列最右（.ly-top-user），登出放在它的選單裡；側欄底部不重複放","dont":"頂部列與側欄各放一個帳號，或登出藏在別頁","severity":"中","check":"review"},{"id":"skip-link","do":"頁面最前面有「跳到主要內容」連結，內容區用 \u003cmain>","dont":"鍵盤要先按過整個導覽才到內容","severity":"中","check":"review"}],"skeleton":"\u003cdiv class=\"ly-shell\">\n  \u003caside class=\"ly-nav\">\u003c!-- Sidebar -->\u003c/aside>\n  \u003cheader class=\"ly-top\">\n    \u003cdiv class=\"ly-top-start\">\n      \u003c!-- 768px 以下的選單鈕（ghost、icon=\"menu\"、aria-label=\"開啟選單\"） -->\n      \u003cnav class=\"ly-crumb\" aria-label=\"麵包屑\">\u003ca href=\"/cases\">案件管理\u003c/a>\u003cspan aria-hidden=\"true\">/\u003c/span>\u003cspan aria-current=\"page\">案件\u003c/span>\u003c/nav>\n    \u003c/div>\n    \u003cdiv class=\"ly-top-end\">\n      \u003c!-- 系統狀態（選填）→ TagSearch → 通知（ghost、icon=\"bell\"、class=\"ly-top-bell\"、data-count=\"3\"、aria-label=\"通知 3 則\"） -->\n      \u003cbutton class=\"ly-top-user\" aria-haspopup=\"menu\" aria-label=\"帳號：王小明\">\u003ci>王\u003c/i>\u003cspan>王小明\u003c/span>\u003c!-- 下拉箭頭 -->\u003c/button>\u003c!-- Menu：個人設定、登出 -->\n    \u003c/div>\n  \u003c/header>\n  \u003cmain class=\"ly-main\">\u003c!-- 頁面：\u003cdiv class=\"ly-page\" data-layout=\"…\"> -->\u003c/main>\n\u003c/div>","responsive":["1024px 以下：側欄收成圖示列；768px 以下：側欄改成抽屜，由頂部列的選單鈕開關；麵包屑只留目前頁面，帳號只留頭像；頂部列的系統狀態文字隱藏，只留燈號；搜尋框縮短"],"states":["載入：內容區骨架屏，外框不閃爍","沒有權限：內容區放錯誤頁（403），外框保留"],"review":["換頁時只有內容區變，外框不跳動","頂部列捲動時固定，高度不隨頁面改變","頂部列由左到右：選單鈕 → 麵包屑，狀態 → 搜尋 → 通知 → 帳號","讀屏逐一念出頂部列按鈕：選單、搜尋、通知幾則、帳號","鍵盤順序：跳到內容 → 導覽 → 頂部列 → 內容","目前頁面在導覽一眼看得出來"],"migrate":["導覽、頂部列、內容區拆成三塊，內容區包 \u003cmain class=\"ly-main\">","導覽改用 Sidebar，目前頁面加 aria-current","頁面自己的按鈕從頂部列移回各頁標題列","頂部列分成左右兩組（.ly-top-start／.ly-top-end），圖示按鈕補 aria-label","帳號從側欄底部移到頂部列右側（.ly-top-user），左側補麵包屑（.ly-crumb）"]}}</script>
 <script type="application/json" id="bk-data">[{"name":"stack","title":"堆疊","kind":"arrange","class":"ly-stack","use":"直向一個接一個排：區塊、欄位群、卡片內的段落。","instead":[{"when":"橫向並排","use":"row"},{"when":"多張等寬卡片","use":"grid"}],"params":[{"attr":"data-gap","values":["1","2","3","4","5","6","8"],"note":"間距級距，對應 --space-1…8（4、8、12、16、20、24、32px）","default":"--layout-gap（20px）"}],"rules":[{"id":"no-margin","do":"子項之間的距離交給 data-gap","dont":"在子項上寫 margin-top／margin-bottom 拉開距離","check":"review"},{"id":"gap-scale","do":"同一層用同一個 data-gap；越外層間距越大","dont":"每個子項各自調距離","check":"review"}],"html":"\u003cdiv class=\"ly-stack\" data-gap=\"3\">\n  \u003c!-- 子項：元件或其他積木 -->\n\u003c/div>"},{"name":"row","title":"橫排","kind":"arrange","class":"ly-row","use":"橫向並排、空間不夠自動換行：一組按鈕、標籤、徽章＋文字。","instead":[{"when":"直向排列","use":"stack"},{"when":"表單送出列","use":"form-actions"}],"params":[{"attr":"data-gap","values":["1","2","3","4","5","6","8"],"note":"間距級距，對應 --space-1…8（4、8、12、16、20、24、32px）","default":"--space-2（8px）"},{"attr":"data-align","values":["start","end","between"],"note":"預設垂直置中、靠左；end 靠右；between 兩端對齊；start 頂端對齊"}],"rules":[{"id":"push-right","do":"要推到右邊的一組包在 .ly-tools","dont":"用 margin-left: auto 或空白 div 推","check":"review"}],"html":"\u003cdiv class=\"ly-row\">\n  \u003c!-- 左側：StatusBadge、文字 -->\n  \u003cdiv class=\"ly-tools\">\u003c!-- 右側：Button -->\u003c/div>\n\u003c/div>"},{"name":"grid","title":"格線","kind":"arrange","class":"ly-grid","use":"多張等寬卡片或區塊：寬度不夠自動減少欄數，手機一欄。","instead":[{"when":"數字卡（KPI）","use":"stat-row"},{"when":"寬度不等的兩欄","use":"stack"}],"params":[{"attr":"data-cols","values":["2","3","4"],"note":"最多幾欄（預設 3）；每欄最窄 280／220／180px，不夠就換行"},{"attr":"data-gap","values":["1","2","3","4","5","6","8"],"note":"間距級距，對應 --space-1…8（4、8、12、16、20、24、32px）","default":"--layout-gap（20px）"}],"rules":[{"id":"no-template","do":"欄數用 data-cols","dont":"自己寫 grid-template-columns 或 @media 切欄數","check":"auto"}],"html":"\u003cdiv class=\"ly-grid\" data-cols=\"3\">\n  \u003csection class=\"ly-panel\">…\u003c/section>\n  \u003csection class=\"ly-panel\">…\u003c/section>\n  \u003csection class=\"ly-panel\">…\u003c/section>\n\u003c/div>"},{"name":"panel","title":"區塊卡片","kind":"arrange","class":"ly-panel","use":"一組相關內容：底色、圓角、陰影、內距都由元件庫決定。標題用 h2（或 .ly-panel-head）。","instead":[{"when":"表單裡的一組欄位","use":"\u003cfieldset class=\"ly-panel\"> ＋ \u003clegend>"}],"params":[],"rules":[{"id":"no-card-css","do":"卡片外觀只用 .ly-panel","dont":"自己寫 background、border-radius、box-shadow、padding 做卡片","check":"auto"},{"id":"has-title","do":"每張卡片有標題（h2）","dont":"沒有標題，只靠位置分辨","check":"review"}],"html":"\u003csection class=\"ly-panel\" aria-labelledby=\"p1-h\">\n  \u003ch2 id=\"p1-h\">即將到期\u003c/h2>\n  \u003c!-- 內容 -->\n\u003c/section>"},{"name":"panel-head","title":"區塊標題列","kind":"arrange","class":"ly-panel-head","use":"卡片最上方一列：標題（h2）、狀態、右側動作；下一行可放一句說明（p）。","instead":[{"when":"整頁標題","use":".ly-head（版型）"}],"params":[],"rules":[{"id":"one-h2","do":"標題用 h2（卡片在卡片裡用 h3）","dont":"用粗體 span 當標題","check":"review"}],"html":"\u003csection class=\"ly-panel\" aria-labelledby=\"p1-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"p1-h\">工單\u003c/h2>\n    \u003c!-- StatusBadge（選用） -->\n    \u003cdiv class=\"ly-tools\">\u003c!-- Button（outline、sm）或 Menu -->\u003c/div>\n    \u003cp>說明（選用）\u003c/p>\n  \u003c/header>\n  \u003c!-- 內容 -->\n\u003c/section>"},{"name":"filter-bar","title":"篩選列","kind":"combo","use":"清單上方的搜尋與篩選：一個搜尋框、幾個篩選、檢視切換，已套用的條件可清除。","where":["list-page .ly-filters"],"parts":[{"use":"tag-search","required":true,"note":"一個，放最前面；搜尋案號、名稱等文字。tags 放常用搜尋詞或分類（不放每筆資料的名稱），沒有就給空陣列"},{"use":"multi-select","note":"篩選條件（部門、負責人），0–3 個"},{"use":"filter-chips","note":"已套用的條件，可清除；接在篩選後面"},{"use":"segmented","note":"檢視或範圍切換，放在 .ly-tools 推到右側"}],"rules":[{"id":"one-search","do":"一個篩選列只放一個搜尋框","dont":"每個欄位各一個搜尋框","check":"auto"},{"id":"chips-show-applied","do":"已套用的條件用 FilterChips 顯示，可清除","dont":"條件藏在下拉選單裡看不到","check":"review"}],"html":"\u003cdiv class=\"ly-filters\">\n  \u003c!-- TagSearch -->\n  \u003c!-- MultiSelect × 0–3 -->\n  \u003c!-- FilterChips（選用） -->\n  \u003cdiv class=\"ly-tools\">\u003c!-- Segmented（選用） -->\u003c/div>\n\u003c/div>","examples":{"react":"import { FilterChips, MultiSelect, Segmented, TagSearch } from '@wucarson/amoebic-react';\n\u003cdiv className=\"ly-filters\">\n  \u003cTagSearch label=\"搜尋案件\" placeholder=\"搜尋案號、名稱\" tags={CASE_TAGS} value={q} onChange={setQ} />\n  \u003cMultiSelect noun=\"部門\" options={BLOCK.depts} value={depts} onChange={setDepts} />\n  \u003cFilterChips items={filters} onChange={setFilters} aria-label=\"已套用的篩選\" />\n  \u003cdiv className=\"ly-tools\">\u003cSegmented aria-label=\"檢視方式\" options={BLOCK.views} value={view} onChange={setView} size=\"sm\" />\u003c/div>\n\u003c/div>","vue":"import { FilterChips, MultiSelect, Segmented, TagSearch } from '@wucarson/amoebic-vue';\n\u003cdiv class=\"ly-filters\">\n  \u003cTagSearch v-model:value=\"q\" label=\"搜尋案件\" placeholder=\"搜尋案號、名稱\" :tags=\"CASE_TAGS\" />\n  \u003cMultiSelect v-model=\"depts\" noun=\"部門\" :options=\"BLOCK.depts\" />\n  \u003cFilterChips v-model:items=\"filters\" aria-label=\"已套用的篩選\" />\n  \u003cdiv class=\"ly-tools\">\u003cSegmented v-model=\"view\" aria-label=\"檢視方式\" :options=\"BLOCK.views\" size=\"sm\" />\u003c/div>\n\u003c/div>","angular":"// imports: [FilterChips, MultiSelect, Segmented, TagSearch]（@wucarson/amoebic-angular）\n\u003cdiv class=\"ly-filters\">\n  \u003cdiv ccTagSearch label=\"搜尋案件\" placeholder=\"搜尋案號、名稱\" [tags]=\"tags\" [(value)]=\"q\">\u003c/div>\n  \u003cdiv ccMultiSelect noun=\"部門\" [options]=\"b.depts\" [(value)]=\"depts\">\u003c/div>\n  \u003cdiv ccFilterChips [(items)]=\"filters\" aria-label=\"已套用的篩選\">\u003c/div>\n  \u003cdiv class=\"ly-tools\">\u003cdiv ccSegmented aria-label=\"檢視方式\" [options]=\"b.views\" [(value)]=\"view\" size=\"sm\">\u003c/div>\u003c/div>\n\u003c/div>"}},{"name":"bulk-bar","title":"表格批次列","kind":"combo","use":"勾選表格列之後才出現：已選幾筆＋批次動作，放在表格正上方。","where":["list-page .ly-body"],"parts":[{"use":"row","required":true},{"use":"button","required":true,"note":"outline；刪除類用 destructive"}],"rules":[{"id":"only-when-selected","do":"有勾選才顯示，寫出已選幾筆","dont":"批次按鈕一直顯示但不能按","check":"review"}],"html":"\u003cdiv class=\"ly-row\" role=\"region\" aria-label=\"批次操作\">\n  \u003cspan>已選 3 筆\u003c/span>\n  \u003cdiv class=\"ly-tools\">\u003c!-- Button（outline）× 1–3 -->\u003c/div>\n\u003c/div>","examples":{"react":"import { Button } from '@wucarson/amoebic-react';\n\u003cdiv className=\"ly-row\" role=\"region\" aria-label=\"批次操作\">\n  \u003cspan>已選 3 筆\u003c/span>\n  \u003cdiv className=\"ly-tools\">\u003cButton variant=\"outline\" size=\"sm\">指派\u003c/Button>\u003cButton variant=\"destructive\" size=\"sm\">刪除\u003c/Button>\u003c/div>\n\u003c/div>","vue":"import { Button } from '@wucarson/amoebic-vue';\n\u003cdiv class=\"ly-row\" role=\"region\" aria-label=\"批次操作\">\n  \u003cspan>已選 3 筆\u003c/span>\n  \u003cdiv class=\"ly-tools\">\u003cButton variant=\"outline\" size=\"sm\">指派\u003c/Button>\u003cButton variant=\"destructive\" size=\"sm\">刪除\u003c/Button>\u003c/div>\n\u003c/div>","angular":"// imports: [Button]（@wucarson/amoebic-angular）\n\u003cdiv class=\"ly-row\" role=\"region\" aria-label=\"批次操作\">\n  \u003cspan>已選 3 筆\u003c/span>\n  \u003cdiv class=\"ly-tools\">\u003cbutton ccButton variant=\"outline\" size=\"sm\">指派\u003c/button>\u003cbutton ccButton variant=\"destructive\" size=\"sm\">刪除\u003c/button>\u003c/div>\n\u003c/div>"}},{"name":"card-head","title":"卡片頁首","kind":"combo","use":"一筆資料的卡片：名稱、狀態、次要動作收進操作選單。","where":["dashboard .ly-body","detail-page .ly-body"],"parts":[{"use":"panel-head","required":true},{"use":"status-badge","note":"名稱後面"},{"use":"menu","note":"放 .ly-tools，次要動作 2 個以上時"}],"rules":[{"id":"menu-for-many","do":"次要動作 2 個以上收進操作選單","dont":"標題列擠一排小按鈕","check":"review"}],"html":"\u003csection class=\"ly-panel\" aria-labelledby=\"c1-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"c1-h\">C-2087 北區機房巡檢\u003c/h2>\n    \u003c!-- StatusBadge -->\n    \u003cdiv class=\"ly-tools\">\u003c!-- Menu -->\u003c/div>\n  \u003c/header>\n  \u003c!-- 內容 -->\n\u003c/section>","examples":{"react":"import { Menu, StatusBadge } from '@wucarson/amoebic-react';\n\u003csection className=\"ly-panel\" aria-labelledby=\"card-h\">\n  \u003cheader className=\"ly-panel-head\">\n    \u003ch2 id=\"card-h\">C-2087 北區機房巡檢\u003c/h2>\n    \u003cStatusBadge label=\"進行中\" tone=\"active\" />\n    \u003cdiv className=\"ly-tools\">\u003cMenu label=\"更多操作\" items={BLOCK.menu} />\u003c/div>\n  \u003c/header>\n  \u003cp>王小明・12-20 到期\u003c/p>\n\u003c/section>","vue":"import { Menu, StatusBadge } from '@wucarson/amoebic-vue';\n\u003csection class=\"ly-panel\" aria-labelledby=\"card-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"card-h\">C-2087 北區機房巡檢\u003c/h2>\n    \u003cStatusBadge label=\"進行中\" tone=\"active\" />\n    \u003cdiv class=\"ly-tools\">\u003cMenu label=\"更多操作\" :items=\"BLOCK.menu\" />\u003c/div>\n  \u003c/header>\n  \u003cp>王小明・12-20 到期\u003c/p>\n\u003c/section>","angular":"// imports: [Menu, StatusBadge]（@wucarson/amoebic-angular）\n\u003csection class=\"ly-panel\" aria-labelledby=\"card-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"card-h\">C-2087 北區機房巡檢\u003c/h2>\n    \u003cspan ccStatusBadge label=\"進行中\" tone=\"active\">\u003c/span>\n    \u003cdiv class=\"ly-tools\">\u003cdiv ccMenu label=\"更多操作\" [items]=\"b.menu\">\u003c/div>\u003c/div>\n  \u003c/header>\n  \u003cp>王小明・12-20 到期\u003c/p>\n\u003c/section>"}},{"name":"section-actions","title":"區塊標題＋動作","kind":"combo","use":"卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。","where":["dashboard .ly-body","detail-page .ly-body"],"parts":[{"use":"panel-head","required":true},{"use":"button","required":true,"note":"outline 或 ghost、size sm；不用主要按鈕"}],"rules":[{"id":"no-primary-in-panel","do":"區塊裡的動作用 outline／ghost","dont":"每塊都放主要按鈕，和頁面主要操作搶","check":"auto"}],"html":"\u003csection class=\"ly-panel\" aria-labelledby=\"s1-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"s1-h\">即將到期\u003c/h2>\n    \u003cdiv class=\"ly-tools\">\u003c!-- Button（outline、sm）：查看全部 -->\u003c/div>\n    \u003cp>7 天內到期的工單\u003c/p>\n  \u003c/header>\n  \u003c!-- 內容 -->\n\u003c/section>","examples":{"react":"import { Button, ListItem } from '@wucarson/amoebic-react';\n\u003csection className=\"ly-panel\" aria-labelledby=\"due-h\">\n  \u003cheader className=\"ly-panel-head\">\n    \u003ch2 id=\"due-h\">即將到期\u003c/h2>\n    \u003cdiv className=\"ly-tools\">\u003cButton variant=\"outline\" size=\"sm\">查看全部\u003c/Button>\u003c/div>\n    \u003cp>7 天內到期的工單\u003c/p>\n  \u003c/header>\n  \u003cul className=\"lst\">\n    {BLOCK.due.map((d) => \u003cListItem key={d.id} heading={d.heading} text={d.text} time={d.time} icon={d.icon} tone={d.tone} />)}\n  \u003c/ul>\n\u003c/section>","vue":"import { Button, ListItem } from '@wucarson/amoebic-vue';\n\u003csection class=\"ly-panel\" aria-labelledby=\"due-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"due-h\">即將到期\u003c/h2>\n    \u003cdiv class=\"ly-tools\">\u003cButton variant=\"outline\" size=\"sm\">查看全部\u003c/Button>\u003c/div>\n    \u003cp>7 天內到期的工單\u003c/p>\n  \u003c/header>\n  \u003cul class=\"lst\">\n    \u003cListItem v-for=\"d in BLOCK.due\" :key=\"d.id\" :heading=\"d.heading\" :text=\"d.text\" :time=\"d.time\" :icon=\"d.icon\" :tone=\"d.tone\" />\n  \u003c/ul>\n\u003c/section>","angular":"// imports: [Button, ListItem]（@wucarson/amoebic-angular）\n\u003csection class=\"ly-panel\" aria-labelledby=\"due-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"due-h\">即將到期\u003c/h2>\n    \u003cdiv class=\"ly-tools\">\u003cbutton ccButton variant=\"outline\" size=\"sm\">查看全部\u003c/button>\u003c/div>\n    \u003cp>7 天內到期的工單\u003c/p>\n  \u003c/header>\n  \u003cul class=\"lst\">\n    @for (d of b.due; track d.id) {\n      \u003cli ccListItem [heading]=\"d.heading\" [text]=\"d.text\" [time]=\"d.time\" [icon]=\"d.icon\" [tone]=\"d.tone\">\u003c/li>\n    }\n  \u003c/ul>\n\u003c/section>"}},{"name":"form-actions","title":"表單操作列","kind":"combo","use":"表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。","where":["form-page .ly-actions","dialog footer",".ly-panel 裡的小表單"],"parts":[{"use":"button","required":true,"note":"次要（outline、size lg）：取消"},{"use":"button","required":true,"note":"送出，放最後：整頁表單、對話框用主要（size lg）；頁面標題列已有主要按鈕時改 outline（和取消一樣大）"}],"rules":[{"id":"primary-last","do":"主要按鈕放最後（最右）","dont":"主要按鈕在取消前面","check":"auto"},{"id":"same-size","do":"兩個按鈕一樣大：都用 size=\"lg\"（48px）","dont":"主要 48、取消 32，一大一小","check":"auto"},{"id":"one-primary","do":"一頁只有一個主要按鈕：頁面標題列已有主要按鈕時，卡片裡的送出改 outline","dont":"標題列有「編輯」（主要），卡片裡的「儲存」也用主要","check":"auto"}],"html":"\u003cfooter class=\"ly-actions\">\n  \u003c!-- Button（outline、size lg）：取消 -->\n  \u003c!-- Button（主要、size lg、type=\"submit\"）：建立 -->\n\u003c/footer>","examples":{"react":"import { Button, TextField } from '@wucarson/amoebic-react';\n\u003cform className=\"ly-panel\" aria-labelledby=\"form-h\" noValidate onSubmit={(e) => e.preventDefault()}>\n  \u003ch2 id=\"form-h\">快速新增\u003c/h2>\n  \u003cdiv className=\"ly-stack\" data-gap=\"3\">\n    \u003cTextField label=\"工單名稱\" required placeholder=\"例如：機房巡檢\" />\n    \u003cTextField label=\"地點\" optional placeholder=\"例如：北區機房\" />\n  \u003c/div>\n  \u003cfooter className=\"ly-actions\">\n    \u003cButton variant=\"outline\" size=\"lg\">取消\u003c/Button>\n    \u003cButton type=\"submit\" size=\"lg\">建立\u003c/Button>\n  \u003c/footer>\n\u003c/form>","vue":"import { Button, TextField } from '@wucarson/amoebic-vue';\n\u003cform class=\"ly-panel\" aria-labelledby=\"form-h\" novalidate @submit.prevent>\n  \u003ch2 id=\"form-h\">快速新增\u003c/h2>\n  \u003cdiv class=\"ly-stack\" data-gap=\"3\">\n    \u003cTextField label=\"工單名稱\" required placeholder=\"例如：機房巡檢\" />\n    \u003cTextField label=\"地點\" optional placeholder=\"例如：北區機房\" />\n  \u003c/div>\n  \u003cfooter class=\"ly-actions\">\n    \u003cButton variant=\"outline\" size=\"lg\">取消\u003c/Button>\n    \u003cButton type=\"submit\" size=\"lg\">建立\u003c/Button>\n  \u003c/footer>\n\u003c/form>","angular":"// imports: [Button, FieldControl, FormField]（@wucarson/amoebic-angular）\n\u003cform class=\"ly-panel\" aria-labelledby=\"form-h\" novalidate>\n  \u003ch2 id=\"form-h\">快速新增\u003c/h2>\n  \u003cdiv class=\"ly-stack\" data-gap=\"3\">\n    \u003cdiv ccFormField label=\"工單名稱\" [required]=\"true\" htmlFor=\"bk-title\">\u003cinput ccFieldControl id=\"bk-title\" placeholder=\"例如：機房巡檢\">\u003c/div>\n    \u003cdiv ccFormField label=\"地點\" [optional]=\"true\" htmlFor=\"bk-place\">\u003cinput ccFieldControl id=\"bk-place\" placeholder=\"例如：北區機房\">\u003c/div>\n  \u003c/div>\n  \u003cfooter class=\"ly-actions\">\n    \u003cbutton ccButton variant=\"outline\" size=\"lg\" type=\"button\">取消\u003c/button>\n    \u003cbutton ccButton size=\"lg\" type=\"submit\">建立\u003c/button>\n  \u003c/footer>\n\u003c/form>"}}]</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -10959,22 +10960,153 @@ ${list.filter((b) => b.kind === 'combo').map((b) => `- ${b.title}（${b.name}）
       };
       // 主視覺：光點組字（同 packages/core/src/error-art.ts，改那邊後重新建置並貼回這裡）
       const mountErrorArt = (() => {
-        var ERROR_ART_ICONS = {
+        const ERROR_ART_ICONS = {
           "401": "M7 11h10a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3",
           maintenance: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 7.5V12l3 2",
-          offline: "M3.5 3.5l17 17M8.5 15.5a5 5 0 0 1 5.6-.9M5.2 12.1a9.6 9.6 0 0 1 3.2-2.1M12 19.5v.01M16.6 11a9.6 9.6 0 0 1 2.2 1.1M2 8.8a14.6 14.6 0 0 1 3.7-2.3M10.7 5.1A14.5 14.5 0 0 1 22 8.8",
+          offline: "M2 8.8a15 15 0 0 1 20 0M5.2 12.3a10 10 0 0 1 13.6 0M8.6 15.8a5 5 0 0 1 6.8 0M12 19.6v.01M3.5 3.5l17 17",
+          // 訊號斷線：完整的三道訊號弧＋圓點，斜線最後畫、壓在弧上
           browser: "M4.5 4.5h15A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5zM9 20h6M12 16.5V20"
         };
-        var errorArtTone = (code) => /^5\d\d$/.test(code) && code !== "503" ? "danger" : code === "429" || code === "503" ? "warn" : "";
-        var VS = `attribute vec2 p;attribute float m;attribute float a;attribute float s;uniform vec2 R;uniform float Z;varying float vm;varying float va;
-        void main(){vec2 q=p/R*2.-1.;gl_Position=vec4(q.x,-q.y,0.,1.);gl_PointSize=s*Z;vm=m;va=a;}`;
-        var FS = `precision mediump float;uniform vec3 C1;uniform vec3 C2;varying float vm;varying float va;
-        void main(){float d=length(gl_PointCoord-.5);float k=smoothstep(.5,.12,d)*va;gl_FragColor=vec4(mix(C1,C2,vm)*k,k);}`;
-        var parseColor = (s) => {
+        const errorArtTone = (code) => /^5\d\d$/.test(code) && code !== "503" ? "danger" : code === "429" || code === "503" ? "warn" : "";
+        const DIGITS = {
+          "0": "M11 28H10Q4 28 4 22V10Q4 4 10 4H14Q20 4 20 10V22Q20 28 14 28H13",
+          "1": "M7 9.8L9.8 7Q12.5 4.3 12.5 8.2V28",
+          "2": "M4.5 10C4.5 6.2 7.6 4 12 4C16.4 4 19.5 6.2 19.5 10C19.5 13.6 16.8 15.6 13.6 18L6.8 23.4Q4 25.6 4 26.6Q4 28 7.2 28H20",
+          "3": "M4.5 7.6C6 5.2 8.6 4 12 4C16.4 4 19.2 6.2 19.2 9.8C19.2 13.2 16.4 15.6 11 15.6C17 15.6 20 18.2 20 22C20 25.8 16.8 28 12 28C8.4 28 5.6 26.8 4 24.4",
+          "4": "M14.5 4L5.6 17.4Q3.2 21 7.4 21H20.5M16 11.5V28",
+          "5": "M19 4H9.6Q6.6 4 6.4 7L5.6 13.2Q7.8 11.6 11.6 11.6C16.6 11.6 20 14.4 20 19.6C20 24.8 16.6 28 11.8 28C8.4 28 5.6 26.8 4 24.6",
+          "6": "M18.4 6.4C16.8 4.8 14.6 4 12.2 4C7 4 4 8.4 4 16C4 24 7.2 28 12 28C16.8 28 20 24.8 20 20.2C20 15.6 16.8 12.6 12.2 12.6C8.4 12.6 5.4 14.6 4.4 17.6",
+          "7": "M4.5 4H16.6Q20.8 4 19 8L10 28",
+          "8": "M10.8 28C6.8 28 4 25.6 4 22C4 18.6 6.8 16.6 12 15.4C16.6 14.4 19 12.6 19 9.6C19 6.2 16 4 12 4C8 4 5 6.2 5 9.6C5 12.6 7.4 14.4 12 15.4C17.2 16.6 20 18.6 20 22C20 25.6 17.2 28 13.2 28",
+          "9": "M5.6 25.6C7.2 27.2 9.4 28 11.8 28C17 28 20 23.6 20 16C20 8 16.8 4 12 4C7.2 4 4 7.2 4 11.8C4 16.4 7.2 19.4 11.8 19.4C15.6 19.4 18.6 17.4 19.6 14.4"
+        };
+        const ADV = 23;
+        const PX = 28, PY = 44;
+        const VS = "attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}";
+        const FS_FIELD = `precision mediump float;
+        uniform sampler2D D;uniform vec2 P;uniform float K,AS,IN,R2;varying vec2 v;
+        void main(){float e=texture2D(D,v).r;vec2 q=(v-P)*vec2(AS,1.);e=max(e*K-.004,0.)+IN*exp(-dot(q,q)/R2)*(1.-e);gl_FragColor=vec4(e,0.,0.,1.);}`;
+        const FS_NEON = `precision mediump float;
+        uniform sampler2D T1,T2,T3,S,E;uniform vec3 cP,cLo,cHi;uniform vec2 PF;uniform float DK,GL,BR;varying vec2 v;
+        vec4 ov(vec4 o,vec3 c,float a){return vec4(c*a,a)+o*(1.-a);}
+        void main(){
+          vec2 u=vec2(v.x,1.-v.y);
+          vec4 a=texture2D(T1,u),b=texture2D(T2,u),c=texture2D(T3,u);
+          float e=texture2D(E,v).r,id=floor(a.b*255./16.+.5);
+          vec4 st=texture2D(S,vec2((id-.5)/16.,.5));
+          float head=st.r*1.1-.05,pg=a.g-st.b;
+          if(pg<0.)pg+=1.;
+          float lit=(1.-smoothstep(head-.012,head+.012,pg))*(st.a<.99?.72+.28*pow(pg,3.):1.);
+          float on=id>.5?lit*st.g:GL,boost=1.+e*1.1;
+          float em=a.r*on*BR*boost;
+          vec3 hot=mix(cP,vec3(1.),clamp(smoothstep(.5,1.,a.r)*mix(.3,.75,DK)*(.7+.3*boost),0.,1.));
+          float gA=(c.r*.62+c.g*.45*(1.+e*.9))*on*BR*boost*(1.+e*.8)*mix(.4,1.,DK);
+          vec4 o=vec4(0.);
+          o=ov(o,cP*(1.-DK)*.4,c.b*mix(.2,.42,DK)*(1.-b.r));
+          o=ov(o,cP,e*smoothstep(0.,.3,c.g)*mix(.22,.34,DK));
+          o=ov(o,cP,clamp(gA,0.,.88));
+          o=ov(o,mix(mix(cLo,cHi,.55),cP,.18+.3*on),b.r*mix(.26,.2,DK));
+          o=ov(o,cP*mix(.82,1.,DK),c.a*mix(.4,.3,DK)*(.45+.55*on));
+          o=ov(o,hot,clamp(em*1.2,0.,1.));
+          o=ov(o,vec3(1.),b.g*b.r*mix(.5,.42,DK));
+          vec3 mc=mix(cLo,cHi,b.b)+cP*(c.r*on*.45+c.g*on*.15);
+          o=ov(o,mc,b.a);
+          vec2 ed=min(v,1.-v)/PF;
+          gl_FragColor=o*smoothstep(0.,1.,min(ed.x,ed.y));   // \u591A\u7559\u7684\u908A\u4E0A\u6162\u6162\u6DE1\u51FA\uFF0C\u770B\u4E0D\u5230\u756B\u5E03\u7684\u908A
+        }`;
+        const LX = -0.45, LY = -0.89;
+        const norm = (x, y) => {
+          const l = Math.hypot(x, y) || 1;
+          return [x / l, y / l];
+        };
+        const parseColor = (s) => {
           const n = (s.match(/[\d.]+/g) || []).map(Number);
           if (n.length < 3 || n.slice(0, 3).some(isNaN)) return null;
           return s.startsWith("color(") ? [n[0], n[1], n[2]] : [n[0] / 255, n[1] / 255, n[2] / 255];
         };
+        const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+        const mix3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+        const gray = (l, a = 1) => {
+          const v = Math.round(Math.max(0, Math.min(1, l)) * 255);
+          return `rgba(${v},${v},${v},${a})`;
+        };
+        const ease = (k) => k * k * (3 - 2 * k);
+        const clamp01 = (k) => Math.max(0, Math.min(1, k));
+        function geometry(code, W, H) {
+          const NS = "http://www.w3.org/2000/svg", icon = ERROR_ART_ICONS[code];
+          const parts = icon ? icon.split(/(?=M)/).map((d) => ({ d, dx: 0 })) : [...code].flatMap((ch, i) => DIGITS[ch] ? DIGITS[ch].split(/(?=M)/).map((d) => ({ d, dx: i * ADV })) : []);
+          const svg = document.createElementNS(NS, "svg");
+          svg.setAttribute("aria-hidden", "true");
+          svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none";
+          document.body.append(svg);
+          const raw = parts.map(({ d, dx }) => {
+            const p = document.createElementNS(NS, "path");
+            p.setAttribute("d", d);
+            svg.append(p);
+            const L = p.getTotalLength(), n = Math.max(1, Math.ceil(L / 0.12)), out = [];
+            for (let i = 0; i <= n; i++) {
+              const q = p.getPointAtLength(L * i / n);
+              out.push([q.x + dx, q.y]);
+            }
+            return out;
+          });
+          svg.remove();
+          let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+          for (const s of raw) for (const [x, y] of s) {
+            x0 = Math.min(x0, x);
+            y0 = Math.min(y0, y);
+            x1 = Math.max(x1, x);
+            y1 = Math.max(y1, y);
+          }
+          const iw = W - PX * 2, ih = H - PY * 2;
+          const k = Math.min(iw * 0.76 / Math.max(1, x1 - x0), ih * 0.55 / Math.max(1, y1 - y0));
+          const tw = Math.max(3, Math.min(11, k * (icon ? 1.9 : 2.3)));
+          const ox = W / 2 - (x0 + x1) / 2 * k, oy = PY + ih * 0.43 - (y0 + y1) / 2 * k;
+          const strokes = raw.map((r) => {
+            const pts = r.map(([x, y]) => [x * k + ox, y * k + oy]);
+            let len = 0;
+            for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+            const a = pts[0], b = pts[pts.length - 1];
+            return { pts, len, closed: len > tw * 3 && Math.hypot(a[0] - b[0], a[1] - b[1]) < tw * 0.4, dot: len < tw * 0.6 };
+          });
+          return { strokes, tw };
+        }
+        const endsOf = (s) => {
+          const p = s.pts, n = p.length - 1, m = Math.min(4, n);
+          return [[p[0], norm(p[0][0] - p[m][0], p[0][1] - p[m][1])], [p[n], norm(p[n][0] - p[n - m][0], p[n][1] - p[n - m][1])]];
+        };
+        function crossings(strokes, tw) {
+          const out = [], hits = [];
+          strokes.forEach((sb, b) => {
+            if (sb.dot) return;
+            const pb = sb.pts, step = sb.len / Math.max(1, pb.length - 1), m = Math.max(2, Math.round(tw * 1.6 / step));
+            for (let j = 0; j < pb.length; j += 3) {
+              if (!sb.closed && Math.min(j, pb.length - 1 - j) * step < tw * 1.2) continue;
+              let hit = false;
+              for (let a = 0; a <= b && !hit; a++) {
+                const sa = strokes[a];
+                if (sa.dot) continue;
+                const pa = sa.pts, lim = a === b ? j : pa.length;
+                for (let i = 0; i < lim; i += 3) {
+                  if (a === b) {
+                    const gap = (j - i) * step;
+                    if (gap < tw * 3) continue;
+                    if (sa.closed && (pa.length - 1 - j + i) * step < tw * 3) continue;
+                  }
+                  if (Math.hypot(pa[i][0] - pb[j][0], pa[i][1] - pb[j][1]) < tw * 0.75) {
+                    hit = true;
+                    break;
+                  }
+                }
+              }
+              if (!hit || hits.some((h) => h.s === b && Math.abs(h.i - j) * step < tw * 2.5)) continue;
+              hits.push({ s: b, i: j });
+              const pts = pb.slice(Math.max(0, j - m), Math.min(pb.length, j + m + 1));
+              out.push({ pts, len: (pts.length - 1) * step, closed: false, dot: false });
+            }
+          });
+          return out;
+        }
         function mountErrorArt(host, opts) {
           const cv = document.createElement("canvas");
           const ctx = cv.getContext("webgl", { premultipliedAlpha: true, antialias: false, alpha: true });
@@ -10986,217 +11118,493 @@ ${list.filter((b) => b.kind === 'combo').map((b) => `- ${b.title}（${b.name}）
             gl.compileShader(o);
             return o;
           };
-          const prog = gl.createProgram();
-          gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
-          gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
-          gl.linkProgram(prog);
-          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-          gl.useProgram(prog);
-          const buf = gl.createBuffer();
-          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-          ["p", "m", "a", "s"].forEach((name, i) => {
-            const loc = gl.getAttribLocation(prog, name);
-            gl.enableVertexAttribArray(loc);
-            gl.vertexAttribPointer(loc, i ? 1 : 2, gl.FLOAT, false, 20, [0, 8, 12, 16][i]);
-          });
-          const U = (n) => gl.getUniformLocation(prog, n);
-          const uR = U("R"), uZ = U("Z"), uC1 = U("C1"), uC2 = U("C2");
-          gl.enable(gl.BLEND);
-          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+          const program = (fs) => {
+            const p = gl.createProgram();
+            gl.attachShader(p, sh(gl.VERTEX_SHADER, VS));
+            gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+            gl.bindAttribLocation(p, 0, "a");
+            gl.linkProgram(p);
+            return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
+          };
+          const pf = program(FS_FIELD), pr = program(FS_NEON);
+          if (!pf || !pr) return null;
+          gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+          gl.enableVertexAttribArray(0);
+          gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+          gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+          gl.disable(gl.BLEND);
+          const uni = (p, names) => Object.fromEntries(names.split(" ").map((n2) => [n2, gl.getUniformLocation(p, n2)]));
+          const UF = uni(pf, "D P K AS IN R2"), UR = uni(pr, "T1 T2 T3 S E cP cLo cHi PF DK GL BR");
+          const texture = (f) => {
+            const t = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, t);
+            for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, f], [gl.TEXTURE_MAG_FILTER, f], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+            return t;
+          };
+          const FW = 48;
+          let FH = 20, cur = 0;
+          const field = [0, 1].map(() => ({ t: texture(gl.LINEAR), fb: gl.createFramebuffer() }));
+          const clearField = () => {
+            const z = new Uint8Array(FW * FH * 4);
+            for (const f of field) {
+              gl.bindTexture(gl.TEXTURE_2D, f.t);
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, FW, FH, 0, gl.RGBA, gl.UNSIGNED_BYTE, z);
+              gl.bindFramebuffer(gl.FRAMEBUFFER, f.fb);
+              gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, f.t, 0);
+            }
+            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          };
+          const sets = [0, 1].map(() => [texture(gl.NEAREST), texture(gl.NEAREST), texture(gl.NEAREST)]);
+          let set = 0;
+          const stTex = texture(gl.NEAREST), stData = new Uint8Array(64);
           cv.setAttribute("aria-hidden", "true");
+          Object.assign(cv.style, { inset: `-${PY}px -${PX}px`, width: `calc(100% + ${PX * 2}px)`, height: `calc(100% + ${PY * 2}px)`, pointerEvents: "none" });
           host.append(cv);
           host.classList.add("is-on");
           const motion = () => {
             const m = typeof opts.motion === "function" ? opts.motion() : opts.motion;
             return m ?? (matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1);
           };
-          let code = opts.code, W = 0, H = 0, N = 0, step = 3, raf = 0, seen = true, last = 0, time = 0, tint = 0;
-          let px, py, vx, vy, tx, ty, wait, al, sz, mx, seed;
-          let data = new Float32Array(0);
-          const ptr = { x: 0, y: 0, on: false };
-          function sample(c) {
-            const o = document.createElement("canvas");
-            o.width = W;
-            o.height = H;
-            const g = o.getContext("2d", { willReadFrequently: true });
-            g.fillStyle = g.strokeStyle = "#000";
-            const icon = ERROR_ART_ICONS[c];
-            if (icon) {
-              const k = H * 0.86 / 24;
-              g.translate(W / 2 - 12 * k, H / 2 - 12 * k);
-              g.scale(k, k);
-              g.lineWidth = 3.2;
-              g.lineCap = g.lineJoin = "round";
-              g.stroke(new Path2D(icon));
-            } else {
-              const fam = getComputedStyle(host).fontFamily || "sans-serif";
-              let fs = H * 0.98;
-              g.font = `800 ${fs}px ${fam}`;
-              const w = g.measureText(c).width;
-              if (w > W * 0.94) {
-                fs *= W * 0.94 / w;
-                g.font = `800 ${fs}px ${fam}`;
-              }
-              g.textAlign = "center";
-              g.textBaseline = "middle";
-              g.fillText(c, W / 2, H / 2 + fs * 0.04);
+          let code = opts.code, pending = null, W = 0, H = 0, raf = 0, seen = true, last = 0, time = 0, tint = 0;
+          let phase = "on", pt = 0, n = 0, tw = 6, next = null;
+          const head = new Float32Array(16).fill(-0.05), head0 = new Float32Array(16), bri = new Float32Array(16).fill(1);
+          const flick = { j: -1, t: 0, next: 1.2 };
+          const ptr = { x: -1e4, y: -1e4, on: false, pulse: 0 };
+          const cache = /* @__PURE__ */ new Map();
+          function build(c) {
+            const key = `${c}|${cv.width}x${cv.height}`, hit = cache.get(key);
+            if (hit) {
+              cache.delete(key);
+              cache.set(key, hit);
+              return hit;
             }
-            const img = g.getImageData(0, 0, W, H).data, out = [];
-            for (let y = step / 2; y < H; y += step) for (let x = step / 2; x < W; x += step) {
-              if (img[((y | 0) * W + (x | 0)) * 4 + 3] > 120) out.push([x + (Math.random() - 0.5) * step * 0.5, y + (Math.random() - 0.5) * step * 0.5]);
-            }
-            for (let i = out.length - 1; i > 0; i--) {
-              const j = Math.random() * (i + 1) | 0;
-              [out[i], out[j]] = [out[j], out[i]];
-            }
+            const out = paint(c);
+            cache.set(key, out);
+            if (cache.size > 6) cache.delete(cache.keys().next().value);
             return out;
           }
-          function target(c) {
-            const pts = sample(c), C = pts.length || 1, tone = errorArtTone(c);
-            for (let i = 0; i < N; i++) {
-              const [x, y] = pts[i % C] || [W / 2, H / 2], dust = i >= C;
-              const r = dust ? step * (0.8 + Math.random() * 2.2) : 0, ang = Math.random() * Math.PI * 2;
-              tx[i] = x + Math.cos(ang) * r;
-              ty[i] = y + Math.sin(ang) * r;
-              al[i] = dust ? 0.1 + Math.random() * 0.14 : 0.75 + Math.random() * 0.25;
-              mx[i] = seed[i] < (tone ? 0.32 : 0.22) ? 1 : 0;
+          const upload = (b, into) => b.imgs.forEach((img, k) => {
+            gl.bindTexture(gl.TEXTURE_2D, into[k]);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          });
+          function paint(c) {
+            const { strokes, tw: tw2 } = geometry(c, W, H), cw = cv.width, ch = cv.height, s = cw / W;
+            const layer = () => {
+              const el = document.createElement("canvas");
+              el.width = cw;
+              el.height = ch;
+              const x = el.getContext("2d", { willReadFrequently: true });
+              x.setTransform(s, 0, 0, s, 0, 0);
+              x.lineCap = x.lineJoin = "round";
+              x.fillStyle = x.strokeStyle = "#fff";
+              return x;
+            };
+            const line = (x, pts) => {
+              x.beginPath();
+              x.moveTo(pts[0][0], pts[0][1]);
+              for (let i = 1; i < pts.length; i++) x.lineTo(pts[i][0], pts[i][1]);
+            };
+            const tube = (x, st, w) => {
+              if (st.dot) {
+                x.beginPath();
+                x.arc(st.pts[0][0], st.pts[0][1], w / 2, 0, 7);
+                x.fill();
+                return;
+              }
+              line(x, st.pts);
+              if (st.closed) x.closePath();
+              x.lineWidth = w;
+              x.stroke();
+            };
+            const touches = (p, self) => strokes.some((o) => o !== self && o.pts.some((q, i) => i % 3 === 0 && Math.hypot(q[0] - p[0], q[1] - p[1]) < tw2 * 0.7));
+            const ends = strokes.filter((st) => !st.dot && !st.closed && st.len > tw2 * 4).flatMap((st) => endsOf(st).filter(([p]) => !touches(p, st)).map(([p, d2]) => [p, d2, st.len]));
+            const coreOf = (st) => {
+              for (const [w, a] of [[0.96, 0.3], [0.74, 0.45], [0.5, 0.7], [0.24, 1]]) {
+                C.globalAlpha = a;
+                tube(C, st, tw2 * w);
+              }
+              C.globalAlpha = 1;
+            };
+            const C = layer();
+            for (const st of strokes) coreOf(st);
+            const cross = crossings(strokes, tw2);
+            const front = (x, piece, w, a, redraw) => {
+              x.save();
+              x.lineCap = "butt";
+              x.globalCompositeOperation = "destination-out";
+              x.globalAlpha = a;
+              x.strokeStyle = "#000";
+              tube(x, piece, w);
+              x.restore();
+              x.lineCap = "butt";
+              redraw();
+              x.lineCap = "round";
+            };
+            for (const pc of cross) front(C, pc, tw2 * 1.75, 0.8, () => coreOf(pc));
+            C.globalCompositeOperation = "destination-out";
+            for (const [p, t, len] of ends) {
+              const cx = p[0] - t[0] * tw2 * 0.2, cy = p[1] - t[1] * tw2 * 0.2, g = C.createRadialGradient(cx, cy, 0, cx, cy, Math.min(tw2 * 1.9, len * 0.16));
+              g.addColorStop(0, "rgba(0,0,0,.6)");
+              g.addColorStop(1, "rgba(0,0,0,0)");
+              C.fillStyle = g;
+              C.fillRect(cx - tw2 * 2, cy - tw2 * 2, tw2 * 4, tw2 * 4);
             }
+            const prog = new Uint8Array(cw * ch), sid = new Uint8Array(cw * ch);
+            {
+              const band2 = tw2 * 1.7, body = tw2 * 0.55, grid = /* @__PURE__ */ new Map(), sx = [], sy = [], sp = [], si = [];
+              strokes.forEach((st, j) => {
+                const p = st.pts, m = p.length - 1;
+                for (let i = 0; i <= m; i += st.dot ? m + 1 : 2) {
+                  const k = sx.length;
+                  sx.push(p[i][0]);
+                  sy.push(p[i][1]);
+                  sp.push(m ? i / m : 0);
+                  si.push(Math.min(15, j + 1));
+                  const key = `${Math.floor(p[i][0] / band2)},${Math.floor(p[i][1] / band2)}`;
+                  (grid.get(key) ?? grid.set(key, []).get(key)).push(k);
+                }
+              });
+              for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+                const px = (x + 0.5) / s, py = (y + 0.5) / s, gx = Math.floor(px / band2), gy = Math.floor(py / band2);
+                let near2 = -1, nd = band2 * band2, top = -1;
+                for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) for (const k2 of grid.get(`${gx + dx},${gy + dy}`) ?? []) {
+                  const d2 = (sx[k2] - px) ** 2 + (sy[k2] - py) ** 2;
+                  if (d2 < nd) {
+                    nd = d2;
+                    near2 = k2;
+                  }
+                  if (d2 < body * body && k2 > top) top = k2;
+                }
+                const k = top >= 0 ? top : near2;
+                if (k >= 0) {
+                  prog[y * cw + x] = Math.round(sp[k] * 255);
+                  sid[y * cw + x] = si[k] * 16;
+                }
+              }
+            }
+            const G = layer();
+            for (const st of strokes) tube(G, st, tw2);
+            for (const pc of cross) front(G, pc, tw2 * 1.6, 0.55, () => tube(G, pc, tw2));
+            const ring = (st) => {
+              R.globalCompositeOperation = "source-over";
+              tube(R, st, tw2 + 1.8);
+              R.globalCompositeOperation = "destination-out";
+              tube(R, st, tw2 - 0.4);
+            };
+            const R = layer();
+            for (const st of strokes) tube(R, st, tw2 + 1.8);
+            R.globalCompositeOperation = "destination-out";
+            for (const st of strokes) tube(R, st, tw2 - 0.4);
+            R.lineCap = "butt";
+            for (const pc of cross) ring(pc);
+            R.lineCap = "round";
+            const Hl = layer();
+            const shine = (st) => {
+              const p = st.pts;
+              if (st.dot) {
+                Hl.beginPath();
+                Hl.arc(p[0][0] + LX * tw2 * 0.18, p[0][1] + LY * tw2 * 0.18, tw2 * 0.1, 0, 7);
+                Hl.fill();
+                return;
+              }
+              for (const [off, w, a] of [[0.25, 0.15, 1], [-0.3, 0.08, 0.32]]) {
+                Hl.globalAlpha = a;
+                Hl.lineWidth = Math.max(0.6, tw2 * w);
+                for (let i = 0; i < p.length - 1; i += 2) {
+                  const e = Math.min(p.length - 1, i + 2), d2 = norm(p[e][0] - p[i][0], p[e][1] - p[i][1]), nx = -d2[1], ny = d2[0];
+                  const f = Math.max(-1, Math.min(1, (nx * LX + ny * LY) * 2.5)) * tw2 * off;
+                  Hl.beginPath();
+                  Hl.moveTo(p[i][0] + nx * f, p[i][1] + ny * f);
+                  Hl.lineTo(p[e][0] + nx * f, p[e][1] + ny * f);
+                  Hl.stroke();
+                }
+              }
+              Hl.globalAlpha = 1;
+            };
+            for (const st of strokes) shine(st);
+            for (const pc of cross) front(Hl, pc, tw2 * 1.6, 1, () => shine(pc));
+            const M = layer();
+            const band = (c0, t, len, wid, rad, lo, hi, extra) => {
+              M.save();
+              M.translate(c0[0], c0[1]);
+              M.rotate(Math.atan2(t[1], t[0]));
+              const side = -t[1] * LX + t[0] * LY >= 0 ? 1 : -1, g = M.createLinearGradient(0, side * wid / 2, 0, -side * wid / 2);
+              g.addColorStop(0, gray(hi));
+              g.addColorStop(0.3, gray(hi * 0.9));
+              g.addColorStop(0.62, gray((hi + lo) / 2));
+              g.addColorStop(1, gray(lo));
+              M.fillStyle = g;
+              M.beginPath();
+              M.roundRect(-len / 2, -wid / 2, len, wid, rad);
+              M.fill();
+              M.strokeStyle = gray(1, 0.75);
+              M.lineWidth = tw2 * 0.07;
+              M.beginPath();
+              M.moveTo(-len / 2 + rad, side * wid * 0.3);
+              M.lineTo(len / 2 - rad, side * wid * 0.3);
+              M.stroke();
+              extra?.(side);
+              M.restore();
+            };
+            for (const [p, t] of ends) band([p[0] + t[0] * tw2 * 0.1, p[1] + t[1] * tw2 * 0.1], t, tw2 * 0.8, tw2 * 1.06, tw2 * 0.3, 0.2, 0.8, () => {
+              M.fillStyle = gray(0.9);
+              M.beginPath();
+              M.roundRect(-tw2 * 0.4, -tw2 * 0.55, tw2 * 0.12, tw2 * 1.1, tw2 * 0.05);
+              M.fill();
+            });
+            const blur = (src, r, dx = 0, dy = 0) => {
+              const el = document.createElement("canvas");
+              el.width = cw;
+              el.height = ch;
+              const x = el.getContext("2d", { willReadFrequently: true });
+              if (typeof x.filter === "string") {
+                x.filter = `blur(${r * s}px)`;
+                x.drawImage(src, dx * s, dy * s);
+              } else {
+                const k = Math.max(1, r * s * 0.7), sm = document.createElement("canvas");
+                sm.width = Math.max(1, Math.round(cw / k));
+                sm.height = Math.max(1, Math.round(ch / k));
+                const y = sm.getContext("2d");
+                y.imageSmoothingQuality = "high";
+                y.drawImage(src, dx * s / k, dy * s / k, sm.width, sm.height);
+                x.imageSmoothingQuality = "high";
+                x.drawImage(sm, 0, 0, cw, ch);
+              }
+              return x.getImageData(0, 0, cw, ch).data;
+            };
+            const SH = layer();
+            SH.setTransform(1, 0, 0, 1, 0, 0);
+            SH.drawImage(G.canvas, 0, 0);
+            SH.drawImage(M.canvas, 0, 0);
+            const near = blur(C.canvas, tw2 * 0.55), far = blur(C.canvas, tw2 * 2.6), shadow = blur(SH.canvas, tw2 * 0.35, tw2 * 0.12, tw2 * 0.42);
+            const d = (x) => x.getImageData(0, 0, cw, ch).data;
+            const dc = d(C), dg = d(G), dr = d(R), dh = d(Hl), dm = d(M);
+            const t1 = new ImageData(cw, ch), t2 = new ImageData(cw, ch), t3 = new ImageData(cw, ch);
+            for (let i = 0; i < t1.data.length; i += 4) {
+              t1.data[i] = dc[i + 3];
+              t1.data[i + 1] = prog[i >> 2];
+              t1.data[i + 2] = sid[i >> 2];
+              t1.data[i + 3] = 255;
+              t2.data[i] = dg[i + 3];
+              t2.data[i + 1] = dh[i + 3];
+              t2.data[i + 2] = dm[i];
+              t2.data[i + 3] = dm[i + 3];
+              t3.data[i] = near[i + 3];
+              t3.data[i + 1] = far[i + 3];
+              t3.data[i + 2] = shadow[i + 3];
+              t3.data[i + 3] = dr[i + 3];
+            }
+            return { imgs: [t1, t2, t3], n: Math.min(15, strokes.length), tw: tw2 };
           }
-          let c1 = [0.1, 0.4, 0.94], c2 = [0.6, 0.75, 1];
-          let needColor = true;
+          let cP = [0.1, 0.4, 0.94], cLo = [0.2, 0.22, 0.26], cHi = [0.85, 0.87, 0.9], dark = 0, needColor = true;
           function colors() {
             const read = (v) => {
               cv.style.color = v;
               return parseColor(getComputedStyle(cv).color);
             };
+            const p = read("var(--primary, #1a66f0)");
+            const ink = read("var(--ink, #0f172a)"), sf = read("var(--surface, #fff)");
+            needColor = !p || !ink || !sf;
+            if (p) cP = p;
+            if (ink && sf) {
+              dark = lum(sf) < 0.4 ? 1 : 0;
+              const [lo, hi] = lum(ink) < lum(sf) ? [ink, sf] : [sf, ink];
+              cLo = mix3(lo, [0.3, 0.33, 0.38], 0.4);
+              cHi = mix3(hi, [0.86, 0.88, 0.92], 0.3);
+            }
+          }
+          function states(dt) {
+            pt += dt;
+            bri.fill(1);
+            if (phase === "off") {
+              const k = Math.min(1, pt / 0.4);
+              for (let j = 0; j < 16; j++) head[j] = Math.min(head0[j], (1 - ease(k)) * 1.1 - 0.05);
+              if (k >= 1 && pending !== null && next) swap();
+            } else if (phase === "on") {
+              let done = true;
+              for (let j = 0; j < n; j++) {
+                const t = pt - j * 0.16;
+                head[j] = t < 0 ? -0.05 : 1.05;
+                bri[j] = t < 0.05 ? 0.85 : t < 0.1 ? 0.05 : t < 0.16 ? 0.6 : t < 0.22 ? 0.1 : t < 0.5 ? 0.55 + 0.45 * ease((t - 0.22) / 0.28) : 1;
+                if (t < 0.5) done = false;
+              }
+              if (done) {
+                phase = "idle";
+                flick.j = -1;
+                flick.next = 1.6 + Math.random();
+              }
+            }
+            if (phase === "idle" && n) {
+              const hard = errorArtTone(code) === "danger";
+              if (flick.j < 0 && (flick.next -= dt) <= 0) {
+                flick.j = Math.floor(Math.random() * n);
+                flick.t = 0;
+              }
+              if (flick.j >= 0) {
+                const t = flick.t += dt;
+                bri[flick.j] = hard ? t < 0.07 ? 0.22 : t < 0.13 ? 1 : t < 0.2 ? 0.3 : t < 0.42 ? 0.65 + 0.35 * (t - 0.2) / 0.22 : 1 : t < 0.06 ? 0.4 : t < 0.3 ? 0.72 + 0.28 * (t - 0.06) / 0.24 : 1;
+                if (t > 0.45) {
+                  flick.j = -1;
+                  flick.next = hard ? 1.4 + Math.random() * 1.6 : 3 + Math.random() * 3;
+                }
+              }
+            }
+          }
+          const brightness = () => {
             const tone = errorArtTone(code);
-            const a = read("var(--primary, #1a66f0)"), b = tone ? read(`var(--${tone}, ${tone === "danger" ? "#ef3340" : "#f59e0b"})`) : read("color-mix(in srgb, var(--primary, #1a66f0) 45%, #fff)");
-            needColor = !a || !b;
-            if (a) c1 = a;
-            if (b) c2 = b;
+            if (!motion()) return 1;
+            if (tone === "warn") return 0.8 + 0.2 * Math.cos(time * Math.PI * 2 / 4);
+            if (code === "maintenance") return 1;
+            return 1 + 0.02 * Math.sin(time * 6.1) * Math.sin(time * 2.3);
+          };
+          function step(dt) {
+            const src = field[cur], dst = field[1 - cur];
+            gl.useProgram(pf);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fb);
+            gl.viewport(0, 0, FW, FH);
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, src.t);
+            gl.uniform1i(UF.D, 0);
+            gl.uniform2f(UF.P, ptr.x / W, 1 - ptr.y / H);
+            gl.uniform1f(UF.K, Math.exp(-dt / 0.28));
+            gl.uniform1f(UF.AS, W / H);
+            gl.uniform1f(UF.IN, ptr.on || ptr.pulse > 0 ? 1 - Math.exp(-dt / (ptr.pulse > 0 ? 0.05 : 0.1)) : 0);
+            ptr.pulse = Math.max(0, ptr.pulse - dt);
+            const r = Math.max(tw * 3.4, 22) / H;
+            gl.uniform1f(UF.R2, r * r);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+            cur = 1 - cur;
           }
           function draw() {
             if (needColor) colors();
-            const z = cv.getBoundingClientRect().width / W || 1;
-            for (let i = 0, o = 0; i < N; i++, o += 5) {
-              data[o] = px[i];
-              data[o + 1] = py[i];
-              data[o + 2] = mx[i];
-              data[o + 3] = al[i];
-              data[o + 4] = sz[i];
+            for (let j = 0; j < 16; j++) {
+              stData[j * 4] = Math.round(clamp01((head[j] + 0.05) / 1.1) * 255);
+              stData[j * 4 + 1] = Math.round(clamp01(bri[j]) * 255);
+              const sweep = code === "maintenance" && j === 0;
+              stData[j * 4 + 2] = sweep && motion() ? Math.round(time / 8 % 1 * 255) % 255 : 0;
+              stData[j * 4 + 3] = sweep ? 200 : 255;
             }
+            gl.bindTexture(gl.TEXTURE_2D, stTex);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 16, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, stData);
+            let gsum = 0;
+            for (let j = 0; j < n; j++) gsum += clamp01(head[j]) * bri[j];
+            gl.useProgram(pr);
             gl.viewport(0, 0, cv.width, cv.height);
             gl.clearColor(0, 0, 0, 0);
             gl.clear(gl.COLOR_BUFFER_BIT);
-            gl.uniform2f(uR, W, H);
-            gl.uniform1f(uZ, z * Math.min(2, devicePixelRatio || 1));
-            gl.uniform3fv(uC1, c1);
-            gl.uniform3fv(uC2, c2);
-            gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
-            gl.drawArrays(gl.POINTS, 0, N);
+            const t = sets[set];
+            [t[0], t[1], t[2], stTex, field[cur].t].forEach((x, k) => {
+              gl.activeTexture(gl.TEXTURE0 + k);
+              gl.bindTexture(gl.TEXTURE_2D, x);
+            });
+            gl.uniform1i(UR.T1, 0);
+            gl.uniform1i(UR.T2, 1);
+            gl.uniform1i(UR.T3, 2);
+            gl.uniform1i(UR.S, 3);
+            gl.uniform1i(UR.E, 4);
+            gl.uniform3fv(UR.cP, cP);
+            gl.uniform3fv(UR.cLo, cLo);
+            gl.uniform3fv(UR.cHi, cHi);
+            gl.uniform2f(UR.PF, PX / W, PY / H);
+            gl.uniform1f(UR.DK, dark);
+            gl.uniform1f(UR.GL, n ? gsum / n : 0);
+            gl.uniform1f(UR.BR, brightness());
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
           }
-          function snap() {
-            for (let i = 0; i < N; i++) {
-              px[i] = tx[i];
-              py[i] = ty[i];
-              vx[i] = vy[i] = 0;
-              wait[i] = 0;
+          function swap() {
+            set = 1 - set;
+            code = pending;
+            pending = null;
+            n = next.n;
+            tw = next.tw;
+            next = null;
+            colors();
+            phase = "on";
+            pt = 0;
+            head.fill(-0.05);
+          }
+          function still() {
+            if (pending !== null) {
+              if (!next) {
+                next = build(pending);
+                upload(next, sets[1 - set]);
+              }
+              swap();
             }
+            phase = "idle";
+            head.fill(1.05);
+            bri.fill(1);
             draw();
           }
           function tick(now) {
             raf = 0;
             const sp = motion();
             if (!sp) {
-              snap();
+              still();
               return;
             }
-            const dt = Math.min(0.05, (now - (last || now)) / 1e3) * sp, f = dt * 60;
+            const dt = Math.min(0.05, (now - (last || now)) / 1e3) * sp;
             last = now;
             time += dt;
             if ((tint += dt) > 0.5) {
               tint = 0;
               colors();
             }
-            const R = Math.max(28, H * 0.32);
-            for (let i = 0; i < N; i++) {
-              if (wait[i] > 0) {
-                wait[i] -= dt;
-                vx[i] *= Math.pow(0.93, f);
-                vy[i] *= Math.pow(0.93, f);
-              } else {
-                const gx = tx[i] + Math.sin(time * 1.3 + seed[i] * 40) * 0.6, gy = ty[i] + Math.cos(time * 1.1 + seed[i] * 70) * 0.6;
-                vx[i] = (vx[i] + (gx - px[i]) * 0.055 * f) * Math.pow(0.83, f);
-                vy[i] = (vy[i] + (gy - py[i]) * 0.055 * f) * Math.pow(0.83, f);
-              }
-              if (ptr.on) {
-                const dx = px[i] - ptr.x, dy = py[i] - ptr.y, d = Math.hypot(dx, dy);
-                if (d < R && d > 0.01) {
-                  const k = (1 - d / R) * 1.5 * f;
-                  vx[i] += dx / d * k;
-                  vy[i] += dy / d * k;
-                }
-              }
-              px[i] += vx[i] * f;
-              py[i] += vy[i] * f;
-            }
+            states(dt);
+            step(dt);
             draw();
             loop();
           }
           const loop = () => {
             if (!raf && seen && document.visibilityState === "visible") raf = requestAnimationFrame(tick);
           };
-          function resize(first) {
-            const nw = host.clientWidth, nh = host.clientHeight;
-            if (!nw || !nh || nw === W && nh === H) return;
-            const sx = W ? nw / W : 1, sy = H ? nh / H : 1;
+          function resize() {
+            if (!host.clientWidth || !host.clientHeight) return;
+            const nw = host.clientWidth + PX * 2, nh = host.clientHeight + PY * 2;
+            if (nw === W && nh === H) return;
             W = nw;
             H = nh;
-            const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-            cv.width = Math.max(1, Math.round(r.width * dpr));
-            cv.height = Math.max(1, Math.round(r.height * dpr));
-            const n = Math.max(350, Math.min(1800, Math.round(W * H / 26)));
-            step = Math.max(2.2, H / 46);
-            if (n !== N) {
-              const old = { px, py };
-              N = n;
-              data = new Float32Array(N * 5);
-              [px, py, vx, vy, tx, ty, wait, al, sz, mx, seed] = Array.from({ length: 11 }, () => new Float32Array(N));
-              for (let i = 0; i < N; i++) {
-                seed[i] = Math.random();
-                sz[i] = step * (0.9 + Math.random() * 0.5);
-                if (old.px && i < old.px.length) {
-                  px[i] = old.px[i] * sx;
-                  py[i] = old.py[i] * sy;
-                } else {
-                  const a = Math.random() * Math.PI * 2, d = Math.max(W, H) * (0.6 + Math.random() * 0.3);
-                  px[i] = W / 2 + Math.cos(a) * d;
-                  py[i] = H / 2 + Math.sin(a) * d;
-                  wait[i] = first ? Math.random() * 0.35 : 0;
-                }
-              }
-            } else for (let i = 0; i < N; i++) {
-              px[i] *= sx;
-              py[i] *= sy;
-              sz[i] = step * (0.9 + seed[i] * 0.5);
+            const r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1);
+            cv.width = Math.max(1, Math.round(r.width * k));
+            cv.height = Math.max(1, Math.round(r.height * k));
+            FH = Math.max(8, Math.round(FW * H / W));
+            clearField();
+            cache.clear();
+            const b = build(code);
+            upload(b, sets[set]);
+            n = b.n;
+            tw = b.tw;
+            if (pending !== null) {
+              next = build(pending);
+              upload(next, sets[1 - set]);
             }
-            target(code);
-            motion() ? loop() : snap();
+            motion() ? loop() : still();
           }
           const onMove = (e) => {
-            const r = cv.getBoundingClientRect(), z = r.width / W || 1, x = (e.clientX - r.left) / z, y = (e.clientY - r.top) / z, pad = H * 0.4;
+            const r = cv.getBoundingClientRect(), z = r.width / W || 1, x = (e.clientX - r.left) / z, y = (e.clientY - r.top) / z, pad = H * 0.2;
             ptr.on = x > -pad && y > -pad && x < W + pad && y < H + pad;
             ptr.x = x;
             ptr.y = y;
+            if (ptr.on) loop();
           };
           const onLeave = () => {
             ptr.on = false;
           };
+          const onDown = (e) => {
+            if (e.pointerType === "mouse") return;
+            onMove(e);
+            ptr.pulse = 0.35;
+            ptr.on = false;
+            loop();
+          };
           const onVis = () => loop();
           addEventListener("pointermove", onMove, { passive: true });
+          addEventListener("pointerdown", onDown, { passive: true });
           document.addEventListener("pointerleave", onLeave);
           document.addEventListener("visibilitychange", onVis);
-          const ro = new ResizeObserver(() => resize(false));
+          const ro = new ResizeObserver(() => resize());
           const io = new IntersectionObserver(([e]) => {
             seen = e.isIntersecting;
             if (seen) {
@@ -11210,27 +11618,30 @@ ${list.filter((b) => b.kind === 'combo').map((b) => `- ${b.title}（${b.name}）
           });
           mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class", "data-theme"] });
           colors();
-          resize(true);
+          resize();
           ro.observe(host);
           io.observe(host);
           return {
-            show(next) {
-              if (next === code) return;
-              code = next;
-              colors();
-              target(code);
+            show(nextCode) {
+              if (nextCode === (pending ?? code)) return;
+              pending = nextCode;
+              next = null;
               if (!motion()) {
-                snap();
+                if (W) still();
                 return;
               }
-              for (let i = 0; i < N; i++) {
-                const dx = px[i] - W / 2, dy = py[i] - H / 2, d = Math.hypot(dx, dy) || 1, k = 3 + Math.random() * 5;
-                vx[i] += dx / d * k + (Math.random() - 0.5) * 3;
-                vy[i] += dy / d * k + (Math.random() - 0.5) * 3;
-                wait[i] = 0.12 + Math.random() * 0.26;
-              }
+              head0.set(head);
+              phase = "off";
+              pt = 0;
               last = 0;
               loop();
+              setTimeout(() => {
+                if (pending === nextCode && W && !next) {
+                  const b = build(nextCode);
+                  upload(b, sets[1 - set]);
+                  next = b;
+                }
+              }, 30);
             },
             destroy() {
               cancelAnimationFrame(raf);
@@ -11239,6 +11650,7 @@ ${list.filter((b) => b.kind === 'combo').map((b) => `- ${b.title}（${b.name}）
               io.disconnect();
               mo.disconnect();
               removeEventListener("pointermove", onMove);
+              removeEventListener("pointerdown", onDown);
               document.removeEventListener("pointerleave", onLeave);
               document.removeEventListener("visibilitychange", onVis);
               gl.getExtension("WEBGL_lose_context")?.loseContext();

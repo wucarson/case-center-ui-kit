@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { mountErrorArt, type ErrorArt } from '@wucarson/amoebic-core/error-art';
 
-/** 錯誤頁主視覺：光點聚成狀態碼或圖示，換 code 時炸散再重組。純裝飾（aria-hidden）。插槽放不支援 WebGL 時的文字狀態碼或圖示。規則在 core/error-art.ts。 */
+/** 錯誤頁主視覺：霓虹燈管彎成狀態碼或圖示，游標靠近變亮，換 code 時舊字熄滅、新字點亮。純裝飾（aria-hidden）。插槽放不支援 WebGL 時的文字狀態碼或圖示。規則在 core/error-art.ts。 */
 const props = defineProps<{
   /** 狀態碼（'404'）或圖示情況（'401'、'maintenance'、'offline'、'browser'） */
   code: string;

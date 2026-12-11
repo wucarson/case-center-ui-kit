@@ -10,7 +10,7 @@ export interface ErrorArtProps {
   className?: string;
 }
 
-/** 錯誤頁主視覺：光點聚成狀態碼或圖示，換 code 時炸散再重組。純裝飾（aria-hidden）。規則在 core/error-art.ts。 */
+/** 錯誤頁主視覺：霓虹燈管彎成狀態碼或圖示，游標靠近變亮，換 code 時舊字熄滅、新字點亮。純裝飾（aria-hidden）。規則在 core/error-art.ts。 */
 export function ErrorArt({ code, children, className }: ErrorArtProps) {
   const ref = useRef<HTMLDivElement>(null);
   const art = useRef<ErrorArtApi | null>(null);

@@ -113,6 +113,11 @@ export function gaugeGeometry(min: number, max: number, warn?: number, danger?: 
     maxAt: { x: f2(x1), y: String(+f2(y0) + 14) },
   };
 }
+/** 數值弧末端（危險時一亮一暗的光暈，CSS 只在 .gg.bad 顯示） */
+export function gaugeEnd(value: number, min: number, max: number) {
+  const [x, y] = pt(A0 + SWEEP * clamp01((value - min) / (max - min || 1)), R);
+  return { cx: f2(x), cy: f2(y) };
+}
 /** 門檻小點：空軌道上稍深灰；數值弧越過（數值 >= 門檻）時加 on，填背景色 */
 export const gaugeTickClass = (value: number, at: number) => cx('gg-k', value >= at && 'on');
 /** 數值弧的漸層：左淺右深，顏色跟著區間（--gg-c）；id 每個儀表要不同 */
@@ -145,6 +150,8 @@ export interface TrendStat {
   unit?: string;
   /** 和前期比的變化（%）；正數＝增加 */
   delta?: number;
+  /** 變化的單位：pt＝個百分點（數字本身是比例時，例：妥善率 89% → 92% 是增加 3 個百分點，不是 3%） */
+  deltaUnit?: '%' | 'pt';
   /** 哪個方向是變好：up＝增加是好事（結案數）、down＝減少是好事（告警、處理時間）；不給＝只看增減，不分好壞 */
   better?: 'up' | 'down';
   /** 比較對象，例：較昨日、較上月 */
@@ -164,12 +171,15 @@ export function deltaMood(delta: number, better?: 'up' | 'down'): DeltaMood {
   return (delta > 0) === (better === 'up') ? 'good' : 'bad';
 }
 export const deltaClass = (delta: number, better?: 'up' | 'down') => cx('st-d', delta < 0 ? 'down' : 'up', deltaMood(delta, better));
-export const deltaText = (delta: number) => fmtNum(Math.abs(delta)) + '%';
+export type DeltaUnit = '%' | 'pt';
+/** 變化的數字：15%；個百分點時只有數字，單位另外寫（DELTA_PT） */
+export const deltaText = (delta: number, unit: DeltaUnit = '%') => fmtNum(Math.abs(delta)) + (unit === 'pt' ? '' : '%');
+export const DELTA_PT = '個百分點';
 /** 讀屏：「比昨日增加 15%，變差」 */
-export function deltaLabel(delta: number, better?: 'up' | 'down', compare = '較昨日') {
+export function deltaLabel(delta: number, better?: 'up' | 'down', compare = '較昨日', unit: DeltaUnit = '%') {
   const mood = deltaMood(delta, better), base = compare.replace(/^較/, '比');
   if (delta === 0) return `${base}持平`;
-  return `${base}${delta > 0 ? '增加' : '減少'} ${deltaText(delta)}${mood === 'neu' ? '' : mood === 'good' ? '，變好' : '，變差'}`;
+  return `${base}${delta > 0 ? '增加' : '減少'} ${deltaText(delta, unit)}${unit === 'pt' ? ' ' + DELTA_PT : ''}${mood === 'neu' ? '' : mood === 'good' ? '，變好' : '，變差'}`;
 }
 /** 目標進度：寬度與達成率 */
 export const targetPct = (value: number, target: number) => (target > 0 ? Math.round((value / target) * 100) : 0);

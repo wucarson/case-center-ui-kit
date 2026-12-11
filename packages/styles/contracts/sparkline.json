@@ -19,14 +19,38 @@
   "parts": [
     {
       "name": "root",
-      "selector": ".spk",
+      "selector": ".spk:not(.sm)",
       "element": "div",
       "classes": {
         "spk": "迷你趨勢線",
         "ok": "線色：成功",
         "warn": "線色：警示",
-        "bad": "線色：危險",
-        "sm": "句子裡的小尺寸（標籤用 span）"
+        "bad": "線色：危險"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "img"
+          ]
+        },
+        "aria-hidden": {
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "label": "單獨使用時用 role=\"img\" 寫出走勢與目前值；旁邊已有數字時 aria-hidden"
+    },
+    {
+      "name": "inline",
+      "selector": ".spk.sm",
+      "element": "span",
+      "classes": {
+        "spk": "迷你趨勢線",
+        "sm": "句子裡的小尺寸（行內，標籤用 span）",
+        "ok": "線色：成功",
+        "warn": "線色：警示",
+        "bad": "線色：危險"
       },
       "attrs": {
         "role": {

@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { chartId } from '@wucarson/amoebic-core/chart';
 import {
-  GAUGE_WORDS, SPARK_H, gaugeClass, gaugeDash, gaugeGradient, gaugeGeometry, gaugeText, gaugeTickClass, blockStyle, meterFill, meterState, meterTick, sparkClass, sparkGeometry, sparkGradient, sparkLabel, zoneOf,
+  GAUGE_WORDS, SPARK_H, gaugeClass, gaugeDash, gaugeEnd, gaugeGradient, gaugeGeometry, gaugeText, gaugeTickClass, blockStyle, meterFill, meterState, meterTick, sparkClass, sparkGeometry, sparkGradient, sparkLabel, zoneOf,
   type MeterVariant, type SparkOptions, type Tone,
 } from '@wucarson/amoebic-core/measure';
 import { SvgPath } from './icon';
@@ -58,7 +58,7 @@ export class Sparkline {
   selector: '[ccGauge]',
   imports: [SvgPath],
   host: { '[class]': 'cls()', role: 'meter', '[attr.aria-label]': 'label()', '[attr.aria-valuemin]': 'min()', '[attr.aria-valuemax]': 'max()', '[attr.aria-valuenow]': 'r()', '[attr.aria-valuetext]': 'text()' },
-  template: `<div class="gg-c"><svg viewBox="0 0 120 100" aria-hidden="true"><g [ccPath]="defs"></g><path class="gg-tr" [attr.d]="g().track"></path><path class="gg-v" [attr.d]="g().track" pathLength="100" [style.stroke]="stroke" [style.stroke-dasharray]="dash()"></path>@for (t of g().ticks; track $index) {<circle [attr.class]="tick(t.at)" [attr.cx]="t.cx" [attr.cy]="t.cy" r="2.6"></circle>}<text [attr.x]="g().minAt.x" [attr.y]="g().minAt.y" text-anchor="middle">{{ min() }}</text><text [attr.x]="g().maxAt.x" [attr.y]="g().maxAt.y" text-anchor="middle">{{ max() }}</text></svg><div class="gg-m"><b class="num">{{ r() }}</b><small>{{ unit() }}</small><em class="gg-s">@for (w of words; track w) {<i>{{ w }}</i>}</em></div></div><p class="gg-l">{{ label() }}</p>`,
+  template: `<div class="gg-c"><svg viewBox="0 0 120 100" aria-hidden="true"><g [ccPath]="defs"></g><path class="gg-tr" [attr.d]="g().track"></path><circle class="gg-h" [attr.cx]="e().cx" [attr.cy]="e().cy" r="10"></circle><path class="gg-v" [attr.d]="g().track" pathLength="100" [style.stroke]="stroke" [style.stroke-dasharray]="dash()"></path>@for (t of g().ticks; track $index) {<circle [attr.class]="tick(t.at)" [attr.cx]="t.cx" [attr.cy]="t.cy" r="2.6"></circle>}<text [attr.x]="g().minAt.x" [attr.y]="g().minAt.y" text-anchor="middle">{{ min() }}</text><text [attr.x]="g().maxAt.x" [attr.y]="g().maxAt.y" text-anchor="middle">{{ max() }}</text></svg><div class="gg-m"><b class="num">{{ r() }}</b><small>{{ unit() }}</small><em class="gg-s">@for (w of words; track w) {<i>{{ w }}</i>}</em></div></div><p class="gg-l">{{ label() }}</p>`,
 })
 export class Gauge {
   /** 名稱（顯示在下方，也是讀屏名稱） */
@@ -85,6 +85,7 @@ export class Gauge {
   protected readonly r = computed(() => Math.round(this.value()));
   protected readonly text = computed(() => gaugeText(this.value(), this.unit(), this.z()));
   protected readonly dash = computed(() => gaugeDash(this.value(), this.min(), this.max()));
+  protected readonly e = computed(() => gaugeEnd(this.value(), this.min(), this.max()));
   protected tick(at: number) { return gaugeTickClass(this.value(), at); }
 }
 

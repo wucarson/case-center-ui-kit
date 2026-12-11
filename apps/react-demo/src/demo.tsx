@@ -4,6 +4,7 @@ import { CASES, type Case } from '../../shared/cases';
 import '@wucarson/amoebic-styles/components.css';
 import '../../shared/case.css';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-react';
+import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-react';
 import { styleOf } from './style';
 import { FormsDemo } from './forms';
 import ListPage from './pages/list-page';
@@ -59,6 +60,13 @@ const RENDER: Record<string, ComponentType<any>> = {
   'filter-chips': FilterChips,
   'stat-row': StatRow,
   'segmented-bar': SegmentedBar,
+  'stat-trend': StatTrend,
+  // 迷你趨勢線：row＝清單的一列；text＝放在句子裡（字串和線交錯）
+  sparkline: ({ row, text, ...p }: any) => (row
+    ? <div className="spl" style={{ width: '100%' }}><div className={row.hi ? 'spr hi' : 'spr'}><span>{row.label}</span><Sparkline {...p} /><b className="num">{row.num}</b></div></div>
+    : <p className="spk-p">{text.map((t: any, i: number) => (typeof t === 'string' ? t : <Sparkline key={i} {...t} />))}</p>),
+  gauge: Gauge,
+  meter: (p: any) => <div className="mts" style={{ width: '100%' }}><Meter {...p} /></div>,
   'data-table': ({ badge, ...p }: any) => (p.columns ? <DataTable {...p} cells={badge ? { [badge]: (r: any) => <StatusBadge label={r[badge]} tone={r.tone} /> } : undefined} /> : p.state ? <SortTh {...p} /> : <DueCell {...p} />),
 };
 

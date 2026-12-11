@@ -1,9 +1,9 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import {
-  countUp, legendDotStyle, segmentBarLabel, segmentStyle, segmentTotal, statClass, statsStyle, type BarSegment, type StatItem,
+  countUp, legendDotStyle, numText, segmentBarLabel, segmentStyle, segmentTotal, statClass, statsStyle, type BarSegment, type StatItem,
 } from '@wucarson/amoebic-core/metrics';
 import { fmtNum } from '@wucarson/amoebic-core/chart';
-import { DELTA_ARROW, deltaClass, deltaLabel, deltaText, targetPct, targetStyle, trendStatsStyle, type TrendStat } from '@wucarson/amoebic-core/measure';
+import { DELTA_ARROW, DELTA_PT, deltaClass, deltaLabel, deltaText, targetPct, targetStyle, trendStatsStyle, type TrendStat } from '@wucarson/amoebic-core/measure';
 import { Sparkline } from './Measure';
 import { cx, styleOf } from './util';
 
@@ -17,7 +17,7 @@ function Num({ value, animate }: { value: number | string; animate?: boolean }) 
     const from = prev.current; prev.current = value;
     if (animate && el.current && typeof value === 'number' && typeof from === 'number') return countUp(el.current, from, value);
   }, [value, animate]);
-  return <b ref={el} className="num">{value}</b>;
+  return <b ref={el} className="num">{numText(value)}</b>;
 }
 
 export interface StatRowProps {
@@ -85,8 +85,8 @@ export function StatTrend({ items, animate, className, style }: StatTrendProps) 
           <div className="st-m"><p><Num value={s.value} animate={animate} />{s.unit && <small>{s.unit}</small>}</p>{s.trend && s.target == null && <Sparkline values={s.trend} baseline={s.baseline} />}</div>
           {s.delta != null && (
             <p className="st-dr">
-              <strong className={deltaClass(s.delta, s.better)} aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" dangerouslySetInnerHTML={{ __html: DELTA_ARROW }} /><i className="num">{deltaText(s.delta)}</i></strong>
-              <em aria-hidden="true">{s.compare ?? '較昨日'}</em><em className="st-sr">{deltaLabel(s.delta, s.better, s.compare)}</em>
+              <strong className={deltaClass(s.delta, s.better)} aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" dangerouslySetInnerHTML={{ __html: DELTA_ARROW }} /><i className="num">{deltaText(s.delta, s.deltaUnit)}</i>{s.deltaUnit === 'pt' && <i>{DELTA_PT}</i>}</strong>
+              <em aria-hidden="true">{s.compare ?? '較昨日'}</em><em className="st-sr">{deltaLabel(s.delta, s.better, s.compare, s.deltaUnit)}</em>
             </p>
           )}
           {s.target != null && (

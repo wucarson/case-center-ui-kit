@@ -20,13 +20,16 @@ export const statsStyle = (n: number) => ({ '--n': String(n) });
  * 數字滾動：從 from 跑到 to（900ms、先快後慢）。減少動態時直接寫結果。回傳取消函式。
  * 外殼只在「打開 animate」時用；預設直接顯示數字。
  */
+/** 數字的顯示：加千分位（1,204）；字串照原樣 */
+export const numText = (v: number | string) => (typeof v === 'number' ? v.toLocaleString('zh-TW') : v);
+
 export function countUp(el: HTMLElement, from: number, to: number, ms = 900): () => void {
-  if (from === to || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) { el.textContent = String(to); return () => {}; }
+  if (from === to || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) { el.textContent = numText(to); return () => {}; }
   const t0 = performance.now();
   let raf = 0;
   const step = (t: number) => {
     const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
-    el.textContent = String(Math.round(from + (to - from) * e));
+    el.textContent = numText(Math.round(from + (to - from) * e));
     if (k < 1) raf = requestAnimationFrame(step);
   };
   raf = requestAnimationFrame(step);

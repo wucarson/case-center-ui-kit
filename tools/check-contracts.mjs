@@ -44,7 +44,8 @@ function check(contract) {
           if (s.except && el.closest(s.except)) continue;   // 例：停用中的元件，選中項不必可聚焦
           if (el.classList.contains(s.class) !== (el.getAttribute(s.attr) === s.value)) out.push({ id, level: 'error', msg: `${where}：class「${s.class}」與 ${s.attr}="${s.value}" 不同步` });
         }
-        if (part.label && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby') && !el.textContent.trim()) out.push({ id, level: 'warn', msg: `${where}：沒有讀屏名稱（${part.label}）` });
+        // aria-hidden 的元素刻意不給讀屏（例：旁邊已有數字的迷你趨勢線），不需要名稱
+        if (part.label && el.getAttribute('aria-hidden') !== 'true' && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby') && !el.textContent.trim()) out.push({ id, level: 'warn', msg: `${where}：沒有讀屏名稱（${part.label}）` });
       }
     }
     if (!contract.parts.some((p) => box.querySelector(p.selector))) out.push({ id, level: 'error', msg: '找不到契約內的任何部件' });

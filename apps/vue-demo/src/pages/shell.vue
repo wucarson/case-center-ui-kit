@@ -10,6 +10,9 @@ const open = ref(false);
 const find = ref(false);
 const mini = ref(false);
 const phone = ref(false);
+const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') open.value = false; };
+addEventListener('keydown', esc);
+onBeforeUnmount(() => removeEventListener('keydown', esc));
 onBeforeUnmount(watchShellSize((v) => (mini.value = v), (v) => (phone.value = v)));
 const menu = () => { if (phone.value) open.value = !open.value; else mini.value = !mini.value; };
 const theme = ref(currentTheme());
@@ -22,6 +25,7 @@ const go = (k: string) => { page.value = k; open.value = false; };
     <aside :class="['ly-nav', open && 'open']">
       <Sidebar :groups="SHELL.groups" :value="page" :collapsed="mini && !phone" :collapsible="!phone" :brand="SHELL.brand" aria-label="主選單" @update:value="go" @update:collapsed="(v: boolean) => (mini = v)" />
     </aside>
+    <div class="ly-scrim" aria-hidden="true" @click="open = false" />
     <header :class="['ly-top', find && 'is-search']">
       <div class="ly-top-start">
         <Button variant="ghost" icon="menu" class="ly-top-menu" :aria-label="phone ? (open ? '關閉選單' : '開啟選單') : mini ? '展開側欄' : '收合側欄'" :aria-expanded="phone ? open : !mini" @click="menu" />

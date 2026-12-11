@@ -8,6 +8,7 @@ import { Dashboard } from './dashboard';
   selector: 'app-shell',
   imports: [Button, Sidebar, TagSearch, Dashboard],
   templateUrl: './shell.html',
+  host: { '(document:keydown.escape)': 'open.set(false)' },
 })
 export class Shell {
   protected readonly shell = SHELL;

@@ -11,6 +11,7 @@ export default function Shell() {
   const [mini, setMini] = useState(false);
   const [phone, setPhone] = useState(false);
   useEffect(() => watchShellSize(setMini, setPhone), []);
+  useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [open]);
   const menu = () => (phone ? setOpen(!open) : setMini(!mini));
   const [theme, setT] = useState(currentTheme);
   const flip = () => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); setT(t); };
@@ -19,6 +20,7 @@ export default function Shell() {
       <aside className={open ? 'ly-nav open' : 'ly-nav'}>
         <Sidebar groups={SHELL.groups} value={page} onChange={(k) => { setPage(k); setOpen(false); }} collapsed={mini && !phone} onCollapsedChange={phone ? undefined : setMini} brand={SHELL.brand} aria-label="主選單" />
       </aside>
+      <div className="ly-scrim" aria-hidden="true" onClick={() => setOpen(false)} />
       <header className={find ? 'ly-top is-search' : 'ly-top'}>
         <div className="ly-top-start">
           <Button variant="ghost" icon="menu" className="ly-top-menu" aria-label={phone ? (open ? '關閉選單' : '開啟選單') : mini ? '展開側欄' : '收合側欄'} aria-expanded={phone ? open : !mini} onClick={menu} />

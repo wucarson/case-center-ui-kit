@@ -113,6 +113,11 @@ export function gaugeGeometry(min: number, max: number, warn?: number, danger?: 
     maxAt: { x: f2(x1), y: String(+f2(y0) + 14) },
   };
 }
+/** 數值弧末端（危險時的白圈紅心與一亮一暗的光暈，CSS 只在 .gg.bad 顯示） */
+export function gaugeEnd(value: number, min: number, max: number) {
+  const [x, y] = pt(A0 + SWEEP * clamp01((value - min) / (max - min || 1)), R);
+  return { cx: f2(x), cy: f2(y) };
+}
 /** 門檻小點：空軌道上稍深灰；數值弧越過（數值 >= 門檻）時加 on，填背景色 */
 export const gaugeTickClass = (value: number, at: number) => cx('gg-k', value >= at && 'on');
 /** 數值弧的漸層：左淺右深，顏色跟著區間（--gg-c）；id 每個儀表要不同 */

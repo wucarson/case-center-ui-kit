@@ -62,6 +62,22 @@
       }
     },
     {
+      "name": "end",
+      "selector": ".gg .gg-p",
+      "element": "circle",
+      "classes": {
+        "gg-p": "數值弧末端（白圈紅心）：只在危險時顯示"
+      }
+    },
+    {
+      "name": "glow",
+      "selector": ".gg .gg-h",
+      "element": "circle",
+      "classes": {
+        "gg-h": "末端光暈：危險時一亮一暗（1.6 秒一輪）；減少動態時固定不閃"
+      }
+    },
+    {
       "name": "tick",
       "selector": ".gg .gg-k",
       "element": "circle",
@@ -106,7 +122,7 @@
       "on": ".gg",
       "name": "danger",
       "mark": ".bad",
-      "description": "數值 ≥ 危險門檻：換危險色"
+      "description": "數值 ≥ 危險門檻：換危險色；數值弧末端出現白圈紅心，外圍光暈一亮一暗"
     },
     {
       "on": ".gg-k",

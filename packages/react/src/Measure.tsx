@@ -1,7 +1,7 @@
 import { useMemo, type CSSProperties } from 'react';
 import { chartId } from '@wucarson/amoebic-core/chart';
 import {
-  GAUGE_WORDS, SPARK_H, gaugeClass, gaugeDash, gaugeGradient, gaugeGeometry, gaugeTickClass, gaugeText, blockStyle, meterFill, meterState, meterTick, sparkClass, sparkGeometry, sparkGradient, sparkLabel, zoneOf,
+  GAUGE_WORDS, SPARK_H, gaugeClass, gaugeDash, gaugeEnd, gaugeGradient, gaugeGeometry, gaugeTickClass, gaugeText, blockStyle, meterFill, meterState, meterTick, sparkClass, sparkGeometry, sparkGradient, sparkLabel, zoneOf,
   type MeterVariant, type SparkOptions, type Tone,
 } from '@wucarson/amoebic-core/measure';
 import { cx, styleOf } from './util';
@@ -63,14 +63,16 @@ export interface GaugeProps {
 
 /** 儀表：240° 半環看目前值落在哪個區間；跨過門檻整個儀表換色，數字下方寫出狀態。規則在 core/measure.ts。 */
 export function Gauge({ label, value, min = 0, max = 100, warn, danger, unit = '', size, className, style }: GaugeProps) {
-  const z = zoneOf(value, warn, danger), g = gaugeGeometry(min, max, warn, danger), r = Math.round(value), id = useMemo(() => chartId('gg'), []);
+  const z = zoneOf(value, warn, danger), g = gaugeGeometry(min, max, warn, danger), e = gaugeEnd(value, min, max), r = Math.round(value), id = useMemo(() => chartId('gg'), []);
   return (
     <div className={cx(gaugeClass(z, size), className)} style={styleOf(style)} role="meter" aria-label={label} aria-valuemin={min} aria-valuemax={max} aria-valuenow={r} aria-valuetext={gaugeText(value, unit, z)}>
       <div className="gg-c">
         <svg viewBox="0 0 120 100" aria-hidden="true">
           <defs dangerouslySetInnerHTML={{ __html: gaugeGradient(id) }} />
           <path className="gg-tr" d={g.track} />
+          <circle className="gg-h" cx={e.cx} cy={e.cy} r="10" />
           <path className="gg-v" d={g.track} pathLength={100} style={{ stroke: `url(#${id})`, strokeDasharray: gaugeDash(value, min, max) }} />
+          <circle className="gg-p" cx={e.cx} cy={e.cy} r="3.4" />
           {g.ticks.map((t, k) => <circle key={k} className={gaugeTickClass(value, t.at)} cx={t.cx} cy={t.cy} r="2.6" />)}
           <text x={g.minAt.x} y={g.minAt.y} textAnchor="middle">{min}</text>
           <text x={g.maxAt.x} y={g.maxAt.y} textAnchor="middle">{max}</text>

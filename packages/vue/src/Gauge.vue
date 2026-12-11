@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { chartId } from '@wucarson/amoebic-core/chart';
-import { GAUGE_WORDS, gaugeClass, gaugeDash, gaugeGradient, gaugeGeometry, gaugeText, gaugeTickClass, zoneOf } from '@wucarson/amoebic-core/measure';
+import { GAUGE_WORDS, gaugeClass, gaugeDash, gaugeEnd, gaugeGradient, gaugeGeometry, gaugeText, gaugeTickClass, zoneOf } from '@wucarson/amoebic-core/measure';
 import type { StyleProp } from './util';
 
 /** 儀表：240° 半環看目前值落在哪個區間；跨過門檻整個儀表換色，數字下方寫出狀態。規則在 core/measure.ts。 */
@@ -23,10 +23,11 @@ const p = withDefaults(defineProps<{
 }>(), { min: 0, max: 100, unit: '' });
 const z = computed(() => zoneOf(p.value, p.warn, p.danger));
 const g = computed(() => gaugeGeometry(p.min, p.max, p.warn, p.danger));
+const e = computed(() => gaugeEnd(p.value, p.min, p.max));
 const r = computed(() => Math.round(p.value));
 const id = chartId('gg');
 </script>
 
 <template>
-  <div :class="gaugeClass(z, size)" :style="style" role="meter" :aria-label="label" :aria-valuemin="min" :aria-valuemax="max" :aria-valuenow="r" :aria-valuetext="gaugeText(value, unit, z)"><div class="gg-c"><svg viewBox="0 0 120 100" aria-hidden="true"><defs v-html="gaugeGradient(id)" /><path class="gg-tr" :d="g.track" /><path class="gg-v" :d="g.track" pathLength="100" :style="{ stroke: `url(#${id})`, strokeDasharray: gaugeDash(value, min, max) }" /><circle v-for="(t, k) in g.ticks" :key="k" :class="gaugeTickClass(value, t.at)" :cx="t.cx" :cy="t.cy" r="2.6" /><text :x="g.minAt.x" :y="g.minAt.y" text-anchor="middle">{{ min }}</text><text :x="g.maxAt.x" :y="g.maxAt.y" text-anchor="middle">{{ max }}</text></svg><div class="gg-m"><b class="num">{{ r }}</b><small>{{ unit }}</small><em class="gg-s"><i v-for="w in GAUGE_WORDS" :key="w">{{ w }}</i></em></div></div><p class="gg-l">{{ label }}</p></div>
+  <div :class="gaugeClass(z, size)" :style="style" role="meter" :aria-label="label" :aria-valuemin="min" :aria-valuemax="max" :aria-valuenow="r" :aria-valuetext="gaugeText(value, unit, z)"><div class="gg-c"><svg viewBox="0 0 120 100" aria-hidden="true"><defs v-html="gaugeGradient(id)" /><path class="gg-tr" :d="g.track" /><circle class="gg-h" :cx="e.cx" :cy="e.cy" r="10" /><path class="gg-v" :d="g.track" pathLength="100" :style="{ stroke: `url(#${id})`, strokeDasharray: gaugeDash(value, min, max) }" /><circle class="gg-p" :cx="e.cx" :cy="e.cy" r="3.4" /><circle v-for="(t, k) in g.ticks" :key="k" :class="gaugeTickClass(value, t.at)" :cx="t.cx" :cy="t.cy" r="2.6" /><text :x="g.minAt.x" :y="g.minAt.y" text-anchor="middle">{{ min }}</text><text :x="g.maxAt.x" :y="g.maxAt.y" text-anchor="middle">{{ max }}</text></svg><div class="gg-m"><b class="num">{{ r }}</b><small>{{ unit }}</small><em class="gg-s"><i v-for="w in GAUGE_WORDS" :key="w">{{ w }}</i></em></div></div><p class="gg-l">{{ label }}</p></div>
 </template>

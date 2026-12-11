@@ -18,7 +18,7 @@
     { "id": "read-edit", "do": "唯讀與編輯分開：就地編輯一個欄位，或進表單頁", "dont": "整頁同時混著可編輯與唯讀欄位", "severity": "中", "check": "review" },
     { "id": "history-last", "do": "歷程、附件放後面或獨立頁籤", "dont": "歷程把主要內容擠到下面", "severity": "低", "check": "review" }
   ],
-  "skeleton": "<div class=\"ly-page\" data-layout=\"detail-page\">\n  <header class=\"ly-head\">\n    <h1>C-2087 北區機房巡檢</h1><!-- StatusBadge -->\n    <div class=\"ly-tools\"><!-- Menu（其他操作）、Button（主要） --></div>\n  </header>\n  <dl class=\"ly-summary\">\n    <div><dt>負責人</dt><dd>王小明</dd></div>\n    <div><dt>期限</dt><dd>12-20</dd></div>\n  </dl>\n  <nav class=\"ly-tabs\"><!-- DetailTabs --></nav>\n  <section class=\"ly-body\">\n    <section class=\"ly-panel\"><h2>歷程</h2><!-- Timeline --></section>\n  </section>\n</div>",
+  "skeleton": "<div class=\"ly-page\" data-layout=\"detail-page\">\n  <header class=\"ly-head\">\n    <h1>C-2087 北區機房巡檢</h1><!-- StatusBadge -->\n    <div class=\"ly-tools\"><!-- Menu（其他操作）、Button（主要，size=\"sm\"） --></div>\n  </header>\n  <dl class=\"ly-summary\">\n    <div><dt>負責人</dt><dd>王小明</dd></div>\n    <div><dt>期限</dt><dd>12-20</dd></div>\n  </dl>\n  <nav class=\"ly-tabs\"><!-- DetailTabs --></nav>\n  <section class=\"ly-body\">\n    <section class=\"ly-panel\"><h2>歷程</h2><!-- Timeline --></section>\n  </section>\n</div>",
   "responsive": ["768px 以下：摘要改成兩欄；頁籤可橫向捲動；主要操作固定在底部"],
   "states": ["載入：標題與摘要骨架屏", "找不到這筆：說明＋回清單", "沒有權限：說明＋回清單"],
   "review": ["瞇眼看：名稱、狀態、主要操作、摘要依序最明顯", "每個頁籤的內容都有區塊標題", "最長的名稱、沒有附件、上百筆歷程各看一次不跑版", "換頁籤時網址跟著變，可分享"],

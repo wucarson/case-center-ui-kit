@@ -60,6 +60,9 @@ jobs:
       - name: 契約檢查
         run: node check-contracts.mjs ${{ matrix.fw }}
         working-directory: tools
+      - name: 版面量測
+        run: node check-measure.mjs ${{ matrix.fw }}
+        working-directory: tools
       - name: 表單整合
         run: node form-check.mjs ${{ matrix.fw }}
         working-directory: tools

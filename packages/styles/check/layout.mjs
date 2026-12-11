@@ -258,7 +258,12 @@ function kinds(el, ix) {
   // 導覽、步驟、選單裡的列表不算資料列表
   if (tag === 'nav' || tag === 'footer' || role(el) === 'navigation' || ['Sidebar', 'Stepper'].includes(comp) || has(el, /(^|-)(nav|navbar|sidebar|stepper|steps|breadcrumbs?|notes|footnotes?|legend|references)(-|$)/i)) k.add('nav');   // 註腳、圖例也不是資料
   // 資料列表：<ul>／<ol>／role="list"（是不是重複資料在 signals 判斷）、卡片列表、ListItem
-  if (has(el, /(^|-)(ly-top|topbar|top-bar|app-?bar|app-header)$/i)) k.add('top');   // 外框的頂部列（全域功能）
+  if (has(el, /(^|-)(ly-top|topbar|top-bar|app-?bar|app-header)$/i)) k.add('top');
+  // 套件版型的層級：.ly-page／.ly-body（頁面）、.ly-kpi（數字卡列）、.ly-panel（內容區塊）；手機抽屜的遮罩
+  if (has(el, /^(ly-page|ly-body)$/)) k.add('ly-page');
+  if (has(el, /^ly-kpi$/)) k.add('ly-kpi');
+  if (has(el, /^ly-panel$/)) k.add('ly-block');
+  if (has(el, /(^|-)(scrim|backdrop)$/i)) k.add('scrim');   // 外框的頂部列（全域功能）
   if (/^(ul|ol)$/.test(tag) || role(el) === 'list') k.add('list');
   else if (!/^(li|span|a|p|button|label|td|th)$/.test(tag) && has(el, /(^|-)(cards|feed|card-list|card-grid|item-list)$/i)) k.add('collection');
   if (comp === 'ListItem' || attr(el, 'ccListItem') !== undefined) k.add('list-item');
@@ -332,7 +337,7 @@ function flatten(page, ctx) {
     // cond：專案元件裡依輸入條件顯示的元素（例：embedded 時不顯示標題）——頁面自己沒有時才算
     const e = { el, file: f.file, line: f.m.line(el.at), host: c.host, via: c.via, k, anc, br, loop, cond, ld, i: seq++ };
     out.push(e);
-    const down = { ...c, br, loop, cond, vl: (c.vl || 0) + (el.loop ? 1 : 0), anc: new Set([...anc, ...[...k].filter((x) => ['template', 'dialog', 'table', 'empty', 'form', 'filter', 'tabs', 'panel', 'stat', 'chart', 'fieldset', 'control', 'bulk', 'nav', 'collection', 'top'].includes(x))]) };
+    const down = { ...c, br, loop, cond, vl: (c.vl || 0) + (el.loop ? 1 : 0), anc: new Set([...anc, ...[...k].filter((x) => ['template', 'dialog', 'table', 'empty', 'form', 'filter', 'tabs', 'panel', 'stat', 'chart', 'fieldset', 'control', 'bulk', 'nav', 'collection', 'top', 'ly-page', 'ly-kpi', 'ly-block'].includes(x))]) };
     const outlet = f.outlets.get(el);
     if (outlet && !shown.has(inst + outlet.at)) { shown.add(inst + outlet.at); for (const y of outlet.kids) node(f, y, down); }
     const sub = c.via.length < DEPTH && expand(f, el, ctx);
@@ -408,6 +413,11 @@ function signals(nodes) {
     navs: vis.filter((e) => !e.anc.has('nav') && (e.el.tag === 'nav' || role(e.el) === 'navigation' || e.el.comp === 'Sidebar' || has(e.el, /(^|-)(sidebar|navbar|ly-shell|ly-nav|ly-top)$/i))),
     exits: vis.filter((e) => clickTag(e.el) && !e.anc.has('nav') && !e.anc.has('top')),
     topIcons: vis.filter((e) => e.anc.has('top') && clickTag(e.el) && unlabeled(e.el)),
+    // 開關側欄抽屜的選單鈕、抽屜遮罩（條件顯示的遮罩也算，所以看全部節點）
+    menuBtns: vis.filter((e) => e.anc.has('top') && clickTag(e.el) && (has(e.el, /^ly-top-menu$/) || av(e.el, 'icon') === 'menu' || /選單|menu/i.test(av(e.el, 'aria-label') || ''))),
+    scrims: nodes.filter((e) => e.k.has('scrim')),
+    // 套件版型頁面上、沒有包在 .ly-kpi 或 .ly-panel 裡的數字卡
+    looseStats: top('stat').filter((e) => !e.k.has('ly-kpi') && e.anc.has('ly-page') && !e.anc.has('ly-kpi') && !e.anc.has('ly-block')),
     shell: vis.filter((e) => has(e.el, /(^|-)(ly-shell|app-shell|layout-shell)$/i) || e.k.has('top')),
     maybe: vis.filter((e) => (e.k.has('maybe-primary') || (e.k.has('primary') && e.loop)) && !NOT_HEAD.some((a) => e.anc.has(a))),
   };
@@ -455,6 +465,7 @@ function rules(type, s, rel = '') {
   const add = (id, list, msg) => out.push({ rule: id, at: list[0], msg });
   // 頂部列的圖示按鈕要有名稱（外框規則；頂部列寫在哪一頁都檢查）
   if (s.topIcons.length) add('top-icon-labels', s.topIcons, `頂部列有 ${s.topIcons.length} 個圖示按鈕沒有名稱（${lines(s.topIcons)}）→ 加 aria-label，通知數字寫進去（「通知 3 則」）`);
+  if (type === 'shell' && s.menuBtns.length && !s.scrims.length) add('drawer-close', s.menuBtns, `有開關側欄的選單鈕（${lines(s.menuBtns)}），但沒有抽屜遮罩 → 在 .ly-nav 後面加 <div class="ly-scrim" aria-hidden="true">，點遮罩、按 Esc、選項目都關閉抽屜`);
   if (type === 'shell') return out;
   if (s.h1.length === 0) add('page-title', [], '沒有頁面標題（h1）→ 加一個 h1 說明這頁是什麼');
   else if (s.h1.length > 1) add('page-title', s.h1, `頁面標題（h1）有 ${s.h1.length} 個（${lines(s.h1)}）→ 只留一個，其他改 h2`);
@@ -503,6 +514,7 @@ function rules(type, s, rel = '') {
     const k = first(s.stats), body = first([...s.charts, ...s.tables]);
     if (k && body && body.i < k.i) add('kpi-first', [body], `數字卡在${body.k.has('chart') ? '圖表' : '表格'}之後（數字卡${k.where}）→ 數字卡移到最上方`);
     if (!k) add('kpi-first', [], '沒有數字卡 → 最重要的 3–5 個數字放最上方（StatRow）');
+    if (s.looseStats.length) add('kpi-same-level', s.looseStats, `數字卡直接放在頁面上（${lines(s.looseStats)}）→ 用 <section class="ly-kpi"> 包住，和內容區塊同圓角、陰影、內距、間距`);
   }
   return out;
 }
@@ -578,6 +590,7 @@ export function formatLayout(res, { review = false } = {}) {
     for (const f of p.findings) out.push(`  ✗ ${f.severity}｜${f.msg}（${f.rule}）`);
     if (review) for (const r of p.review) out.push(`  ? ${r.severity}｜${r.msg}（${r.rule}）`);
   }
+  if (res.pages.some((p) => ['shell', 'dashboard', 'list-page', 'detail-page', 'form-page'].includes(p.type))) out.push('對齊、間距、圓角、陰影、手機抽屜：頁面跑起來後用 npx amoebic measure <網址> 實際量（1920～390 六種寬度）');
   if (!res.pages.length) out.push('找不到頁面：指定頁面檔案，例 npx amoebic layout src/app/orders/order-list.html');
   const tally = TYPES.map((t) => `${loadLayouts()[t].title} ${count[t]}`).concat(`判斷不出 ${count.none}`, `不適用 ${count['n/a']}`).join('、');
   out.push(`總覽：${res.pages.length} 頁｜${tally}｜不符 ${bad} 項｜${Math.round(res.ms)}ms`);

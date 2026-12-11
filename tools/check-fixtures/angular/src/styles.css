@@ -9,6 +9,7 @@
 .list { margin-top: 16px; } /* @expect hard-coded:var(--space-4) */
 .title { font-size: 14px; } /* @expect hard-coded:var(--text-body) */
 .box { padding: 10px 6px; } /* @expect hard-coded:≈ var(--space- */
+.box-2 { gap: 9px; } /* @expect hard-coded:--fix 會換成 var(--space-2) */
 .toolbar-x { display: flex; gap: var(--space-2); align-items: center; } /* @expect layout-css:ly-row */
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); } /* @expect layout-css:ly-grid */
 .my-card { background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-5); } /* @expect layout-css:ly-panel */

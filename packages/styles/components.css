@@ -1404,7 +1404,7 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
 .ly-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 24px; margin: 0px; }
 .ly-summary dt { font-size: calc(12px * var(--fs-k) * var(--k-label)); line-height: 18px; font-weight: var(--t-label-w); color: var(--label); }
 .ly-summary dd { margin: 2px 0px 0px; min-width: 0px; overflow-wrap: anywhere; }
-.ly-tabs { min-width: 0px; overflow-x: auto; }
+.ly-tabs { min-width: 0px; overflow-x: auto;; padding: 4px 4px 8px; margin: -4px -4px -8px; }   /* 捲動區預留頁籤列陰影空間，不裁切 */
 .ly-page[data-layout="form-page"] { max-width: 760px; }
 /* 內外圓角：區塊裡可滑過的項目離區塊邊緣 8px，圓角＝區塊圓角 − 8px；內文仍與區塊標題對齊 */
 .ly-panel .lst { margin-inline: calc(8px - var(--blk-pad, 24px)); }

@@ -123,6 +123,7 @@ import { Button, DataTable } from '@wucarson/amoebic-angular';
 - 專案狀態：`npx amoebic info`（框架、套件版本、引入、skill 是否和套件一致、已用元件與版型；`--json` 給工具用）
 - 新頁面：`npx amoebic explain 清單頁`（十行內：區域、必守規則、改法、窄螢幕）
 - 既有頁面：`npx amoebic layout [路徑]` 判斷每頁是哪種版型、列出不符的規則；`--review` 列人工驗收項目，`--json` 給工具用。只報告、不擋建置。
+- 實際量版面：`npx amoebic measure <網址…>` 用 Chrome 在 1920／1440／1024／900／768／390 打開頁面，量外框切齊、文字對齊、同列同高、內外圓角、同層同樣式、陰影裁切、手機抽屜能否關閉；只出報告與改法，`--strict` 有問題時結束代碼 2（CI 用），找不到 Chrome 時設 `CHROME=<執行檔>`。
 - 範例：三個示範專案的 `src/pages/`，開 `?page=list-page`（或 `detail-page`、`form-page`、`dashboard`）
 - 積木：區域裡怎麼排用排列積木（`.ly-stack`、`.ly-row`、`.ly-grid`、`.ly-panel`、`.ly-panel-head`，間距 `data-gap`）；常見組合（篩選列、卡片頁首、區塊標題＋動作、表單操作列、表格批次列）照 `blocks/*.json` 的固定拼法。`npx amoebic explain 篩選列 --code` 印出專案框架的範例；範例頁 `?page=blocks`
 

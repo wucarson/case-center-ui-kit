@@ -1,0 +1,9 @@
+<!-- @layout dashboard -->
+<!-- 用套件版型的儀表板：數字卡直接放在頁面上，沒有包在 .ly-kpi -->
+<div class="ly-page" data-layout="dashboard">
+  <header class="ly-head"><h1>營運</h1></header>
+  <section class="ly-body">
+    <div ccStatRow [items]="stats"></div> <!-- @expect layout:kpi-same-level -->
+    <section class="ly-panel"><h2>趨勢</h2><div ccBarChart [data]="[]"></div></section>
+  </section>
+</div>

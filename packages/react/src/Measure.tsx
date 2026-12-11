@@ -72,7 +72,6 @@ export function Gauge({ label, value, min = 0, max = 100, warn, danger, unit = '
           <path className="gg-tr" d={g.track} />
           <circle className="gg-h" cx={e.cx} cy={e.cy} r="10" />
           <path className="gg-v" d={g.track} pathLength={100} style={{ stroke: `url(#${id})`, strokeDasharray: gaugeDash(value, min, max) }} />
-          <circle className="gg-p" cx={e.cx} cy={e.cy} r="3.4" />
           {g.ticks.map((t, k) => <circle key={k} className={gaugeTickClass(value, t.at)} cx={t.cx} cy={t.cy} r="2.6" />)}
           <text x={g.minAt.x} y={g.minAt.y} textAnchor="middle">{min}</text>
           <text x={g.maxAt.x} y={g.maxAt.y} textAnchor="middle">{max}</text>

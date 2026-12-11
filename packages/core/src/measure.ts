@@ -113,7 +113,7 @@ export function gaugeGeometry(min: number, max: number, warn?: number, danger?: 
     maxAt: { x: f2(x1), y: String(+f2(y0) + 14) },
   };
 }
-/** 數值弧末端（危險時的白圈紅心與一亮一暗的光暈，CSS 只在 .gg.bad 顯示） */
+/** 數值弧末端（危險時一亮一暗的光暈，CSS 只在 .gg.bad 顯示） */
 export function gaugeEnd(value: number, min: number, max: number) {
   const [x, y] = pt(A0 + SWEEP * clamp01((value - min) / (max - min || 1)), R);
   return { cx: f2(x), cy: f2(y) };

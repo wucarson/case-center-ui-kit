@@ -1051,11 +1051,10 @@ button.wx-site:hover { background: var(--state-hover-bg); }
 .gg-v { stroke: var(--gg-c); transition: stroke calc(.4s * var(--dur)); }
 .gg-k { fill: color-mix(in srgb, var(--ink) 30%, var(--surface)); stroke: none; transition: fill calc(.4s * var(--dur)); }
 .gg-k.on { fill: var(--surface); }
-/* 危險時數值弧末端：白圈紅心＋光暈一亮一暗（1.6 秒一輪，每秒不到 1 次）；警告、正常不顯示。減少動態時光暈固定不閃 */
-.gg-h, .gg-p { display: none; }
-.gg.bad .gg-h, .gg.bad .gg-p { display: inline; }
+/* 危險時數值弧末端：光暈一亮一暗（1.6 秒一輪，每秒不到 1 次）；警告、正常不顯示。減少動態時光暈固定不閃 */
+.gg-h { display: none; }
+.gg.bad .gg-h { display: inline; }
 .gg-h { fill: var(--gg-c); filter: blur(3px); animation: gg-pulse 1.6s ease-in-out infinite; }
-.gg-p { fill: var(--gg-c); stroke: var(--surface); stroke-width: 1.8; }
 @keyframes gg-pulse { 0%, 100% { opacity: .2; } 50% { opacity: .9; } }
 @media (prefers-reduced-motion: reduce) { .gg-h { animation: none; opacity: .55; } }
 .gg text { font-size: 9px; fill: var(--weak); }

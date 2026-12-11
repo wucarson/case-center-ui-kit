@@ -62,14 +62,6 @@
       }
     },
     {
-      "name": "end",
-      "selector": ".gg .gg-p",
-      "element": "circle",
-      "classes": {
-        "gg-p": "數值弧末端（白圈紅心）：只在危險時顯示"
-      }
-    },
-    {
       "name": "glow",
       "selector": ".gg .gg-h",
       "element": "circle",
@@ -122,7 +114,7 @@
       "on": ".gg",
       "name": "danger",
       "mark": ".bad",
-      "description": "數值 ≥ 危險門檻：換危險色；數值弧末端出現白圈紅心，外圍光暈一亮一暗"
+      "description": "數值 ≥ 危險門檻：換危險色；數值弧末端光暈一亮一暗"
     },
     {
       "on": ".gg-k",

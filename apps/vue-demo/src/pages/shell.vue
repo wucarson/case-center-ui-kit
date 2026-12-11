@@ -1,13 +1,17 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onBeforeUnmount, ref } from 'vue';
 import { Button, Sidebar, TagSearch } from '@wucarson/amoebic-vue';
-import { CASE_TAGS, SHELL, currentTheme, setTheme, shellPageLabel } from '../../../shared/pages';
+import { CASE_TAGS, SHELL, currentTheme, setTheme, shellPageLabel, watchShellSize } from '../../../shared/pages';
 import Dashboard from './dashboard.vue';
 
-/** 外框：側欄＋頂部列區塊（選單鈕、麵包屑｜系統狀態 → 搜尋 → 語言 → 深淺色 → 通知 → 帳號；768px 以下搜尋收成圖示鈕）＋內容區。 */
+/** 外框：側欄（可收成圖示列；769–1024px 預設收合）＋頂部列區塊（側欄鈕、麵包屑｜系統狀態 → 搜尋 → 語言 → 深淺色 → 通知 → 帳號；768px 以下搜尋收成圖示鈕）＋內容區。 */
 const page = ref('home');
 const open = ref(false);
 const find = ref(false);
+const mini = ref(false);
+const phone = ref(false);
+onBeforeUnmount(watchShellSize((v) => (mini.value = v), (v) => (phone.value = v)));
+const menu = () => { if (phone.value) open.value = !open.value; else mini.value = !mini.value; };
 const theme = ref(currentTheme());
 const flip = () => { theme.value = theme.value === 'dark' ? 'light' : 'dark'; setTheme(theme.value); };
 const go = (k: string) => { page.value = k; open.value = false; };
@@ -16,11 +20,11 @@ const go = (k: string) => { page.value = k; open.value = false; };
 <template>
   <div class="ly-shell">
     <aside :class="['ly-nav', open && 'open']">
-      <Sidebar :groups="SHELL.groups" :value="page" :brand="SHELL.brand" aria-label="主選單" @update:value="go" />
+      <Sidebar :groups="SHELL.groups" :value="page" :collapsed="mini && !phone" :collapsible="!phone" :brand="SHELL.brand" aria-label="主選單" @update:value="go" @update:collapsed="(v: boolean) => (mini = v)" />
     </aside>
     <header :class="['ly-top', find && 'is-search']">
       <div class="ly-top-start">
-        <Button variant="ghost" icon="menu" class="ly-top-menu" :aria-label="open ? '關閉選單' : '開啟選單'" :aria-expanded="open" @click="open = !open" />
+        <Button variant="ghost" icon="menu" class="ly-top-menu" :aria-label="phone ? (open ? '關閉選單' : '開啟選單') : mini ? '展開側欄' : '收合側欄'" :aria-expanded="phone ? open : !mini" @click="menu" />
         <nav class="ly-crumb" aria-label="麵包屑"><a href="#">{{ SHELL.brand.name }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ shellPageLabel(page) }}</span></nav>
       </div>
       <div class="ly-top-end">

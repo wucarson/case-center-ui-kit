@@ -1,23 +1,27 @@
 import { Button, Sidebar, TagSearch } from '@wucarson/amoebic-react';
-import { useState } from 'react';
-import { CASE_TAGS, SHELL, currentTheme, setTheme, shellPageLabel } from '../../../shared/pages';
+import { useEffect, useState } from 'react';
+import { CASE_TAGS, SHELL, currentTheme, setTheme, shellPageLabel, watchShellSize } from '../../../shared/pages';
 import Dashboard from './dashboard';
 
-/** 外框：側欄＋頂部列區塊（選單鈕、麵包屑｜系統狀態 → 搜尋 → 語言 → 深淺色 → 通知 → 帳號；768px 以下搜尋收成圖示鈕）＋內容區。 */
+/** 外框：側欄（可收成圖示列；769–1024px 預設收合）＋頂部列區塊（側欄鈕、麵包屑｜系統狀態 → 搜尋 → 語言 → 深淺色 → 通知 → 帳號；768px 以下搜尋收成圖示鈕）＋內容區。 */
 export default function Shell() {
   const [page, setPage] = useState('home');
   const [open, setOpen] = useState(false);
   const [find, setFind] = useState(false);
+  const [mini, setMini] = useState(false);
+  const [phone, setPhone] = useState(false);
+  useEffect(() => watchShellSize(setMini, setPhone), []);
+  const menu = () => (phone ? setOpen(!open) : setMini(!mini));
   const [theme, setT] = useState(currentTheme);
   const flip = () => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); setT(t); };
   return (
     <div className="ly-shell">
       <aside className={open ? 'ly-nav open' : 'ly-nav'}>
-        <Sidebar groups={SHELL.groups} value={page} onChange={(k) => { setPage(k); setOpen(false); }} brand={SHELL.brand} aria-label="主選單" />
+        <Sidebar groups={SHELL.groups} value={page} onChange={(k) => { setPage(k); setOpen(false); }} collapsed={mini && !phone} onCollapsedChange={phone ? undefined : setMini} brand={SHELL.brand} aria-label="主選單" />
       </aside>
       <header className={find ? 'ly-top is-search' : 'ly-top'}>
         <div className="ly-top-start">
-          <Button variant="ghost" icon="menu" className="ly-top-menu" aria-label={open ? '關閉選單' : '開啟選單'} aria-expanded={open} onClick={() => setOpen(!open)} />
+          <Button variant="ghost" icon="menu" className="ly-top-menu" aria-label={phone ? (open ? '關閉選單' : '開啟選單') : mini ? '展開側欄' : '收合側欄'} aria-expanded={phone ? open : !mini} onClick={menu} />
           <nav className="ly-crumb" aria-label="麵包屑"><a href="#">{SHELL.brand.name}</a><span aria-hidden="true">/</span><span aria-current="page">{shellPageLabel(page)}</span></nav>
         </div>
         <div className="ly-top-end">

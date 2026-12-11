@@ -1,11 +1,11 @@
 <!-- 外框：側欄＋頂部列區塊（選單鈕、麵包屑｜系統狀態 → 搜尋 → 語言 → 深淺色 → 通知 → 帳號；768px 以下搜尋收成圖示鈕）＋內容區。 -->
 <div class="ly-shell">
   <aside class="ly-nav" [class.open]="open()">
-    <div ccSidebar [groups]="shell.groups" [value]="page()" (valueChange)="go($event)" [brand]="shell.brand" aria-label="主選單"></div>
+    <div ccSidebar [groups]="shell.groups" [value]="page()" (valueChange)="go($event)" [collapsed]="mini() && !phone()" (collapsedChange)="mini.set($event)" [collapsible]="!phone()" [brand]="shell.brand" aria-label="主選單"></div>
   </aside>
   <header class="ly-top" [class.is-search]="find()">
     <div class="ly-top-start">
-      <button ccButton variant="ghost" icon="menu" class="ly-top-menu" [attr.aria-label]="open() ? '關閉選單' : '開啟選單'" [attr.aria-expanded]="open()" (click)="open.set(!open())"></button>
+      <button ccButton variant="ghost" icon="menu" class="ly-top-menu" [attr.aria-label]="phone() ? (open() ? '關閉選單' : '開啟選單') : mini() ? '展開側欄' : '收合側欄'" [attr.aria-expanded]="phone() ? open() : !mini()" (click)="menu()"></button>
       <nav class="ly-crumb" aria-label="麵包屑"><a href="#">{{ shell.brand.name }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ label(page()) }}</span></nav>
     </div>
     <div class="ly-top-end">

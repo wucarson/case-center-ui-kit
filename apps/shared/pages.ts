@@ -151,3 +151,11 @@ export const MEASURE = {
 /** 外框頂部列的深淺色切換：讀目前主題（data-theme 或系統設定），切成另一個 */
 export const currentTheme = (): 'light' | 'dark' => (document.documentElement.dataset.theme as 'light' | 'dark') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 export const setTheme = (t: 'light' | 'dark') => { document.documentElement.dataset.theme = t; };
+
+/** 外框尺寸：769–1024px 側欄預設收成圖示列；768px 以下側欄改成抽屜（不收合）。回傳取消監聽 */
+export const watchShellSize = (onRail: (v: boolean) => void, onPhone: (v: boolean) => void) => {
+  const r = matchMedia('(min-width: 769px) and (max-width: 1024px)'), p = matchMedia('(max-width: 768px)');
+  const a = () => onRail(r.matches), b = () => onPhone(p.matches);
+  a(); b(); r.addEventListener('change', a); p.addEventListener('change', b);
+  return () => { r.removeEventListener('change', a); p.removeEventListener('change', b); };
+};

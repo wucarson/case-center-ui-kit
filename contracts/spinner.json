@@ -1,0 +1,81 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "spinner",
+  "title": "載入中",
+  "tier": "logic",
+  "logic": "core/progress.ts",
+  "description": "不知道要多久的等待：按鈕、文字旁的轉圈，顏色跟著文字；旁邊有文字時轉圈 aria-hidden、文字 role=\"status\"。已有內容重新載入時用區域重新載入（.busy＋aria-busy＋inert），160ms 後才蓋上半透明。",
+  "use": "按鈕送出中、檢查中；卡片、表格重新抓資料。",
+  "instead": [
+    {
+      "when": "知道完成比例",
+      "use": "progress"
+    },
+    {
+      "when": "第一次載入、還沒有內容",
+      "use": "skeleton"
+    }
+  ],
+  "parts": [
+    {
+      "name": "spinner",
+      "selector": ".spn",
+      "element": "span",
+      "classes": {
+        "spn": "轉圈",
+        "sm": "12px",
+        "lg": "24px",
+        "xl": "36px"
+      }
+    },
+    {
+      "name": "text",
+      "selector": ".spn-t",
+      "element": "span",
+      "classes": {
+        "spn-t": "轉圈＋文字"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "status"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "busy",
+      "selector": ".busy",
+      "element": "div",
+      "attrs": {
+        "aria-busy": {
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "classes": {
+        "busy": "區域重新載入：加在已有內容的外框上",
+        "spn-box": "展示頁的示意外框（不屬於元件，自己的 class 照常加）"
+      }
+    },
+    {
+      "name": "in-button",
+      "selector": ".is-load > .spin",
+      "element": "i",
+      "classes": {
+        "spin": "按鈕內的轉圈：用 Button 的 loading，不自己放"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    }
+  ],
+  "example": "<span class=\"spn-t\" role=\"status\"><span class=\"spn\" aria-hidden=\"true\"></span>正在同步 3 筆資料…</span>"
+}

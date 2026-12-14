@@ -39,3 +39,8 @@ export { Gauge, Meter, Sparkline, type GaugeProps, type MeterProps, type MeterVa
 export { TagSearch, type TagSearchProps, type TagSuggestion } from './TagSearch';
 export { Upload, type UploadProps, type UploadStatus } from './Upload';
 export { DataTable, DueCell, SortTh, type DataTableProps, type DueCellProps, type SortThProps, type TableColumn, type TableRow, type TableSort, type ThState } from './DataTable';
+export { Busy, Progress, ProgressRing, Spinner, type BusyProps, type ProgressProps, type ProgressRingProps, type SpinnerProps } from './Progress';
+export { Breadcrumb, type BreadcrumbProps, type Crumb } from './Breadcrumb';
+export { Accordion, type AccordionItem, type AccordionProps } from './Accordion';
+export { Drawer, type DrawerProps } from './Drawer';
+export { RangeSlider, Slider, type RangeSliderProps, type SliderProps } from './Slider';

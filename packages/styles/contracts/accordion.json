@@ -1,0 +1,61 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "accordion",
+  "title": "摺疊面板",
+  "tier": "logic",
+  "logic": "core/accordion.ts",
+  "description": "一列一個標題，點開看內容。用原生 details／summary（Enter、Space 開合，頁內搜尋自動展開）；同組 name 相同＝一次只開一列；停用列不能展開。",
+  "use": "常見問題、設定分組；次要、不必一次看完的內容。",
+  "instead": [
+    {
+      "when": "每列都要看",
+      "use": "直接展開寫在頁面上"
+    },
+    {
+      "when": "切換不同內容",
+      "use": "tabs"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".acc",
+      "element": "div",
+      "classes": {
+        "acc": "摺疊面板"
+      }
+    },
+    {
+      "name": "item",
+      "selector": ".acc-i",
+      "element": "details",
+      "classes": {
+        "acc-i": "一列",
+        "dis": "停用"
+      }
+    },
+    {
+      "name": "head",
+      "selector": ".acc-h",
+      "element": "summary",
+      "classes": {
+        "acc-h": "標題列"
+      }
+    },
+    {
+      "name": "content",
+      "selector": ".acc-c",
+      "element": "div",
+      "classes": {
+        "acc-c": "內容"
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter／Space",
+      "action": "開合目前這列"
+    }
+  ],
+  "example": "<div class=\"acc\"><details class=\"acc-i\" name=\"faq\"><summary class=\"acc-h\">什麼時候會收到到期提醒？<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">到期前 3 天與當天早上 9 點各通知一次。</div></details></div>"
+}

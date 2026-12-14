@@ -59,11 +59,13 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 區塊標題＋動作（section-actions） | `.ly-panel-head`＋`Button` | 卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。 |
 | 表單操作列（form-actions） | `Button`＋`Button` | 表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。 |
 
-## 元件（45 個）
+## 元件（51 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
 |---|---|---|---|
+| 摺疊面板（accordion） | `Accordion` | 常見問題、設定分組；次要、不必一次看完的內容。 | 每列都要看 → 直接展開寫在頁面上；切換不同內容 → `Tabs` |
 | 頭像群組（avatar-group） | `AvatarGroup` | 列表、卡片上的負責人、成員。 | 需要看到完整名單 → `DataTable` |
 | 長條圖（bar-chart） | `BarChart` | 比較各類別的數量（每天告警數、各站點件數）。 | 看隨時間的趨勢 → `LineChart`；每根要再分組成 → `StackedChart`；類別超過 12 個或要精確比對 → `DataTable` |
+| 麵包屑（breadcrumb） | `Breadcrumb` | 兩層以上的頁面：詳情頁、設定子頁。 | 只有一層 → 不放；同層切換 → `Tabs` |
 | 按鈕（button） | `Button` | 執行一個動作：儲存、送出、取消、刪除。一個畫面只放一個主要按鈕。 | 前往另一頁，而且是句子的一部分 → 連結；立即切換開或關 → `Switch` |
 | 提示訊息（callout） | `Callout` | 說明、提醒、載入失敗等需要留在頁面上的訊息。 | 操作結果的短暫回饋 → `Toaster` |
 | 核取方塊（checkbox） | `Checkbox`、`CheckboxList` | 從清單中勾選多個項目，送出後才生效。 | 切換後立即生效 → `Switch`；只能選一個 → `RadioGroup` |
@@ -73,6 +75,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 詳情頁籤（detail-tabs） | `DetailTabs` | 專案、案件詳情頁的主要分區。 | 列表的篩選分類 → `Tabs` |
 | 確認對話框（dialog） | `ConfirmDialog` | 刪除、結案等不能復原或影響範圍大的動作。 | 可以復原 → toast（附「復原」） |
 | 拖移排序（drag-sort） | `DragSort` | 欄位顯示順序、覆核順序。 | 跨群組移動 → menu（「移動到…」） |
+| 側邊抽屜（drawer） | `Drawer` | 列表點一列看詳情；手機的篩選面板。 | 必須先決定才能繼續 → `ConfirmDialog`；只是補充說明 → `InfoPopover` |
 | 空狀態（empty-state） | `EmptyState` | 列表、表格、面板沒有資料時。 | 只是某一個欄位沒有值 → 直接顯示「—」 |
 | 篩選標籤（filter-chips） | `FilterChips` | 列表頁的篩選列。 | 選擇條件本身 → `MultiSelect` |
 | 表單欄位（form-field） | `FormField`、`TextField` | 表單裡的文字輸入；下拉、多選放進來時也用同一個外框。單選、勾選清單、日期要標籤與錯誤訊息時，用群組（group）。 | 系統帶入、不能修改的值 → form-field 的唯讀狀態（.ro）；從固定選項挑一個 → `Combo` |
@@ -87,12 +90,15 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 分頁（pagination） | `Pagination` | 列表、表格超過一頁時。 | 資料不多 → 一次顯示完，不分頁 |
 | 期間選擇（period-picker） | `PeriodPicker` | 報表、儀表板的資料期間。 | 只選一天 → `DatePicker` |
 | 圓餅圖（pie-chart） | `PieChart` | 一個整體的組成比例（各類告警佔比），2–5 個部分。 | 部分超過 5 個或比例接近 → `BarChart`；只是狀態分布、不需要圓形 → `SegmentedBar` |
+| 進度條（progress） | `Progress` | 上傳、匯出、批次處理、步驟進度。 | 不知道要多久 → `Spinner`；已知範圍的量測值（容量、分數） → `Meter` |
 | 單選（radio-group） | `RadioGroup` | 選項少、需要同時看到所有選項時。 | 選項超過 5 個 → `Combo`；切換檢視或篩選，選項很短 → `Segmented` |
 | 分段統計條（segmented-bar） | `SegmentedBar` | 工單狀態分布。 | 分類超過 5 個 → 長條圖 |
 | 分段切換（segmented） | `Segmented` | 切換檢視、時間範圍等短選項。 | 選項文字長或需要說明 → `RadioGroup` |
 | 側邊選單（sidebar） | `Sidebar` | 全站主要導覽。 | 同一頁內切換內容 → `Tabs` |
 | 骨架（skeleton） | `Skeleton` | 人員列、卡片等載入中的佔位。 | 很快完成的動作（例：儲存） → button 的送出中狀態（.is-load） |
+| 滑桿（slider） | `Slider` | 透明度、音量、縮放；價格、日期等區間篩選。 | 要輸入精確數字 → form-field（數字欄位）；只有幾個選項 → `Segmented` |
 | 迷你趨勢線（sparkline） | `Sparkline` | 表格、清單、統計卡或句子裡看走勢（各站點負載、近 24 小時）。 | 要讀精確數值或比較多條線 → `LineChart`；只看目前值落在哪個區間 → `Gauge` |
+| 載入中（spinner） | `Spinner` | 按鈕送出中、檢查中；卡片、表格重新抓資料。 | 知道完成比例 → `Progress`；第一次載入、還沒有內容 → `Skeleton` |
 | 堆疊圖（stacked-chart） | `StackedChart` | 同時看總量與組成（各區告警依等級）。 | 只有一個系列 → `BarChart`；只看一個整體的組成 → `PieChart` |
 | 追蹤星號（star-toggle） | `StarToggle` | 追蹤案件、專案，之後在「我追蹤的」找得到。 | 要打分數 → 另外設計評分元件（star-toggle 只有追蹤／不追蹤） |
 | 統計卡（stat-row） | `StatRow` | 報表、總覽頁的 KPI。 | 超過 4 個數字 → 分組或表格 |

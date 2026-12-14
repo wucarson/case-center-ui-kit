@@ -1,6 +1,6 @@
-import { forwardRef, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react';
+import { forwardRef, useEffect, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react';
 import { focusNth } from '@wucarson/amoebic-core/choice';
-import { periodIndex, periodKey, periodText, placePeriodPill } from '@wucarson/amoebic-core/date';
+import { periodIndex, periodKey, periodText, placePeriodPill, watchPeriodPill } from '@wucarson/amoebic-core/date';
 import { PERIODS, todayISO, type PeriodKey } from '@wucarson/amoebic-core/dates';
 import { Icon } from './Icon';
 import { FormValue, leaveHandler, useControlled, useFieldRef, type FieldProps } from './form';
@@ -30,6 +30,7 @@ export const PeriodPicker = forwardRef<HTMLElement, PeriodPickerProps>(function 
   const pill = useRef<HTMLElement>(null);
   const cur = periodIndex(value);
   useLayoutEffect(() => placePeriodPill(ps.current, pill.current), [value]);
+  useEffect(() => watchPeriodPill(ps.current, pill.current), []);
   const onKeyDown = (e: KeyboardEvent) => {
     const n = periodKey(cur, e.key);
     if (n === null || disabled) return;

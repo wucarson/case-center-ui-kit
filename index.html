@@ -1399,6 +1399,14 @@ a.lit.new.hv { background: color-mix(in srgb, var(--primary) 12%, var(--surface)
 .ly-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-height: 48px;; padding-inline: var(--blk-pad, 24px); }   /* 標題列內縮一個區塊內距：標題與麵包屑、卡片內文對齊 */
 .ly-head h1 { margin: 0; min-width: 0; font-size: calc(28px * var(--fs-k) * var(--k-display)); line-height: var(--t-display-lh); font-weight: var(--t-display-w); letter-spacing: var(--t-display-ls); overflow-wrap: anywhere; }
 .ly-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.ly-tools .ps-r { text-align: end; }   /* 期間的日期與選擇器右緣對齊 */
+@media (max-width: 540px) {   /* 手機：頁首工具換到下一列並撐滿 */
+  .ly-head > .ly-tools { flex: 1 1 100%; margin-left: 0; }
+  .ly-tools > :has(> .ps) { flex: 1 1 100%; min-width: 0; }
+  .ly-tools .ps { display: flex; width: 100%; }
+  .ly-tools .ps > span { flex: 1 1 auto; justify-content: center; padding-inline: 8px; }
+  .ly-tools .ps-r { text-align: start; }
+}
 .ly-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: calc(8px - var(--layout-gap)); }   /* 篩選貼近它篩的表格 */
 .ly-body { min-width: 0; display: flex; flex-direction: column; gap: var(--layout-gap); }
 .ly-panel { min-width: 0; padding: var(--blk-pad, 24px); border-radius: var(--blk-r, var(--r-2xl)); background: var(--surface); box-shadow: var(--shadow); }
@@ -1438,12 +1446,12 @@ fieldset.ly-panel { margin: 0; border: 0; }
 .ly-panel .lst .lit { padding-inline: calc(var(--blk-pad, 24px) - 8px); border-radius: calc(var(--blk-r, var(--r-2xl)) - 8px); }
 .ly-nav { --nav-r: var(--r-2xl); }
 .ly-nav .sd :is(.sd-it, .sd-ind, .sd-tg) { border-radius: calc(var(--nav-r) - 8px); }
-.ly-top { --top-r: var(--r-2xl); }
+.ly-top { --top-r: var(--r-2xl); --top-in: 12px; }   /* --top-in：按鈕離頂部列上下緣的距離 */
+.ly-top :is(.b2, .ly-top-search .search) { border-radius: calc(var(--top-r) - var(--top-in)); }   /* 內圓角＝外圓角－間距 */
 /* 內容區塊左右邊緣與頂部列對齊（離側欄與畫面右緣 16px）；頂部列內距 24px，內文與區塊內文對齊 */
 .ly-main { padding-inline: 16px; }
 /* 手機側欄抽屜的遮罩：點一下關閉 */
 .ly-scrim { display: none; }
-.ly-top .ly-top-search .search { border-radius: calc(var(--top-r) - 12px); }   /* 搜尋離頂部列上下緣 12px */
 /* 大螢幕：總覽與列表撐滿內容欄（卡片網格自動多排幾欄）；詳情、表單限寬並靠左，起點與頂部列對齊 */
 .ly-page:is([data-layout="dashboard"], [data-layout="list-page"]) { max-width: none; }
 .ly-page[data-layout="error-page"] { margin-inline: auto; }   /* 錯誤頁維持置中 */
@@ -1513,7 +1521,7 @@ fieldset.ly-panel { margin: 0; border: 0; }
   .cell .lym-z .ly-page[data-layout="dashboard"] .ly-wide { grid-column: span 2; }
   .cell .lym-z .ly-top .ly-top-search .search { border-radius: calc(var(--top-r) - 12px); }
   .cell .lym-z .ly-shell { --layout-gutter: 24px; }
-  .cell .lym-z .ly-top { --top-gap: 16px; --top-x: 16px; top: 16px; width: auto; min-height: 56px; margin: 16px 16px 0; padding: 0 23px; --top-r: var(--r-2xl); }
+  .cell .lym-z .ly-top { --top-gap: 16px; --top-x: 16px; top: 16px; width: auto; min-height: 56px; margin: 16px 16px 0; padding: 0 23px; --top-r: var(--r-2xl); --top-in: 12px; }
   .cell .lym-z .ly-main { padding-inline: 16px; }
   .cell .lym-z .ly-top::before { left: -17px; right: -17px; height: 17px; }
   .cell .lym-z .ly-nav { padding: 16px 0 16px 16px; }
@@ -1612,7 +1620,7 @@ fieldset.ly-panel { margin: 0; border: 0; }
 }
 @media (max-width: 768px) {   /* 手機：區塊離邊緣 16px；搜尋收成圖示鈕，點開才展開成整列 */
   .ly-shell { --layout-gutter: 16px; }
-  .ly-top { --top-gap: 16px; --top-x: 16px; top: calc(var(--top-gap) + env(safe-area-inset-top, 0px)); min-height: 48px; margin: calc(var(--top-gap) + env(safe-area-inset-top, 0px)) var(--top-x) 0; padding: 0 7px; --top-r: 16px; }
+  .ly-top { --top-gap: 16px; --top-x: 16px; top: calc(var(--top-gap) + env(safe-area-inset-top, 0px)); min-height: 48px; margin: calc(var(--top-gap) + env(safe-area-inset-top, 0px)) var(--top-x) 0; padding: 0 7px; --top-r: 16px; --top-in: 8px; }
   .ly-top .ly-top-search .search { border-radius: calc(var(--top-r) - 8px); }
   .ly-top::before { height: calc(var(--top-gap) + env(safe-area-inset-top, 0px) + 1px); }
   .ly-nav { padding: calc(16px + env(safe-area-inset-top, 0px)) 0 16px 16px; }

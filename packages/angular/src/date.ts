@@ -1,7 +1,7 @@
-import { booleanAttribute, Component, ElementRef, afterRenderEffect, computed, effect, inject, input, model, signal, viewChild } from '@angular/core';
+import { booleanAttribute, Component, DestroyRef, ElementRef, afterNextRender, afterRenderEffect, computed, effect, inject, input, model, signal, viewChild } from '@angular/core';
 import {
   MONTH_NEXT, MONTH_PREV, canPickDay, dateFieldLabel, dateGridKey, dayClass, isDateOpenKey, monthTitle, periodIndex, periodKey, periodText,
-  placeDaySel, placePeriodPill, shiftView, viewOf, type MonthView,
+  placeDaySel, placePeriodPill, shiftView, watchPeriodPill, viewOf, type MonthView,
 } from '@wucarson/amoebic-core/date';
 import { focusNth } from '@wucarson/amoebic-core/choice';
 import { cx, onOutsidePointer } from '@wucarson/amoebic-core/dom';
@@ -108,6 +108,9 @@ export class PeriodPicker {
   constructor() {
     // 選中片：量選中項目的位置（量法同展示牆）
     afterRenderEffect(() => { this.value(); placePeriodPill(this.ps().nativeElement, this.pill().nativeElement); });
+    const stop = { fn: () => {} };
+    afterNextRender(() => { stop.fn = watchPeriodPill(this.ps().nativeElement, this.pill().nativeElement); });
+    inject(DestroyRef).onDestroy(() => stop.fn());
   }
 
   protected onKey(e: KeyboardEvent) {

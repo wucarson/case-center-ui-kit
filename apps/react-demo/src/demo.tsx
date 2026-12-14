@@ -3,7 +3,7 @@ import type { ComponentType } from 'react';
 import { CASES, type Case } from '../../shared/cases';
 import '@wucarson/amoebic-styles/components.css';
 import '../../shared/case.css';
-import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-react';
+import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-react';
 import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-react';
 import { styleOf } from './style';
 import { FormsDemo } from './forms';
@@ -37,6 +37,7 @@ const RENDER: Record<string, ComponentType<any>> = {
   dialog: ConfirmDialog,
   toast: Toast,
   'info-popover': InfoPopover,
+  tooltip: ({ icon, btn, ...p }: any) => <div className="tt-demo"><Tooltip {...p}><Button variant="outline" icon={icon} aria-label={btn} /></Tooltip></div>,
   'date-picker': DatePicker,
   'time-picker': TimePicker,
   'period-picker': PeriodPicker,

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { h, type Component } from 'vue';
 import { CASES } from '../../shared/cases';
-import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-vue';
+import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-vue';
 import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-vue';
 
 // 放在 FormField 裡的下拉／多選：field 是外框的設定
@@ -14,6 +14,8 @@ const listItems = (p: Record<string, any>) => h('ul', { class: 'lst', style: 'wi
 const sparkCase = (p: Record<string, any>) => { const { row, text, ...rest } = p; return row
   ? h('div', { class: 'spl', style: 'width:100%' }, [h('div', { class: row.hi ? 'spr hi' : 'spr' }, [h('span', row.label), h(Sparkline, rest as any), h('b', { class: 'num' }, row.num)])])
   : h('p', { class: 'spk-p' }, (text as any[]).map((t) => (typeof t === 'string' ? t : h(Sparkline, t)))); };
+// 提示：外層 .tt-demo，觸發按鈕放插槽
+const tooltipCase = (p: Record<string, any>) => { const { icon, btn, ...rest } = p; return h('div', { class: 'tt-demo' }, [h(Tooltip, rest as any, () => h(Button, { variant: 'outline', icon, 'aria-label': btn } as any))]); };
 // 量表：外層 .mts
 const meterCase = (p: Record<string, any>) => h('div', { class: 'mts', style: 'width:100%' }, [h(Meter, p as any)]);
 // 自訂儲存格：badge 欄用插槽放狀態徽章
@@ -33,6 +35,7 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   dialog: () => ConfirmDialog,
   toast: () => Toast,
   'info-popover': () => InfoPopover,
+  tooltip: () => tooltipCase as unknown as Component,
   'date-picker': () => DatePicker,
   'time-picker': () => TimePicker,
   'period-picker': () => PeriodPicker,

@@ -179,6 +179,17 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v2', props: { title: '已移除成員', detail: '王小明', action: { label: '復原' } } },
     { id: 'v3', props: { title: '已儲存', action: { label: '同步到 ERP' } } },
   ],
+  // 提示：icon、btn 是觸發按鈕的圖示與 aria-label；滑過的案例 delay 0（比對只等 100ms）
+  tooltip: [
+    { id: 'v0', props: { label: '複製連結', icon: 'copy', btn: '複製', defaultOpen: true } },
+    { id: 'v1', props: { label: '搜尋', shortcut: '/', icon: 'search', btn: '搜尋', defaultOpen: true } },
+    { id: 'v2', props: { label: '重新整理', shortcut: 'R', icon: 'refresh', btn: '重新整理', side: 'bottom', defaultOpen: true } },
+    { id: 'v3', props: { label: '依里程碑權重加總；沒設權重的里程碑平均分配剩下的比例', icon: 'eye', btn: '預覽', defaultOpen: true } },
+    { id: 's0', props: { label: '搜尋', shortcut: '/', icon: 'search', btn: '搜尋' } },
+    { id: 's1', props: { label: '搜尋', shortcut: '/', icon: 'search', btn: '搜尋', delay: 0 }, interact: { type: 'hover' } },
+    { id: 's2', props: { label: '搜尋', shortcut: '/', icon: 'search', btn: '搜尋' }, interact: { type: 'focus' } },
+    { id: 's3', props: { label: '搜尋', shortcut: '/', icon: 'search', btn: '搜尋', side: 'bottom', defaultOpen: true } },
+  ],
   'info-popover': [
     { id: 'v0', props: { label: '加權進度', value: '68%', valueNote: '3 / 5 個里程碑', children: '依里程碑權重加總；沒設權重的平均分配。' } },
     { id: 'v1', props: { label: '加權進度', value: '68%', valueNote: '3 / 5 個里程碑', children: '依里程碑權重加總；沒設權重的平均分配。', defaultOpen: true } },

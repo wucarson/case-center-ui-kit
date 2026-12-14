@@ -1036,6 +1036,46 @@
       ]
     ]
   },
+  "tooltip": {
+    "title": "提示",
+    "wide": false,
+    "variants": [
+      [
+        "標準 Default",
+        "<div class=\"tt-demo\"><span class=\"tt-w\"><span class=\"b2 ico\" role=\"button\" tabindex=\"0\" aria-label=\"複製\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2\"/></svg></span><span class=\"tt show\" role=\"tooltip\">複製連結</span></span></div>"
+      ],
+      [
+        "快捷鍵 Shortcut",
+        "<div class=\"tt-demo\"><span class=\"tt-w\"><span class=\"b2 ico\" role=\"button\" tabindex=\"0\" aria-label=\"搜尋\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4 4\"/></svg></span><span class=\"tt show\" role=\"tooltip\">搜尋<kbd>/</kbd></span></span></div>"
+      ],
+      [
+        "翻到下方 Below",
+        "<div class=\"tt-demo\"><span class=\"tt-w\"><span class=\"b2 ico\" role=\"button\" tabindex=\"0\" aria-label=\"重新整理\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4\"/></svg></span><span class=\"tt show below\" role=\"tooltip\">重新整理<kbd>R</kbd></span></span></div>"
+      ],
+      [
+        "換行 Wrap",
+        "<div class=\"tt-demo\"><span class=\"tt-w\"><span class=\"b2 ico\" role=\"button\" tabindex=\"0\" aria-label=\"預覽\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></span><span class=\"tt show\" role=\"tooltip\">依里程碑權重加總；沒設權重的里程碑平均分配剩下的比例</span></span></div>"
+      ]
+    ],
+    "states": [
+      [
+        "Hidden",
+        "<div class=\"tt-demo\"><span class=\"tt-w\"><span class=\"b2 ico\" role=\"button\" tabindex=\"0\" aria-label=\"搜尋\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4 4\"/></svg></span><span class=\"tt\" role=\"tooltip\">搜尋<kbd>/</kbd></span></span></div>"
+      ],
+      [
+        "Hover",
+        "<div class=\"tt-demo\"><span class=\"tt-w\"><span class=\"b2 ico hv\" role=\"button\" tabindex=\"0\" aria-label=\"搜尋\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4 4\"/></svg></span><span class=\"tt show\" role=\"tooltip\">搜尋<kbd>/</kbd></span></span></div>"
+      ],
+      [
+        "Focus",
+        "<div class=\"tt-demo\"><span class=\"tt-w\"><span class=\"b2 ico is-focus\" role=\"button\" tabindex=\"0\" aria-label=\"搜尋\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4 4\"/></svg></span><span class=\"tt show\" role=\"tooltip\">搜尋<kbd>/</kbd></span></span></div>"
+      ],
+      [
+        "Below",
+        "<div class=\"tt-demo\"><span class=\"tt-w\"><span class=\"b2 ico\" role=\"button\" tabindex=\"0\" aria-label=\"搜尋\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4 4\"/></svg></span><span class=\"tt show below\" role=\"tooltip\">搜尋<kbd>/</kbd></span></span></div>"
+      ]
+    ]
+  },
   "info-popover": {
     "title": "說明氣泡",
     "wide": false,

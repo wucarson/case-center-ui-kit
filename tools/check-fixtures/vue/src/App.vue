@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Button, Checkbox, Combo, DataTable, DatePicker, FormField, RadioGroup, StatusBadge, Switch, TagSearch, TextField } from '@wucarson/amoebic-vue';
+import { Button, Checkbox, Combo, DataTable, Tooltip, DatePicker, FormField, RadioGroup, StatusBadge, Switch, TagSearch, TextField } from '@wucarson/amoebic-vue';
 import { tokens } from '@wucarson/amoebic-tokens'; // @expect imports
 
 const on = ref(false);
@@ -73,6 +73,8 @@ const cols = [{ key: 'status', label: '狀態' }];
       <template #cell-pick="{ row }"><Checkbox :aria-label="row.id" /></template> <!-- @expect pattern:selectable -->
     </DataTable>
     <DataTable label="勾選" :columns="cols" :rows="rows" selectable />
+    <Button variant="outline" icon="search" aria-label="搜尋" title="搜尋" /> <!-- @expect pattern:Tooltip -->
+    <Tooltip label="搜尋"><Button variant="outline" icon="search" aria-label="搜尋" /></Tooltip>
     <div class="seg" role="radiogroup" aria-label="期間"><i></i><span :class="{ on }" role="radio" :aria-checked="on" tabindex="0">日</span></div>
     <div :style="{ width: '100%', padding: '2px' }">{{ on ? 'a < b' : '' }}</div>
     <!-- amoebic-ignore hand-made: 第三方地圖的縮放按鈕 -->

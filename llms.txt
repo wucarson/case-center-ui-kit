@@ -1,6 +1,6 @@
 # Amoebic UI
 
-> 個人用的介面元件庫：44 個元件、6 種版型、10 個積木，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
+> 個人用的介面元件庫：45 個元件、6 種版型、10 個積木，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
 
 用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；畫面用版型＋積木＋元件拼，不寫自訂 CSS；顏色、間距、字級用 token；要改外觀就改 `--state-*`、`--control-*`、`--color-*`；完成前跑 `npx amoebic check --changed`。
 
@@ -55,6 +55,7 @@
 - [時間選擇（time-picker）](https://wucarson.github.io/case-center-ui-kit/contracts/time-picker.json)：選一個時間點，例：開始時間、提醒時間。
 - [歷程（timeline）](https://wucarson.github.io/case-center-ui-kit/contracts/timeline.json)：案件、工單的變更紀錄。
 - [提示（toast）](https://wucarson.github.io/case-center-ui-kit/contracts/toast.json)：儲存、送出、移除之後告知結果；可附「復原」。
+- [提示（tooltip）](https://wucarson.github.io/case-center-ui-kit/contracts/tooltip.json)：只有圖示的按鈕、縮寫或被截斷的文字。
 - [檔案上傳（upload）](https://wucarson.github.io/case-center-ui-kit/contracts/upload.json)：案件、工單附件。
 
 ## 版型

@@ -50,6 +50,8 @@ const STAT3 = [{ label: '進行中案件', value: 42, unit: '件', hot: true }, 
 const TB_COLS = [{ key: 'id', label: '案號', sortable: true }, { key: 'nm', label: '名稱' }, { key: 'due', label: '到期日', sortable: true }];
 const TB_ROW = [{ key: 'id', label: '案號', cell: 'id' }, { key: 'nm', label: '名稱' }];
 // 自訂儲存格：status 欄放狀態徽章（badge＝要換成徽章的欄位 key；徽章文字、色調取自同一列的 status、tone）
+// 勾選：四列，selected 是勾選列的 key（第一欄的值）
+const TB_SEL = (selected: string[]) => ({ ...TB_BADGE, label: '案件列表', selectable: true, selected, rows: [{ id: 'C-1042', nm: '官網改版', status: '進行中', tone: 'active' }, { id: 'C-1038', nm: '機房巡檢', status: '已結案', tone: 'closed' }, { id: 'C-1051', nm: '報表模組', status: '規劃中', tone: 'plan' }, { id: 'C-1047', nm: '行動版調整', status: '進行中', tone: 'active' }] });
 const TB_BADGE = { label: '案件列表', columns: [{ key: 'id', label: '案號', cell: 'id' }, { key: 'nm', label: '名稱' }, { key: 'status', label: '狀態' }], rows: [{ id: 'C-1042', nm: '官網改版', status: '進行中', tone: 'active' }, { id: 'C-1038', nm: '機房巡檢', status: '已結案', tone: 'closed' }], cols: '76px minmax(0,1fr) 84px', badge: 'status', style: 'width:100%' };
 const DUE = (due: string) => ({ due, today: '2026-11-12' });
 const SEG4 = [{ label: '進行中', value: 43 }, { label: '待審核', value: 18 }, { label: '已完成', value: 55 }, { label: '未開始', value: 12 }];
@@ -396,11 +398,15 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v0', props: { label: '案件列表', columns: TB_COLS, rows: [], sort: { key: 'due', dir: 'asc' }, cols: '1fr 1fr 1fr', style: 'width:100%' } },
     { id: 'v1', group: [DUE('11-09'), DUE('11-12'), DUE('11-14'), DUE('11-28')], wrap: 'display:flex;flex-direction:column;gap:8px;align-self:center' },
     { id: 'v2', props: TB_BADGE },
+    { id: 'v3', props: TB_SEL(['C-1042', 'C-1051']) },
     { id: 's0', props: { label: '到期日', state: 'none' } },
     { id: 's1', props: { label: '到期日', state: 'asc' } },
     { id: 's2', props: { label: '到期日', state: 'desc' } },
     { id: 's3', props: { label: '案件列表', columns: TB_ROW, rows: [{ id: 'C-1042', nm: '官網改版' }], header: false, cols: 'auto 1fr', style: 'width:100%' }, interact: { type: 'hover', selector: '.tr' } },
     { id: 's4', props: DUE('11-09') },
     { id: 's5', props: DUE('11-14') },
+    { id: 's6', props: TB_SEL(['C-1042', 'C-1038', 'C-1051', 'C-1047']) },
+    // 都沒勾：不給 selected（由表格自己記），給點擊測試用
+    { id: 's7', props: (({ selected, ...p }) => p)(TB_SEL([])) },
   ],
 };

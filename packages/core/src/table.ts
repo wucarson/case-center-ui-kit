@@ -36,7 +36,27 @@ export function sortRows<T>(rows: readonly T[], sort: TableSort, value: (row: T,
 }
 /** 欄寬：每欄一段 grid-template-columns，沒給就用展示牆預設 */
 export const TABLE_COLS = '76px minmax(0, 1fr) 84px 132px';
-export const rowClass = (header?: boolean) => cx('tr', header && 'hd');
+export const rowClass = (header?: boolean, selected?: boolean) => cx('tr', header && 'hd', selected && 'on');
+
+/* ---- 勾選 selectable：第一欄核取方塊、表頭全選本頁（部分選取為半選）；選中的列 .on 淡主色底。selected 是勾選列的 key ---- */
+export const SELECT_COL = '20px';
+/** 勾選時的欄寬：前面加一欄核取方塊 */
+export const selectCols = (cols: string = TABLE_COLS) => `${SELECT_COL} ${cols}`;
+export type SelectAll = 'on' | 'some' | 'none';
+const picked = (selected: readonly string[], keys: readonly string[]) => keys.filter((k) => selected.includes(k)).length;
+/** 表頭全選：本頁全選＝on、部分＝some（半選）、都沒選＝none */
+export function selectAllState(selected: readonly string[], keys: readonly string[]): SelectAll {
+  const n = picked(selected, keys);
+  return n === 0 ? 'none' : n === keys.length ? 'on' : 'some';
+}
+/** 讀屏：「全選本頁（已選 2／4）」 */
+export const selectAllLabel = (selected: readonly string[], keys: readonly string[]) => { const n = picked(selected, keys); return n ? `全選本頁（已選 ${n}／${keys.length}）` : '全選本頁'; };
+export const selectRowLabel = (name: string) => `選取 ${name}`;
+/** 勾／取消一列 */
+export const toggleKey = (selected: readonly string[], key: string) => (selected.includes(key) ? selected.filter((k) => k !== key) : [...selected, key]);
+/** 表頭：本頁已全選就取消本頁，否則選滿本頁（其他頁的勾選保留） */
+export const toggleAll = (selected: readonly string[], keys: readonly string[]) =>
+  selectAllState(selected, keys) === 'on' ? selected.filter((k) => !keys.includes(k)) : [...selected, ...keys.filter((k) => !selected.includes(k))];
 export const thLabel = (label: string, s: ThState) => `${label}，${s === 'asc' ? '升冪' : s === 'desc' ? '降冪' : '未排序'}，按 Enter 切換排序`;
 
 /* ---- 到期欄 due-cell ---- */

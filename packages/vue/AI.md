@@ -68,7 +68,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 提示訊息（callout） | `Callout` | 說明、提醒、載入失敗等需要留在頁面上的訊息。 | 操作結果的短暫回饋 → `Toaster` |
 | 核取方塊（checkbox） | `Checkbox`、`CheckboxList` | 從清單中勾選多個項目，送出後才生效。 | 切換後立即生效 → `Switch`；只能選一個 → `RadioGroup` |
 | 下拉選單（combo） | `Combo` | 選項超過 5 個、或要能打字找的單選。 | 選項 2–5 個且都要看得到 → `RadioGroup`；要選多個 → `MultiSelect` |
-| 資料表格（data-table） | `DataTable`、`DueCell`、`SortTh` | 案件、工單、專案列表。 | 少於 5 筆且欄位少 → 卡片清單 |
+| 資料表格（data-table） | `DataTable`、`DueCell`、`SortTh` | 案件、工單、專案列表；可勾選多列做批次處理（selectable，搭配 bulk-bar 積木）。 | 少於 5 筆且欄位少 → 卡片清單 |
 | 日期選擇（date-picker） | `DatePicker` | 選一天，例：到期日、結束日期。 | 要選一段期間 → `PeriodPicker` |
 | 詳情頁籤（detail-tabs） | `DetailTabs` | 專案、案件詳情頁的主要分區。 | 列表的篩選分類 → `Tabs` |
 | 確認對話框（dialog） | `ConfirmDialog` | 刪除、結案等不能復原或影響範圍大的動作。 | 可以復原 → toast（附「復原」） |

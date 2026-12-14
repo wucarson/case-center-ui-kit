@@ -1,8 +1,10 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import {
-  dueTag, dueText, flipRows, isSortKey, measureRows, nextSort, rowClass, sortRows, tagClass, thAriaSort, thLabel, thState, todayIso,
+  dueTag, dueText, flipRows, isSortKey, measureRows, nextSort, rowClass, selectAllLabel, selectAllState, selectCols, selectRowLabel, sortRows, tagClass, thAriaSort, thLabel, thState, todayIso, toggleAll, toggleKey,
   type TableColumn, type TableSort, type ThState,
 } from '@wucarson/amoebic-core/table';
+import { Checkbox } from './Checkbox';
+import { useControlled } from './form';
 import { cx, styleOf } from './util';
 
 export type { TableColumn, TableSort, ThState };
@@ -69,12 +71,19 @@ export interface DataTableProps {
   today?: string;
   /** 自訂儲存格：欄位 key → 畫出內容（例：狀態徽章）；沒給的欄照常顯示文字 */
   cells?: Record<string, (row: TableRow) => ReactNode>;
+  /** 第一欄加核取方塊，表頭可全選本頁；搭配表格上方的批次列（bulk-bar 積木） */
+  selectable?: boolean;
+  /** 勾選列的 key（受控）；key 是 row.key，沒給用第一欄的值 */
+  selected?: string[];
+  defaultSelected?: string[];
+  onSelectedChange?: (keys: string[]) => void;
   className?: string;
   style?: string | CSSProperties;
 }
 
 /** 資料表格：點表頭排序，換順序時各列滑到新位置；到期欄自動標逾期與即將到期。 */
-export function DataTable({ label, columns, rows, sort: sortProp, onSortChange, cols, header = true, today, cells, className, style }: DataTableProps) {
+export function DataTable({ label, columns, rows, sort: sortProp, onSortChange, cols, header = true, today, cells, selectable, selected, defaultSelected, onSelectedChange, className, style }: DataTableProps) {
+  const [sel, setSel] = useControlled<string[]>(selected, defaultSelected, onSelectedChange, []);
   const [own, setOwn] = useState<TableSort>({ key: null, dir: 'asc' });
   const sort = sortProp ?? own;
   const root = useRef<HTMLDivElement>(null);
@@ -89,18 +98,21 @@ export function DataTable({ label, columns, rows, sort: sortProp, onSortChange, 
     if (!sortProp) setOwn(next);
     onSortChange?.(next);
   };
-  const grid = cols ? { gridTemplateColumns: cols } : undefined;
+  const grid = selectable ? { gridTemplateColumns: selectCols(cols) } : cols ? { gridTemplateColumns: cols } : undefined;
+  const keys = sorted.map(keyOf), all = selectAllState(sel, keys);
   return (
-    <div ref={root} className={cx('tb', className)} role="table" aria-label={label} style={styleOf(style)}>
+    <div ref={root} className={cx('tb', selectable && 'sel', className)} role="table" aria-label={label} style={styleOf(style)}>
       {header && (
         <div className={rowClass(true)} role="row" style={grid}>
+          {selectable && <div className="tb-ck" role="columnheader"><Checkbox checked={all === 'on'} indeterminate={all === 'some'} aria-label={selectAllLabel(sel, keys)} onChange={() => setSel(toggleAll(sel, keys))} /></div>}
           {columns.map((c) => c.sortable
             ? <SortTh key={c.key} label={c.label} state={thState(sort, c.key)} onSort={() => sortBy(c.key)} />
             : <span key={c.key} role="columnheader" className={c.cell === 'nm' ? 'nm' : undefined}>{c.label}</span>)}
         </div>
       )}
       {sorted.map((r, i) => (
-        <div key={keyOf(r)} data-k={keyOf(r)} className={rowClass()} role="row" style={!header && i === 0 ? { ...grid, borderTop: 0 } : grid}>
+        <div key={keyOf(r)} data-k={keyOf(r)} className={rowClass(false, selectable && sel.includes(keyOf(r)))} role="row" style={!header && i === 0 ? { ...grid, borderTop: 0 } : grid}>
+          {selectable && <div className="tb-ck" role="cell"><Checkbox checked={sel.includes(keyOf(r))} aria-label={selectRowLabel(keyOf(r))} onChange={() => setSel(toggleKey(sel, keyOf(r)))} /></div>}
           {columns.map((c) => c.cell === 'due'
             ? <DueCell key={c.key} due={String(r[c.key] ?? '')} today={today} closed={!!r.closed} inRow />
             : <span key={c.key} className={c.cell} role="cell">{cells?.[c.key] ? cells[c.key](r) : (r[c.key] as string)}</span>)}

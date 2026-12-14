@@ -650,6 +650,11 @@ svg.ic .icx-alt path { stroke: none; }
 .tr { display: grid; grid-template-columns: 76px minmax(0px, 1fr) 84px 132px; align-items: center; gap: 8px; padding: 0px 14px; height: 44px; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); border-top: 1px solid var(--line-subtle); background: var(--surface); transition: background calc(.25s * var(--dur)); }
 .tr.hd { height: 38px; border-top: 0px; background: var(--soft); color: var(--muted); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; }
 .tr.hv { background: var(--tint); }
+/* 勾選：第一欄核取方塊（.tb-ck）；選中的列淡主色底（比滑過淡），不用左側色條 */
+.tb.sel .tr { grid-template-columns: 20px 76px minmax(0, 1fr) 84px 132px; }
+.tr > .tb-ck { display: flex; align-items: center; overflow: visible; }
+.tb-ck .ck { height: 20px; cursor: pointer; }
+.tr.on { background: color-mix(in srgb, var(--primary) 7%, var(--surface)); }
 @media (hover: hover) and (pointer: fine) { .tr:hover:not(.dis):not(.is-off) { background: var(--tint); } }
 .tr > span { min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tr .id { color: var(--primary-dark); font-weight: 600; font-variant-numeric: tabular-nums; }

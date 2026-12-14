@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue';
-import { Button, Sidebar, TagSearch } from '@wucarson/amoebic-vue';
+import { Breadcrumb, Button, Sidebar, TagSearch } from '@wucarson/amoebic-vue';
 import { CASE_TAGS, SHELL, currentTheme, setTheme, shellPageLabel, watchShellSize } from '../../../shared/pages';
 import Dashboard from './dashboard.vue';
 
@@ -29,7 +29,7 @@ const go = (k: string) => { page.value = k; open.value = false; };
     <header :class="['ly-top', find && 'is-search']">
       <div class="ly-top-start">
         <Button variant="ghost" icon="menu" class="ly-top-menu" :aria-label="phone ? (open ? '關閉選單' : '開啟選單') : mini ? '展開側欄' : '收合側欄'" :aria-expanded="phone ? open : !mini" @click="menu" />
-        <nav class="ly-crumb" aria-label="麵包屑"><a href="#">{{ SHELL.brand.name }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ shellPageLabel(page) }}</span></nav>
+        <Breadcrumb :items="[{ label: SHELL.brand.name, href: '#' }, { label: shellPageLabel(page) }]" @navigate="(_, e) => { e.preventDefault(); go('home'); }" />
       </div>
       <div class="ly-top-end">
         <span class="ly-top-status"><span>連線正常</span></span>

@@ -5,8 +5,10 @@ import '@wucarson/amoebic-styles/components.css';
 import '../../shared/case.css';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-react';
 import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-react';
+import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-react';
 import { styleOf } from './style';
 import { FormsDemo } from './forms';
+import { DrawerDemo } from './overlay';
 import ListPage from './pages/list-page';
 import DetailPage from './pages/detail-page';
 import FormPage from './pages/form-page';
@@ -37,6 +39,17 @@ const RENDER: Record<string, ComponentType<any>> = {
   dialog: ConfirmDialog,
   toast: Toast,
   'info-popover': InfoPopover,
+  progress: ({ ring, ...p }: any) => (ring ? <ProgressRing {...p} /> : <Progress {...p} />),
+  spinner: ({ text, button, busy, ...p }: any) => (button ? <Button size="sm" loading>{button}</Button>
+    : busy !== undefined ? <Busy busy={busy} label="本月工單" className="spn-box" style="width:100%"><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div></Busy>
+    : <Spinner {...p}>{text}</Spinner>),
+  breadcrumb: Breadcrumb,
+  accordion: Accordion,
+  drawer: ({ footer, ...p }: any) => (
+    <Drawer {...p} footer={footer && <><Button variant="outline">取消</Button><Button size="sm">儲存</Button></>}>
+      <dl className="dw-kv"><dt>負責人</dt><dd>李小美</dd><dt>到期日</dt><dd>11 月 20 日</dd><dt>狀態</dt><dd>進行中</dd></dl>
+    </Drawer>),
+  slider: ({ range, ...p }: any) => (range ? <RangeSlider {...p} /> : <Slider {...p} />),
   tooltip: ({ icon, btn, ...p }: any) => <div className="tt-demo"><Tooltip {...p}><Button variant="outline" icon={icon} aria-label={btn} /></Tooltip></div>,
   'date-picker': DatePicker,
   'time-picker': TimePicker,
@@ -82,8 +95,8 @@ function CaseView({ name, c }: { name: string; c: Case }) {
 }
 
 const only = new URLSearchParams(location.search).get('c');
-// ?forms：表單整合測試頁；其餘是比對工具截圖用的展示頁
-createRoot(document.getElementById('root')!).render(PageView ? ([ErrorPage, Shell].includes(PageView) ? <PageView /> : <main className="ly-main"><PageView /></main>) : new URLSearchParams(location.search).has('forms') ? <FormsDemo /> :
+// ?forms：表單整合測試頁；?drawer：抽屜整合測試頁；其餘是比對工具截圖用的展示頁
+createRoot(document.getElementById('root')!).render(PageView ? ([ErrorPage, Shell].includes(PageView) ? <PageView /> : <main className="ly-main"><PageView /></main>) : new URLSearchParams(location.search).has('forms') ? <FormsDemo /> : new URLSearchParams(location.search).has('drawer') ? <DrawerDemo /> :
   <main className="cases">
     {Object.entries(CASES).filter(([n]) => (!only || n === only) && RENDER[n]).flatMap(([n, list]) => list.map((c) => <CaseView key={n + c.id} name={n} c={c} />))}
   </main>,

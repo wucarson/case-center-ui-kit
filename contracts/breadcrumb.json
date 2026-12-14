@@ -1,0 +1,91 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "breadcrumb",
+  "title": "麵包屑",
+  "tier": "logic",
+  "logic": "core/breadcrumb.ts",
+  "description": "目前頁面在第幾層：nav＞ol，每層可回上層，最後一層 aria-current=\"page\"、不可點；分隔符號用樣式畫（不讀出）。超過 max（預設 4）層時中間收成「…」選單；每層最寬 16rem；手機只顯示上一層。",
+  "use": "兩層以上的頁面：詳情頁、設定子頁。",
+  "instead": [
+    {
+      "when": "只有一層",
+      "use": "不放"
+    },
+    {
+      "when": "同層切換",
+      "use": "tabs"
+    }
+  ],
+  "parts": [
+    {
+      "name": "list",
+      "selector": ".bc",
+      "element": "ol",
+      "classes": {
+        "bc": "麵包屑",
+        "open": "「…」選單打開"
+      }
+    },
+    {
+      "name": "item",
+      "selector": ".bc > li",
+      "element": "li",
+      "classes": {
+        "up": "上一層（手機只顯示這層）"
+      }
+    },
+    {
+      "name": "current",
+      "selector": ".bc [aria-current]",
+      "element": "span",
+      "classes": {},
+      "attrs": {
+        "aria-current": {
+          "values": [
+            "page"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "more",
+      "selector": ".bc-more",
+      "element": "button",
+      "classes": {
+        "bc-more": "收合的中間層級"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        },
+        "aria-expanded": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "menu",
+      "selector": ".bc-m",
+      "element": "ul",
+      "classes": {
+        "bc-m": "中間層級選單"
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter／Space",
+      "action": "在「…」上打開、收起選單"
+    },
+    {
+      "keys": "Esc",
+      "action": "收起選單，焦點回到「…」"
+    }
+  ],
+  "example": "<nav aria-label=\"位置\"><ol class=\"bc\"><li><a href=\"/\">首頁</a></li><li class=\"up\"><a href=\"/p/12\">官網改版</a></li><li><span aria-current=\"page\">D-0998</span></li></ol></nav>"
+}

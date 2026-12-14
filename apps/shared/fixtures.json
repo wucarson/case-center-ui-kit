@@ -1036,6 +1036,213 @@
       ]
     ]
   },
+  "progress": {
+    "title": "進度條",
+    "wide": false,
+    "variants": [
+      [
+        "標準 Default",
+        "<div class=\"prg\" style=\"width:100%\"><span>上傳 3／5 個檔案</span><b>60%</b><div class=\"prg-t\" role=\"progressbar\" aria-label=\"上傳 3／5 個檔案\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"60\" aria-valuetext=\"3／5 個檔案\"><i style=\"--p:60%\"></i></div></div>"
+      ],
+      [
+        "尺寸 Size",
+        "<div style=\"display:grid;gap:14px;width:100%\"><div class=\"prg sm\" style=\"width:100%\"><span>小 sm</span><b>40%</b><div class=\"prg-t\" role=\"progressbar\" aria-label=\"小 sm\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\"><i style=\"--p:40%\"></i></div></div><div class=\"prg\" style=\"width:100%\"><span>預設</span><b>60%</b><div class=\"prg-t\" role=\"progressbar\" aria-label=\"預設\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"60\"><i style=\"--p:60%\"></i></div></div><div class=\"prg lg\" style=\"width:100%\"><span>大 lg</span><b>80%</b><div class=\"prg-t\" role=\"progressbar\" aria-label=\"大 lg\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"80\"><i style=\"--p:80%\"></i></div></div></div>"
+      ],
+      [
+        "不確定 Indeterminate",
+        "<div class=\"prg\" style=\"width:100%\"><span>匯出報表</span><b>處理中</b><div class=\"prg-t ind\" role=\"progressbar\" aria-label=\"匯出報表\"><i></i></div></div>"
+      ],
+      [
+        "分段 Steps",
+        "<div class=\"prg\" style=\"width:100%\"><span>步驟 2／4</span><b>填寫資料</b><div class=\"prg-t stp\" role=\"progressbar\" aria-label=\"步驟 2／4\" aria-valuemin=\"0\" aria-valuemax=\"4\" aria-valuenow=\"2\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></div></div>"
+      ],
+      [
+        "圓環 Ring",
+        "<div style=\"display:flex;align-items:center;justify-content:center;gap:20px;width:100%\"><span class=\"prg-r\" role=\"progressbar\" aria-label=\"同步進度\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\" style=\"--p:40\">40%</span><span class=\"prg-r lg\" role=\"progressbar\" aria-label=\"同步進度\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"72\" style=\"--p:72\">72%</span></div>"
+      ]
+    ],
+    "states": [
+      [
+        "Done",
+        "<div class=\"prg ok\" style=\"width:100%\"><span>上傳完成</span><b>5 個檔案</b><div class=\"prg-t\" role=\"progressbar\" aria-label=\"上傳完成\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"100\"><i style=\"--p:100%\"></i></div></div>"
+      ],
+      [
+        "Failed",
+        "<div class=\"prg bad\" style=\"width:100%\"><span>上傳失敗：檔案超過 20 MB</span><b>2／5 個檔案</b><div class=\"prg-t\" role=\"progressbar\" aria-label=\"上傳失敗：檔案超過 20 MB\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\"><i style=\"--p:40%\"></i></div></div>"
+      ],
+      [
+        "Ring done",
+        "<div style=\"display:flex;align-items:center;justify-content:center;gap:20px;width:100%\"><span class=\"prg-r lg ok\" role=\"progressbar\" aria-label=\"同步進度\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"100\" style=\"--p:100\">完成</span></div>"
+      ],
+      [
+        "Ring indeterminate",
+        "<div style=\"display:flex;align-items:center;justify-content:center;gap:20px;width:100%\"><span class=\"prg-r lg ind\" role=\"progressbar\" aria-label=\"同步進度\"></span></div>"
+      ]
+    ]
+  },
+  "spinner": {
+    "title": "載入中",
+    "wide": false,
+    "variants": [
+      [
+        "尺寸 Size",
+        "<div style=\"display:flex;align-items:center;justify-content:center;gap:20px;width:100%\"><span class=\"spn sm\" role=\"status\" aria-label=\"載入中\"></span><span class=\"spn\" role=\"status\" aria-label=\"載入中\"></span><span class=\"spn lg\" role=\"status\" aria-label=\"載入中\"></span><span class=\"spn xl\" role=\"status\" aria-label=\"載入中\"></span></div>"
+      ],
+      [
+        "文字旁 With text",
+        "<span class=\"spn-t\" role=\"status\"><span class=\"spn\" aria-hidden=\"true\"></span>正在同步 3 筆資料…</span>"
+      ],
+      [
+        "按鈕內 In button",
+        "<span class=\"btn sm is-load\" aria-busy=\"true\"><i class=\"spin\" aria-hidden=\"true\"></i>儲存中</span>"
+      ],
+      [
+        "區域重新載入 Busy",
+        "<div class=\"spn-box busy\" style=\"width:100%\" aria-label=\"本月工單\" aria-busy=\"true\" inert><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div></div>"
+      ]
+    ],
+    "states": [
+      [
+        "Busy off",
+        "<div class=\"spn-box busy\" style=\"width:100%\" aria-label=\"本月工單\"><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div></div>"
+      ],
+      [
+        "Busy on",
+        "<div class=\"spn-box busy\" style=\"width:100%\" aria-label=\"本月工單\" aria-busy=\"true\" inert><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div></div>"
+      ]
+    ]
+  },
+  "breadcrumb": {
+    "title": "麵包屑",
+    "wide": true,
+    "variants": [
+      [
+        "標準 Default",
+        "<nav aria-label=\"位置\" style=\"width:100%\"><ol class=\"bc\"><li><a href=\"#\">首頁</a></li><li><a href=\"#\">官網改版</a></li><li class=\"up\"><a href=\"#\">工單</a></li><li><span aria-current=\"page\">D-0998</span></li></ol></nav>"
+      ],
+      [
+        "收合 Collapsed",
+        "<nav aria-label=\"位置\" style=\"width:100%;padding:28px 0 92px\"><ol class=\"bc open\"><li><a href=\"#\">首頁</a></li><li><button class=\"bc-more\" type=\"button\" aria-label=\"顯示 2 個上層\" aria-expanded=\"true\" aria-haspopup=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"5.5\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"18.5\" cy=\"12\" r=\"1\"/></svg></button><ul class=\"bc-m\"><li><a href=\"#\">專案</a></li><li><a href=\"#\">資訊部</a></li></ul></li><li><a href=\"#\">官網改版</a></li><li class=\"up\"><a href=\"#\">工單</a></li><li><span aria-current=\"page\">D-0998</span></li></ol></nav>"
+      ],
+      [
+        "長名稱 Long",
+        "<nav aria-label=\"位置\" style=\"width:100%\"><ol class=\"bc\"><li><a href=\"#\">首頁</a></li><li class=\"up\"><a href=\"#\">官網改版與行動版介面全面調整專案（第二期）</a></li><li><span aria-current=\"page\">D-0998 首頁輪播圖更新與活動頁面素材替換</span></li></ol></nav>"
+      ]
+    ],
+    "states": [
+      [
+        "Link hover",
+        "<nav aria-label=\"位置\" style=\"width:100%\"><ol class=\"bc\"><li><a href=\"#\">首頁</a></li><li><a href=\"#\" class=\"hv\">官網改版</a></li><li class=\"up\"><a href=\"#\">工單</a></li><li><span aria-current=\"page\">D-0998</span></li></ol></nav>"
+      ],
+      [
+        "More hover",
+        "<nav aria-label=\"位置\" style=\"width:100%\"><ol class=\"bc\"><li><a href=\"#\">首頁</a></li><li><button class=\"bc-more hv\" type=\"button\" aria-label=\"顯示 2 個上層\" aria-expanded=\"false\" aria-haspopup=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"5.5\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"18.5\" cy=\"12\" r=\"1\"/></svg></button><ul class=\"bc-m\"><li><a href=\"#\">專案</a></li><li><a href=\"#\">資訊部</a></li></ul></li><li class=\"up\"><a href=\"#\">官網改版</a></li><li><span aria-current=\"page\">D-0998</span></li></ol></nav>"
+      ],
+      [
+        "Menu open",
+        "<nav aria-label=\"位置\" style=\"width:100%;padding:28px 0 92px\"><ol class=\"bc open\"><li><a href=\"#\">首頁</a></li><li><button class=\"bc-more\" type=\"button\" aria-label=\"顯示 2 個上層\" aria-expanded=\"true\" aria-haspopup=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"5.5\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"18.5\" cy=\"12\" r=\"1\"/></svg></button><ul class=\"bc-m\"><li><a href=\"#\">專案</a></li><li><a href=\"#\">資訊部</a></li></ul></li><li class=\"up\"><a href=\"#\">官網改版</a></li><li><span aria-current=\"page\">D-0998</span></li></ol></nav>"
+      ]
+    ]
+  },
+  "accordion": {
+    "title": "摺疊面板",
+    "wide": true,
+    "variants": [
+      [
+        "一次開一列 Single",
+        "<div class=\"acc\" style=\"width:100%\"><details class=\"acc-i\" name=\"sp-a\" open><summary class=\"acc-h\">什麼時候會收到到期提醒？<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">到期前 3 天與當天早上 9 點各通知一次；逾期後每天提醒負責人。</div></details><details class=\"acc-i\" name=\"sp-a\"><summary class=\"acc-h\">可以一次指派給多人嗎？<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">可以。第一位是主要負責人，其他人會收到副本通知。</div></details><details class=\"acc-i\" name=\"sp-a\"><summary class=\"acc-h\">刪除的案件能復原嗎？<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">30 天內可以在「已刪除」裡復原，之後會永久刪除。</div></details></div>"
+      ],
+      [
+        "可同時展開 Multiple",
+        "<div class=\"acc\" style=\"width:100%\"><details class=\"acc-i\" open><summary class=\"acc-h\">什麼時候會收到到期提醒？<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">到期前 3 天與當天早上 9 點各通知一次；逾期後每天提醒負責人。</div></details><details class=\"acc-i\" open><summary class=\"acc-h\">可以一次指派給多人嗎？<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">可以。第一位是主要負責人，其他人會收到副本通知。</div></details><details class=\"acc-i\"><summary class=\"acc-h\">刪除的案件能復原嗎？<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">30 天內可以在「已刪除」裡復原，之後會永久刪除。</div></details></div>"
+      ],
+      [
+        "停用 Disabled",
+        "<div class=\"acc\" style=\"width:100%\"><details class=\"acc-i\"><summary class=\"acc-h\">什麼時候會收到到期提醒？<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">到期前 3 天與當天早上 9 點各通知一次；逾期後每天提醒負責人。</div></details><details class=\"acc-i dis\"><summary class=\"acc-h\" aria-disabled=\"true\" tabindex=\"-1\">匯入歷史資料（管理員才能使用）<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\"></div></details></div>"
+      ],
+      [
+        "標題層級 Heading",
+        "<div class=\"acc\" style=\"width:100%\"><details class=\"acc-i\"><summary class=\"acc-h\"><h3>什麼時候會收到到期提醒？</h3><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">到期前 3 天與當天早上 9 點各通知一次；逾期後每天提醒負責人。</div></details><details class=\"acc-i\"><summary class=\"acc-h\"><h3>可以一次指派給多人嗎？</h3><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">可以。第一位是主要負責人，其他人會收到副本通知。</div></details></div>"
+      ]
+    ],
+    "states": [
+      [
+        "Closed",
+        "<div class=\"acc\" style=\"width:100%\"><details class=\"acc-i\"><summary class=\"acc-h\">什麼時候會收到到期提醒？<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">到期前 3 天與當天早上 9 點各通知一次；逾期後每天提醒負責人。</div></details></div>"
+      ],
+      [
+        "Hover",
+        "<div class=\"acc\" style=\"width:100%\"><details class=\"acc-i\"><summary class=\"acc-h hv\">什麼時候會收到到期提醒？<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">到期前 3 天與當天早上 9 點各通知一次；逾期後每天提醒負責人。</div></details></div>"
+      ],
+      [
+        "Focus",
+        "<div class=\"acc\" style=\"width:100%\"><details class=\"acc-i\"><summary class=\"acc-h is-focus\">什麼時候會收到到期提醒？<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">到期前 3 天與當天早上 9 點各通知一次；逾期後每天提醒負責人。</div></details></div>"
+      ],
+      [
+        "Open",
+        "<div class=\"acc\" style=\"width:100%\"><details class=\"acc-i\" open><summary class=\"acc-h\">什麼時候會收到到期提醒？<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><div class=\"acc-c\">到期前 3 天與當天早上 9 點各通知一次；逾期後每天提醒負責人。</div></details></div>"
+      ]
+    ]
+  },
+  "drawer": {
+    "title": "側邊抽屜",
+    "wide": true,
+    "variants": [
+      [
+        "右側 Right",
+        "<div class=\"dw open\" style=\"height:280px;width:100%;border:1px solid var(--line)\"><i class=\"dw-bd\"></i><div class=\"dw-p\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dw-s1\"><div class=\"dw-h\"><h2 id=\"dw-s1\">D-0998 首頁輪播圖更新</h2><span class=\"b2 ico gh\" role=\"button\" tabindex=\"0\" aria-label=\"關閉\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg></span></div><div class=\"dw-b\"><dl class=\"dw-kv\"><dt>負責人</dt><dd>李小美</dd><dt>到期日</dt><dd>11 月 20 日</dd><dt>狀態</dt><dd>進行中</dd></dl></div><div class=\"dw-f\"><span class=\"b2\">取消</span><span class=\"btn sm\">儲存</span></div></div></div>"
+      ],
+      [
+        "左側 Left",
+        "<div class=\"dw open left\" style=\"height:280px;width:100%;border:1px solid var(--line)\"><i class=\"dw-bd\"></i><div class=\"dw-p\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dw-s2\"><div class=\"dw-h\"><h2 id=\"dw-s2\">篩選</h2><span class=\"b2 ico gh\" role=\"button\" tabindex=\"0\" aria-label=\"關閉\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg></span></div><div class=\"dw-b\"><dl class=\"dw-kv\"><dt>負責人</dt><dd>李小美</dd><dt>到期日</dt><dd>11 月 20 日</dd><dt>狀態</dt><dd>進行中</dd></dl></div><div class=\"dw-f\"><span class=\"b2\">取消</span><span class=\"btn sm\">儲存</span></div></div></div>"
+      ],
+      [
+        "沒有操作列 No footer",
+        "<div class=\"dw open\" style=\"height:280px;width:100%;border:1px solid var(--line)\"><i class=\"dw-bd\"></i><div class=\"dw-p\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dw-s3\"><div class=\"dw-h\"><h2 id=\"dw-s3\">D-0998 首頁輪播圖更新</h2><span class=\"b2 ico gh\" role=\"button\" tabindex=\"0\" aria-label=\"關閉\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg></span></div><div class=\"dw-b\"><dl class=\"dw-kv\"><dt>負責人</dt><dd>李小美</dd><dt>到期日</dt><dd>11 月 20 日</dd><dt>狀態</dt><dd>進行中</dd></dl></div></div></div>"
+      ]
+    ],
+    "states": []
+  },
+  "slider": {
+    "title": "滑桿",
+    "wide": false,
+    "variants": [
+      [
+        "單一值 Single",
+        "<label class=\"sld-w\"><span>透明度</span><b>60%</b><input class=\"sld\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"60\" style=\"--v:0.6\"></label>"
+      ],
+      [
+        "區間 Range",
+        "<div class=\"sld-w\" role=\"group\" aria-label=\"價格區間\"><span>價格</span><b>$120 – $380</b><div class=\"rng\" style=\"--a:0.24;--b:0.76\"><input class=\"sld\" type=\"range\" min=\"0\" max=\"500\" step=\"10\" value=\"120\" aria-label=\"最低價格\" aria-valuetext=\"$120\"><input class=\"sld\" type=\"range\" min=\"0\" max=\"500\" step=\"10\" value=\"380\" aria-label=\"最高價格\" aria-valuetext=\"$380\"></div></div>"
+      ],
+      [
+        "不顯示數值 No value",
+        "<label class=\"sld-w\"><span>音量</span><input class=\"sld\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"40\" style=\"--v:0.4\"></label>"
+      ],
+      [
+        "停用 Disabled",
+        "<label class=\"sld-w\"><span>透明度</span><b>60%</b><input class=\"sld\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"60\" style=\"--v:0.6\" disabled></label>"
+      ]
+    ],
+    "states": [
+      [
+        "Default",
+        "<label class=\"sld-w\"><span>透明度</span><b>50%</b><input class=\"sld\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"50\" style=\"--v:0.5\"></label>"
+      ],
+      [
+        "Hover",
+        "<label class=\"sld-w\"><span>透明度</span><b>50%</b><input class=\"sld hv\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"50\" style=\"--v:0.5\"></label>"
+      ],
+      [
+        "Focus",
+        "<label class=\"sld-w\"><span>透明度</span><b>50%</b><input class=\"sld is-focus\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"50\" style=\"--v:0.5\"></label>"
+      ],
+      [
+        "Pressed",
+        "<label class=\"sld-w\"><span>透明度</span><b>50%</b><input class=\"sld is-press\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"50\" style=\"--v:0.5\"></label>"
+      ]
+    ]
+  },
   "tooltip": {
     "title": "提示",
     "wide": false,

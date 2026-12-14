@@ -29,6 +29,20 @@ const SIDE_WORK2 = { ...SIDE_WORK, items: SIDE_WORK.items.slice(0, 2) };
 const SIDE_ADMIN = { label: '管理', collapsible: true, items: [{ key: 'perf', label: '成員績效', icon: 'chart' }, { key: 'reports', label: '報表', icon: 'docs' }] };
 const SIDE_FULL = { groups: [SIDE_WORK, SIDE_ADMIN], brand: { logo: '案', name: '案管中心' }, user: { name: '王小明', initial: '王' } };
 
+// 第 1 批（進度條、載入中、麵包屑、摺疊面板、抽屜、滑桿）的示意資料（和展示牆樣本相同）
+const B1_STACK = 'display:grid;gap:14px;width:100%';
+const B1_ROW = 'display:flex;align-items:center;justify-content:center;gap:20px;width:100%';
+const BC_ITEMS = [{ label: '首頁', href: '#' }, { label: '官網改版', href: '#' }, { label: '工單', href: '#' }, { label: 'D-0998' }];
+const BC_SHORT = [{ label: '首頁', href: '#' }, { label: '專案', href: '#' }, { label: '資訊部', href: '#' }, { label: '官網改版', href: '#' }, { label: 'D-0998' }];
+const FAQ = [
+  { title: '什麼時候會收到到期提醒？', content: '到期前 3 天與當天早上 9 點各通知一次；逾期後每天提醒負責人。' },
+  { title: '可以一次指派給多人嗎？', content: '可以。第一位是主要負責人，其他人會收到副本通知。' },
+  { title: '刪除的案件能復原嗎？', content: '30 天內可以在「已刪除」裡復原，之後會永久刪除。' },
+];
+const DW_BOX = 'height:280px;width:100%;border:1px solid var(--line)';
+const pct = (v: number) => v + '%';
+const money = (v: number) => '$' + v;
+
 // 頁籤、詳情頁籤的示意資料（和展示牆樣本相同）
 const TABS3 = { style: 'width:100%', tabs: [{ key: 'all', label: '全部' }, { key: 'todo', label: '待處理', count: 12 }, { key: 'at', label: '提及', count: 3 }] };
 const TABS2 = { style: 'width:100%', tabs: TABS3.tabs.slice(0, 2) };
@@ -189,6 +203,62 @@ export const CASES: Record<string, Case[]> = {
     { id: 's1', props: { label: '搜尋', shortcut: '/', icon: 'search', btn: '搜尋', delay: 0 }, interact: { type: 'hover' } },
     { id: 's2', props: { label: '搜尋', shortcut: '/', icon: 'search', btn: '搜尋' }, interact: { type: 'focus' } },
     { id: 's3', props: { label: '搜尋', shortcut: '/', icon: 'search', btn: '搜尋', side: 'bottom', defaultOpen: true } },
+  ],
+  // 進度條：ring＝圓環（ProgressRing）
+  progress: [
+    { id: 'v0', props: { label: '上傳 3／5 個檔案', value: 3, max: 5, valueText: '3／5 個檔案' } },
+    { id: 'v1', group: [{ label: '小 sm', value: 40, size: 'sm' }, { label: '預設', value: 60 }, { label: '大 lg', value: 80, size: 'lg' }], wrap: B1_STACK },
+    { id: 'v2', props: { label: '匯出報表', indeterminate: true } },
+    { id: 'v3', props: { label: '步驟 2／4', value: 2, steps: 4, detail: '填寫資料' } },
+    { id: 'v4', group: [{ ring: true, label: '同步進度', value: 40 }, { ring: true, label: '同步進度', value: 72, size: 'lg' }], wrap: B1_ROW },
+    { id: 's0', props: { label: '上傳完成', value: 100, tone: 'ok', detail: '5 個檔案' } },
+    { id: 's1', props: { label: '上傳失敗：檔案超過 20 MB', value: 40, tone: 'bad', detail: '2／5 個檔案' } },
+    { id: 's2', group: [{ ring: true, label: '同步進度', value: 100, size: 'lg', tone: 'ok', detail: '完成' }], wrap: B1_ROW },
+    { id: 's3', group: [{ ring: true, label: '同步進度', size: 'lg', indeterminate: true }], wrap: B1_ROW },
+  ],
+  // 載入中：text＝文字旁；button＝按鈕內（Button loading）；busy 有值＝區域重新載入（Busy，內容是示意的統計）
+  spinner: [
+    { id: 'v0', group: [{ size: 'sm' }, {}, { size: 'lg' }, { size: 'xl' }], wrap: B1_ROW },
+    { id: 'v1', props: { text: '正在同步 3 筆資料…' } },
+    { id: 'v2', props: { button: '儲存中' } },
+    { id: 'v3', props: { busy: true } },
+    { id: 's0', props: { busy: false } },
+    { id: 's1', props: { busy: true } },
+  ],
+  breadcrumb: [
+    { id: 'v0', props: { items: BC_ITEMS, style: 'width:100%' } },
+    { id: 'v1', props: { items: [BC_ITEMS[0], { label: '專案', href: '#' }, { label: '資訊部', href: '#' }, ...BC_ITEMS.slice(1)], defaultOpen: true, style: 'width:100%;padding:28px 0 92px' } },
+    { id: 'v2', props: { items: [BC_ITEMS[0], { label: '官網改版與行動版介面全面調整專案（第二期）', href: '#' }, { label: 'D-0998 首頁輪播圖更新與活動頁面素材替換' }], style: 'width:100%' } },
+    { id: 's0', props: { items: BC_ITEMS, style: 'width:100%' }, interact: { type: 'hover', selector: 'li:nth-child(2) > a' } },
+    { id: 's1', props: { items: BC_SHORT, max: 3, style: 'width:100%' }, interact: { type: 'hover', selector: '.bc-more' } },
+    { id: 's2', props: { items: BC_SHORT, max: 3, defaultOpen: true, style: 'width:100%;padding:28px 0 92px' } },
+  ],
+  accordion: [
+    { id: 'v0', props: { single: true, items: [{ ...FAQ[0], open: true }, FAQ[1], FAQ[2]] } },
+    { id: 'v1', props: { items: [{ ...FAQ[0], open: true }, { ...FAQ[1], open: true }, FAQ[2]] } },
+    { id: 'v2', props: { items: [FAQ[0], { title: '匯入歷史資料（管理員才能使用）', disabled: true }] } },
+    { id: 'v3', props: { level: 3, items: [FAQ[0], FAQ[1]] } },
+    { id: 's0', props: { items: [FAQ[0]] } },
+    { id: 's1', props: { items: [FAQ[0]] }, interact: { type: 'hover', selector: 'summary' } },
+    { id: 's2', props: { items: [FAQ[0]] }, interact: { type: 'focus', selector: 'summary' } },
+    { id: 's3', props: { items: [{ ...FAQ[0], open: true }] } },
+  ],
+  // 側邊抽屜：inline 畫在原地；內容是示意的欄位清單（.dw-kv），footer＝取消、儲存
+  drawer: [
+    { id: 'v0', props: { inline: true, open: true, title: 'D-0998 首頁輪播圖更新', footer: true, style: DW_BOX } },
+    { id: 'v1', props: { inline: true, open: true, side: 'left', title: '篩選', footer: true, style: DW_BOX } },
+    { id: 'v2', props: { inline: true, open: true, title: 'D-0998 首頁輪播圖更新', style: DW_BOX } },
+  ],
+  // 滑桿：range＝區間（RangeSlider）；狀態用 50（按下時點在正中間，值不會變）
+  slider: [
+    { id: 'v0', props: { label: '透明度', value: 60, step: 5, format: pct } },
+    { id: 'v1', props: { range: true, label: '價格', value: [120, 380], max: 500, step: 10, format: money } },
+    { id: 'v2', props: { label: '音量', value: 40, step: 5, showValue: false } },
+    { id: 'v3', props: { label: '透明度', value: 60, step: 5, format: pct, disabled: true } },
+    { id: 's0', props: { label: '透明度', value: 50, step: 5, format: pct } },
+    { id: 's1', props: { label: '透明度', value: 50, step: 5, format: pct }, interact: { type: 'hover', selector: 'input' } },
+    { id: 's2', props: { label: '透明度', value: 50, step: 5, format: pct }, interact: { type: 'focus', selector: 'input' } },
+    { id: 's3', props: { label: '透明度', value: 50, step: 5, format: pct }, interact: { type: 'press', selector: 'input' } },
   ],
   'info-popover': [
     { id: 'v0', props: { label: '加權進度', value: '68%', valueNote: '3 / 5 個里程碑', children: '依里程碑權重加總；沒設權重的平均分配。' } },

@@ -998,10 +998,45 @@ button.wx-site:hover { background: var(--state-hover-bg); }
 .chart { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .chart > .lg { justify-content: flex-start; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); color: var(--label); }
 .chart > .lg span { cursor: default; }
+.lg > button { display: inline-flex; align-items: center; gap: 5px; margin: -2px -6px; padding: 2px 6px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; transition: opacity calc(.3s * var(--dur)), background-color calc(.2s * var(--dur)); }
+.lg > button:hover { background: var(--hover); }
+.lg > button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.lg > button.off { opacity: .35; }
+.lg > button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.lg > button[aria-pressed="false"] i { background: var(--line-strong); }
+.lg > button[aria-disabled="true"] { cursor: default; }
+.stk-bar i.hid { flex-grow: 0; opacity: 0; }
+.stk.peak { position: relative; padding-left: 44px; background-position: 44px 18px; background-size: calc(100% - 44px) 30px; background-repeat: repeat-y; }
+.stk-y { position: absolute; left: 0; top: 18px; width: 38px; height: 90px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; font-size: calc(11px * var(--fs-k) * var(--rk, 1)); color: var(--label); font-variant-numeric: tabular-nums; pointer-events: none; }
+.stk-y span { height: 0; display: flex; align-items: center; white-space: nowrap; }
+.stk-y em { font-style: normal; }
+.stk-y small { display: none; font-size: inherit; }
+.stk-y b { position: absolute; right: 0; bottom: calc(100% + 6px); font-weight: 600; white-space: nowrap; }
+@media (max-width: 768px) { .stk-y em { display: none; } .stk-y small { display: inline; } }
+.lg > button i { transition: background-color calc(.2s * var(--dur)); }
+.lc .lm { fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.lc .lm.dsh { stroke-width: 2; stroke-dasharray: 5 5; }
+.lc text.au { font-weight: 600; }
+.lc .lc-d.lc-dm { border-color: var(--c); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 22%, transparent); }
+.lc-t .lc-r { display: flex; align-items: center; gap: 6px; margin: 0; }
+.lc-t .lc-r i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+.lc-t .lc-r b { display: inline; margin-left: auto; padding-left: 14px; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: inherit; }
 .chart > .lc { flex: none; height: var(--chart-h, 220px); border-radius: var(--r-sm); outline: none; }
 .chart > .lc:focus-visible, .chart .pie-r:focus-visible { box-shadow: 0 0 0 3px var(--focus); outline: none; }
 .chart .pie-r { cursor: default; outline: none; }
 .chart .sg { transition: d calc(.3s * var(--dur)) var(--spring-soft), transform calc(.3s * var(--dur)) var(--spring-soft), filter calc(.3s * var(--dur)), opacity calc(.3s * var(--dur)); }
+/* 堆疊圖只標最高的一根（valueLabels="peak"）：其他長條滑過才顯示總數 */
+.stk.peak .stk-bar b { opacity: 0; transition: opacity calc(.2s * var(--dur)); }
+.stk.peak .stk-c:is(.max, :hover) .stk-bar b { opacity: 1; }
+/* 第一次顯示（animate）：長條、分段、儀表、量表由 0 長出來靠原本的過渡；折線與迷你趨勢線由左往右畫出、圓餅轉開。.enter 只在第一次顯示的 1.6 秒內存在 */
+.lc.enter :is(.ar, .la, .lb, .lm), .spk.enter svg > g { animation: chart-wipe calc(1s * var(--dur)) var(--ease) both; }
+.spk.enter .spk-d { animation: chart-dot calc(.3s * var(--dur)) calc(.8s * var(--dur)) var(--ease) both; }
+.pie-c.enter svg { animation: pie-in calc(.9s * var(--dur)) var(--spring-soft) both; }
+.pie-c.enter .pie-m { animation: chart-dot calc(.4s * var(--dur)) calc(.3s * var(--dur)) var(--ease) both; }
+@keyframes chart-wipe { from { clip-path: inset(-30% 100% -30% -2%); } to { clip-path: inset(-30% -2% -30% -2%); } }
+@keyframes chart-dot { from { opacity: 0; } }
+@keyframes pie-in { from { transform: rotate(-200deg) scale(.7); opacity: 0; } to { transform: rotate(-90deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lc.enter :is(.ar, .la, .lb, .lm), .spk.enter :is(svg > g, .spk-d), .pie-c.enter :is(svg, .pie-m) { animation: none; } }
 /* 量測（戰情室 2b）：迷你趨勢線 .spk、趨勢統計卡（變化 .st-d、目標 .st-t）、儀表 .gg、量表 .mt。平常只用主色，門檻用中性色，跨過門檻才換色 */
 .spk { --c: var(--spk-c, var(--primary)); position: relative; display: block; height: 28px; min-width: 0; }
 .spk svg { display: block; width: 100%; height: 100%; overflow: hidden; }
@@ -1053,7 +1088,7 @@ button.wx-site:hover { background: var(--state-hover-bg); }
 .gg svg { display: block; width: 100%; overflow: visible; }
 .gg-tr, .gg-v { fill: none; stroke-width: 9; stroke-linecap: round; }
 .gg-tr { stroke: color-mix(in srgb, var(--ink) 8%, transparent); }
-.gg-v { stroke: var(--gg-c); transition: stroke calc(.4s * var(--dur)); }
+.gg-v { stroke: var(--gg-c); transition: stroke calc(.4s * var(--dur)), stroke-dasharray calc(.9s * var(--dur)) var(--spring-soft); }
 .gg-k { fill: color-mix(in srgb, var(--ink) 30%, var(--surface)); stroke: none; transition: fill calc(.4s * var(--dur)); }
 .gg-k.on { fill: var(--surface); }
 /* 危險時數值弧末端：光暈一亮一暗（1.6 秒一輪，每秒不到 1 次）；警告、正常不顯示。減少動態時光暈固定不閃 */
@@ -1496,9 +1531,9 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
   .ly-page > .ly-actions { position: sticky; bottom: 0px; z-index: 4; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--page) 88%, transparent); backdrop-filter: saturate(1.6) blur(16px); }
   .ly-actions > * { flex: 1 1 0%; }
 }
-/* 頂部列區塊：浮起的圓角區塊（卡片底色），撐滿內容欄、與側欄和畫面邊緣各留 12px；捲動時固定，上方空隙用頁面底色遮住 */
+/* 頂部列區塊：浮起的圓角區塊（卡片底色），撐滿內容欄、與側欄和畫面邊緣各留 12px；捲動時固定，上方空隙與頂部列底下的內容漸層淡出（.ly-main::before） */
 .ly-top { --top-gap: 16px; --top-x: 16px; top: var(--top-gap); box-sizing: border-box; width: auto; min-height: 56px; margin: var(--top-gap) var(--top-x) 0; padding: 0 23px; border: 1px solid transparent; border-radius: var(--top-r, var(--r-2xl)); background: color-mix(in srgb, var(--card) 86%, transparent); box-shadow: var(--shadow); }
-.ly-top::before { content: ''; position: absolute; z-index: -1; left: calc(-1 * var(--top-x) - 1px); right: calc(-1 * var(--top-x) - 1px); bottom: calc(100% + 1px); height: calc(var(--top-gap) + 1px); background: var(--page); pointer-events: none; }
+.ly-main::before { content: ''; position: sticky; z-index: 4; top: 0; display: block; height: 72px; margin: calc(-72px - var(--layout-gutter)) -16px var(--layout-gutter); background: linear-gradient(var(--page) 22%, color-mix(in srgb, var(--page) 0%, transparent)); pointer-events: none; }   /* 捲動時從畫面頂端到頂部列底緣（16＋56px）漸層淡出：內容碰到頂部列就開始變淡，不會在上方空隙又露出來 */
 /* 側欄區塊：離畫面邊緣 16px，圓角、卡片邊框與陰影；品牌列與頂部列中線對齊 */
 .ly-nav { box-sizing: border-box; padding: 16px 0 16px 16px; overflow: visible; }
 .ly-nav > .sd-app { border-color: transparent; border-radius: var(--nav-r, var(--r-2xl)); background: var(--surface); box-shadow: var(--shadow); overflow: visible; }   /* 收合時的名稱提示要能伸出側欄 */

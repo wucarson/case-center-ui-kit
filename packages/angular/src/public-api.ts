@@ -12,6 +12,7 @@ export * from './listbox';
 export * from './measure';
 export * from './menu';
 export * from './metrics';
+export { PageEnter } from './motion';
 export * from './overlay';
 export * from './tooltip';
 export * from './pagination';

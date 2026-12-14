@@ -1,9 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { barKey, fmtNum, legendStyle, stackBarStyle, stackLabel, stackMax, stackSegStyle, stackTotals, type ChartSeries } from '@wucarson/amoebic-core/chart';
+import {
+  barKey, fmtNum, fmtShort, legendStyle, stackAxisMax, stackBarStyle, stackClass, stackColClass, stackLabel, stackMax, stackPeak, stackSegStyle, stackShown, stackTicks, stackTotals, toggleHidden, type ChartSeries, type StackValueLabels,
+} from '@wucarson/amoebic-core/chart';
+import { growValue } from '@wucarson/amoebic-core/motion';
+import ChartLegend from './ChartLegend.vue';
+import { useGrow } from './motion';
 import type { StyleProp } from './util';
 
-/** 堆疊圖：同時看總量與各系列組成；滑過圖例只看那個系列。規則在 core/chart.ts。 */
+/** 堆疊圖：同時看總量與各系列組成；滑過圖例只看那個系列，點圖例隱藏或顯示。規則在 core/chart.ts。 */
 const p = withDefaults(defineProps<{
   /** 圖表名稱（讀屏會念：名稱＋每個數值） */
   label: string;
@@ -13,13 +18,26 @@ const p = withDefaults(defineProps<{
   series: ChartSeries[];
   unit?: string;
   max?: number;
+  /** 頂端數字：all＝每根都寫（預設）；peak＝只寫最高的一根，其他滑過才出現（類別多、長條窄時用，例：一個月 31 天） */
+  valueLabels?: StackValueLabels;
+  /** 動態：第一次顯示時由 0 長出來；減少動態效果時不播 */
+  animate?: boolean;
   style?: StyleProp;
-}>(), { unit: '' });
+}>(), { unit: '', valueLabels: 'all' });
 const on = ref(-1);
-const m = computed(() => stackMax(p.labels, p.series, p.max));
-const tot = computed(() => stackTotals(p.labels, p.series));
+const hidden = ref<number[]>([]);
+const vis = computed(() => stackShown(p.series, hidden.value));
+const peak = computed(() => p.valueLabels === 'peak');
+// peak：左邊有縱軸，上限取 3 等分好讀的數
+const m = computed(() => (peak.value ? stackAxisMax(p.labels, vis.value, p.max) : stackMax(p.labels, vis.value, p.max)));
+const tot = computed(() => stackTotals(p.labels, vis.value));
+const top = computed(() => stackPeak(tot.value));
+const legend = computed(() => p.series.map((s, i) => ({ name: s.name, style: legendStyle(i, s.color) })));
+const aria = computed(() => stackLabel(p.label, p.labels, vis.value.filter((_, i) => !hidden.value.includes(i)), p.unit));
+const toggle = (i: number) => { hidden.value = toggleHidden(hidden.value, i, p.series.length); };
+const phase = useGrow(p.animate);
 </script>
 
 <template>
-  <div class="chart" :style="style"><div class="lg" aria-hidden="true" @mouseleave="on = -1"><span v-for="(s, i) in series" :key="s.name" :class="{ off: on >= 0 && on !== i }" @mouseenter="on = i"><i :style="legendStyle(i, s.color)" />{{ s.name }}</span></div><div :class="['stk', { focus: on >= 0 }]" role="img" :aria-label="stackLabel(label, labels, series, unit)"><div v-for="(l, k) in labels" :key="l" class="stk-c" :style="barKey(k)"><div class="stk-p"><div class="stk-bar" :style="stackBarStyle(tot[k], m)"><b class="num">{{ fmtNum(tot[k]) }}</b><i v-for="(s, i) in series" :key="s.name" :class="{ on: on === i }" :style="stackSegStyle(s, i, k)" /></div></div><span>{{ l }}</span></div></div></div>
+  <div class="chart" :style="style"><ChartLegend :items="legend" :hidden="hidden" :hover="on" @toggle="toggle" @hover="on = $event" /><div :class="stackClass(on >= 0, valueLabels)" role="img" :aria-label="aria"><div v-if="peak" class="stk-y" aria-hidden="true"><b v-if="unit">{{ unit }}</b><span v-for="(v, t) in stackTicks(m)" :key="t"><em>{{ fmtNum(v) }}</em><small>{{ fmtShort(v) }}</small></span></div><div v-for="(l, k) in labels" :key="l" :class="stackColClass(peak && k === top)" :style="barKey(k)"><div class="stk-p"><div class="stk-bar" :style="stackBarStyle(growValue(phase, tot[k]), m)"><b class="num">{{ fmtNum(tot[k]) }}</b><i v-for="(s, i) in vis" :key="s.name" :class="{ on: on === i, hid: hidden.includes(i) }" :style="stackSegStyle(s, i, k)" /></div></div><span>{{ l }}</span></div></div></div>
 </template>

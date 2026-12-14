@@ -25,7 +25,8 @@
         "spk": "迷你趨勢線",
         "ok": "線色：成功",
         "warn": "線色：警示",
-        "bad": "線色：危險"
+        "bad": "線色：危險",
+        "enter": "第一次顯示（animate）：由左往右畫出"
       },
       "attrs": {
         "role": {
@@ -50,7 +51,8 @@
         "sm": "句子裡的小尺寸（行內，標籤用 span）",
         "ok": "線色：成功",
         "warn": "線色：警示",
-        "bad": "線色：危險"
+        "bad": "線色：危險",
+        "enter": "第一次顯示（animate）：由左往右畫出"
       },
       "attrs": {
         "role": {
@@ -106,5 +108,13 @@
       "description": "線色（tone 會改這個）"
     }
   ],
-  "example": "<div class=\"spk\" aria-hidden=\"true\"><svg viewBox=\"0 0 100 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><defs>…</defs><line class=\"spk-th\" x1=\"0\" x2=\"100\" y1=\"5.8\" y2=\"5.8\"/><g><path fill=\"url(#spk1)\" d=\"…\"/><path class=\"spk-l\" d=\"M0,13.8L9.1,12.8…\"/></g></svg><i class=\"spk-d\" style=\"top:12.97%\"></i></div>"
+  "example": "<div class=\"spk\" aria-hidden=\"true\"><svg viewBox=\"0 0 100 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><defs>…</defs><line class=\"spk-th\" x1=\"0\" x2=\"100\" y1=\"5.8\" y2=\"5.8\"/><g><path fill=\"url(#spk1)\" d=\"…\"/><path class=\"spk-l\" d=\"M0,13.8L9.1,12.8…\"/></g></svg><i class=\"spk-d\" style=\"top:12.97%\"></i></div>",
+  "states": [
+    {
+      "on": ".spk",
+      "name": "enter",
+      "mark": ".enter（第一次顯示的 1.6 秒內）",
+      "description": "animate 時第一次顯示：線與面積由左往右畫出，右端圓點最後出現；減少動態效果時不播"
+    }
+  ]
 }

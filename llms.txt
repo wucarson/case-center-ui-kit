@@ -29,7 +29,7 @@
 - [儀表（gauge）](https://wucarson.github.io/case-center-ui-kit/contracts/gauge.json)：CPU、溫度、負載率等有上下限的即時值；一個畫面 3–4 個以內。
 - [按住確認（hold-to-confirm）](https://wucarson.github.io/case-center-ui-kit/contracts/hold-to-confirm.json)：結案、送出審核這類不可逆、但不需要輸入資訊的動作。
 - [資訊提示（info-popover）](https://wucarson.github.io/case-center-ui-kit/contracts/info-popover.json)：指標的算法、欄位的意思等補充說明。
-- [折線圖（line-chart）](https://wucarson.github.io/case-center-ui-kit/contracts/line-chart.json)：看隨時間的趨勢（每月告警數、每小時負載）。
+- [折線圖（line-chart）](https://wucarson.github.io/case-center-ui-kit/contracts/line-chart.json)：看隨時間的趨勢（每月告警數、每小時負載）；同一時間軸、單位不同的量也可以同圖（發電量、日射量、PR）。
 - [列表項目（list-item）](https://wucarson.github.io/case-center-ui-kit/contracts/list-item.json)：通知、公告、活動紀錄這類一列一則訊息的資料。
 - [操作選單（menu）](https://wucarson.github.io/case-center-ui-kit/contracts/menu.json)：一列或一張卡片上的次要動作，常用動作仍放在外面。
 - [量表（meter）](https://wucarson.github.io/case-center-ui-kit/contracts/meter.json)：磁碟、記憶體、頻寬等使用量；多個項目並排比較；表格列裡的負載。

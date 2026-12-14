@@ -112,6 +112,13 @@
       "dont": "最後一個區塊只佔半列，旁邊留一大塊空白",
       "severity": "中",
       "check": "measure"
+    },
+    {
+      "id": "chart-series",
+      "do": "折線圖最多 4 條線、3 種單位（左 1、右 2 軸），單位不同的量給各系列 unit 自動分軸；圖例內建點選隱藏；堆疊圖類別多（例：一個月 31 天）用 valueLabels=\"peak\"，自動加縱軸",
+      "dont": "一張圖塞 5 條以上的線或 4 種單位（改用多張小圖或表格）、自己做切換鈕一次只看一條線，或 31 根長條每根都標數字",
+      "severity": "中",
+      "check": "review"
     }
   ],
   "skeleton": "<div class=\"ly-page\" data-layout=\"dashboard\">\n  <header class=\"ly-head\">\n    <h1>營運總覽</h1>\n    <div class=\"ly-tools\"><!-- PeriodPicker --></div>\n  </header>\n  <section class=\"ly-kpi\"><!-- StatRow：3–5 個數字 --></section>\n  <section class=\"ly-body\">\n    <section class=\"ly-panel ly-wide\"><h2>工單狀態</h2><!-- LineChart、StackedChart 或 SegmentedBar --></section>\n    <section class=\"ly-panel\"><h2>即將到期</h2><!-- ListItem 或 DataTable --></section>\n  </section>\n</div>",

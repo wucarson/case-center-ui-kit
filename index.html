@@ -669,6 +669,11 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .tr { display: grid; grid-template-columns: 76px minmax(0, 1fr) 84px 132px; align-items: center; gap: 8px; padding: 0 14px; height: 44px; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); border-top: 1px solid var(--line-subtle); background: var(--surface); transition: background calc(.25s * var(--dur)); }
 .tr.hd { height: 38px; border-top: 0; background: var(--soft); color: var(--muted); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; }
 .tr.hv { background: var(--tint); }
+/* 勾選：第一欄核取方塊（.tb-ck）；選中的列淡主色底（比滑過淡），不用左側色條 */
+.tb.sel .tr { grid-template-columns: 20px 76px minmax(0, 1fr) 84px 132px; }
+.tr > .tb-ck { display: flex; align-items: center; overflow: visible; }
+.tb-ck .ck { height: 20px; cursor: pointer; }
+.tr.on { background: color-mix(in srgb, var(--primary) 7%, var(--surface)); }
 .tr > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tr .id { color: var(--primary-dark); font-weight: 600; font-variant-numeric: tabular-nums; }
 .tr .due { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; overflow: visible; }
@@ -3691,8 +3696,9 @@ body.reduce #wall > .cell::after { animation: none !important; }
 
     <section class="cell w2 h2" id="c-tb">
       <header>資料表格<em>data-list・sort-th・due-cell</em></header>
-      <div class="tb">
+      <div class="tb sel">
         <div class="tr hd">
+          <div class="tb-ck"><div class="ck" role="checkbox" aria-checked="false" tabindex="0" aria-label="全選本頁"><i><svg class="ic chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="ic dash" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></i></div></div>
           <span><span class="th" data-k="id" data-s="none">案號<svg viewBox="0 0 12 14"><path class="up" d="M6 1l4 5H2z"/><path class="dn" d="M6 13l4-5H2z"/></svg></span></span>
           <span class="nm">名稱</span><span>狀態</span>
           <span><span class="th" data-k="d" data-s="asc">到期日<svg viewBox="0 0 12 14"><path class="up" d="M6 1l4 5H2z"/><path class="dn" d="M6 13l4-5H2z"/></svg></span></span>
@@ -5707,7 +5713,7 @@ void main(){
     ];
     rows.forEach(r => {
       const e = document.createElement('div'); e.className = 'tr';
-      e.innerHTML = `<span class="id">${r.id}</span><span class="nm">${r.nm}</span><span><span class="bdg t-${r.st[0]}"><i></i>${r.st[1]}</span></span><span class="due">${r.due}${r.tag ? `<span class="tagx ${r.tag[0]}">${r.tag[1]}</span>` : ''}</span>`;
+      e.innerHTML = `<div class="tb-ck"><div class="ck" role="checkbox" aria-checked="false" tabindex="0" aria-label="選取 ${r.id}"><i><svg class="ic chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="ic dash" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></i></div></div><span class="id">${r.id}</span><span class="nm">${r.nm}</span><span><span class="bdg t-${r.st[0]}"><i></i>${r.st[1]}</span></span><span class="due">${r.due}${r.tag ? `<span class="tagx ${r.tag[0]}">${r.tag[1]}</span>` : ''}</span>`;
       r.el = e;
     });
     const apply = (k, dir) => {
@@ -5716,15 +5722,24 @@ void main(){
       flip(() => rows.map(r => r.el), () => sorted.forEach(r => body.appendChild(r.el)));
     };
     apply('d', 1);
+    const all = $('#c-tb .tr.hd .ck');
+    const mark = (r, on) => { r.on = on; r.el.classList.toggle('on', on); const c = $('.ck', r.el); c.classList.toggle('on', on); c.setAttribute('aria-checked', on); };
+    const head = () => { const n = rows.filter((r) => r.on).length; all.classList.toggle('on', n === rows.length); all.classList.toggle('some', n > 0 && n < rows.length); all.setAttribute('aria-checked', n === rows.length ? 'true' : n ? 'mixed' : 'false'); all.setAttribute('aria-label', n ? `全選本頁（已選 ${n}／${rows.length}）` : '全選本頁'); };
+    const pick = (r) => { mark(r, !r.on); head(); };
+    const pickAll = () => { const on = !rows.every((r) => r.on); rows.forEach((r) => mark(r, on)); head(); };
     const seq = [['d', -1], ['id', 1], ['id', -1], ['d', 1]]; let i = 0;
     loop(2400, async () => {
       const [k, dir] = seq[i++ % seq.length];
       press(ths.find(t => t.dataset.k === k)); apply(k, dir);
       await sleep(1300);
       const top = body.firstElementChild; top.classList.add('hv'); await sleep(1200); top.classList.remove('hv');
+      // 勾兩列 → 表頭半選 → 全選 → 全部取消
+      const [a, b] = [...body.children].map((el) => rows.find((r) => r.el === el));
+      pick(a); await sleep(500); pick(b); await sleep(1200); press(all); pickAll(); await sleep(1300); press(all); pickAll();
       await sleep(700);
     });
     // 暫停後：點欄位標題排序，再點一次反向
+    live('c-tb', (signal) => { all.addEventListener('click', pickAll, { signal }); rows.forEach((r) => $('.ck', r.el).addEventListener('click', () => pick(r), { signal })); });
     live('c-tb', (signal) => ths.forEach((t) => t.addEventListener('click', () => { const k = t.dataset.k; if (!k) return; const dir = t.dataset.s === 'asc' ? -1 : 1; press(t); apply(k, dir); }, { signal })));
   }
 
@@ -9968,7 +9983,7 @@ ${stamp()}
       'c-side': { s: '穩定', d: '全站導覽；選中＝淡主色底，可收合成圖示列。', u: ['App 主導覽'], x: ['頁內切換：用頁籤'], st: 'Expanded、Collapsed、Selected、Group toggle、Count badge', a: ['收合時圖示要有提示文字', '目前頁 aria-current=page'], r: 'app-shell・layout/app-shell.html', k: 'sidebar navigation nav 側邊 導覽' },
       'c-co': { s: '穩定', d: '頁面內的提示框：資訊、提醒、錯誤三種語氣。', u: ['需要注意但不擋操作的訊息'], x: ['操作結果回饋：用 Toast'], st: 'Info、Warning、Error、Dismissible', a: ['錯誤用 role=alert，其他用 status'], r: 'app-callout・shared/components/callout.ts', k: 'callout alert banner notice 提示 訊息' },
       'c-nt': { s: '穩定', d: '依時間列出的異動紀錄，新的從上方滑入。', u: ['案件、工單的歷程'], x: ['需要處理的待辦：用通知中心'], st: 'Enter、Edit、Complete、Due change', a: ['時間用 <time> 標記'], r: 'app-timeline・shared/components/timeline.ts', k: 'timeline history activity log 歷程 紀錄' },
-      'c-tb': { s: '穩定', d: '可排序的資料列表，到期欄會標逾期與即將到期。', u: ['案件、工單、專案列表'], x: ['少於 5 筆且欄位少：用卡片清單'], st: 'Sort asc、Sort desc、Hover、Overdue、Today、Due soon', a: ['排序欄 aria-sort', '列表要有標題'], r: 'app-data-list・th[appSortTh]・app-due-cell', k: 'table data list grid 表格 列表 排序' },
+      'c-tb': { s: '穩定', d: '可排序的資料列表，到期欄會標逾期與即將到期；可勾選多列做批次處理。', u: ['案件、工單、專案列表'], x: ['少於 5 筆且欄位少：用卡片清單'], st: 'Sort asc、Sort desc、Hover、Overdue、Today、Due soon', a: ['排序欄 aria-sort', '列表要有標題'], r: 'app-data-list・th[appSortTh]・app-due-cell', k: 'table data list grid 表格 列表 排序' },
       'c-bdg': { s: '穩定', d: '用顏色＋圓點表示狀態，文字一定要寫出來。', u: ['案件、工單狀態'], x: ['不要只靠顏色區分'], st: 'Closed、In progress、Paused、Planned、Cancelled', a: ['顏色以外要有文字'], r: 'app-status-badge・shared/components/status-badge.ts', k: 'badge status tag pill 徽章 狀態' },
       'c-star': { s: '穩定', d: '追蹤或取消追蹤，點了立即生效。', u: ['追蹤專案、案件'], x: ['評分：這不是評分元件'], st: 'Unfollowed、Followed', a: ['aria-pressed，標籤寫「追蹤」'], r: 'app-star-toggle・shared/components/star-toggle.ts', k: 'star favorite follow 追蹤 星號 收藏' },
       'c-icon': { s: '提案', d: '共用 24×24 圖示造型，提供 Outline／Filled／Duotone 三種樣式；不適合填色的圖示保留線條呈現。', u: ['按鈕、選單、頁籤、提示框、工具列的圖示'], x: ['說明流程或情境的插圖：改用插圖', '元件縮圖：用元件示意圖'], st: 'Outline、Filled、Duotone', a: ['圖示一律 aria-hidden', '只有圖示的按鈕要有 aria-label，例：「刪除」'], r: 'app-icon・shared/components/icon.ts', k: 'icon svg glyph 圖示 圖標 icon set' },
@@ -10075,6 +10090,9 @@ ${stamp()}
     const CO = (tone, h, p, o = {}) => `<div class="co ${tone}${o.cpt ? ' cpt' : ''}">${o.icon ? `<svg class="ic" viewBox="0 0 24 24">${CO_I[tone]}</svg>` : ''}<div><strong>${h}</strong>${p ? `<p>${p}</p>` : ''}</div>${o.act ? `<span class="b2">${o.act}</span>` : ''}</div>`;
     const TOAST = (t, d, act) => `<div class="toast ok"><svg class="ic" viewBox="0 0 24 24">${CO_I.ok}</svg><div><b>${t}</b>${d ? `<small>${d}</small>` : ''}</div>${act ? `<em>${act}</em>` : ''}</div>`;
     const TH = (t, s) => `<span class="th" data-s="${s}">${t}<svg viewBox="0 0 12 14"><path class="up" d="M6 1l4 5H2z"/><path class="dn" d="M6 13l4-5H2z"/></svg></span>`;
+    const CKC = (st, label, hd) => `<div class="tb-ck" role="${hd ? 'columnheader' : 'cell'}"><div class="ck${st === 'on' ? ' on' : st === 'some' ? ' some' : ''}" role="checkbox" aria-checked="${st === 'on' ? 'true' : st === 'some' ? 'mixed' : 'false'}" tabindex="0" aria-label="${label}"><i><svg class="ic chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="ic dash" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></i></div></div>`;
+    const SELR = (on, id, nm, st) => `<div class="tr${on ? ' on' : ''}" style="grid-template-columns:20px 76px minmax(0,1fr) 84px">${CKC(on ? 'on' : '', '選取 ' + id)}<span class="id">${id}</span><span>${nm}</span><span><span class="bdg t-${st[0]} "><i></i>${st[1]}</span></span></div>`;
+    const SELT = (head, ons) => `<div class="tb" style="width:100%"><div class="tr hd" style="grid-template-columns:20px 76px minmax(0,1fr) 84px">${CKC(head, ons.every(Boolean) ? `全選本頁（已選 4／4）` : `全選本頁（已選 ${ons.filter(Boolean).length}／4）`, true)}<span>案號</span><span>名稱</span><span>狀態</span></div>${[['C-1042', '官網改版', ['a', '進行中']], ['C-1038', '機房巡檢', ['c', '已結案']], ['C-1051', '報表模組', ['q', '規劃中']], ['C-1047', '行動版調整', ['a', '進行中']]].map((r, k) => SELR(ons[k], ...r)).join('')}</div>`;
     const DUE = (d, tag, tone) => `<span class="due-r">${d}${tag ? `<span class="tagx ${tone}">${tag}</span>` : ''}</span>`;
     const PGN = (a) => `<div class="pg"><nav>${a.map((x) => { const [t, c] = Array.isArray(x) ? x : [x, '']; return `<span class="${c}">${t}</span>`; }).join('')}</nav></div>`;
     // 第 2 批規格樣本（11-18）：資訊提示、日期、時間、期間選擇。選中片、箭頭位置由 settleIndicators 量好
@@ -10623,6 +10641,15 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
 </div>
 <!-- React：cells={{ status: (row) => <StatusBadge … /> }}
      Vue：<template #cell-status="{ row }"><StatusBadge … /></template> -->`],
+          ['勾選 Select', '第一欄勾選、表頭全選本頁（部分選取為半選）；選中列淡主色底；有勾選時表格上方出現批次列（bulk-bar 積木）', SELT('some', [true, false, true, false]), `<!-- React -->
+<DataTable label="告警" columns={cols} rows={rows} selectable selected={sel} onSelectedChange={setSel} />
+
+<!-- Vue -->
+<DataTable label="告警" :columns="cols" :rows="rows" selectable v-model:selected="sel" />
+
+<!-- Angular -->
+<div ccDataTable label="告警" [columns]="cols" [rows]="rows" selectable [(selected)]="sel"></div>
+<!-- selected＝勾選列的 key 陣列；全選只選本頁 -->`],
         ],
         s: [
           ['Sort none', TH('到期日', 'none')],
@@ -10631,6 +10658,8 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
           ['Row hover', '<div class="tb" style="width:100%"><div class="tr hv" style="grid-template-columns:auto 1fr;border-top:0"><span class="id">C-1042</span><span>官網改版</span></div></div>'],
           ['Overdue', DUE('11-09', '逾期 3 天', 'd')],
           ['Due soon', DUE('11-14', '2 天內', 'w')],
+          ['Selected all', SELT('on', [true, true, true, true])],
+          ['Selected none', SELT('', [false, false, false, false])],
         ],
       },
       'c-pg': {

@@ -1,4 +1,4 @@
-// 常見組合用錯（警告）：群組欄位沒加 group；表格儲存格塞 HTML 字串；組合積木（blocks/*.json）拼錯
+// 常見組合用錯（警告）：群組欄位沒加 group；表格儲存格塞 HTML 字串或自己放核取方塊；組合積木（blocks/*.json）拼錯
 const inCls = (el, c) => { for (let p = el.parent; p; p = p.parent) if (p.cls?.includes(c)) return p; return null; };
 const sizeOf = (el) => (el.a.size ? (el.a.size.bound ? null : el.a.size.v) : isPrimaryEl(el) ? 'lg' : 'sm');   // 主要按鈕預設 lg（48），其他預設 sm（32）
 const isPrimaryEl = (el) => !el.a.variant || el.a.variant.v === 'primary';
@@ -9,7 +9,7 @@ export default {
   level: 'warn',
   explain: [
     '抓 1：單選、勾選清單、日期放在 FormField 裡卻沒加 group（React／Vue：group；Angular：[group]="true"）。沒加會多包一層框、標籤也對不到群組。',
-    '抓 2：用 DataTable 的檔案裡把 HTML 字串塞進儲存格（dangerouslySetInnerHTML、v-html、[innerHTML]、"<span…>" 字串）。',
+    '抓 2：用 DataTable 的檔案裡把 HTML 字串塞進儲存格（dangerouslySetInnerHTML、v-html、[innerHTML]、"<span…>" 字串），或自己放核取方塊做勾選（改用 selectable）。',
     '修 2：儲存格放元件用自訂儲存格：React cells={{ key: (row) => <StatusBadge … /> }}、Vue <template #cell-key="{ row }">、Angular <ng-template ccCell="key" let-row>。',
     '抓 3（篩選列）：同一個 .ly-filters 放了兩個以上搜尋框（TagSearch）→ 留一個。',
     '抓 4（區塊標題＋動作）：.ly-panel-head 裡用主要按鈕 → 改 outline 或 ghost、size sm；主要按鈕留給頁面標題列。',
@@ -50,6 +50,12 @@ export default {
     if (m.els.some((el) => isPrimary(el) && inCls(el, 'ly-head'))) for (const el of m.els) if (isPrimary(el) && inCls(el, 'ly-actions') && inCls(el, 'ly-panel')) report({ at: el.at, msg: '頁面標題列已有主要按鈕 → 卡片裡的送出改 variant="outline"，兩顆一樣大（一頁只留一個主要按鈕）' });
     if (!m.els.some((el) => el.comp === 'DataTable')) return;
     for (const el of m.els) for (const k of ['dangerouslySetInnerHTML', 'v-html', 'innerHTML']) if (el.a[k]) report({ at: el.at, msg: `${k} 塞 HTML → 表格儲存格改用 ${m.fw === 'react' ? 'cells' : m.fw === 'vue' ? '#cell-欄位' : 'ccCell'}` });
+    // 儲存格裡自己放核取方塊：Vue 插槽、Angular ng-template 是子元素；React cells 屬性裡的 JSX 不會解析成元素，直接找標籤文字
+    const inTable = (el) => { for (let p = el.parent; p; p = p.parent) if (p.comp === 'DataTable') return true; return false; };
+    const sel = m.fw === 'react' ? 'selectable selected={…} onSelectedChange={…}' : m.fw === 'vue' ? 'selectable v-model:selected' : 'selectable [(selected)]';
+    const msg = `表格儲存格裡放核取方塊 → 改用 DataTable 的 ${sel}（全選、半選、選中列底色、讀屏都內建）`;
+    for (const el of m.els) if (el.comp === 'Checkbox' && inTable(el)) report({ at: el.at, msg });
+    if (m.fw === 'react') for (const t of m.els) if (t.comp === 'DataTable' && t.end) for (const x of m.text.slice(t.at, t.end).matchAll(/<Checkbox\b/g)) report({ at: t.at + x.index, msg });
     for (const s of m.htmlStrings) report({ at: s, msg: `HTML 字串 → 表格儲存格改用 ${m.fw === 'react' ? 'cells' : m.fw === 'vue' ? '#cell-欄位' : 'ccCell'}` });
   },
 };

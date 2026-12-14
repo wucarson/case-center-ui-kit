@@ -1,9 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, Switch, TableCell } from '@wucarson/amoebic-angular';
+import { Button, Checkbox, Combo, DataTable, FieldControl, FormField, RadioGroup, Switch, TableCell } from '@wucarson/amoebic-angular';
 
 @Component({
   selector: 'app-root',
-  imports: [Button, Combo, DataTable, FieldControl, FormField, RadioGroup, Switch, TableCell],
+  imports: [Button, Checkbox, Combo, DataTable, FieldControl, FormField, RadioGroup, Switch, TableCell],
   template: `
     <!-- ── 該抓的 ── -->
     <button (click)="save()">儲存</button> <!-- @expect hand-made -->
@@ -23,6 +23,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, Switch, 
     </div>
     <div ccDataTable label="案件" [columns]="cols" [rows]="rows">
       <ng-template ccCell="status" let-row><span [innerHTML]="row.status"></span></ng-template> <!-- @expect pattern -->
+      <ng-template ccCell="pick" let-row><div ccCheckbox [attr.aria-label]="row.id"></div></ng-template> <!-- @expect pattern:selectable -->
     </div>
 
     <div style="margin-top: 24px">間距</div> <!-- @expect hard-coded:var(--space-6) -->

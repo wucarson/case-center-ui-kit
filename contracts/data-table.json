@@ -5,7 +5,7 @@
   "tier": "logic",
   "logic": "core/table.ts",
   "description": "可排序的資料列表：點表頭切換升冪／降冪，換順序時各列滑到新位置；到期欄標逾期（紅）與今天、3 天內（琥珀），已結案只顯示日期。儲存格可放元件（例：狀態徽章）：React cells、Vue #cell-欄位 插槽、Angular ccCell 範本。",
-  "use": "案件、工單、專案列表。",
+  "use": "案件、工單、專案列表；可勾選多列做批次處理（selectable，搭配 bulk-bar 積木）。",
   "instead": [
     {
       "when": "少於 5 筆且欄位少",
@@ -18,7 +18,8 @@
       "selector": ".tb",
       "element": "div",
       "classes": {
-        "tb": "表格外框"
+        "tb": "表格外框",
+        "sel": "勾選表格（第一欄核取方塊）"
       },
       "attrs": {
         "role": {
@@ -39,7 +40,8 @@
       "classes": {
         "tr": "一列",
         "hd": "表頭列",
-        "hv": "滑過（示範用）"
+        "hv": "滑過（示範用）",
+        "on": "已勾選的列：淡主色底"
       },
       "attrs": {
         "role": {
@@ -49,6 +51,64 @@
           "required": true
         }
       }
+    },
+    {
+      "name": "select-cell",
+      "selector": ".tr > .tb-ck",
+      "element": "div",
+      "classes": {
+        "tb-ck": "勾選欄：表頭放全選本頁（columnheader）、每列放核取方塊（cell）"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "cell",
+            "columnheader"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "select-box",
+      "selector": ".tb-ck > .ck",
+      "element": "div",
+      "classes": {
+        "ck": "核取方塊（同 checkbox 元件）",
+        "on": "已勾選",
+        "some": "表頭：本頁部分勾選（半選）"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "checkbox"
+          ],
+          "required": true
+        },
+        "aria-checked": {
+          "values": [
+            "true",
+            "false",
+            "mixed"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      },
+      "sync": [
+        {
+          "class": "on",
+          "attr": "aria-checked",
+          "value": "true"
+        },
+        {
+          "class": "some",
+          "attr": "aria-checked",
+          "value": "mixed"
+        }
+      ]
     },
     {
       "name": "sort-header",
@@ -148,5 +208,13 @@
       "action": "切換排序；同一欄再按一次反向"
     }
   ],
-  "example": "<div class=\"tb\" role=\"table\" aria-label=\"案件列表\"><div class=\"tr hd\" role=\"row\"><span class=\"th\" data-s=\"asc\" role=\"columnheader\" aria-sort=\"ascending\" tabindex=\"0\">到期日<svg viewBox=\"0 0 12 14\" aria-hidden=\"true\">…</svg></span>…</div><div class=\"tr\" role=\"row\" data-k=\"C-1042\"><span class=\"id\" role=\"cell\">C-1042</span>…<span class=\"due\" role=\"cell\">11-14<span class=\"tagx w\">2 天內</span></span></div></div>"
+  "example": "<div class=\"tb\" role=\"table\" aria-label=\"案件列表\"><div class=\"tr hd\" role=\"row\"><span class=\"th\" data-s=\"asc\" role=\"columnheader\" aria-sort=\"ascending\" tabindex=\"0\">到期日<svg viewBox=\"0 0 12 14\" aria-hidden=\"true\">…</svg></span>…</div><div class=\"tr\" role=\"row\" data-k=\"C-1042\"><span class=\"id\" role=\"cell\">C-1042</span>…<span class=\"due\" role=\"cell\">11-14<span class=\"tagx w\">2 天內</span></span></div></div>",
+  "states": [
+    {
+      "on": ".tr",
+      "name": "selected",
+      "mark": ".on",
+      "description": "列已勾選：淡主色底（比滑過淡），不加左側色條"
+    }
+  ]
 }

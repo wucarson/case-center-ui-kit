@@ -1,7 +1,8 @@
-import { Component, Directive, ElementRef, Injector, TemplateRef, afterNextRender, computed, contentChildren, inject, input, model, output } from '@angular/core';
+import { Component, Directive, ElementRef, Injector, TemplateRef, afterNextRender, booleanAttribute, computed, contentChildren, inject, input, model, output } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
+import { Checkbox } from './choice';
 import {
-  dueTag, dueText, flipRows, isSortKey, measureRows, nextSort, rowClass, sortRows, tagClass, thLabel, thState, todayIso,
+  dueTag, dueText, flipRows, isSortKey, measureRows, nextSort, rowClass, selectAllLabel, selectAllState, selectCols, selectRowLabel, sortRows, tagClass, thLabel, thState, todayIso, toggleAll, toggleKey,
   type TableColumn, type TableSort, type ThState,
 } from '@wucarson/amoebic-core/table';
 
@@ -65,13 +66,14 @@ export class TableCell {
 /**
  * 資料表格：點表頭排序，換順序時各列滑到新位置；到期欄自動標逾期與即將到期。
  *   <div ccDataTable label="案件列表" [columns]="cols" [rows]="cases" [(sort)]="sort"></div>
+ * 勾選：selectable＋[(selected)]（勾選列的 key），表頭可全選本頁。
  * 儲存格要放元件時，裡面加 <ng-template ccCell="欄位 key" let-row>…</ng-template>。
  */
 @Component({
   selector: 'div[ccDataTable]',
-  imports: [SortTh, DueCell, NgTemplateOutlet],
-  host: { class: 'tb', role: 'table', '[attr.aria-label]': 'label()' },
-  template: `@if (header()) {<div [class]="rowCls(true)" role="row" [style.grid-template-columns]="cols()">@for (c of columns(); track c.key) {@if (c.sortable) {<span ccSortTh [label]="c.label" [state]="th(c.key)" (sort)="sortBy(c.key)"></span>} @else {<span role="columnheader" [class.nm]="c.cell === 'nm'">{{ c.label }}</span>}}</div>}@for (r of sorted(); track keyOf(r); let i = $index) {<div [class]="rowCls(false)" role="row" [attr.data-k]="keyOf(r)" [style.grid-template-columns]="cols()" [style.border-top]="!header() && i === 0 ? '0' : null">@for (c of columns(); track c.key) {@if (c.cell === 'due') {<span ccDueCell [due]="str(r[c.key])" [today]="today()" [closed]="!!r.closed" [inRow]="true"></span>} @else {<span [class]="c.cell ?? ''" role="cell">@if (tplOf(c.key); as t) {<ng-container *ngTemplateOutlet="t; context: { $implicit: r, value: r[c.key] }" />} @else {<ng-container>{{ r[c.key] }}</ng-container>}</span>}}</div>}`,
+  imports: [SortTh, DueCell, NgTemplateOutlet, Checkbox],
+  host: { class: 'tb', role: 'table', '[class.sel]': 'selectable()', '[attr.aria-label]': 'label()' },
+  template: `@if (header()) {<div [class]="rowCls(true)" role="row" [style.grid-template-columns]="grid()">@if (selectable()) {<div class="tb-ck" role="columnheader"><div ccCheckbox [checked]="all() === 'on'" [indeterminate]="all() === 'some'" [attr.aria-label]="allLabel()" (checkedChange)="pickAll()"></div></div>}@for (c of columns(); track c.key) {@if (c.sortable) {<span ccSortTh [label]="c.label" [state]="th(c.key)" (sort)="sortBy(c.key)"></span>} @else {<span role="columnheader" [class.nm]="c.cell === 'nm'">{{ c.label }}</span>}}</div>}@for (r of sorted(); track keyOf(r); let i = $index) {<div [class]="rowCls(false, selectable() && isSel(r))" role="row" [attr.data-k]="keyOf(r)" [style.grid-template-columns]="grid()" [style.border-top]="!header() && i === 0 ? '0' : null">@if (selectable()) {<div class="tb-ck" role="cell"><div ccCheckbox [checked]="isSel(r)" [attr.aria-label]="rowLabel(r)" (checkedChange)="pick(r)"></div></div>}@for (c of columns(); track c.key) {@if (c.cell === 'due') {<span ccDueCell [due]="str(r[c.key])" [today]="today()" [closed]="!!r.closed" [inRow]="true"></span>} @else {<span [class]="c.cell ?? ''" role="cell">@if (tplOf(c.key); as t) {<ng-container *ngTemplateOutlet="t; context: { $implicit: r, value: r[c.key] }" />} @else {<ng-container>{{ r[c.key] }}</ng-container>}</span>}}</div>}`,
 })
 export class DataTable {
   /** 表格名稱（讀屏用） */
@@ -86,6 +88,10 @@ export class DataTable {
   readonly header = input(true);
   /** 到期欄的「今天」 */
   readonly today = input<string>();
+  /** 第一欄加核取方塊，表頭可全選本頁；搭配表格上方的批次列（bulk-bar 積木） */
+  readonly selectable = input(false, { transform: booleanAttribute });
+  /** 勾選列的 key（可雙向綁定 [(selected)]）；key 是 row.key，沒給用第一欄的值 */
+  readonly selected = model<string[]>([]);
 
   private readonly cellDefs = contentChildren(TableCell);
   protected tplOf(key: string) { return this.cellDefs().find((d) => d.key() === key)?.tpl ?? null; }
@@ -93,6 +99,14 @@ export class DataTable {
   private readonly injector = inject(Injector);
   protected readonly sorted = computed(() => sortRows(this.rows(), this.sort()));
   protected readonly rowCls = rowClass;
+  protected readonly grid = computed(() => (this.selectable() ? selectCols(this.cols()) : this.cols() ?? null));
+  private readonly keys = computed(() => this.sorted().map((r) => this.keyOf(r)));
+  protected readonly all = computed(() => selectAllState(this.selected(), this.keys()));
+  protected readonly allLabel = computed(() => selectAllLabel(this.selected(), this.keys()));
+  protected isSel(r: TableRow) { return this.selected().includes(this.keyOf(r)); }
+  protected rowLabel(r: TableRow) { return selectRowLabel(this.keyOf(r)); }
+  protected pick(r: TableRow) { this.selected.set(toggleKey(this.selected(), this.keyOf(r))); }
+  protected pickAll() { this.selected.set(toggleAll(this.selected(), this.keys())); }
   protected keyOf(r: TableRow) { return String(r.key ?? r[this.columns()[0]?.key]); }
   protected th(key: string) { return thState(this.sort(), key); }
   protected str(v: unknown) { return String(v ?? ''); }

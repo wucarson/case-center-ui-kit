@@ -13,7 +13,7 @@ import { DatePicker, PeriodPicker } from '@wucarson/amoebic-angular';
 import { AvatarGroup } from '@wucarson/amoebic-angular';
 import { FieldControl, FormField } from '@wucarson/amoebic-angular';
 import { Combo, MultiSelect } from '@wucarson/amoebic-angular';
-import { ConfirmDialog, InfoPopover, Toast } from '@wucarson/amoebic-angular';
+import { ConfirmDialog, InfoPopover, Toast, Tooltip } from '@wucarson/amoebic-angular';
 import { Sidebar } from '@wucarson/amoebic-angular';
 import { HoldConfirm } from '@wucarson/amoebic-angular';
 import { FilterChips, SegmentedBar, StatRow, Upload } from '@wucarson/amoebic-angular';
@@ -35,11 +35,11 @@ const only = new URLSearchParams(location.search).get('c');
   imports: [
     NgTemplateOutlet, Button, Callout, Checkbox, CheckboxList, DetailTabs, EmptyState, Menu, MenuPanel, Pagination, RadioGroup, Segmented,
     Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TimePicker, Timeline, ListItem,
-    AvatarGroup, Combo, ConfirmDialog, DatePicker, FieldControl, FormField, Icon, InfoPopover, MultiSelect, PeriodPicker, Sidebar, Toast,
+    AvatarGroup, Combo, ConfirmDialog, DatePicker, FieldControl, FormField, Icon, InfoPopover, Tooltip, MultiSelect, PeriodPicker, Sidebar, Toast,
     DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, Gauge, Meter, Sparkline, StatTrend, TagSearch, Upload, DataTable, DueCell, SortTh, TableCell,
   ],
   host: { style: 'display: block' },
-  template: `@let refs = { switch: tSwitch, menu: tMenu, button: tButton, 'status-badge': tBadge, callout: tCallout, 'empty-state': tEmpty, timeline: tTimeline, 'list-item': tList, skeleton: tSkeleton, stepper: tStepper, checkbox: tCheckbox, 'radio-group': tRadio, segmented: tSegmented, tabs: tTabs, 'detail-tabs': tDetailTabs, 'star-toggle': tStar, pagination: tPagination, 'time-picker': tTime, 'form-field': tField, combo: tCombo, 'multi-select': tMulti, dialog: tDialog, toast: tToast, 'info-popover': tPopover, 'date-picker': tDate, 'period-picker': tPeriod, sidebar: tSidebar, 'avatar-group': tAvatar, 'tag-search': tTagSearch, 'hold-to-confirm': tHold, 'drag-sort': tDrag, upload: tUpload, 'filter-chips': tChips, 'stat-row': tStat, 'segmented-bar': tSeg, 'stat-trend': tTrend, sparkline: tSpark, gauge: tGauge, meter: tMeter, 'data-table': tTable };
+  template: `@let refs = { switch: tSwitch, menu: tMenu, button: tButton, 'status-badge': tBadge, callout: tCallout, 'empty-state': tEmpty, timeline: tTimeline, 'list-item': tList, skeleton: tSkeleton, stepper: tStepper, checkbox: tCheckbox, 'radio-group': tRadio, segmented: tSegmented, tabs: tTabs, 'detail-tabs': tDetailTabs, 'star-toggle': tStar, pagination: tPagination, 'time-picker': tTime, 'form-field': tField, combo: tCombo, 'multi-select': tMulti, dialog: tDialog, toast: tToast, 'info-popover': tPopover, tooltip: tTooltip, 'date-picker': tDate, 'period-picker': tPeriod, sidebar: tSidebar, 'avatar-group': tAvatar, 'tag-search': tTagSearch, 'hold-to-confirm': tHold, 'drag-sort': tDrag, upload: tUpload, 'filter-chips': tChips, 'stat-row': tStat, 'segmented-bar': tSeg, 'stat-trend': tTrend, sparkline: tSpark, gauge: tGauge, meter: tMeter, 'data-table': tTable };
   <main class="cases">
     @for (e of list; track e.name) {
       @for (c of e.cases; track c.id) {
@@ -102,6 +102,7 @@ const only = new URLSearchParams(location.search).get('c');
   </ng-template>
   <ng-template #tDialog let-p><div ccConfirmDialog [open]="p.open" [inline]="!!p.inline" [title]="p.title" [body]="p.body" [note]="p.note" [destructive]="!!p.destructive"></div></ng-template>
   <ng-template #tToast let-p><div ccToast [title]="p.title" [detail]="p.detail" [tone]="p.tone ?? 'ok'" [action]="p.action"></div></ng-template>
+  <ng-template #tTooltip let-p><div class="tt-demo"><span [ccTooltip]="p.label" [shortcut]="p.shortcut" [side]="p.side ?? 'top'" [delay]="p.delay ?? 500" [defaultOpen]="!!p.defaultOpen"><button ccButton variant="outline" [icon]="p.icon" [attr.aria-label]="p.btn"></button></span></div></ng-template>
   <ng-template #tPopover let-p><div ccInfoPopover [label]="p.label" [value]="p.value" [valueNote]="p.valueNote" [defaultOpen]="!!p.defaultOpen" [openDelay]="p.openDelay ?? 150">{{ p.children }}</div></ng-template>
   <ng-template #tDate let-p><div ccDatePicker [disabled]="!!p.disabled" [value]="p.value" [label]="p.label" [help]="p.help" [min]="p.min" [today]="p.today" [open]="!!p.defaultOpen"></div></ng-template>
   <ng-template #tPeriod let-p><div ccPeriodPicker [disabled]="!!p.disabled" [value]="p.value" [today]="p.today" [custom]="p.custom" [style]="p.style ?? null"></div></ng-template>
@@ -124,7 +125,7 @@ const only = new URLSearchParams(location.search).get('c');
 })
 export class Demo {
   /** 有 Angular 外殼的元件（名稱＝shared/cases.ts 的 key；樣板對照在 template 的 refs） */
-  private static readonly NAMES = ['switch', 'menu', 'button', 'status-badge', 'callout', 'empty-state', 'timeline', 'list-item', 'skeleton', 'stepper', 'checkbox', 'radio-group', 'segmented', 'tabs', 'detail-tabs', 'star-toggle', 'pagination', 'time-picker', 'form-field', 'combo', 'multi-select', 'dialog', 'toast', 'info-popover', 'date-picker', 'period-picker', 'sidebar', 'avatar-group', 'tag-search', 'hold-to-confirm', 'drag-sort', 'upload', 'filter-chips', 'stat-row', 'segmented-bar', 'stat-trend', 'sparkline', 'gauge', 'meter', 'data-table'];
+  private static readonly NAMES = ['switch', 'menu', 'button', 'status-badge', 'callout', 'empty-state', 'timeline', 'list-item', 'skeleton', 'stepper', 'checkbox', 'radio-group', 'segmented', 'tabs', 'detail-tabs', 'star-toggle', 'pagination', 'time-picker', 'form-field', 'combo', 'multi-select', 'dialog', 'toast', 'info-popover', 'tooltip', 'date-picker', 'period-picker', 'sidebar', 'avatar-group', 'tag-search', 'hold-to-confirm', 'drag-sort', 'upload', 'filter-chips', 'stat-row', 'segmented-bar', 'stat-trend', 'sparkline', 'gauge', 'meter', 'data-table'];
   protected readonly list = Demo.NAMES.filter((n) => !only || n === only).map((name) => ({ name, cases: CASES[name] ?? [] }));
   protected isText(t: unknown) { return typeof t === 'string'; }
   protected interact(c: Case) { return c.interact ? JSON.stringify(c.interact) : null; }

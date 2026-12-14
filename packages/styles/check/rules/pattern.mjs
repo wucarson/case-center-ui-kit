@@ -11,10 +11,10 @@ export default {
     '抓 1：單選、勾選清單、日期放在 FormField 裡卻沒加 group（React／Vue：group；Angular：[group]="true"）。沒加會多包一層框、標籤也對不到群組。',
     '抓 2：用 DataTable 的檔案裡把 HTML 字串塞進儲存格（dangerouslySetInnerHTML、v-html、[innerHTML]、"<span…>" 字串），或自己放核取方塊做勾選（改用 selectable）。',
     '修 2：儲存格放元件用自訂儲存格：React cells={{ key: (row) => <StatusBadge … /> }}、Vue <template #cell-key="{ row }">、Angular <ng-template ccCell="key" let-row>。',
-    '抓 3（篩選列）：同一個 .ly-filters 放了兩個以上搜尋框（TagSearch）→ 留一個。',
-    '抓 4（區塊標題＋動作）：.ly-panel-head 裡用主要按鈕 → 改 outline 或 ghost、size sm；主要按鈕留給頁面標題列。',
+    '抓 3（篩選列）：同一個 .ly-filters 放了兩個以上搜尋框（TagSearch）→ 留一個。 抓 4（區塊標題＋動作）：.ly-panel-head 裡用主要按鈕 → 改 outline 或 ghost、size sm；主要按鈕留給頁面標題列。',
     '抓 5（表單操作列）：主要按鈕不在最後 → 取消在前、送出在最後；按鈕一大一小（主要預設 48、其他 32）→ 都加 size="lg"。',
     '抓 6（表單操作列）：頁面標題列（.ly-head）已有主要按鈕，卡片（.ly-panel）裡的表單又用主要按鈕 → 一頁只留一個主要按鈕，卡片裡的送出改 outline、兩顆一樣大。',
+    '抓 7：按鈕用 title 當提示（出現慢、樣式不一致、鍵盤和觸控看不到）→ 外面包 Tooltip（Angular：<span ccTooltip="…">），按鈕本身仍給 aria-label。',
     '組合積木的完整寫法：npx amoebic explain 篩選列｜區塊標題＋動作｜表單操作列 --code',
   ],
   check(m, ix, report) {
@@ -48,6 +48,9 @@ export default {
     }
     // 一頁一個主要按鈕：標題列已有，卡片裡的小表單就不再用主要
     if (m.els.some((el) => isPrimary(el) && inCls(el, 'ly-head'))) for (const el of m.els) if (isPrimary(el) && inCls(el, 'ly-actions') && inCls(el, 'ly-panel')) report({ at: el.at, msg: '頁面標題列已有主要按鈕 → 卡片裡的送出改 variant="outline"，兩顆一樣大（一頁只留一個主要按鈕）' });
+    // 按鈕用 title 當提示 → Tooltip
+    const tip = m.fw === 'angular' ? '<span ccTooltip="…">' : '<Tooltip label="…">';
+    for (const el of m.els) if (el.comp === 'Button' && el.a.title && !el.spread) report({ at: el.at, msg: `按鈕用 title 當提示 → 外面包 ${tip}，按鈕本身留 aria-label` });
     if (!m.els.some((el) => el.comp === 'DataTable')) return;
     for (const el of m.els) for (const k of ['dangerouslySetInnerHTML', 'v-html', 'innerHTML']) if (el.a[k]) report({ at: el.at, msg: `${k} 塞 HTML → 表格儲存格改用 ${m.fw === 'react' ? 'cells' : m.fw === 'vue' ? '#cell-欄位' : 'ccCell'}` });
     // 儲存格裡自己放核取方塊：Vue 插槽、Angular ng-template 是子元素；React cells 屬性裡的 JSX 不會解析成元素，直接找標籤文字

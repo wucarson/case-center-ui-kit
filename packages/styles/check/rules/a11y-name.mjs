@@ -16,7 +16,8 @@ export default {
       const label = (m.fw === 'angular' ? `[${tag}]` : `<${tag}>`);
       if (ix.label.either.includes(el.comp) && !el.hasText && !has(el, 'label', 'aria-label', 'aria-labelledby', 'ariaLabel')) report({ at: el.at, msg: `${label} 沒有讀屏名稱 → 加 label 或 aria-label` });
       else if (ix.label.iconOnly.includes(el.comp) && el.a.icon && !el.hasText && !has(el, 'aria-label', 'aria-labelledby', 'ariaLabel', 'title')) report({ at: el.at, msg: `${label} 只有圖示 → 加 aria-label` });
-      else if (ix.label.required.includes(el.comp) && !has(el, 'label')) report({ at: el.at, msg: `${label} 缺 label` });
+      // Angular 的 label 可能用選擇器本身傳（例：<span ccTooltip="搜尋">）
+      else if (ix.label.required.includes(el.comp) && !has(el, 'label') && !(m.fw === 'angular' && (el.a[tag]?.bound || el.a[tag]?.v))) report({ at: el.at, msg: `${label} 缺 label` });
     }
   },
 };

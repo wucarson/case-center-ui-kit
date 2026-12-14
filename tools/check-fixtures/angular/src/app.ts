@@ -1,9 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { Button, Checkbox, Combo, DataTable, FieldControl, FormField, RadioGroup, Switch, TableCell } from '@wucarson/amoebic-angular';
+import { Button, Checkbox, Combo, DataTable, FieldControl, FormField, RadioGroup, Switch, TableCell, Tooltip } from '@wucarson/amoebic-angular';
 
 @Component({
   selector: 'app-root',
-  imports: [Button, Checkbox, Combo, DataTable, FieldControl, FormField, RadioGroup, Switch, TableCell],
+  imports: [Tooltip, Button, Checkbox, Combo, DataTable, FieldControl, FormField, RadioGroup, Switch, TableCell],
   template: `
     <!-- ── 該抓的 ── -->
     <button (click)="save()">儲存</button> <!-- @expect hand-made -->
@@ -17,6 +17,7 @@ import { Button, Checkbox, Combo, DataTable, FieldControl, FormField, RadioGroup
     <div class="tgr" role="switch" aria-checked="maybe" tabindex="0" aria-label="通知"><span class="tg"><i></i></span></div> <!-- @expect markup -->
     <div ccSwitch [(checked)]="on"></div> <!-- @expect a11y-name -->
     <button ccButton icon="trash" variant="ghost"></button> <!-- @expect a11y-name -->
+    <button ccButton icon="search" variant="outline" aria-label="搜尋" title="搜尋"></button> <!-- @expect pattern:ccTooltip -->
     <div ccCombo [items]="items"></div> <!-- @expect a11y-name -->
     <div ccFormField label="分組方式"> <!-- @expect pattern -->
       <div ccRadioGroup aria-label="分組方式" [options]="items"></div>
@@ -43,6 +44,7 @@ import { Button, Checkbox, Combo, DataTable, FieldControl, FormField, RadioGroup
     </form>
 
     <!-- ── 不該抓的 ── -->
+    <span ccTooltip="搜尋" shortcut="/"><button ccButton icon="search" variant="outline" aria-label="搜尋"></button></span>
     <div class="ly-filters"><div ccTagSearch label="搜尋"></div></div>
     <header class="ly-panel-head"><h2>工單</h2><div class="ly-tools"><button ccButton variant="outline" size="sm">新增</button></div></header>
     <footer class="ly-actions"><button ccButton variant="outline" size="lg" type="button">取消</button><button ccButton type="submit">送出</button></footer>

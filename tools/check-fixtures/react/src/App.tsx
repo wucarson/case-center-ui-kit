@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import '@wucarson/amoebic-styles/components.css'; // @expect imports
 import { formatDate } from '@wucarson/amoebic-core/date'; // @expect imports
-import { Button, Checkbox, Combo, DataTable, FormField, RadioGroup, StatusBadge, Switch, TagSearch, TextField } from '@wucarson/amoebic-react';
+import { Button, Checkbox, Combo, DataTable, FormField, Tooltip, RadioGroup, StatusBadge, Switch, TagSearch, TextField } from '@wucarson/amoebic-react';
 import { Button as MyButton } from './my-button';
 
 type Row = { id: number; status: string };
@@ -73,6 +73,8 @@ export function App() {
       <DataTable label="案件" columns={cols} rows={rows} cells={{ status: (r) => <StatusBadge label={String(r.status)} tone="ok" /> }} />
       <DataTable label="勾選" columns={cols} rows={rows} cells={{ pick: (r) => <Checkbox aria-label={String(r.id)} /> }} /> {/* @expect pattern:selectable */}
       <DataTable label="勾選" columns={cols} rows={rows} selectable />
+      <Button variant="outline" icon="search" aria-label="搜尋" title="搜尋" /> {/* @expect pattern:Tooltip */}
+      <Tooltip label="搜尋"><Button variant="outline" icon="search" aria-label="搜尋" /></Tooltip>
       <div style={{ width: '100%', color: 'var(--color-ink)', padding: 'var(--space-2)' }}>{limit(1, 2)}</div>
       <div className="tgr on" role="switch" aria-checked="true" tabIndex={0} aria-label="通知"><span className="tg"><i /></span></div>
       <div className={on ? 'tgr on' : 'tgr'} role="switch" aria-checked={on} tabIndex={0} aria-label="通知"><span className="tg"><i /></span></div>

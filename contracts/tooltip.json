@@ -1,0 +1,68 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "tooltip",
+  "title": "提示",
+  "tier": "logic",
+  "logic": "core/tooltip.ts",
+  "description": "圖示按鈕、縮寫旁的幾個字說明：停留 500ms 出現在上方（放不下換到下方），移到隔壁免等，Esc 只關提示；可帶快捷鍵；同一時間只顯示一個。",
+  "use": "只有圖示的按鈕、縮寫或被截斷的文字。",
+  "instead": [
+    {
+      "when": "要點的內容（連結、按鈕）或一句以上的說明",
+      "use": "info-popover"
+    },
+    {
+      "when": "一定要讀到的資訊",
+      "use": "callout，直接寫在畫面上"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".tt-w",
+      "element": "span",
+      "classes": {
+        "tt-w": "提示外框：包住觸發元素與提示"
+      }
+    },
+    {
+      "name": "tip",
+      "selector": ".tt-w > .tt",
+      "element": "span",
+      "classes": {
+        "tt": "提示",
+        "show": "顯示中",
+        "now": "免等切換：不做淡入",
+        "below": "在觸發元素下方"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "tooltip"
+          ],
+          "required": true
+        },
+        "id": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "shortcut",
+      "selector": ".tt > kbd",
+      "element": "kbd",
+      "classes": {}
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "聚焦觸發元素時顯示"
+    },
+    {
+      "keys": "Esc",
+      "action": "只關提示（不會連帶關掉選單或對話框）"
+    }
+  ],
+  "example": "<span class=\"tt-w\"><button class=\"b2 ico\" type=\"button\" aria-label=\"搜尋\" aria-describedby=\"cc-tt1\">…</button><span class=\"tt\" id=\"cc-tt1\" role=\"tooltip\">搜尋<kbd>/</kbd></span></span>"
+}

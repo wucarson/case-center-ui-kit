@@ -13,6 +13,7 @@ export * from './measure';
 export * from './menu';
 export * from './metrics';
 export * from './overlay';
+export * from './tooltip';
 export * from './pagination';
 export * from './search';
 export * from './sidebar';

@@ -1643,6 +1643,22 @@ fieldset.ly-panel { margin: 0; border: 0; }
 .ip-p { position: absolute; z-index: 3; left: 0; top: 32px; width: min(100%, 264px); padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-pop); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); color: var(--muted); opacity: 0; transform: translateY(-4px) scale(.94); transform-origin: var(--ax, 70px) 0; pointer-events: none; transition: opacity calc(.15s * var(--dur)) ease-in, transform calc(.15s * var(--dur)) ease-in; }
 .ip-p::before { content: ""; position: absolute; top: -5px; left: calc(var(--ax, 70px) - 5px); width: 9px; height: 9px; background: inherit; border-left: 1px solid var(--line); border-top: 1px solid var(--line); rotate: 45deg; }
 .ip-p.show { opacity: 1; transform: none; transition: opacity calc(.2s * var(--dur)) var(--ease), transform calc(.45s * var(--dur)) var(--spring-soft); }
+/* 提示 Tooltip：深色小標籤，只寫幾個字；預設在上方 6px 置中，上方不夠翻到下方（.below），貼邊時左右推回（--dx）；不加箭頭、不放可點的內容 */
+.tt-w { position: relative; display: inline-flex; }
+.tt { position: absolute; z-index: 4; left: 50%; bottom: calc(100% + 6px); width: max-content; max-width: min(16rem, calc(100vw - 1rem)); padding: 5px 8px; border-radius: var(--r-xs); background: var(--ink); color: var(--surface); box-shadow: var(--shadow-pop); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); font-weight: 500; text-align: center; text-wrap: balance; overflow-wrap: anywhere; white-space: normal; pointer-events: none; opacity: 0; translate: calc(-50% + var(--dx, 0px)) 3px; scale: .97; transform-origin: 50% 100%; transition: opacity calc(.08s * var(--dur)) ease-in, translate calc(.08s * var(--dur)) ease-in, scale calc(.08s * var(--dur)) ease-in; }
+.tt.below { bottom: auto; top: calc(100% + 6px); translate: calc(-50% + var(--dx, 0px)) -3px; transform-origin: 50% 0; }
+.tt.show { opacity: 1; translate: calc(-50% + var(--dx, 0px)) 0; scale: 1; transition-duration: calc(.14s * var(--dur)); transition-timing-function: var(--ease); }
+.tt.now { transition: none; }
+.tt kbd { margin-left: 6px; padding: 0 4px; border-radius: 4px; background: color-mix(in srgb, var(--surface) 20%, transparent); font: 600 11px/16px ui-monospace, Consolas, monospace; }
+@media (prefers-reduced-motion: reduce) { .tt, .tt.below { scale: 1; translate: calc(-50% + var(--dx, 0px)) 0; } }
+.ttb { display: flex; gap: 8px; justify-content: center; padding-top: 28px; }
+.ttb .b2 { cursor: pointer; }
+.ttb .b2.fc { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tt.fix { position: fixed; z-index: 10000; bottom: auto; translate: 0 3px; }
+.tt.fix.below { translate: 0 -3px; }
+.tt.fix.show { translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .tt.fix, .tt.fix.below { translate: 0 0; } }
+.tt-demo { display: flex; justify-content: center; align-items: center; min-height: 104px; width: 100%; }
 
 /* 對話框（repo confirm-dialog）：遮罩淡入、對話框彈性放大；破壞性操作確認鈕紅底、預設焦點在取消 */
 .dl { position: relative; align-self: stretch; height: 100%; border-radius: calc(var(--r-2xl) - 8px); overflow: hidden; }
@@ -3954,6 +3970,13 @@ body.reduce #wall > .cell::after { animation: none !important; }
         <li><a class="lit" href="#list-item"><span class="lit-m ok" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="lit-b"><b>案件 C-2087 已結案</b><small>陳大文 完成驗收</small></span><span class="lit-t">10:24</span></a></li>
         <li><a class="lit" href="#list-item"><span class="lit-m warn" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/></svg></span><span class="lit-b"><b>工單 D-0998 明天到期</b><small>李小美 負責</small></span><span class="lit-t">昨天</span></a></li>
       </ul></div>
+    </section>
+
+    <section class="cell" id="c-tt">
+      <header>提示<em>tooltip</em></header>
+      <div class="body"><div class="ttb" role="toolbar" aria-label="列表工具">
+        <span class="tt-w"><span class="b2 ico" role="button" tabindex="0" aria-label="搜尋" aria-describedby="tt-1"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span><span class="tt" id="tt-1" role="tooltip">搜尋<kbd>/</kbd></span></span><span class="tt-w"><span class="b2 ico" role="button" tabindex="0" aria-label="篩選" aria-describedby="tt-2"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v5l-4 2v-7z"/></svg></span><span class="tt" id="tt-2" role="tooltip">篩選<kbd>F</kbd></span></span><span class="tt-w"><span class="b2 ico" role="button" tabindex="0" aria-label="匯出" aria-describedby="tt-3"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span class="tt" id="tt-3" role="tooltip">匯出 Excel</span></span><span class="tt-w"><span class="b2 ico" role="button" tabindex="0" aria-label="重新整理" aria-describedby="tt-4"><svg class="ic" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></svg></span><span class="tt" id="tt-4" role="tooltip">重新整理<kbd>R</kbd></span></span>
+      </div></div>
     </section>
 
     <section class="cell" id="c-ip">
@@ -7264,6 +7287,84 @@ void main(){
     });
   }
 
+  /* 提示：停留 0.5 秒出現；移到隔壁免等（0.3 秒內）；離開立即收；Esc 關閉；貼邊推回、上方不夠翻到下方 */
+  const TT_DELAY = 500, TT_SKIP = 300;
+  let ttLast = 0;
+  const ttPlace = (tip) => {
+    tip.classList.remove('below'); tip.style.removeProperty('--dx');
+    const r = tip.getBoundingClientRect();
+    if (r.top < 8) tip.classList.add('below');
+    const dx = r.left < 8 ? 8 - r.left : r.right > innerWidth - 8 ? innerWidth - 8 - r.right : 0;
+    if (dx) tip.style.setProperty('--dx', dx + 'px');
+  };
+  // 同時只顯示一個；Esc 整頁監聽（滑鼠停著時焦點不在按鈕上）；鍵盤操作才在聚焦時顯示（滑鼠點擊不顯示）
+  let ttCur = null, ttKb = false;
+  const ttShow = (tip, now, place = ttPlace) => { if (ttCur && ttCur !== tip) ttCur.classList.remove('show', 'now'); ttCur = tip; tip.classList.toggle('now', !!now); place(tip); tip.classList.add('show'); };
+  const ttHide = (tip) => { if (tip.classList.contains('show')) ttLast = Date.now(); tip.classList.remove('show', 'now'); if (ttCur === tip) ttCur = null; };
+  addEventListener('keydown', (e) => { ttKb = true; if (e.key === 'Escape' && ttCur) { e.stopImmediatePropagation(); ttHide(ttCur); } }, true);   // 有提示時 Esc 只關提示
+  addEventListener('pointerdown', () => { ttKb = false; }, true);
+  const tipOn = (btn, tip, signal) => {
+    let t = 0;
+    const open = (wait) => { clearTimeout(t); if (Date.now() - ttLast < TT_SKIP) ttShow(tip, true); else t = setTimeout(() => ttShow(tip), wait); };
+    const close = () => { clearTimeout(t); ttHide(tip); };
+    btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(TT_DELAY); }, { signal });
+    btn.addEventListener('pointerleave', close, { signal });
+    btn.addEventListener('focus', () => { if (ttKb) open(0); }, { signal });
+    btn.addEventListener('blur', close, { signal });
+    btn.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') close(); else t = setTimeout(() => ttShow(tip), TT_DELAY); }, { signal });
+    btn.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') { clearTimeout(t); setTimeout(() => ttHide(tip), 1500); } }, { signal });
+  };
+  {
+    const sleep = own('c-tt'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const bs = $$('#c-tt .b2'), ts = $$('#c-tt .tt');
+    let k = 0;
+    loop(1200, async () => {
+      const cls = k++ % 2 ? 'fc' : 'hv';
+      bs[0].classList.add(cls); await sleep(cls === 'hv' ? TT_DELAY : 60); ttShow(ts[0]); await sleep(1500);
+      for (const i of [1, 2]) { bs[i - 1].classList.remove(cls); ts[i - 1].classList.remove('show', 'now'); bs[i].classList.add(cls); ttShow(ts[i], true); await sleep(1100); }
+      bs[2].classList.remove(cls); ts[2].classList.remove('show', 'now'); await sleep(2200);
+    });
+    live('c-tt', (signal) => {
+      bs.forEach((b) => b.classList.remove('hv', 'fc')); ts.forEach((t) => t.classList.remove('show', 'now'));
+      bs.forEach((b, i) => tipOn(b, ts[i], signal));
+    });
+  }
+
+  /* 元件牆自己的按鈕：title 改用提示顯示（共用一個固定定位的 .tt.fix）。
+     滑鼠滑過時暫時拿掉 title（免得瀏覽器的提示也跳出來），離開就放回，語言切換、動態改字照舊；鍵盤聚焦不拿掉（讀屏名稱不變） */
+  {
+    const tip = document.createElement('span'); tip.className = 'tt fix'; tip.setAttribute('aria-hidden', 'true'); document.body.append(tip);   // 讀屏照舊念 title／aria-label
+    let cur = null, t = 0;
+    const placeFix = (tp) => {
+      if (!cur) return;
+      const r = cur.getBoundingClientRect(), w = tp.offsetWidth, h = tp.offsetHeight, below = r.top - 6 - h < 8;
+      tp.classList.toggle('below', below);
+      tp.style.left = Math.round(Math.min(Math.max(r.left + r.width / 2 - w / 2, 8), innerWidth - 8 - w)) + 'px';
+      tp.style.top = Math.round(below ? r.bottom + 6 : r.top - 6 - h) + 'px';
+    };
+    const close = () => {
+      clearTimeout(t); ttHide(tip);
+      if (cur && cur.dataset.ttTitle != null) { if (!cur.hasAttribute('title')) cur.setAttribute('title', cur.dataset.ttTitle); delete cur.dataset.ttTitle; }
+      cur = null;
+    };
+    const open = (e, text, wait) => {
+      if (cur && cur !== e) close();
+      cur = e; tip.textContent = text; clearTimeout(t);
+      if (Date.now() - ttLast < TT_SKIP) ttShow(tip, true, placeFix); else t = setTimeout(() => ttShow(tip, false, placeFix), wait);
+    };
+    document.addEventListener('pointerover', (ev) => {
+      if (ev.pointerType !== 'mouse') return;
+      const e = ev.target.closest?.('[title]'); if (!e || !e.title || e.disabled) return;
+      if (cur && cur !== e) close();
+      e.dataset.ttTitle = e.title; e.removeAttribute('title'); open(e, e.dataset.ttTitle, TT_DELAY);
+    });
+    document.addEventListener('pointerout', (ev) => { if (cur && cur.dataset.ttTitle != null && !cur.contains(ev.relatedTarget)) close(); });
+    document.addEventListener('focusin', (ev) => { const e = ev.target.closest?.('[title]'); if (e && e.title && ttKb) open(e, e.title, 0); });
+    document.addEventListener('focusout', () => { if (cur && cur.dataset.ttTitle == null) close(); });
+    document.addEventListener('pointerdown', () => { if (cur) close(); }, true);
+    addEventListener('scroll', () => { if (cur) close(); }, true);
+  }
+
   /* 說明氣泡：ⓘ 滑過（或鍵盤聚焦）→ 氣泡從箭頭處長出來 → 停留 → 收起 */
   {
     const sleep = own('c-ip'), loop = (d, fn) => loopOn(sleep, d, fn);
@@ -7659,7 +7760,7 @@ void main(){
     btn.addEventListener('click', () => { theme.motion.autoplay = !paused; lastAuto = theme.motion.autoplay; saveDraft(); renderPanes(); renderLib(); });
 
     /* ---- 元件格：名稱、類別、顯示與順序 ---- */
-    const CAT = { 輸入: ['c-dd', 'c-search', 'c-btn', 'c-seg', 'c-tg', 'c-hold', 'c-drag', 'c-ff', 'c-ms', 'c-ck', 'c-rad', 'c-chips', 'c-tp', 'c-dp', 'c-ps'], 導覽: ['c-tabs', 'c-dtab', 'c-side', 'c-pg', 'c-fl', 'c-mn', 'c-icon'], 狀態: ['c-co', 'c-nt', 'c-bdg', 'c-star', 'c-toast', 'c-sk', 'c-up', 'c-av', 'c-es', 'c-ip', 'c-dl'], 資料: ['c-tb', 'c-li', 'c-stat', 'c-kpi', 'c-sb', 'c-ht', 'c-wx'], 圖表: ['c-bars', 'c-pie', 'c-line', 'c-stk', 'c-spark', 'c-gauge', 'c-meter', 'c-cmp', 'c-pf'], 版型: ['l-shell', 'l-list', 'l-detail', 'l-form', 'l-dash', 'l-error', 'l-blocks'] };
+    const CAT = { 輸入: ['c-dd', 'c-search', 'c-btn', 'c-seg', 'c-tg', 'c-hold', 'c-drag', 'c-ff', 'c-ms', 'c-ck', 'c-rad', 'c-chips', 'c-tp', 'c-dp', 'c-ps'], 導覽: ['c-tabs', 'c-dtab', 'c-side', 'c-pg', 'c-fl', 'c-mn', 'c-icon'], 狀態: ['c-co', 'c-nt', 'c-bdg', 'c-star', 'c-toast', 'c-sk', 'c-up', 'c-av', 'c-es', 'c-tt', 'c-ip', 'c-dl'], 資料: ['c-tb', 'c-li', 'c-stat', 'c-kpi', 'c-sb', 'c-ht', 'c-wx'], 圖表: ['c-bars', 'c-pie', 'c-line', 'c-stk', 'c-spark', 'c-gauge', 'c-meter', 'c-cmp', 'c-pf'], 版型: ['l-shell', 'l-list', 'l-detail', 'l-form', 'l-dash', 'l-error', 'l-blocks'] };
     const catOf = (id) => Object.keys(CAT).find((k) => CAT[k].includes(id)) || '其他';
     const cells = $$('#wall > .cell').map((el) => ({ id: el.id, el, name: (el.querySelector('header')?.firstChild?.textContent || el.id).trim(), cat: catOf(el.id) }));
     const naturalOrder = cells.map((c) => c.id);
@@ -8634,6 +8735,7 @@ void main(){
       "l-dash": "<rect class=\"fo\" x=\"4\" y=\"4\" width=\"40\" height=\"24\" rx=\"3\"/><rect class=\"t\" x=\"8\" y=\"8\" width=\"9\" height=\"6\" rx=\"1.5\"/><rect class=\"t\" x=\"19\" y=\"8\" width=\"9\" height=\"6\" rx=\"1.5\"/><rect class=\"p\" x=\"30\" y=\"8\" width=\"9\" height=\"6\" rx=\"1.5\"/><path class=\"l\" d=\"M9 22h30\"/>",
       "c-li": "<circle class=\"p\" cx=\"9\" cy=\"10\" r=\"3\"/><path class=\"l\" d=\"M16 10h18\"/><circle class=\"t\" cx=\"9\" cy=\"22\" r=\"3\"/><path class=\"l\" d=\"M16 22h14\"/><circle class=\"p\" cx=\"40\" cy=\"10\" r=\"1.6\"/>",
       "c-es": "<path class=\"fo dash\" d=\"M16 10l8-4 8 4v10l-8 4-8-4z\"/><path class=\"l\" d=\"M14 28h20\"/>",
+      "c-tt": "<rect class=\"f\" x=\"12\" y=\"4\" width=\"24\" height=\"10\" rx=\"3\"/><path class=\"l\" d=\"M17 9h14\"/><rect class=\"fo\" x=\"18\" y=\"18\" width=\"12\" height=\"10\" rx=\"3\"/>",
       "c-ip": "<rect class=\"f\" x=\"6\" y=\"3\" width=\"30\" height=\"13\" rx=\"3\"/><path class=\"f\" d=\"M15 16l3 4 3-4z\"/><path class=\"l\" d=\"M10 8h20M10 12h14\"/><circle class=\"p\" cx=\"18\" cy=\"26\" r=\"3.5\"/>",
       "c-sk": "<circle class=\"f\" cx=\"10\" cy=\"10\" r=\"5\"/><rect class=\"f\" x=\"18\" y=\"7\" width=\"22\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"18\" y=\"12\" width=\"15\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"4\" y=\"20\" width=\"40\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"4\" y=\"25\" width=\"30\" height=\"3\" rx=\"1.5\"/>"
     };
@@ -10015,6 +10117,7 @@ ${stamp()}
       'c-dl': { s: '穩定', d: '需要確認才繼續；破壞性動作確認鈕紅底、焦點先在取消。', u: ['刪除、取消、送出審核'], x: ['可復原的動作：直接做＋Toast 復原'], st: 'Open、Focus on Cancel、Confirm、Destructive', a: ['role=dialog、aria-modal，焦點鎖在框內', 'Esc 關閉，焦點回到觸發鈕'], r: 'app-confirm-dialog・shared/dialog/confirm-dialog.ts', k: 'dialog modal confirm alert dialog 對話框 確認' },
       'c-li': { s: '穩定', d: '一列一筆：圖示＋標題＋說明＋時間或一個操作；未讀用淡底加圓點。', u: ['通知、公告、活動紀錄', '一列一則訊息，不需要欄位'], x: ['欄位多、要排序比對：用表格', '案件的變更紀錄：用歷程'], st: 'Default、Hover、Focus、Unread、Selected、Disabled', a: ['放在 ul 裡；整列可點時用連結', '未讀圓點有讀屏文字「未讀」'], r: 'ccListItem・packages/*/ListItem', k: 'list item notification feed 列表 通知 公告 項目' },
       'c-es': { s: '穩定', d: '沒有內容時說明原因並給下一步。', u: ['空列表、篩選無結果、載入失敗'], x: ['欄位沒有值：顯示「—」即可'], st: 'No data、No results、Error', a: ['標題用正確層級的 heading'], r: 'app-empty-state・shared/components/empty-state.ts', k: 'empty state zero state no data 空狀態 沒有資料' },
+      'c-tt': { s: '穩定', d: '只有圖示的按鈕、縮寫旁的幾個字說明；可帶快捷鍵。', u: ['只有圖示的按鈕', '縮寫、被截斷的文字'], x: ['要點的內容或一句以上：用說明氣泡', '必讀資訊：直接寫在畫面上'], st: 'Hidden、Hover、Focus、Below', a: ['按鈕仍要有 aria-label（觸控要長按才看得到）', 'aria-describedby 連到提示，讀屏念成描述', 'Esc 關閉'], r: 'Tooltip・Angular：<span ccTooltip>', k: 'tooltip hint 提示 工具提示 title 快捷鍵' },
       'c-ip': { s: '穩定', d: 'ⓘ 補充說明，只寫重點，不放操作。', u: ['指標算法、欄位定義'], x: ['必讀資訊：直接寫在畫面上'], st: 'Hover、Focus、Open、Close', a: ['觸發鈕可聚焦，Esc 關閉'], r: 'app-info-popover・shared/components/info-popover.ts', k: 'info popover tooltip help 說明 提示' },
       'c-sk': { s: '穩定', d: '載入時用灰色骨架佔住版面，載完淡入真內容。', u: ['列表、詳情首次載入'], x: ['很快完成的動作：不用骨架'], st: 'Shimmer、Fade in', a: ['容器 aria-busy=true'], r: 'app-list-skeleton・shared/components/skeletons.ts', k: 'skeleton loading placeholder 骨架 載入' },
     };
@@ -10032,7 +10135,7 @@ ${stamp()}
     // 積木：規格來自 blocks/*.json（tools/ai-docs.mjs 同步到 #bk-data）；詳細頁列排列積木、組合積木（三框架範例）
     const BK_DATA = JSON.parse(document.getElementById('bk-data')?.textContent || '[]');
     if (BK_DATA.length) DOC['l-blocks'] = { s: '穩定', d: '畫面像拼積木：版型 → 組合積木 → 排列積木 → 元件。一般頁面不寫自訂 CSS，外觀就和元件庫一致。', u: ['區域裡要排列、做卡片、放常見的元件組合時'], x: [], st: '', a: [], r: 'blocks/*.json・npx amoebic explain 堆疊・npx amoebic explain 篩選列 --code', k: 'blocks 積木 排列 組合 stack row grid panel 篩選列 卡片 表單操作列 批次', bk: BK_DATA };
-    const SLUG = { 'c-kpi': 'stat-trend', 'c-spark': 'sparkline', 'c-gauge': 'gauge', 'c-meter': 'meter', 'c-cmp': 'chart-choice', 'c-icon': 'icon', 'c-wx': 'weather', 'c-dd': 'combo', 'c-search': 'tag-search', 'c-btn': 'button', 'c-seg': 'segmented', 'c-tg': 'switch', 'c-hold': 'hold-to-confirm', 'c-drag': 'drag-sort', 'c-ff': 'form-field', 'c-ms': 'multi-select', 'c-mn': 'menu', 'c-tabs': 'tabs', 'c-dtab': 'detail-tabs', 'c-side': 'sidebar', 'c-co': 'callout', 'c-nt': 'timeline', 'c-tb': 'data-table', 'c-bdg': 'status-badge', 'c-star': 'star-toggle', 'c-stat': 'stat-row', 'c-sb': 'segmented-bar', 'c-fl': 'stepper', 'c-ck': 'checkbox', 'c-rad': 'radio-group', 'c-bars': 'bar-chart', 'c-pie': 'pie-chart', 'c-line': 'line-chart', 'c-stk': 'stacked-chart', 'c-pf': 'power-flow', 'c-ht': 'heatmap', 'c-pg': 'pagination', 'c-up': 'upload', 'c-chips': 'filter-chips', 'c-tp': 'time-picker', 'c-dp': 'date-picker', 'c-ps': 'period-picker', 'c-av': 'avatar-group', 'c-toast': 'toast', 'c-dl': 'dialog', 'c-es': 'empty-state', 'c-li': 'list-item', 'c-ip': 'info-popover', 'c-sk': 'skeleton', 'l-shell': 'shell', 'l-list': 'list-page', 'l-detail': 'detail-page', 'l-form': 'form-page', 'l-dash': 'dashboard', 'l-error': 'error-page', 'l-blocks': 'blocks' };
+    const SLUG = { 'c-tt': 'tooltip', 'c-kpi': 'stat-trend', 'c-spark': 'sparkline', 'c-gauge': 'gauge', 'c-meter': 'meter', 'c-cmp': 'chart-choice', 'c-icon': 'icon', 'c-wx': 'weather', 'c-dd': 'combo', 'c-search': 'tag-search', 'c-btn': 'button', 'c-seg': 'segmented', 'c-tg': 'switch', 'c-hold': 'hold-to-confirm', 'c-drag': 'drag-sort', 'c-ff': 'form-field', 'c-ms': 'multi-select', 'c-mn': 'menu', 'c-tabs': 'tabs', 'c-dtab': 'detail-tabs', 'c-side': 'sidebar', 'c-co': 'callout', 'c-nt': 'timeline', 'c-tb': 'data-table', 'c-bdg': 'status-badge', 'c-star': 'star-toggle', 'c-stat': 'stat-row', 'c-sb': 'segmented-bar', 'c-fl': 'stepper', 'c-ck': 'checkbox', 'c-rad': 'radio-group', 'c-bars': 'bar-chart', 'c-pie': 'pie-chart', 'c-line': 'line-chart', 'c-stk': 'stacked-chart', 'c-pf': 'power-flow', 'c-ht': 'heatmap', 'c-pg': 'pagination', 'c-up': 'upload', 'c-chips': 'filter-chips', 'c-tp': 'time-picker', 'c-dp': 'date-picker', 'c-ps': 'period-picker', 'c-av': 'avatar-group', 'c-toast': 'toast', 'c-dl': 'dialog', 'c-es': 'empty-state', 'c-li': 'list-item', 'c-ip': 'info-popover', 'c-sk': 'skeleton', 'l-shell': 'shell', 'l-list': 'list-page', 'l-detail': 'detail-page', 'l-form': 'form-page', 'l-dash': 'dashboard', 'l-error': 'error-page', 'l-blocks': 'blocks' };
     const BY_SLUG = Object.fromEntries(Object.entries(SLUG).map(([k, v]) => [v, k]));
     const TITLE = {};
     $$('#wall > .cell').forEach((c) => {
@@ -10107,6 +10210,8 @@ ${stamp()}
     const TPC = (v, hv) => '<div class="tp-col"><u' + (hv ? ' class="hv"' : '') + '>' + I_UP + '</u><span class="v"><span class="roll"><span>' + v + '</span></span></span><u>' + I_DOWN + '</u></div>';
     const TP = (hv) => '<div class="tp"><div class="tp-f"><span class="roll"><span>09:30</span></span>' + I_CLOCK + '</div><div class="tp-c">' + TPC('09', hv) + '<b>:</b>' + TPC('30') + '</div></div>';
     const PS = (on, range) => '<div style="width:100%"><div class="ps"><i></i>' + ['本月', '近 30 天', '近 90 天', '自訂'].map((t, i) => '<span' + (i === on ? ' class="on"' : '') + '>' + t + (i === 3 ? I_DOWN : '') + '</span>').join('') + '</div><div class="ps-r">' + range + '</div></div>';
+    const TT_IC = { copy: '<svg class="ic" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>', eye: '<svg class="ic" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>', "search":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4 4\"/></svg>","filter":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 5h16l-6 8v5l-4 2v-7z\"/></svg>","export":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/></svg>","refresh":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4\"/></svg>"};
+    const TT = (tip, { show = false, below = false, cls = '', label = '搜尋', ic = 'search' } = {}) => '<div class="tt-demo"><span class="tt-w"><span class="b2 ico' + (cls ? ' ' + cls : '') + '" role="button" tabindex="0" aria-label="' + label + '">' + TT_IC[ic] + '</span><span class="tt' + (show ? ' show' : '') + (below ? ' below' : '') + '" role="tooltip">' + tip + '</span></span></div>';
     const IP = (cls = '', open = false) => '<div class="ip"><div class="ip-l">加權進度<span class="ip-b' + (cls ? ' ' + cls : '') + '">' + I_INFO + '</span></div><div class="ip-v">68%<small>3 / 5 個里程碑</small></div>' + (open ? '<div class="ip-p show" role="tooltip">依里程碑權重加總；沒設權重的平均分配。</div>' : '') + '</div>';
     // 第 3 批規格樣本（11-18）：流程步驟、側邊選單
     const FS = (st, nm, note) => '<div class="fs ' + st + '"><p>' + SV + nm + '</p><small>' + note + '</small></div>';
@@ -10785,6 +10890,29 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
           ['Focus', STAR('is-focus')],
         ],
       },
+      'c-tt': {
+        v: [
+          ['標準 Default', '只有圖示的按鈕：停留 0.5 秒出現在上方，只寫幾個字', TT('複製連結', { show: true, label: '複製', ic: 'copy' }), `<!-- React -->
+<Tooltip label="複製連結"><Button variant="outline" icon="copy" aria-label="複製" /></Tooltip>
+
+<!-- Vue -->
+<Tooltip label="複製連結"><Button variant="outline" icon="copy" aria-label="複製" /></Tooltip>
+
+<!-- Angular -->
+<span ccTooltip="複製連結"><button ccButton variant="outline" icon="copy" aria-label="複製"></button></span>
+<!-- 按鈕仍要有 aria-label：觸控要長按才看得到提示 -->`],
+          ['快捷鍵 Shortcut', '名稱後面帶按鍵', TT('搜尋<kbd>/</kbd>', { show: true }), `<Tooltip label="搜尋" shortcut="/">…</Tooltip>
+<!-- Angular：<span ccTooltip="搜尋" shortcut="/">…</span> -->`],
+          ['翻到下方 Below', '上方空間不夠（頁首工具列）時自動翻到下方', TT('重新整理<kbd>R</kbd>', { show: true, below: true, label: '重新整理', ic: 'refresh' }), '<Tooltip label="重新整理" shortcut="R" side="bottom">…</Tooltip>\n<!-- 上方放不下時自動換邊；貼齊視窗左右邊時往內推 -->'],
+          ['換行 Wrap', '最寬 16rem，超過才換行並平均分行', TT('依里程碑權重加總；沒設權重的里程碑平均分配剩下的比例', { show: true, label: '預覽', ic: 'eye' }), '<!-- 要寫成一句以上：改用說明氣泡 -->'],
+        ],
+        s: [
+          ['Hidden', TT('搜尋<kbd>/</kbd>')],
+          ['Hover', TT('搜尋<kbd>/</kbd>', { show: true, cls: 'hv' })],
+          ['Focus', TT('搜尋<kbd>/</kbd>', { show: true, cls: 'is-focus' })],
+          ['Below', TT('搜尋<kbd>/</kbd>', { show: true, below: true })],
+        ],
+      },
       'c-ip': {
         v: [
           ['關閉 Closed', 'ⓘ 放在標籤後面', IP(), '<app-info-popover label="加權進度：算法">依里程碑權重加總；沒設權重的平均分配。</app-info-popover>'],
@@ -11243,6 +11371,7 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
       'c-dl': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M13 15h5"/>',
       'c-li': '<circle cx="6" cy="7" r="2.5"/><path d="M11 7h10"/><circle cx="6" cy="17" r="2.5"/><path d="M11 17h8"/>',
       'c-es': '<path d="M4 13l2.5-7h11L20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 13h5l1 2h4l1-2h5"/>',
+      'c-tt': '<rect x="4" y="4" width="16" height="9" rx="2.5"/><path d="M12 13v3"/><rect x="8" y="16" width="8" height="4" rx="1.5"/>',
       'c-ip': '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>',
       'c-sk': '<rect x="3" y="5" width="6" height="6" rx="3"/><path d="M12 7h9M12 10h6M3 15h18M3 19h12"/>',
       'l-shell': '<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M9 4v16M9 8.5h11.5"/>',

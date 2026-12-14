@@ -54,3 +54,10 @@ export function placePeriodPill(ps: Element | null | undefined, pill: HTMLElemen
   const on = ps?.querySelector<HTMLElement>(':scope > span.on');
   if (on && pill) { pill.style.width = `${on.offsetWidth}px`; pill.style.transform = `translateX(${on.offsetLeft}px)`; }
 }
+/** 期間選擇器寬度改變時（例：手機撐滿整列）重新定位選中片；回傳停止函式 */
+export function watchPeriodPill(ps: Element | null | undefined, pill: HTMLElement | null | undefined): () => void {
+  if (!ps || !pill || typeof ResizeObserver === 'undefined') return () => {};
+  const ro = new ResizeObserver(() => placePeriodPill(ps, pill));
+  ro.observe(ps);
+  return () => ro.disconnect();
+}

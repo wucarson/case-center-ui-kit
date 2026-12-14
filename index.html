@@ -1803,6 +1803,129 @@ fieldset.ly-panel { margin: 0; border: 0; }
 .rng.dis { opacity: .5; }
 .rng.dis > .sld { opacity: 1; }
 .sld-demo { display: grid; gap: 18px; width: 100%; }
+/* 只給讀屏的文字（第 2 批元件共用）：看不到、但會被念出 */
+.sr-t { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* 描述清單 DataList：「欄位：值」；欄位寬 --dli-w（預設 128px）；值用等寬數字、長值可斷行；沒有值顯示「—」並念「未填」；容器窄於 240px 改成上下排 */
+.dli { container-type: inline-size; display: grid; width: 100%; margin: 0; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); }
+.dli > div { display: grid; grid-template-columns: var(--dli-w, 128px) minmax(0, 1fr); gap: 2px 16px; padding: 6px 0; }
+.dli dt { min-width: 0; color: var(--label); }
+.dli dd { min-width: 0; margin: 0; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dli dd.none { color: var(--label); font-weight: 400; }
+.dli.ruled > div { padding: 10px 0; border-top: 1px solid var(--line-subtle); }
+.dli.ruled > div:last-child { border-bottom: 1px solid var(--line-subtle); }
+.dli.dli-cols { grid-template-columns: repeat(auto-fill, minmax(var(--dli-col, 128px), 1fr)); gap: 16px 24px; }
+.dli.dli-cols > div { grid-template-columns: minmax(0, 1fr); padding: 0; border: 0; }
+@container (max-width: 240px) { .dli > div { grid-template-columns: minmax(0, 1fr); } }
+
+/* 運作狀況條 Uptime：一天一根；正常用中性灰（異常才跳出來）、降級琥珀、中斷紅、無資料淡線色；每根有讀屏文字；滑過變高、變深並顯示提示 */
+.upt-w { display: grid; gap: 8px; width: 100%; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); }
+.upt-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
+.upt-h > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--ink); }
+.upt-h > span { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.upt-f { display: flex; justify-content: space-between; gap: 12px; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--label); }
+.upt { --upt-h: 32px; display: flex; gap: 2px; height: var(--upt-h); margin: 0; padding: 0; list-style: none; }
+.upt > li { --upt-c: color-mix(in srgb, var(--ink) 16%, transparent); flex: 1 1 0; min-width: 0; border-radius: 2px; background: var(--upt-c); transform-origin: 50% 100%; transition: scale calc(.15s * var(--dur)) var(--ease), background calc(.15s * var(--dur)); }
+.upt > li.deg { --upt-c: var(--warn); }
+.upt > li.down { --upt-c: var(--danger); }
+.upt > li.none { --upt-c: var(--line-subtle); }
+.upt > li:is(:hover, .hv) { scale: 1 1.18; background: color-mix(in srgb, var(--upt-c) 70%, var(--ink)); }
+.upt > li.none:is(:hover, .hv) { background: var(--line); }
+.upt.sm { --upt-h: 16px; gap: 1px; }
+.upt.sm > li { border-radius: 1px; }
+
+/* 熱度格 Heatmap：格子深淺＝數量（5 級，沿用熱度表的藍色階）；--hm-rows 每欄幾格（日曆 7）；.lg 20px 格；.fill 撐滿寬度（時段格）；附「少 → 多」圖例 */
+.hm-w { --hm-rows: 7; --hm-s: 12px; --hm-g: 4px; display: grid; gap: 8px; min-width: 0; max-width: 100%; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--label); }
+.hm-w.lg { --hm-s: 20px; }
+.hm-g { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; }
+.hm-y { display: grid; grid-template-rows: repeat(var(--hm-rows), var(--hm-s)); gap: var(--hm-g); margin-top: 20px; font-size: calc(11px * var(--fs-k) * var(--rk, 1)); line-height: var(--hm-s); }
+.hm-s { min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 2px; margin: -2px; }
+.hm-x { display: grid; grid-auto-flow: column; grid-auto-columns: var(--hm-s); gap: var(--hm-g); height: 16px; margin-bottom: 4px; white-space: nowrap; }
+.hm { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--hm-rows), var(--hm-s)); grid-auto-columns: var(--hm-s); gap: var(--hm-g); width: max-content; margin: 0; padding: 0; list-style: none; }
+.hm-w.fill :is(.hm, .hm-x) { grid-auto-columns: minmax(var(--hm-s), 1fr); width: auto; min-width: max-content; }
+:is(.hm > li, .hm-lg i) { border-radius: 3px; background: var(--soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent); }
+:is(.hm > li, .hm-lg i).l1 { background: color-mix(in srgb, var(--gb) 28%, var(--soft)); }
+:is(.hm > li, .hm-lg i).l2 { background: color-mix(in srgb, var(--gb) 52%, var(--soft)); }
+:is(.hm > li, .hm-lg i).l3 { background: color-mix(in srgb, var(--gb) 76%, var(--soft)); }
+:is(.hm > li, .hm-lg i).l4 { background: var(--gb); }
+.hm-w.lg .hm > li { border-radius: 4px; }
+.hm > li { transition: box-shadow calc(.12s * var(--dur)); }
+.hm > li:is(:hover, .hv) { box-shadow: inset 0 0 0 2px var(--ink); }
+.hm-lg { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+.hm-lg i { width: 12px; height: 12px; }
+.hm-lg span { margin: 0 4px; }
+
+/* 倒數 Countdown：<time datetime>；預設大數字＋冒號；.tiles 方塊、.inline 放在句子裡；.warn 剩餘時間少（琥珀）；.end 結束（數字變淡、方塊變平）；不是即時讀報區 */
+.cd { display: inline-flex; align-items: flex-start; gap: 20px; font-variant-numeric: tabular-nums; }
+.cd-u { position: relative; display: grid; justify-items: center; gap: 4px; }
+.cd-v { font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height: calc(36px * var(--fs-k) * var(--rk, 1)); font-weight: 600; color: var(--ink); transition: color calc(.3s * var(--dur)), background calc(.3s * var(--dur)), box-shadow calc(.3s * var(--dur)); }
+.cd-l { font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--label); }
+.cd:not(.tiles, .inline) > .cd-u + .cd-u::before { content: ":"; position: absolute; left: -13px; top: 0; font-size: calc(24px * var(--fs-k) * var(--rk, 1)); line-height: calc(34px * var(--fs-k) * var(--rk, 1)); font-weight: 500; color: var(--label); }
+.cd.tiles { gap: 8px; }
+.cd.tiles .cd-v { display: grid; place-items: center; min-width: 56px; height: 56px; padding: 0 8px; box-sizing: border-box; border-radius: var(--r-lg); border: 1px solid var(--line-subtle); background: var(--tile); box-shadow: var(--raise); }
+.cd.inline { display: inline; }
+.cd.inline .cd-u { display: inline; }
+.cd.inline .cd-u + .cd-u { margin-left: .25em; }
+.cd.inline .cd-v { font-size: inherit; line-height: inherit; }
+.cd.inline .cd-l { margin-left: .15em; font-size: inherit; line-height: inherit; color: inherit; }
+.cd.warn .cd-v { color: var(--warn-fg); }
+.cd.end .cd-v { color: var(--label); }
+.cd.tiles.end .cd-v { background: var(--soft); box-shadow: none; }
+
+/* 跳動數字 Odometer：每位數滾到新值（相鄰位數晚 24ms）；讀屏只念 .odo-v 的完整數字，畫出來的位數 aria-hidden；逗號、單位不滾；減少動態時直接換 */
+.odo { position: relative; display: inline-flex; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.odo-f { display: inline-flex; }
+.odo-d { display: inline-block; width: 1ch; height: 1lh; overflow: hidden; }
+.odo-d > span { display: flex; flex-direction: column; translate: 0 calc(var(--d, 0) * -10%); transition: translate calc(.6s * var(--dur)) var(--spring-soft); transition-delay: calc(var(--i, 0) * 24ms); }
+.odo-d > span > i { height: 1lh; font-style: normal; text-align: center; }
+.odo.now .odo-d > span { transition: none; }
+
+/* 複製 Copy：值旁的小圖示鈕；點了圖示變勾、提示「已複製」2 秒；.cpy-s 是讀屏的狀態文字 */
+.cpy-f { position: relative; display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; vertical-align: middle; }
+.cpy-f > code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 8px; border-radius: var(--r-xs); background: var(--soft); font: 500 calc(12px * var(--fs-k)) / calc(20px * var(--fs-k)) ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); }
+.b2.ico.cpy { position: relative; flex: none; width: 28px; height: 28px; border-radius: var(--r-sm); }
+.cpy svg { transition: opacity calc(.15s * var(--dur)), scale calc(.3s * var(--dur)) var(--spring-soft); }
+.cpy .cpy-ok { position: absolute; inset: 0; margin: auto; color: var(--ok-fg); opacity: 0; scale: .6; }
+.cpy.done .cpy-i { opacity: 0; scale: .6; }
+.cpy.done .cpy-ok { opacity: 1; scale: 1; }
+.b2.gh.cpy.hv { background: var(--soft); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .b2.gh.cpy:hover { background: var(--soft); border-color: transparent; color: var(--ink); } }
+.cpy-f > .tt { left: auto; right: 14px; translate: 50% 3px; }
+.cpy-f > .tt.show { translate: 50% 0; }
+
+/* 按鍵 Kbd：一個按鍵一個 <kbd>；.raised 凸起（教學用，按下時下沉）；放在提示裡改成深底樣式 */
+.kbds { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; box-sizing: border-box; border-radius: 4px; background: var(--soft); box-shadow: inset 0 0 0 .5px var(--line-strong); color: var(--muted); font: 500 calc(11px * var(--fs-k)) / 1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+.kbd.raised { min-width: 24px; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--tile); box-shadow: 0 0 0 1px var(--line), inset 0 -2px 0 var(--line), 0 1px 1px rgb(16 24 40 / .08); color: var(--ink); transition: translate calc(.08s * var(--dur)), box-shadow calc(.08s * var(--dur)); }
+.kbd.raised.is-press { translate: 0 1px; box-shadow: 0 0 0 1px var(--line), inset 0 -1px 0 var(--line); }
+.tt .kbd { margin-left: 6px; background: color-mix(in srgb, var(--surface) 20%, transparent); box-shadow: none; color: inherit; }
+
+/* 標記 Mark：原生 <mark> 標出相關文字；預設淡琥珀（螢光筆）、.brand 主色、.line 底線；aria-current="true" 是多筆中目前這筆（實色） */
+mark.mk { padding: 0 2px; border-radius: 3px; background: color-mix(in srgb, var(--warn) 32%, transparent); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background calc(.15s * var(--dur)), color calc(.15s * var(--dur)); }
+mark.mk.brand { background: color-mix(in srgb, var(--primary) 18%, transparent); }
+mark.mk.line { padding: 0; border-radius: 0; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--warn) 55%, transparent) 0); }
+mark.mk[aria-current="true"] { background: var(--warn); color: #241700; }
+mark.mk.brand[aria-current="true"] { background: var(--primary); color: var(--on-primary); }
+
+@media (prefers-reduced-motion: reduce) { .odo-d > span, .upt > li, .cpy svg, .kbd.raised { transition: none; } }
+
+/* 元件牆示範用 */
+.b2-demo { display: grid; gap: 16px; width: 100%; }
+.cd-demo { display: grid; justify-items: center; gap: 12px; width: 100%; text-align: center; font-size: calc(13px * var(--fs-k)); color: var(--muted); }
+.odo-demo { display: grid; gap: 4px; width: 100%; }
+.odo-demo > span { font-size: calc(13px * var(--fs-k)); color: var(--label); }
+.odo-demo > b { font-size: calc(40px * var(--fs-k)); line-height: calc(48px * var(--fs-k)); font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+.odo-demo > b small { margin-left: 6px; font-size: calc(14px * var(--fs-k)); font-weight: 500; color: var(--label); letter-spacing: 0; }
+.odo-demo > em { font-style: normal; font-size: calc(13px * var(--fs-k)); color: var(--muted); }
+.kbd-demo { display: grid; gap: 14px; justify-items: start; width: 100%; font-size: calc(13px * var(--fs-k)); color: var(--muted); }
+.mk-demo { display: grid; gap: 12px; width: 100%; font-size: calc(13px * var(--fs-k)); line-height: calc(20px * var(--fs-k)); color: var(--ink); }
+.mk-q { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--field); color: var(--ink); }
+.mk-q svg { width: 16px; height: 16px; color: var(--label); }
+.mk-q b { flex: 1; font-weight: 500; }
+.mk-q small { color: var(--label); font-variant-numeric: tabular-nums; }
+.mk-r { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.mk-r li { padding: 4px 12px; border-radius: var(--r-sm); }
+.mk-p { margin: 0; color: var(--muted); }
 .tt-demo { display: flex; justify-content: center; align-items: center; min-height: 104px; width: 100%; }
 
 /* 對話框（repo confirm-dialog）：遮罩淡入、對話框彈性放大；破壞性操作確認鈕紅底、預設焦點在取消 */
@@ -3999,6 +4122,73 @@ body.reduce #wall > .cell::after { animation: none !important; }
       <div class="body"><div class="ht"></div></div>
     </section>
 
+    <section class="cell" id="c-dli">
+      <header>描述清單<em>data-list</em></header>
+      <div class="body"><dl class="dli">
+        <div><dt>案件編號</dt><dd>C-2087</dd></div>
+        <div><dt>負責人</dt><dd>李小美</dd></div>
+        <div><dt>預算</dt><dd>NT$ 1,280,000</dd></div>
+        <div><dt>備註</dt><dd class="none"><span aria-hidden="true">—</span><span class="sr-t">未填</span></dd></div>
+      </dl></div>
+    </section>
+
+    <section class="cell w2" id="c-upt">
+      <header>運作狀況條<em>uptime</em></header>
+      <div class="body"><div class="b2-demo" id="upt-d"></div></div>
+    </section>
+
+    <section class="cell w2" id="c-hm">
+      <header>熱度格<em>heatmap</em></header>
+      <div class="body"><div id="hm-d" style="width:100%"></div></div>
+    </section>
+
+    <section class="cell" id="c-cd">
+      <header>倒數<em>countdown</em></header>
+      <div class="body"><div class="cd-demo">
+        <span>距離系統升級</span>
+        <time class="cd tiles" id="cd-a" datetime="P2DT14H5M30S"></time>
+        <span>報名截止還有 <time class="cd inline" datetime="PT3H12M"><span class="cd-u"><b class="cd-v">3</b><small class="cd-l">小時</small></span><span class="cd-u"><b class="cd-v">12</b><small class="cd-l">分</small></span></time></span>
+      </div></div>
+    </section>
+
+    <section class="cell" id="c-odo">
+      <header>跳動數字<em>odometer</em></header>
+      <div class="body"><div class="odo-demo">
+        <span>今日新增工單</span>
+        <b><span class="odo" id="odo-a"></span><small>件</small></b>
+        <em>可用率 <span class="odo" id="odo-b"></span></em>
+      </div></div>
+    </section>
+
+    <section class="cell" id="c-cpy">
+      <header>複製<em>copy</em></header>
+      <div class="body"><dl class="dli">
+        <div><dt>案件編號</dt><dd><span class="cpy-f"><code id="cpy-v1">C-2087</code><button class="b2 ico gh cpy" type="button" aria-label="複製案件編號" data-copy="cpy-v1"><svg class="ic cpy-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="ic cpy-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><output class="cpy-s sr-t"></output><span class="tt" aria-hidden="true">已複製</span></span></dd></div>
+        <div><dt>API 金鑰</dt><dd><span class="cpy-f"><code id="cpy-v2">ak_live_7f3c9e21b04d</code><button class="b2 ico gh cpy" type="button" aria-label="複製 API 金鑰" data-copy="cpy-v2"><svg class="ic cpy-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="ic cpy-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><output class="cpy-s sr-t"></output><span class="tt" aria-hidden="true">已複製</span></span></dd></div>
+      </dl></div>
+    </section>
+
+    <section class="cell" id="c-kbd">
+      <header>按鍵<em>kbd</em></header>
+      <div class="body"><div class="kbd-demo">
+        <span>按 <span class="kbds"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span> 開啟搜尋</span>
+        <span class="kbds" id="kbd-r"><kbd class="kbd raised">Ctrl</kbd><kbd class="kbd raised">Shift</kbd><kbd class="kbd raised">P</kbd></span>
+        <span>按 <kbd class="kbd">Esc</kbd> 關閉視窗</span>
+      </div></div>
+    </section>
+
+    <section class="cell" id="c-mk">
+      <header>標記<em>mark</em></header>
+      <div class="body"><div class="mk-demo">
+        <div class="mk-q"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><b>官網</b><small id="mk-n">1／2</small></div>
+        <ul class="mk-r" id="mk-r">
+          <li><mark class="mk" aria-current="true">官網</mark>改版第二期</li>
+          <li>行動版<mark class="mk">官網</mark>效能調整</li>
+        </ul>
+        <p class="mk-p">重點：<mark class="mk brand">續約率</mark>、<mark class="mk line">回覆時間</mark></p>
+      </div></div>
+    </section>
+
     <section class="cell w2" id="c-icon">
       <header>圖示<em>icon</em></header>
       <div class="body"><div class="icg" role="list" aria-label="圖示庫"></div><button type="button" class="icg-all">查看全部圖示</button></div>
@@ -4304,6 +4494,97 @@ body.reduce #wall > .cell::after { animation: none !important; }
 <!-- 版型規格：由 tools/ai-docs.mjs 從 layouts/*.json 同步，不要手改 -->
 <script type="application/json" id="ly-data">{"dashboard":{"name":"dashboard","title":"儀表板","use":"一眼看整體數字、趨勢與需要處理的項目（例：報表、戰情室）。","instead":[{"when":"要逐筆查找、處理","use":"list-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）＋期間切換，期間影響整頁","components":["period-picker","segmented"],"required":true},{"name":"kpi","class":"ly-kpi","purpose":"最重要的 3–5 個數字，放最上方","components":["stat-trend","stat-row","segmented-bar"],"required":true},{"name":"body","class":"ly-body","purpose":"圖表與需要處理的清單；格線排列，重要的在左上","components":["line-chart","bar-chart","stacked-chart","pie-chart","gauge","meter","sparkline","data-table","timeline","empty-state","skeleton"]}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）","dont":"沒有標題，只有圖表","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕最多一個（多半不需要）","dont":"每張卡片都有主要按鈕","severity":"中","check":"auto"},{"id":"kpi-first","do":"數字卡放最上方，圖表、表格在後","dont":"數字卡在圖表下方","severity":"高","check":"auto"},{"id":"period-control","do":"期間切換放標題列，影響全頁","dont":"每張圖表各自切期間，彼此對不上","severity":"中","check":"review"},{"id":"drill-down","do":"數字卡、圖表可點進對應清單（帶篩選條件）","dont":"看到異常數字卻點不進去","severity":"中","check":"review"},{"id":"chart-states","do":"圖表有載入、沒資料、錯誤狀態","dont":"沒資料時畫空座標軸","severity":"中","check":"review"},{"id":"trend","do":"會變動的數字附近期趨勢或與上期比較（趨勢統計卡 StatTrend：變化顏色照好壞）","dont":"只有單一數字，看不出好壞","severity":"低","check":"review"},{"id":"kpi-same-level","do":"數字卡列（.ly-kpi）和內容區塊同圓角、陰影、內距、間距","dont":"數字卡間距 10px、區塊 20px，或兩者圓角陰影不同","severity":"高","check":"auto"},{"id":"no-orphan","do":"1024px 以下兩欄時，落單的區塊撐滿整列","dont":"最後一個區塊只佔半列，旁邊留一大塊空白","severity":"中","check":"measure"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"dashboard\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>營運總覽\u003c/h1>\n    \u003cdiv class=\"ly-tools\">\u003c!-- PeriodPicker -->\u003c/div>\n  \u003c/header>\n  \u003csection class=\"ly-kpi\">\u003c!-- StatRow：3–5 個數字 -->\u003c/section>\n  \u003csection class=\"ly-body\">\n    \u003csection class=\"ly-panel ly-wide\">\u003ch2>工單狀態\u003c/h2>\u003c!-- LineChart、StackedChart 或 SegmentedBar -->\u003c/section>\n    \u003csection class=\"ly-panel\">\u003ch2>即將到期\u003c/h2>\u003c!-- ListItem 或 DataTable -->\u003c/section>\n  \u003c/section>\n\u003c/div>","responsive":["1024px 以下：格線改兩欄，落單的區塊撐滿整列；768px 以下：一欄，數字卡橫向捲動，區塊圓角與內距 16px、間距 8px","數字卡與內容區塊同一層：同圓角、陰影、內距、間距；區塊裡可滑過的項目離邊緣 8px，圓角＝區塊圓角 − 8px"],"states":["載入：每張卡片骨架屏，保留高度","沒資料：卡片內說明，不畫空圖表","部分失敗：只有失敗的卡片顯示錯誤＋重試"],"review":["瞇眼看：標題、數字卡、最重要的圖表依序最明顯","數字卡和圖表用同一個期間","期間內 0 筆時每張卡片都有合理的樣子","異常數字點得進對應清單","數字卡與下方區塊的間距、內距、圓角、陰影一致","每種寬度都沒有落單只佔半列的區塊"],"migrate":["最重要的 3–5 個數字移到最上方，改用 StatRow","期間切換集中到標題列","圖表依重要性排格線，重要的放左上","每張卡片補上載入、沒資料狀態"]},"detail-page":{"name":"detail-page","title":"詳情頁","use":"看一筆資料的完整內容並處理它（例：案件詳情）。","instead":[{"when":"主要是新增或修改欄位","use":"form-page"},{"when":"要比對多筆","use":"list-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"名稱（h1）、狀態徽章、唯一的主要操作；其他操作收進操作選單","components":["status-badge","button","menu","star-toggle"],"required":true},{"name":"summary","class":"ly-summary","purpose":"最常看的 3–6 項：狀態、負責人、期限、優先度","components":["stat-row","status-badge","avatar-group"]},{"name":"tabs","class":"ly-tabs","purpose":"內容多時用頁籤分區：基本資料、相關項目、附件、歷程","components":["detail-tabs","tabs"]},{"name":"body","class":"ly-body","purpose":"目前頁籤的內容；區塊有標題","components":["timeline","data-table","upload","callout"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1），用這筆資料的名稱","dont":"標題只寫「詳情」","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕一頁一個（這筆資料下一步最常做的事）","dont":"每個區塊都放主要按鈕","severity":"高","check":"auto"},{"id":"primary-in-head","do":"主要按鈕放標題列右側","dont":"放在頁面最下方","severity":"中","check":"auto"},{"id":"sections","do":"欄位多時分區：頁籤或區塊標題","dont":"一長串欄位從上排到下","severity":"高","check":"auto"},{"id":"summary-first","do":"最上方是最常看的 3–6 項","dont":"重要狀態藏在頁籤裡","severity":"高","check":"review"},{"id":"read-edit","do":"唯讀與編輯分開：就地編輯一個欄位，或進表單頁","dont":"整頁同時混著可編輯與唯讀欄位","severity":"中","check":"review"},{"id":"history-last","do":"歷程、附件放後面或獨立頁籤","dont":"歷程把主要內容擠到下面","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"detail-page\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>C-2087 北區機房巡檢\u003c/h1>\u003c!-- StatusBadge -->\n    \u003cdiv class=\"ly-tools\">\u003c!-- Menu（其他操作）、Button（主要，size=\"sm\"） -->\u003c/div>\n  \u003c/header>\n  \u003cdl class=\"ly-summary\">\n    \u003cdiv>\u003cdt>負責人\u003c/dt>\u003cdd>王小明\u003c/dd>\u003c/div>\n    \u003cdiv>\u003cdt>期限\u003c/dt>\u003cdd>12-20\u003c/dd>\u003c/div>\n  \u003c/dl>\n  \u003cnav class=\"ly-tabs\">\u003c!-- DetailTabs -->\u003c/nav>\n  \u003csection class=\"ly-body\">\n    \u003csection class=\"ly-panel\">\u003ch2>歷程\u003c/h2>\u003c!-- Timeline -->\u003c/section>\n  \u003c/section>\n\u003c/div>","responsive":["768px 以下：摘要改成兩欄；頁籤可橫向捲動；主要操作固定在底部"],"states":["載入：標題與摘要骨架屏","找不到這筆：說明＋回清單","沒有權限：說明＋回清單"],"review":["瞇眼看：名稱、狀態、主要操作、摘要依序最明顯","每個頁籤的內容都有區塊標題","最長的名稱、沒有附件、上百筆歷程各看一次不跑版","換頁籤時網址跟著變，可分享"],"migrate":["名稱、狀態、主要操作放最上方一列，其他操作收進操作選單","挑出最常看的 3–6 項放摘要","其餘欄位依主題分頁籤（DetailTabs），每個區塊加標題","歷程、附件移到最後的頁籤"]},"error-page":{"name":"error-page","title":"錯誤頁","use":"網頁無法正常顯示時用：找不到、沒有權限、登入逾時、連結有誤、操作太頻繁、系統錯誤、伺服器沒回應、系統忙碌、維護中、離線、不支援的瀏覽器。說清楚發生什麼、給一條出路。","instead":[{"when":"清單或搜尋沒有資料","use":"list-page"},{"when":"操作當下的錯誤：資料衝突（409）、檔案太大或格式不符（413、415）、欄位驗證失敗（422）","use":"原畫面的提示訊息（Callout）或欄位錯誤，不換頁"}],"regions":[{"name":"art","class":"ly-error-art","purpose":"主視覺（選用）：WebGL 霓虹燈管彎成狀態碼或圖示，顏色跟隨主色；游標靠近變亮，換情況時舊字熄滅、新字一支支點亮；aria-hidden。套件元件 ErrorArt（code 傳狀態碼或 401／maintenance／offline／browser），裡面放下面的狀態碼或圖示當備用","required":false},{"name":"code","class":"ly-error-code","purpose":"狀態碼（例：404），大字淡色、aria-hidden；登入逾時、維護中、離線、不支援的瀏覽器不放，改放圖示（.ly-error-icon）。用主視覺時放在 .ly-error-art 裡當備用","required":false},{"name":"title","class":"ly-error-title","purpose":"頁面標題（h1）：一句話說發生什麼","required":true},{"name":"message","class":"ly-error-msg","purpose":"原因＋使用者可以做什麼，1–2 句","required":true},{"name":"actions","class":"ly-error-actions","purpose":"一個主要按鈕（右）＋最多一個次要（outline，左）或連結","components":["button"],"required":true},{"name":"foot","class":"ly-error-foot","purpose":"追蹤編號、發生時間（系統錯誤、伺服器沒回應必放，可複製）","required":false}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）說發生什麼","dont":"只放狀態碼，或沒有標題","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕只有一個（回首頁、重新整理或重試）","dont":"回首頁、返回、聯絡管理員都用主要按鈕","severity":"中","check":"auto"},{"id":"way-out","do":"至少一個按鈕或連結讓人離開（維護中除外）","dont":"只有一段文字，使用者只能關掉分頁","severity":"高","check":"auto"},{"id":"no-blame","do":"用平常的話說明，不怪使用者","dont":"「錯誤的請求」「您的操作無效」等技術或責備用語","severity":"中","check":"review"},{"id":"no-stack","do":"只顯示追蹤編號","dont":"顯示錯誤堆疊、SQL、伺服器路徑","severity":"高","check":"review"},{"id":"real-status","do":"伺服器回應真正的狀態碼（400、401、403、404、429、500、502、503、504）","dont":"顯示錯誤頁卻回 200（軟 404），搜尋引擎與監控都看不出來","severity":"中","check":"review"},{"id":"keep-shell","do":"登入後的 400、403、404、429、500、502 放在外框的內容區，導覽保留；登入逾時、系統忙碌、維護中、離線、不支援的瀏覽器整頁置中","dont":"整頁換成錯誤頁，使用者找不到路回去","severity":"中","check":"review"},{"id":"trace-id","do":"系統錯誤、伺服器沒回應顯示可複製的追蹤編號，聯絡管理員時附上","dont":"只寫「發生錯誤」，客服查不到是哪一筆","severity":"中","check":"review"},{"id":"login-return","do":"登入逾時：重新登入後回到原本的頁面（網址帶 next）","dont":"登入後一律回首頁，剛才看的頁面要重找","severity":"中","check":"review"},{"id":"retry-wait","do":"操作太頻繁：寫出要等多久，倒數結束才能重試（依回應的 Retry-After）","dont":"重試鈕一直可以按，越按被擋越久","severity":"中","check":"review"},{"id":"static-unsupported","do":"不支援的瀏覽器：用不靠框架的靜態 HTML（範本 templates/unsupported-browser.html），由伺服器依瀏覽器版本導向","dont":"用 React／Vue／Angular 做，舊瀏覽器根本跑不起來，看到的是白畫面","severity":"高","check":"review"},{"id":"art-decor","do":"主視覺只是陪襯：aria-hidden，標題與說明照樣用文字","dont":"把狀態碼或說明只畫在畫布上，讀屏和搜尋都讀不到","severity":"高","check":"review"},{"id":"art-fallback","do":"不支援 WebGL 時顯示 .ly-error-art 裡的文字狀態碼或圖示；不支援的瀏覽器範本不放主視覺","dont":"沒有備用內容，WebGL 失敗時留一塊空白","severity":"中","check":"review"},{"id":"art-motion","do":"系統開啟減少動態時，燈管完整點亮、不閃；畫面捲出或分頁切走時暫停","dont":"減少動態時仍播點燈閃爍、接觸不良閃爍","severity":"中","check":"review"}],"skeleton":"\u003c!-- 登入後：放在外框 \u003cmain class=\"ly-main\"> 裡；維護中、未登入：外面包 \u003cmain class=\"ly-error-page\"> 整頁置中 -->\n\u003cdiv class=\"ly-page ly-error\" data-layout=\"error-page\">\n  \u003cdiv class=\"ly-error-art\" aria-hidden=\"true\">\u003cp class=\"ly-error-code\">404\u003c/p>\u003c/div>  \u003c!-- 主視覺（選用）：ErrorArt 元件；不用時只放 \u003cp class=\"ly-error-code\" aria-hidden=\"true\">404\u003c/p> -->\n  \u003ch1 class=\"ly-error-title\">找不到這個頁面\u003c/h1>\n  \u003cp class=\"ly-error-msg\">網址可能打錯，或頁面已經移除。\u003c/p>\n  \u003cdiv class=\"ly-error-actions\">\n    \u003c!-- Button（主要，size=\"sm\"）回首頁 -->\n    \u003c!-- Button（outline）返回上一頁 -->\n  \u003c/div>\n  \u003c!-- 系統錯誤才放：\u003cp class=\"ly-error-foot\">追蹤編號 \u003ccode>A7F3-21C9\u003c/code>・2026/12/09 14:32\u003c/p> -->\n\u003c/div>","responsive":["看錯誤頁本身的寬度（容器查詢），不看視窗：放在外框內容區、手機、縮圖都一致","寬度 440px 以下：按鈕撐滿、上下排，主要按鈕在上；主視覺縮成 240×110"],"states":["400 連結有誤：「這個連結無法開啟」；主要「回首頁」、次要「返回上一頁」","401 登入逾時：「登入已逾時」，整頁置中、放鎖頭圖示；主要「重新登入」，登入後回到原頁","403 沒有權限：「你沒有權限查看這個頁面」；主要「回首頁」、次要連結「聯絡管理員」","404 找不到頁面：「找不到這個頁面」；主要「回首頁」、次要「返回上一頁」（410 已移除也用這頁）","429 操作太頻繁：「操作太頻繁，請稍候」；主要「重試」，倒數結束才能按","500 系統錯誤：「系統發生錯誤」；主要「重新整理」、次要「回首頁」；顯示追蹤編號","502／504 伺服器沒回應：「伺服器暫時沒有回應」（408 逾時也用這頁，狀態碼顯示實際回傳值）；主要「重試」、次要「回首頁」；顯示追蹤編號","503 系統忙碌：「系統忙碌中」，非預定的流量過大；整頁置中；主要「重試」","503 維護中：「系統維護中」，寫預計恢復時間；不放按鈕，可放系統狀態頁連結；不顯示狀態碼","離線：「網路連線中斷」；主要「重試」；恢復連線自動重新載入；不顯示狀態碼","不支援的瀏覽器：「不支援這個瀏覽器」，列出支援的瀏覽器；主要「複製網址」，方便貼到其他瀏覽器；靜態 HTML"],"review":["瞇眼看：標題、主要按鈕依序最明顯，狀態碼只是陪襯","讀屏只念標題與說明，不念狀態碼","登入後打錯網址：導覽還在，可以直接點別頁","系統錯誤的追蹤編號可以選取複製","開發者工具看回應狀態碼與畫面一致","登入逾時：重新登入後回到原本的頁面","操作太頻繁：倒數時重試鈕停用，倒數結束才能按","不支援的瀏覽器：關掉 JavaScript 也看得到內容","主視覺：手機、平板、桌機的按鈕高度一致（32px），主視覺不擠壓標題","主視覺：開啟減少動態、停用 WebGL 時都看得到狀態碼或圖示"],"migrate":["只有狀態碼的頁面補上 h1 標題與說明","技術訊息（堆疊、例外名稱）拿掉，改成追蹤編號","多個主要按鈕改成一個主要＋一個次要","登入後的錯誤頁移進外框的內容區"]},"form-page":{"name":"form-page","title":"表單頁","use":"新增或修改一筆資料（例：新增案件）。欄位 6 個以下可改用表單彈窗，規則相同。","instead":[{"when":"主要是看資料、偶爾改一兩個欄位","use":"detail-page"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）：新增 XX／編輯 XX","required":true},{"name":"body","class":"ly-body","purpose":"欄位一欄為主；超過 8 個欄位分組，每組有標題；錯誤摘要放最上方","components":["form-field","combo","date-picker","radio-group","checkbox","upload","callout"],"required":true},{"name":"actions","class":"ly-actions","purpose":"送出（主要）＋取消，放在最後一個欄位之後；長表單固定在底部","components":["button"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1）：新增 XX／編輯 XX","dont":"沒有標題","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕只有送出","dont":"儲存草稿、預覽也用主要按鈕","severity":"高","check":"auto"},{"id":"submit-at-end","do":"送出鈕在最後一個欄位之後","dont":"送出鈕在表單上方或中間","severity":"中","check":"auto"},{"id":"submit-not-disabled","do":"送出鈕保持可按，按下才驗證並指出要修的欄位；送出中才停用","dont":"欄位沒填完就停用送出鈕，使用者不知道差什麼","severity":"中","check":"auto"},{"id":"groups","do":"欄位超過 8 個時分組，每組有標題","dont":"十幾個欄位一路排下去","severity":"中","check":"auto"},{"id":"error-summary","do":"送出失敗時最上方列出錯誤摘要並移過去焦點，每項連到欄位；欄位旁也有錯誤","dont":"只在欄位旁顯示，長表單看不到上面的錯","severity":"高","check":"review"},{"id":"one-column","do":"一欄為主；兩欄只放成對的短欄位（開始／結束）","dont":"三欄以上的表單","severity":"中","check":"review"},{"id":"unsaved","do":"有修改時離開要確認","dont":"按到導覽就丟掉輸入","severity":"高","check":"review"},{"id":"keep-input","do":"送出失敗保留所有輸入，只標出要修的欄位","dont":"清空表單重來","severity":"高","check":"review"}],"skeleton":"\u003cform class=\"ly-page\" data-layout=\"form-page\">\n  \u003cheader class=\"ly-head\">\u003ch1>新增工單\u003c/h1>\u003c/header>\n  \u003cdiv class=\"ly-body\">\n    \u003cfieldset class=\"ly-panel\">\u003clegend>基本資料\u003c/legend>\u003c!-- FormField × N -->\u003c/fieldset>\n  \u003c/div>\n  \u003cfooter class=\"ly-actions\">\u003c!-- Button（次要）取消、Button（主要，size=\"sm\"，type=\"submit\"）建立 -->\u003c/footer>\n\u003c/form>","responsive":["768px 以下：全部一欄；送出列固定在底部"],"states":["送出中：送出鈕顯示載入、停用，避免重複送出","送出失敗：錯誤摘要＋欄位錯誤，保留輸入","成功：回詳情頁或清單，顯示 Toast"],"review":["瞇眼看：標題、各組標題、送出鈕依序最明顯","必填有標示；選填不用每個都標","故意送出空表單：錯誤摘要出現、焦點移過去、每項可點到欄位","改了欄位再按導覽：會問要不要離開"],"migrate":["欄位改成一欄，成對的短欄位才並排","超過 8 個欄位依主題分組，每組加標題","送出與取消移到最後一個欄位之後，送出是唯一的主要按鈕","拿掉「沒填完就停用送出」，改成按下才驗證並顯示錯誤摘要"]},"list-page":{"name":"list-page","title":"清單頁","use":"查找、篩選、批次處理同一類資料（例：案件清單、工單清單）。","instead":[{"when":"只看一筆的完整內容","use":"detail-page"},{"when":"看整體數字與趨勢","use":"dashboard"}],"regions":[{"name":"head","class":"ly-head","purpose":"頁面標題（h1）＋唯一的主要操作放右側（例：新增案件）","components":["button","menu"],"required":true},{"name":"filters","class":"ly-filters","purpose":"搜尋與篩選，放在它篩的表格上方；已套用的條件看得到、可清除","components":["tag-search","filter-chips","segmented","combo","period-picker"]},{"name":"body","class":"ly-body","purpose":"資料表（或列表項目）＋分頁；沒資料、篩選沒結果、載入中各有狀態","components":["data-table","list-item","pagination","empty-state","skeleton"],"required":true}],"rules":[{"id":"page-title","do":"一個頁面標題（h1），說明這是什麼清單","dont":"沒有標題，或好幾個 h1","severity":"高","check":"auto"},{"id":"one-primary","do":"主要按鈕一頁一個","dont":"標題列、表格上方都放主要按鈕；每列都用主要按鈕","severity":"高","check":"auto"},{"id":"primary-in-head","do":"主要按鈕放標題列右側，在表格之前","dont":"放在表格下方或頁尾","severity":"中","check":"auto"},{"id":"filters-above","do":"篩選放在表格上方","dont":"篩選在表格下方","severity":"高","check":"auto"},{"id":"empty-state","do":"沒資料、篩選沒結果都有說明與下一步（例：清除篩選、新增）","dont":"只剩空白表頭","severity":"中","check":"auto"},{"id":"table-or-list","do":"欄位多、要排序比對用表格；一列一則訊息（通知、公告）用列表項目","dont":"通知硬塞進表格欄位，或多欄資料擠成一列文字","severity":"中","check":"review"},{"id":"loading-height","do":"載入時用骨架屏保留表格高度","dont":"載入完內容把頁面往下推","severity":"中","check":"review"},{"id":"narrow-table","do":"窄螢幕表格橫向捲動，第一欄固定","dont":"整頁橫向捲動、欄位被擠到看不到","severity":"中","check":"review"},{"id":"long-text","do":"長名稱截斷時能看到全文（title 或點進詳情）","dont":"截斷後無處可看完整內容","severity":"中","check":"review"},{"id":"bulk-actions","do":"勾選後才出現批次操作，放表格上方","dont":"批次按鈕一直顯示但不能按","severity":"低","check":"review"}],"skeleton":"\u003cdiv class=\"ly-page\" data-layout=\"list-page\">\n  \u003cheader class=\"ly-head\">\n    \u003ch1>案件\u003c/h1>\n    \u003cdiv class=\"ly-tools\">\u003c!-- Button（主要，size=\"sm\"）：新增案件 -->\u003c/div>\n  \u003c/header>\n  \u003cdiv class=\"ly-filters\">\u003c!-- TagSearch、FilterChips -->\u003c/div>\n  \u003csection class=\"ly-body\">\n    \u003c!-- DataTable（一列一則訊息改用 \u003cul class=\"lst\"> + ListItem）＋ Pagination；沒資料用 EmptyState -->\n  \u003c/section>\n\u003c/div>","responsive":["768px 以下：篩選收成一個「篩選」按鈕＋抽屜；表格橫向捲動、第一欄固定"],"states":["載入：骨架屏保留表格高度","沒資料：EmptyState＋新增","篩選沒結果：說明＋清除篩選","錯誤：說明＋重試，保留篩選條件"],"review":["瞇眼看：標題、主要操作、表格依序最明顯","篩選和表格靠在一起，和標題列分開","用最長的名稱、0 筆、1,000 筆各看一次不跑版","Tab 順序：標題列 → 篩選 → 表格 → 分頁"],"migrate":["頁面標題與主要操作放最上方一列，其他按鈕改次要（outline）或收進操作選單","搜尋、篩選移到表格正上方，已套用的條件用 FilterChips 顯示","表格改用 DataTable，補上沒資料、篩選沒結果兩種空狀態","分頁放表格正下方"]},"shell":{"name":"shell","title":"外框","use":"所有頁面共用：左側導覽、頂部列、內容區。每頁只換內容區。","regions":[{"name":"nav","class":"ly-nav","purpose":"主要導覽：浮起的圓角區塊，離畫面左、上、下緣 16px；目前頁面要有選中狀態；項目超過 7 個要分組","components":["sidebar"],"required":true},{"name":"top","class":"ly-top","purpose":"全域功能：浮起的圓角區塊（與內容區塊同樣式：卡片底色、圓角 --r-2xl、--shadow；手機 16px），撐滿內容欄，與側欄、畫面右緣、頂端各留 16px，高 56px、捲動時固定。左（.ly-top-start）：側欄鈕（.ly-top-menu，769px 以上收合／展開側欄，768px 以下開關抽屜）→ 麵包屑（Breadcrumb 元件，最後一層是目前頁面；768px 以下只顯示目前頁面）；右（.ly-top-end）：系統狀態（選填）→ 搜尋 → 語言（.ly-top-lang，地球圖示，點開語言選單）→ 深淺色（.ly-top-theme，深色時顯示太陽、淺色時顯示月亮）→ 通知 → 帳號（.ly-top-user：頭像＋名稱，點開選單有個人設定、登出）。768px 以下搜尋收成圖示鈕（.ly-top-find），點開時頂部列加 .is-search，搜尋展開成整列。不放頁面自己的操作","components":["button","breadcrumb","tag-search","menu"]},{"name":"main","class":"ly-main","purpose":"內容區：放清單頁、詳情頁、表單頁、儀表板或錯誤頁；左右內距 16px，區塊左右邊緣與頂部列對齊，頁面標題列（.ly-head）內縮一個區塊內距（24px，手機 16px），與麵包屑、卡片內文對齊；總覽、列表撐滿，詳情最寬 --layout-max、表單 760px，皆靠左（起點與頂部列對齊）","required":true}],"rules":[{"id":"nav-current","do":"目前頁面在導覽有選中狀態（aria-current=\"page\"）","dont":"只靠網址或標題讓人猜在哪一頁","severity":"高","check":"review"},{"id":"page-actions-in-page","do":"頁面自己的操作放在內容區的標題列","dont":"放在全域頂部列","severity":"中","check":"review"},{"id":"top-icon-labels","do":"頂部列只有圖示的按鈕都有 aria-label；通知數字寫進 label（「通知 3 則」）","dont":"圖示按鈕沒有名稱，讀屏只念「按鈕」","severity":"高","check":"auto"},{"id":"crumb-current","do":"麵包屑最後一層是目前頁面（aria-current=\"page\"，不是連結），名稱和頁面標題一致","dont":"麵包屑和頁面標題寫不同名稱，或最後一層也能點","severity":"中","check":"review"},{"id":"top-account","do":"帳號放頂部列最右（.ly-top-user），登出放在它的選單裡；側欄底部不重複放","dont":"頂部列與側欄各放一個帳號，或登出藏在別頁","severity":"中","check":"review"},{"id":"skip-link","do":"頁面最前面有「跳到主要內容」連結，內容區用 \u003cmain>","dont":"鍵盤要先按過整個導覽才到內容","severity":"中","check":"review"},{"id":"frame-edges","do":"側欄、頂部列、內容區塊離畫面邊緣與彼此都是 16px；內容區塊左右邊緣與頂部列切齊（每種寬度都要）","dont":"頂部列和內容各用不同邊距，大螢幕或手機時邊緣錯開","severity":"高","check":"measure"},{"id":"same-level-style","do":"頁面上同一層的區塊（側欄、頂部列、數字卡、內容區塊）用同一套圓角、陰影、底色、內距、間距","dont":"把小格子樣式（如統計卡 12px 圓角、輕陰影）直接放在頁面上和大區塊並排","severity":"高","check":"measure"},{"id":"spacing-8","do":"間距照 8px 規則（細部 4px 半格）：區塊間距 --layout-gap（16px，手機 8px）、區塊內距 24px（手機 16px）","dont":"出現 20、12、9 這類零散值，或元件內建間距與版型間距兩層互蓋","severity":"中","check":"review"},{"id":"nested-radius","do":"內層圓角＝外框圓角 − 間距；可滑過的項目（清單、側欄項目、搜尋框）離外框 8px，圓角跟著算","dont":"內外圓角各自設定，滑過的底色和外框不同心","severity":"中","check":"measure"},{"id":"text-line","do":"頁面標題、頂部列內容、區塊內文對齊同一條內緣（標題列內縮一個區塊內距）","dont":"標題貼著區塊外緣，比其他文字往左突出","severity":"中","check":"measure"},{"id":"bar-heights","do":"頂部列裡的元件同高（32px）","dont":"搜尋框 40px、按鈕 32px 高低不齊","severity":"低","check":"measure"},{"id":"drawer-close","do":"手機側欄抽屜有遮罩（.ly-scrim）：點遮罩、按 Esc、選項目都能關閉","dont":"抽屜蓋住唯一的開關按鈕，打開後關不掉","severity":"高","check":"auto"},{"id":"scroll-shadow","do":"橫向捲動區（overflow-x）用內距＋負外距預留陰影空間，延伸到畫面邊緣","dont":"直接加 overflow-x: auto，卡片上下陰影被裁掉","severity":"中","check":"measure"},{"id":"rail","do":"769–1024px 側欄預設收成圖示列，側欄鈕或點品牌列可展開；收合時滑過顯示名稱","dont":"平板寬度仍放完整側欄，內容被擠窄","severity":"中","check":"measure"},{"id":"page-width","do":"總覽、列表撐滿內容欄；詳情最寬 --layout-max、表單 760px，皆靠左；錯誤頁置中","dont":"所有頁面一律限寬置中，大螢幕和撐滿的頂部列錯開","severity":"中","check":"measure"}],"skeleton":"\u003cdiv class=\"ly-shell\">\n  \u003caside class=\"ly-nav\">\u003c!-- Sidebar -->\u003c/aside>\n  \u003cdiv class=\"ly-scrim\" aria-hidden=\"true\">\u003c!-- 手機抽屜遮罩：點一下關閉 -->\u003c/div>\n  \u003cheader class=\"ly-top\">\n    \u003cdiv class=\"ly-top-start\">\n      \u003c!-- 側欄鈕（ghost、icon=\"menu\"、class=\"ly-top-menu\"；769px 以上 aria-label=\"收合側欄\"，768px 以下 \"開啟選單\"） -->\n      \u003c!-- Breadcrumb：items＝[{ label: \"案件管理\", href: \"/cases\" }, { label: \"案件\" }] -->\n      \u003cnav aria-label=\"位置\">\u003col class=\"bc\">\u003cli class=\"up\">\u003ca href=\"/cases\">案件管理\u003c/a>\u003c/li>\u003cli>\u003cspan aria-current=\"page\">案件\u003c/span>\u003c/li>\u003c/ol>\u003c/nav>\n    \u003c/div>\n    \u003cdiv class=\"ly-top-end\">\n      \u003c!-- 系統狀態（選填）→ TagSearch（class=\"ly-top-search\"）→ 手機搜尋鈕（ghost、icon=\"search\"、class=\"ly-top-find\"、aria-expanded，點了在 .ly-top 加 .is-search）→ 語言（ghost、icon=\"globe\"、class=\"ly-top-lang\"、aria-label=\"語言：繁體中文\"）→ 深淺色（ghost、icon=\"sun\"／\"moon\"、class=\"ly-top-theme\"、aria-label=\"切換成淺色模式\"）→ 通知（ghost、icon=\"bell\"、class=\"ly-top-bell\"、data-count=\"3\"、aria-label=\"通知 3 則\"） -->\n      \u003cbutton class=\"ly-top-user\" aria-haspopup=\"menu\" aria-label=\"帳號：王小明\">\u003ci>王\u003c/i>\u003cspan>王小明\u003c/span>\u003c!-- 下拉箭頭 -->\u003c/button>\u003c!-- Menu：個人設定、登出 -->\n    \u003c/div>\n  \u003c/header>\n  \u003cmain class=\"ly-main\">\u003c!-- 頁面：\u003cdiv class=\"ly-page\" data-layout=\"…\"> -->\u003c/main>\n\u003c/div>","responsive":["1280px 以上：搜尋 280px；1279px 以下：搜尋 240px；1024px 以下：側欄預設收成圖示列（側欄鈕或點品牌列可展開），左右邊距 20px，系統狀態只留燈號；768px 以下：側欄改成抽屜，由選單鈕開關；側欄抽屜離邊緣 16px，後面加遮罩（.ly-scrim，點一下或按 Esc 關閉）；頂部列區塊離左右 16px、高 48px、圓角 16px，上方加安全區域；麵包屑只留目前頁面，帳號只留頭像，搜尋收成圖示鈕"],"states":["載入：內容區骨架屏，外框不閃爍","沒有權限：內容區放錯誤頁（403），外框保留"],"review":["換頁時只有內容區變，外框不跳動","頂部列捲動時固定，高度不隨頁面改變；側欄與頂部列間距 16px，頂部列內的內容與頁面標題、表格對齊","頂部列由左到右：選單鈕 → 麵包屑，狀態 → 搜尋 → 語言 → 深淺色 → 通知 → 帳號","讀屏逐一念出頂部列按鈕：選單、搜尋、語言（含目前語言）、切換深淺色、通知幾則、帳號","鍵盤順序：跳到內容 → 導覽 → 頂部列 → 內容","目前頁面在導覽一眼看得出來","每種寬度（1920、1440、1024、900、768、390）量過：外框邊距、區塊間距、內距、圓角一致，邊緣切齊、無橫向捲動","同一層區塊圓角、陰影一致；內層圓角＝外框圓角 − 間距","頁面標題、頂部列內容、區塊內文對齊同一條內緣","手機抽屜點遮罩、按 Esc 都能關；捲動區的陰影沒有被裁切"],"migrate":["導覽、頂部列、內容區拆成三塊，內容區包 \u003cmain class=\"ly-main\">","導覽改用 Sidebar，目前頁面加 aria-current","頁面自己的按鈕從頂部列移回各頁標題列","頂部列分成左右兩組（.ly-top-start／.ly-top-end），圖示按鈕補 aria-label","帳號從側欄底部移到頂部列右側（.ly-top-user），左側補麵包屑（Breadcrumb 元件）"]}}</script>
 <script type="application/json" id="bk-data">[{"name":"stack","title":"堆疊","kind":"arrange","class":"ly-stack","use":"直向一個接一個排：區塊、欄位群、卡片內的段落。","instead":[{"when":"橫向並排","use":"row"},{"when":"多張等寬卡片","use":"grid"}],"params":[{"attr":"data-gap","values":["1","2","3","4","5","6","8"],"note":"間距級距，對應 --space-1…8（4、8、12、16、20、24、32px）","default":"--layout-gap（20px）"}],"rules":[{"id":"no-margin","do":"子項之間的距離交給 data-gap","dont":"在子項上寫 margin-top／margin-bottom 拉開距離","check":"review"},{"id":"gap-scale","do":"同一層用同一個 data-gap；越外層間距越大","dont":"每個子項各自調距離","check":"review"}],"html":"\u003cdiv class=\"ly-stack\" data-gap=\"3\">\n  \u003c!-- 子項：元件或其他積木 -->\n\u003c/div>"},{"name":"row","title":"橫排","kind":"arrange","class":"ly-row","use":"橫向並排、空間不夠自動換行：一組按鈕、標籤、徽章＋文字。","instead":[{"when":"直向排列","use":"stack"},{"when":"表單送出列","use":"form-actions"}],"params":[{"attr":"data-gap","values":["1","2","3","4","5","6","8"],"note":"間距級距，對應 --space-1…8（4、8、12、16、20、24、32px）","default":"--space-2（8px）"},{"attr":"data-align","values":["start","end","between"],"note":"預設垂直置中、靠左；end 靠右；between 兩端對齊；start 頂端對齊"}],"rules":[{"id":"push-right","do":"要推到右邊的一組包在 .ly-tools","dont":"用 margin-left: auto 或空白 div 推","check":"review"}],"html":"\u003cdiv class=\"ly-row\">\n  \u003c!-- 左側：StatusBadge、文字 -->\n  \u003cdiv class=\"ly-tools\">\u003c!-- 右側：Button -->\u003c/div>\n\u003c/div>"},{"name":"grid","title":"格線","kind":"arrange","class":"ly-grid","use":"多張等寬卡片或區塊：寬度不夠自動減少欄數，手機一欄。","instead":[{"when":"數字卡（KPI）","use":"stat-row"},{"when":"寬度不等的兩欄","use":"stack"}],"params":[{"attr":"data-cols","values":["2","3","4"],"note":"最多幾欄（預設 3）；每欄最窄 280／220／180px，不夠就換行"},{"attr":"data-gap","values":["1","2","3","4","5","6","8"],"note":"間距級距，對應 --space-1…8（4、8、12、16、20、24、32px）","default":"--layout-gap（20px）"}],"rules":[{"id":"no-template","do":"欄數用 data-cols","dont":"自己寫 grid-template-columns 或 @media 切欄數","check":"auto"}],"html":"\u003cdiv class=\"ly-grid\" data-cols=\"3\">\n  \u003csection class=\"ly-panel\">…\u003c/section>\n  \u003csection class=\"ly-panel\">…\u003c/section>\n  \u003csection class=\"ly-panel\">…\u003c/section>\n\u003c/div>"},{"name":"panel","title":"區塊卡片","kind":"arrange","class":"ly-panel","use":"一組相關內容：底色、圓角、陰影、內距都由元件庫決定。標題用 h2（或 .ly-panel-head）。","instead":[{"when":"表單裡的一組欄位","use":"\u003cfieldset class=\"ly-panel\"> ＋ \u003clegend>"}],"params":[],"rules":[{"id":"no-card-css","do":"卡片外觀只用 .ly-panel","dont":"自己寫 background、border-radius、box-shadow、padding 做卡片","check":"auto"},{"id":"has-title","do":"每張卡片有標題（h2）","dont":"沒有標題，只靠位置分辨","check":"review"}],"html":"\u003csection class=\"ly-panel\" aria-labelledby=\"p1-h\">\n  \u003ch2 id=\"p1-h\">即將到期\u003c/h2>\n  \u003c!-- 內容 -->\n\u003c/section>"},{"name":"panel-head","title":"區塊標題列","kind":"arrange","class":"ly-panel-head","use":"卡片最上方一列：標題（h2）、狀態、右側動作；下一行可放一句說明（p）。","instead":[{"when":"整頁標題","use":".ly-head（版型）"}],"params":[],"rules":[{"id":"one-h2","do":"標題用 h2（卡片在卡片裡用 h3）","dont":"用粗體 span 當標題","check":"review"}],"html":"\u003csection class=\"ly-panel\" aria-labelledby=\"p1-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"p1-h\">工單\u003c/h2>\n    \u003c!-- StatusBadge（選用） -->\n    \u003cdiv class=\"ly-tools\">\u003c!-- Button（outline、sm）或 Menu -->\u003c/div>\n    \u003cp>說明（選用）\u003c/p>\n  \u003c/header>\n  \u003c!-- 內容 -->\n\u003c/section>"},{"name":"filter-bar","title":"篩選列","kind":"combo","use":"清單上方的搜尋與篩選：一個搜尋框、幾個篩選、檢視切換，已套用的條件可清除。","where":["list-page .ly-filters"],"parts":[{"use":"tag-search","required":true,"note":"一個，放最前面；搜尋案號、名稱等文字。tags 放常用搜尋詞或分類（不放每筆資料的名稱），沒有就給空陣列"},{"use":"multi-select","note":"篩選條件（部門、負責人），0–3 個"},{"use":"filter-chips","note":"已套用的條件，可清除；接在篩選後面"},{"use":"segmented","note":"檢視或範圍切換，放在 .ly-tools 推到右側"}],"rules":[{"id":"one-search","do":"一個篩選列只放一個搜尋框","dont":"每個欄位各一個搜尋框","check":"auto"},{"id":"chips-show-applied","do":"已套用的條件用 FilterChips 顯示，可清除","dont":"條件藏在下拉選單裡看不到","check":"review"}],"html":"\u003cdiv class=\"ly-filters\">\n  \u003c!-- TagSearch -->\n  \u003c!-- MultiSelect × 0–3 -->\n  \u003c!-- FilterChips（選用） -->\n  \u003cdiv class=\"ly-tools\">\u003c!-- Segmented（選用） -->\u003c/div>\n\u003c/div>","examples":{"react":"import { FilterChips, MultiSelect, Segmented, TagSearch } from '@wucarson/amoebic-react';\n\u003cdiv className=\"ly-filters\">\n  \u003cTagSearch label=\"搜尋案件\" placeholder=\"搜尋案號、名稱\" tags={CASE_TAGS} value={q} onChange={setQ} />\n  \u003cMultiSelect noun=\"部門\" options={BLOCK.depts} value={depts} onChange={setDepts} />\n  \u003cFilterChips items={filters} onChange={setFilters} aria-label=\"已套用的篩選\" />\n  \u003cdiv className=\"ly-tools\">\u003cSegmented aria-label=\"檢視方式\" options={BLOCK.views} value={view} onChange={setView} size=\"sm\" />\u003c/div>\n\u003c/div>","vue":"import { FilterChips, MultiSelect, Segmented, TagSearch } from '@wucarson/amoebic-vue';\n\u003cdiv class=\"ly-filters\">\n  \u003cTagSearch v-model:value=\"q\" label=\"搜尋案件\" placeholder=\"搜尋案號、名稱\" :tags=\"CASE_TAGS\" />\n  \u003cMultiSelect v-model=\"depts\" noun=\"部門\" :options=\"BLOCK.depts\" />\n  \u003cFilterChips v-model:items=\"filters\" aria-label=\"已套用的篩選\" />\n  \u003cdiv class=\"ly-tools\">\u003cSegmented v-model=\"view\" aria-label=\"檢視方式\" :options=\"BLOCK.views\" size=\"sm\" />\u003c/div>\n\u003c/div>","angular":"// imports: [FilterChips, MultiSelect, Segmented, TagSearch]（@wucarson/amoebic-angular）\n\u003cdiv class=\"ly-filters\">\n  \u003cdiv ccTagSearch label=\"搜尋案件\" placeholder=\"搜尋案號、名稱\" [tags]=\"tags\" [(value)]=\"q\">\u003c/div>\n  \u003cdiv ccMultiSelect noun=\"部門\" [options]=\"b.depts\" [(value)]=\"depts\">\u003c/div>\n  \u003cdiv ccFilterChips [(items)]=\"filters\" aria-label=\"已套用的篩選\">\u003c/div>\n  \u003cdiv class=\"ly-tools\">\u003cdiv ccSegmented aria-label=\"檢視方式\" [options]=\"b.views\" [(value)]=\"view\" size=\"sm\">\u003c/div>\u003c/div>\n\u003c/div>"}},{"name":"bulk-bar","title":"表格批次列","kind":"combo","use":"勾選表格列之後才出現：已選幾筆＋批次動作，放在表格正上方。","where":["list-page .ly-body"],"parts":[{"use":"row","required":true},{"use":"button","required":true,"note":"outline；刪除類用 destructive"}],"rules":[{"id":"only-when-selected","do":"有勾選才顯示，寫出已選幾筆","dont":"批次按鈕一直顯示但不能按","check":"review"}],"html":"\u003cdiv class=\"ly-row\" role=\"region\" aria-label=\"批次操作\">\n  \u003cspan>已選 3 筆\u003c/span>\n  \u003cdiv class=\"ly-tools\">\u003c!-- Button（outline）× 1–3 -->\u003c/div>\n\u003c/div>","examples":{"react":"import { Button } from '@wucarson/amoebic-react';\n\u003cdiv className=\"ly-row\" role=\"region\" aria-label=\"批次操作\">\n  \u003cspan>已選 3 筆\u003c/span>\n  \u003cdiv className=\"ly-tools\">\u003cButton variant=\"outline\" size=\"sm\">指派\u003c/Button>\u003cButton variant=\"destructive\" size=\"sm\">刪除\u003c/Button>\u003c/div>\n\u003c/div>","vue":"import { Button } from '@wucarson/amoebic-vue';\n\u003cdiv class=\"ly-row\" role=\"region\" aria-label=\"批次操作\">\n  \u003cspan>已選 3 筆\u003c/span>\n  \u003cdiv class=\"ly-tools\">\u003cButton variant=\"outline\" size=\"sm\">指派\u003c/Button>\u003cButton variant=\"destructive\" size=\"sm\">刪除\u003c/Button>\u003c/div>\n\u003c/div>","angular":"// imports: [Button]（@wucarson/amoebic-angular）\n\u003cdiv class=\"ly-row\" role=\"region\" aria-label=\"批次操作\">\n  \u003cspan>已選 3 筆\u003c/span>\n  \u003cdiv class=\"ly-tools\">\u003cbutton ccButton variant=\"outline\" size=\"sm\">指派\u003c/button>\u003cbutton ccButton variant=\"destructive\" size=\"sm\">刪除\u003c/button>\u003c/div>\n\u003c/div>"}},{"name":"card-head","title":"卡片頁首","kind":"combo","use":"一筆資料的卡片：名稱、狀態、次要動作收進操作選單。","where":["dashboard .ly-body","detail-page .ly-body"],"parts":[{"use":"panel-head","required":true},{"use":"status-badge","note":"名稱後面"},{"use":"menu","note":"放 .ly-tools，次要動作 2 個以上時"}],"rules":[{"id":"menu-for-many","do":"次要動作 2 個以上收進操作選單","dont":"標題列擠一排小按鈕","check":"review"}],"html":"\u003csection class=\"ly-panel\" aria-labelledby=\"c1-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"c1-h\">C-2087 北區機房巡檢\u003c/h2>\n    \u003c!-- StatusBadge -->\n    \u003cdiv class=\"ly-tools\">\u003c!-- Menu -->\u003c/div>\n  \u003c/header>\n  \u003c!-- 內容 -->\n\u003c/section>","examples":{"react":"import { Menu, StatusBadge } from '@wucarson/amoebic-react';\n\u003csection className=\"ly-panel\" aria-labelledby=\"card-h\">\n  \u003cheader className=\"ly-panel-head\">\n    \u003ch2 id=\"card-h\">C-2087 北區機房巡檢\u003c/h2>\n    \u003cStatusBadge label=\"進行中\" tone=\"active\" />\n    \u003cdiv className=\"ly-tools\">\u003cMenu label=\"更多操作\" items={BLOCK.menu} />\u003c/div>\n  \u003c/header>\n  \u003cp>王小明・12-20 到期\u003c/p>\n\u003c/section>","vue":"import { Menu, StatusBadge } from '@wucarson/amoebic-vue';\n\u003csection class=\"ly-panel\" aria-labelledby=\"card-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"card-h\">C-2087 北區機房巡檢\u003c/h2>\n    \u003cStatusBadge label=\"進行中\" tone=\"active\" />\n    \u003cdiv class=\"ly-tools\">\u003cMenu label=\"更多操作\" :items=\"BLOCK.menu\" />\u003c/div>\n  \u003c/header>\n  \u003cp>王小明・12-20 到期\u003c/p>\n\u003c/section>","angular":"// imports: [Menu, StatusBadge]（@wucarson/amoebic-angular）\n\u003csection class=\"ly-panel\" aria-labelledby=\"card-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"card-h\">C-2087 北區機房巡檢\u003c/h2>\n    \u003cspan ccStatusBadge label=\"進行中\" tone=\"active\">\u003c/span>\n    \u003cdiv class=\"ly-tools\">\u003cdiv ccMenu label=\"更多操作\" [items]=\"b.menu\">\u003c/div>\u003c/div>\n  \u003c/header>\n  \u003cp>王小明・12-20 到期\u003c/p>\n\u003c/section>"}},{"name":"section-actions","title":"區塊標題＋動作","kind":"combo","use":"卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。","where":["dashboard .ly-body","detail-page .ly-body"],"parts":[{"use":"panel-head","required":true},{"use":"button","required":true,"note":"outline 或 ghost、size sm；不用主要按鈕"}],"rules":[{"id":"no-primary-in-panel","do":"區塊裡的動作用 outline／ghost","dont":"每塊都放主要按鈕，和頁面主要操作搶","check":"auto"}],"html":"\u003csection class=\"ly-panel\" aria-labelledby=\"s1-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"s1-h\">即將到期\u003c/h2>\n    \u003cdiv class=\"ly-tools\">\u003c!-- Button（outline、sm）：查看全部 -->\u003c/div>\n    \u003cp>7 天內到期的工單\u003c/p>\n  \u003c/header>\n  \u003c!-- 內容 -->\n\u003c/section>","examples":{"react":"import { Button, ListItem } from '@wucarson/amoebic-react';\n\u003csection className=\"ly-panel\" aria-labelledby=\"due-h\">\n  \u003cheader className=\"ly-panel-head\">\n    \u003ch2 id=\"due-h\">即將到期\u003c/h2>\n    \u003cdiv className=\"ly-tools\">\u003cButton variant=\"outline\" size=\"sm\">查看全部\u003c/Button>\u003c/div>\n    \u003cp>7 天內到期的工單\u003c/p>\n  \u003c/header>\n  \u003cul className=\"lst\">\n    {BLOCK.due.map((d) => \u003cListItem key={d.id} heading={d.heading} text={d.text} time={d.time} icon={d.icon} tone={d.tone} />)}\n  \u003c/ul>\n\u003c/section>","vue":"import { Button, ListItem } from '@wucarson/amoebic-vue';\n\u003csection class=\"ly-panel\" aria-labelledby=\"due-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"due-h\">即將到期\u003c/h2>\n    \u003cdiv class=\"ly-tools\">\u003cButton variant=\"outline\" size=\"sm\">查看全部\u003c/Button>\u003c/div>\n    \u003cp>7 天內到期的工單\u003c/p>\n  \u003c/header>\n  \u003cul class=\"lst\">\n    \u003cListItem v-for=\"d in BLOCK.due\" :key=\"d.id\" :heading=\"d.heading\" :text=\"d.text\" :time=\"d.time\" :icon=\"d.icon\" :tone=\"d.tone\" />\n  \u003c/ul>\n\u003c/section>","angular":"// imports: [Button, ListItem]（@wucarson/amoebic-angular）\n\u003csection class=\"ly-panel\" aria-labelledby=\"due-h\">\n  \u003cheader class=\"ly-panel-head\">\n    \u003ch2 id=\"due-h\">即將到期\u003c/h2>\n    \u003cdiv class=\"ly-tools\">\u003cbutton ccButton variant=\"outline\" size=\"sm\">查看全部\u003c/button>\u003c/div>\n    \u003cp>7 天內到期的工單\u003c/p>\n  \u003c/header>\n  \u003cul class=\"lst\">\n    @for (d of b.due; track d.id) {\n      \u003cli ccListItem [heading]=\"d.heading\" [text]=\"d.text\" [time]=\"d.time\" [icon]=\"d.icon\" [tone]=\"d.tone\">\u003c/li>\n    }\n  \u003c/ul>\n\u003c/section>"}},{"name":"form-actions","title":"表單操作列","kind":"combo","use":"表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。","where":["form-page .ly-actions","dialog footer",".ly-panel 裡的小表單"],"parts":[{"use":"button","required":true,"note":"次要（outline、size lg）：取消"},{"use":"button","required":true,"note":"送出，放最後：整頁表單、對話框用主要（size lg）；頁面標題列已有主要按鈕時改 outline（和取消一樣大）"}],"rules":[{"id":"primary-last","do":"主要按鈕放最後（最右）","dont":"主要按鈕在取消前面","check":"auto"},{"id":"same-size","do":"兩個按鈕一樣大：都用 size=\"lg\"（48px）","dont":"主要 48、取消 32，一大一小","check":"auto"},{"id":"one-primary","do":"一頁只有一個主要按鈕：頁面標題列已有主要按鈕時，卡片裡的送出改 outline","dont":"標題列有「編輯」（主要），卡片裡的「儲存」也用主要","check":"auto"}],"html":"\u003cfooter class=\"ly-actions\">\n  \u003c!-- Button（outline、size lg）：取消 -->\n  \u003c!-- Button（主要、size lg、type=\"submit\"）：建立 -->\n\u003c/footer>","examples":{"react":"import { Button, TextField } from '@wucarson/amoebic-react';\n\u003cform className=\"ly-panel\" aria-labelledby=\"form-h\" noValidate onSubmit={(e) => e.preventDefault()}>\n  \u003ch2 id=\"form-h\">快速新增\u003c/h2>\n  \u003cdiv className=\"ly-stack\" data-gap=\"3\">\n    \u003cTextField label=\"工單名稱\" required placeholder=\"例如：機房巡檢\" />\n    \u003cTextField label=\"地點\" optional placeholder=\"例如：北區機房\" />\n  \u003c/div>\n  \u003cfooter className=\"ly-actions\">\n    \u003cButton variant=\"outline\" size=\"lg\">取消\u003c/Button>\n    \u003cButton type=\"submit\" size=\"lg\">建立\u003c/Button>\n  \u003c/footer>\n\u003c/form>","vue":"import { Button, TextField } from '@wucarson/amoebic-vue';\n\u003cform class=\"ly-panel\" aria-labelledby=\"form-h\" novalidate @submit.prevent>\n  \u003ch2 id=\"form-h\">快速新增\u003c/h2>\n  \u003cdiv class=\"ly-stack\" data-gap=\"3\">\n    \u003cTextField label=\"工單名稱\" required placeholder=\"例如：機房巡檢\" />\n    \u003cTextField label=\"地點\" optional placeholder=\"例如：北區機房\" />\n  \u003c/div>\n  \u003cfooter class=\"ly-actions\">\n    \u003cButton variant=\"outline\" size=\"lg\">取消\u003c/Button>\n    \u003cButton type=\"submit\" size=\"lg\">建立\u003c/Button>\n  \u003c/footer>\n\u003c/form>","angular":"// imports: [Button, FieldControl, FormField]（@wucarson/amoebic-angular）\n\u003cform class=\"ly-panel\" aria-labelledby=\"form-h\" novalidate>\n  \u003ch2 id=\"form-h\">快速新增\u003c/h2>\n  \u003cdiv class=\"ly-stack\" data-gap=\"3\">\n    \u003cdiv ccFormField label=\"工單名稱\" [required]=\"true\" htmlFor=\"bk-title\">\u003cinput ccFieldControl id=\"bk-title\" placeholder=\"例如：機房巡檢\">\u003c/div>\n    \u003cdiv ccFormField label=\"地點\" [optional]=\"true\" htmlFor=\"bk-place\">\u003cinput ccFieldControl id=\"bk-place\" placeholder=\"例如：北區機房\">\u003c/div>\n  \u003c/div>\n  \u003cfooter class=\"ly-actions\">\n    \u003cbutton ccButton variant=\"outline\" size=\"lg\" type=\"button\">取消\u003c/button>\n    \u003cbutton ccButton size=\"lg\" type=\"submit\">建立\u003c/button>\n  \u003c/footer>\n\u003c/form>"}}]</script>
+<script>
+/* 第 2 批元件的標記產生（卡片、規格頁共用）：描述清單、運作狀況條、熱度格、倒數、跳動數字、複製、按鍵、標記 */
+window.B2 = (() => {
+  const D0 = new Date(2026, 11, 14);   // 示範用的「今天」
+  const day = (k) => { const d = new Date(D0); d.setDate(d.getDate() - k); return d; };
+  const md = (d) => (d.getMonth() + 1) + '/' + String(d.getDate()).padStart(2, '0');
+  const WK = '日一二三四五六';
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+  // 描述清單：rows＝[[欄位, 值]]；值是 null／'' 時顯示「—」、讀屏念「未填」
+  const dli = (rows, cls = '') => '<dl class="dli' + (cls ? ' ' + cls : '') + '">' + rows.map(([t, v]) => '<div><dt>' + t + '</dt>' + (v == null || v === '' ? '<dd class="none"><span aria-hidden="true">—</span><span class="sr-t">未填</span></dd>' : '<dd>' + v + '</dd>') + '</div>').join('') + '</dl>';
+
+  // 運作狀況條：ev＝{ 幾天前: [狀態, 說明] }；狀態 ok／deg／down／none
+  const UPT_ST = { ok: ['', '正常'], deg: ['deg', '降級'], down: ['down', '中斷'], none: ['none', '無資料'] };
+  const UPT_EV = { 23: ['down', '中斷 18 分鐘'], 52: ['deg', '回應變慢 2 小時'], 71: ['deg', '回應變慢 40 分鐘'] };
+  const uptLi = (n, ev, none, hv) => Array.from({ length: n }, (_, i) => {
+    const k = n - 1 - i, e = i < none ? ['none', ''] : ev[k] || ['ok', ''], [cls, word] = UPT_ST[e[0]];
+    const c = [cls, hv === k ? 'hv' : ''].filter(Boolean).join(' ');
+    return '<li' + (c ? ' class="' + c + '"' : '') + '><span class="sr-t">' + md(day(k)) + '・' + (e[1] || word) + '</span></li>';
+  }).join('');
+  const upt = (o = {}) => {
+    const n = o.n || 90, name = o.name || '官網 API';
+    return '<div class="upt-w"><div class="upt-h"><b>' + name + '</b><span>' + (o.sum || '可用率 99.92%・目前正常') + '</span></div>'
+      + '<ol class="upt' + (o.sm ? ' sm' : '') + '" aria-label="' + name + ' 近 ' + n + ' 天運作狀況">' + uptLi(n, o.ev || UPT_EV, o.none ?? 3, o.hv) + '</ol>'
+      + (o.foot === false ? '' : '<div class="upt-f" aria-hidden="true"><span>' + n + ' 天前</span><span>今天</span></div>') + '</div>';
+  };
+
+  // 熱度格：0–4 級（0＝沒有）；max 是最深那級的值
+  const lvl = (v, max) => (v <= 0 ? 0 : Math.min(4, Math.ceil((v / max) * 4)));
+  const hmVal = (k) => { const wd = day(k).getDay(), base = wd === 0 || wd === 6 ? 3 : 24; return Math.max(0, Math.round(base + 14 * Math.sin(k * 0.37) + 8 * Math.sin(k * 1.9))); };
+  const hmLegend = '<div class="hm-lg" aria-hidden="true"><span>少</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>多</span></div>';
+  const hmWrap = (cls, ylab, xlab, label, lis) => '<div class="hm-w' + (cls ? ' ' + cls : '') + '"><div class="hm-g"><div class="hm-y" aria-hidden="true">' + ylab.map((t) => '<span>' + t + '</span>').join('') + '</div><div class="hm-s"><div class="hm-x" aria-hidden="true">' + xlab + '</div><ol class="hm" aria-label="' + label + '">' + lis + '</ol></div></div>' + hmLegend + '</div>';
+  // 日曆格：一欄一週（一到日），最後一欄到今天
+  const hmCal = (o = {}) => {
+    const weeks = o.weeks || 20, wd0 = (D0.getDay() + 6) % 7, n = (weeks - 1) * 7 + wd0 + 1, unit = o.unit || '件';
+    const vals = Array.from({ length: n }, (_, i) => hmVal(n - 1 - i)), max = Math.max(...vals);
+    const lis = vals.map((v, i) => { const d = day(n - 1 - i); return '<li class="l' + lvl(v, max) + (o.hv === i ? ' hv' : '') + '"><span class="sr-t">' + md(d) + '（' + WK[d.getDay()] + '）・' + v + ' ' + unit + '</span></li>'; }).join('').replace(/ class="l0"/g, '');
+    let xlab = '';
+    for (let c = 0; c < weeks; c++) { const d = day(n - 1 - c * 7); if (d.getDate() <= 7) xlab += '<span style="grid-column:' + (c + 1) + '">' + (d.getMonth() + 1) + '月</span>'; }
+    return hmWrap(o.cls || '', ['一', '', '三', '', '五', '', ''], xlab, o.label || '近 ' + weeks + ' 週每日工單量', lis);
+  };
+  // 時段格：一列一天（一到日）、一欄一小時
+  const hmHour = (o = {}) => {
+    const vals = [];
+    for (let h = 0; h < 24; h++) for (let r = 0; r < 7; r++) { const work = r < 5 && h >= 9 && h < 18, v = work ? 6 + Math.round(5 * Math.sin((h - 9) / 9 * Math.PI) + 2 * Math.sin(r + h)) : r < 5 && (h === 8 || h === 18) ? 3 : h > 7 && h < 22 ? (r + h) % 3 === 0 ? 1 : 0 : 0; vals.push([h, r, Math.max(0, v)]); }
+    const max = Math.max(...vals.map((x) => x[2]));
+    const DAY = '一二三四五六日';
+    const lis = vals.map(([h, r, v], i) => '<li class="l' + lvl(v, max) + (o.hv === i ? ' hv' : '') + '"><span class="sr-t">週' + DAY[r] + ' ' + h + ' 時・' + v + ' 件</span></li>').join('').replace(/ class="l0"/g, '');
+    const xlab = [0, 6, 12, 18].map((h) => '<span style="grid-column:' + (h + 1) + '">' + h + ' 時</span>').join('');
+    return hmWrap('fill' + (o.cls ? ' ' + o.cls : ''), [...DAY], xlab, o.label || '近 4 週各時段平均工單量', lis);
+  };
+
+  // 跳動數字：讀屏念 .odo-v；每位數一欄 0–9，--d 是目前數字，--i 是從個位數往左數第幾位（個位先動）
+  const DIG = Array.from({ length: 10 }, (_, k) => '<i>' + k + '</i>').join('');
+  const odoFig = (text) => { const s = [...String(text)]; let nd = s.filter((c) => /\d/.test(c)).length; return s.map((c) => (/\d/.test(c) ? '<span class="odo-d" style="--d:' + c + ';--i:' + --nd + '"><span>' + DIG + '</span></span>' : '<span class="odo-s">' + esc(c) + '</span>')).join(''); };
+  const odo = (text, cls = '') => '<span class="odo' + (cls ? ' ' + cls : '') + '"><span class="odo-v sr-t">' + esc(text) + '</span><span class="odo-f" aria-hidden="true">' + odoFig(text) + '</span></span>';
+  // 換成新數字：位數結構相同就只改 --d（會滾），不同就重畫（不滾）
+  const odoSet = (el, text) => {
+    text = String(text);
+    const v = el.querySelector('.odo-v'), f = el.querySelector('.odo-f'), ds = f.querySelectorAll('.odo-d');
+    const shape = (t) => [...t].map((c) => (/\d/.test(c) ? '0' : c)).join('');
+    const now = [...f.children].map((x) => (x.classList.contains('odo-d') ? '0' : x.textContent)).join('');
+    v.textContent = text;
+    if (shape(text) === now) { let j = 0; [...text].forEach((c) => { if (/\d/.test(c)) ds[j++].style.setProperty('--d', c); }); return; }
+    el.classList.add('now'); f.innerHTML = odoFig(text); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('now')));
+  };
+
+  // 倒數：units 由 d h m s 組成；inline 用「小時」並且不補零
+  const CD_U = [['d', 86400, '天', '天'], ['h', 3600, '時', '小時'], ['m', 60, '分', '分'], ['s', 1, '秒', '秒']];
+  const cdParts = (sec, units = 'dhms', inline = false) => { let r = Math.max(0, Math.floor(sec)); return CD_U.filter((u) => units.includes(u[0])).map(([k, s, l, li]) => { const v = Math.floor(r / s); r -= v * s; return { k, v: inline ? String(v) : String(v).padStart(2, '0'), l: inline ? li : l }; }); };
+  const cdISO = (sec) => { let r = Math.max(0, Math.floor(sec)); const d = Math.floor(r / 86400); r -= d * 86400; const h = Math.floor(r / 3600); r -= h * 3600; const m = Math.floor(r / 60), s = r - m * 60; return 'P' + (d ? d + 'D' : '') + 'T' + (h ? h + 'H' : '') + (m ? m + 'M' : '') + s + 'S'; };
+  const cdInner = (sec, units, inline) => cdParts(sec, units, inline).map((p) => '<span class="cd-u"><b class="cd-v">' + odo(p.v) + '</b><small class="cd-l">' + p.l + '</small></span>').join('');
+  const cd = (sec, o = {}) => '<time class="cd' + (o.cls ? ' ' + o.cls : '') + '" datetime="' + (sec <= 0 ? 'PT0S' : cdISO(sec)) + '">' + cdInner(sec, o.units || 'dhms', /inline/.test(o.cls || '')) + '</time>';
+
+  // 複製：值＋小圖示鈕；done＝剛複製完
+  const IC_COPY = '<svg class="ic cpy-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+  const IC_OK = '<svg class="ic cpy-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const cpyBtn = (label, cls = '') => '<button class="b2 ico gh cpy' + (cls ? ' ' + cls : '') + '" type="button" aria-label="複製' + label + '">' + IC_COPY + IC_OK + '</button>';
+  const cpy = (value, label, o = {}) => '<span class="cpy-f">' + (o.noValue ? '' : '<code>' + esc(value) + '</code>') + cpyBtn(label, o.cls) + '<output class="cpy-s sr-t">' + (/done/.test(o.cls || '') ? '已複製' : '') + '</output><span class="tt' + (/done/.test(o.cls || '') ? ' show' : '') + '" aria-hidden="true">已複製</span></span>';
+
+  // 按鍵：'mod+K'：Mac 顯示 ⌘、其他顯示 Ctrl
+  const KEY_MAC = { mod: '⌘', alt: '⌥', shift: '⇧', ctrl: '⌃', enter: '↵' }, KEY_PC = { mod: 'Ctrl', alt: 'Alt', shift: 'Shift', ctrl: 'Ctrl', enter: 'Enter' };
+  const keys = (combo, mac = true) => combo.split('+').map((k) => (mac ? KEY_MAC : KEY_PC)[k.toLowerCase()] || (k.length === 1 ? k.toUpperCase() : k));
+  const kbd = (combo, o = {}) => '<span class="kbds">' + keys(combo, o.mac !== false).map((k, i) => '<kbd class="kbd' + (o.raised ? ' raised' : '') + (o.press === i ? ' is-press' : '') + '">' + esc(k) + '</kbd>').join('') + '</span>';
+
+  // 標記：把 text 裡的 query 包成 <mark>；current＝第幾個符合的是目前這筆
+  const mark = (text, query, o = {}) => { if (!query) return esc(text); let n = 0; const re = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'); return esc(text).replace(re, (m) => '<mark class="mk' + (o.cls ? ' ' + o.cls : '') + '"' + (o.current === n++ ? ' aria-current="true"' : '') + '>' + m + '</mark>'); };
+
+  return { D0, day, md, dli, upt, UPT_EV, hmCal, hmHour, odo, odoSet, cd, cdParts, cdISO, cdInner, cpy, cpyBtn, kbd, keys, mark };
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 (() => {
@@ -6604,6 +6885,131 @@ void main(){
     });
   }
 
+  /* 第 2 批共用：運作狀況條、熱度格滑過時的提示（固定定位，不被捲動容器裁掉） */
+  const b2Tip = (() => {
+    const tip = document.createElement('div'); tip.className = 'tt fix'; tip.setAttribute('aria-hidden', 'true'); document.body.append(tip);
+    addEventListener('scroll', () => tip.classList.remove('show'), { passive: true, capture: true });
+    return {
+      show(el, text) {
+        tip.textContent = text; tip.classList.add('now');
+        const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+        tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+        tip.style.top = Math.max(8, r.top - h - 8) + 'px';
+        void tip.offsetWidth; tip.classList.remove('now'); tip.classList.add('show');
+      },
+      hide() { tip.classList.remove('show'); },
+    };
+  })();
+  // 一組格子：滑過顯示提示並加 .hv；回傳 on(el)，on(null) 收起
+  const b2Hover = (items) => (el) => { items.forEach((x) => x.classList.toggle('hv', x === el)); el ? b2Tip.show(el, el.textContent) : b2Tip.hide(); };
+
+  /* 運作狀況條：依序滑過中斷、降級、無資料那幾天 */
+  {
+    const sleep = own('c-upt'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const box = $('#upt-d');
+    box.innerHTML = B2.upt({ name: '官網 API', sum: '可用率 99.92%・目前正常' }) + B2.upt({ name: '會員服務', sum: '可用率 99.99%・目前正常', sm: true, none: 0, ev: { 40: ['deg', '回應變慢 25 分鐘'] }, foot: false });
+    const big = $$('.upt:not(.sm) > li', box), lis = $$('li', box), on = b2Hover(lis);
+    loop(1400, async () => {
+      for (const k of [71, 52, 23, 0]) { on(big[big.length - 1 - k]); await sleep(1500); }
+      on(null); await sleep(2600);
+    });
+    live('c-upt', (signal) => {
+      on(null);
+      lis.forEach((li) => li.addEventListener('mouseenter', () => on(li), { signal }));
+      box.addEventListener('mouseleave', () => on(null), { signal });
+      signal.addEventListener('abort', () => on(null));
+    });
+  }
+
+  /* 熱度格：滑過幾個格子看當天數量；窄螢幕捲到最新一週 */
+  {
+    const sleep = own('c-hm'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const box = $('#hm-d');
+    box.innerHTML = B2.hmCal({ weeks: 30 });
+    const sc = $('.hm-s', box); sc.scrollLeft = sc.scrollWidth;
+    const lis = $$('.hm > li', box), on = b2Hover(lis);
+    loop(1400, async () => {
+      for (const i of [lis.length - 1, lis.length - 10, lis.length - 30, lis.length - 61]) { on(lis[i]); await sleep(1300); }
+      on(null); await sleep(2600);
+    });
+    live('c-hm', (signal) => {
+      on(null);
+      lis.forEach((li) => li.addEventListener('mouseenter', () => on(li), { signal }));
+      box.addEventListener('mouseleave', () => on(null), { signal });
+      signal.addEventListener('abort', () => on(null));
+    });
+  }
+
+  /* 倒數：每秒更新，數字用跳動數字滾過去；歸零後重來 */
+  {
+    const sleep = own('c-cd'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const t = $('#cd-a'), span = (2 * 86400 + 14 * 3600 + 5 * 60 + 30) * 1000;
+    let end = Date.now() + span;
+    t.innerHTML = B2.cdInner(span / 1000, 'dhms');
+    const odos = $$('.odo', t);
+    const tick = () => {
+      let sec = (end - Date.now()) / 1000;
+      if (sec <= 0) { end = Date.now() + span; sec = span / 1000; }
+      B2.cdParts(sec, 'dhms').forEach((p, i) => B2.odoSet(odos[i], p.v));
+      t.setAttribute('datetime', B2.cdISO(sec));
+    };
+    loop(0, async () => { tick(); await sleep(1000); });
+  }
+
+  /* 跳動數字：今日工單與可用率更新時，每位數滾到新值（個位先動） */
+  {
+    const sleep = own('c-odo'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const a = $('#odo-a'), b = $('#odo-b'), A = [1284, 1302, 1317, 1356, 1298], B = ['99.92%', '99.95%', '99.90%', '99.97%'];
+    a.outerHTML = B2.odo(A[0].toLocaleString('en-US')).replace('class="odo"', 'class="odo" id="odo-a"');
+    b.outerHTML = B2.odo(B[0]).replace('class="odo"', 'class="odo" id="odo-b"');
+    let i = 0;
+    loop(1600, async () => { i++; B2.odoSet($('#odo-a'), A[i % A.length].toLocaleString('en-US')); await sleep(500); B2.odoSet($('#odo-b'), B[i % B.length]); await sleep(2400); });
+  }
+
+  /* 複製：滑過 → 按下 → 圖示變勾、提示「已複製」2 秒 */
+  {
+    const sleep = own('c-cpy'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const btns = $$('#c-cpy .cpy');
+    const done = (btn, on) => { const f = btn.closest('.cpy-f'); btn.classList.toggle('done', on); $('.tt', f).classList.toggle('show', on); $('.cpy-s', f).textContent = on ? '已複製' : ''; };
+    loop(1200, async () => {
+      for (const btn of btns) {
+        btn.classList.add('hv'); await sleep(600); btn.classList.add('is-press'); await sleep(140); btn.classList.remove('is-press');
+        done(btn, true); await sleep(2000); done(btn, false); btn.classList.remove('hv'); await sleep(900);
+      }
+      await sleep(1200);
+    });
+    live('c-cpy', (signal) => {
+      btns.forEach((btn) => {
+        btn.classList.remove('hv', 'is-press'); done(btn, false);
+        btn.addEventListener('click', () => {
+          const el = $('#' + btn.dataset.copy), sel = () => { const r = document.createRange(); r.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(r); };
+          (navigator.clipboard ? navigator.clipboard.writeText(el.textContent) : Promise.reject()).then(() => { done(btn, true); clearTimeout(btn._t); btn._t = setTimeout(() => done(btn, false), 2000); }, sel);
+        }, { signal });
+      });
+      signal.addEventListener('abort', () => btns.forEach((btn) => { clearTimeout(btn._t); done(btn, false); }));
+    });
+  }
+
+  /* 按鍵：依序按下 Ctrl、Shift、P（凸起樣式下沉），再一起放開 */
+  {
+    const sleep = own('c-kbd'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const ks = $$('#kbd-r .kbd');
+    loop(1200, async () => {
+      for (const k of ks) { k.classList.add('is-press'); await sleep(260); }
+      await sleep(700); ks.forEach((k) => k.classList.remove('is-press')); await sleep(2200);
+    });
+    live('c-kbd', () => ks.forEach((k) => k.classList.remove('is-press')));
+  }
+
+  /* 標記：在搜尋結果之間切換，目前這筆用實色 */
+  {
+    const sleep = own('c-mk'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const ms = $$('#mk-r mark'), n = $('#mk-n');
+    const at = (k) => { ms.forEach((m, j) => (j === k ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current'))); n.textContent = k + 1 + '／' + ms.length; };
+    let k = 0;
+    loop(1400, async () => { k = (k + 1) % ms.length; at(k); await sleep(1400); });
+  }
+
   /* 熱度表 */
   {
     const sleep = own('c-ht'), loop = (d, fn) => loopOn(sleep, d, fn);
@@ -8073,7 +8479,7 @@ void main(){
     btn.addEventListener('click', () => { theme.motion.autoplay = !paused; lastAuto = theme.motion.autoplay; saveDraft(); renderPanes(); renderLib(); });
 
     /* ---- 元件格：名稱、類別、顯示與順序 ---- */
-    const CAT = { 輸入: ['c-dd', 'c-search', 'c-btn', 'c-seg', 'c-tg', 'c-hold', 'c-drag', 'c-ff', 'c-ms', 'c-ck', 'c-rad', 'c-chips', 'c-tp', 'c-dp', 'c-ps', 'c-sl'], 導覽: ['c-bc', 'c-acc', 'c-tabs', 'c-dtab', 'c-side', 'c-pg', 'c-fl', 'c-mn', 'c-icon'], 狀態: ['c-co', 'c-nt', 'c-bdg', 'c-star', 'c-toast', 'c-sk', 'c-up', 'c-av', 'c-es', 'c-tt', 'c-ip', 'c-pr', 'c-spin', 'c-dl', 'c-dw'], 資料: ['c-tb', 'c-li', 'c-stat', 'c-kpi', 'c-sb', 'c-ht', 'c-wx'], 圖表: ['c-bars', 'c-pie', 'c-line', 'c-stk', 'c-spark', 'c-gauge', 'c-meter', 'c-cmp', 'c-pf'], 版型: ['l-shell', 'l-list', 'l-detail', 'l-form', 'l-dash', 'l-error', 'l-blocks'] };
+    const CAT = { 輸入: ['c-dd', 'c-search', 'c-btn', 'c-seg', 'c-tg', 'c-hold', 'c-drag', 'c-ff', 'c-ms', 'c-ck', 'c-rad', 'c-chips', 'c-tp', 'c-dp', 'c-ps', 'c-sl', 'c-cpy'], 導覽: ['c-bc', 'c-acc', 'c-tabs', 'c-dtab', 'c-side', 'c-pg', 'c-fl', 'c-mn', 'c-icon'], 狀態: ['c-co', 'c-nt', 'c-bdg', 'c-star', 'c-toast', 'c-sk', 'c-up', 'c-av', 'c-es', 'c-tt', 'c-ip', 'c-pr', 'c-spin', 'c-upt', 'c-dl', 'c-dw'], 資料: ['c-tb', 'c-li', 'c-dli', 'c-stat', 'c-kpi', 'c-odo', 'c-cd', 'c-sb', 'c-ht', 'c-hm', 'c-mk', 'c-kbd', 'c-wx'], 圖表: ['c-bars', 'c-pie', 'c-line', 'c-stk', 'c-spark', 'c-gauge', 'c-meter', 'c-cmp', 'c-pf'], 版型: ['l-shell', 'l-list', 'l-detail', 'l-form', 'l-dash', 'l-error', 'l-blocks'] };
     const catOf = (id) => Object.keys(CAT).find((k) => CAT[k].includes(id)) || '其他';
     const cells = $$('#wall > .cell').map((el) => ({ id: el.id, el, name: (el.querySelector('header')?.firstChild?.textContent || el.id).trim(), cat: catOf(el.id) }));
     const naturalOrder = cells.map((c) => c.id);
@@ -9054,6 +9460,14 @@ void main(){
       "c-acc": "<rect class=\"f\" x=\"5\" y=\"4\" width=\"38\" height=\"7\" rx=\"2\"/><rect class=\"fo\" x=\"5\" y=\"13\" width=\"38\" height=\"9\" rx=\"2\"/><rect class=\"f\" x=\"5\" y=\"24\" width=\"38\" height=\"5\" rx=\"2\"/>",
       "c-dw": "<rect class=\"fo\" x=\"4\" y=\"4\" width=\"40\" height=\"24\" rx=\"3\"/><rect class=\"p\" x=\"28\" y=\"4\" width=\"16\" height=\"24\" rx=\"3\"/>",
       "c-sl": "<rect class=\"f\" x=\"5\" y=\"14\" width=\"38\" height=\"4\" rx=\"2\"/><rect class=\"p\" x=\"5\" y=\"14\" width=\"22\" height=\"4\" rx=\"2\"/><circle class=\"l\" cx=\"27\" cy=\"16\" r=\"4\"/>",
+      "c-dli": "<rect class=\"f\" x=\"5\" y=\"7\" width=\"12\" height=\"4\" rx=\"2\"/><rect class=\"p\" x=\"21\" y=\"7\" width=\"20\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"5\" y=\"14\" width=\"12\" height=\"4\" rx=\"2\"/><rect class=\"p\" x=\"21\" y=\"14\" width=\"14\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"5\" y=\"21\" width=\"12\" height=\"4\" rx=\"2\"/><rect class=\"p\" x=\"21\" y=\"21\" width=\"17\" height=\"4\" rx=\"2\"/>",
+      "c-upt": "<rect class=\"f\" x=\"5\" y=\"10\" width=\"3\" height=\"12\" rx=\"1\"/><rect class=\"f\" x=\"10\" y=\"10\" width=\"3\" height=\"12\" rx=\"1\"/><rect class=\"f\" x=\"15\" y=\"10\" width=\"3\" height=\"12\" rx=\"1\"/><rect class=\"p\" x=\"20\" y=\"10\" width=\"3\" height=\"12\" rx=\"1\"/><rect class=\"f\" x=\"25\" y=\"10\" width=\"3\" height=\"12\" rx=\"1\"/><rect class=\"f\" x=\"30\" y=\"10\" width=\"3\" height=\"12\" rx=\"1\"/><rect class=\"f\" x=\"35\" y=\"10\" width=\"3\" height=\"12\" rx=\"1\"/><rect class=\"f\" x=\"40\" y=\"10\" width=\"3\" height=\"12\" rx=\"1\"/>",
+      "c-hm": "<rect class=\"f\" x=\"6\" y=\"6\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect class=\"p\" x=\"14\" y=\"6\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect class=\"f\" x=\"22\" y=\"6\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect class=\"p\" x=\"30\" y=\"6\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect class=\"p\" x=\"6\" y=\"14\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect class=\"f\" x=\"14\" y=\"14\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect class=\"p\" x=\"22\" y=\"14\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect class=\"f\" x=\"30\" y=\"14\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect class=\"f\" x=\"6\" y=\"22\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect class=\"p\" x=\"14\" y=\"22\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect class=\"f\" x=\"22\" y=\"22\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect class=\"p\" x=\"30\" y=\"22\" width=\"6\" height=\"6\" rx=\"1.5\"/>",
+      "c-cd": "<rect class=\"fo\" x=\"5\" y=\"8\" width=\"11\" height=\"14\" rx=\"2\"/><rect class=\"fo\" x=\"18\" y=\"8\" width=\"11\" height=\"14\" rx=\"2\"/><rect class=\"p\" x=\"31\" y=\"8\" width=\"11\" height=\"14\" rx=\"2\"/>",
+      "c-odo": "<rect class=\"fo\" x=\"8\" y=\"7\" width=\"9\" height=\"18\" rx=\"2\"/><rect class=\"fo\" x=\"19\" y=\"7\" width=\"9\" height=\"18\" rx=\"2\"/><rect class=\"p\" x=\"30\" y=\"7\" width=\"9\" height=\"18\" rx=\"2\"/>",
+      "c-cpy": "<rect class=\"f\" x=\"5\" y=\"12\" width=\"24\" height=\"8\" rx=\"2\"/><rect class=\"l\" x=\"33\" y=\"11\" width=\"8\" height=\"10\" rx=\"2\"/>",
+      "c-kbd": "<rect class=\"fo\" x=\"7\" y=\"9\" width=\"14\" height=\"14\" rx=\"3\"/><rect class=\"p\" x=\"25\" y=\"9\" width=\"14\" height=\"14\" rx=\"3\"/>",
+      "c-mk": "<rect class=\"f\" x=\"5\" y=\"14\" width=\"10\" height=\"4\" rx=\"2\"/><rect class=\"p\" x=\"17\" y=\"12\" width=\"14\" height=\"8\" rx=\"2\"/><rect class=\"f\" x=\"33\" y=\"14\" width=\"10\" height=\"4\" rx=\"2\"/>",
       "c-tt": "<rect class=\"f\" x=\"12\" y=\"4\" width=\"24\" height=\"10\" rx=\"3\"/><path class=\"l\" d=\"M17 9h14\"/><rect class=\"fo\" x=\"18\" y=\"18\" width=\"12\" height=\"10\" rx=\"3\"/>",
       "c-ip": "<rect class=\"f\" x=\"6\" y=\"3\" width=\"30\" height=\"13\" rx=\"3\"/><path class=\"f\" d=\"M15 16l3 4 3-4z\"/><path class=\"l\" d=\"M10 8h20M10 12h14\"/><circle class=\"p\" cx=\"18\" cy=\"26\" r=\"3.5\"/>",
       "c-sk": "<circle class=\"f\" cx=\"10\" cy=\"10\" r=\"5\"/><rect class=\"f\" x=\"18\" y=\"7\" width=\"22\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"18\" y=\"12\" width=\"15\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"4\" y=\"20\" width=\"40\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"4\" y=\"25\" width=\"30\" height=\"3\" rx=\"1.5\"/>"
@@ -10426,7 +10840,7 @@ ${stamp()}
       'c-meter': { s: '穩定', d: '橫條顯示數值在已知範圍內的位置；門檻刻在軌道上，跨過時換色並寫出狀態。分段版用在等級（訊號、強度）。', u: ['磁碟、記憶體、頻寬等使用量；表格列裡的負載'], x: ['數字本身是重點：用儀表', '工作完成多少：用進度，不用量表'], st: 'Live、Warn、Danger、Segmented', a: ['role="meter"，aria-valuetext 念出數值與狀態，例：78%，偏高'], r: 'Meter・Angular：ccMeter', k: 'meter usage bar level 量表 使用量 橫條 等級' },
       'c-pf': { s: '提案', d: '節點與線路：彗星光表示流向、線寬表示流量、顏色表示負載率；線上標潮流 MW，節點標 P／Q 與母線電壓，越限加圖示，右上角彙總頻率、過載與電壓越限。', u: ['電網、配電、能源監控的流向與負載', '要一眼看出哪條線路快滿載'], x: ['看隨時間的趨勢：用折線圖', '比較各類別數量：用長條圖', '節點超過 8 個：改用表格列出線路與負載'], st: 'Flow、Warn、Overload、Voltage violation、Idle line、Hover wire、Hover node', a: ['外層 role="img"，aria-label 寫出每條線的起訖與負載', '不只靠顏色：過載另標文字，提示框寫出起訖與負載', '減少動態效果時不流動，流向由左到右排列與讀屏摘要表示', '附一份線路與負載的數值表格'], r: 'app-power-flow・shared/components/chart', k: 'power flow energy grid sankey 電力 潮流 電網 能源 流向 負載 圖表' },
       'c-wx': { s: '提案', d: '外勤地點的現在天氣，可切換當日逐時（時間、溫度、降雨率）與當週圖表（降雨面積＋溫度折線，每天早／午／晚）。右側的高鐵車窗用 WebGL 畫出當地天氣景象，切換地點時拉窗簾換景。', u: ['工單、案件旁：排外勤前看現場天氣', '色帶看出今天哪段時間適合出門'], x: ['地圖、雷達、空氣品質：用專門的天氣服務', '只要溫度一個數字：用標籤'], st: 'OK、Warn、Danger；景象：晴、多雲、雨、高溫、低溫、颱風', a: ['逐時每格、當週圖表都有完整文字說明', '當日／當週用 tablist／tab', '車窗是裝飾（aria-hidden），減少動態時停止移動'], r: 'app-weather・shared/components/weather.ts', k: 'weather forecast rain alert 天氣 預報 降雨 外勤' },
-      'c-ht': { s: '穩定', d: '人×時間的矩陣，用深淺看高低。', u: ['成員每週達成率'], x: ['精確數字比較：用表格'], st: 'Scale (5 levels)、Hover row／column', a: ['格子內要有數字'], r: 'reports/member-performance', k: 'heatmap matrix 熱度表 熱圖' },
+      'c-ht': { s: '穩定', d: '人×時間的矩陣，用深淺看高低。', u: ['成員每週達成率'], x: ['精確數字比較：用表格', '每天、每小時的量：用熱度格'], st: 'Scale (5 levels)、Hover row／column', a: ['格子內要有數字'], r: 'reports/member-performance', k: 'heat-table matrix 熱度表 熱圖' },
       'c-pg': { s: '穩定', d: '分頁切換，顯示目前範圍。', u: ['報表、列表超過一頁'], x: ['資料不多：一次顯示完'], st: 'Current、Previous／Next、Disabled', a: ['nav 加 aria-label，目前頁 aria-current'], r: 'app-report-pager・shared/components/report-pager.ts', k: 'pagination pager 分頁' },
       'c-up': { s: '穩定', d: '上傳附件，顯示進度、完成與檔案類型。', u: ['案件、工單附件'], x: ['大量檔案管理：用文件頁籤'], st: 'Drag over、Uploading、Complete、Failed', a: ['進度用 progressbar', '上傳結果要告知'], r: 'app-doc-list・shared/components/doc-list.ts', k: 'upload file attachment 上傳 附件 檔案' },
       'c-chips': { s: '穩定', d: '目前套用的篩選條件，可逐一移除。', u: ['列表頁的篩選列'], x: ['選擇條件本身：用下拉或多選'], st: 'Added、Removed', a: ['移除鈕 aria-label 寫出條件名稱'], r: 'app-dept-chips・.cc-chip', k: 'chip tag filter 篩選 標籤' },
@@ -10444,6 +10858,14 @@ ${stamp()}
       'c-acc': { s: '穩定', d: '一列一個標題，點開看內容；可設定一次只開一列。', u: ['常見問題、設定分組', '次要、不必一次看完的內容'], x: ['每列都要看：直接展開寫在頁面上', '切換不同內容：用頁籤'], st: 'Closed、Hover、Focus、Open、Disabled', a: ['原生 details／summary：Enter、Space 開合，頁內搜尋會自動展開', '停用列 aria-disabled'], r: 'Accordion・Angular：ccAccordion', k: 'accordion 摺疊 展開 常見問題 faq details' },
       'c-dw': { s: '穩定', d: '從側邊滑出的面板：看詳情、填篩選，不離開目前頁面。', u: ['列表點一列看詳情', '手機的篩選面板'], x: ['必須先決定才能繼續：用對話框', '只是補充說明：用說明氣泡'], st: '右側、左側、有操作列、手機滿寬', a: ['role="dialog" aria-modal，標題 aria-labelledby', '打開時焦點移進抽屜、留在裡面；Esc、點遮罩關閉，焦點回到原按鈕'], r: 'Drawer・Angular：ccDrawer', k: 'drawer 抽屜 側邊 面板 sheet panel' },
       'c-sl': { s: '穩定', d: '拖曳調整數值或區間；位置比精確數字重要時用，數字寫在旁邊。', u: ['透明度、音量、縮放', '價格、日期等區間篩選'], x: ['要輸入精確數字：用數字欄位', '只有幾個選項：用分段切換'], st: 'Default、Hover、Focus、Pressed、Disabled', a: ['原生 range：方向鍵、Home／End、PageUp／Down 內建', '區間兩點各有名稱（例：最低價格、最高價格），aria-valuetext 念單位'], r: 'Slider、RangeSlider・Angular：ccSlider、ccRangeSlider', k: 'slider range 滑桿 區間 拖曳' },
+      'c-dli': { s: '穩定', d: '一件事的「欄位：值」：詳情頁、抽屜裡的基本資料。', u: ['案件、工單、帳號的基本資料', '抽屜、說明氣泡裡的摘要'], x: ['很多筆資料比較同樣欄位：用表格', '一個重點數字和變化：用統計卡'], st: '標準、分隔線、多欄堆疊、沒有值、窄容器', a: ['原生 dl／dt／dd，每組包在 div 裡', '沒有值顯示「—」，讀屏念「未填」'], r: 'DataList・Angular：ccDataList', k: 'data list description 描述清單 欄位 值 詳情 key value' },
+      'c-upt': { s: '穩定', d: '一個服務過去 N 天的狀態，一天一根；旁邊一定附文字摘要。', u: ['服務狀態頁、戰情室的系統可用率', '表格裡每個服務一列'], x: ['只有目前狀態：用狀態標籤', '事件與時間：用時間軸', '每格是數量：用熱度格'], st: '正常、降級、中斷、無資料、Hover、小尺寸', a: ['ol 加 aria-label（服務名稱＋天數）', '每天都有讀屏文字（例：10/24・中斷 18 分鐘），不只靠顏色'], r: 'Uptime・Angular：ccUptime', k: 'uptime status 運作 可用率 狀態 服務 監控' },
+      'c-hm': { s: '穩定', d: '很多小數字排成格子，越深越多：看每天、每小時的量。', u: ['每日工單量（日曆）', '一週各時段的忙碌程度'], x: ['幾個數字要分清楚：用圖表', '要比精確數字：用表格', '開／關狀態：用運作狀況條'], st: '日曆格、時段格、大尺寸、Hover', a: ['ol 加 aria-label（量什麼、哪段期間）', '每格都有讀屏文字（日期＋數量）；圖例不讀出'], r: 'Heatmap・Angular：ccHeatmap', k: 'heatmap calendar 熱度 日曆 時段 格子 分布' },
+      'c-cd': { s: '穩定', d: '距離某個時間還剩多久：天、時、分、秒。', u: ['系統升級、報名截止、活動開始', '維護時段倒數'], x: ['一連串事件：用時間軸', '一個會變的數字：用跳動數字', '工作進度：用進度條'], st: '標準、方塊、行內、Warn、Ended', a: ['用 <time datetime> 標示剩餘時間', '不是即時讀報區：讀屏讀到時才念，不會每秒念'], r: 'Countdown・Angular：ccCountdown', k: 'countdown timer 倒數 計時 截止' },
+      'c-odo': { s: '穩定', d: '數字更新時，每位數像里程表一樣滾到新值。', u: ['看的時候會變的數字：今日工單、線上人數', '倒數的數字'], x: ['看一次、不會變的數字：用統計卡'], st: '整數、百分比、放在句子裡', a: ['讀屏只念一次完整數字；畫出來的位數 aria-hidden', '減少動態時直接換成新值'], r: 'Odometer・Angular：ccOdometer', k: 'odometer number roll ticker 跳動 數字 滾動 計數' },
+      'c-cpy': { s: '穩定', d: '把值複製到剪貼簿，圖示變勾、提示「已複製」2 秒。', u: ['案件編號、網址、API 金鑰'], x: ['讓人改的值：用輸入欄位'], st: 'Default、Hover、Focus、Copied、只有按鈕', a: ['按鈕名稱寫要複製什麼（例：複製案件編號）', '複製後讀屏念「已複製」；焦點留在按鈕上', '不支援剪貼簿時改成選取文字'], r: 'Copy・Angular：ccCopy', k: 'copy clipboard 複製 剪貼簿' },
+      'c-kbd': { s: '穩定', d: '快捷鍵的按鍵：放在文字、選單、提示裡。', u: ['快捷鍵說明', '選單、提示旁的快捷鍵'], x: ['指令、檔名等文字：用 code'], st: '行內、凸起、Pressed', a: ['原生 kbd，一個按鍵一個', 'mod 依系統顯示 ⌘ 或 Ctrl'], r: 'Kbd・Angular：ccKbd', k: 'kbd keyboard shortcut 按鍵 快捷鍵 鍵盤' },
+      'c-mk': { s: '穩定', d: '標出和目前情境相關的字，例如搜尋結果裡符合關鍵字的部分。', u: ['搜尋結果、篩選後的清單', '一頁的重點詞'], x: ['強調重要：用粗體', '人、團隊：用提及', '狀態、數量：用狀態標籤'], st: '預設、主色、底線、Current', a: ['原生 mark', '多筆符合時，目前這筆加 aria-current="true"'], r: 'Mark、Highlight・Angular：ccMark、ccHighlight', k: 'mark highlight 標記 螢光筆 搜尋 關鍵字' },
       'c-tt': { s: '穩定', d: '只有圖示的按鈕、縮寫旁的幾個字說明；可帶快捷鍵。', u: ['只有圖示的按鈕', '縮寫、被截斷的文字'], x: ['要點的內容或一句以上：用說明氣泡', '必讀資訊：直接寫在畫面上'], st: 'Hidden、Hover、Focus、Below', a: ['按鈕仍要有 aria-label（觸控要長按才看得到）', 'aria-describedby 連到提示，讀屏念成描述', 'Esc 關閉'], r: 'Tooltip・Angular：<span ccTooltip>', k: 'tooltip hint 提示 工具提示 title 快捷鍵' },
       'c-ip': { s: '穩定', d: 'ⓘ 補充說明，只寫重點，不放操作。', u: ['指標算法、欄位定義'], x: ['必讀資訊：直接寫在畫面上'], st: 'Hover、Focus、Open、Close', a: ['觸發鈕可聚焦，Esc 關閉'], r: 'app-info-popover・shared/components/info-popover.ts', k: 'info popover tooltip help 說明 提示' },
       'c-sk': { s: '穩定', d: '載入時用灰色骨架佔住版面，載完淡入真內容。', u: ['列表、詳情首次載入'], x: ['很快完成的動作：不用骨架'], st: 'Shimmer、Fade in', a: ['容器 aria-busy=true'], r: 'app-list-skeleton・shared/components/skeletons.ts', k: 'skeleton loading placeholder 骨架 載入' },
@@ -10462,7 +10884,7 @@ ${stamp()}
     // 積木：規格來自 blocks/*.json（tools/ai-docs.mjs 同步到 #bk-data）；詳細頁列排列積木、組合積木（三框架範例）
     const BK_DATA = JSON.parse(document.getElementById('bk-data')?.textContent || '[]');
     if (BK_DATA.length) DOC['l-blocks'] = { s: '穩定', d: '畫面像拼積木：版型 → 組合積木 → 排列積木 → 元件。一般頁面不寫自訂 CSS，外觀就和元件庫一致。', u: ['區域裡要排列、做卡片、放常見的元件組合時'], x: [], st: '', a: [], r: 'blocks/*.json・npx amoebic explain 堆疊・npx amoebic explain 篩選列 --code', k: 'blocks 積木 排列 組合 stack row grid panel 篩選列 卡片 表單操作列 批次', bk: BK_DATA };
-    const SLUG = { 'c-tt': 'tooltip', 'c-pr': 'progress', 'c-spin': 'spinner', 'c-bc': 'breadcrumb', 'c-acc': 'accordion', 'c-dw': 'drawer', 'c-sl': 'slider', 'c-kpi': 'stat-trend', 'c-spark': 'sparkline', 'c-gauge': 'gauge', 'c-meter': 'meter', 'c-cmp': 'chart-choice', 'c-icon': 'icon', 'c-wx': 'weather', 'c-dd': 'combo', 'c-search': 'tag-search', 'c-btn': 'button', 'c-seg': 'segmented', 'c-tg': 'switch', 'c-hold': 'hold-to-confirm', 'c-drag': 'drag-sort', 'c-ff': 'form-field', 'c-ms': 'multi-select', 'c-mn': 'menu', 'c-tabs': 'tabs', 'c-dtab': 'detail-tabs', 'c-side': 'sidebar', 'c-co': 'callout', 'c-nt': 'timeline', 'c-tb': 'data-table', 'c-bdg': 'status-badge', 'c-star': 'star-toggle', 'c-stat': 'stat-row', 'c-sb': 'segmented-bar', 'c-fl': 'stepper', 'c-ck': 'checkbox', 'c-rad': 'radio-group', 'c-bars': 'bar-chart', 'c-pie': 'pie-chart', 'c-line': 'line-chart', 'c-stk': 'stacked-chart', 'c-pf': 'power-flow', 'c-ht': 'heatmap', 'c-pg': 'pagination', 'c-up': 'upload', 'c-chips': 'filter-chips', 'c-tp': 'time-picker', 'c-dp': 'date-picker', 'c-ps': 'period-picker', 'c-av': 'avatar-group', 'c-toast': 'toast', 'c-dl': 'dialog', 'c-es': 'empty-state', 'c-li': 'list-item', 'c-ip': 'info-popover', 'c-sk': 'skeleton', 'l-shell': 'shell', 'l-list': 'list-page', 'l-detail': 'detail-page', 'l-form': 'form-page', 'l-dash': 'dashboard', 'l-error': 'error-page', 'l-blocks': 'blocks' };
+    const SLUG = { 'c-tt': 'tooltip', 'c-dli': 'data-list', 'c-upt': 'uptime', 'c-hm': 'heatmap', 'c-cd': 'countdown', 'c-odo': 'odometer', 'c-cpy': 'copy', 'c-kbd': 'kbd', 'c-mk': 'mark', 'c-pr': 'progress', 'c-spin': 'spinner', 'c-bc': 'breadcrumb', 'c-acc': 'accordion', 'c-dw': 'drawer', 'c-sl': 'slider', 'c-kpi': 'stat-trend', 'c-spark': 'sparkline', 'c-gauge': 'gauge', 'c-meter': 'meter', 'c-cmp': 'chart-choice', 'c-icon': 'icon', 'c-wx': 'weather', 'c-dd': 'combo', 'c-search': 'tag-search', 'c-btn': 'button', 'c-seg': 'segmented', 'c-tg': 'switch', 'c-hold': 'hold-to-confirm', 'c-drag': 'drag-sort', 'c-ff': 'form-field', 'c-ms': 'multi-select', 'c-mn': 'menu', 'c-tabs': 'tabs', 'c-dtab': 'detail-tabs', 'c-side': 'sidebar', 'c-co': 'callout', 'c-nt': 'timeline', 'c-tb': 'data-table', 'c-bdg': 'status-badge', 'c-star': 'star-toggle', 'c-stat': 'stat-row', 'c-sb': 'segmented-bar', 'c-fl': 'stepper', 'c-ck': 'checkbox', 'c-rad': 'radio-group', 'c-bars': 'bar-chart', 'c-pie': 'pie-chart', 'c-line': 'line-chart', 'c-stk': 'stacked-chart', 'c-pf': 'power-flow', 'c-ht': 'heat-table', 'c-pg': 'pagination', 'c-up': 'upload', 'c-chips': 'filter-chips', 'c-tp': 'time-picker', 'c-dp': 'date-picker', 'c-ps': 'period-picker', 'c-av': 'avatar-group', 'c-toast': 'toast', 'c-dl': 'dialog', 'c-es': 'empty-state', 'c-li': 'list-item', 'c-ip': 'info-popover', 'c-sk': 'skeleton', 'l-shell': 'shell', 'l-list': 'list-page', 'l-detail': 'detail-page', 'l-form': 'form-page', 'l-dash': 'dashboard', 'l-error': 'error-page', 'l-blocks': 'blocks' };
     const BY_SLUG = Object.fromEntries(Object.entries(SLUG).map(([k, v]) => [v, k]));
     const TITLE = {};
     $$('#wall > .cell').forEach((c) => {
@@ -11343,6 +11765,134 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
           ['Pressed', SLD(50, { cls: 'is-press' })],
         ],
       },
+      'c-dli': {
+        wide: true,
+        v: [
+          ['標準 Default', '欄位寬 128px；值用等寬數字，長值可以斷行', B2.dli([['案件編號', 'C-2087'], ['負責人', '李小美'], ['到期日', '2026-12-20'], ['預算', 'NT$ 1,280,000']]), `<!-- React／Vue -->
+<DataList :items="[{ label: '案件編號', value: 'C-2087' }, { label: '負責人', value: '李小美' }, { label: '到期日', value: '2026-12-20' }]" />
+
+<!-- Angular -->
+<dl ccDataList [items]="facts"></dl>
+<!-- React：items={facts} -->`],
+          ['分隔線 Ruled', '每列之間一條細線，首尾也有', B2.dli([['案件編號', 'C-2087'], ['負責人', '李小美'], ['到期日', '2026-12-20']], 'ruled'), '<DataList :items="facts" ruled />'],
+          ['多欄堆疊 Stacked', '欄位在上、值在下，依寬度自動分欄（每欄至少 128px）', B2.dli([['案件編號', 'C-2087'], ['負責人', '李小美'], ['到期日', '2026-12-20'], ['預算', 'NT$ 1,280,000'], ['狀態', '進行中'], ['優先度', '高']], 'dli-cols'), '<DataList :items="facts" stacked />'],
+          ['沒有值 Empty', '顯示「—」，讀屏念「未填」', B2.dli([['負責人', '李小美'], ['備註', null]]), "<DataList :items=\"[…, { label: '備註', value: null }]\" />"],
+          ['窄容器 Narrow', '容器窄於 240px 時改成上下排', '<div style="width:220px">' + B2.dli([['案件編號', 'C-2087'], ['地址', '台北市信義區松仁路 100 號 12 樓之 3']]) + '</div>', '<!-- 自動：依容器寬度，不用另外設定 -->'],
+        ],
+        s: [],
+      },
+      'c-upt': {
+        wide: true,
+        v: [
+          ['標準 Default', '近 90 天，一天一根；正常用中性灰，異常才跳出來；要附文字摘要', B2.upt(), `<!-- React／Vue -->
+<Uptime label="官網 API" summary="可用率 99.92%・目前正常" :days="days" />
+<!-- days：舊到新，[{ date: '2026-12-03', status: 'ok' | 'degraded' | 'down' | 'none', note: '中斷 18 分鐘' }] -->
+
+<!-- Angular -->
+<div ccUptime label="官網 API" summary="可用率 99.92%・目前正常" [days]="days"></div>`],
+          ['近 30 天 30 days', '天數跟著 days 的長度', B2.upt({ n: 30, none: 0, sum: '可用率 99.81%・目前正常', ev: { 9: ['down', '中斷 6 分鐘'], 17: ['deg', '回應變慢 1 小時'] } }), '<Uptime label="官網 API" :days="last30" summary="…" />'],
+          ['小尺寸 Small', '放在表格列裡：高 16px、間距 1px，不顯示頭尾日期', B2.upt({ name: '會員服務', sum: '可用率 99.99%', sm: true, none: 0, ev: { 40: ['deg', '回應變慢 25 分鐘'] }, foot: false }), '<Uptime size="sm" :show-range="false" … />'],
+        ],
+        s: [
+          ['No data', B2.upt({ none: 30, sum: '可用率 100%・監測 60 天' })],
+        ],
+      },
+      'c-hm': {
+        wide: true,
+        v: [
+          ['日曆格 Calendar', '一欄一週（一到日），最後一欄到今天；5 級深淺附圖例', B2.hmCal(), `<!-- React／Vue -->
+<Heatmap label="近 20 週每日工單量" :cells="cells" :col-labels="months" :row-labels="['一', '', '三', '', '五', '', '']" unit="件" />
+<!-- cells：一欄一欄由上往下排，[{ label: '12/03（三）', value: 42 }]；日曆可用 calendarCells(today, values) 產生 -->
+
+<!-- Angular -->
+<div ccHeatmap label="近 20 週每日工單量" [cells]="cells" [colLabels]="months" [rowLabels]="days" unit="件"></div>`],
+          ['時段格 Hours', '一列一天、一欄一小時；撐滿寬度（fill）', B2.hmHour(), '<Heatmap label="近 4 週各時段平均工單量" :cells="cells" :rows="7" :row-labels="WEEK" :col-labels="HOURS" fill unit="件" />'],
+          ['大尺寸 Large', '格子 20px：資料少、要放在顯眼處', B2.hmCal({ weeks: 10, cls: 'lg', label: '近 10 週每日工單量' }), '<Heatmap size="lg" … />'],
+        ],
+        s: [],
+      },
+      'c-cd': {
+        wide: true,
+        v: [
+          ['標準 Default', '大數字＋冒號；不是即時讀報區，讀屏不會每秒念', B2.cd(2 * 86400 + 14 * 3600 + 5 * 60 + 30), `<!-- React／Vue -->
+<Countdown to="2026-12-20T09:00:00+08:00" @end="reload" />
+
+<!-- Angular -->
+<time ccCountdown to="2026-12-20T09:00:00+08:00" (end)="reload()"></time>
+<!-- React：onEnd={reload} -->`],
+          ['方塊 Tiles', '每個單位一格、標籤在下；沒有冒號', B2.cd(2 * 86400 + 14 * 3600 + 5 * 60 + 30, { cls: 'tiles' }), '<Countdown to="…" variant="tiles" />'],
+          ['行內 Inline', '放在句子裡，跟著文字大小', B2.cd(3 * 3600 + 12 * 60, { cls: 'inline', units: 'hm' }), '報名截止還有 <Countdown to="…" variant="inline" units="hm" />'],
+          ['單位 Units', '只顯示需要的單位（例：時、分、秒）', B2.cd(5 * 3600 + 42 * 60 + 8, { units: 'hms' }), '<Countdown to="…" units="hms" />'],
+        ],
+        s: [
+          ['Warn', B2.cd(42 * 60 + 15, { cls: 'tiles warn', units: 'hms' })],
+          ['Ended', B2.cd(0, { cls: 'tiles end', units: 'hms' })],
+        ],
+      },
+      'c-odo': {
+        v: [
+          ['整數 Number', '千分位逗號不滾；個位數先動，往左每位晚 24ms', '<div style="font-size:40px;line-height:48px;font-weight:600">' + B2.odo('1,284') + '</div>', `<!-- React／Vue -->
+<Odometer :value="1284" />
+
+<!-- Angular -->
+<span ccOdometer [value]="count"></span>
+<!-- 讀屏念完整數字；減少動態時直接換成新值 -->`],
+          ['百分比 Percent', '用 format 決定文字；小數點、% 不滾', '<div style="font-size:40px;line-height:48px;font-weight:600">' + B2.odo('99.92%') + '</div>', "<Odometer :value=\"0.9992\" :format=\"(v) => (v * 100).toFixed(2) + '%'\" />"],
+          ['跟著字型 Inherit', '沒有自己的外框，字型跟著所在位置', '<div style="font-size:14px;line-height:20px">' + B2.odo('96') + '</div>', '本月結案 <Odometer :value="96" /> 件'],
+        ],
+        s: [],
+      },
+      'c-cpy': {
+        wide: true,
+        v: [
+          ['值＋按鈕 Value', '值照常顯示，旁邊放小圖示鈕；按鈕名稱寫要複製什麼', B2.cpy('C-2087', '案件編號'), `<!-- React／Vue -->
+<Copy value="C-2087" label="案件編號" />
+
+<!-- Angular -->
+<span ccCopy value="C-2087" label="案件編號"></span>`],
+          ['只有按鈕 Button only', '值已經在旁邊（例：表格欄位）', B2.cpy('C-2087', '案件編號', { noValue: true }), '<Copy value="C-2087" label="案件編號" :show-value="false" />'],
+          ['長值 Long', '超過寬度加 …，複製時仍是完整的值', '<div style="width:240px">' + B2.cpy('ak_live_7f3c9e21b04d58a6c1e2f9', 'API 金鑰') + '</div>', '<Copy :value="apiKey" label="API 金鑰" />'],
+        ],
+        s: [
+          ['Default', B2.cpy('C-2087', '案件編號')],
+          ['Hover', B2.cpy('C-2087', '案件編號', { cls: 'hv' })],
+          ['Focus', B2.cpy('C-2087', '案件編號', { cls: 'is-focus' })],
+          ['Copied', '<div style="padding-top:32px">' + B2.cpy('C-2087', '案件編號', { cls: 'done' }) + '</div>'],
+        ],
+      },
+      'c-kbd': {
+        v: [
+          ['行內 Inline', '放在文字、選單、提示裡；一個按鍵一個 kbd', B2.kbd('mod+K'), `<!-- React／Vue -->
+<Kbd keys="mod+K" />
+
+<!-- Angular -->
+<span ccKbd keys="mod+K"></span>
+<!-- mod：Mac 顯示 ⌘、其他顯示 Ctrl -->`],
+          ['凸起 Raised', '教學、說明頁用', B2.kbd('ctrl+shift+P', { raised: true, mac: false }), '<Kbd keys="ctrl+shift+P" raised />'],
+          ['Mac／Windows', 'mod、alt、shift 依系統換符號', '<div style="display:flex;gap:16px">' + B2.kbd('mod+shift+S') + B2.kbd('mod+shift+S', { mac: false }) + '</div>', '<Kbd keys="mod+shift+S" />'],
+        ],
+        s: [
+          ['Raised', B2.kbd('ctrl+P', { raised: true, mac: false })],
+          ['Pressed', B2.kbd('ctrl+P', { raised: true, mac: false, press: 1 })],
+        ],
+      },
+      'c-mk': {
+        v: [
+          ['預設 Default', '淡琥珀，像螢光筆：標出和目前情境相關的字', '<span>' + B2.mark('官網改版第二期：官網首頁與活動頁', '官網') + '</span>', `<!-- React／Vue -->
+<Highlight text="官網改版第二期：官網首頁與活動頁" query="官網" />
+
+<!-- Angular -->
+<span ccHighlight text="官網改版第二期：官網首頁與活動頁" query="官網"></span>
+<!-- 自己包：<mark class="mk">官網</mark>；Angular：<mark ccMark>官網</mark> -->`],
+          ['主色 Brand', '整頁只標一個重點詞', '<mark class="mk brand">會員續約率</mark>', '<Mark tone="brand">會員續約率</Mark>'],
+          ['底線 Underline', '不想蓋住文字時', '<mark class="mk line">客服回覆時間</mark>', '<Mark tone="line">客服回覆時間</Mark>'],
+          ['目前這筆 Current', '多筆符合時，目前切到的那筆用實色（aria-current）', '<span>' + B2.mark('官網改版第二期：官網首頁與活動頁', '官網', { current: 1 }) + '</span>', '<Highlight :text="title" query="官網" :current="1" />'],
+        ],
+        s: [
+          ['Default', '<span>' + B2.mark('行動版官網效能調整', '官網') + '</span>'],
+          ['Current', '<span>' + B2.mark('行動版官網效能調整', '官網', { current: 0 }) + '</span>'],
+        ],
+      },
       'c-tt': {
         v: [
           ['標準 Default', '只有圖示的按鈕：停留 0.5 秒出現在上方，只寫幾個字', TT('複製連結', { show: true, label: '複製', ic: 'copy' }), `<!-- React -->
@@ -11830,6 +12380,14 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
       'c-acc': '<rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="18" height="9" rx="1.5"/><path d="M16 6l1.5 1.5L19 6"/>',
       'c-dw': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/>',
       'c-sl': '<path d="M3 12h18"/><circle cx="10" cy="12" r="3"/>',
+      'c-dli': '<path d="M4 7h5M12 7h8M4 12h5M12 12h6M4 17h5M12 17h7"/>',
+      'c-upt': '<path d="M5 8v8M9 8v8M13 8v8M17 8v8M21 8v8"/>',
+      'c-hm': '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',
+      'c-cd': '<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M10 3h4"/>',
+      'c-odo': '<rect x="3.5" y="6" width="7" height="12" rx="1.5"/><rect x="13.5" y="6" width="7" height="12" rx="1.5"/>',
+      'c-cpy': '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+      'c-kbd': '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>',
+      'c-mk': '<path d="M4 20h16M7 16l7.5-7.5 3 3L10 19H7z"/>',
       'c-tt': '<rect x="4" y="4" width="16" height="9" rx="2.5"/><path d="M12 13v3"/><rect x="8" y="16" width="8" height="4" rx="1.5"/>',
       'c-ip': '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>',
       'c-sk': '<rect x="3" y="5" width="6" height="6" rx="3"/><path d="M12 7h9M12 10h6M3 15h18M3 19h12"/>',

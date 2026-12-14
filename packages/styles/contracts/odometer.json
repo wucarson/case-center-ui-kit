@@ -1,0 +1,68 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "odometer",
+  "title": "跳動數字",
+  "tier": "logic",
+  "logic": "core/odometer.ts",
+  "description": "數字更新時，每位數像里程表一樣滾到新值（個位先動，往左每位晚 24ms）。讀屏只念 .odo-v 的完整數字，畫出來的位數 aria-hidden；逗號、小數點、單位不滾；沒有自己的外框，字型跟著所在位置；減少動態時直接換。",
+  "use": "看的時候會變的數字：今日工單、線上人數、倒數的數字。",
+  "instead": [
+    {
+      "when": "看一次、不會變的數字",
+      "use": "stat-row"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".odo",
+      "element": "span",
+      "classes": {
+        "odo": "跳動數字",
+        "now": "直接換（不滾）"
+      }
+    },
+    {
+      "name": "value",
+      "selector": ".odo-v",
+      "element": "span",
+      "classes": {
+        "odo-v": "完整數字（給讀屏）",
+        "sr-t": "只給讀屏"
+      }
+    },
+    {
+      "name": "figures",
+      "selector": ".odo-f",
+      "element": "span",
+      "classes": {
+        "odo-f": "畫出來的位數"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "digit",
+      "selector": ".odo-d",
+      "element": "span",
+      "classes": {
+        "odo-d": "一位數（--d 目前數字、--i 從個位往左第幾位）"
+      }
+    },
+    {
+      "name": "sign",
+      "selector": ".odo-s",
+      "element": "span",
+      "classes": {
+        "odo-s": "不滾的字（逗號、小數點、單位）"
+      }
+    }
+  ],
+  "example": "<span class=\"odo\"><span class=\"odo-v sr-t\">1,284</span><span class=\"odo-f\" aria-hidden=\"true\"><span class=\"odo-d\" style=\"--d:1;--i:3\"><span><i>0</i>…<i>9</i></span></span><span class=\"odo-s\">,</span>…</span></span>"
+}

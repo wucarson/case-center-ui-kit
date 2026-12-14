@@ -1,0 +1,136 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "heatmap",
+  "title": "熱度格",
+  "tier": "logic",
+  "logic": "core/heatmap.ts",
+  "description": "很多小數字排成格子，越深越多（0–4 級）。一欄一欄由上往下排（--hm-rows 格一欄，日曆 7）；每格有讀屏文字；ol 要有名稱；附「少 → 多」圖例；滑過顯示提示。",
+  "use": "每日工單量（日曆格）；一週各時段的忙碌程度（時段格）。",
+  "instead": [
+    {
+      "when": "幾個數字要分清楚",
+      "use": "bar-chart"
+    },
+    {
+      "when": "要比精確數字",
+      "use": "data-table"
+    },
+    {
+      "when": "開／關狀態",
+      "use": "uptime"
+    },
+    {
+      "when": "人 × 指標，格子裡寫數字",
+      "use": "heat-table（元件牆）"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".hm-w",
+      "element": "div",
+      "classes": {
+        "hm-w": "熱度格",
+        "lg": "大格子（20px）",
+        "fill": "撐滿寬度（時段格）"
+      }
+    },
+    {
+      "name": "grid",
+      "selector": ".hm-g",
+      "element": "div",
+      "classes": {
+        "hm-g": "列標籤＋格子"
+      }
+    },
+    {
+      "name": "rows",
+      "selector": ".hm-y",
+      "element": "div",
+      "classes": {
+        "hm-y": "列標籤（星期）"
+      }
+    },
+    {
+      "name": "scroll",
+      "selector": ".hm-s",
+      "element": "div",
+      "classes": {
+        "hm-s": "窄螢幕橫向捲動"
+      }
+    },
+    {
+      "name": "cols",
+      "selector": ".hm-x",
+      "element": "div",
+      "classes": {
+        "hm-x": "欄標籤（月、時）"
+      }
+    },
+    {
+      "name": "cells",
+      "selector": ".hm",
+      "element": "ol",
+      "classes": {
+        "hm": "格子"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      },
+      "label": "量什麼、哪段期間"
+    },
+    {
+      "name": "cell",
+      "selector": ".hm > li",
+      "element": "li",
+      "classes": {
+        "l1": "第 1 級",
+        "l2": "第 2 級",
+        "l3": "第 3 級",
+        "l4": "第 4 級（最深）",
+        "hv": "滑過：外框"
+      }
+    },
+    {
+      "name": "legend",
+      "selector": ".hm-lg",
+      "element": "div",
+      "classes": {
+        "hm-lg": "圖例（少 → 多）"
+      }
+    },
+    {
+      "name": "swatch",
+      "selector": ".hm-lg i",
+      "element": "i",
+      "classes": {
+        "l1": "第 1 級",
+        "l2": "第 2 級",
+        "l3": "第 3 級",
+        "l4": "第 4 級"
+      }
+    },
+    {
+      "name": "sr",
+      "selector": ".sr-t",
+      "element": "span",
+      "classes": {
+        "sr-t": "只給讀屏的文字"
+      }
+    },
+    {
+      "name": "tip",
+      "selector": ".tt.fix",
+      "element": "span",
+      "classes": {
+        "tt": "提示",
+        "fix": "固定定位（不被捲動容器裁掉）",
+        "show": "顯示中",
+        "now": "定位中（不動畫）"
+      }
+    }
+  ],
+  "example": "<div class=\"hm-w\"><div class=\"hm-g\"><div class=\"hm-y\" aria-hidden=\"true\"><span>一</span>…</div><div class=\"hm-s\"><div class=\"hm-x\" aria-hidden=\"true\"><span style=\"grid-column:3\">11月</span></div><ol class=\"hm\" aria-label=\"近 20 週每日工單量\"><li class=\"l3\"><span class=\"sr-t\">12/03（三）・42 件</span></li>…</ol></div></div><div class=\"hm-lg\" aria-hidden=\"true\"><span>少</span><i></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><span>多</span></div></div>"
+}

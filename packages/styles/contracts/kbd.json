@@ -1,0 +1,36 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "kbd",
+  "title": "按鍵",
+  "tier": "logic",
+  "logic": "core/kbd.ts",
+  "description": "快捷鍵的按鍵：一個按鍵一個 <kbd>；mod 依系統顯示 ⌘ 或 Ctrl。放在提示裡自動改成深底樣式。",
+  "use": "快捷鍵說明；選單、提示旁的快捷鍵。",
+  "instead": [
+    {
+      "when": "指令、檔名等文字",
+      "use": "code"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".kbds",
+      "element": "span",
+      "classes": {
+        "kbds": "一組快捷鍵"
+      }
+    },
+    {
+      "name": "key",
+      "selector": ".kbd",
+      "element": "kbd",
+      "classes": {
+        "kbd": "按鍵",
+        "raised": "凸起（教學用）",
+        "is-press": "按下中"
+      }
+    }
+  ],
+  "example": "<span class=\"kbds\"><kbd class=\"kbd\">⌘</kbd><kbd class=\"kbd\">K</kbd></span>"
+}

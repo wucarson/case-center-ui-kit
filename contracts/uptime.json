@@ -1,0 +1,95 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "uptime",
+  "title": "運作狀況條",
+  "tier": "logic",
+  "logic": "core/uptime.ts",
+  "description": "一個服務過去 N 天的狀態，一天一根。正常用中性灰（異常才跳出來）、降級琥珀、中斷紅、無資料淡色；每根都有讀屏文字；旁邊一定附文字摘要；滑過那根變高、變深並顯示提示。",
+  "use": "服務狀態頁、戰情室的系統可用率；表格裡每個服務一列（小尺寸）。",
+  "instead": [
+    {
+      "when": "只有目前狀態",
+      "use": "status-badge"
+    },
+    {
+      "when": "事件與時間",
+      "use": "timeline"
+    },
+    {
+      "when": "每格是數量",
+      "use": "heatmap"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".upt-w",
+      "element": "div",
+      "classes": {
+        "upt-w": "運作狀況條"
+      }
+    },
+    {
+      "name": "head",
+      "selector": ".upt-h",
+      "element": "div",
+      "classes": {
+        "upt-h": "服務名稱與文字摘要"
+      }
+    },
+    {
+      "name": "bar",
+      "selector": ".upt",
+      "element": "ol",
+      "classes": {
+        "upt": "一天一根",
+        "sm": "小尺寸：高 16px、間距 1px（放在表格列）"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      },
+      "label": "服務名稱＋天數"
+    },
+    {
+      "name": "day",
+      "selector": ".upt > li",
+      "element": "li",
+      "classes": {
+        "deg": "降級（琥珀）",
+        "down": "中斷（紅）",
+        "none": "無資料（淡色）",
+        "hv": "滑過：變高、變深"
+      }
+    },
+    {
+      "name": "range",
+      "selector": ".upt-f",
+      "element": "div",
+      "classes": {
+        "upt-f": "頭尾日期（N 天前、今天）"
+      }
+    },
+    {
+      "name": "sr",
+      "selector": ".sr-t",
+      "element": "span",
+      "classes": {
+        "sr-t": "只給讀屏的文字"
+      }
+    },
+    {
+      "name": "tip",
+      "selector": ".tt.fix",
+      "element": "span",
+      "classes": {
+        "tt": "提示",
+        "fix": "固定定位（不被捲動容器裁掉）",
+        "show": "顯示中",
+        "now": "定位中（不動畫）"
+      }
+    }
+  ],
+  "example": "<div class=\"upt-w\"><div class=\"upt-h\"><b>官網 API</b><span>可用率 99.92%・目前正常</span></div><ol class=\"upt\" aria-label=\"官網 API 近 90 天運作狀況\"><li><span class=\"sr-t\">9/16・正常</span></li><li class=\"down\"><span class=\"sr-t\">11/21・中斷 18 分鐘</span></li>…</ol><div class=\"upt-f\" aria-hidden=\"true\"><span>90 天前</span><span>今天</span></div></div>"
+}

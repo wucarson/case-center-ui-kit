@@ -70,6 +70,30 @@ const TB_BADGE = { label: '案件列表', columns: [{ key: 'id', label: '案號'
 const DUE = (due: string) => ({ due, today: '2026-11-12' });
 const SEG4 = [{ label: '進行中', value: 43 }, { label: '待審核', value: 18 }, { label: '已完成', value: 55 }, { label: '未開始', value: 12 }];
 
+// 第 2 批（描述清單、運作狀況條、熱度格、倒數、跳動數字、複製、按鍵、標記）的示意資料（和展示牆 B2 產生的樣本相同；今天＝2026-12-14）
+const B2_DAY = (k: number) => new Date(2026, 11, 14 - k);
+const B2_ISO = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const B2_MD = (d: Date) => `${d.getMonth() + 1}/${String(d.getDate()).padStart(2, '0')}`;
+const UPT_ST: Record<string, string> = { deg: 'degraded', down: 'down' };
+const UPT_DAYS = (n = 90, ev: Record<number, [string, string]> = { 23: ['down', '中斷 18 分鐘'], 52: ['deg', '回應變慢 2 小時'], 71: ['deg', '回應變慢 40 分鐘'] }, none = 3) =>
+  Array.from({ length: n }, (_, i) => { const k = n - 1 - i, e = ev[k]; return i < none ? { date: B2_ISO(B2_DAY(k)), status: 'none' } : e ? { date: B2_ISO(B2_DAY(k)), status: UPT_ST[e[0]], note: e[1] } : { date: B2_ISO(B2_DAY(k)), status: 'ok' }; });
+const HM_VAL = (k: number) => { const wd = B2_DAY(k).getDay(), base = wd === 0 || wd === 6 ? 3 : 24; return Math.max(0, Math.round(base + 14 * Math.sin(k * 0.37) + 8 * Math.sin(k * 1.9))); };
+const HM_CAL = (weeks = 20, label = `近 ${weeks} 週每日工單量`) => {
+  const n = (weeks - 1) * 7 + ((B2_DAY(0).getDay() + 6) % 7) + 1;
+  const cells = Array.from({ length: n }, (_, i) => { const d = B2_DAY(n - 1 - i); return { label: `${B2_MD(d)}（${'日一二三四五六'[d.getDay()]}）`, value: HM_VAL(n - 1 - i) }; });
+  const colLabels = Array.from({ length: weeks }, (_, c) => { const d = B2_DAY(n - 1 - c * 7); return d.getDate() <= 7 ? `${d.getMonth() + 1}月` : ''; });
+  return { label, cells, colLabels, rowLabels: ['一', '', '三', '', '五', '', ''], unit: '件' };
+};
+const HM_HOUR = () => {
+  const cells: { label: string; value: number }[] = [];
+  for (let h = 0; h < 24; h++) for (let r = 0; r < 7; r++) { const work = r < 5 && h >= 9 && h < 18, v = work ? 6 + Math.round(5 * Math.sin(((h - 9) / 9) * Math.PI) + 2 * Math.sin(r + h)) : r < 5 && (h === 8 || h === 18) ? 3 : h > 7 && h < 22 ? ((r + h) % 3 === 0 ? 1 : 0) : 0; cells.push({ label: `週${'一二三四五六日'[r]} ${h} 時`, value: Math.max(0, v) }); }
+  return { label: '近 4 週各時段平均工單量', cells, rows: 7, rowLabels: ['一', '二', '三', '四', '五', '六', '日'], colLabels: Array.from({ length: 24 }, (_, h) => (h % 6 === 0 ? `${h} 時` : '')), unit: '件', fill: true };
+};
+const DLI = (rows: [string, string | null][]) => rows.map(([label, value]) => ({ label, value }));
+const DLI4 = DLI([['案件編號', 'C-2087'], ['負責人', '李小美'], ['到期日', '2026-12-20'], ['預算', 'NT$ 1,280,000']]);
+const CPY = { value: 'C-2087', label: '案件編號' };
+const ODO_BIG = 'font-size:40px;line-height:48px;font-weight:600';
+
 export const CASES: Record<string, Case[]> = {
   button: [
     { id: 'v0', props: { children: '儲存變更' } },
@@ -489,5 +513,61 @@ export const CASES: Record<string, Case[]> = {
     { id: 's6', props: TB_SEL(['C-1042', 'C-1038', 'C-1051', 'C-1047']) },
     // 都沒勾：不給 selected（由表格自己記），給點擊測試用
     { id: 's7', props: (({ selected, ...p }) => p)(TB_SEL([])) },
+  ],
+  'data-list': [
+    { id: 'v0', props: { items: DLI4 } },
+    { id: 'v1', props: { items: DLI4.slice(0, 3), ruled: true } },
+    { id: 'v2', props: { items: [...DLI4, ...DLI([['狀態', '進行中'], ['優先度', '高']])], stacked: true } },
+    { id: 'v3', props: { items: DLI([['負責人', '李小美'], ['備註', null]]) } },
+    { id: 'v4', props: { items: DLI([['案件編號', 'C-2087'], ['地址', '台北市信義區松仁路 100 號 12 樓之 3']]) }, wrap: 'width:220px' },
+  ],
+  uptime: [
+    { id: 'v0', props: { label: '官網 API', summary: '可用率 99.92%・目前正常', days: UPT_DAYS() } },
+    { id: 'v1', props: { label: '官網 API', summary: '可用率 99.81%・目前正常', days: UPT_DAYS(30, { 9: ['down', '中斷 6 分鐘'], 17: ['deg', '回應變慢 1 小時'] }, 0) } },
+    { id: 'v2', props: { label: '會員服務', summary: '可用率 99.99%', size: 'sm', showRange: false, days: UPT_DAYS(90, { 40: ['deg', '回應變慢 25 分鐘'] }, 0) } },
+    { id: 's0', props: { label: '官網 API', summary: '可用率 100%・監測 60 天', days: UPT_DAYS(90, undefined, 30) } },
+  ],
+  heatmap: [
+    { id: 'v0', props: HM_CAL() },
+    { id: 'v1', props: HM_HOUR() },
+    { id: 'v2', props: { ...HM_CAL(10), size: 'lg' } },
+  ],
+  countdown: [
+    { id: 'v0', props: { remaining: 2 * 86400 + 14 * 3600 + 5 * 60 + 30 } },
+    { id: 'v1', props: { remaining: 2 * 86400 + 14 * 3600 + 5 * 60 + 30, variant: 'tiles' } },
+    { id: 'v2', props: { remaining: 3 * 3600 + 12 * 60, variant: 'inline', units: 'hm' } },
+    { id: 'v3', props: { remaining: 5 * 3600 + 42 * 60 + 8, units: 'hms' } },
+    { id: 's0', props: { remaining: 42 * 60 + 15, variant: 'tiles', units: 'hms', warnWithin: 3600 } },
+    { id: 's1', props: { remaining: 0, variant: 'tiles', units: 'hms' } },
+  ],
+  odometer: [
+    { id: 'v0', props: { value: '1,284' }, wrap: ODO_BIG },
+    { id: 'v1', props: { value: '99.92%' }, wrap: ODO_BIG },
+    { id: 'v2', props: { value: '96' }, wrap: 'font-size:14px;line-height:20px' },
+  ],
+  copy: [
+    { id: 'v0', props: CPY },
+    { id: 'v1', props: { ...CPY, showValue: false } },
+    { id: 'v2', props: { value: 'ak_live_7f3c9e21b04d58a6c1e2f9', label: 'API 金鑰' }, wrap: 'width:240px' },
+    { id: 's0', props: CPY },
+    { id: 's1', props: CPY, interact: { type: 'hover', selector: 'button' } },
+    { id: 's2', props: CPY, interact: { type: 'focus', selector: 'button' } },
+    { id: 's3', props: { ...CPY, defaultCopied: true }, wrap: 'padding-top:32px' },
+  ],
+  kbd: [
+    { id: 'v0', props: { keys: 'mod+K', mac: true } },
+    { id: 'v1', props: { keys: 'ctrl+shift+P', raised: true, mac: false } },
+    { id: 'v2', group: [{ keys: 'mod+shift+S', mac: true }, { keys: 'mod+shift+S', mac: false }], wrap: 'display:flex;gap:16px' },
+    { id: 's0', props: { keys: 'ctrl+P', raised: true, mac: false } },
+    { id: 's1', props: { keys: 'ctrl+P', raised: true, mac: false, pressed: 1 } },
+  ],
+  // 標記：text＝Highlight（span 裡包 mark）；children＝單獨的 Mark
+  mark: [
+    { id: 'v0', props: { text: '官網改版第二期：官網首頁與活動頁', query: '官網' } },
+    { id: 'v1', props: { tone: 'brand', children: '會員續約率' } },
+    { id: 'v2', props: { tone: 'line', children: '客服回覆時間' } },
+    { id: 'v3', props: { text: '官網改版第二期：官網首頁與活動頁', query: '官網', current: 1 } },
+    { id: 's0', props: { text: '行動版官網效能調整', query: '官網' } },
+    { id: 's1', props: { text: '行動版官網效能調整', query: '官網', current: 0 } },
   ],
 };

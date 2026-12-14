@@ -1,0 +1,60 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "data-list",
+  "title": "描述清單",
+  "tier": "logic",
+  "logic": "core/datalist.ts",
+  "description": "一件事的「欄位：值」。原生 dl／dt／dd，每組包在 div 裡；欄位寬 --dli-w（預設 128px）；值用等寬數字、長值可以斷行；沒有值顯示「—」、讀屏念「未填」；容器窄於 240px 改成上下排。",
+  "use": "案件、工單、帳號的基本資料；詳情頁、抽屜、說明氣泡裡的摘要。",
+  "instead": [
+    {
+      "when": "很多筆資料比較同樣欄位",
+      "use": "data-table"
+    },
+    {
+      "when": "一個重點數字和變化",
+      "use": "stat-row"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".dli",
+      "element": "dl",
+      "classes": {
+        "dli": "描述清單",
+        "ruled": "每列之間細線（首尾也有）",
+        "dli-cols": "欄位在上、值在下，依寬度自動分欄（每欄至少 --dli-col，預設 128px）"
+      }
+    },
+    {
+      "name": "row",
+      "selector": ".dli > div",
+      "element": "div",
+      "classes": {}
+    },
+    {
+      "name": "term",
+      "selector": ".dli dt",
+      "element": "dt",
+      "classes": {}
+    },
+    {
+      "name": "value",
+      "selector": ".dli dd",
+      "element": "dd",
+      "classes": {
+        "none": "沒有值：顯示「—」、讀屏念「未填」"
+      }
+    },
+    {
+      "name": "sr",
+      "selector": ".sr-t",
+      "element": "span",
+      "classes": {
+        "sr-t": "只給讀屏的文字"
+      }
+    }
+  ],
+  "example": "<dl class=\"dli\"><div><dt>案件編號</dt><dd>C-2087</dd></div><div><dt>備註</dt><dd class=\"none\"><span aria-hidden=\"true\">—</span><span class=\"sr-t\">未填</span></dd></div></dl>"
+}

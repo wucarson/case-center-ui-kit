@@ -6,6 +6,7 @@ import '../../shared/case.css';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-react';
 import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-react';
 import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-react';
+import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-react';
 import { styleOf } from './style';
 import { FormsDemo } from './forms';
 import { DrawerDemo } from './overlay';
@@ -81,6 +82,15 @@ const RENDER: Record<string, ComponentType<any>> = {
     : <p className="spk-p">{text.map((t: any, i: number) => (typeof t === 'string' ? t : <Sparkline key={i} {...t} />))}</p>),
   gauge: Gauge,
   meter: (p: any) => <div className="mts" style={{ width: '100%' }}><Meter {...p} /></div>,
+  'data-list': DataList,
+  uptime: Uptime,
+  heatmap: Heatmap,
+  countdown: Countdown,
+  odometer: Odometer,
+  copy: Copy,
+  kbd: Kbd,
+  // 標記：text＝Highlight；children＝單獨的 Mark
+  mark: ({ text, ...p }: any) => (text !== undefined ? <Highlight text={text} {...p} /> : <Mark {...p} />),
   'data-table': ({ badge, ...p }: any) => (p.columns ? <DataTable {...p} cells={badge ? { [badge]: (r: any) => <StatusBadge label={r[badge]} tone={r.tone} /> } : undefined} /> : p.state ? <SortTh {...p} /> : <DueCell {...p} />),
 };
 

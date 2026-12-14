@@ -4,6 +4,7 @@ import { CASES } from '../../shared/cases';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-vue';
 import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-vue';
 import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-vue';
+import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-vue';
 
 // 放在 FormField 裡的下拉／多選：field 是外框的設定
 const inField = (C: Component) => (p: Record<string, any>) => { const { field, ...rest } = p; return h(FormField, field, () => h(C, { ...rest, inField: true })); };
@@ -25,6 +26,8 @@ const drawerCase = (p: Record<string, any>) => { const { footer, ...rest } = p; 
 const sliderCase = (p: Record<string, any>) => { const { range, ...rest } = p; return h(range ? RangeSlider : Slider, rest as any); };
 const progressCase = (p: Record<string, any>) => { const { ring, ...rest } = p; return h(ring ? ProgressRing : Progress, rest as any); };
 // 量表：外層 .mts
+// 標記：text＝Highlight；children＝單獨的 Mark（放插槽）
+const markCase = (p: Record<string, any>) => { const { children, ...rest } = p; return p.text !== undefined ? h(Highlight, rest as any) : h(Mark, rest as any, () => children); };
 const meterCase = (p: Record<string, any>) => h('div', { class: 'mts', style: 'width:100%' }, [h(Meter, p as any)]);
 // 自訂儲存格：badge 欄用插槽放狀態徽章
 const badgeTable = (p: Record<string, any>) => { const { badge, ...rest } = p; return h(DataTable, rest as any, { ['cell-' + badge]: ({ row }: { row: Record<string, any> }) => h(StatusBadge, { label: row[badge], tone: row.tone }) }); };
@@ -77,6 +80,14 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   sparkline: () => sparkCase as unknown as Component,
   gauge: () => Gauge,
   meter: () => meterCase as unknown as Component,
+  'data-list': () => DataList,
+  uptime: () => Uptime,
+  heatmap: () => Heatmap,
+  countdown: () => Countdown,
+  odometer: () => Odometer,
+  copy: () => Copy,
+  kbd: () => Kbd,
+  mark: () => markCase as unknown as Component,
   'data-table': (p) => (p.badge ? (badgeTable as unknown as Component) : p.columns ? DataTable : p.state ? SortTh : DueCell),
 };
 const only = new URLSearchParams(location.search).get('c');

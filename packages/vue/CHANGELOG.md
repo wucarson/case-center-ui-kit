@@ -1,5 +1,83 @@
 # @wucarson/amoebic-vue
 
+## 0.11.0
+
+### Minor Changes
+
+- bb07372: 新增 6 個基本元件（三框架）：
+
+  - 進度條（`Progress`、`ProgressRing`）：數字寫在標籤旁；不確定、分段、圓環；完成／失敗配文字。
+  - 載入中（`Spinner`、`Busy`）：4 種尺寸、文字旁；區域重新載入蓋半透明＋轉圈（160ms 後才出現，並擋住操作）。按鈕的轉圈改成同一款。
+  - 麵包屑（`Breadcrumb`）：超過 `max` 層時中間收成「…」選單；長名稱截斷；手機只顯示上一層。
+  - 摺疊面板（`Accordion`）：原生 details／summary；`single` 一次只開一列；停用列；標題層級。
+  - 側邊抽屜（`Drawer`）：右／左側滑出的浮起面板；Esc、點遮罩關閉；焦點留在抽屜裡、關閉後回到原按鈕；鎖住背景捲動。
+  - 滑桿（`Slider`、`RangeSlider`）：原生 range；數值格式 `format`；區間兩點至少差一個 step。
+
+  Angular 用 `ccProgress`、`ccProgressRing`、`ccSpinner`、`ccBusy`、`ccBreadcrumb`、`ccAccordion`、`ccDrawer`（底部 `ccDrawerFooter`）、`ccSlider`、`ccRangeSlider`。
+
+  修正：
+
+  - 補上漏掉的色票 `--g1`～`--g3`：分段條「進行中」那段與圖例點、上傳的檔案圖示原本看不到顏色。
+  - 外框頂部列改用麵包屑元件（`.ly-top .bc`，768px 以下只顯示目前頁面）；`.ly-crumb` 保留給舊寫法。
+
+- 46cd875: 新增 8 個資料呈現元件（三框架）：
+  - 描述清單（`DataList`）：「欄位：值」；沒有值顯示「—」；容器窄時改上下排。
+  - 運作狀況條（`Uptime`）：一天一根，正常用中性灰、異常才上色；滑過顯示那天的狀況。
+  - 熱度格（`Heatmap`）：日曆格、時段格，5 級深淺附圖例；`calendarCells()` 產生日曆資料。元件牆原本的熱度表改名 `heat-table`。
+  - 倒數（`Countdown`）：標準、方塊、行內；快到期琥珀色、結束變淡。
+  - 跳動數字（`Odometer`）：數字更新時每位數滾到新值；讀屏只念完整數字。
+  - 複製（`Copy`）：圖示變勾、提示「已複製」2 秒；不支援剪貼簿時改成選取文字。
+  - 按鍵（`Kbd`）：`mod` 依系統顯示 ⌘ 或 Ctrl。
+  - 標記（`Mark`、`Highlight`）：預設淡琥珀、主色、底線；多筆時目前這筆用實色。
+- 2c62728: 圖例開關：堆疊圖、折線圖的圖例改成按鈕，點一下隱藏或顯示那個系列（至少留一個；堆疊圖總數跟著重算，讀屏只念看得到的系列）。折線圖多系列：任一系列給 `unit`／`color`／`dashed` 或超過 2 條時，每條一個系列色，單位不同各用一個 Y 軸（最多 4 條線、3 個軸：左 1、右 2；圖寬 520px 以下右邊只畫第一個軸），提示框放在游標旁並列出每條的值；點圖例時隱藏的線淡出、顯示的線由左往右畫出，其餘線、刻度、軸寬一起平順變形（減少動態效果時直接切換）。堆疊圖 `valueLabels="peak"` 時左側加縱軸（刻度 3 等分的整數，對齊格線；手機寬度簡寫成 4k），沒有數字的長條也讀得出大約多少。原本「主線＋比較虛線」的用法不變。圖表數值的單位是 % 時緊接數字（87%）。
+- 981431c: 錯誤頁主視覺：新增 `ErrorArt`（React／Vue／Angular）與 `core/error-art`。WebGL 光點聚成狀態碼或圖示，換情況時炸散再重組，游標靠近會推開；減少動態時停在組好的畫面，不支援 WebGL 時顯示裡面的文字狀態碼或圖示。錯誤頁窄版改看頁面本身寬度（容器查詢，440px 以下），放在外框內容區、手機都一致。
+- ecd0a03: 儀表（Gauge）危險時，數值弧末端光暈一亮一暗（1.6 秒一輪；減少動態時固定不閃）。趨勢統計卡（StatTrend）新增 `deltaUnit: 'pt'`，比例的變化寫「個百分點」；統計數字加千分位（1,204）。量測元件補上三框架比對案例。
+- 2c62728: 新增第一次顯示的動態（預設關閉）：統計卡、趨勢統計卡、分段統計條、長條圖、堆疊圖、圓餅圖、折線圖、儀表、量表、迷你趨勢線給 `animate` 時，數字從 0 滾上來、長條由 0 長出來、折線由左往右畫出、圓環轉開；之後換值照舊滾動更新。數字滾動保留小數位數（6,428.6 不再滾成 6,429）。整頁進場（飛入，和元件展示牆同一套）：React `usePageEnter(ref)`、Vue `v-enter`、Angular `ccEnter`，數字卡、摘要、內容區塊依位置飛入，標題列淡入。堆疊圖新增 `valueLabels="peak"`：只標最高的一根，其他滑過才顯示（一個月 31 天時數字不再疊在一起）。儀表數值弧改變時有過渡。減少動態效果時都不播。
+- 4251800: 資料表格（DataTable）新增勾選：`selectable`＋`selected`（React `onSelectedChange`、Vue `v-model:selected`、Angular `[(selected)]`）。第一欄核取方塊、表頭全選本頁（部分勾選為半選，讀屏念「已選 2／4」）、選中列淡主色底；全選只動本頁，其他頁的勾選保留。`amoebic check` 發現表格儲存格裡自己放核取方塊時，提示改用 `selectable`。
+- c53cb7f: 新增提示（Tooltip）：圖示按鈕、縮寫旁的幾個字說明。停留 500ms 出現在上方（放不下換到下方、貼邊往內推），移到隔壁免等，Esc 只關提示，鍵盤聚焦才顯示，觸控長按；可帶快捷鍵（`shortcut`）。React／Vue `<Tooltip label>` 包住觸發元素，Angular `<span ccTooltip="…">`；觸發元素自動加 `aria-describedby`。`amoebic check` 發現按鈕用 `title` 當提示時，提示改用 Tooltip。
+- 2a93204: 圖表元件（戰情室第 2 階段之一）：
+  - 新元件 BarChart、LineChart、PieChart、StackedChart（Angular：ccBarChart 等屬性），外觀照元件牆；自製 SVG，不需圖表函式庫。
+  - 讀屏：label 必填，會念出每個數值；折線圖可用方向鍵逐點看，圓餅圖圖例可用 Tab 聚焦。
+  - 同頁多張圖表不會互相干擾（漸層各自命名）；折線圖寬度跟著容器，窄螢幕自動減少軸標。
+  - 儀表板版型列入四種圖表；`amoebic layout` 認得套件圖表。
+  - 修正：components.css 補上第 4 個系列色 `--c4`；長條圖、堆疊圖的成長動畫恢復。
+- dce3330: 量測元件（戰情室第 2 階段之二）：
+  - 新元件 StatTrend（趨勢統計卡）、Sparkline（迷你趨勢線）、Gauge（儀表）、Meter（量表，含分段版）；Angular 是 ccStatTrend、ccSparkline、ccGauge、ccMeter 屬性。外觀照元件牆。
+  - 顏色：平常只用主色，門檻用中性色；數值跨過門檻才換警示色或危險色，並寫出狀態文字。趨勢統計卡的變化：箭頭是增減、顏色是好壞。
+  - 儀表的門檻是軌道上的小點，數值越過時填背景色；狀態寫在數字下方。
+  - 讀屏：儀表、量表用 role="meter" 與 aria-valuetext（例：78%，偏高）；變化念「比昨日增加 15%，變差」。
+  - 儀表板版型列入新元件；`amoebic layout` 認得 StatTrend、Gauge、Meter、Sparkline。
+
+### Patch Changes
+
+- 6c90da2: 錯誤頁主視覺改成霓虹燈管：狀態碼或圖示由一筆彎成的燈管組成（玻璃管、發光芯、光暈、管壁反光，兩端小金屬頭），顏色一律跟隨主色。游標靠近那段燈管變亮、光灑在頁面上（手機點一下也會亮）；換情況時舊字熄滅、新字一支支閃兩下後點亮。各情況用動態區分：偶爾有一段接觸不良閃一下（5xx 較急）、429／503 慢慢呼吸、維護中時鐘外圈有亮光繞圈。交叉處看得出前後；管徑跟著字的大小，手機上較細。API 不變；減少動態時完整點亮不閃。主視覺開啟後尺寸改為 380×170。
+- 840aed5: 版型修正：
+  - 頂部列的圖示按鈕與搜尋改用「內圓角＝外圓角－間距」（桌面 20−12、手機 16−8，都是 8px）。
+  - 頁首的期間選擇器：日期文字與選擇器右緣對齊；540px 以下換到下一列並撐滿整列。
+  - 期間選擇器寬度改變時重新定位選中片（core 新增 `watchPeriodPill`）。
+- Updated dependencies [bb07372]
+- Updated dependencies [46cd875]
+- Updated dependencies [2c62728]
+- Updated dependencies [a60109c]
+- Updated dependencies [6c90da2]
+- Updated dependencies [981431c]
+- Updated dependencies [787d36c]
+- Updated dependencies [ecd0a03]
+- Updated dependencies [aad8878]
+- Updated dependencies [840aed5]
+- Updated dependencies [fcddfb5]
+- Updated dependencies [2c62728]
+- Updated dependencies [2eabc4d]
+- Updated dependencies [f9b26ae]
+- Updated dependencies [591035e]
+- Updated dependencies [4251800]
+- Updated dependencies [c53cb7f]
+- Updated dependencies [2c62728]
+- Updated dependencies [2a93204]
+- Updated dependencies [dce3330]
+  - @wucarson/amoebic-core@0.11.0
+  - @wucarson/amoebic-styles@0.11.0
+
 ## 0.10.0
 
 ### Minor Changes

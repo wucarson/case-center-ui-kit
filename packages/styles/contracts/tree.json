@@ -1,0 +1,183 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "tree",
+  "title": "樹狀清單",
+  "tier": "logic",
+  "logic": "core/tree.ts",
+  "description": "多層的案場、設備、分類：每層縮排 16px，分支有箭頭（展開時轉 90°），列上可放圖示、狀態點、數量；單選用淡底色標出，勾選樹的上層顯示子層的總和（全勾、部分「—」、未勾）。整棵樹只停一次 Tab，上下移動、右展開、左收合、Home／End、打字跳到開頭相符的列、Enter／空白選取或勾選；子層可在展開時才載入。",
+  "use": "案場 → 變電站 → 設備、組織架構、文件分類；側欄的多層篩選。",
+  "instead": [
+    {
+      "when": "只有一層",
+      "use": "list-item"
+    },
+    {
+      "when": "網站的頁面導覽",
+      "use": "sidebar"
+    },
+    {
+      "when": "要排序、比較欄位",
+      "use": "data-table"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".tree",
+      "element": "ul",
+      "classes": {
+        "tree": "樹狀清單"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "tree"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        },
+        "aria-multiselectable": {
+          "values": [
+            "true"
+          ]
+        }
+      }
+    },
+    {
+      "name": "item",
+      "selector": ".tr-i",
+      "element": "li",
+      "classes": {
+        "tr-i": "一個節點（focus 在這裡）"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "treeitem"
+          ],
+          "required": true
+        },
+        "aria-level": {
+          "required": true
+        },
+        "aria-expanded": {
+          "values": [
+            "true",
+            "false"
+          ]
+        },
+        "aria-selected": {
+          "values": [
+            "true"
+          ]
+        },
+        "aria-checked": {
+          "values": [
+            "true",
+            "false",
+            "mixed"
+          ]
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ]
+        },
+        "aria-busy": {
+          "values": [
+            "true"
+          ]
+        },
+        "tabindex": {
+          "values": [
+            "0",
+            "-1"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "row",
+      "selector": ".tr-i > .tr-r",
+      "element": "div",
+      "classes": {
+        "tr-r": "列（32px；縮排依 aria-level）",
+        "hv": "滑過",
+        "is-focus": "鍵盤聚焦"
+      }
+    },
+    {
+      "name": "chevron",
+      "selector": ".tr-r > .tr-c",
+      "element": "span",
+      "classes": {
+        "tr-c": "箭頭位置（葉節點留空對齊；載入中放轉圈）"
+      }
+    },
+    {
+      "name": "check",
+      "selector": ".tr-r > .ck",
+      "element": "span",
+      "classes": {
+        "ck": "核取方塊",
+        "on": "全勾",
+        "some": "部分勾選（—）"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "label",
+      "selector": ".tr-r > .tr-t",
+      "element": "span",
+      "classes": {
+        "tr-t": "名稱（太長時省略）"
+      }
+    },
+    {
+      "name": "dot",
+      "selector": ".tr-r > .tr-dot",
+      "element": "span",
+      "classes": {
+        "tr-dot": "狀態點（預設正常：綠）",
+        "warn": "注意",
+        "bad": "異常",
+        "off": "離線"
+      }
+    },
+    {
+      "name": "count",
+      "selector": ".tr-r > .tr-n",
+      "element": "span",
+      "classes": {
+        "tr-n": "數量"
+      }
+    },
+    {
+      "name": "group",
+      "selector": ".tr-i > .tr-g",
+      "element": "ul",
+      "classes": {
+        "tr-g": "子層（收合時高度 0）"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "group"
+          ],
+          "required": true
+        }
+      }
+    }
+  ],
+  "example": "<ul class=\"tree\" role=\"tree\" aria-label=\"案場\"><li class=\"tr-i\" role=\"treeitem\" aria-level=\"1\" aria-expanded=\"true\" tabindex=\"0\"><div class=\"tr-r\"><span class=\"tr-c\"><svg class=\"ic\">…</svg></span><span class=\"tr-t\">北區案場</span><span class=\"tr-n\">3</span></div><ul class=\"tr-g\" role=\"group\"><li class=\"tr-i\" role=\"treeitem\" aria-level=\"2\" aria-selected=\"true\" tabindex=\"-1\">…</li></ul></li></ul>"
+}

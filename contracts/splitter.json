@@ -1,0 +1,91 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "splitter",
+  "title": "分隔欄",
+  "tier": "logic",
+  "logic": "core/splitter.ts",
+  "description": "兩欄（左右或上下）之間 8px 的把手：平常 1px 細線，滑過出現握把，拖曳中變主色；每邊有最小、最大比例；方向鍵每次 10%、Home／End 到最小最大、Enter 或雙擊回到預設；可記住比例。",
+  "use": "清單＋詳情、地圖＋設備清單這種要自己調寬度的兩欄。",
+  "instead": [
+    {
+      "when": "固定的側欄",
+      "use": "sidebar"
+    },
+    {
+      "when": "暫時打開的詳情",
+      "use": "drawer"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".split",
+      "element": "div",
+      "classes": {
+        "split": "兩欄（--split＝第一欄比例）",
+        "v": "上下",
+        "dis": "停用：只剩細線"
+      }
+    },
+    {
+      "name": "pane",
+      "selector": ".split > .split-p",
+      "element": "div",
+      "classes": {
+        "split-p": "一欄"
+      }
+    },
+    {
+      "name": "handle",
+      "selector": ".split > .split-h",
+      "element": "div",
+      "classes": {
+        "split-h": "把手（8px；觸控時可按範圍 24px）",
+        "hv": "滑過",
+        "is-focus": "鍵盤聚焦",
+        "is-drag": "拖曳中"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "separator"
+          ],
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0",
+            "-1"
+          ],
+          "required": true
+        },
+        "aria-orientation": {
+          "values": [
+            "vertical",
+            "horizontal"
+          ],
+          "required": true
+        },
+        "aria-valuenow": {
+          "required": true
+        },
+        "aria-valuemin": {
+          "required": true
+        },
+        "aria-valuemax": {
+          "required": true
+        },
+        "aria-controls": {
+          "required": true
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "label": "調整什麼的寬度或高度"
+    }
+  ],
+  "example": "<div class=\"split\" style=\"--split:40%\"><div class=\"split-p\" id=\"s1\">…清單…</div><div class=\"split-h\" role=\"separator\" tabindex=\"0\" aria-orientation=\"vertical\" aria-valuenow=\"40\" aria-valuemin=\"25\" aria-valuemax=\"75\" aria-label=\"調整案件清單寬度\" aria-controls=\"s1\"><i></i></div><div class=\"split-p\">…詳情…</div></div>"
+}

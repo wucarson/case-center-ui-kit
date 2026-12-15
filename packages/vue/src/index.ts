@@ -75,3 +75,8 @@ export { default as Highlight } from './Highlight.vue';
 export type { DataItem } from '@wucarson/amoebic-core/datalist';
 export type { UptimeDay } from '@wucarson/amoebic-core/uptime';
 export type { HeatCell } from '@wucarson/amoebic-core/heatmap';
+export { default as Tree } from './Tree.vue';
+export { default as CommandPalette } from './CommandPalette.vue';
+export { default as Splitter } from './Splitter.vue';
+export type { TreeNode, TreeStatus } from '@wucarson/amoebic-core/tree';
+export type { CommandGroup, CommandItem } from '@wucarson/amoebic-core/command';

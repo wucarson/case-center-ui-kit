@@ -1,12 +1,13 @@
 import { createRoot } from 'react-dom/client';
 import type { ComponentType } from 'react';
-import { CASES, type Case } from '../../shared/cases';
+import { CASES, SPLIT_PANE, type Case } from '../../shared/cases';
 import '@wucarson/amoebic-styles/components.css';
 import '../../shared/case.css';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-react';
 import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-react';
 import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-react';
 import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-react';
+import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-react';
 import { styleOf } from './style';
 import { FormsDemo } from './forms';
 import { DrawerDemo } from './overlay';
@@ -91,6 +92,10 @@ const RENDER: Record<string, ComponentType<any>> = {
   kbd: Kbd,
   // 標記：text＝Highlight；children＝單獨的 Mark
   mark: ({ text, ...p }: any) => (text !== undefined ? <Highlight text={text} {...p} /> : <Mark {...p} />),
+  tree: Tree,
+  'command-palette': CommandPalette,
+  // 分隔欄：first／second 是兩欄的文字，外面包展示牆的面板樣式
+  splitter: ({ first, second, ...p }: any) => <Splitter {...p} first={<div style={styleOf(SPLIT_PANE)}>{first}</div>} second={<div style={styleOf(SPLIT_PANE)}>{second}</div>} />,
   'data-table': ({ badge, ...p }: any) => (p.columns ? <DataTable {...p} cells={badge ? { [badge]: (r: any) => <StatusBadge label={r[badge]} tone={r.tone} /> } : undefined} /> : p.state ? <SortTh {...p} /> : <DueCell {...p} />),
 };
 

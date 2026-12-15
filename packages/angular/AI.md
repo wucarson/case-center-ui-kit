@@ -59,7 +59,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 區塊標題＋動作（section-actions） | `.ly-panel-head`＋`<button ccButton>`（Button） | 卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。 |
 | 表單操作列（form-actions） | `<button ccButton>`（Button）＋`<button ccButton>`（Button） | 表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。 |
 
-## 元件（59 個）
+## 元件（62 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
 |---|---|---|---|
 | 摺疊面板（accordion） | `<div ccAccordion>`（Accordion） | 常見問題、設定分組；次要、不必一次看完的內容。 | 每列都要看 → 直接展開寫在頁面上；切換不同內容 → `<div ccTabs>`（Tabs） |
@@ -70,6 +70,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 提示訊息（callout） | `<div ccCallout>`（Callout） | 說明、提醒、載入失敗等需要留在頁面上的訊息。 | 操作結果的短暫回饋 → `<div ccToaster>`（Toaster） |
 | 核取方塊（checkbox） | `<div ccCheckbox>`（Checkbox）、`<div ccCheckboxList>`（CheckboxList） | 從清單中勾選多個項目，送出後才生效。 | 切換後立即生效 → `<div ccSwitch>`（Switch）；只能選一個 → `<div ccRadioGroup>`（RadioGroup） |
 | 下拉選單（combo） | `<div ccCombo>`（Combo） | 選項超過 5 個、或要能打字找的單選。 | 選項 2–5 個且都要看得到 → `<div ccRadioGroup>`（RadioGroup）；要選多個 → `<div ccMultiSelect>`（MultiSelect） |
+| 指令面板（command-palette） | `<div ccCommandPalette>`（CommandPalette） | 跳到頁面、找案件或工單、執行常用動作（新增案件、重新整理）。每個指令畫面上都要有其他地方能做到，面板只是捷徑。 | 篩選目前這張表 → `<div ccTagSearch>`（TagSearch）；表單裡挑一個值 → `<div ccCombo>`（Combo） |
 | 複製（copy） | `<div ccCopy>`（Copy） | 案件編號、網址、API 金鑰。 | 讓人改的值 → `<div ccFormField>`（FormField） |
 | 倒數（countdown） | `<time ccCountdown>`（Countdown） | 系統升級、報名截止、活動開始、維護時段倒數。 | 一連串事件 → `<div ccTimeline>`（Timeline）；一個會變的數字 → `<div ccOdometer>`（Odometer）；工作進度 → `<div ccProgress>`（Progress） |
 | 描述清單（data-list） | `<dl ccDataList>`（DataList） | 案件、工單、帳號的基本資料；詳情頁、抽屜、說明氣泡裡的摘要。 | 很多筆資料比較同樣欄位 → `<div ccDataTable>`（DataTable）；一個重點數字和變化 → `<div ccStatRow>`（StatRow） |
@@ -106,6 +107,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 滑桿（slider） | `<div ccSlider>`（Slider） | 透明度、音量、縮放；價格、日期等區間篩選。 | 要輸入精確數字 → form-field（數字欄位）；只有幾個選項 → `<div ccSegmented>`（Segmented） |
 | 迷你趨勢線（sparkline） | `<div ccSparkline>`（Sparkline） | 表格、清單、統計卡或句子裡看走勢（各站點負載、近 24 小時）。 | 要讀精確數值或比較多條線 → `<div ccLineChart>`（LineChart）；只看目前值落在哪個區間 → `<div ccGauge>`（Gauge） |
 | 載入中（spinner） | `<div ccSpinner>`（Spinner） | 按鈕送出中、檢查中；卡片、表格重新抓資料。 | 知道完成比例 → `<div ccProgress>`（Progress）；第一次載入、還沒有內容 → `<div ccSkeleton>`（Skeleton） |
+| 分隔欄（splitter） | `<div ccSplitter>`（Splitter） | 清單＋詳情、地圖＋設備清單這種要自己調寬度的兩欄。 | 固定的側欄 → `<div ccSidebar>`（Sidebar）；暫時打開的詳情 → `<div ccDrawer>`（Drawer） |
 | 堆疊圖（stacked-chart） | `<div ccStackedChart>`（StackedChart） | 同時看總量與組成（各區告警依等級）。 | 只有一個系列 → `<div ccBarChart>`（BarChart）；只看一個整體的組成 → `<div ccPieChart>`（PieChart） |
 | 追蹤星號（star-toggle） | `<span ccStarToggle>`（StarToggle） | 追蹤案件、專案，之後在「我追蹤的」找得到。 | 要打分數 → 另外設計評分元件（star-toggle 只有追蹤／不追蹤） |
 | 統計卡（stat-row） | `<div ccStatRow>`（StatRow） | 報表、總覽頁的 KPI。 | 超過 4 個數字 → 分組或表格 |
@@ -119,6 +121,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 歷程（timeline） | `<div ccTimeline>`（Timeline） | 案件、工單的變更紀錄。 | 需要有人處理的待辦 → toast 提醒，或另外的通知中心 |
 | 提示（toast） | `<div ccToaster>`（Toaster）、`toast()` | 儲存、送出、移除之後告知結果；可附「復原」。 | 要使用者先確認才繼續 → `<div ccConfirmDialog>`（ConfirmDialog） |
 | 提示（tooltip） | `<div ccTooltip>`（Tooltip） | 只有圖示的按鈕、縮寫或被截斷的文字。 | 要點的內容（連結、按鈕）或一句以上的說明 → `<div ccInfoPopover>`（InfoPopover）；一定要讀到的資訊 → callout，直接寫在畫面上 |
+| 樹狀清單（tree） | `<ul ccTree>`（Tree） | 案場 → 變電站 → 設備、組織架構、文件分類；側欄的多層篩選。 | 只有一層 → `<li ccListItem>`（ListItem）；網站的頁面導覽 → `<div ccSidebar>`（Sidebar）；要排序、比較欄位 → `<div ccDataTable>`（DataTable） |
 | 檔案上傳（upload） | `<div ccUpload>`（Upload） | 案件、工單附件。 | 大量檔案管理 → 文件頁籤 |
 | 運作狀況條（uptime） | `<div ccUptime>`（Uptime） | 服務狀態頁、戰情室的系統可用率；表格裡每個服務一列（小尺寸）。 | 只有目前狀態 → `<span ccStatusBadge>`（StatusBadge）；事件與時間 → `<div ccTimeline>`（Timeline）；每格是數量 → `<div ccHeatmap>`（Heatmap） |
 

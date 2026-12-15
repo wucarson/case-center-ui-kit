@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { h, type Component } from 'vue';
-import { CASES } from '../../shared/cases';
+import { CASES, SPLIT_PANE } from '../../shared/cases';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-vue';
 import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-vue';
 import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-vue';
 import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-vue';
+import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-vue';
 
 // 放在 FormField 裡的下拉／多選：field 是外框的設定
 const inField = (C: Component) => (p: Record<string, any>) => { const { field, ...rest } = p; return h(FormField, field, () => h(C, { ...rest, inField: true })); };
@@ -33,6 +34,8 @@ const meterCase = (p: Record<string, any>) => h('div', { class: 'mts', style: 'w
 const badgeTable = (p: Record<string, any>) => { const { badge, ...rest } = p; return h(DataTable, rest as any, { ['cell-' + badge]: ({ row }: { row: Record<string, any> }) => h(StatusBadge, { label: row[badge], tone: row.tone }) }); };
 
 /** 展示頁：把 shared/cases.ts 的每個案例用元件畫出來，給 tools/compare.mjs 截圖比對 */
+// 分隔欄：first／second 是兩欄的文字，外面包展示牆的面板樣式
+const splitCase = (p: Record<string, any>) => { const { first, second, ...rest } = p; return h(Splitter, rest as any, { first: () => h('div', { style: SPLIT_PANE }, first), second: () => h('div', { style: SPLIT_PANE }, second) }); };
 const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   button: () => Button,
   switch: () => Switch,
@@ -88,6 +91,9 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   copy: () => Copy,
   kbd: () => Kbd,
   mark: () => markCase as unknown as Component,
+  tree: () => Tree,
+  'command-palette': () => CommandPalette,
+  splitter: () => splitCase as unknown as Component,
   'data-table': (p) => (p.badge ? (badgeTable as unknown as Component) : p.columns ? DataTable : p.state ? SortTh : DueCell),
 };
 const only = new URLSearchParams(location.search).get('c');

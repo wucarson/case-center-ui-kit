@@ -1,0 +1,237 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "command-palette",
+  "title": "指令面板",
+  "tier": "logic",
+  "logic": "core/command.ts",
+  "description": "⌘K／Ctrl+K 打開的搜尋框（畫面上方 560px；小螢幕全螢幕）：還沒輸入時列出最近使用、頁面、動作，輸入時篩選名稱與說明並標出相符的字；右邊顯示快捷鍵。上下移動（到底繞回、跳過停用）、Enter 執行並關閉；Esc 先清掉輸入，再按一次關閉，焦點回到原位。",
+  "use": "跳到頁面、找案件或工單、執行常用動作（新增案件、重新整理）。每個指令畫面上都要有其他地方能做到，面板只是捷徑。",
+  "instead": [
+    {
+      "when": "篩選目前這張表",
+      "use": "tag-search"
+    },
+    {
+      "when": "表單裡挑一個值",
+      "use": "combo"
+    }
+  ],
+  "parts": [
+    {
+      "name": "dialog",
+      "selector": "dialog.cmdp-dl",
+      "element": "dialog",
+      "classes": {
+        "cmdp-dl": "對話框（畫面上方；小螢幕全螢幕）"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "root",
+      "selector": ".cmdp",
+      "element": "div",
+      "classes": {
+        "cmdp": "面板"
+      }
+    },
+    {
+      "name": "search",
+      "selector": ".cmdp-q",
+      "element": "div",
+      "classes": {
+        "cmdp-q": "輸入列（52px）"
+      }
+    },
+    {
+      "name": "input",
+      "selector": ".cmdp-q > input",
+      "element": "input",
+      "classes": {},
+      "attrs": {
+        "role": {
+          "values": [
+            "combobox"
+          ],
+          "required": true
+        },
+        "aria-expanded": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        },
+        "aria-controls": {
+          "required": true
+        },
+        "aria-autocomplete": {
+          "values": [
+            "list"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "loading",
+      "selector": ".cmdp-s",
+      "element": "div",
+      "classes": {
+        "cmdp-s": "搜尋中…"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "status"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "list",
+      "selector": ".cmdp-l",
+      "element": "div",
+      "classes": {
+        "cmdp-l": "結果（最高 336px，超過捲動）"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "listbox"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "group",
+      "selector": ".cmdp-g",
+      "element": "div",
+      "classes": {
+        "cmdp-g": "一組結果"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "group"
+          ],
+          "required": true
+        },
+        "aria-labelledby": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "heading",
+      "selector": ".cmdp-h",
+      "element": "div",
+      "classes": {
+        "cmdp-h": "組名"
+      }
+    },
+    {
+      "name": "option",
+      "selector": ".cmdp-o",
+      "element": "div",
+      "classes": {
+        "cmdp-o": "一個指令（40px）",
+        "hl": "目前這項",
+        "is-press": "按下",
+        "dis": "停用"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "option"
+          ],
+          "required": true
+        },
+        "aria-selected": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "sync": [
+        {
+          "class": "hl",
+          "attr": "aria-selected",
+          "value": "true"
+        },
+        {
+          "class": "dis",
+          "attr": "aria-disabled",
+          "value": "true"
+        }
+      ],
+      "label": "指令名稱"
+    },
+    {
+      "name": "title",
+      "selector": ".cmdp-t",
+      "element": "span",
+      "classes": {
+        "cmdp-t": "名稱（相符的字用 mark 標出）"
+      }
+    },
+    {
+      "name": "desc",
+      "selector": ".cmdp-d",
+      "element": "span",
+      "classes": {
+        "cmdp-d": "說明"
+      }
+    },
+    {
+      "name": "empty",
+      "selector": ".cmdp-e",
+      "element": "div",
+      "classes": {
+        "cmdp-e": "找不到＋下一步"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "status"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "footer",
+      "selector": ".cmdp-f",
+      "element": "div",
+      "classes": {
+        "cmdp-f": "按鍵說明（小螢幕隱藏）"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    }
+  ],
+  "example": "<dialog class=\"cmdp-dl\" aria-label=\"指令面板\"><div class=\"cmdp\"><div class=\"cmdp-q\"><svg class=\"ic\">…</svg><input role=\"combobox\" aria-expanded=\"true\" aria-controls=\"c1-l\" aria-autocomplete=\"list\" aria-activedescendant=\"c1-o0\" aria-label=\"搜尋指令\"></div><div class=\"cmdp-l\" role=\"listbox\" id=\"c1-l\" aria-label=\"結果\"><div class=\"cmdp-g\" role=\"group\" aria-labelledby=\"c1-g0\"><div class=\"cmdp-h\" id=\"c1-g0\">頁面</div><div class=\"cmdp-o hl\" role=\"option\" id=\"c1-o0\" aria-selected=\"true\"><svg class=\"ic\">…</svg><span class=\"cmdp-t\">總覽</span><span class=\"kbds\">…</span></div></div></div></div></dialog>"
+}

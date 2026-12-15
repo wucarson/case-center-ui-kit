@@ -52,3 +52,6 @@ export { Odometer, type OdometerProps } from './Odometer';
 export { Copy, type CopyProps } from './Copy';
 export { Kbd, type KbdProps } from './Kbd';
 export { Mark, Highlight, type MarkProps, type HighlightProps } from './Mark';
+export { Tree, type TreeProps, type TreeNode } from './Tree';
+export { CommandPalette, type CommandPaletteProps, type CommandGroup, type CommandItem } from './CommandPalette';
+export { Splitter, type SplitterProps } from './Splitter';

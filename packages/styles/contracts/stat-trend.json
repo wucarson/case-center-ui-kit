@@ -93,6 +93,22 @@
       "classes": {
         "st-t": "目標進度"
       }
+    },
+    {
+      "name": "icon",
+      "selector": ".stat > .st-ic",
+      "element": "i",
+      "classes": {
+        "st-ic": "右上角圖示（選用）：32px 淡色底塊＋18px 圖示；重點卡淡主色；同一排全部都加"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
     }
   ],
   "states": [

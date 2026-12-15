@@ -1,6 +1,6 @@
 # Amoebic UI
 
-> 個人用的介面元件庫：59 個元件、6 種版型、10 個積木，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
+> 個人用的介面元件庫：62 個元件、6 種版型、10 個積木，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
 
 用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；畫面用版型＋積木＋元件拼，不寫自訂 CSS；顏色、間距、字級用 token；要改外觀就改 `--state-*`、`--control-*`、`--color-*`；完成前跑 `npx amoebic check --changed`。
 
@@ -20,6 +20,7 @@
 - [提示訊息（callout）](https://wucarson.github.io/case-center-ui-kit/contracts/callout.json)：說明、提醒、載入失敗等需要留在頁面上的訊息。
 - [核取方塊（checkbox）](https://wucarson.github.io/case-center-ui-kit/contracts/checkbox.json)：從清單中勾選多個項目，送出後才生效。
 - [下拉選單（combo）](https://wucarson.github.io/case-center-ui-kit/contracts/combo.json)：選項超過 5 個、或要能打字找的單選。
+- [指令面板（command-palette）](https://wucarson.github.io/case-center-ui-kit/contracts/command-palette.json)：跳到頁面、找案件或工單、執行常用動作（新增案件、重新整理）。每個指令畫面上都要有其他地方能做到，面板只是捷徑。
 - [複製（copy）](https://wucarson.github.io/case-center-ui-kit/contracts/copy.json)：案件編號、網址、API 金鑰。
 - [倒數（countdown）](https://wucarson.github.io/case-center-ui-kit/contracts/countdown.json)：系統升級、報名截止、活動開始、維護時段倒數。
 - [描述清單（data-list）](https://wucarson.github.io/case-center-ui-kit/contracts/data-list.json)：案件、工單、帳號的基本資料；詳情頁、抽屜、說明氣泡裡的摘要。
@@ -56,6 +57,7 @@
 - [滑桿（slider）](https://wucarson.github.io/case-center-ui-kit/contracts/slider.json)：透明度、音量、縮放；價格、日期等區間篩選。
 - [迷你趨勢線（sparkline）](https://wucarson.github.io/case-center-ui-kit/contracts/sparkline.json)：表格、清單、統計卡或句子裡看走勢（各站點負載、近 24 小時）。
 - [載入中（spinner）](https://wucarson.github.io/case-center-ui-kit/contracts/spinner.json)：按鈕送出中、檢查中；卡片、表格重新抓資料。
+- [分隔欄（splitter）](https://wucarson.github.io/case-center-ui-kit/contracts/splitter.json)：清單＋詳情、地圖＋設備清單這種要自己調寬度的兩欄。
 - [堆疊圖（stacked-chart）](https://wucarson.github.io/case-center-ui-kit/contracts/stacked-chart.json)：同時看總量與組成（各區告警依等級）。
 - [追蹤星號（star-toggle）](https://wucarson.github.io/case-center-ui-kit/contracts/star-toggle.json)：追蹤案件、專案，之後在「我追蹤的」找得到。
 - [統計卡（stat-row）](https://wucarson.github.io/case-center-ui-kit/contracts/stat-row.json)：報表、總覽頁的 KPI。
@@ -69,6 +71,7 @@
 - [歷程（timeline）](https://wucarson.github.io/case-center-ui-kit/contracts/timeline.json)：案件、工單的變更紀錄。
 - [提示（toast）](https://wucarson.github.io/case-center-ui-kit/contracts/toast.json)：儲存、送出、移除之後告知結果；可附「復原」。
 - [提示（tooltip）](https://wucarson.github.io/case-center-ui-kit/contracts/tooltip.json)：只有圖示的按鈕、縮寫或被截斷的文字。
+- [樹狀清單（tree）](https://wucarson.github.io/case-center-ui-kit/contracts/tree.json)：案場 → 變電站 → 設備、組織架構、文件分類；側欄的多層篩選。
 - [檔案上傳（upload）](https://wucarson.github.io/case-center-ui-kit/contracts/upload.json)：案件、工單附件。
 - [運作狀況條（uptime）](https://wucarson.github.io/case-center-ui-kit/contracts/uptime.json)：服務狀態頁、戰情室的系統可用率；表格裡每個服務一列（小尺寸）。
 

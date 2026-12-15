@@ -36,3 +36,6 @@ export * from './odometer';
 export * from './copy';
 export * from './kbd';
 export * from './mark';
+export * from './tree';
+export * from './command';
+export * from './splitter';

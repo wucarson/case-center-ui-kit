@@ -4,6 +4,8 @@ import {
   GAUGE_WORDS, SPARK_H, gaugeClass, gaugeDash, gaugeEnd, gaugeGradient, gaugeGeometry, gaugeTickClass, gaugeText, blockStyle, meterFill, meterState, meterTick, sparkClass, sparkGeometry, sparkGradient, sparkLabel, zoneOf,
   type MeterVariant, type SparkOptions, type Tone,
 } from '@wucarson/amoebic-core/measure';
+import { growEnter, growValue } from '@wucarson/amoebic-core/motion';
+import { useCount, useGrow } from './motion';
 import { cx, styleOf } from './util';
 
 export type { MeterVariant, SparkOptions, Tone };
@@ -20,18 +22,21 @@ export interface SparklineProps extends SparkOptions {
   tone?: Tone;
   /** sm：放在句子裡 */
   size?: 'sm' | 'md';
+  /** 動態：第一次顯示時由左往右畫出；減少動態效果時不播 */
+  animate?: boolean;
   className?: string;
   style?: string | CSSProperties;
 }
 
 /** 迷你趨勢線：沒有座標軸的小折線，放在表格、清單、統計卡或句子裡看走勢。規則在 core/measure.ts。 */
-export function Sparkline({ values, label, unit = '', tone, size, min, max, threshold, baseline, className, style }: SparklineProps) {
+export function Sparkline({ values, label, unit = '', tone, size, min, max, threshold, baseline, animate, className, style }: SparklineProps) {
+  const p = useGrow(animate);
   const id = useMemo(() => chartId('spk'), []);
   const g = sparkGeometry(values, { min, max, threshold, baseline });
   const Tag = size === 'sm' ? 'span' : 'div';
   const a11y = label ? { role: 'img', 'aria-label': sparkLabel(label, values, unit) } : { 'aria-hidden': true };
   return (
-    <Tag className={cx(sparkClass(tone, size), className)} style={styleOf(style)} {...a11y}>
+    <Tag className={cx(sparkClass(tone, size), growEnter(p) && 'enter', className)} style={styleOf(style)} {...a11y}>
       <svg viewBox={`0 0 100 ${SPARK_H}`} preserveAspectRatio="none" aria-hidden="true">
         <defs dangerouslySetInnerHTML={{ __html: sparkGradient(id) }} />
         {g.th != null && <line className="spk-th" x1="0" x2="100" y1={g.th} y2={g.th} />}
@@ -57,13 +62,17 @@ export interface GaugeProps {
   unit?: string;
   /** sm：表格、側欄；lg：大螢幕的主角 */
   size?: 'sm' | 'md' | 'lg';
+  /** 動態：第一次顯示時由下限長到目前值（數字跟著滾）；減少動態效果時不播 */
+  animate?: boolean;
   className?: string;
   style?: string | CSSProperties;
 }
 
 /** 儀表：240° 半環看目前值落在哪個區間；跨過門檻整個儀表換色，數字下方寫出狀態。規則在 core/measure.ts。 */
-export function Gauge({ label, value, min = 0, max = 100, warn, danger, unit = '', size, className, style }: GaugeProps) {
-  const z = zoneOf(value, warn, danger), g = gaugeGeometry(min, max, warn, danger), e = gaugeEnd(value, min, max), r = Math.round(value), id = useMemo(() => chartId('gg'), []);
+export function Gauge({ label, value, min = 0, max = 100, warn, danger, unit = '', size, animate, className, style }: GaugeProps) {
+  const p = useGrow(animate), v = growValue(p, value, min);
+  const z = zoneOf(value, warn, danger), g = gaugeGeometry(min, max, warn, danger), e = gaugeEnd(v, min, max), r = Math.round(value), id = useMemo(() => chartId('gg'), []);
+  const num = useCount<HTMLElement>(r, animate, Math.round(min));
   return (
     <div className={cx(gaugeClass(z, size), className)} style={styleOf(style)} role="meter" aria-label={label} aria-valuemin={min} aria-valuemax={max} aria-valuenow={r} aria-valuetext={gaugeText(value, unit, z)}>
       <div className="gg-c">
@@ -71,12 +80,12 @@ export function Gauge({ label, value, min = 0, max = 100, warn, danger, unit = '
           <defs dangerouslySetInnerHTML={{ __html: gaugeGradient(id) }} />
           <path className="gg-tr" d={g.track} />
           <circle className="gg-h" cx={e.cx} cy={e.cy} r="10" />
-          <path className="gg-v" d={g.track} pathLength={100} style={{ stroke: `url(#${id})`, strokeDasharray: gaugeDash(value, min, max) }} />
-          {g.ticks.map((t, k) => <circle key={k} className={gaugeTickClass(value, t.at)} cx={t.cx} cy={t.cy} r="2.6" />)}
+          <path className="gg-v" d={g.track} pathLength={100} style={{ stroke: `url(#${id})`, strokeDasharray: gaugeDash(v, min, max) }} />
+          {g.ticks.map((t, k) => <circle key={k} className={gaugeTickClass(v, t.at)} cx={t.cx} cy={t.cy} r="2.6" />)}
           <text x={g.minAt.x} y={g.minAt.y} textAnchor="middle">{min}</text>
           <text x={g.maxAt.x} y={g.maxAt.y} textAnchor="middle">{max}</text>
         </svg>
-        <div className="gg-m"><b className="num">{r}</b><small>{unit}</small><em className="gg-s">{GAUGE_WORDS.map((w) => <i key={w}>{w}</i>)}</em></div>
+        <div className="gg-m"><b ref={num} className="num">{r}</b><small>{unit}</small><em className="gg-s">{GAUGE_WORDS.map((w) => <i key={w}>{w}</i>)}</em></div>
       </div>
       <p className="gg-l">{label}</p>
     </div>
@@ -103,13 +112,15 @@ export interface MeterProps {
   goodHigh?: boolean;
   /** 三個區間的文字，預設：正常／偏高／過高（分段版：良好／普通／微弱） */
   words?: string[];
+  /** 動態：第一次顯示時橫條由下限長到目前值；減少動態效果時不播 */
+  animate?: boolean;
   className?: string;
   style?: string | CSSProperties;
 }
 
 /** 量表：橫條顯示數值在已知範圍內的位置；門檻刻在軌道上，跨過時換色並寫出狀態。規則在 core/measure.ts。 */
-export function Meter({ label, value, min, max, warn, danger, unit, variant, steps, goodHigh, words, className, style }: MeterProps) {
-  const m = meterState({ value, min, max, warn, danger, unit, variant, steps, goodHigh, words });
+export function Meter({ label, value, min, max, warn, danger, unit, variant, steps, goodHigh, words, animate, className, style }: MeterProps) {
+  const m = meterState({ value, min, max, warn, danger, unit, variant, steps, goodHigh, words }), p = useGrow(animate);
   return (
     <div className={cx(m.cls, className)} style={styleOf(style)} role="meter" aria-label={label} aria-valuemin={m.min} aria-valuemax={m.max} aria-valuenow={value} aria-valuetext={m.valuetext}>
       <span>{label}</span>
@@ -117,7 +128,7 @@ export function Meter({ label, value, min, max, warn, danger, unit, variant, ste
       {m.cells
         ? <div className={m.steps ? 'mt-b steps' : 'mt-b blocks'}>{Array.from({ length: m.cells }, (_, j) => <i key={j} className={j < m.on ? 'on' : undefined} style={m.steps ? undefined : st(blockStyle(j))} />)}</div>
         : (
-          <div className="mt-b" style={st(meterFill(value, m.min, m.max))}>
+          <div className="mt-b" style={st(meterFill(growValue(p, value, m.min), m.min, m.max))}>
             <i />
             {m.warn != null && <u style={st(meterTick(m.warn, m.min, m.max))} />}
             {m.danger != null && <u style={st(meterTick(m.danger, m.min, m.max))} />}

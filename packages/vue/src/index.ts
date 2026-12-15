@@ -41,6 +41,8 @@ export { default as BarChart } from './BarChart.vue';
 export { default as LineChart } from './LineChart.vue';
 export { default as PieChart } from './PieChart.vue';
 export { default as StackedChart } from './StackedChart.vue';
+export type { ChartSeries, LineSeries, StackValueLabels } from '@wucarson/amoebic-core/chart';
+export { vEnter } from './motion';
 export { default as SegmentedBar } from './SegmentedBar.vue';
 export { default as StatRow } from './StatRow.vue';
 export { default as StatTrend } from './StatTrend.vue';

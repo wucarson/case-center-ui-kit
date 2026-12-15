@@ -39,7 +39,8 @@
       "selector": ".pie > .pie-c",
       "element": "div",
       "classes": {
-        "pie-c": "環"
+        "pie-c": "環",
+        "enter": "第一次顯示（animate）：圓環轉開、中央數字淡入"
       },
       "attrs": {
         "role": {
@@ -102,6 +103,12 @@
       "name": "focus",
       "mark": ".on（.pie 加 .focus、對應的 .sg 加 .on）",
       "description": "滑過或鍵盤聚焦：外推加粗，中央顯示佔比"
+    },
+    {
+      "on": ".pie-c",
+      "name": "enter",
+      "mark": ".enter（第一次顯示的 1.6 秒內）",
+      "description": "animate 時第一次顯示：圓環從 -200° 轉到位、放大，中央數字淡入；減少動態效果時不播"
     }
   ],
   "properties": [

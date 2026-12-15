@@ -8,7 +8,7 @@ import type { StyleProp } from './util';
 defineProps<{
   /** 2–4 個重點數字 */
   items: StatItem[];
-  /** 數字變動時滾動更新 */
+  /** 動態：第一次顯示時數字從 0 滾上來（趨勢線由左往右畫出），之後數字變動時滾動更新 */
   animate?: boolean;
   style?: StyleProp;
 }>();

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { blockStyle, meterFill, meterState, meterTick, type MeterVariant } from '@wucarson/amoebic-core/measure';
+import { growValue } from '@wucarson/amoebic-core/motion';
+import { useGrow } from './motion';
 import type { StyleProp } from './util';
 
 /** 量表：橫條顯示數值在已知範圍內的位置；門檻刻在軌道上，跨過時換色並寫出狀態。規則在 core/measure.ts。 */
@@ -24,11 +26,14 @@ const p = withDefaults(defineProps<{
   goodHigh?: boolean;
   /** 三個區間的文字，預設：正常／偏高／過高（分段版：良好／普通／微弱） */
   words?: string[];
+  /** 動態：第一次顯示時橫條由下限長到目前值；減少動態效果時不播 */
+  animate?: boolean;
   style?: StyleProp;
 }>(), { goodHigh: undefined });
+const phase = useGrow(p.animate);
 const m = computed(() => meterState({ value: p.value, min: p.min, max: p.max, warn: p.warn, danger: p.danger, unit: p.unit, variant: p.variant, steps: p.steps, goodHigh: p.goodHigh, words: p.words }));
 </script>
 
 <template>
-  <div :class="m.cls" :style="style" role="meter" :aria-label="label" :aria-valuemin="m.min" :aria-valuemax="m.max" :aria-valuenow="value" :aria-valuetext="m.valuetext"><span>{{ label }}</span><b><em class="mt-s"><i v-for="w in m.words" :key="w">{{ w }}</i></em><i class="num">{{ m.text }}</i></b><div v-if="m.cells" :class="m.steps ? 'mt-b steps' : 'mt-b blocks'"><i v-for="j in m.cells" :key="j" :class="j <= m.on ? 'on' : undefined" :style="m.steps ? undefined : blockStyle(j - 1)" /></div><div v-else class="mt-b" :style="meterFill(value, m.min, m.max)"><i /><u v-if="m.warn != null" :style="meterTick(m.warn, m.min, m.max)" /><u v-if="m.danger != null" :style="meterTick(m.danger, m.min, m.max)" /></div></div>
+  <div :class="m.cls" :style="style" role="meter" :aria-label="label" :aria-valuemin="m.min" :aria-valuemax="m.max" :aria-valuenow="value" :aria-valuetext="m.valuetext"><span>{{ label }}</span><b><em class="mt-s"><i v-for="w in m.words" :key="w">{{ w }}</i></em><i class="num">{{ m.text }}</i></b><div v-if="m.cells" :class="m.steps ? 'mt-b steps' : 'mt-b blocks'"><i v-for="j in m.cells" :key="j" :class="j <= m.on ? 'on' : undefined" :style="m.steps ? undefined : blockStyle(j - 1)" /></div><div v-else class="mt-b" :style="meterFill(growValue(phase, value, m.min), m.min, m.max)"><i /><u v-if="m.warn != null" :style="meterTick(m.warn, m.min, m.max)" /><u v-if="m.danger != null" :style="meterTick(m.danger, m.min, m.max)" /></div></div>
 </template>

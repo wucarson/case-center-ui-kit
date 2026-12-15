@@ -4,8 +4,8 @@
   "title": "折線圖",
   "tier": "logic",
   "logic": "core/chart.ts",
-  "description": "主系列是漸層粗線＋面積，第二個系列是比較用的虛線（例：去年）；滑鼠移動或方向鍵逐點顯示數值。寬度跟著容器。",
-  "use": "看隨時間的趨勢（每月告警數、每小時負載）。",
+  "description": "主系列是漸層粗線＋面積，第二個系列是比較用的虛線（例：去年）；多系列時每條一個系列色，單位不同各用一個 Y 軸（最多 4 條線、3 個軸：左 1、右 2；圖寬 520px 以下右邊只畫第一個軸）。點圖例隱藏或顯示，滑鼠移動或方向鍵逐點顯示數值。寬度跟著容器。",
+  "use": "看隨時間的趨勢（每月告警數、每小時負載）；同一時間軸、單位不同的量也可以同圖（發電量、日射量、PR）。",
   "instead": [
     {
       "when": "類別比較、沒有時間順序",
@@ -14,6 +14,10 @@
     {
       "when": "要看組成",
       "use": "stacked-chart"
+    },
+    {
+      "when": "超過 4 條線或 3 種單位（或拆成多張小圖）",
+      "use": "data-table"
     }
   ],
   "parts": [
@@ -30,14 +34,45 @@
       "selector": ".chart > .lg",
       "element": "div",
       "classes": {
-        "lg": "圖例（有比較線時）"
+        "lg": "圖例（2 條以上）"
       },
       "attrs": {
-        "aria-hidden": {
+        "role": {
           "values": [
-            "true"
+            "group"
           ],
           "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "legend-item",
+      "selector": ".lg > button",
+      "element": "button",
+      "classes": {
+        "off": "滑過其他系列時變淡"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        },
+        "aria-pressed": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ]
         }
       }
     },
@@ -47,7 +82,8 @@
       "element": "div",
       "classes": {
         "lc": "折線區",
-        "show": "顯示游標與提示"
+        "show": "顯示游標與提示",
+        "enter": "第一次顯示（animate）：折線由左往右畫出"
       },
       "attrs": {
         "role": {
@@ -80,7 +116,8 @@
       "selector": ".lc > .lc-d",
       "element": "i",
       "classes": {
-        "lc-d": "目前的點"
+        "lc-d": "目前的點",
+        "lc-dm": "多系列：每條線一個點，顏色跟線"
       }
     },
     {
@@ -98,6 +135,14 @@
           "required": true
         }
       }
+    },
+    {
+      "name": "tip-row",
+      "selector": ".lc-t > .lc-r",
+      "element": "p",
+      "classes": {
+        "lc-r": "多系列：提示裡每條線一列（色塊、名稱、數值與單位）"
+      }
     }
   ],
   "states": [
@@ -106,6 +151,24 @@
       "name": "show",
       "mark": ".show",
       "description": "滑鼠在圖上或鍵盤聚焦時，顯示游標線、點與提示"
+    },
+    {
+      "on": ".lc",
+      "name": "enter",
+      "mark": ".enter（第一次顯示的 1.6 秒內）",
+      "description": "animate 時第一次顯示：主線、比較線、面積由左往右畫出；減少動態效果時不播"
+    },
+    {
+      "on": ".lg > button",
+      "name": "hidden",
+      "mark": "[aria-pressed=\"false\"]（刪除線、淡色；最後一個看得到的系列 aria-disabled，不能再隱藏）",
+      "description": "點圖例隱藏或顯示那個系列，至少留一個；隱藏的線淡出、顯示的線由左往右畫出，其餘線、Y 軸刻度、右側軸寬一起變形（0.6 秒；減少動態效果時直接切換）；讀屏名稱只念看得到的系列"
+    },
+    {
+      "on": ".lc",
+      "name": "multi",
+      "mark": "線 .lm（虛線 .lm.dsh）、軸單位 text.au",
+      "description": "任一系列給 unit／color／dashed 或超過 2 條時：每條一色、同單位共用 Y 軸；提示放在游標旁，列出每條的值"
     }
   ],
   "properties": [
@@ -143,7 +206,11 @@
     {
       "keys": "Home、End",
       "action": "第一個、最後一個點"
+    },
+    {
+      "keys": "Tab、Enter／空白鍵",
+      "action": "移到圖例項目，切換顯示或隱藏"
     }
   ],
-  "example": "<div class=\"chart\"><div class=\"lg\" aria-hidden=\"true\"><span><i class=\"ln grd\"></i>今年</span><span><i class=\"ln dsh\" style=\"--c:var(--line-strong)\"></i>去年</span></div><div class=\"lc\" role=\"img\" tabindex=\"0\" aria-label=\"告警趨勢：今年 1月 42 件、…；去年 …\"><svg aria-hidden=\"true\">…</svg><i class=\"lc-g\"></i><i class=\"lc-d\"></i><div class=\"lc-t\" aria-hidden=\"true\"></div></div></div>"
+  "example": "<div class=\"chart\"><div class=\"lg\" role=\"group\" aria-label=\"圖例：點選顯示或隱藏\"><button type=\"button\" aria-pressed=\"true\"><i class=\"ln grd\"></i>今年</button><button type=\"button\" aria-pressed=\"true\"><i class=\"ln dsh\" style=\"--c:var(--line-strong)\"></i>去年</button></div><div class=\"lc\" role=\"img\" tabindex=\"0\" aria-label=\"告警趨勢：今年 1月 42 件、…；去年 …\"><svg aria-hidden=\"true\">…</svg><i class=\"lc-g\"></i><i class=\"lc-d\"></i><div class=\"lc-t\" aria-hidden=\"true\"></div></div></div>"
 }

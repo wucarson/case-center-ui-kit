@@ -1,30 +1,27 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import {
-  countUp, legendDotStyle, numText, segmentBarLabel, segmentStyle, segmentTotal, statClass, statsStyle, type BarSegment, type StatItem,
+  legendDotStyle, numText, segmentBarLabel, segmentStyle, segmentTotal, statClass, statsStyle, type BarSegment, type StatItem,
 } from '@wucarson/amoebic-core/metrics';
 import { fmtNum } from '@wucarson/amoebic-core/chart';
 import { DELTA_ARROW, DELTA_PT, deltaClass, deltaLabel, deltaText, targetPct, targetStyle, trendStatsStyle, type TrendStat } from '@wucarson/amoebic-core/measure';
+import { growValue } from '@wucarson/amoebic-core/motion';
 import { Sparkline } from './Measure';
+import { useCount, useGrow } from './motion';
 import { Icon } from './Icon';
 import { cx, styleOf } from './util';
 
 export type { BarSegment, StatItem, TrendStat };
 
-/** 數字：animate 時換值會從舊值滾到新值 */
+/** 數字：animate 時第一次顯示從 0 滾上來，換值從舊值滾到新值 */
 function Num({ value, animate }: { value: number | string; animate?: boolean }) {
-  const el = useRef<HTMLElement>(null);
-  const prev = useRef(value);
-  useEffect(() => {
-    const from = prev.current; prev.current = value;
-    if (animate && el.current && typeof value === 'number' && typeof from === 'number') return countUp(el.current, from, value);
-  }, [value, animate]);
+  const el = useCount<HTMLElement>(value, animate);
   return <b ref={el} className="num">{numText(value)}</b>;
 }
 
 export interface StatRowProps {
   /** 2–4 個重點數字 */
   items: StatItem[];
-  /** 數字變動時滾動更新 */
+  /** 動態：第一次顯示時數字從 0 滾上來（趨勢線由左往右畫出），之後數字變動時滾動更新 */
   animate?: boolean;
   className?: string;
   style?: string | CSSProperties;
@@ -47,6 +44,7 @@ export interface SegmentedBarProps {
   segments: BarSegment[];
   /** 總數後的單位，例：「件工單」 */
   unit?: string;
+  /** 動態：第一次顯示時比例條由 0 長出來、數字從 0 滾上來，之後數字變動時滾動更新 */
   animate?: boolean;
   className?: string;
   style?: string | CSSProperties;
@@ -54,11 +52,12 @@ export interface SegmentedBarProps {
 
 /** 分段統計條：總數＋比例條＋圖例數字（顏色不是唯一資訊）。規則在 core/metrics.ts。 */
 export function SegmentedBar({ segments, unit = '件', animate, className, style }: SegmentedBarProps) {
+  const p = useGrow(animate);
   return (
     <div className={cx('sb', className)} style={styleOf(style)}>
       <div className="sb-h"><Num value={segmentTotal(segments)} animate={animate} /><span>{unit}</span></div>
       <div className="sb-b" role="img" aria-label={segmentBarLabel(segments, unit)}>
-        {segments.map((s, i) => <i key={s.label} style={segmentStyle(s, i) as CSSProperties} />)}
+        {segments.map((s, i) => <i key={s.label} style={segmentStyle({ ...s, value: growValue(p, s.value) }, i) as CSSProperties} />)}
       </div>
       <div className="sb-l">
         {segments.map((s, i) => <span key={s.label}><i style={legendDotStyle(s, i) as CSSProperties} />{s.label}<Num value={s.value} animate={animate} /></span>)}
@@ -70,7 +69,7 @@ export function SegmentedBar({ segments, unit = '件', animate, className, style
 export interface StatTrendProps {
   /** 2–4 個數字；每個可加變化（delta）、近期走勢（trend）或目標（target） */
   items: TrendStat[];
-  /** 數字變動時滾動更新 */
+  /** 動態：第一次顯示時數字從 0 滾上來（趨勢線由左往右畫出），之後數字變動時滾動更新 */
   animate?: boolean;
   className?: string;
   style?: string | CSSProperties;
@@ -83,7 +82,7 @@ export function StatTrend({ items, animate, className, style }: StatTrendProps) 
       {items.map((s) => (
         <div key={s.label} className="stat" role="listitem">
           <span>{s.label}</span>
-          <div className="st-m"><p><Num value={s.value} animate={animate} />{s.unit && <small>{s.unit}</small>}</p>{s.trend && s.target == null && <Sparkline values={s.trend} baseline={s.baseline} />}</div>
+          <div className="st-m"><p><Num value={s.value} animate={animate} />{s.unit && <small>{s.unit}</small>}</p>{s.trend && s.target == null && <Sparkline values={s.trend} baseline={s.baseline} animate={animate} />}</div>
           {s.delta != null && (
             <p className="st-dr">
               <strong className={deltaClass(s.delta, s.better)} aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" dangerouslySetInnerHTML={{ __html: DELTA_ARROW }} /><i className="num">{deltaText(s.delta, s.deltaUnit)}</i>{s.deltaUnit === 'pt' && <i>{DELTA_PT}</i>}</strong>

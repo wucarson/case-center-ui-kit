@@ -8,24 +8,28 @@ import {
 import { fileTone, uploadBarLabel, uploadClass, uploadText, uploadWidth, type UploadStatus } from '@wucarson/amoebic-core/upload';
 import { fmtNum } from '@wucarson/amoebic-core/chart';
 import { DELTA_ARROW, DELTA_PT, deltaClass, deltaLabel, deltaText, targetPct, targetStyle, trendStatsStyle, type TrendStat } from '@wucarson/amoebic-core/measure';
+import { growValue } from '@wucarson/amoebic-core/motion';
 import { Icon, SvgPath } from './icon';
 import { Sparkline } from './measure';
+import { growPhase } from './motion';
 
 export type { BarSegment, StatItem, TrendStat, UploadStatus };
 
 /** { '--c': 'x' } → '--c: x'（CSS 變數用 attr.style 綁，各版本行為一致） */
 const css = (o: Record<string, string>) => Object.entries(o).map(([k, v]) => k + ': ' + v).join('; ');
 
-/** <b ccNum [value]="42" [animate]="true">：數字；animate 時換值從舊值滾到新值 */
+/** <b ccNum [value]="42" [animate]="true">：數字；animate 時第一次顯示從 from（預設 0）滾上來，換值從舊值滾到新值 */
 @Directive({ selector: 'b[ccNum]', host: { class: 'num' } })
 export class MetricNum {
   readonly value = input.required<number | string>({ alias: 'ccNum' });
   readonly animate = input(false);
+  /** 第一次顯示的起點 */
+  readonly from = input(0);
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private prev: number | string | undefined;
   constructor() {
     effect((onCleanup) => {
-      const v = this.value(), from = this.prev;
+      const v = this.value(), from = this.prev === undefined ? untracked(this.from) : this.prev;
       this.prev = v;
       if (untracked(this.animate) && typeof v === 'number' && typeof from === 'number') onCleanup(countUp(this.el, from, v));
       else this.el.textContent = numText(v);
@@ -46,7 +50,7 @@ export class MetricNum {
 export class StatRow {
   /** 2–4 個重點數字 */
   readonly items = input.required<StatItem[]>();
-  /** 數字變動時滾動更新 */
+  /** 動態：第一次顯示時數字從 0 滾上來（趨勢線由左往右畫出），之後數字變動時滾動更新 */
   readonly animate = input(false);
   protected readonly style = computed(() => css(statsStyle(this.items().length)));
   protected readonly cls = statClass;
@@ -60,12 +64,12 @@ export class StatRow {
   selector: '[ccStatTrend]',
   imports: [MetricNum, Sparkline, SvgPath, Icon],
   host: { class: 'stats', role: 'list', '[attr.style]': 'style()' },
-  template: `@for (s of items(); track s.label) {<div class="stat" role="listitem"><span>{{ s.label }}</span><div class="st-m"><p><b [ccNum]="s.value" [animate]="animate()"></b>@if (s.unit) {<small>{{ s.unit }}</small>}</p>@if (s.trend && s.target == null) {<div ccSparkline [values]="s.trend" [baseline]="s.baseline"></div>}</div>@if (s.delta != null) {<p class="st-dr"><strong [class]="dCls(s)" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" [ccPath]="arrow"></svg><i class="num">{{ dText(s.delta, s.deltaUnit) }}</i>@if (s.deltaUnit === 'pt') {<i>{{ pt }}</i>}</strong><em aria-hidden="true">{{ s.compare ?? '較昨日' }}</em><em class="st-sr">{{ dLabel(s) }}</em></p>}@if (s.target != null) {<div class="st-t" [attr.style]="tStyle(s)"><i></i><p class="st-tc"><strong class="num">{{ tPct(s) }}%</strong><em>已達成</em><em class="r">目標</em><strong class="num">{{ num(s.target) }}</strong></p></div>}@if (s.icon) {<i class="st-ic" aria-hidden="true"><svg [ccIcon]="s.icon"></svg></i>}</div>}`,
+  template: `@for (s of items(); track s.label) {<div class="stat" role="listitem"><span>{{ s.label }}</span><div class="st-m"><p><b [ccNum]="s.value" [animate]="animate()"></b>@if (s.unit) {<small>{{ s.unit }}</small>}</p>@if (s.trend && s.target == null) {<div ccSparkline [values]="s.trend" [baseline]="s.baseline" [animate]="animate()"></div>}</div>@if (s.delta != null) {<p class="st-dr"><strong [class]="dCls(s)" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" [ccPath]="arrow"></svg><i class="num">{{ dText(s.delta, s.deltaUnit) }}</i>@if (s.deltaUnit === 'pt') {<i>{{ pt }}</i>}</strong><em aria-hidden="true">{{ s.compare ?? '較昨日' }}</em><em class="st-sr">{{ dLabel(s) }}</em></p>}@if (s.target != null) {<div class="st-t" [attr.style]="tStyle(s)"><i></i><p class="st-tc"><strong class="num">{{ tPct(s) }}%</strong><em>已達成</em><em class="r">目標</em><strong class="num">{{ num(s.target) }}</strong></p></div>}@if (s.icon) {<i class="st-ic" aria-hidden="true"><svg [ccIcon]="s.icon"></svg></i>}</div>}`,
 })
 export class StatTrend {
   /** 2–4 個數字；每個可加變化（delta）、近期走勢（trend）或目標（target） */
   readonly items = input.required<TrendStat[]>();
-  /** 數字變動時滾動更新 */
+  /** 動態：第一次顯示時數字從 0 滾上來（趨勢線由左往右畫出），之後數字變動時滾動更新 */
   readonly animate = input(false);
   protected readonly style = computed(() => css(trendStatsStyle(this.items().length)));
   protected readonly arrow = DELTA_ARROW;
@@ -92,10 +96,12 @@ export class SegmentedBar {
   readonly segments = input.required<BarSegment[]>();
   /** 總數後的單位，例：「件工單」 */
   readonly unit = input('件');
+  /** 動態：第一次顯示時比例條由 0 長出來、數字從 0 滾上來，之後數字變動時滾動更新 */
   readonly animate = input(false);
+  private readonly p = growPhase(this.animate);
   protected readonly total = computed(() => segmentTotal(this.segments()));
   protected readonly barLabel = computed(() => segmentBarLabel(this.segments(), this.unit()));
-  protected seg(s: BarSegment, i: number) { return css(segmentStyle(s, i)); }
+  protected seg(s: BarSegment, i: number) { return css(segmentStyle({ ...s, value: growValue(this.p(), s.value) }, i)); }
   protected dot(s: BarSegment, i: number) { return css(legendDotStyle(s, i)); }
 }
 

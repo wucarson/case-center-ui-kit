@@ -1,15 +1,20 @@
-import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, input, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import {
-  barClass, barKey, barLabel, barMax, barPeak, barStyle, barTitle, chartId, fmtNum, legendStyle, lineGeometry, lineIndexAt, lineKey, lineLabel, lineMax,
-  lineTipPos, lineTipValue, pieGradient, pieLabel, pieSlices, pieSliceStyle, pieTotal, stackBarStyle, stackLabel, stackMax, stackSegStyle, stackTotals,
-  type ChartItem, type ChartSeries, type LineSeries, type PieItem, type PieSlice,
+  barClass, barKey, barLabel, barMax, barPeak, barStyle, barTitle, chartId, fmtNum, fmtShort, stackAxisMax, stackTicks, legendStyle, lineIndexAt, lineKey, lineLabel,
+  lineTipPos, lineTipSide, lineTipValue, lineDraw, lineIsMulti, lineMultiLabel, lineTween, lineView, legendLocked, toggleHidden, stackShown, LEGEND_LABEL, pieGradient, pieLabel, pieSlices, pieSliceStyle, pieTotal, stackBarStyle, stackClass, stackColClass, stackLabel, stackMax, stackPeak, stackSegStyle, stackTotals,
+  type ChartItem, type ChartSeries, type LineSeries, type LineView, type PieItem, type PieSlice, type StackValueLabels,
 } from '@wucarson/amoebic-core/chart';
+import { growEnter, growValue } from '@wucarson/amoebic-core/motion';
 import { SvgPath } from './icon';
+import { growPhase } from './motion';
 
-export type { ChartItem, ChartSeries, LineSeries, PieItem };
+export type { ChartItem, ChartSeries, LineSeries, PieItem, StackValueLabels };
 
 /** { '--c': 'x' } → '--c: x'（CSS 變數用 attr.style 綁，各版本行為一致） */
 const css = (o: Record<string, string>) => Object.entries(o).map(([k, v]) => k + ': ' + v).join('; ');
+
+/** 圖例一項（折線圖）：icon＝<i> 的 class，style＝<i> 的 style */
+interface LegendItem { name: string; icon: string; style?: string }
 
 /**
  * 長條圖：比較各類別的數量，最高的一根用主色；滑過顯示數值。
@@ -29,23 +34,26 @@ export class BarChart {
   readonly unit = input('');
   /** 長條的上限；沒給用最大值 */
   readonly max = input<number>();
+  /** 動態：第一次顯示時由 0 長出來；減少動態效果時不播 */
+  readonly animate = input(false);
+  private readonly p = growPhase(this.animate);
   protected readonly peak = computed(() => barPeak(this.items()));
   protected readonly m = computed(() => barMax(this.items(), this.max()));
   protected readonly aria = computed(() => barLabel(this.label(), this.items(), this.unit()));
   protected readonly cls = barClass;
   protected key(k: number) { return css(barKey(k)); }
-  protected bar(v: number) { return css(barStyle(v, this.m())); }
+  protected bar(v: number) { return css(barStyle(growValue(this.p(), v), this.m())); }
   protected title(x: ChartItem) { return barTitle(x, this.unit()); }
 }
 
 /**
- * 堆疊圖：同時看總量與各系列組成；滑過圖例只看那個系列。
+ * 堆疊圖：同時看總量與各系列組成；滑過圖例只看那個系列，點圖例隱藏或顯示。
  *   <div ccStackedChart label="各區告警" [labels]="areas" [series]="series" unit="件"></div>
  */
 @Component({
   selector: '[ccStackedChart]',
   host: { class: 'chart' },
-  template: `<div class="lg" aria-hidden="true" (mouseleave)="on.set(-1)">@for (s of series(); track s.name; let i = $index) {<span [class.off]="on() >= 0 && on() !== i" (mouseenter)="on.set(i)"><i [attr.style]="dot(i, s.color)"></i>{{ s.name }}</span>}</div><div class="stk" [class.focus]="on() >= 0" role="img" [attr.aria-label]="aria()">@for (l of labels(); track l; let k = $index) {<div class="stk-c" [attr.style]="key(k)"><div class="stk-p"><div class="stk-bar" [attr.style]="bar(k)"><b class="num">{{ num(tot()[k]) }}</b>@for (s of series(); track s.name; let i = $index) {<i [class.on]="on() === i" [attr.style]="seg(s, i, k)"></i>}</div></div><span>{{ l }}</span></div>}</div>`,
+  template: `<div class="lg" role="group" [attr.aria-label]="lgLabel" (mouseleave)="on.set(-1)">@for (s of series(); track s.name; let i = $index) {<button type="button" [attr.class]="on() >= 0 && on() !== i ? 'off' : null" [attr.aria-pressed]="!hidden().includes(i)" [attr.aria-disabled]="locked(i)" (click)="toggle(i)" (mouseenter)="on.set(i)"><i [attr.style]="dot(i, s.color)"></i>{{ s.name }}</button>}</div><div [class]="stkCls()" role="img" [attr.aria-label]="aria()">@if (peak()) {<div class="stk-y" aria-hidden="true">@if (unit()) {<b>{{ unit() }}</b>}@for (v of ticks(); track $index) {<span><em>{{ num(v) }}</em><small>{{ short(v) }}</small></span>}</div>}@for (l of labels(); track l; let k = $index) {<div [class]="colCls(k)" [attr.style]="key(k)"><div class="stk-p"><div class="stk-bar" [attr.style]="bar(k)"><b class="num">{{ num(tot()[k]) }}</b>@for (s of vis(); track s.name; let i = $index) {<i [attr.class]="segCls(i)" [attr.style]="seg(s, i, k)"></i>}</div></div><span>{{ l }}</span></div>}</div>`,
 })
 export class StackedChart {
   readonly label = input.required<string>();
@@ -55,13 +63,32 @@ export class StackedChart {
   readonly series = input.required<ChartSeries[]>();
   readonly unit = input('');
   readonly max = input<number>();
+  /** 頂端數字：all＝每根都寫（預設）；peak＝只寫最高的一根，其他滑過才出現（類別多、長條窄時用，例：一個月 31 天） */
+  readonly valueLabels = input<StackValueLabels>('all');
+  /** 動態：第一次顯示時由 0 長出來；減少動態效果時不播 */
+  readonly animate = input(false);
+  private readonly p = growPhase(this.animate);
   protected readonly on = signal(-1);
-  protected readonly tot = computed(() => stackTotals(this.labels(), this.series()));
-  protected readonly m = computed(() => stackMax(this.labels(), this.series(), this.max()));
-  protected readonly aria = computed(() => stackLabel(this.label(), this.labels(), this.series(), this.unit()));
+  /** 圖例關掉的系列 */
+  protected readonly hidden = signal<number[]>([]);
+  protected readonly lgLabel = LEGEND_LABEL;
+  protected readonly vis = computed(() => stackShown(this.series(), this.hidden()));
+  protected readonly tot = computed(() => stackTotals(this.labels(), this.vis()));
+  protected readonly peak = computed(() => this.valueLabels() === 'peak');
+  protected readonly m = computed(() => (this.peak() ? stackAxisMax(this.labels(), this.vis(), this.max()) : stackMax(this.labels(), this.vis(), this.max())));
+  /** 縱軸刻度（只在 peak） */
+  protected readonly ticks = computed(() => stackTicks(this.m()));
+  protected readonly top = computed(() => stackPeak(this.tot()));
+  protected readonly stkCls = computed(() => stackClass(this.on() >= 0, this.valueLabels()));
+  protected readonly aria = computed(() => stackLabel(this.label(), this.labels(), this.vis().filter((_, i) => !this.hidden().includes(i)), this.unit()));
   protected readonly num = fmtNum;
+  protected readonly short = fmtShort;
+  protected locked(i: number) { return legendLocked(this.hidden(), i, this.series().length) || null; }
+  protected toggle(i: number) { this.hidden.update((h) => toggleHidden(h, i, this.series().length)); }
+  protected segCls(i: number) { return [this.on() === i && 'on', this.hidden().includes(i) && 'hid'].filter(Boolean).join(' ') || null; }
   protected key(k: number) { return css(barKey(k)); }
-  protected bar(k: number) { return css(stackBarStyle(this.tot()[k], this.m())); }
+  protected colCls(k: number) { return stackColClass(this.peak() && k === this.top()); }
+  protected bar(k: number) { return css(stackBarStyle(growValue(this.p(), this.tot()[k]), this.m())); }
   protected seg(s: ChartSeries, i: number, k: number) { return css(stackSegStyle(s, i, k)); }
   protected dot(i: number, c?: string) { return css(legendStyle(i, c)); }
 }
@@ -74,7 +101,7 @@ export class StackedChart {
   selector: '[ccPieChart]',
   imports: [SvgPath],
   host: { class: 'chart' },
-  template: `<div class="pie" [class.focus]="on() >= 0"><div class="pie-c" role="img" [attr.aria-label]="aria()"><svg viewBox="0 0 120 120" aria-hidden="true"><g [ccPath]="defs()"></g>@for (s of slices(); track $index; let k = $index) {<path class="sg" [class.on]="on() === k" [attr.d]="s.d" [attr.fill]="fill(k)" [attr.style]="slice(s, k)" (mouseenter)="on.set(k)" (mouseleave)="on.set(-1)"></path>}</svg><div class="pie-m" aria-hidden="true"><b class="num">{{ center() }}</b><small>{{ on() >= 0 ? items()[on()].label : totalLabel() }}</small></div></div><div class="pie-l">@for (x of items(); track x.label; let k = $index) {<div class="pie-r" [class.on]="on() === k" tabindex="0" (mouseenter)="on.set(k)" (mouseleave)="on.set(-1)" (focus)="on.set(k)" (blur)="on.set(-1)"><i [attr.style]="dot(k)"></i><span>{{ x.label }}</span><b>{{ num(x.value) }}</b><em>{{ slices()[k].pct }}%</em></div>}</div></div>`,
+  template: `<div class="pie" [class.focus]="on() >= 0"><div class="pie-c" [class.enter]="enter()" role="img" [attr.aria-label]="aria()"><svg viewBox="0 0 120 120" aria-hidden="true"><g [ccPath]="defs()"></g>@for (s of slices(); track $index; let k = $index) {<path class="sg" [class.on]="on() === k" [attr.d]="s.d" [attr.fill]="fill(k)" [attr.style]="slice(s, k)" (mouseenter)="on.set(k)" (mouseleave)="on.set(-1)"></path>}</svg><div class="pie-m" aria-hidden="true"><b class="num">{{ center() }}</b><small>{{ on() >= 0 ? items()[on()].label : totalLabel() }}</small></div></div><div class="pie-l">@for (x of items(); track x.label; let k = $index) {<div class="pie-r" [class.on]="on() === k" tabindex="0" (mouseenter)="on.set(k)" (mouseleave)="on.set(-1)" (focus)="on.set(k)" (blur)="on.set(-1)"><i [attr.style]="dot(k)"></i><span>{{ x.label }}</span><b>{{ num(x.value) }}</b><em>{{ slices()[k].pct }}%</em></div>}</div></div>`,
 })
 export class PieChart {
   readonly label = input.required<string>();
@@ -83,6 +110,10 @@ export class PieChart {
   readonly unit = input('');
   /** 中央總數下方的說明，例：總工時 */
   readonly totalLabel = input('總計');
+  /** 動態：第一次顯示時轉開；減少動態效果時不播 */
+  readonly animate = input(false);
+  private readonly p = growPhase(this.animate);
+  protected readonly enter = computed(() => growEnter(this.p()));
   protected readonly on = signal(-1);
   private readonly id = chartId('pie');
   protected readonly slices = computed(() => pieSlices(this.items()));
@@ -103,18 +134,25 @@ export class PieChart {
   selector: '[ccLineChart]',
   imports: [SvgPath],
   host: { class: 'chart', '[attr.style]': 'hostStyle()' },
-  template: `@if (series().length > 1) {<div class="lg" aria-hidden="true"><span><i class="ln grd"></i>{{ series()[0].name }}</span><span><i class="ln dsh" style="--c: var(--line-strong)"></i>{{ series()[1].name }}</span></div>}<div #box class="lc" [class.show]="show()" role="img" [attr.aria-label]="aria()" tabindex="0" (mousemove)="move($event)" (mouseleave)="at.set(-1)" (focus)="onFocus()" (blur)="at.set(-1)" (keydown)="key($event)"><svg aria-hidden="true" [attr.viewBox]="w() ? '0 0 ' + w() + ' ' + h() : null" [ccPath]="g().svg"></svg><i class="lc-g" [style.transform]="show() ? 'translateX(' + g().x(at()) + 'px)' : null"></i><i class="lc-d" [style.transform]="show() ? 'translate(' + g().x(at()) + 'px, ' + g().y(main()[at()] ?? 0) + 'px)' : null"></i><div #tip class="lc-t" aria-hidden="true" [style.transform]="show() ? tipAt() : null">@if (at() >= 0) {<span>{{ labels()[at()] }}</span><b class="num">{{ val(main()[at()] ?? 0) }}</b>@if (series()[1]; as c) {<small>{{ c.name }} {{ val(c.values[at()] ?? 0) }}</small>}}</div></div>`,
+  template: `@if (series().length > 1) {<div class="lg" role="group" [attr.aria-label]="lgLabel">@for (x of legend(); track x.name; let i = $index) {<button type="button" [attr.aria-pressed]="!hidden().includes(i)" [attr.aria-disabled]="locked(i)" (click)="toggle(i)"><i [attr.class]="x.icon" [attr.style]="x.style ?? null"></i>{{ x.name }}</button>}</div>}<div #box class="lc" [class.show]="show()" [class.enter]="enter()" role="img" [attr.aria-label]="aria()" tabindex="0" (mousemove)="move($event)" (mouseleave)="at.set(-1)" (focus)="onFocus()" (blur)="at.set(-1)" (keydown)="key($event)"><svg aria-hidden="true" [attr.viewBox]="w() ? '0 0 ' + w() + ' ' + h() : null" [ccPath]="svg()"></svg><i class="lc-g" [style.transform]="show() ? 'translateX(' + gx(at()) + 'px)' : null" [style.top]="show() && gm() ? gm()!.pad.t + 'px' : null"></i>@if (gm(); as m) {@for (i of m.shown; track i) {<i class="lc-d lc-dm" [attr.style]="dm(i)"></i>}} @else {<i class="lc-d" [style.transform]="show() ? 'translate(' + gx(at()) + 'px, ' + ly(lead(), at()) + 'px)' : null"></i>}<div #tip class="lc-t" aria-hidden="true" [style.transform]="show() ? tipAt() : null">@if (at() >= 0) {@if (gm(); as m) {<span>{{ labels()[at()] }}</span>@for (i of m.shown; track i) {<p class="lc-r"><i [attr.style]="dot(i)"></i>{{ series()[i].name }}<b class="num">{{ val(series()[i].values[at()] ?? 0, unitOf(i)) }}</b></p>}} @else {<span>{{ labels()[at()] }}</span><b class="num">{{ val(series()[lead()]?.values?.[at()] ?? 0) }}</b>@if (lead() === 0 && g().shown.includes(1)) {<small>{{ series()[1].name }} {{ val(series()[1].values[at()] ?? 0) }}</small>}}}</div></div>`,
 })
 export class LineChart {
   readonly label = input.required<string>();
   /** X 軸標籤（例：月份） */
   readonly labels = input.required<string[]>();
-  /** 第一個是主系列（實線＋面積）；第二個是比較用（虛線，例：去年） */
+  /**
+   * 一般：第一個是主系列（實線＋面積），第二個是比較用（虛線，例：去年）。
+   * 多系列：任一系列給 unit／color／dashed 或超過 2 條時，每條一個系列色，同單位共用一個 Y 軸；最多 4 條線、3 個軸（左 1、右 2）
+   */
   readonly series = input.required<LineSeries[]>();
   readonly unit = input('');
   readonly max = input<number>();
   /** 圖的高度（px），預設 220 */
   readonly height = input<number>();
+  /** 動態：第一次顯示時由左往右畫出；減少動態效果時不播 */
+  readonly animate = input(false);
+  private readonly p = growPhase(this.animate);
+  protected readonly enter = computed(() => growEnter(this.p()));
 
   protected readonly w = signal(0);
   protected readonly h = signal(0);
@@ -123,10 +161,31 @@ export class LineChart {
   private readonly id = chartId('lc');
   private readonly box = viewChild.required<ElementRef<HTMLDivElement>>('box');
   private readonly tip = viewChild.required<ElementRef<HTMLDivElement>>('tip');
-  protected readonly g = computed(() => lineGeometry(this.id, this.w(), this.h(), this.labels(), this.series(), lineMax(this.series(), this.max())));
-  protected readonly main = computed(() => this.series()[0]?.values ?? []);
+  /** 圖例關掉的系列 */
+  protected readonly hidden = signal<number[]>([]);
+  protected readonly lgLabel = LEGEND_LABEL;
+  private readonly multi = computed(() => lineIsMulti(this.series()));
+  /** 目標畫面；點圖例時從目前畫面過渡過去（換資料、改大小直接到位） */
+  private readonly target = computed(() => lineView(this.series(), this.hidden(), this.unit(), this.max(), this.w() || Infinity));
+  /** 目前畫面：hidden 沒變就跟著 target；hidden 變了先留在原處，由 lineTween 推過去 */
+  private readonly view = linkedSignal<{ t: LineView; h: number[] }, LineView>({
+    source: () => ({ t: this.target(), h: this.hidden() }),
+    computation: (src, prev) => (prev && prev.source.h !== src.h ? prev.value : src.t),
+  });
+  protected readonly g = computed(() => lineDraw(this.id, this.w(), this.h(), this.labels(), this.series(), this.view()));
+  protected readonly gm = computed(() => (this.multi() ? this.g() : null));
+  protected readonly svg = computed(() => this.g().svg);
+  /** 游標、提示框跟著的線：第一條完整看得到的 */
+  protected readonly lead = computed(() => this.g().shown[0] ?? 0);
+  protected readonly legend = computed<LegendItem[]>(() => (this.multi()
+    ? this.series().map((x, i) => ({ name: x.name, icon: x.dashed ? 'ln dsh' : 'ln', style: css(legendStyle(i, x.color)) }))
+    : this.series().slice(0, 2).map((x, i) => (i ? { name: x.name, icon: 'ln dsh', style: '--c: var(--line-strong)' } : { name: x.name, icon: 'ln grd' }))));
   protected readonly show = computed(() => this.at() >= 0 && this.w() > 0);
-  protected readonly aria = computed(() => lineLabel(this.label(), this.labels(), this.series(), this.unit()));
+  protected readonly aria = computed(() => {
+    if (!this.multi()) return lineLabel(this.label(), this.labels(), this.series(), this.unit(), this.hidden());
+    const visible = this.target().alpha.map((a, i) => (a >= 1 ? i : -1)).filter((i) => i >= 0);
+    return lineMultiLabel(this.label(), this.labels(), this.series(), visible, this.unit());
+  });
   protected readonly hostStyle = computed(() => (this.height() ? `--chart-h: ${this.height()}px` : null));
 
   constructor() {
@@ -137,15 +196,35 @@ export class LineChart {
       ro.observe(el);
       destroy.onDestroy(() => ro.disconnect());
     });
+    // hidden 變了才過渡（換資料、改大小由 view 直接到位）；下一次改變或銷毀時取消
+    let stop = () => {}, was: number[] | undefined;
+    effect(() => {
+      const t = this.target(), h = this.hidden();
+      untracked(() => {
+        stop(); stop = () => {};
+        if (was === undefined || was === h) { was = h; return; }
+        was = h;
+        stop = lineTween(this.box().nativeElement, this.view(), t, (v) => this.view.set(v));
+      });
+    });
+    destroy.onDestroy(() => stop());
     // 提示框量好尺寸後再定位
     effect(() => {
-      const k = this.at(), g = this.g(), v = this.main()[k] ?? 0, w = this.w();
+      const k = this.at(), gm = this.gm(), w = this.w();
       if (k < 0) return;
-      requestAnimationFrame(() => { const t = this.tip().nativeElement; this.tipAt.set(lineTipPos(g.x(k), g.y(v), t.offsetWidth, t.offsetHeight, w)); });
+      const x = this.gx(k), y = gm ? 0 : this.ly(this.lead(), k);
+      requestAnimationFrame(() => { const t = this.tip().nativeElement; this.tipAt.set(gm ? lineTipSide(x, gm.pad.t, t.offsetWidth, w) : lineTipPos(x, y, t.offsetWidth, t.offsetHeight, w)); });
     });
   }
-  protected val(v: number) { return lineTipValue(v, this.unit()); }
-  protected move(e: MouseEvent) { this.at.set(lineIndexAt(e.clientX - (e.currentTarget as HTMLElement).getBoundingClientRect().left, this.w(), this.labels().length)); }
+  protected gx(k: number) { return this.g().x(k); }
+  protected ly(i: number, k: number) { return this.g().y(i, this.series()[i]?.values[k] ?? 0); }
+  protected dm(i: number) { return css(legendStyle(i, this.series()[i].color)) + (this.show() ? `; transform: translate(${this.gx(this.at())}px, ${this.ly(i, this.at())}px)` : ''); }
+  protected dot(i: number) { return css(legendStyle(i, this.series()[i].color)); }
+  protected unitOf(i: number) { return this.series()[i].unit ?? this.unit(); }
+  protected locked(i: number) { return legendLocked(this.hidden(), i, this.series().length) || null; }
+  protected toggle(i: number) { this.hidden.update((h) => toggleHidden(h, i, this.series().length)); }
+  protected val(v: number, unit = this.unit()) { return lineTipValue(v, unit); }
+  protected move(e: MouseEvent) { this.at.set(lineIndexAt(e.clientX - (e.currentTarget as HTMLElement).getBoundingClientRect().left, this.w(), this.labels().length, this.g().pad)); }
   protected key(e: KeyboardEvent) { const k = lineKey(e.key, this.at() < 0 ? 0 : this.at(), this.labels().length); if (k !== null) { e.preventDefault(); this.at.set(k); } }
   protected onFocus() { if (this.at() < 0) this.at.set(this.labels().length - 1); }
 }

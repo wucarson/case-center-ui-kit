@@ -4,7 +4,7 @@
   "title": "堆疊圖",
   "tier": "logic",
   "logic": "core/chart.ts",
-  "description": "每個類別一根長條，分段是各系列、頂端寫總數；圖例在上方，滑過圖例只看那個系列。",
+  "description": "每個類別一根長條，分段是各系列、頂端寫總數；圖例在上方，滑過圖例只看那個系列，點圖例隱藏或顯示（總數跟著重算）。",
   "use": "同時看總量與組成（各區告警依等級）。",
   "instead": [
     {
@@ -33,11 +33,42 @@
         "lg": "圖例"
       },
       "attrs": {
-        "aria-hidden": {
+        "role": {
           "values": [
-            "true"
+            "group"
           ],
           "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "legend-item",
+      "selector": ".lg > button",
+      "element": "button",
+      "classes": {
+        "off": "滑過其他系列時變淡"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        },
+        "aria-pressed": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ]
         }
       }
     },
@@ -47,7 +78,8 @@
       "element": "div",
       "classes": {
         "stk": "堆疊區",
-        "focus": "只看一個系列"
+        "focus": "只看一個系列",
+        "peak": "只標最高的一根（valueLabels=\"peak\"）"
       },
       "attrs": {
         "role": {
@@ -62,11 +94,28 @@
       }
     },
     {
+      "name": "axis",
+      "selector": ".stk > .stk-y",
+      "element": "div",
+      "classes": {
+        "stk-y": "縱軸（只在 peak）：上方單位 b，刻度 3 等分對齊格線；每格 em 完整數字、small 窄螢幕簡寫（4k）"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
       "name": "column",
       "selector": ".stk > .stk-c",
       "element": "div",
       "classes": {
-        "stk-c": "一個類別"
+        "stk-c": "一個類別",
+        "max": "最高的一根（peak 時一直顯示總數）"
       }
     },
     {
@@ -90,7 +139,8 @@
       "selector": ".stk-bar > i",
       "element": "i",
       "classes": {
-        "on": "聚焦的系列"
+        "on": "聚焦的系列",
+        "hid": "隱藏的系列（高度 0）"
       }
     }
   ],
@@ -100,6 +150,18 @@
       "name": "focus",
       "mark": ".focus（分段 .on 的系列保持亮）",
       "description": "滑過圖例時只看一個系列"
+    },
+    {
+      "on": ".stk",
+      "name": "peak",
+      "mark": ".peak（最高的一根 .stk-c.max）",
+      "description": "類別多、長條窄時只寫最高的一根，其他滑過才顯示總數；左側加縱軸（刻度 3 等分的整數，768px 以下簡寫成 4k）"
+    },
+    {
+      "on": ".lg > button",
+      "name": "hidden",
+      "mark": "[aria-pressed=\"false\"]（刪除線、淡色；最後一個看得到的系列 aria-disabled，不能再隱藏）",
+      "description": "點圖例隱藏或顯示那個系列，至少留一個；讀屏名稱只念看得到的系列"
     }
   ],
   "properties": [
@@ -124,5 +186,11 @@
       "description": "系列色 4"
     }
   ],
-  "example": "<div class=\"chart\"><div class=\"lg\" aria-hidden=\"true\"><span><i style=\"--c:var(--c1)\"></i>緊急</span>…</div><div class=\"stk\" role=\"img\" aria-label=\"各區告警：北區 共 30 件（緊急 18、重要 8、一般 4）；…\"><div class=\"stk-c\" style=\"--k:0\"><div class=\"stk-p\"><div class=\"stk-bar\" style=\"--h:75%\"><b class=\"num\">30</b><i style=\"--c:var(--c1);--f:18\"></i>…</div></div><span>北區</span></div>…</div></div>"
+  "example": "<div class=\"chart\"><div class=\"lg\" role=\"group\" aria-label=\"圖例：點選顯示或隱藏\"><button type=\"button\" aria-pressed=\"true\"><i style=\"--c:var(--c1)\"></i>緊急</button>…</div><div class=\"stk\" role=\"img\" aria-label=\"各區告警：北區 共 30 件（緊急 18、重要 8、一般 4）；…\"><div class=\"stk-c\" style=\"--k:0\"><div class=\"stk-p\"><div class=\"stk-bar\" style=\"--h:75%\"><b class=\"num\">30</b><i style=\"--c:var(--c1);--f:18\"></i>…</div></div><span>北區</span></div>…</div></div>",
+  "keyboard": [
+    {
+      "keys": "Tab、Enter／空白鍵",
+      "action": "移到圖例項目，切換顯示或隱藏"
+    }
+  ]
 }

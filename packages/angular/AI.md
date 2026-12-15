@@ -16,7 +16,8 @@
 9. **畫面用拼的，不寫自訂 CSS**：版型（整頁區域）→ 組合積木（常見元件組合的固定拼法）→ 排列積木（`.ly-stack`、`.ly-row`、`.ly-grid`、`.ly-panel`、`.ly-panel-head`，間距用 `data-gap`）→ 元件。一般頁面不需要任何自訂樣式；真的要寫，先說明原因。
 10. **版面照版型**：新頁面先看 `npx amoebic explain 清單頁`（或詳情頁、表單頁、儀表板、錯誤頁、外框），外框與區域用 `.ly-*` class（`ly-page`＋`data-layout`、`ly-head`、`ly-filters`、`ly-body`…），間距用 `--layout-gap`、`--layout-gutter`；改既有頁面前先跑 `npx amoebic layout <頁面>`，照報告與 `migrate` 步驟改；頁面跑起來後用 `npx amoebic measure <網址>` 在六種寬度實際量對齊、間距、圓角、陰影與手機抽屜。
 11. **完成前跑 `npx amoebic check --changed`**：照訊息 `→` 後面的修法改到 `✓ 沒有問題`；寫死的值等於 token 時 `--fix` 自動換；看不懂規則用 `npx amoebic explain <規則>`。刻意的例外寫 `// amoebic-ignore <規則>: 原因`。
-
+12. **動態（預設關閉）**：總覽、儀表板要有進場與數字跑動時，頁面最外層（`.ly-page`）加 `ccEnter`：數字卡、摘要、內容區塊依位置飛入；統計卡、分段統計條、圖表、儀表、量表、迷你趨勢線給 `animate`：第一次顯示時數字從 0 滾上來、長條由 0 長出來、折線由左往右畫出。類別多（例：一個月 31 天）的堆疊圖給 `valueLabels="peak"` 只標最高的一根。減少動態效果時都不播，不用自己判斷。
+13. **圖表**：折線圖最多 4 條線、3 種單位（左 1、右 2 軸）；單位不同的量給各系列 `unit` 會自動分軸，不要做切換鈕一次只看一條。圖例內建點選隱藏或顯示（有過渡），不要另外做。堆疊圖類別多（例：一個月 31 天）用 `valueLabels="peak"`：只標最高的一根並自動加縱軸。超過上限改用多張小圖或表格。
 ## 範例
 ```ts
 // styles.css：
@@ -88,7 +89,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 按住確認（hold-to-confirm） | `<div ccHoldConfirm>`（HoldConfirm） | 結案、送出審核這類不可逆、但不需要輸入資訊的動作。 | 偶爾才做的刪除 → `<div ccConfirmDialog>`（ConfirmDialog） |
 | 資訊提示（info-popover） | `<div ccInfoPopover>`（InfoPopover） | 指標的算法、欄位的意思等補充說明。 | 一定要讀到的資訊 → callout，直接寫在畫面上 |
 | 按鍵（kbd） | `<div ccKbd>`（Kbd） | 快捷鍵說明；選單、提示旁的快捷鍵。 | 指令、檔名等文字 → code |
-| 折線圖（line-chart） | `<div ccLineChart>`（LineChart） | 看隨時間的趨勢（每月告警數、每小時負載）。 | 類別比較、沒有時間順序 → `<div ccBarChart>`（BarChart）；要看組成 → `<div ccStackedChart>`（StackedChart） |
+| 折線圖（line-chart） | `<div ccLineChart>`（LineChart） | 看隨時間的趨勢（每月告警數、每小時負載）；同一時間軸、單位不同的量也可以同圖（發電量、日射量、PR）。 | 類別比較、沒有時間順序 → `<div ccBarChart>`（BarChart）；要看組成 → `<div ccStackedChart>`（StackedChart）；超過 4 條線或 3 種單位（或拆成多張小圖） → `<div ccDataTable>`（DataTable） |
 | 列表項目（list-item） | `<li ccListItem>`（ListItem） | 通知、公告、活動紀錄這類一列一則訊息的資料。 | 欄位多、要排序或比對 → `<div ccDataTable>`（DataTable）；案件、工單的變更紀錄 → `<div ccTimeline>`（Timeline） |
 | 標記（mark） | `<mark ccMark>`（Mark） | 搜尋結果、篩選後的清單；一頁的重點詞。 | 強調重要 → strong；狀態、數量 → `<span ccStatusBadge>`（StatusBadge） |
 | 操作選單（menu） | `<div ccMenu>`（Menu）、`<div ccMenuPanel>`（MenuPanel） | 一列或一張卡片上的次要動作，常用動作仍放在外面。 | 只有一到兩個動作 → `<button ccButton>`（Button）；是在選一個值，不是執行動作 → `<div ccCombo>`（Combo） |

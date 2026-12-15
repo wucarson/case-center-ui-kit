@@ -94,6 +94,41 @@ const DLI4 = DLI([['案件編號', 'C-2087'], ['負責人', '李小美'], ['到�
 const CPY = { value: 'C-2087', label: '案件編號' };
 const ODO_BIG = 'font-size:40px;line-height:48px;font-weight:600';
 
+// 第 3 批的示意資料（和展示牆樣本相同）
+const TR_SITES = [
+  { id: 'north', label: '北區案場', icon: 'folder', count: 3, children: [
+    { id: 'n1', label: '一號變電站', status: 'ok', children: [{ id: 'tr1', label: '主變壓器 TR-1', status: 'ok' }, { id: 'f12', label: '饋線 F-12', status: 'warn' }] },
+    { id: 'n2', label: '二號儲能站', status: 'bad', children: [{ id: 'b01', label: '電池櫃 B-01', status: 'bad' }, { id: 'pcs1', label: 'PCS-1', status: 'ok' }] },
+    { id: 'n3', label: '三號太陽能場', status: 'ok', children: [{ id: 'inv3', label: '逆變器 INV-3', status: 'ok' }] },
+  ] },
+  { id: 'mid', label: '中區案場', icon: 'folder', count: 5, children: [{ id: 'm4', label: '四號變電站', status: 'ok' }, { id: 'm5', label: '五號儲能站', status: 'off' }] },
+  { id: 'south', label: '南區案場', icon: 'folder', lazy: true },
+  { id: 'east', label: '東區案場（建置中）', icon: 'folder', disabled: true, children: [] },
+];
+const TR_CHECK = [
+  { id: 'north', label: '北區案場', icon: 'folder', children: [
+    { id: 'n1', label: '一號變電站', children: [{ id: 'tr1', label: '主變壓器 TR-1' }, { id: 'f12', label: '饋線 F-12' }] },
+    { id: 'n2', label: '二號儲能站' },
+  ] },
+  { id: 'mid', label: '中區案場', icon: 'folder', children: [] },
+];
+const TR_DOCS = [{ id: 'ann', label: '公告', children: [{ id: 'maint', label: '系統維護' }, { id: 'up', label: '系統升級' }] }, { id: 'man', label: '操作手冊', children: [] }, { id: 'faq', label: '常見問題', children: [] }];
+const TR_TWO = [{ id: 'a', label: '一號變電站', status: 'ok', children: [] }, { id: 'b', label: '二號儲能站', status: 'bad', children: [] }];
+const CMD_BASE = { inline: true, mac: true, hotkey: false };
+const CMD_HOME = [
+  { label: '最近使用', items: [{ id: 'c2087', icon: 'cases', label: 'C-2087 官網改版第二期', description: '案件・資訊部' }, { id: 'd0998', icon: 'dispatch', label: 'D-0998 首頁輪播圖更新', description: '工單・李小美' }] },
+  { label: '頁面', items: [{ id: 'overview', icon: 'overview', label: '總覽', shortcut: 'g+o' }, { id: 'perf', icon: 'chart', label: '成員績效', shortcut: 'g+p' }] },
+  { label: '動作', items: [{ id: 'new', icon: 'plus', label: '新增案件', shortcut: 'mod+shift+N' }, { id: 'refresh', icon: 'refresh', label: '重新整理資料', shortcut: 'R' }, { id: 'export', icon: 'docs', label: '匯出報表', description: '需要管理員權限', disabled: true }] },
+];
+const CMD_Q = [
+  { label: '案件', items: [{ id: 'c2087', icon: 'cases', label: 'C-2087 官網改版第二期', description: '資訊部・進行中' }, { id: 'c2104', icon: 'cases', label: 'C-2104 行動版官網效能調整', description: '資訊部・待驗收' }] },
+  { label: '工單', items: [{ id: 'd0998', icon: 'dispatch', label: 'D-0998 官網首頁輪播圖更新', description: '李小美・明天到期' }] },
+];
+const SP_STATE = { first: '清單', second: '詳情' };
+const SP_WRAP = 'display:grid;width:100%;height:96px';
+/** 分隔欄兩欄的內容（照抄展示牆 B3.PANE） */
+export const SPLIT_PANE = 'height:100%;padding:12px;border:1px solid var(--card-edge);border-radius:var(--r-lg);background:var(--surface);font-size:13px;line-height:20px;color:var(--ink)';
+
 export const CASES: Record<string, Case[]> = {
   button: [
     { id: 'v0', props: { children: '儲存變更' } },
@@ -463,6 +498,7 @@ export const CASES: Record<string, Case[]> = {
   'stat-row': [
     { id: 'v0', props: { items: STAT3 } },
     { id: 'v1', props: { items: STAT3.slice(1) } },
+    { id: 'v2', props: { items: [{ ...STAT3[0], icon: 'cases' }, { ...STAT3[2], icon: 'warn' }] } },
   ],
   'segmented-bar': [
     { id: 'v0', props: { segments: SEG4, unit: '件工單' } },
@@ -470,11 +506,12 @@ export const CASES: Record<string, Case[]> = {
   ],
   // 量測（戰情室 2b）：資料和元件牆規格頁相同
   'stat-trend': [
-    { id: 'v0', props: { items: [{ label: '未處理告警', value: 23, unit: '件', delta: 15, better: 'down', trend: [12, 14, 13, 15, 17, 16, 18, 20, 19, 21, 20, 23], baseline: 17 }], style: 'width:100%' } },
-    { id: 'v1', props: { items: [{ label: '平均處理時間', value: 18, unit: '分鐘', delta: -8, better: 'down', trend: [26, 25, 26, 24, 23, 23, 22, 21, 20, 20, 19, 18], baseline: 22 }], style: 'width:100%' } },
-    { id: 'v2', props: { items: [{ label: '在線設備', value: 1204, unit: '台', delta: 2, trend: [1180, 1195, 1210, 1188, 1202, 1215, 1199, 1206, 1192, 1210, 1198, 1204] }], style: 'width:100%' } },
-    { id: 'v3', props: { items: [{ label: '設備妥善率', value: 92, unit: '%', delta: 3, deltaUnit: 'pt', better: 'up' }], style: 'width:100%' } },
-    { id: 'v4', props: { items: [{ label: '本月結案', value: 842, unit: '件', target: 1000 }], style: 'width:100%' } },
+    { id: 'v0', props: { items: [{ label: '未處理告警', icon: 'bell', value: 23, unit: '件', delta: 15, better: 'down', trend: [12, 14, 13, 15, 17, 16, 18, 20, 19, 21, 20, 23], baseline: 17 }], style: 'width:100%' } },
+    { id: 'v1', props: { items: [{ label: '未處理告警', value: 23, unit: '件', delta: 15, better: 'down', trend: [12, 14, 13, 15, 17, 16, 18, 20, 19, 21, 20, 23], baseline: 17 }], style: 'width:100%' } },
+    { id: 'v2', props: { items: [{ label: '平均處理時間', value: 18, unit: '分鐘', delta: -8, better: 'down', trend: [26, 25, 26, 24, 23, 23, 22, 21, 20, 20, 19, 18], baseline: 22 }], style: 'width:100%' } },
+    { id: 'v3', props: { items: [{ label: '在線設備', value: 1204, unit: '台', delta: 2, trend: [1180, 1195, 1210, 1188, 1202, 1215, 1199, 1206, 1192, 1210, 1198, 1204] }], style: 'width:100%' } },
+    { id: 'v4', props: { items: [{ label: '設備妥善率', value: 92, unit: '%', delta: 3, deltaUnit: 'pt', better: 'up' }], style: 'width:100%' } },
+    { id: 'v5', props: { items: [{ label: '本月結案', value: 842, unit: '件', target: 1000 }], style: 'width:100%' } },
   ],
   // 迷你趨勢線：row＝清單的一列（名稱、線、數字）；text＝放在句子裡（字串和線交錯）
   sparkline: [
@@ -569,5 +606,35 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v3', props: { text: '官網改版第二期：官網首頁與活動頁', query: '官網', current: 1 } },
     { id: 's0', props: { text: '行動版官網效能調整', query: '官網' } },
     { id: 's1', props: { text: '行動版官網效能調整', query: '官網', current: 0 } },
+  ],
+  // 第 3 批：樹狀清單、指令面板、分隔欄（和展示牆樣本相同）
+  tree: [
+    { id: 'v0', props: { label: '案場', items: TR_SITES, defaultExpanded: ['north', 'n1'], defaultSelected: 'tr1', loading: ['south'] } },
+    { id: 'v1', props: { label: '要匯出的案場', checkable: true, items: TR_CHECK, defaultExpanded: ['north', 'n1'], defaultChecked: ['tr1', 'f12'] } },
+    { id: 'v2', props: { label: '文件分類', items: TR_DOCS, defaultExpanded: ['ann'], defaultSelected: 'maint' } },
+    { id: 's0', props: { label: '案場', items: TR_TWO } },
+    { id: 's1', props: { label: '案場', items: TR_TWO }, interact: { type: 'hover', selector: '.tr-r' } },
+    { id: 's2', props: { label: '案場', items: TR_TWO }, interact: { type: 'focus', selector: '.tr-i' } },
+    { id: 's3', props: { label: '案場', items: TR_TWO, defaultSelected: 'a' } },
+    { id: 's4', props: { label: '案場', items: [{ ...TR_TWO[0], children: [{ id: 'a1', label: '主變壓器 TR-1', status: 'ok' }] }, TR_TWO[1]], defaultExpanded: ['a'] } },
+    { id: 's5', props: { label: '案場', items: [{ id: 'a', label: '一號變電站', status: 'ok', lazy: true }, TR_TWO[1]], loading: ['a'] } },
+    { id: 's6', props: { label: '案場', items: [TR_TWO[0], { id: 'e', label: '東區案場（建置中）', disabled: true, children: [] }] } },
+  ],
+  'command-palette': [
+    { id: 'v0', props: { ...CMD_BASE, groups: CMD_HOME } },
+    { id: 'v1', props: { ...CMD_BASE, groups: CMD_Q, defaultQuery: '官網' } },
+    { id: 'v2', props: { ...CMD_BASE, groups: [], defaultQuery: '官網', loading: true } },
+    { id: 'v3', props: { ...CMD_BASE, groups: [], defaultQuery: '空調' } },
+    { id: 's0', props: { ...CMD_BASE, groups: [CMD_HOME[1]], footer: false }, interact: { type: 'hover', selector: '.cmdp-o:nth-child(3)' } },
+    { id: 's1', props: { ...CMD_BASE, groups: [CMD_HOME[1]], footer: false }, interact: { type: 'press', selector: '.cmdp-o:nth-child(3)' } },
+  ],
+  splitter: [
+    { id: 'v0', props: { default: 40, min: 25, max: 75, label: '調整案件清單寬度', first: '案件清單', second: '案件詳情' }, wrap: 'display:grid;width:100%;height:160px' },
+    { id: 'v1', props: { direction: 'vertical', default: 60, min: 30, max: 80, label: '調整地圖高度', first: '地圖', second: '設備清單' }, wrap: 'display:grid;width:100%;height:240px' },
+    { id: 's0', props: SP_STATE, wrap: SP_WRAP },
+    { id: 's1', props: SP_STATE, wrap: SP_WRAP, interact: { type: 'hover', selector: '.split-h' } },
+    { id: 's2', props: SP_STATE, wrap: SP_WRAP, interact: { type: 'focus', selector: '.split-h' } },
+    { id: 's3', props: SP_STATE, wrap: SP_WRAP, interact: { type: 'press', selector: '.split-h' } },
+    { id: 's4', props: { ...SP_STATE, disabled: true }, wrap: SP_WRAP },
   ],
 };

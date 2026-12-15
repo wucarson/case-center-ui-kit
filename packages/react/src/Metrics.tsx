@@ -7,6 +7,7 @@ import { DELTA_ARROW, DELTA_PT, deltaClass, deltaLabel, deltaText, targetPct, ta
 import { growValue } from '@wucarson/amoebic-core/motion';
 import { Sparkline } from './Measure';
 import { useCount, useGrow } from './motion';
+import { Icon } from './Icon';
 import { cx, styleOf } from './util';
 
 export type { BarSegment, StatItem, TrendStat };
@@ -32,7 +33,7 @@ export function StatRow({ items, animate, className, style }: StatRowProps) {
     <div className={cx('stats', className)} role="list" style={{ ...(statsStyle(items.length) as CSSProperties), ...(styleOf(style) ?? {}) }}>
       {items.map((s) => (
         <div key={s.label} className={statClass(s.hot)} role="listitem">
-          <span>{s.label}</span><Num value={s.value} animate={animate} />{s.unit && <small>{s.unit}</small>}
+          <span>{s.label}</span><Num value={s.value} animate={animate} />{s.unit && <small>{s.unit}</small>}{s.icon && <i className="st-ic" aria-hidden="true"><Icon name={s.icon} /></i>}
         </div>
       ))}
     </div>
@@ -91,6 +92,7 @@ export function StatTrend({ items, animate, className, style }: StatTrendProps) 
           {s.target != null && (
             <div className="st-t" style={targetStyle(s.value, s.target) as CSSProperties}><i /><p className="st-tc"><strong className="num">{targetPct(s.value, s.target)}%</strong><em>已達成</em><em className="r">目標</em><strong className="num">{fmtNum(s.target)}</strong></p></div>
           )}
+          {s.icon && <i className="st-ic" aria-hidden="true"><Icon name={s.icon} /></i>}
         </div>
       ))}
     </div>

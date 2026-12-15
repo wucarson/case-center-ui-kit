@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { CASES, type Case } from '../../shared/cases';
+import { CASES, SPLIT_PANE, type Case } from '../../shared/cases';
+import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-angular';
 import { Button } from '@wucarson/amoebic-angular';
 import { Checkbox, CheckboxList, RadioGroup, Segmented, StarToggle } from '@wucarson/amoebic-angular';
 import { Callout, EmptyState, ListItem, Skeleton, StatusBadge, Stepper, Timeline } from '@wucarson/amoebic-angular';
@@ -38,11 +39,12 @@ const only = new URLSearchParams(location.search).get('c');
     NgTemplateOutlet, Button, Callout, Checkbox, CheckboxList, DetailTabs, EmptyState, Menu, MenuPanel, Pagination, RadioGroup, Segmented,
     Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TimePicker, Timeline, ListItem,
     AvatarGroup, Combo, ConfirmDialog, DatePicker, FieldControl, FormField, Icon, InfoPopover, Tooltip, Accordion, Breadcrumb, Busy, Drawer, DrawerFooter, Progress, ProgressRing, RangeSlider, Slider, Spinner, MultiSelect, PeriodPicker, Sidebar, Toast,
+    Tree, CommandPalette, Splitter,
     DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, Gauge, Meter, Sparkline, StatTrend, TagSearch, Upload, DataTable, DueCell, SortTh, TableCell,
     Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime,
   ],
   host: { style: 'display: block' },
-  template: `@let refs = { switch: tSwitch, menu: tMenu, button: tButton, 'status-badge': tBadge, callout: tCallout, 'empty-state': tEmpty, timeline: tTimeline, 'list-item': tList, skeleton: tSkeleton, stepper: tStepper, checkbox: tCheckbox, 'radio-group': tRadio, segmented: tSegmented, tabs: tTabs, 'detail-tabs': tDetailTabs, 'star-toggle': tStar, pagination: tPagination, 'time-picker': tTime, 'form-field': tField, combo: tCombo, 'multi-select': tMulti, dialog: tDialog, toast: tToast, 'info-popover': tPopover, tooltip: tTooltip, progress: tProgress, spinner: tSpinner, breadcrumb: tCrumb, accordion: tAcc, drawer: tDrawer, slider: tSlider, 'date-picker': tDate, 'period-picker': tPeriod, sidebar: tSidebar, 'avatar-group': tAvatar, 'tag-search': tTagSearch, 'hold-to-confirm': tHold, 'drag-sort': tDrag, upload: tUpload, 'filter-chips': tChips, 'stat-row': tStat, 'segmented-bar': tSeg, 'stat-trend': tTrend, sparkline: tSpark, gauge: tGauge, meter: tMeter, 'data-table': tTable, 'data-list': tDli, uptime: tUpt, heatmap: tHm, countdown: tCd, odometer: tOdo, copy: tCpy, kbd: tKbd, mark: tMk };
+  template: `@let refs = { switch: tSwitch, menu: tMenu, button: tButton, 'status-badge': tBadge, callout: tCallout, 'empty-state': tEmpty, timeline: tTimeline, 'list-item': tList, skeleton: tSkeleton, stepper: tStepper, checkbox: tCheckbox, 'radio-group': tRadio, segmented: tSegmented, tabs: tTabs, 'detail-tabs': tDetailTabs, 'star-toggle': tStar, pagination: tPagination, 'time-picker': tTime, 'form-field': tField, combo: tCombo, 'multi-select': tMulti, dialog: tDialog, toast: tToast, 'info-popover': tPopover, tooltip: tTooltip, progress: tProgress, spinner: tSpinner, breadcrumb: tCrumb, accordion: tAcc, drawer: tDrawer, slider: tSlider, 'date-picker': tDate, 'period-picker': tPeriod, sidebar: tSidebar, 'avatar-group': tAvatar, 'tag-search': tTagSearch, 'hold-to-confirm': tHold, 'drag-sort': tDrag, upload: tUpload, 'filter-chips': tChips, 'stat-row': tStat, 'segmented-bar': tSeg, 'stat-trend': tTrend, sparkline: tSpark, gauge: tGauge, meter: tMeter, 'data-table': tTable, 'data-list': tDli, uptime: tUpt, heatmap: tHm, countdown: tCd, odometer: tOdo, copy: tCpy, kbd: tKbd, mark: tMk, tree: tTree, 'command-palette': tCmdp, splitter: tSplit };
   <main class="cases">
     @for (e of list; track e.name) {
       @for (c of e.cases; track c.id) {
@@ -135,6 +137,9 @@ const only = new URLSearchParams(location.search).get('c');
   <ng-template #tOdo let-p><span ccOdometer [value]="p.value"></span></ng-template>
   <ng-template #tCpy let-p><span ccCopy [value]="p.value" [label]="p.label" [showValue]="p.showValue ?? true" [defaultCopied]="!!p.defaultCopied"></span></ng-template>
   <ng-template #tKbd let-p><span ccKbd [keys]="p.keys" [raised]="!!p.raised" [mac]="p.mac" [pressed]="p.pressed"></span></ng-template>
+  <ng-template #tTree let-p><ul ccTree [label]="p.label" [items]="p.items" [checkable]="!!p.checkable" [selected]="p.defaultSelected ?? null" [expanded]="p.defaultExpanded ?? []" [checked]="p.defaultChecked ?? []" [loading]="p.loading ?? []"></ul></ng-template>
+  <ng-template #tCmdp let-p><div ccCommandPalette [inline]="!!p.inline" [groups]="p.groups" [defaultQuery]="p.defaultQuery ?? ''" [loading]="!!p.loading" [footer]="p.footer ?? true" [mac]="p.mac" [hotkey]="p.hotkey ?? 'mod+k'"></div></ng-template>
+  <ng-template #tSplit let-p><div ccSplitter [default]="p.default ?? 50" [min]="p.min ?? 20" [max]="p.max ?? 80" [label]="p.label ?? '調整寬度'" [direction]="p.direction ?? 'horizontal'" [disabled]="!!p.disabled"><div ccSplitFirst [attr.style]="pane">{{ p.first }}</div><div ccSplitSecond [attr.style]="pane">{{ p.second }}</div></div></ng-template>
   <ng-template #tMk let-p>@if (p.text !== undefined) {<span ccHighlight [text]="p.text" [query]="p.query" [current]="p.current"></span>} @else {<mark ccMark [tone]="p.tone ?? 'default'">{{ p.children }}</mark>}</ng-template>
   <ng-template #tMeter let-p><div class="mts" style="width:100%"><div ccMeter [label]="p.label" [value]="p.value" [warn]="p.warn" [danger]="p.danger" [steps]="p.steps" [variant]="p.variant"></div></div></ng-template>
   <ng-template #tSeg let-p><div ccSegmentedBar [segments]="p.segments" [unit]="p.unit"></div></ng-template>
@@ -142,7 +147,8 @@ const only = new URLSearchParams(location.search).get('c');
 })
 export class Demo {
   /** 有 Angular 外殼的元件（名稱＝shared/cases.ts 的 key；樣板對照在 template 的 refs） */
-  private static readonly NAMES = ['switch', 'menu', 'button', 'status-badge', 'callout', 'empty-state', 'timeline', 'list-item', 'skeleton', 'stepper', 'checkbox', 'radio-group', 'segmented', 'tabs', 'detail-tabs', 'star-toggle', 'pagination', 'time-picker', 'form-field', 'combo', 'multi-select', 'dialog', 'toast', 'info-popover', 'tooltip', 'progress', 'spinner', 'breadcrumb', 'accordion', 'drawer', 'slider', 'date-picker', 'period-picker', 'sidebar', 'avatar-group', 'tag-search', 'hold-to-confirm', 'drag-sort', 'upload', 'filter-chips', 'stat-row', 'segmented-bar', 'stat-trend', 'sparkline', 'gauge', 'meter', 'data-table', 'data-list', 'uptime', 'heatmap', 'countdown', 'odometer', 'copy', 'kbd', 'mark'];
+  protected readonly pane = SPLIT_PANE;
+  private static readonly NAMES = ['tree', 'command-palette', 'splitter', 'switch', 'menu', 'button', 'status-badge', 'callout', 'empty-state', 'timeline', 'list-item', 'skeleton', 'stepper', 'checkbox', 'radio-group', 'segmented', 'tabs', 'detail-tabs', 'star-toggle', 'pagination', 'time-picker', 'form-field', 'combo', 'multi-select', 'dialog', 'toast', 'info-popover', 'tooltip', 'progress', 'spinner', 'breadcrumb', 'accordion', 'drawer', 'slider', 'date-picker', 'period-picker', 'sidebar', 'avatar-group', 'tag-search', 'hold-to-confirm', 'drag-sort', 'upload', 'filter-chips', 'stat-row', 'segmented-bar', 'stat-trend', 'sparkline', 'gauge', 'meter', 'data-table', 'data-list', 'uptime', 'heatmap', 'countdown', 'odometer', 'copy', 'kbd', 'mark'];
   protected readonly list = Demo.NAMES.filter((n) => !only || n === only).map((name) => ({ name, cases: CASES[name] ?? [] }));
   protected isText(t: unknown) { return typeof t === 'string'; }
   protected interact(c: Case) { return c.interact ? JSON.stringify(c.interact) : null; }

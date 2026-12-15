@@ -9,7 +9,7 @@ import { fileTone, uploadBarLabel, uploadClass, uploadText, uploadWidth, type Up
 import { fmtNum } from '@wucarson/amoebic-core/chart';
 import { DELTA_ARROW, DELTA_PT, deltaClass, deltaLabel, deltaText, targetPct, targetStyle, trendStatsStyle, type TrendStat } from '@wucarson/amoebic-core/measure';
 import { growValue } from '@wucarson/amoebic-core/motion';
-import { SvgPath } from './icon';
+import { Icon, SvgPath } from './icon';
 import { Sparkline } from './measure';
 import { growPhase } from './motion';
 
@@ -43,9 +43,9 @@ export class MetricNum {
  */
 @Component({
   selector: '[ccStatRow]',
-  imports: [MetricNum],
+  imports: [MetricNum, Icon],
   host: { class: 'stats', role: 'list', '[attr.style]': 'style()' },
-  template: `@for (s of items(); track s.label) {<div [class]="cls(s.hot)" role="listitem"><span>{{ s.label }}</span><b [ccNum]="s.value" [animate]="animate()"></b>@if (s.unit) {<small>{{ s.unit }}</small>}</div>}`,
+  template: `@for (s of items(); track s.label) {<div [class]="cls(s.hot)" role="listitem"><span>{{ s.label }}</span><b [ccNum]="s.value" [animate]="animate()"></b>@if (s.unit) {<small>{{ s.unit }}</small>}@if (s.icon) {<i class="st-ic" aria-hidden="true"><svg [ccIcon]="s.icon"></svg></i>}</div>}`,
 })
 export class StatRow {
   /** 2–4 個重點數字 */
@@ -62,9 +62,9 @@ export class StatRow {
  */
 @Component({
   selector: '[ccStatTrend]',
-  imports: [MetricNum, Sparkline, SvgPath],
+  imports: [MetricNum, Sparkline, SvgPath, Icon],
   host: { class: 'stats', role: 'list', '[attr.style]': 'style()' },
-  template: `@for (s of items(); track s.label) {<div class="stat" role="listitem"><span>{{ s.label }}</span><div class="st-m"><p><b [ccNum]="s.value" [animate]="animate()"></b>@if (s.unit) {<small>{{ s.unit }}</small>}</p>@if (s.trend && s.target == null) {<div ccSparkline [values]="s.trend" [baseline]="s.baseline" [animate]="animate()"></div>}</div>@if (s.delta != null) {<p class="st-dr"><strong [class]="dCls(s)" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" [ccPath]="arrow"></svg><i class="num">{{ dText(s.delta, s.deltaUnit) }}</i>@if (s.deltaUnit === 'pt') {<i>{{ pt }}</i>}</strong><em aria-hidden="true">{{ s.compare ?? '較昨日' }}</em><em class="st-sr">{{ dLabel(s) }}</em></p>}@if (s.target != null) {<div class="st-t" [attr.style]="tStyle(s)"><i></i><p class="st-tc"><strong class="num">{{ tPct(s) }}%</strong><em>已達成</em><em class="r">目標</em><strong class="num">{{ num(s.target) }}</strong></p></div>}</div>}`,
+  template: `@for (s of items(); track s.label) {<div class="stat" role="listitem"><span>{{ s.label }}</span><div class="st-m"><p><b [ccNum]="s.value" [animate]="animate()"></b>@if (s.unit) {<small>{{ s.unit }}</small>}</p>@if (s.trend && s.target == null) {<div ccSparkline [values]="s.trend" [baseline]="s.baseline" [animate]="animate()"></div>}</div>@if (s.delta != null) {<p class="st-dr"><strong [class]="dCls(s)" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true" [ccPath]="arrow"></svg><i class="num">{{ dText(s.delta, s.deltaUnit) }}</i>@if (s.deltaUnit === 'pt') {<i>{{ pt }}</i>}</strong><em aria-hidden="true">{{ s.compare ?? '較昨日' }}</em><em class="st-sr">{{ dLabel(s) }}</em></p>}@if (s.target != null) {<div class="st-t" [attr.style]="tStyle(s)"><i></i><p class="st-tc"><strong class="num">{{ tPct(s) }}%</strong><em>已達成</em><em class="r">目標</em><strong class="num">{{ num(s.target) }}</strong></p></div>}@if (s.icon) {<i class="st-ic" aria-hidden="true"><svg [ccIcon]="s.icon"></svg></i>}</div>}`,
 })
 export class StatTrend {
   /** 2–4 個數字；每個可加變化（delta）、近期走勢（trend）或目標（target） */

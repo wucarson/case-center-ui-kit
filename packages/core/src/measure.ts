@@ -146,6 +146,8 @@ export const stepThresholds = (steps: number) => ({ warn: Math.max(1, Math.floor
 /* ---- 趨勢統計卡 stat-trend：數字＋和前期比較的變化（箭頭＝增減、顏色＝好壞）＋迷你趨勢線或目標進度。 ---- */
 export interface TrendStat {
   label: string;
+  /** 右上角圖示（選用；同一排全部都加）：32px 淡色底塊；不用紅綠（紅綠只留給變化值） */
+  icon?: import('./icons').IconName;
   value: number;
   unit?: string;
   /** 和前期比的變化（%）；正數＝增加 */

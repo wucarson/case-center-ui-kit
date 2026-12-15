@@ -1962,6 +1962,110 @@ mark.mk.brand[aria-current="true"] { background: var(--primary); color: var(--on
 .mk-r { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .mk-r li { padding: 4px 12px; border-radius: var(--r-sm); }
 .mk-p { margin: 0; color: var(--muted); }
+/* 樹狀清單 Tree：ul[role=tree] > li[role=treeitem]（focus 在 li、樣式畫在列 .tr-r）；每層縮排 16px（依 aria-level）；選中淡底色；子層展開收合有動畫 */
+.tree, .tr-g { margin: 0; padding: 0; list-style: none; }
+.tree { width: 100%; min-width: 0; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); }
+.tr-i { --tr-in: 0px; outline: none; }
+.tr-i[aria-level="2"] { --tr-in: 16px; } .tr-i[aria-level="3"] { --tr-in: 32px; } .tr-i[aria-level="4"] { --tr-in: 48px; } .tr-i[aria-level="5"] { --tr-in: 64px; } .tr-i[aria-level="6"] { --tr-in: 80px; }
+.tr-r { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px 0 calc(4px + var(--tr-in)); border-radius: var(--r-sm); color: var(--ink); cursor: default; user-select: none; transition: background calc(.15s * var(--dur)); }
+.tr-c { flex: none; display: grid; place-items: center; width: 16px; height: 16px; color: var(--weak); }
+.tr-c svg { width: 16px; height: 16px; transition: rotate calc(.25s * var(--dur)) var(--ease); }
+.tr-i[aria-expanded="true"] > .tr-r .tr-c svg { rotate: 90deg; }
+.tr-r > .ic { flex: none; width: 16px; height: 16px; color: var(--weak); }
+.tr-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-n { flex: none; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); color: var(--weak); font-variant-numeric: tabular-nums; }
+.tr-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok-fg); }
+.tr-dot.warn { background: var(--warn); }
+.tr-dot.bad { background: var(--danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent); }
+.tr-dot.off { background: var(--line-strong); }
+.tr-r .ck { height: auto; flex: none; }
+.tr-r .ck i { width: 16px; height: 16px; border-radius: 4px; }
+.tr-r.hv { background: var(--hover); }
+@media (hover: hover) and (pointer: fine) { .tr-i:not([aria-disabled="true"]) > .tr-r:hover { background: var(--hover); } }
+.tr-i[aria-selected="true"] > .tr-r { background: color-mix(in srgb, var(--primary) 12%, transparent); font-weight: 600; }
+.tr-i[aria-selected="true"] > .tr-r :is(.tr-c, .ic) { color: var(--primary); }
+.tree .tr-r.is-focus, .tr-i:focus-visible > .tr-r { outline: 3px solid var(--focus); outline-offset: -1px; }
+.tr-i[aria-disabled="true"] > .tr-r { color: var(--state-disabled-fg); }
+.tr-i[aria-disabled="true"] > .tr-r :is(.tr-c, .ic, .tr-dot, .ck) { opacity: .5; }
+.tr-g { interpolate-size: allow-keywords; overflow: clip; transition: height calc(.25s * var(--dur)) var(--ease), visibility calc(.25s * var(--dur)) allow-discrete; }
+.tr-i[aria-expanded="false"] > .tr-g { height: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .tr-g, .tr-c svg { transition: none; } }
+
+/* 指令面板 Command palette：⌘K／Ctrl+K 打開（dialog.cmdp-dl 在畫面上方）；輸入框是 combobox、結果是 listbox；目前這項 .hl＋aria-selected；小螢幕全螢幕 */
+.cmdp { display: flex; flex-direction: column; width: 100%; max-height: 100%; min-height: 0; border: 1px solid var(--card-edge); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-lift); overflow: hidden; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); }
+.cmdp-q { flex: none; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border-bottom: 1px solid var(--line-subtle); }
+.cmdp-q > .ic { flex: none; width: 18px; height: 18px; color: var(--weak); }
+.cmdp-q input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; outline: none; font: inherit; font-size: calc(15px * var(--fs-k) * var(--rk, 1)); color: var(--ink); }
+.cmdp-q input::placeholder { color: var(--weak); }
+.cmdp-l { flex: 1 1 auto; min-height: 0; max-height: 336px; padding: 8px; overflow: auto; overscroll-behavior: contain; scroll-padding: 8px; }
+.cmdp-g + .cmdp-g { margin-top: 4px; }
+.cmdp-h { padding: 8px 8px 4px; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); font-weight: 600; color: var(--weak); }
+.cmdp-o { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px; border-radius: max(4px, calc(var(--r-lg) - 8px)); color: var(--ink); cursor: default; transition: background calc(.12s * var(--dur)); }
+.cmdp-o > .ic { flex: none; width: 16px; height: 16px; color: var(--weak); }
+.cmdp-t { flex: none; max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmdp-d { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); color: var(--weak); }
+.cmdp-o > .kbds { flex: none; margin-left: auto; }
+.cmdp-o.hl { background: var(--hover); }
+.cmdp-o.hl > .ic { color: var(--ink); }
+.cmdp-o.is-press { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+.cmdp-o.dis { color: var(--state-disabled-fg); }
+.cmdp-o.dis > .ic { opacity: .5; }
+.cmdp-s { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px; color: var(--muted); }
+.cmdp-e { padding: 32px 16px; text-align: center; color: var(--muted); }
+.cmdp-e b { display: block; font-weight: 600; color: var(--ink); }
+.cmdp-f { flex: none; display: flex; align-items: center; gap: 16px; height: 40px; padding: 0 16px; border-top: 1px solid var(--line-subtle); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); color: var(--weak); }
+.cmdp-f { overflow: hidden; white-space: nowrap; }
+.cmdp-f > span { display: inline-flex; align-items: center; gap: 6px; }
+dialog.cmdp-dl { position: fixed; inset: 12vh 0 auto; width: min(560px, calc(100vw - 32px)); max-width: none; max-height: 76vh; margin: 0 auto; padding: 0; border: 0; background: none; overflow: visible; }
+dialog.cmdp-dl > .cmdp { max-height: 76vh; }
+.cmdp-dl::backdrop { background: rgba(8, 14, 28, .38); backdrop-filter: blur(2px); }
+.cmdp-dl[open] > .cmdp { animation: cmdp-in calc(.35s * var(--dur)) var(--spring-soft); }
+@keyframes cmdp-in { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+@media (max-width: 640px) {
+  dialog.cmdp-dl { inset: 0; width: 100%; height: 100dvh; max-height: none; }
+  dialog.cmdp-dl > .cmdp { height: 100%; max-height: none; border: 0; border-radius: 0; }
+  dialog.cmdp-dl .cmdp-l { max-height: none; }
+  dialog.cmdp-dl .cmdp-f { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .cmdp-dl[open] > .cmdp { animation: none; } }
+
+/* 分隔欄 Splitter：兩欄（.v 上下）之間 8px 的把手 role=separator；平常 1px 細線，滑過出現握把，拖曳時主色；--split＝第一欄的比例 */
+.split { --split: 50%; display: grid; grid-template-columns: minmax(0, var(--split)) 8px minmax(0, 1fr); width: 100%; min-width: 0; min-height: 0; }
+.split.v { grid-template-columns: none; grid-template-rows: minmax(0, var(--split)) 8px minmax(0, 1fr); }
+.split-p { min-width: 0; min-height: 0; overflow: auto; }
+.split-h { position: relative; display: grid; place-items: center; cursor: col-resize; touch-action: none; outline: none; }
+.split.v > .split-h { cursor: row-resize; }
+.split-h::before { content: ""; position: absolute; inset: 0; }
+@media (pointer: coarse) { .split-h::before { inset: 0 -8px; } .split.v > .split-h::before { inset: -8px 0; } }
+.split-h::after { content: ""; grid-area: 1 / 1; width: 1px; height: 100%; background: var(--line); transition: background calc(.15s * var(--dur)); }
+.split.v > .split-h::after { width: 100%; height: 1px; }
+.split-h > i { grid-area: 1 / 1; z-index: 1; width: 4px; height: 28px; border-radius: 2px; background: var(--line-strong); opacity: 0; scale: 1 .6; transition: opacity calc(.15s * var(--dur)), scale calc(.3s * var(--dur)) var(--spring-soft), background calc(.15s * var(--dur)), box-shadow calc(.15s * var(--dur)); }
+.split.v > .split-h > i { width: 28px; height: 4px; scale: .6 1; }
+.split-h.hv > i { opacity: 1; scale: 1; }
+@media (hover: hover) and (pointer: fine) { .split:not(.dis) > .split-h:hover > i { opacity: 1; scale: 1; } }
+.split-h.is-drag::after, .split-h.is-drag > i { background: var(--primary); }
+.split-h.is-drag > i { opacity: 1; scale: 1; }
+.split > .split-h.is-focus, .split > .split-h:focus-visible { outline: none; }
+.split-h.is-focus > i, .split-h:focus-visible > i { opacity: 1; scale: 1; background: var(--primary); box-shadow: 0 0 0 3px var(--focus); }
+.split:has(> .split-h.is-drag) { user-select: none; }
+.split.dis > .split-h { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .split-h > i { transition: none; } }
+
+/* 元件牆示範用 */
+.b3-tree { width: 100%; align-self: stretch; }
+.b3-cmd { position: relative; width: 100%; height: 100%; display: flex; align-items: flex-start; justify-content: center; }
+.b3-cmd > .cmdp { max-width: 560px; height: 100%; }
+.b3-split { width: 100%; height: 100%; }
+.b3-pane { height: 100%; padding: 12px; border: 1px solid var(--card-edge); border-radius: var(--r-lg); background: color-mix(in srgb, var(--soft) 60%, var(--surface)); display: flex; flex-direction: column; gap: 6px; font-size: calc(12px * var(--fs-k)); color: var(--muted); overflow: hidden; }
+.b3-pane b { font-size: calc(13px * var(--fs-k)); color: var(--ink); }
+.b3-pane i { display: block; height: 8px; border-radius: 4px; background: var(--line); }
+
+/* 統計卡、趨勢統計卡：右上角圖示（選用）：32px 淡色底塊＋18px 圖示，不佔內容的位置；重點卡用淡主色；不用紅綠（紅綠只留給變化值） */
+.stat:has(> .st-ic) { position: relative; }
+.stat:has(> .st-ic) > span:first-child { padding-right: 40px; }
+.st-ic { position: absolute; top: 12px; right: 14px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--muted); }
+.st-ic > .ic { width: 18px; height: 18px; }
+.stat.hot > .st-ic { background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
 .tt-demo { display: flex; justify-content: center; align-items: center; min-height: 104px; width: 100%; }
 
 /* 對話框（repo confirm-dialog）：遮罩淡入、對話框彈性放大；破壞性操作確認鈕紅底、預設焦點在取消 */
@@ -4225,6 +4329,21 @@ body.reduce #wall > .cell::after { animation: none !important; }
       </div></div>
     </section>
 
+    <section class="cell h2" id="c-tree">
+      <header>樹狀清單<em>tree</em></header>
+      <div class="body"><div class="b3-tree" id="tree-d"></div></div>
+    </section>
+
+    <section class="cell w2 h2" id="c-cmdk">
+      <header>指令面板<em>command palette</em></header>
+      <div class="body"><div class="b3-cmd" id="cmdp-d"></div></div>
+    </section>
+
+    <section class="cell w2" id="c-split">
+      <header>分隔欄<em>splitter</em></header>
+      <div class="body"><div class="b3-split" id="split-d"></div></div>
+    </section>
+
     <section class="cell w2" id="c-icon">
       <header>圖示<em>icon</em></header>
       <div class="body"><div class="icg" role="list" aria-label="圖示庫"></div><button type="button" class="icg-all">查看全部圖示</button></div>
@@ -4619,6 +4738,100 @@ window.B2 = (() => {
   const mark = (text, query, o = {}) => { if (!query) return esc(text); let n = 0; const re = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'); return esc(text).replace(re, (m) => '<mark class="mk' + (o.cls ? ' ' + o.cls : '') + '"' + (o.current === n++ ? ' aria-current="true"' : '') + '>' + m + '</mark>'); };
 
   return { D0, day, md, dli, upt, UPT_EV, hmCal, hmHour, odo, odoSet, cd, cdParts, cdISO, cdInner, cpy, cpyBtn, kbd, keys, mark };
+})();
+</script>
+<script>
+/* 第 3 批元件的標記產生（卡片、規格頁共用）：樹狀清單、指令面板、分隔欄 */
+window.B3 = (() => {
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  // 圖示路徑照抄 core/icons.ts（框架輸出才會一樣）
+  const IC = {
+    "chev": "<path d=\"M9 6l6 6-6 6\"/>",
+    "folder": "<path d=\"M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z\"/>",
+    "search": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4 4\"/>",
+    "cases": "<rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7\"/>",
+    "dispatch": "<rect x=\"5.5\" y=\"4.5\" width=\"13\" height=\"16\" rx=\"2\"/><path d=\"M9 4.5V3.5h6v1M9 13l2 2 4-4\"/>",
+    "overview": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/>",
+    "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>",
+    "plus": "<path d=\"M12 5v14M5 12h14\"/>",
+    "refresh": "<path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4\"/>",
+    "docs": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/>"
+  };
+
+  const ic = (k, cls = 'ic') => '<svg class="' + cls + '" viewBox="0 0 24 24" aria-hidden="true">' + (IC[k] || '') + '</svg>';
+  const CK = '<i><svg class="ic chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="ic dash" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></i>';
+  const DOT = { ok: '正常', warn: '注意', bad: '異常', off: '離線' };
+
+  // 樹狀清單：node＝{ t, ic, n, dot, open, kids, busy, dis, sel, ck: true|'some' }；o.check＝勾選樹；o.hv／o.focus＝示範滑過、聚焦哪一列（名稱）
+  const item = (nd, lv, o, tab) => {
+    const br = !!(nd.kids || nd.busy), a = ['class="tr-i"', 'role="treeitem"', 'aria-level="' + lv + '"'];
+    if (br) a.push('aria-expanded="' + (nd.open && !nd.busy ? 'true' : 'false') + '"');
+    if (nd.busy) a.push('aria-busy="true"');
+    if (o.check) a.push('aria-checked="' + (nd.ck === 'some' ? 'mixed' : nd.ck ? 'true' : 'false') + '"');
+    else if (nd.sel) a.push('aria-selected="true"');
+    if (nd.dis) a.push('aria-disabled="true"');
+    a.push('tabindex="' + (tab === nd ? 0 : -1) + '"');
+    const rc = ['tr-r', o.hv === nd.t && 'hv', o.focus === nd.t && 'is-focus'].filter(Boolean).join(' ');
+    return '<li ' + a.join(' ') + '><div class="' + rc + '"><span class="tr-c">' + (nd.busy ? '<span class="spn sm" aria-hidden="true"></span>' : br ? ic('chev') : '') + '</span>'
+      + (o.check ? '<span class="ck' + (nd.ck === 'some' ? ' some' : nd.ck ? ' on' : '') + '" aria-hidden="true">' + CK + '</span>' : '')
+      + (nd.ic ? ic(nd.ic) : '') + '<span class="tr-t">' + esc(nd.t) + '</span>'
+      + (nd.dot ? '<span class="tr-dot' + (nd.dot === 'ok' ? '' : ' ' + nd.dot) + '"><span class="sr-t">' + DOT[nd.dot] + '</span></span>' : '')
+      + (nd.n != null ? '<span class="tr-n">' + nd.n + '</span>' : '') + '</div>'
+      + (nd.kids ? '<ul class="tr-g" role="group">' + nd.kids.map((k) => item(k, lv + 1, o, tab)).join('') + '</ul>' : '') + '</li>';
+  };
+  const flat = (ns) => ns.flatMap((n) => [n, ...(n.kids ? flat(n.kids) : [])]);
+  const tree = (nodes, o = {}) => {
+    const all = flat(nodes), tab = all.find((n) => n.sel) || all.find((n) => o.focus === n.t) || nodes[0];
+    return '<ul class="tree" role="tree" aria-label="' + esc(o.label || '案場') + '"' + (o.check ? ' aria-multiselectable="true"' : '') + '>' + nodes.map((n) => item(n, 1, o, tab)).join('') + '</ul>';
+  };
+  const SITES = () => [
+    { t: '北區案場', ic: 'folder', n: 3, open: true, kids: [
+      { t: '一號變電站', dot: 'ok', open: true, kids: [{ t: '主變壓器 TR-1', dot: 'ok', sel: true }, { t: '饋線 F-12', dot: 'warn' }] },
+      { t: '二號儲能站', dot: 'bad', kids: [{ t: '電池櫃 B-01', dot: 'bad' }, { t: 'PCS-1', dot: 'ok' }] },
+      { t: '三號太陽能場', dot: 'ok', kids: [{ t: '逆變器 INV-3', dot: 'ok' }] },
+    ] },
+    { t: '中區案場', ic: 'folder', n: 5, kids: [{ t: '四號變電站', dot: 'ok' }, { t: '五號儲能站', dot: 'off' }] },
+    { t: '南區案場', ic: 'folder', busy: true },
+    { t: '東區案場（建置中）', ic: 'folder', dis: true, kids: [] },
+  ];
+
+  // 指令面板：groups＝[{ h, items: [{ ic, t, d, kbd, dis }] }]；hl＝第幾項是目前這項（全部攤平後的順序）；state：loading／empty
+  let N = 0;
+  const cmdp = (o = {}) => {
+    const id = 'b3c' + ++N, q = o.q || '';
+    let k = 0, act = '';
+    const groups = (o.groups || []).map((g, gi) => '<div class="cmdp-g" role="group" aria-labelledby="' + id + '-g' + gi + '"><div class="cmdp-h" id="' + id + '-g' + gi + '">' + esc(g.h) + '</div>'
+      + g.items.map((it) => { const i = k++, on = i === o.hl, oid = id + '-o' + i; if (on) act = oid;
+        return '<div class="cmdp-o' + (on ? ' hl' : '') + (it.dis ? ' dis' : '') + '" role="option" id="' + oid + '" aria-selected="' + on + '"' + (it.dis ? ' aria-disabled="true"' : '') + '>' + ic(it.ic) + '<span class="cmdp-t">' + B2.mark(it.t, q) + '</span>' + (it.d ? '<span class="cmdp-d">' + esc(it.d) + '</span>' : '') + (it.kbd ? B2.kbd(it.kbd, { mac: o.mac !== false }) : '') + '</div>'; }).join('') + '</div>').join('');
+    return '<div class="cmdp' + (o.cls ? ' ' + o.cls : '') + '"><div class="cmdp-q">' + ic('search') + '<input role="combobox" aria-expanded="true" aria-controls="' + id + '-l" aria-autocomplete="list"' + (act ? ' aria-activedescendant="' + act + '"' : '') + ' aria-label="搜尋指令" placeholder="搜尋頁面、案件或動作…" value="' + esc(q) + '"></div>'
+      + (o.state === 'loading' ? '<div class="cmdp-s" role="status"><span class="spn sm" aria-hidden="true"></span>搜尋中…</div>' : '')
+      + '<div class="cmdp-l" role="listbox" id="' + id + '-l" aria-label="結果">' + groups + '</div>'
+      + (o.state === 'empty' ? '<div class="cmdp-e" role="status"><b>找不到「' + esc(q) + '」</b>換個關鍵字，或用案件編號搜尋</div>' : '')
+      + (o.foot === false ? '' : '<div class="cmdp-f" aria-hidden="true"><span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd>移動</span><span><kbd class="kbd">↵</kbd>開啟</span><span><kbd class="kbd">Esc</kbd>關閉</span></div>') + '</div>';
+  };
+  const CMD_HOME = [
+    { h: '最近使用', items: [{ ic: 'cases', t: 'C-2087 官網改版第二期', d: '案件・資訊部' }, { ic: 'dispatch', t: 'D-0998 首頁輪播圖更新', d: '工單・李小美' }] },
+    { h: '頁面', items: [{ ic: 'overview', t: '總覽', kbd: 'g+o' }, { ic: 'chart', t: '成員績效', kbd: 'g+p' }] },
+    { h: '動作', items: [{ ic: 'plus', t: '新增案件', kbd: 'mod+shift+N' }, { ic: 'refresh', t: '重新整理資料', kbd: 'R' }, { ic: 'docs', t: '匯出報表', d: '需要管理員權限', dis: true }] },
+  ];
+  const CMD_Q = [
+    { h: '案件', items: [{ ic: 'cases', t: 'C-2087 官網改版第二期', d: '資訊部・進行中' }, { ic: 'cases', t: 'C-2104 行動版官網效能調整', d: '資訊部・待驗收' }] },
+    { h: '工單', items: [{ ic: 'dispatch', t: 'D-0998 官網首頁輪播圖更新', d: '李小美・明天到期' }] },
+  ];
+
+  // 分隔欄：at＝第一欄比例（%）；min／max＝可拖的範圍；a、b＝兩欄內容
+  const split = (o = {}) => {
+    const id = 'b3s' + ++N, at = o.at ?? 50, hc = ['split-h', o.hv && 'hv', o.focus && 'is-focus', o.drag && 'is-drag'].filter(Boolean).join(' ');
+    return '<div class="split' + (o.v ? ' v' : '') + (o.dis ? ' dis' : '') + (o.cls ? ' ' + o.cls : '') + '" style="--split:' + at + '%">'
+      + '<div class="split-p" id="' + id + '">' + (o.a || '') + '</div>'
+      + '<div class="' + hc + '" role="separator" tabindex="' + (o.dis ? -1 : 0) + '" aria-orientation="' + (o.v ? 'horizontal' : 'vertical') + '" aria-valuenow="' + Math.round(at) + '" aria-valuemin="' + (o.min ?? 20) + '" aria-valuemax="' + (o.max ?? 80) + '" aria-label="' + esc(o.label || '調整寬度') + '" aria-controls="' + id + '"' + (o.dis ? ' aria-disabled="true"' : '') + '><i></i></div>'
+      + '<div class="split-p">' + (o.b || '') + '</div></div>';
+  };
+  const pane = (t, n = 3) => '<div class="b3-pane"><b>' + esc(t) + '</b>' + Array.from({ length: n }, (_, i) => '<i style="width:' + [88, 64, 76, 52][i % 4] + '%"></i>').join('') + '</div>';
+
+  // 規格頁的兩欄內容（框架範例也照抄這段 style）
+  const PANE = 'height:100%;padding:12px;border:1px solid var(--card-edge);border-radius:var(--r-lg);background:var(--surface);font-size:13px;line-height:20px;color:var(--ink)';
+  return { ic, tree, flat, SITES, cmdp, CMD_HOME, CMD_Q, split, pane, PANE };
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -7046,6 +7259,136 @@ void main(){
     loop(1400, async () => { k = (k + 1) % ms.length; at(k); await sleep(1400); });
   }
 
+  /* 第 3 批：樹狀清單、指令面板、分隔欄（卡片動畫＋可操作模式） */
+  // 樹狀清單的操作（和 core/tree.ts 同樣的規則）：上下移動、右展開／進子層、左收合／回上層、Home／End、打字跳列、Enter／空白選取或勾選
+  const b3Tree = (ul, o = {}) => {
+    const items = () => $$('.tr-i', ul).filter((li) => !li.parentElement.closest('.tr-i[aria-expanded="false"]'));
+    const focus = (li) => { if (!li) return; $$('.tr-i', ul).forEach((x) => x.tabIndex = x === li ? 0 : -1); li.focus({ preventScroll: true }); };
+    const kids = (li) => $$(':scope > .tr-g > .tr-i', li);
+    const parent = (li) => li.parentElement.closest('.tr-i');
+    const toggle = (li, open = li.getAttribute('aria-expanded') !== 'true') => { if (!li.hasAttribute('aria-expanded') || li.getAttribute('aria-disabled') === 'true') return; if (li.getAttribute('aria-busy') === 'true') return; li.setAttribute('aria-expanded', open); if (open && o.load && !kids(li).length) o.load(li); };
+    const select = (li) => { if (li.getAttribute('aria-disabled') === 'true') return; $$('[aria-selected]', ul).forEach((x) => x.removeAttribute('aria-selected')); li.setAttribute('aria-selected', 'true'); };
+    const setCk = (li, v) => { li.setAttribute('aria-checked', v === 'mixed' ? 'mixed' : v); const c = $(':scope > .tr-r .ck', li); c.classList.toggle('on', v === true); c.classList.toggle('some', v === 'mixed'); };
+    const check = (li) => {
+      if (li.getAttribute('aria-disabled') === 'true') return;
+      const v = li.getAttribute('aria-checked') !== 'true';
+      [li, ...$$('.tr-i', li)].filter((x) => x.getAttribute('aria-disabled') !== 'true').forEach((x) => setCk(x, v));
+      for (let p = parent(li); p; p = parent(p)) { const ks = kids(p).map((k) => k.getAttribute('aria-checked')); setCk(p, ks.every((k) => k === 'true') ? true : ks.every((k) => k === 'false') ? false : 'mixed'); }
+    };
+    const act = (li) => (ul.getAttribute('aria-multiselectable') === 'true' ? check(li) : select(li));
+    return { items, focus, toggle, select, check, act, kids, parent, bind(signal) {
+      ul.addEventListener('keydown', (e) => {
+        const li = e.target.closest('.tr-i'); if (!li) return;
+        const v = items(), i = v.indexOf(li), open = li.getAttribute('aria-expanded');
+        const k = e.key;
+        if (k === 'ArrowDown') focus(v[i + 1]);
+        else if (k === 'ArrowUp') focus(v[i - 1]);
+        else if (k === 'Home') focus(v[0]);
+        else if (k === 'End') focus(v.at(-1));
+        else if (k === 'ArrowRight') { if (open === 'false') toggle(li, true); else if (open === 'true') focus(kids(li)[0]); }
+        else if (k === 'ArrowLeft') { if (open === 'true') toggle(li, false); else focus(parent(li)); }
+        else if (k === 'Enter' || k === ' ') act(li);
+        else if (k.length === 1 && /\S/.test(k)) { const n = v.length; for (let j = 1; j <= n; j++) { const x = v[(i + j) % n]; if ($('.tr-t', x).textContent.trim().toLowerCase().startsWith(k.toLowerCase())) { focus(x); break; } } }
+        else return;
+        e.preventDefault();
+      }, { signal });
+      ul.addEventListener('click', (e) => {
+        const r = e.target.closest('.tr-r'); if (!r) return; const li = r.parentElement;
+        focus(li); if (e.target.closest('.tr-c')) toggle(li); else act(li);
+      }, { signal });
+      ul.addEventListener('dblclick', (e) => { const r = e.target.closest('.tr-r'); if (r && !e.target.closest('.tr-c')) toggle(r.parentElement); }, { signal });
+    } };
+  };
+
+  /* 樹狀清單：展開二號儲能站、往下移動選取、展開南區（載入中）再收合 */
+  {
+    const sleep = own('c-tree'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const box = $('#tree-d');
+    const reset = () => { box.innerHTML = B3.tree(B3.SITES(), { label: '案場' }); return b3Tree($('.tree', box), { load: (li) => { li.setAttribute('aria-busy', 'true'); $(':scope > .tr-r .tr-c', li).innerHTML = '<span class="spn sm" aria-hidden="true"></span>'; setTimeout(() => { li.removeAttribute('aria-busy'); $(':scope > .tr-r .tr-c', li).innerHTML = B3.ic('chev'); li.insertAdjacentHTML('beforeend', '<ul class="tr-g" role="group">' + ['六號變電站', '七號太陽能場'].map((t) => '<li class="tr-i" role="treeitem" aria-level="2" tabindex="-1"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">' + t + '</span><span class="tr-dot"><span class="sr-t">正常</span></span></div></li>').join('') + '</ul>'); }, 1200); } }); };
+    let t = reset();
+    const row = (name) => $$('.tr-i', box).find((li) => $(':scope > .tr-r .tr-t', li).textContent === name);
+    const hv = (name) => $$('.tr-r', box).forEach((r) => r.classList.toggle('hv', !!name && $('.tr-t', r).textContent === name));
+    loop(1200, async () => {
+      t = reset(); await sleep(900);
+      hv('二號儲能站'); await sleep(500); t.toggle(row('二號儲能站'), true); await sleep(1100);
+      hv('電池櫃 B-01'); await sleep(400); t.select(row('電池櫃 B-01')); await sleep(1300);
+      hv('中區案場'); await sleep(400); t.toggle(row('中區案場'), true); await sleep(1300);
+      hv(null); await sleep(600); t.toggle(row('二號儲能站'), false); t.toggle(row('北區案場'), false); await sleep(1400);
+    });
+    live('c-tree', (signal) => { t = reset(); t.bind(signal); });
+  }
+
+  /* 指令面板：打開 → 輸入「官網」篩選 → 往下移動 → Enter 開啟 */
+  {
+    const sleep = own('c-cmdk'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const box = $('#cmdp-d');
+    const ALL = [...B3.CMD_HOME, ...B3.CMD_Q];
+    const filter = (q) => { if (!q) return B3.CMD_HOME; const m = (s) => s.toLowerCase().includes(q.toLowerCase()); const seen = new Set(); return ALL.map((g) => ({ h: g.h, items: g.items.filter((it) => (m(it.t) || m(it.d || '')) && !seen.has(it.t) && seen.add(it.t)) })).filter((g) => g.items.length); };
+    const draw = (q, hl = 0, state) => { const gs = filter(q); box.innerHTML = B3.cmdp({ q, groups: gs, hl, state: state || (q && !gs.length ? 'empty' : undefined) }); return gs.flatMap((g) => g.items); };
+    draw('');
+    loop(1200, async () => {
+      draw('', 0); await sleep(1400);
+      draw('', 1); await sleep(700); draw('', 2); await sleep(900);
+      for (const q of ['官', '官網']) { draw(q, 0, 'loading'); await sleep(260); draw(q, 0); await sleep(500); }
+      await sleep(600); draw('官網', 1); await sleep(800); draw('官網', 2); await sleep(900);
+      $('.cmdp-o.hl', box).classList.add('is-press'); await sleep(500);
+      draw('空調'); await sleep(1800);
+    });
+    live('c-cmdk', (signal) => {
+      let q = '', hl = 0, list = draw(q, hl);
+      const enabled = (i) => !list[i]?.dis;
+      const move = (d) => { const n = list.length; if (!n) return; let i = hl; for (let s = 0; s < n; s++) { i = (i + d + n) % n; if (enabled(i)) break; } hl = i; render(); };
+      const render = () => { const inp = $('input', box), pos = inp?.selectionStart; list = draw(q, hl); const ni = $('input', box); ni.focus(); if (pos != null) ni.setSelectionRange(pos, pos); $('.cmdp-o.hl', box)?.scrollIntoView({ block: 'nearest' }); };
+      box.addEventListener('input', (e) => { q = e.target.value; hl = 0; render(); }, { signal });
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') move(1); else if (e.key === 'ArrowUp') move(-1);
+        else if (e.key === 'Home') { hl = 0; render(); } else if (e.key === 'End') { hl = list.length - 1; render(); }
+        else if (e.key === 'Escape') { q = ''; hl = 0; render(); }
+        else if (e.key === 'Enter') { const o = $('.cmdp-o.hl', box); if (o && enabled(hl)) { o.classList.add('is-press'); setTimeout(() => { q = ''; hl = 0; render(); }, 400); } }
+        else return;
+        e.preventDefault();
+      }, { signal });
+      box.addEventListener('click', (e) => { const o = e.target.closest('.cmdp-o'); if (!o || o.classList.contains('dis')) return; hl = $$('.cmdp-o', box).indexOf(o); render(); }, { signal });
+      box.addEventListener('mousemove', (e) => { const o = e.target.closest('.cmdp-o'); if (!o || o.classList.contains('hl') || o.classList.contains('dis')) return; $$('.cmdp-o', box).forEach((x) => { x.classList.toggle('hl', x === o); x.setAttribute('aria-selected', x === o); }); hl = $$('.cmdp-o', box).indexOf(o); $('input', box).setAttribute('aria-activedescendant', o.id); }, { signal });
+    });
+  }
+
+  /* 分隔欄：滑過出現握把 → 拖曳調整清單寬度 → 雙擊回到預設 */
+  const b3Split = (el, o = {}) => {
+    const h = $(':scope > .split-h', el), v = el.classList.contains('v'), min = +h.getAttribute('aria-valuemin'), max = +h.getAttribute('aria-valuemax'), def = o.def ?? 50;
+    const set = (p) => { p = Math.round(Math.max(min, Math.min(max, p)) * 10) / 10; el.style.setProperty('--split', p + '%'); h.setAttribute('aria-valuenow', Math.round(p)); return p; };
+    const get = () => +h.getAttribute('aria-valuenow');
+    return { set, get, bind(signal) {
+      h.addEventListener('pointerdown', (e) => {
+        if (el.classList.contains('dis')) return; e.preventDefault(); h.setPointerCapture(e.pointerId); h.focus({ preventScroll: true });
+        h.classList.add('is-drag'); el.classList.add('is-drag');
+        const r = el.getBoundingClientRect();
+        const mv = (ev) => set(v ? (ev.clientY - r.top - 4) / (r.height - 8) * 100 : (ev.clientX - r.left - 4) / (r.width - 8) * 100);
+        const up = () => { h.classList.remove('is-drag'); el.classList.remove('is-drag'); h.removeEventListener('pointermove', mv); };
+        h.addEventListener('pointermove', mv, { signal }); h.addEventListener('pointerup', up, { signal, once: true }); h.addEventListener('pointercancel', up, { signal, once: true });
+      }, { signal });
+      h.addEventListener('keydown', (e) => {
+        const k = e.key, inc = v ? 'ArrowDown' : 'ArrowRight', dec = v ? 'ArrowUp' : 'ArrowLeft';
+        if (k === inc) set(get() + 10); else if (k === dec) set(get() - 10); else if (k === 'Home') set(min); else if (k === 'End') set(max); else if (k === 'Enter') set(def); else return;
+        e.preventDefault();
+      }, { signal });
+      h.addEventListener('dblclick', () => set(def), { signal });
+    } };
+  };
+  {
+    const sleep = own('c-split'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const box = $('#split-d');
+    box.innerHTML = B3.split({ at: 40, min: 25, max: 75, label: '調整案件清單寬度', a: B3.pane('案件清單', 4), b: B3.pane('C-2087 官網改版第二期', 3) });
+    const el = $('.split', box), h = $('.split-h', el), s = b3Split(el, { def: 40 });
+    const glide = async (to, ms = 700) => { const from = s.get(), t0 = performance.now(); for (;;) { const k = Math.min(1, (performance.now() - t0) / ms), e = 1 - Math.pow(1 - k, 3); s.set(from + (to - from) * e); if (k >= 1) break; await sleep(16); } };
+    loop(1200, async () => {
+      h.classList.add('hv'); await sleep(700); h.classList.add('is-drag');
+      await glide(62); await sleep(300); await glide(30, 800); await sleep(300);
+      h.classList.remove('is-drag'); await sleep(900); h.classList.remove('hv'); await glide(40, 500); await sleep(1600);
+    });
+    live('c-split', (signal) => { h.classList.remove('hv', 'is-drag'); s.set(40); s.bind(signal); });
+  }
+
   /* 熱度表 */
   {
     const sleep = own('c-ht'), loop = (d, fn) => loopOn(sleep, d, fn);
@@ -8532,7 +8875,7 @@ void main(){
     btn.addEventListener('click', () => { theme.motion.autoplay = !paused; lastAuto = theme.motion.autoplay; saveDraft(); renderPanes(); renderLib(); });
 
     /* ---- 元件格：名稱、類別、顯示與順序 ---- */
-    const CAT = { 輸入: ['c-dd', 'c-search', 'c-btn', 'c-seg', 'c-tg', 'c-hold', 'c-drag', 'c-ff', 'c-ms', 'c-ck', 'c-rad', 'c-chips', 'c-tp', 'c-dp', 'c-ps', 'c-sl', 'c-cpy'], 導覽: ['c-bc', 'c-acc', 'c-tabs', 'c-dtab', 'c-side', 'c-pg', 'c-fl', 'c-mn', 'c-icon'], 狀態: ['c-co', 'c-nt', 'c-bdg', 'c-star', 'c-toast', 'c-sk', 'c-up', 'c-av', 'c-es', 'c-tt', 'c-ip', 'c-pr', 'c-spin', 'c-upt', 'c-dl', 'c-dw'], 資料: ['c-tb', 'c-li', 'c-dli', 'c-stat', 'c-kpi', 'c-odo', 'c-cd', 'c-sb', 'c-ht', 'c-hm', 'c-mk', 'c-kbd', 'c-wx'], 圖表: ['c-bars', 'c-pie', 'c-line', 'c-stk', 'c-spark', 'c-gauge', 'c-meter', 'c-cmp', 'c-pf'], 版型: ['l-shell', 'l-list', 'l-detail', 'l-form', 'l-dash', 'l-error', 'l-blocks'] };
+    const CAT = { 輸入: ['c-dd', 'c-search', 'c-btn', 'c-seg', 'c-tg', 'c-hold', 'c-drag', 'c-ff', 'c-ms', 'c-ck', 'c-rad', 'c-chips', 'c-tp', 'c-dp', 'c-ps', 'c-sl', 'c-cpy'], 導覽: ['c-bc', 'c-acc', 'c-tabs', 'c-dtab', 'c-side', 'c-pg', 'c-fl', 'c-mn', 'c-cmdk', 'c-icon'], 狀態: ['c-co', 'c-nt', 'c-bdg', 'c-star', 'c-toast', 'c-sk', 'c-up', 'c-av', 'c-es', 'c-tt', 'c-ip', 'c-pr', 'c-spin', 'c-upt', 'c-dl', 'c-dw'], 資料: ['c-tb', 'c-li', 'c-tree', 'c-dli', 'c-stat', 'c-kpi', 'c-odo', 'c-cd', 'c-sb', 'c-ht', 'c-hm', 'c-mk', 'c-kbd', 'c-wx'], 圖表: ['c-bars', 'c-pie', 'c-line', 'c-stk', 'c-spark', 'c-gauge', 'c-meter', 'c-cmp', 'c-pf'], 版型: ['l-shell', 'l-list', 'l-detail', 'l-form', 'l-dash', 'l-error', 'l-blocks', 'c-split'] };
     const catOf = (id) => Object.keys(CAT).find((k) => CAT[k].includes(id)) || '其他';
     const cells = $$('#wall > .cell').map((el) => ({ id: el.id, el, name: (el.querySelector('header')?.firstChild?.textContent || el.id).trim(), cat: catOf(el.id) }));
     const naturalOrder = cells.map((c) => c.id);
@@ -9521,6 +9864,9 @@ void main(){
       "c-cpy": "<rect class=\"f\" x=\"5\" y=\"12\" width=\"24\" height=\"8\" rx=\"2\"/><rect class=\"l\" x=\"33\" y=\"11\" width=\"8\" height=\"10\" rx=\"2\"/>",
       "c-kbd": "<rect class=\"fo\" x=\"7\" y=\"9\" width=\"14\" height=\"14\" rx=\"3\"/><rect class=\"p\" x=\"25\" y=\"9\" width=\"14\" height=\"14\" rx=\"3\"/>",
       "c-mk": "<rect class=\"f\" x=\"5\" y=\"14\" width=\"10\" height=\"4\" rx=\"2\"/><rect class=\"p\" x=\"17\" y=\"12\" width=\"14\" height=\"8\" rx=\"2\"/><rect class=\"f\" x=\"33\" y=\"14\" width=\"10\" height=\"4\" rx=\"2\"/>",
+      "c-tree": "<rect class=\"p\" x=\"5\" y=\"6\" width=\"16\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"11\" y=\"13\" width=\"18\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"17\" y=\"20\" width=\"16\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"5\" y=\"27\" width=\"14\" height=\"0\" rx=\"0\"/>",
+      "c-cmdk": "<rect class=\"fo\" x=\"6\" y=\"5\" width=\"36\" height=\"22\" rx=\"3\"/><rect class=\"f\" x=\"10\" y=\"9\" width=\"20\" height=\"3\" rx=\"1.5\"/><rect class=\"p\" x=\"10\" y=\"15\" width=\"28\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"10\" y=\"21\" width=\"22\" height=\"3\" rx=\"1.5\"/>",
+      "c-split": "<rect class=\"fo\" x=\"5\" y=\"6\" width=\"15\" height=\"20\" rx=\"3\"/><rect class=\"fo\" x=\"25\" y=\"6\" width=\"18\" height=\"20\" rx=\"3\"/><rect class=\"p\" x=\"21.5\" y=\"11\" width=\"2\" height=\"10\" rx=\"1\"/>",
       "c-tt": "<rect class=\"f\" x=\"12\" y=\"4\" width=\"24\" height=\"10\" rx=\"3\"/><path class=\"l\" d=\"M17 9h14\"/><rect class=\"fo\" x=\"18\" y=\"18\" width=\"12\" height=\"10\" rx=\"3\"/>",
       "c-ip": "<rect class=\"f\" x=\"6\" y=\"3\" width=\"30\" height=\"13\" rx=\"3\"/><path class=\"f\" d=\"M15 16l3 4 3-4z\"/><path class=\"l\" d=\"M10 8h20M10 12h14\"/><circle class=\"p\" cx=\"18\" cy=\"26\" r=\"3.5\"/>",
       "c-sk": "<circle class=\"f\" cx=\"10\" cy=\"10\" r=\"5\"/><rect class=\"f\" x=\"18\" y=\"7\" width=\"22\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"18\" y=\"12\" width=\"15\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"4\" y=\"20\" width=\"40\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"4\" y=\"25\" width=\"30\" height=\"3\" rx=\"1.5\"/>"
@@ -10919,6 +11265,9 @@ ${stamp()}
       'c-cpy': { s: '穩定', d: '把值複製到剪貼簿，圖示變勾、提示「已複製」2 秒。', u: ['案件編號、網址、API 金鑰'], x: ['讓人改的值：用輸入欄位'], st: 'Default、Hover、Focus、Copied、只有按鈕', a: ['按鈕名稱寫要複製什麼（例：複製案件編號）', '複製後讀屏念「已複製」；焦點留在按鈕上', '不支援剪貼簿時改成選取文字'], r: 'Copy・Angular：ccCopy', k: 'copy clipboard 複製 剪貼簿' },
       'c-kbd': { s: '穩定', d: '快捷鍵的按鍵：放在文字、選單、提示裡。', u: ['快捷鍵說明', '選單、提示旁的快捷鍵'], x: ['指令、檔名等文字：用 code'], st: '行內、凸起、Pressed', a: ['原生 kbd，一個按鍵一個', 'mod 依系統顯示 ⌘ 或 Ctrl'], r: 'Kbd・Angular：ccKbd', k: 'kbd keyboard shortcut 按鍵 快捷鍵 鍵盤' },
       'c-mk': { s: '穩定', d: '標出和目前情境相關的字，例如搜尋結果裡符合關鍵字的部分。', u: ['搜尋結果、篩選後的清單', '一頁的重點詞'], x: ['強調重要：用粗體', '人、團隊：用提及', '狀態、數量：用狀態標籤'], st: '預設、主色、底線、Current', a: ['原生 mark', '多筆符合時，目前這筆加 aria-current="true"'], r: 'Mark、Highlight・Angular：ccMark、ccHighlight', k: 'mark highlight 標記 螢光筆 搜尋 關鍵字' },
+      'c-tree': { s: '穩定', d: '一層層的資料：展開瀏覽、選一個或勾多個。', u: ['案場 → 區域 → 設備', '文件分類、組織架構'], x: ['只有一層：用清單', '兩、三層的導覽：用側邊選單', '要比較欄位：用表格'], st: '標準、勾選、只有名稱、Hover、Focus、Selected、Expanded、Loading、Disabled', a: ['role="tree"＋treeitem，整棵樹只停一次 Tab', '上下移動、右展開／進子層、左收合／回上層、Home／End、打字跳列', '狀態點有讀屏文字，不只靠顏色'], r: 'Tree・Angular：ccTree', k: 'tree treeview hierarchy 樹狀 階層 案場 設備 展開' },
+      'c-cmdk': { s: '穩定', d: '按 ⌘K／Ctrl+K 打開，用鍵盤找頁面、案件、執行動作。', u: ['常用的人快速跳頁、找案件', '把動作集中成一個入口'], x: ['只搜尋一種資料：用搜尋欄位', '唯一的入口：每個指令畫面上都要有其他地方能做到'], st: '標準、篩選、載入中、找不到、Active、Pressed', a: ['輸入框 role="combobox"、結果 role="listbox"、目前這項用 aria-activedescendant', 'Esc 先清掉輸入，再按一次關閉；焦點回到原位', '小螢幕全螢幕'], r: 'CommandPalette・Angular：ccCommandPalette', k: 'command palette cmdk 指令 面板 快捷 搜尋 跳頁' },
+      'c-split': { s: '穩定', d: '兩欄之間的把手：拖曳調整寬度（或高度）。', u: ['清單＋詳情', '地圖＋清單'], x: ['寬度固定就好：用版型', '要收起一側：用抽屜'], st: '左右、上下、Default、Hover、Focus、Dragging、Disabled', a: ['把手 role="separator"，aria-valuenow＝第一欄的比例', '方向鍵每次 10%，Home／End 到最小、最大，Enter 或雙擊回到預設', '觸控時可抓範圍 24px'], r: 'Splitter・Angular：ccSplitter', k: 'splitter split pane resize 分隔 調整寬度 拖曳 兩欄' },
       'c-tt': { s: '穩定', d: '只有圖示的按鈕、縮寫旁的幾個字說明；可帶快捷鍵。', u: ['只有圖示的按鈕', '縮寫、被截斷的文字'], x: ['要點的內容或一句以上：用說明氣泡', '必讀資訊：直接寫在畫面上'], st: 'Hidden、Hover、Focus、Below', a: ['按鈕仍要有 aria-label（觸控要長按才看得到）', 'aria-describedby 連到提示，讀屏念成描述', 'Esc 關閉'], r: 'Tooltip・Angular：<span ccTooltip>', k: 'tooltip hint 提示 工具提示 title 快捷鍵' },
       'c-ip': { s: '穩定', d: 'ⓘ 補充說明，只寫重點，不放操作。', u: ['指標算法、欄位定義'], x: ['必讀資訊：直接寫在畫面上'], st: 'Hover、Focus、Open、Close', a: ['觸發鈕可聚焦，Esc 關閉'], r: 'app-info-popover・shared/components/info-popover.ts', k: 'info popover tooltip help 說明 提示' },
       'c-sk': { s: '穩定', d: '載入時用灰色骨架佔住版面，載完淡入真內容。', u: ['列表、詳情首次載入'], x: ['很快完成的動作：不用骨架'], st: 'Shimmer、Fade in', a: ['容器 aria-busy=true'], r: 'app-list-skeleton・shared/components/skeletons.ts', k: 'skeleton loading placeholder 骨架 載入' },
@@ -10937,7 +11286,7 @@ ${stamp()}
     // 積木：規格來自 blocks/*.json（tools/ai-docs.mjs 同步到 #bk-data）；詳細頁列排列積木、組合積木（三框架範例）
     const BK_DATA = JSON.parse(document.getElementById('bk-data')?.textContent || '[]');
     if (BK_DATA.length) DOC['l-blocks'] = { s: '穩定', d: '畫面像拼積木：版型 → 組合積木 → 排列積木 → 元件。一般頁面不寫自訂 CSS，外觀就和元件庫一致。', u: ['區域裡要排列、做卡片、放常見的元件組合時'], x: [], st: '', a: [], r: 'blocks/*.json・npx amoebic explain 堆疊・npx amoebic explain 篩選列 --code', k: 'blocks 積木 排列 組合 stack row grid panel 篩選列 卡片 表單操作列 批次', bk: BK_DATA };
-    const SLUG = { 'c-tt': 'tooltip', 'c-dli': 'data-list', 'c-upt': 'uptime', 'c-hm': 'heatmap', 'c-cd': 'countdown', 'c-odo': 'odometer', 'c-cpy': 'copy', 'c-kbd': 'kbd', 'c-mk': 'mark', 'c-pr': 'progress', 'c-spin': 'spinner', 'c-bc': 'breadcrumb', 'c-acc': 'accordion', 'c-dw': 'drawer', 'c-sl': 'slider', 'c-kpi': 'stat-trend', 'c-spark': 'sparkline', 'c-gauge': 'gauge', 'c-meter': 'meter', 'c-cmp': 'chart-choice', 'c-icon': 'icon', 'c-wx': 'weather', 'c-dd': 'combo', 'c-search': 'tag-search', 'c-btn': 'button', 'c-seg': 'segmented', 'c-tg': 'switch', 'c-hold': 'hold-to-confirm', 'c-drag': 'drag-sort', 'c-ff': 'form-field', 'c-ms': 'multi-select', 'c-mn': 'menu', 'c-tabs': 'tabs', 'c-dtab': 'detail-tabs', 'c-side': 'sidebar', 'c-co': 'callout', 'c-nt': 'timeline', 'c-tb': 'data-table', 'c-bdg': 'status-badge', 'c-star': 'star-toggle', 'c-stat': 'stat-row', 'c-sb': 'segmented-bar', 'c-fl': 'stepper', 'c-ck': 'checkbox', 'c-rad': 'radio-group', 'c-bars': 'bar-chart', 'c-pie': 'pie-chart', 'c-line': 'line-chart', 'c-stk': 'stacked-chart', 'c-pf': 'power-flow', 'c-ht': 'heat-table', 'c-pg': 'pagination', 'c-up': 'upload', 'c-chips': 'filter-chips', 'c-tp': 'time-picker', 'c-dp': 'date-picker', 'c-ps': 'period-picker', 'c-av': 'avatar-group', 'c-toast': 'toast', 'c-dl': 'dialog', 'c-es': 'empty-state', 'c-li': 'list-item', 'c-ip': 'info-popover', 'c-sk': 'skeleton', 'l-shell': 'shell', 'l-list': 'list-page', 'l-detail': 'detail-page', 'l-form': 'form-page', 'l-dash': 'dashboard', 'l-error': 'error-page', 'l-blocks': 'blocks' };
+    const SLUG = { 'c-tt': 'tooltip', 'c-tree': 'tree', 'c-cmdk': 'command-palette', 'c-split': 'splitter', 'c-dli': 'data-list', 'c-upt': 'uptime', 'c-hm': 'heatmap', 'c-cd': 'countdown', 'c-odo': 'odometer', 'c-cpy': 'copy', 'c-kbd': 'kbd', 'c-mk': 'mark', 'c-pr': 'progress', 'c-spin': 'spinner', 'c-bc': 'breadcrumb', 'c-acc': 'accordion', 'c-dw': 'drawer', 'c-sl': 'slider', 'c-kpi': 'stat-trend', 'c-spark': 'sparkline', 'c-gauge': 'gauge', 'c-meter': 'meter', 'c-cmp': 'chart-choice', 'c-icon': 'icon', 'c-wx': 'weather', 'c-dd': 'combo', 'c-search': 'tag-search', 'c-btn': 'button', 'c-seg': 'segmented', 'c-tg': 'switch', 'c-hold': 'hold-to-confirm', 'c-drag': 'drag-sort', 'c-ff': 'form-field', 'c-ms': 'multi-select', 'c-mn': 'menu', 'c-tabs': 'tabs', 'c-dtab': 'detail-tabs', 'c-side': 'sidebar', 'c-co': 'callout', 'c-nt': 'timeline', 'c-tb': 'data-table', 'c-bdg': 'status-badge', 'c-star': 'star-toggle', 'c-stat': 'stat-row', 'c-sb': 'segmented-bar', 'c-fl': 'stepper', 'c-ck': 'checkbox', 'c-rad': 'radio-group', 'c-bars': 'bar-chart', 'c-pie': 'pie-chart', 'c-line': 'line-chart', 'c-stk': 'stacked-chart', 'c-pf': 'power-flow', 'c-ht': 'heat-table', 'c-pg': 'pagination', 'c-up': 'upload', 'c-chips': 'filter-chips', 'c-tp': 'time-picker', 'c-dp': 'date-picker', 'c-ps': 'period-picker', 'c-av': 'avatar-group', 'c-toast': 'toast', 'c-dl': 'dialog', 'c-es': 'empty-state', 'c-li': 'list-item', 'c-ip': 'info-popover', 'c-sk': 'skeleton', 'l-shell': 'shell', 'l-list': 'list-page', 'l-detail': 'detail-page', 'l-form': 'form-page', 'l-dash': 'dashboard', 'l-error': 'error-page', 'l-blocks': 'blocks' };
     const BY_SLUG = Object.fromEntries(Object.entries(SLUG).map(([k, v]) => [v, k]));
     const TITLE = {};
     $$('#wall > .cell').forEach((c) => {
@@ -11083,7 +11432,8 @@ ${stamp()}
     const UPL = (nm, st, pct, tone, cls = '') => '<div class="up' + (cls ? ' ' + cls : '') + '"><span class="up-i" style="--tone:' + tone + '">' + I_FILE + '</span><div class="up-m"><div class="up-r"><span class="roll nm"><span>' + nm + '</span></span><span class="st num">' + st + '</span></div><div class="up-b"><i style="width:' + pct + '%"></i></div></div></div>';
     const I_X = '<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     const CHIPS = (a, kill = -1) => '<div class="chips">' + a.map((t, k) => '<span class="chip' + (k === kill ? ' kill' : '') + '">' + t + '<u>' + I_X + '</u></span>').join('') + '</div>';
-    const STATS = (a) => '<div class="stats" style="--n:' + a.length + '">' + a.map(([l, n, u, hot]) => '<div class="stat' + (hot ? ' hot' : '') + '"><span>' + l + '</span><b class="num">' + n + '</b><small>' + u + '</small></div>').join('') + '</div>';
+    const ST_IC = {"cases":"<rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>","warn":"<path d=\"M12 3.5l9.5 16.5h-19z\"/><path d=\"M12 10v4.5M12 17.5v.5\"/>","dispatch":"<rect x=\"5.5\" y=\"4.5\" width=\"13\" height=\"16\" rx=\"2\"/><path d=\"M9 4.5V3.5h6v1M9 13l2 2 4-4\"/>","bell":"<path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0\"/>"};
+    const STATS = (a) => '<div class="stats" style="--n:' + a.length + '">' + a.map(([l, n, u, hot, ic]) => '<div class="stat' + (hot ? ' hot' : '') + '"><span>' + l + '</span><b class="num">' + n + '</b><small>' + u + '</small>' + (ic ? '<i class="st-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ST_IC[ic] + '</svg></i>' : '') + '</div>').join('') + '</div>';
     const SBAR = (unit, segs) => '<div class="sb"><div class="sb-h"><b class="num">' + segs.reduce((a, [, v]) => a + v, 0) + '</b><span>' + unit + '</span></div><div class="sb-b">' + segs.map(([, v, c]) => '<i style="--c:' + c + ';--f:' + v + '"></i>').join('') + '</div><div class="sb-l">' + segs.map(([l, v, c]) => '<span><i style="--c:' + c + '"></i>' + l + '<b class="num">' + v + '</b></span>').join('') + '</div></div>';
     const SB4 = [['進行中', 43, 'var(--g2)'], ['待審核', 18, 'var(--warn)'], ['已完成', 55, 'var(--success)'], ['未開始', 12, 'var(--line-strong)']];
     // 選中片、日期圓、氣泡箭頭：照實際排版量位置（規格頁、匯出樣本、React／Vue 元件用同一套量法）
@@ -11095,6 +11445,7 @@ ${stamp()}
     }
     const SPEC = {
       'c-kpi': { code: "<!-- React -->\nimport { StatTrend } from '@wucarson/amoebic-react';\n<StatTrend items={stats} />\n\n<!-- Vue -->\nimport { StatTrend } from '@wucarson/amoebic-vue';\n<StatTrend :items=\"stats\" />\n\n<!-- Angular：imports: [StatTrend] -->\n<div ccStatTrend [items]=\"stats\"></div>\n\n// stats：{ label: '未處理告警', value: 23, unit: '件', delta: 15, better: 'down', trend: [12, 14, …] }、{ label: '本月結案', value: 842, unit: '件', target: 1000 }", v: [
+        ["加圖示","右上角 32px 淡色底塊＋18px 圖示；紅綠只留給變化值","<div class=\"stats\" style=\"--n:1;width:100%\"><div class=\"stat\"><span>未處理告警</span><div class=\"st-m\"><p><b class=\"num\">23</b><small>件</small></p><div class=\"spk\" aria-hidden=\"true\"><svg viewBox=\"0 0 100 32\" preserveAspectRatio=\"none\"><defs><linearGradient id=\"spks1i\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" style=\"stop-color:var(--c);stop-opacity:.26\"/><stop offset=\"1\" style=\"stop-color:var(--c);stop-opacity:0\"/></linearGradient></defs><line class=\"spk-bl\" x1=\"0\" x2=\"100\" y1=\"17.03\" y2=\"17.03\"/><path fill=\"url(#spks1i)\" d=\"M0.00,27.29L9.09,23.18L18.18,25.24L27.27,21.13L36.36,17.03L45.45,19.08L54.55,14.97L63.64,10.87L72.73,12.92L81.82,8.82L90.91,10.87L100.00,4.71L100,32L0,32Z\"/><path class=\"spk-l\" d=\"M0.00,27.29L9.09,23.18L18.18,25.24L27.27,21.13L36.36,17.03L45.45,19.08L54.55,14.97L63.64,10.87L72.73,12.92L81.82,8.82L90.91,10.87L100.00,4.71\"/></svg><i class=\"spk-d\" style=\"top:14.72%\"></i></div></div><p class=\"st-dr\"><strong class=\"st-d up bad\" aria-hidden=\"true\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 1.5l4.2 6.5H.8z\"/></svg><i class=\"num\">15%</i></strong><em aria-hidden=\"true\">較昨日</em><em class=\"st-sr\">比昨日增加 15%，變差</em></p><i class=\"st-ic\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0\"/></svg></i></div></div>"],
         ["變差","增加是壞事（告警、延遲）：紅","<div class=\"stats\" style=\"--n:1;width:100%\"><div class=\"stat\"><span>未處理告警</span><div class=\"st-m\"><p><b class=\"num\">23</b><small>件</small></p><div class=\"spk\" aria-hidden=\"true\"><svg viewBox=\"0 0 100 32\" preserveAspectRatio=\"none\"><defs><linearGradient id=\"spks1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" style=\"stop-color:var(--c);stop-opacity:.26\"/><stop offset=\"1\" style=\"stop-color:var(--c);stop-opacity:0\"/></linearGradient></defs><line class=\"spk-bl\" x1=\"0\" x2=\"100\" y1=\"17.03\" y2=\"17.03\"/><path fill=\"url(#spks1)\" d=\"M0.00,27.29L9.09,23.18L18.18,25.24L27.27,21.13L36.36,17.03L45.45,19.08L54.55,14.97L63.64,10.87L72.73,12.92L81.82,8.82L90.91,10.87L100.00,4.71L100,32L0,32Z\"/><path class=\"spk-l\" d=\"M0.00,27.29L9.09,23.18L18.18,25.24L27.27,21.13L36.36,17.03L45.45,19.08L54.55,14.97L63.64,10.87L72.73,12.92L81.82,8.82L90.91,10.87L100.00,4.71\"/></svg><i class=\"spk-d\" style=\"top:14.72%\"></i></div></div><p class=\"st-dr\"><strong class=\"st-d up bad\" aria-hidden=\"true\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 1.5l4.2 6.5H.8z\"/></svg><i class=\"num\">15%</i></strong><em aria-hidden=\"true\">較昨日</em><em class=\"st-sr\">比昨日增加 15%，變差</em></p></div></div>"],
         ["變好","減少是好事：綠","<div class=\"stats\" style=\"--n:1;width:100%\"><div class=\"stat\"><span>平均處理時間</span><div class=\"st-m\"><p><b class=\"num\">18</b><small>分鐘</small></p><div class=\"spk\" aria-hidden=\"true\"><svg viewBox=\"0 0 100 32\" preserveAspectRatio=\"none\"><defs><linearGradient id=\"spks2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" style=\"stop-color:var(--c);stop-opacity:.26\"/><stop offset=\"1\" style=\"stop-color:var(--c);stop-opacity:0\"/></linearGradient></defs><line class=\"spk-bl\" x1=\"0\" x2=\"100\" y1=\"16.00\" y2=\"16.00\"/><path fill=\"url(#spks2)\" d=\"M0.00,4.71L9.09,7.53L18.18,4.71L27.27,10.35L36.36,13.18L45.45,13.18L54.55,16.00L63.64,18.82L72.73,21.65L81.82,21.65L90.91,24.47L100.00,27.29L100,32L0,32Z\"/><path class=\"spk-l\" d=\"M0.00,4.71L9.09,7.53L18.18,4.71L27.27,10.35L36.36,13.18L45.45,13.18L54.55,16.00L63.64,18.82L72.73,21.65L81.82,21.65L90.91,24.47L100.00,27.29\"/></svg><i class=\"spk-d\" style=\"top:85.28%\"></i></div></div><p class=\"st-dr\"><strong class=\"st-d down good\" aria-hidden=\"true\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 1.5l4.2 6.5H.8z\"/></svg><i class=\"num\">8%</i></strong><em aria-hidden=\"true\">較昨日</em><em class=\"st-sr\">比昨日減少 8%，變好</em></p></div></div>"],
         ["中性","沒有好壞之分：灰","<div class=\"stats\" style=\"--n:1;width:100%\"><div class=\"stat\"><span>在線設備</span><div class=\"st-m\"><p><b class=\"num\">1,204</b><small>台</small></p><div class=\"spk\" aria-hidden=\"true\"><svg viewBox=\"0 0 100 32\" preserveAspectRatio=\"none\"><defs><linearGradient id=\"spks3\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" style=\"stop-color:var(--c);stop-opacity:.26\"/><stop offset=\"1\" style=\"stop-color:var(--c);stop-opacity:0\"/></linearGradient></defs><path fill=\"url(#spks3)\" d=\"M0.00,27.29L9.09,17.61L18.18,7.94L27.27,22.13L36.36,13.10L45.45,4.71L54.55,15.03L63.64,10.52L72.73,19.55L81.82,7.94L90.91,15.68L100.00,11.81L100,32L0,32Z\"/><path class=\"spk-l\" d=\"M0.00,27.29L9.09,17.61L18.18,7.94L27.27,22.13L36.36,13.10L45.45,4.71L54.55,15.03L63.64,10.52L72.73,19.55L81.82,7.94L90.91,15.68L100.00,11.81\"/></svg><i class=\"spk-d\" style=\"top:36.90%\"></i></div></div><p class=\"st-dr\"><strong class=\"st-d up neu\" aria-hidden=\"true\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 1.5l4.2 6.5H.8z\"/></svg><i class=\"num\">2%</i></strong><em aria-hidden=\"true\">較昨日</em><em class=\"st-sr\">比昨日增加 2%</em></p></div></div>"],
@@ -11946,6 +12297,64 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
           ['Current', '<span>' + B2.mark('行動版官網效能調整', '官網', { current: 0 }) + '</span>'],
         ],
       },
+      'c-tree': {
+        wide: true,
+        v: [
+          ['標準 Default', '每層縮排 16px；分支有箭頭，列上可放圖示、狀態點、數量；選中用淡底色', B3.tree(B3.SITES()), `<!-- React／Vue -->
+<Tree label="案場" :items="sites" v-model:selected="current" v-model:expanded="open" @load="loadChildren" />
+<!-- items：[{ id, label, icon?, status?: 'ok'|'warn'|'bad'|'off', count?, children?, disabled?, lazy? }] -->
+<!-- Angular -->
+<ul ccTree label="案場" [items]="sites" [(selected)]="current" [(expanded)]="open" (load)="loadChildren($event)"></ul>`],
+          ['勾選 Checkbox', '勾上層＝全部子層；子層只勾一部分時上層顯示「—」（aria-checked="mixed"）', B3.tree([{ t: '北區案場', ic: 'folder', ck: 'some', open: true, kids: [{ t: '一號變電站', ck: true, open: true, kids: [{ t: '主變壓器 TR-1', ck: true }, { t: '饋線 F-12', ck: true }] }, { t: '二號儲能站', ck: false }] }, { t: '中區案場', ic: 'folder', ck: false, kids: [] }], { check: true, label: '要匯出的案場' }), '<Tree checkable label="要匯出的案場" :items="sites" v-model:checked="ids" />'],
+          ['只有名稱 Plain', '沒有圖示、狀態時就只放名稱', B3.tree([{ t: '公告', open: true, kids: [{ t: '系統維護', sel: true }, { t: '系統升級' }] }, { t: '操作手冊', kids: [] }, { t: '常見問題', kids: [] }], { label: '文件分類' }), '<Tree label="文件分類" :items="docs" />'],
+        ],
+        s: [
+          ['Default', B3.tree([{ t: '一號變電站', dot: 'ok', kids: [] }, { t: '二號儲能站', dot: 'bad', kids: [] }])],
+          ['Hover', B3.tree([{ t: '一號變電站', dot: 'ok', kids: [] }, { t: '二號儲能站', dot: 'bad', kids: [] }], { hv: '一號變電站' })],
+          ['Focus', B3.tree([{ t: '一號變電站', dot: 'ok', kids: [] }, { t: '二號儲能站', dot: 'bad', kids: [] }], { focus: '一號變電站' })],
+          ['Selected', B3.tree([{ t: '一號變電站', dot: 'ok', sel: true, kids: [] }, { t: '二號儲能站', dot: 'bad', kids: [] }])],
+          ['Expanded', B3.tree([{ t: '一號變電站', dot: 'ok', open: true, kids: [{ t: '主變壓器 TR-1', dot: 'ok' }] }, { t: '二號儲能站', dot: 'bad', kids: [] }])],
+          ['Loading', B3.tree([{ t: '一號變電站', dot: 'ok', busy: true }, { t: '二號儲能站', dot: 'bad', kids: [] }])],
+          ['Disabled', B3.tree([{ t: '一號變電站', dot: 'ok', kids: [] }, { t: '東區案場（建置中）', dis: true, kids: [] }])],
+        ],
+      },
+      'c-cmdk': {
+        wide: true,
+        v: [
+          ['標準 Default', '⌘K／Ctrl+K 打開；還沒輸入時列出最近使用、頁面、動作；右邊是快捷鍵', B3.cmdp({ groups: B3.CMD_HOME, hl: 0 }), `<!-- React／Vue：hotkey 預設 mod+k，畫面任何地方按都會打開 -->
+<CommandPalette v-model:open="open" :groups="commands" :recent="recent" @select="run" />
+<!-- groups：[{ label, items: [{ id, label, icon?, description?, shortcut?, disabled? }] }] -->
+<!-- Angular -->
+<div ccCommandPalette [(open)]="open" [groups]="commands" (select)="run($event)"></div>`],
+          ['篩選 Filtered', '輸入時篩選名稱與說明，相符的字用標記標出；第一筆自動成為目前這項', B3.cmdp({ q: '官網', groups: B3.CMD_Q, hl: 0 }), '<!-- 預設比對 label＋description；要搜尋遠端資料時改用 @search＋:loading -->'],
+          ['載入中 Loading', '搜尋遠端資料時顯示「搜尋中…」', B3.cmdp({ q: '官網', groups: [], state: 'loading' }), '<CommandPalette :groups="results" :loading="busy" @search="fetchResults" />'],
+          ['找不到 Empty', '沒有結果時說明下一步', B3.cmdp({ q: '空調', groups: [], state: 'empty' }), '<!-- 文字可用 empty-text 改 -->'],
+        ],
+        s: [
+          ['Active', B3.cmdp({ groups: [B3.CMD_HOME[1]], hl: 1, foot: false })],
+          ['Pressed', B3.cmdp({ groups: [B3.CMD_HOME[1]], hl: 1, foot: false }).replace('cmdp-o hl"', 'cmdp-o hl is-press"')],
+        ],
+      },
+      'c-split': {
+        wide: true,
+        v: [
+          ['左右 Horizontal', '把手平常是細線，滑過出現握把；每邊有最小寬度；雙擊回到預設比例', '<div style="display:grid;width:100%;height:160px">' + B3.split({ at: 40, min: 25, max: 75, label: '調整案件清單寬度', a: '<div style="' + B3.PANE + '">案件清單</div>', b: '<div style="' + B3.PANE + '">案件詳情</div>' }) + '</div>', `<!-- React／Vue -->
+<Splitter v-model="width" :default="40" :min="25" :max="75" label="調整案件清單寬度" persist="cases-split">
+  <template #first>…清單…</template>
+  <template #second>…詳情…</template>
+</Splitter>
+<!-- Angular：兩欄用 ccSplitFirst、ccSplitSecond 標示 -->
+<div ccSplitter [(value)]="width" [default]="40" label="調整案件清單寬度"><div ccSplitFirst>…</div><div ccSplitSecond>…</div></div>`],
+          ['上下 Vertical', 'direction="vertical"：上下堆疊（例：地圖＋清單）', '<div style="display:grid;width:100%;height:240px">' + B3.split({ v: true, at: 60, min: 30, max: 80, label: '調整地圖高度', a: '<div style="' + B3.PANE + '">地圖</div>', b: '<div style="' + B3.PANE + '">設備清單</div>' }) + '</div>', '<Splitter direction="vertical" :default="60" label="調整地圖高度">…</Splitter>'],
+        ],
+        s: [
+          ['Default', '<div style="display:grid;width:100%;height:96px">' + B3.split({ a: '<div style="' + B3.PANE + '">清單</div>', b: '<div style="' + B3.PANE + '">詳情</div>' }) + '</div>'],
+          ['Hover', '<div style="display:grid;width:100%;height:96px">' + B3.split({ hv: true, a: '<div style="' + B3.PANE + '">清單</div>', b: '<div style="' + B3.PANE + '">詳情</div>' }) + '</div>'],
+          ['Focus', '<div style="display:grid;width:100%;height:96px">' + B3.split({ focus: true, a: '<div style="' + B3.PANE + '">清單</div>', b: '<div style="' + B3.PANE + '">詳情</div>' }) + '</div>'],
+          ['Dragging', '<div style="display:grid;width:100%;height:96px">' + B3.split({ drag: true, a: '<div style="' + B3.PANE + '">清單</div>', b: '<div style="' + B3.PANE + '">詳情</div>' }) + '</div>'],
+          ['Disabled', '<div style="display:grid;width:100%;height:96px">' + B3.split({ dis: true, a: '<div style="' + B3.PANE + '">清單</div>', b: '<div style="' + B3.PANE + '">詳情</div>' }) + '</div>'],
+        ],
+      },
       'c-tt': {
         v: [
           ['標準 Default', '只有圖示的按鈕：停留 0.5 秒出現在上方，只寫幾個字', TT('複製連結', { show: true, label: '複製', ic: 'copy' }), `<!-- React -->
@@ -12096,6 +12505,7 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
         v: [
           ['三個指標', '第一個是重點數字（主色）', STATS([['進行中案件', 42, '件', 1], ['本週工時', 316, '小時'], ['逾期工單', 7, '件']]), '<app-stat-row [items]="stats" />'],
           ['兩個指標', '', STATS([['本週工時', 316, '小時'], ['逾期工單', 7, '件']])],
+          ['加圖示 Icon', '一排很多張、標題相近時用：右上角 32px 淡色底塊＋18px 圖示；重點卡用淡主色；同一排全部都加', STATS([['進行中案件', 42, '件', 1, 'cases'], ['逾期工單', 7, '件', 0, 'warn']]), "<StatRow :items=\"[{ label: '進行中案件', value: 42, unit: '件', icon: 'cases' }, …]\" />"],
         ],
       },
       'c-sb': {
@@ -12441,6 +12851,9 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
       'c-cpy': '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
       'c-kbd': '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>',
       'c-mk': '<path d="M4 20h16M7 16l7.5-7.5 3 3L10 19H7z"/>',
+      'c-tree': '<path d="M5 5v14M5 9h5M5 17h5"/><rect x="12" y="7" width="8" height="4" rx="1.5"/><rect x="12" y="15" width="8" height="4" rx="1.5"/>',
+      'c-cmdk': '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7 9.5h6M7 13h10M7 16h7"/>',
+      'c-split': '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 5v14M10 10.5v3M14 10.5v3"/>',
       'c-tt': '<rect x="4" y="4" width="16" height="9" rx="2.5"/><path d="M12 13v3"/><rect x="8" y="16" width="8" height="4" rx="1.5"/>',
       'c-ip': '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>',
       'c-sk': '<rect x="3" y="5" width="6" height="6" rx="3"/><path d="M12 7h9M12 10h6M3 15h18M3 19h12"/>',

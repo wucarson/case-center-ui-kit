@@ -2,6 +2,7 @@
  * 數字呈現：統計卡 stat-row、分段統計條 segmented-bar（contracts/ 各一份）。
  */
 import { cx } from './dom';
+import type { IconName } from './icons';
 
 /* ---- 統計卡 stat-row：一列重點數字，數字變動時滾動更新。 ---- */
 export interface StatItem {
@@ -11,6 +12,8 @@ export interface StatItem {
   unit?: string;
   /** 重點數字（主色） */
   hot?: boolean;
+  /** 右上角圖示（選用；同一排全部都加）：32px 淡色底塊，重點卡用淡主色 */
+  icon?: IconName;
 }
 export const statClass = (hot?: boolean) => cx('stat', hot && 'hot');
 /** 欄數跟著項目數 */

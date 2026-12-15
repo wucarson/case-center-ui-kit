@@ -3,6 +3,8 @@ import { h, type Component } from 'vue';
 import { CASES } from '../../shared/cases';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-vue';
 import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-vue';
+import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-vue';
+import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-vue';
 
 // 放在 FormField 裡的下拉／多選：field 是外框的設定
 const inField = (C: Component) => (p: Record<string, any>) => { const { field, ...rest } = p; return h(FormField, field, () => h(C, { ...rest, inField: true })); };
@@ -16,7 +18,16 @@ const sparkCase = (p: Record<string, any>) => { const { row, text, ...rest } = p
   : h('p', { class: 'spk-p' }, (text as any[]).map((t) => (typeof t === 'string' ? t : h(Sparkline, t)))); };
 // 提示：外層 .tt-demo，觸發按鈕放插槽
 const tooltipCase = (p: Record<string, any>) => { const { icon, btn, ...rest } = p; return h('div', { class: 'tt-demo' }, [h(Tooltip, rest as any, () => h(Button, { variant: 'outline', icon, 'aria-label': btn } as any))]); };
+// 第 1 批：載入中（文字、按鈕、區域重新載入）、抽屜（示意的欄位清單＋操作列）
+const spinnerCase = (p: Record<string, any>) => { const { text, button, busy, ...rest } = p; return button ? h(Button, { size: 'sm', loading: true } as any, () => button)
+  : busy !== undefined ? h(Busy, { busy, label: '本月工單', class: 'spn-box', style: 'width:100%' } as any, () => [h('div', [h('span', '新增'), h('b', '128')]), h('div', [h('span', '結案'), h('b', '96')])])
+  : h(Spinner, rest as any, text ? () => text : undefined); };
+const drawerCase = (p: Record<string, any>) => { const { footer, ...rest } = p; return h(Drawer, rest as any, { default: () => h('dl', { class: 'dw-kv' }, [h('dt', '負責人'), h('dd', '李小美'), h('dt', '到期日'), h('dd', '11 月 20 日'), h('dt', '狀態'), h('dd', '進行中')]), ...(footer ? { footer: () => [h(Button, { variant: 'outline' } as any, () => '取消'), h(Button, { size: 'sm' } as any, () => '儲存')] } : {}) }); };
+const sliderCase = (p: Record<string, any>) => { const { range, ...rest } = p; return h(range ? RangeSlider : Slider, rest as any); };
+const progressCase = (p: Record<string, any>) => { const { ring, ...rest } = p; return h(ring ? ProgressRing : Progress, rest as any); };
 // 量表：外層 .mts
+// 標記：text＝Highlight；children＝單獨的 Mark（放插槽）
+const markCase = (p: Record<string, any>) => { const { children, ...rest } = p; return p.text !== undefined ? h(Highlight, rest as any) : h(Mark, rest as any, () => children); };
 const meterCase = (p: Record<string, any>) => h('div', { class: 'mts', style: 'width:100%' }, [h(Meter, p as any)]);
 // 自訂儲存格：badge 欄用插槽放狀態徽章
 const badgeTable = (p: Record<string, any>) => { const { badge, ...rest } = p; return h(DataTable, rest as any, { ['cell-' + badge]: ({ row }: { row: Record<string, any> }) => h(StatusBadge, { label: row[badge], tone: row.tone }) }); };
@@ -35,6 +46,12 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   dialog: () => ConfirmDialog,
   toast: () => Toast,
   'info-popover': () => InfoPopover,
+  progress: () => progressCase as unknown as Component,
+  spinner: () => spinnerCase as unknown as Component,
+  breadcrumb: () => Breadcrumb,
+  accordion: () => Accordion,
+  drawer: () => drawerCase as unknown as Component,
+  slider: () => sliderCase as unknown as Component,
   tooltip: () => tooltipCase as unknown as Component,
   'date-picker': () => DatePicker,
   'time-picker': () => TimePicker,
@@ -63,6 +80,14 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   sparkline: () => sparkCase as unknown as Component,
   gauge: () => Gauge,
   meter: () => meterCase as unknown as Component,
+  'data-list': () => DataList,
+  uptime: () => Uptime,
+  heatmap: () => Heatmap,
+  countdown: () => Countdown,
+  odometer: () => Odometer,
+  copy: () => Copy,
+  kbd: () => Kbd,
+  mark: () => markCase as unknown as Component,
   'data-table': (p) => (p.badge ? (badgeTable as unknown as Component) : p.columns ? DataTable : p.state ? SortTh : DueCell),
 };
 const only = new URLSearchParams(location.search).get('c');

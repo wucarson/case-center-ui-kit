@@ -1,0 +1,84 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "slider",
+  "title": "滑桿",
+  "tier": "logic",
+  "logic": "core/slider.ts",
+  "description": "拖曳調整數值或區間；位置比精確數字重要時用，數值寫在標籤旁。原生 range（方向鍵、Home／End、PageUp／Down 內建）；填色用 --v；區間（.rng）兩點各有名稱，至少差一個 step。",
+  "use": "透明度、音量、縮放；價格、日期等區間篩選。",
+  "instead": [
+    {
+      "when": "要輸入精確數字",
+      "use": "form-field（數字欄位）"
+    },
+    {
+      "when": "只有幾個選項",
+      "use": "segmented"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".sld-w:not([role=\"group\"])",
+      "element": "label",
+      "classes": {
+        "sld-w": "滑桿外框（標籤＋數值＋滑桿）"
+      }
+    },
+    {
+      "name": "range-root",
+      "selector": ".sld-w[role=\"group\"]",
+      "element": "div",
+      "classes": {
+        "sld-w": "區間外框"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "group"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "input",
+      "selector": ".sld",
+      "element": "input",
+      "classes": {
+        "sld": "滑桿"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "range"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "range",
+      "selector": ".rng",
+      "element": "div",
+      "classes": {
+        "rng": "區間",
+        "dis": "停用"
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "←／→",
+      "action": "調整一個 step"
+    },
+    {
+      "keys": "Home／End",
+      "action": "最小、最大值"
+    }
+  ],
+  "example": "<label class=\"sld-w\"><span>透明度</span><b>60%</b><input class=\"sld\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"60\" style=\"--v:0.6\"></label>"
+}

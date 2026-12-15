@@ -1,0 +1,99 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "drawer",
+  "title": "側邊抽屜",
+  "tier": "logic",
+  "logic": "core/drawer.ts",
+  "description": "從側邊滑出的面板：看詳情、填篩選，不離開目前頁面。浮起的圓角面板離視窗邊 8px；標題、內容、操作列同一條內緣 24px（手機 16px）。打開時焦點移進抽屜、留在裡面；Esc、點遮罩關閉，焦點回到原按鈕；鎖住背景捲動。",
+  "use": "列表點一列看詳情；手機的篩選面板。",
+  "instead": [
+    {
+      "when": "必須先決定才能繼續",
+      "use": "dialog"
+    },
+    {
+      "when": "只是補充說明",
+      "use": "info-popover"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".dw",
+      "element": "div",
+      "classes": {
+        "dw": "抽屜外層",
+        "open": "打開",
+        "left": "從左側出來"
+      }
+    },
+    {
+      "name": "scrim",
+      "selector": ".dw-bd",
+      "element": "i",
+      "classes": {
+        "dw-bd": "遮罩"
+      }
+    },
+    {
+      "name": "panel",
+      "selector": ".dw-p",
+      "element": "div",
+      "classes": {
+        "dw-p": "面板"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "dialog"
+          ],
+          "required": true
+        },
+        "aria-labelledby": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "head",
+      "selector": ".dw-h",
+      "element": "div",
+      "classes": {
+        "dw-h": "標題列"
+      }
+    },
+    {
+      "name": "title",
+      "selector": ".dw-h > h2",
+      "element": "h2",
+      "classes": {}
+    },
+    {
+      "name": "body",
+      "selector": ".dw-b",
+      "element": "div",
+      "classes": {
+        "dw-b": "內容（可捲動）"
+      }
+    },
+    {
+      "name": "footer",
+      "selector": ".dw-f",
+      "element": "div",
+      "classes": {
+        "dw-f": "操作列"
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Esc",
+      "action": "關閉，焦點回到原按鈕"
+    },
+    {
+      "keys": "Tab",
+      "action": "只在抽屜內循環"
+    }
+  ],
+  "example": "<div class=\"dw open\"><i class=\"dw-bd\"></i><div class=\"dw-p\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dw-t\"><div class=\"dw-h\"><h2 id=\"dw-t\">D-0998 首頁輪播圖更新</h2><button class=\"b2 ico gh\" type=\"button\" aria-label=\"關閉\">…</button></div><div class=\"dw-b\">…</div><div class=\"dw-f\">…</div></div></div>"
+}

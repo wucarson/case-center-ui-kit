@@ -1,0 +1,67 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "countdown",
+  "title": "倒數",
+  "tier": "logic",
+  "logic": "core/countdown.ts",
+  "description": "距離某個時間還剩多久。<time datetime> 標示剩餘時間；數字用跳動數字滾過去；不是即時讀報區（讀屏讀到時才念，不會每秒念）。",
+  "use": "系統升級、報名截止、活動開始、維護時段倒數。",
+  "instead": [
+    {
+      "when": "一連串事件",
+      "use": "timeline"
+    },
+    {
+      "when": "一個會變的數字",
+      "use": "odometer"
+    },
+    {
+      "when": "工作進度",
+      "use": "progress"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".cd",
+      "element": "time",
+      "classes": {
+        "cd": "倒數（預設：大數字＋冒號）",
+        "tiles": "方塊：每個單位一格、標籤在下",
+        "inline": "行內：放在句子裡",
+        "warn": "剩餘時間少（琥珀）",
+        "end": "結束：數字變淡、方塊變平"
+      },
+      "attrs": {
+        "datetime": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "unit",
+      "selector": ".cd-u",
+      "element": "span",
+      "classes": {
+        "cd-u": "一個單位"
+      }
+    },
+    {
+      "name": "value",
+      "selector": ".cd-v",
+      "element": "b",
+      "classes": {
+        "cd-v": "數字"
+      }
+    },
+    {
+      "name": "label",
+      "selector": ".cd-l",
+      "element": "small",
+      "classes": {
+        "cd-l": "單位名稱"
+      }
+    }
+  ],
+  "example": "<time class=\"cd tiles\" datetime=\"P2DT14H5M30S\"><span class=\"cd-u\"><b class=\"cd-v\">02</b><small class=\"cd-l\">天</small></span>…</time>"
+}

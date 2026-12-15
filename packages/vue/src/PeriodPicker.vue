@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useFormBlur, useFormValue } from './form';
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { focusNth } from '@wucarson/amoebic-core/choice';
-import { periodIndex, periodKey, periodText, placePeriodPill } from '@wucarson/amoebic-core/date';
+import { periodIndex, periodKey, periodText, placePeriodPill, watchPeriodPill } from '@wucarson/amoebic-core/date';
 import { PERIODS, todayISO, type PeriodKey } from '@wucarson/amoebic-core/dates';
 import Icon from './Icon.vue';
 import type { StyleProp } from './util';
@@ -29,6 +29,9 @@ const pill = ref<HTMLElement>();
 const cur = computed(() => periodIndex(val.value));
 const range = computed(() => periodText(val.value, props.today ?? todayISO(), props.custom));
 watch(val, async () => { await nextTick(); placePeriodPill(ps.value, pill.value); }, { immediate: true });
+let unwatch = () => {};
+onMounted(() => { unwatch = watchPeriodPill(ps.value, pill.value); });
+onBeforeUnmount(() => unwatch());
 const onKey = (e: KeyboardEvent) => {
   const n = periodKey(cur.value, e.key);
   if (n === null || props.disabled) return;

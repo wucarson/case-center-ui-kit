@@ -7,7 +7,7 @@
   <header class="ly-top" [class.is-search]="find()">
     <div class="ly-top-start">
       <button ccButton variant="ghost" icon="menu" class="ly-top-menu" [attr.aria-label]="phone() ? (open() ? '關閉選單' : '開啟選單') : mini() ? '展開側欄' : '收合側欄'" [attr.aria-expanded]="phone() ? open() : !mini()" (click)="menu()"></button>
-      <nav class="ly-crumb" aria-label="麵包屑"><a href="#">{{ shell.brand.name }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ label(page()) }}</span></nav>
+      <nav ccBreadcrumb [items]="crumbs()" (navigate)="home($event.event)"></nav>
     </div>
     <div class="ly-top-end">
       <span class="ly-top-status"><span>連線正常</span></span>

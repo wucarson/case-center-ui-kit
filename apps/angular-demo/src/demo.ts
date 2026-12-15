@@ -23,6 +23,8 @@ import { DragSort } from '@wucarson/amoebic-angular';
 import { DataTable, DueCell, SortTh, TableCell } from '@wucarson/amoebic-angular';
 import { fieldCount } from '@wucarson/amoebic-core/field';
 import { Icon } from '@wucarson/amoebic-angular';
+import { Accordion, Breadcrumb, Busy, Drawer, DrawerFooter, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-angular';
+import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-angular';
 
 const only = new URLSearchParams(location.search).get('c');
 
@@ -35,11 +37,12 @@ const only = new URLSearchParams(location.search).get('c');
   imports: [
     NgTemplateOutlet, Button, Callout, Checkbox, CheckboxList, DetailTabs, EmptyState, Menu, MenuPanel, Pagination, RadioGroup, Segmented,
     Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TimePicker, Timeline, ListItem,
-    AvatarGroup, Combo, ConfirmDialog, DatePicker, FieldControl, FormField, Icon, InfoPopover, Tooltip, MultiSelect, PeriodPicker, Sidebar, Toast,
+    AvatarGroup, Combo, ConfirmDialog, DatePicker, FieldControl, FormField, Icon, InfoPopover, Tooltip, Accordion, Breadcrumb, Busy, Drawer, DrawerFooter, Progress, ProgressRing, RangeSlider, Slider, Spinner, MultiSelect, PeriodPicker, Sidebar, Toast,
     DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, Gauge, Meter, Sparkline, StatTrend, TagSearch, Upload, DataTable, DueCell, SortTh, TableCell,
+    Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime,
   ],
   host: { style: 'display: block' },
-  template: `@let refs = { switch: tSwitch, menu: tMenu, button: tButton, 'status-badge': tBadge, callout: tCallout, 'empty-state': tEmpty, timeline: tTimeline, 'list-item': tList, skeleton: tSkeleton, stepper: tStepper, checkbox: tCheckbox, 'radio-group': tRadio, segmented: tSegmented, tabs: tTabs, 'detail-tabs': tDetailTabs, 'star-toggle': tStar, pagination: tPagination, 'time-picker': tTime, 'form-field': tField, combo: tCombo, 'multi-select': tMulti, dialog: tDialog, toast: tToast, 'info-popover': tPopover, tooltip: tTooltip, 'date-picker': tDate, 'period-picker': tPeriod, sidebar: tSidebar, 'avatar-group': tAvatar, 'tag-search': tTagSearch, 'hold-to-confirm': tHold, 'drag-sort': tDrag, upload: tUpload, 'filter-chips': tChips, 'stat-row': tStat, 'segmented-bar': tSeg, 'stat-trend': tTrend, sparkline: tSpark, gauge: tGauge, meter: tMeter, 'data-table': tTable };
+  template: `@let refs = { switch: tSwitch, menu: tMenu, button: tButton, 'status-badge': tBadge, callout: tCallout, 'empty-state': tEmpty, timeline: tTimeline, 'list-item': tList, skeleton: tSkeleton, stepper: tStepper, checkbox: tCheckbox, 'radio-group': tRadio, segmented: tSegmented, tabs: tTabs, 'detail-tabs': tDetailTabs, 'star-toggle': tStar, pagination: tPagination, 'time-picker': tTime, 'form-field': tField, combo: tCombo, 'multi-select': tMulti, dialog: tDialog, toast: tToast, 'info-popover': tPopover, tooltip: tTooltip, progress: tProgress, spinner: tSpinner, breadcrumb: tCrumb, accordion: tAcc, drawer: tDrawer, slider: tSlider, 'date-picker': tDate, 'period-picker': tPeriod, sidebar: tSidebar, 'avatar-group': tAvatar, 'tag-search': tTagSearch, 'hold-to-confirm': tHold, 'drag-sort': tDrag, upload: tUpload, 'filter-chips': tChips, 'stat-row': tStat, 'segmented-bar': tSeg, 'stat-trend': tTrend, sparkline: tSpark, gauge: tGauge, meter: tMeter, 'data-table': tTable, 'data-list': tDli, uptime: tUpt, heatmap: tHm, countdown: tCd, odometer: tOdo, copy: tCpy, kbd: tKbd, mark: tMk };
   <main class="cases">
     @for (e of list; track e.name) {
       @for (c of e.cases; track c.id) {
@@ -103,6 +106,12 @@ const only = new URLSearchParams(location.search).get('c');
   <ng-template #tDialog let-p><div ccConfirmDialog [open]="p.open" [inline]="!!p.inline" [title]="p.title" [body]="p.body" [note]="p.note" [destructive]="!!p.destructive"></div></ng-template>
   <ng-template #tToast let-p><div ccToast [title]="p.title" [detail]="p.detail" [tone]="p.tone ?? 'ok'" [action]="p.action"></div></ng-template>
   <ng-template #tTooltip let-p><div class="tt-demo"><span [ccTooltip]="p.label" [shortcut]="p.shortcut" [side]="p.side ?? 'top'" [delay]="p.delay ?? 500" [defaultOpen]="!!p.defaultOpen"><button ccButton variant="outline" [icon]="p.icon" [attr.aria-label]="p.btn"></button></span></div></ng-template>
+  <ng-template #tProgress let-p>@if (p.ring) {<span ccProgressRing [label]="p.label" [value]="p.value" [size]="p.size ?? 'md'" [tone]="p.tone" [detail]="p.detail" [indeterminate]="!!p.indeterminate"></span>} @else {<div ccProgress [label]="p.label" [value]="p.value" [max]="p.max" [steps]="p.steps" [size]="p.size ?? 'md'" [tone]="p.tone" [detail]="p.detail" [valueText]="p.valueText" [indeterminate]="!!p.indeterminate"></div>}</ng-template>
+  <ng-template #tSpinner let-p>@if (p.button) {<button ccButton size="sm" [loading]="true">{{ p.button }}</button>} @else if (p.busy !== undefined) {<div ccBusy class="spn-box" style="width:100%" [busy]="p.busy" label="本月工單"><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div></div>} @else {<span ccSpinner [size]="p.size ?? 'md'" [text]="p.text"></span>}</ng-template>
+  <ng-template #tCrumb let-p><nav ccBreadcrumb [items]="p.items" [max]="p.max ?? 4" [defaultOpen]="!!p.defaultOpen" [style]="p.style ?? null"></nav></ng-template>
+  <ng-template #tAcc let-p><div ccAccordion [items]="p.items" [single]="!!p.single" [level]="p.level"></div></ng-template>
+  <ng-template #tDrawer let-p><div ccDrawer [inline]="true" [open]="true" [title]="p.title" [side]="p.side ?? 'right'" [style]="p.style"><dl class="dw-kv"><dt>負責人</dt><dd>李小美</dd><dt>到期日</dt><dd>11 月 20 日</dd><dt>狀態</dt><dd>進行中</dd></dl>@if (p.footer) {<div ccDrawerFooter><button ccButton variant="outline">取消</button><button ccButton size="sm">儲存</button></div>}</div></ng-template>
+  <ng-template #tSlider let-p>@if (p.range) {<div ccRangeSlider [label]="p.label" [value]="p.value" [max]="p.max ?? 100" [step]="p.step ?? 1" [format]="p.format"></div>} @else {<label ccSlider [label]="p.label" [value]="p.value" [step]="p.step ?? 1" [format]="p.format" [showValue]="p.showValue ?? true" [disabled]="!!p.disabled"></label>}</ng-template>
   <ng-template #tPopover let-p><div ccInfoPopover [label]="p.label" [value]="p.value" [valueNote]="p.valueNote" [defaultOpen]="!!p.defaultOpen" [openDelay]="p.openDelay ?? 150">{{ p.children }}</div></ng-template>
   <ng-template #tDate let-p><div ccDatePicker [disabled]="!!p.disabled" [value]="p.value" [label]="p.label" [help]="p.help" [min]="p.min" [today]="p.today" [open]="!!p.defaultOpen"></div></ng-template>
   <ng-template #tPeriod let-p><div ccPeriodPicker [disabled]="!!p.disabled" [value]="p.value" [today]="p.today" [custom]="p.custom" [style]="p.style ?? null"></div></ng-template>
@@ -119,13 +128,21 @@ const only = new URLSearchParams(location.search).get('c');
   <!-- 迷你趨勢線：row＝清單的一列；text＝放在句子裡（字串和線交錯） -->
   <ng-template #tSpark let-p>@if (p.row) {<div class="spl" style="width:100%"><div [class]="p.row.hi ? 'spr hi' : 'spr'"><span>{{ p.row.label }}</span><div ccSparkline [values]="p.values" [min]="p.min" [max]="p.max" [threshold]="p.threshold" [baseline]="p.baseline"></div><b class="num">{{ p.row.num }}</b></div></div>} @else {<p class="spk-p">@for (t of p.text; track $index) {@if (isText(t)) {{{ t }}} @else {<span ccSparkline [values]="t.values" [min]="t.min" [max]="t.max" [tone]="t.tone" [size]="t.size"></span>}}</p>}</ng-template>
   <ng-template #tGauge let-p><div ccGauge [label]="p.label" [value]="p.value" [min]="p.min ?? 0" [max]="p.max ?? 100" [warn]="p.warn" [danger]="p.danger" [unit]="p.unit ?? ''" [size]="p.size"></div></ng-template>
+  <ng-template #tDli let-p><dl ccDataList [items]="p.items" [ruled]="!!p.ruled" [stacked]="!!p.stacked"></dl></ng-template>
+  <ng-template #tUpt let-p><div ccUptime [label]="p.label" [summary]="p.summary" [days]="p.days" [size]="p.size ?? 'md'" [showRange]="p.showRange ?? true"></div></ng-template>
+  <ng-template #tHm let-p><div ccHeatmap [label]="p.label" [cells]="p.cells" [rows]="p.rows ?? 7" [rowLabels]="p.rowLabels ?? []" [colLabels]="p.colLabels ?? []" [unit]="p.unit" [size]="p.size ?? 'md'" [fill]="!!p.fill"></div></ng-template>
+  <ng-template #tCd let-p><time ccCountdown [to]="p.to" [remaining]="p.remaining" [variant]="p.variant ?? 'default'" [units]="p.units ?? 'dhms'" [warnWithin]="p.warnWithin"></time></ng-template>
+  <ng-template #tOdo let-p><span ccOdometer [value]="p.value"></span></ng-template>
+  <ng-template #tCpy let-p><span ccCopy [value]="p.value" [label]="p.label" [showValue]="p.showValue ?? true" [defaultCopied]="!!p.defaultCopied"></span></ng-template>
+  <ng-template #tKbd let-p><span ccKbd [keys]="p.keys" [raised]="!!p.raised" [mac]="p.mac" [pressed]="p.pressed"></span></ng-template>
+  <ng-template #tMk let-p>@if (p.text !== undefined) {<span ccHighlight [text]="p.text" [query]="p.query" [current]="p.current"></span>} @else {<mark ccMark [tone]="p.tone ?? 'default'">{{ p.children }}</mark>}</ng-template>
   <ng-template #tMeter let-p><div class="mts" style="width:100%"><div ccMeter [label]="p.label" [value]="p.value" [warn]="p.warn" [danger]="p.danger" [steps]="p.steps" [variant]="p.variant"></div></div></ng-template>
   <ng-template #tSeg let-p><div ccSegmentedBar [segments]="p.segments" [unit]="p.unit"></div></ng-template>
   <ng-template #tTable let-p>@if (p.badge) {<div ccDataTable [label]="p.label" [columns]="p.columns" [rows]="p.rows" [cols]="p.cols" [selectable]="!!p.selectable" [selected]="p.selected ?? []" [style]="p.style ?? null"><ng-template [ccCell]="p.badge" let-row><span ccStatusBadge [label]="row[p.badge]" [tone]="row.tone"></span></ng-template></div>} @else if (p.columns) {<div ccDataTable [label]="p.label" [columns]="p.columns" [rows]="p.rows" [sort]="p.sort ?? { key: null, dir: 'asc' }" [cols]="p.cols" [header]="p.header ?? true" [today]="p.today" [style]="p.style ?? null"></div>} @else if (p.state) {<span ccSortTh [label]="p.label" [state]="p.state"></span>} @else {<span ccDueCell [due]="p.due" [today]="p.today" [closed]="!!p.closed"></span>}</ng-template>`,
 })
 export class Demo {
   /** 有 Angular 外殼的元件（名稱＝shared/cases.ts 的 key；樣板對照在 template 的 refs） */
-  private static readonly NAMES = ['switch', 'menu', 'button', 'status-badge', 'callout', 'empty-state', 'timeline', 'list-item', 'skeleton', 'stepper', 'checkbox', 'radio-group', 'segmented', 'tabs', 'detail-tabs', 'star-toggle', 'pagination', 'time-picker', 'form-field', 'combo', 'multi-select', 'dialog', 'toast', 'info-popover', 'tooltip', 'date-picker', 'period-picker', 'sidebar', 'avatar-group', 'tag-search', 'hold-to-confirm', 'drag-sort', 'upload', 'filter-chips', 'stat-row', 'segmented-bar', 'stat-trend', 'sparkline', 'gauge', 'meter', 'data-table'];
+  private static readonly NAMES = ['switch', 'menu', 'button', 'status-badge', 'callout', 'empty-state', 'timeline', 'list-item', 'skeleton', 'stepper', 'checkbox', 'radio-group', 'segmented', 'tabs', 'detail-tabs', 'star-toggle', 'pagination', 'time-picker', 'form-field', 'combo', 'multi-select', 'dialog', 'toast', 'info-popover', 'tooltip', 'progress', 'spinner', 'breadcrumb', 'accordion', 'drawer', 'slider', 'date-picker', 'period-picker', 'sidebar', 'avatar-group', 'tag-search', 'hold-to-confirm', 'drag-sort', 'upload', 'filter-chips', 'stat-row', 'segmented-bar', 'stat-trend', 'sparkline', 'gauge', 'meter', 'data-table', 'data-list', 'uptime', 'heatmap', 'countdown', 'odometer', 'copy', 'kbd', 'mark'];
   protected readonly list = Demo.NAMES.filter((n) => !only || n === only).map((name) => ({ name, cases: CASES[name] ?? [] }));
   protected isText(t: unknown) { return typeof t === 'string'; }
   protected interact(c: Case) { return c.interact ? JSON.stringify(c.interact) : null; }

@@ -1,0 +1,98 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "progress",
+  "title": "進度條",
+  "tier": "logic",
+  "logic": "core/progress.ts",
+  "description": "已知完成比例的工作：上傳、匯出、步驟。數字寫在標籤旁、和條用同一單位；完成（ok）、失敗（bad）的顏色一定配文字；不知道比例時用不確定（等速來回）；圓環（.prg-r）放在空間小的地方。",
+  "use": "上傳、匯出、批次處理、步驟進度。",
+  "instead": [
+    {
+      "when": "不知道要多久",
+      "use": "spinner"
+    },
+    {
+      "when": "已知範圍的量測值（容量、分數）",
+      "use": "meter"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".prg",
+      "element": "div",
+      "classes": {
+        "prg": "進度條",
+        "sm": "細（4px）",
+        "lg": "粗（8px）",
+        "ok": "完成：成功色",
+        "bad": "失敗：危險色"
+      }
+    },
+    {
+      "name": "label",
+      "selector": ".prg > span",
+      "element": "span",
+      "classes": {}
+    },
+    {
+      "name": "detail",
+      "selector": ".prg > b",
+      "element": "b",
+      "classes": {}
+    },
+    {
+      "name": "track",
+      "selector": ".prg-t",
+      "element": "div",
+      "classes": {
+        "prg-t": "軌道",
+        "ind": "不確定：不給 aria-valuenow",
+        "stp": "分段"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "progressbar"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "fill",
+      "selector": ".prg-t > i",
+      "element": "i",
+      "classes": {
+        "on": "分段：已完成"
+      }
+    },
+    {
+      "name": "ring",
+      "selector": ".prg-r",
+      "element": "span",
+      "classes": {
+        "prg-r": "圓環",
+        "lg": "64px",
+        "ok": "完成",
+        "bad": "失敗",
+        "ind": "不確定：轉動"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "progressbar"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    }
+  ],
+  "example": "<div class=\"prg\"><span>上傳 3／5 個檔案</span><b>60%</b><div class=\"prg-t\" role=\"progressbar\" aria-label=\"上傳檔案\" aria-valuemin=\"0\" aria-valuemax=\"5\" aria-valuenow=\"3\" aria-valuetext=\"3／5 個檔案\"><i style=\"--p:60%\"></i></div></div>"
+}

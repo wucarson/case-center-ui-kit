@@ -1,0 +1,64 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "copy",
+  "title": "複製",
+  "tier": "logic",
+  "logic": "core/copy.ts",
+  "description": "把值複製到剪貼簿：值旁的小圖示鈕；複製後圖示變勾、提示「已複製」2 秒，讀屏也念「已複製」；焦點留在按鈕上；不支援剪貼簿時改成選取文字。",
+  "use": "案件編號、網址、API 金鑰。",
+  "instead": [
+    {
+      "when": "讓人改的值",
+      "use": "form-field"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".cpy-f",
+      "element": "span",
+      "classes": {
+        "cpy-f": "值＋複製鈕"
+      }
+    },
+    {
+      "name": "button",
+      "selector": ".cpy",
+      "element": "button",
+      "classes": {
+        "b2": "次要按鈕",
+        "ico": "只有圖示",
+        "gh": "透明底",
+        "cpy": "複製鈕（28px）",
+        "done": "剛複製完：圖示變勾",
+        "hv": "滑過",
+        "is-focus": "鍵盤聚焦"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      },
+      "label": "複製＋要複製什麼"
+    },
+    {
+      "name": "status",
+      "selector": ".cpy-s",
+      "element": "output",
+      "classes": {
+        "cpy-s": "讀屏的狀態文字（已複製）",
+        "sr-t": "只給讀屏"
+      }
+    },
+    {
+      "name": "tip",
+      "selector": ".cpy-f > .tt",
+      "element": "span",
+      "classes": {
+        "tt": "提示「已複製」",
+        "show": "顯示中"
+      }
+    }
+  ],
+  "example": "<span class=\"cpy-f\"><code>C-2087</code><button class=\"b2 ico gh cpy\" type=\"button\" aria-label=\"複製案件編號\">…</button><output class=\"cpy-s sr-t\"></output><span class=\"tt\" aria-hidden=\"true\">已複製</span></span>"
+}

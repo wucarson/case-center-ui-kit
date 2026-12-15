@@ -1,6 +1,6 @@
 # Amoebic UI
 
-> 個人用的介面元件庫：45 個元件、6 種版型、10 個積木，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
+> 個人用的介面元件庫：59 個元件、6 種版型、10 個積木，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
 
 用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；畫面用版型＋積木＋元件拼，不寫自訂 CSS；顏色、間距、字級用 token；要改外觀就改 `--state-*`、`--control-*`、`--color-*`；完成前跑 `npx amoebic check --changed`。
 
@@ -12,37 +12,50 @@
 - [AGENTS.md 範本](https://wucarson.github.io/case-center-ui-kit/templates/AGENTS.md)：複製到專案根目錄
 
 ## 元件規格
+- [摺疊面板（accordion）](https://wucarson.github.io/case-center-ui-kit/contracts/accordion.json)：常見問題、設定分組；次要、不必一次看完的內容。
 - [頭像群組（avatar-group）](https://wucarson.github.io/case-center-ui-kit/contracts/avatar-group.json)：列表、卡片上的負責人、成員。
 - [長條圖（bar-chart）](https://wucarson.github.io/case-center-ui-kit/contracts/bar-chart.json)：比較各類別的數量（每天告警數、各站點件數）。
+- [麵包屑（breadcrumb）](https://wucarson.github.io/case-center-ui-kit/contracts/breadcrumb.json)：兩層以上的頁面：詳情頁、設定子頁。
 - [按鈕（button）](https://wucarson.github.io/case-center-ui-kit/contracts/button.json)：執行一個動作：儲存、送出、取消、刪除。一個畫面只放一個主要按鈕。
 - [提示訊息（callout）](https://wucarson.github.io/case-center-ui-kit/contracts/callout.json)：說明、提醒、載入失敗等需要留在頁面上的訊息。
 - [核取方塊（checkbox）](https://wucarson.github.io/case-center-ui-kit/contracts/checkbox.json)：從清單中勾選多個項目，送出後才生效。
 - [下拉選單（combo）](https://wucarson.github.io/case-center-ui-kit/contracts/combo.json)：選項超過 5 個、或要能打字找的單選。
+- [複製（copy）](https://wucarson.github.io/case-center-ui-kit/contracts/copy.json)：案件編號、網址、API 金鑰。
+- [倒數（countdown）](https://wucarson.github.io/case-center-ui-kit/contracts/countdown.json)：系統升級、報名截止、活動開始、維護時段倒數。
+- [描述清單（data-list）](https://wucarson.github.io/case-center-ui-kit/contracts/data-list.json)：案件、工單、帳號的基本資料；詳情頁、抽屜、說明氣泡裡的摘要。
 - [資料表格（data-table）](https://wucarson.github.io/case-center-ui-kit/contracts/data-table.json)：案件、工單、專案列表；可勾選多列做批次處理（selectable，搭配 bulk-bar 積木）。
 - [日期選擇（date-picker）](https://wucarson.github.io/case-center-ui-kit/contracts/date-picker.json)：選一天，例：到期日、結束日期。
 - [詳情頁籤（detail-tabs）](https://wucarson.github.io/case-center-ui-kit/contracts/detail-tabs.json)：專案、案件詳情頁的主要分區。
 - [確認對話框（dialog）](https://wucarson.github.io/case-center-ui-kit/contracts/dialog.json)：刪除、結案等不能復原或影響範圍大的動作。
 - [拖移排序（drag-sort）](https://wucarson.github.io/case-center-ui-kit/contracts/drag-sort.json)：欄位顯示順序、覆核順序。
+- [側邊抽屜（drawer）](https://wucarson.github.io/case-center-ui-kit/contracts/drawer.json)：列表點一列看詳情；手機的篩選面板。
 - [空狀態（empty-state）](https://wucarson.github.io/case-center-ui-kit/contracts/empty-state.json)：列表、表格、面板沒有資料時。
 - [篩選標籤（filter-chips）](https://wucarson.github.io/case-center-ui-kit/contracts/filter-chips.json)：列表頁的篩選列。
 - [表單欄位（form-field）](https://wucarson.github.io/case-center-ui-kit/contracts/form-field.json)：表單裡的文字輸入；下拉、多選放進來時也用同一個外框。單選、勾選清單、日期要標籤與錯誤訊息時，用群組（group）。
 - [儀表（gauge）](https://wucarson.github.io/case-center-ui-kit/contracts/gauge.json)：CPU、溫度、負載率等有上下限的即時值；一個畫面 3–4 個以內。
+- [熱度格（heatmap）](https://wucarson.github.io/case-center-ui-kit/contracts/heatmap.json)：每日工單量（日曆格）；一週各時段的忙碌程度（時段格）。
 - [按住確認（hold-to-confirm）](https://wucarson.github.io/case-center-ui-kit/contracts/hold-to-confirm.json)：結案、送出審核這類不可逆、但不需要輸入資訊的動作。
 - [資訊提示（info-popover）](https://wucarson.github.io/case-center-ui-kit/contracts/info-popover.json)：指標的算法、欄位的意思等補充說明。
+- [按鍵（kbd）](https://wucarson.github.io/case-center-ui-kit/contracts/kbd.json)：快捷鍵說明；選單、提示旁的快捷鍵。
 - [折線圖（line-chart）](https://wucarson.github.io/case-center-ui-kit/contracts/line-chart.json)：看隨時間的趨勢（每月告警數、每小時負載）；同一時間軸、單位不同的量也可以同圖（發電量、日射量、PR）。
 - [列表項目（list-item）](https://wucarson.github.io/case-center-ui-kit/contracts/list-item.json)：通知、公告、活動紀錄這類一列一則訊息的資料。
+- [標記（mark）](https://wucarson.github.io/case-center-ui-kit/contracts/mark.json)：搜尋結果、篩選後的清單；一頁的重點詞。
 - [操作選單（menu）](https://wucarson.github.io/case-center-ui-kit/contracts/menu.json)：一列或一張卡片上的次要動作，常用動作仍放在外面。
 - [量表（meter）](https://wucarson.github.io/case-center-ui-kit/contracts/meter.json)：磁碟、記憶體、頻寬等使用量；多個項目並排比較；表格列裡的負載。
 - [多選下拉（multi-select）](https://wucarson.github.io/case-center-ui-kit/contracts/multi-select.json)：篩選條件（部門、客戶），可複選。
+- [跳動數字（odometer）](https://wucarson.github.io/case-center-ui-kit/contracts/odometer.json)：看的時候會變的數字：今日工單、線上人數、倒數的數字。
 - [分頁（pagination）](https://wucarson.github.io/case-center-ui-kit/contracts/pagination.json)：列表、表格超過一頁時。
 - [期間選擇（period-picker）](https://wucarson.github.io/case-center-ui-kit/contracts/period-picker.json)：報表、儀表板的資料期間。
 - [圓餅圖（pie-chart）](https://wucarson.github.io/case-center-ui-kit/contracts/pie-chart.json)：一個整體的組成比例（各類告警佔比），2–5 個部分。
+- [進度條（progress）](https://wucarson.github.io/case-center-ui-kit/contracts/progress.json)：上傳、匯出、批次處理、步驟進度。
 - [單選（radio-group）](https://wucarson.github.io/case-center-ui-kit/contracts/radio-group.json)：選項少、需要同時看到所有選項時。
 - [分段統計條（segmented-bar）](https://wucarson.github.io/case-center-ui-kit/contracts/segmented-bar.json)：工單狀態分布。
 - [分段切換（segmented）](https://wucarson.github.io/case-center-ui-kit/contracts/segmented.json)：切換檢視、時間範圍等短選項。
 - [側邊選單（sidebar）](https://wucarson.github.io/case-center-ui-kit/contracts/sidebar.json)：全站主要導覽。
 - [骨架（skeleton）](https://wucarson.github.io/case-center-ui-kit/contracts/skeleton.json)：人員列、卡片等載入中的佔位。
+- [滑桿（slider）](https://wucarson.github.io/case-center-ui-kit/contracts/slider.json)：透明度、音量、縮放；價格、日期等區間篩選。
 - [迷你趨勢線（sparkline）](https://wucarson.github.io/case-center-ui-kit/contracts/sparkline.json)：表格、清單、統計卡或句子裡看走勢（各站點負載、近 24 小時）。
+- [載入中（spinner）](https://wucarson.github.io/case-center-ui-kit/contracts/spinner.json)：按鈕送出中、檢查中；卡片、表格重新抓資料。
 - [堆疊圖（stacked-chart）](https://wucarson.github.io/case-center-ui-kit/contracts/stacked-chart.json)：同時看總量與組成（各區告警依等級）。
 - [追蹤星號（star-toggle）](https://wucarson.github.io/case-center-ui-kit/contracts/star-toggle.json)：追蹤案件、專案，之後在「我追蹤的」找得到。
 - [統計卡（stat-row）](https://wucarson.github.io/case-center-ui-kit/contracts/stat-row.json)：報表、總覽頁的 KPI。
@@ -57,6 +70,7 @@
 - [提示（toast）](https://wucarson.github.io/case-center-ui-kit/contracts/toast.json)：儲存、送出、移除之後告知結果；可附「復原」。
 - [提示（tooltip）](https://wucarson.github.io/case-center-ui-kit/contracts/tooltip.json)：只有圖示的按鈕、縮寫或被截斷的文字。
 - [檔案上傳（upload）](https://wucarson.github.io/case-center-ui-kit/contracts/upload.json)：案件、工單附件。
+- [運作狀況條（uptime）](https://wucarson.github.io/case-center-ui-kit/contracts/uptime.json)：服務狀態頁、戰情室的系統可用率；表格裡每個服務一列（小尺寸）。
 
 ## 版型
 - [儀表板（dashboard）](https://wucarson.github.io/case-center-ui-kit/layouts/dashboard.json)：一眼看整體數字、趨勢與需要處理的項目（例：報表、戰情室）。

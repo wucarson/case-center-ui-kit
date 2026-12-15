@@ -1,4 +1,4 @@
-import { Button, Sidebar, TagSearch } from '@wucarson/amoebic-react';
+import { Breadcrumb, Button, Sidebar, TagSearch } from '@wucarson/amoebic-react';
 import { useEffect, useState } from 'react';
 import { CASE_TAGS, SHELL, currentTheme, setTheme, shellPageLabel, watchShellSize } from '../../../shared/pages';
 import Dashboard from './dashboard';
@@ -24,7 +24,7 @@ export default function Shell() {
       <header className={find ? 'ly-top is-search' : 'ly-top'}>
         <div className="ly-top-start">
           <Button variant="ghost" icon="menu" className="ly-top-menu" aria-label={phone ? (open ? '關閉選單' : '開啟選單') : mini ? '展開側欄' : '收合側欄'} aria-expanded={phone ? open : !mini} onClick={menu} />
-          <nav className="ly-crumb" aria-label="麵包屑"><a href="#">{SHELL.brand.name}</a><span aria-hidden="true">/</span><span aria-current="page">{shellPageLabel(page)}</span></nav>
+          <Breadcrumb items={[{ label: SHELL.brand.name, href: '#' }, { label: shellPageLabel(page) }]} onNavigate={(_, e) => { e.preventDefault(); setPage('home'); }} />
         </div>
         <div className="ly-top-end">
           <span className="ly-top-status"><span>連線正常</span></span>

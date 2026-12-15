@@ -11,3 +11,12 @@ html, body { margin: 0; background: var(--card); color: var(--ink); font-size: 1
 .case > :is(.tsr, .hold-c, .drg, .up, .chips, .stats, .sb) { width: 100%; }
 .case > :is(.tsr, .drg, .chips) { align-self: start; }
 .case:is([data-c="upload"], [data-c="stat-row"], [data-c="segmented-bar"]) { width: 460px; }
+/* 第 1 批：寬版元件；示意內容（區域重新載入的統計、抽屜的欄位清單）的樣式同展示牆 */
+.case:is([data-c="breadcrumb"], [data-c="accordion"], [data-c="drawer"]) { width: 460px; }
+.case > :is(nav, .acc, .dw, .sld-w) { width: 100%; }
+.spn-box { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); color: var(--muted); }
+.spn-box > div { display: flex; justify-content: space-between; }
+.spn-box b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.dw-kv { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 16px; margin: 0; }
+.dw-kv dt { color: var(--weak); }
+.dw-kv dd { margin: 0; color: var(--ink); }

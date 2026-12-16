@@ -4986,13 +4986,16 @@ window.B3 = (() => {
   // 分類轉場期間暫停示範動畫（不動播放鈕的狀態）
   let hush = false, hushT = 0;
   const hushFor = (ms) => { hush = true; document.body.classList.add('hush'); clearTimeout(hushT); hushT = setTimeout(() => { hush = false; document.body.classList.remove('hush'); }, ms); };
+  // 預覽頁：詳細頁拖曳寬度時暫停示範（內容不會邊拖邊展開、收合，高度不亂跳），放開後恢復
+  addEventListener('message', (e) => { if (e.data?.type !== 'wall-hush' || !document.documentElement.classList.contains('pv-mode')) return; if (e.data.on) { hush = true; document.body.classList.add('hush'); clearTimeout(hushT); } else hushFor(250); });
   const sleep = ms => new Promise(res => { const tick = () => (paused || hush) ? setTimeout(tick, 200) : res(); setTimeout(tick, ms * PACE); });
   const loop = (delay, fn) => { (async () => { await sleep(delay); for (;;) await fn(); })().catch(console.error); };
   /* 詳細頁的「暫停這張示範」：held 裡的卡片，循環停在下一個 sleep；HOLD[id] 提供暫停後可以直接用滑鼠操作的行為 */
   const held = new Set(), HOLD = {};
   /* 牆上的卡片只在滑過、鍵盤聚焦時播放示範（整面牆不會一直在動）；詳細頁、單張預覽頁、觸控裝置照常播放 */
   const awake = new Set(), canHover = matchMedia('(hover: hover) and (pointer: fine)');
-  const isAwake = (id) => !canHover.matches || awake.has(id) || document.documentElement.classList.contains('pv-mode') || !!document.getElementById(id)?.closest('#detail');
+  // 單張預覽頁只播這張卡片（其他藏起來的卡片不跑循環，也不會把共用提示框叫出來）
+  const isAwake = (id) => document.documentElement.classList.contains('pv-mode') ? !!document.getElementById(id)?.classList.contains('pv-on') : (!canHover.matches || awake.has(id) || !!document.getElementById(id)?.closest('#detail'));
   const wake = (e, on) => { const c = e.target.closest?.('#wall > .cell'); if (!c) return; if (on) awake.add(c.id); else if (!c.matches(':hover') && !c.contains(document.activeElement)) awake.delete(c.id); };
   document.addEventListener('pointerover', (e) => wake(e, true)); document.addEventListener('pointerout', (e) => { if (!e.relatedTarget || !e.target.closest?.('#wall > .cell')?.contains(e.relatedTarget)) wake(e, false); });
   document.addEventListener('focusin', (e) => wake(e, true)); document.addEventListener('focusout', (e) => setTimeout(() => wake(e, false), 0));
@@ -13855,7 +13858,9 @@ ${aiComponents(id)}`;
     addEventListener('wall-primary', dtPcPaint);
     const DEVS = [[0, '桌機', '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/></svg>'], [768, '平板（768）', '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg>'], [375, '手機（375）', '<svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="18" rx="2"/><path d="M11 18h2"/></svg>']];
     let lyErrCase = '404';   // 錯誤頁詳細頁目前選的情況
-    const pvUrl = (id) => { const u = new URL(location.href); u.hash = ''; u.search = '?preview=' + SLUG[id] + (id === 'l-error' && lyErrCase !== '404' ? '&case=' + lyErrCase : ''); return u.href; };
+    let deskSz = null;   // 桌機卡片尺寸：預覽框裡的卡片照這個寬度，空間不夠才縮
+    const measureDesk = () => { const c = dt && $('.dt-stage > .cell', dt); if (c && c.offsetWidth) deskSz = { id: dtId, w: c.offsetWidth, h: c.offsetHeight }; };
+    const pvUrl = (id) => { const u = new URL(location.href); u.hash = ''; u.search = '?preview=' + SLUG[id] + (id === 'l-error' && lyErrCase !== '404' ? '&case=' + lyErrCase : '') + (deskSz?.id === id ? '&cw=' + deskSz.w + '&ch=' + deskSz.h : ''); return u.href; };
     // 錯誤頁詳細頁：工具列的錯誤情況下拉（沿用 .dd 下拉；分「外框內」「整頁」兩組；網址記住 #error-page?case=429）
     const errCase = (k) => window.__lyErr?.cases.find((c) => c.k === k);
     const errIc = (c) => `<i aria-hidden="true"><svg viewBox="0 0 24 24">${c.ic}</svg></i>`;
@@ -13927,7 +13932,8 @@ ${aiComponents(id)}`;
     function makeFrame(st) {
       let f = $('.dt-frame', st);
       if (f && f.dataset.pv !== dtId) { f.remove(); f = null; }
-      if (!f) { f = document.createElement('iframe'); f.dataset.pv = dtId; f.className = 'dt-frame'; f.setAttribute('scrolling', 'no'); f.title = TITLE[dtId] + '（預覽）'; f.loading = 'eager'; f.addEventListener('load', () => syncFrame(f)); f.src = pvUrl(dtId); st.append(f); }
+      if (!f) measureDesk();
+      if (!f) { f = document.createElement('iframe'); f.dataset.pv = dtId; if (deskSz?.id === dtId) f.style.height = deskSz.h + 84 + 'px';   /* 框高先用桌機卡片高度＋預覽頁上下留白，等預覽頁回報，切換時不跳；藏起來時的回報不算（量到的是 0） */ f.className = 'dt-frame'; f.setAttribute('scrolling', 'no'); f.title = TITLE[dtId] + '（預覽）'; f.loading = 'eager'; f.addEventListener('load', () => syncFrame(f)); f.src = pvUrl(dtId); st.append(f); }
       return f;
     }
     dt.addEventListener('pointerover', (e) => { const g = e.target.closest('.dt-grip'); if (g && dtId) makeFrame(g.closest('.dt-stage')); });
@@ -13944,7 +13950,7 @@ ${aiComponents(id)}`;
       placeGrip();
     }
     // 預覽頁回報自己的高度；主題、語言、深淺色改了就再同步一次
-    addEventListener('message', (e) => { const m = e.data, f = dt && $('.dt-frame', dt); if (m?.type === 'wall-pv-h' && f && e.source === f.contentWindow) f.style.height = Math.max(200, m.h) + 'px'; });   // 框高＝預覽內容高度（不設上限，不出捲軸）
+    addEventListener('message', (e) => { const m = e.data, f = dt && $('.dt-frame', dt); if (m?.type === 'wall-pv-h' && f && e.source === f.contentWindow && f.closest('.dt-stage.dev')) f.style.height = Math.max(200, m.h) + 'px'; });   // 框高＝預覽內容高度（不設上限，不出捲軸）
     new MutationObserver(() => { const f = dt && $('.dt-frame', dt); if (f) syncFrame(f); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-ui', 'style', 'lang', 'class', 'data-tabs', 'data-density'] });
     // 詳細頁進場：各區塊由上到下淡入上移（標題區 → 展示台 → 頁籤與指南／規格 → 相關元件 → 上下一個）
     // 每次進詳細頁都播（從元件牆點入、相關元件、上下一個、直接開網址）；動畫速度照外觀設定，減少動態時不播
@@ -14079,14 +14085,16 @@ ${aiComponents(id)}`;
       if (cell) {
         cell.hidden = false; cell.classList.add('pv-on'); document.title = TITLE[id] + '・預覽';
         if (id === 'l-error') window.__lyErr?.set(new URLSearchParams(location.search).get('case') || '404', false);
-        const fit = () => {   // 尺寸照牆上這個寬度時的實際大小：暫時拿掉預覽模式量一次（同一個工作內，不會畫出來）
+        // 尺寸：照桌機卡片寬度（網址的 cw／ch），預覽框比它窄才跟著縮：縮窄時不會忽大忽小，也不用重新量
+        // 沒帶尺寸（直接開預覽網址、詳細頁一進來就是平板／手機）：照牆上這個寬度時的大小量一次
+        const q = new URLSearchParams(location.search), cw = +q.get('cw'), ch = +q.get('ch');
+        const fit = cw ? () => { cell.style.width = Math.min(cw, innerWidth - 32) + 'px'; cell.style.height = 'auto'; cell.style.minHeight = ch ? ch + 'px' : ''; } : () => {   // 暫時拿掉預覽模式量一次（同一個工作內，不會畫出來）
           const de = document.documentElement; cell.style.width = cell.style.height = cell.style.minHeight = ''; de.classList.remove('pv-mode');
           const r = cell.getBoundingClientRect(); de.classList.add('pv-mode');
           cell.style.width = Math.min(r.width, innerWidth - 32) + 'px'; cell.style.height = 'auto'; cell.style.minHeight = r.height + 'px'; cell.dataset.w = r.width;
         };
         fit();
-        let fitT = 0;
-        addEventListener('resize', () => { cell.style.width = Math.min(+cell.dataset.w || cell.offsetWidth, innerWidth - 32) + 'px'; clearTimeout(fitT); fitT = setTimeout(fit, 160); });
+        addEventListener('resize', () => { cell.style.width = Math.min(cw || +cell.dataset.w || cell.offsetWidth, innerWidth - 32) + 'px'; });
         const report = () => { if (parent !== window) parent.postMessage({ type: 'wall-pv-h', h: Math.ceil(cell.getBoundingClientRect().bottom + 24) }, '*'); };
         new ResizeObserver(report).observe(cell); report();
       }
@@ -14115,9 +14123,11 @@ ${aiComponents(id)}`;
       const g = e.target.closest('.dt-grip'); if (!g) return;
       e.preventDefault(); g.setPointerCapture(e.pointerId);
       const st = $('.dt-stage', dt); st.classList.add('drag');
+      const hushPv = (on) => { try { $('.dt-frame', st)?.contentWindow?.postMessage({ type: 'wall-hush', on }, '*'); } catch (err) {} };   // 拖曳中暫停預覽框裡的示範
+      hushPv(true);
       let raf = 0, cx = 0;
-      const mv = (ev) => { cx = ev.clientX; if (!raf) raf = requestAnimationFrame(() => { raf = 0; const r = st.getBoundingClientRect(); setWidth(2 * (cx - (r.left + r.width / 2)), true); }); };   // 每幀最多調一次寬度
-      const up = () => { cancelAnimationFrame(raf); raf = 0; if (devW) setWidth(devW); st.classList.remove('drag'); g.removeEventListener('pointermove', mv); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up); };
+      const mv = (ev) => { cx = ev.clientX; if (!raf) raf = requestAnimationFrame(() => { raf = 0; const r = st.getBoundingClientRect(); setWidth(2 * (cx - (r.left + r.width / 2)), true); hushPv(true); }); };   // 每幀最多調一次寬度
+      const up = () => { cancelAnimationFrame(raf); raf = 0; if (devW) setWidth(devW); hushPv(false); st.classList.remove('drag'); g.removeEventListener('pointermove', mv); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up); };
       g.addEventListener('pointermove', mv); g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
     });
     dt.addEventListener('dblclick', (e) => { if (e.target.closest('.dt-grip')) setDev(0); });

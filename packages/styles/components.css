@@ -1643,7 +1643,12 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
 .busy::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; background: color-mix(in srgb, var(--surface) 72%, transparent); opacity: 0; pointer-events: none; transition: opacity calc(.15s * var(--dur)); }
 .busy::before { content: ""; position: absolute; z-index: 3; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; color: var(--primary); background: conic-gradient(from 90deg, color-mix(in srgb, currentColor 12%, transparent) 0 15%, currentColor); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px + .5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px + .5px)); opacity: 0; pointer-events: none; animation: spin calc(.72s * var(--dur)) linear infinite; transition: opacity calc(.15s * var(--dur)); }
 .busy[aria-busy="true"]::after, .busy[aria-busy="true"]::before { opacity: 1; transition-delay: calc(.16s * var(--dur)); }
-@media (prefers-reduced-motion: reduce) { .spn, .busy::before { animation-duration: 1.8s; } }
+/* 帶文字（.busy-l）：轉圈＋「更新中」放在浮起的小膠囊，取代單獨的轉圈；不更新時藏起來（讀屏也不唸） */
+.busy:has(> .busy-l)::before { display: none; }
+.busy-l { position: absolute; z-index: 3; left: 50%; top: 50%; translate: -50% -50%; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; border: 1px solid var(--card-edge); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--shadow-lift); color: var(--muted); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; scale: .9; transition: opacity calc(.15s * var(--dur)), scale calc(.3s * var(--dur)) var(--spring, ease), visibility 0s linear calc(.15s * var(--dur)); }
+.busy-l .spn { color: var(--primary); }
+.busy[aria-busy="true"] > .busy-l { opacity: 1; visibility: visible; scale: 1; transition-delay: calc(.16s * var(--dur)); }
+@media (prefers-reduced-motion: reduce) { .spn, .busy::before { animation-duration: 1.8s; } .busy-l { transition-duration: 0s; } }
 /* 麵包屑 Breadcrumb：nav > ol.bc；分隔符號用樣式畫（不讀出）；最後一層 aria-current="page"、不可點；太長截斷；中間層級收成「…」選單；手機只顯示上一層（.up） */
 .bc { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; margin: 0; padding: 0; list-style: none; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); color: var(--weak); }
 .bc > li { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
@@ -1903,6 +1908,77 @@ dialog.cmdp-dl > .cmdp { max-height: 76vh; }
 .split:has(> .split-h.is-drag) { user-select: none; }
 .split.dis > .split-h { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .split-h > i { transition: none; } }
+
+/* 全寬公告條 Banner：頁面頂端一整條；資訊、成功、警告、危險四種語氣（底色＋圖示＋文字，不靠顏色）；可帶一個操作、可關閉（高度收起） */
+.bnr-w { container-type: inline-size; width: 100%; display: grid; grid-template-rows: 1fr; min-width: 0; transition: grid-template-rows calc(.3s * var(--dur)) var(--ease), opacity calc(.2s * var(--dur)) var(--ease); }
+.bnr-w > .bnr { min-height: 0; overflow: hidden; transition: padding calc(.3s * var(--dur)) var(--ease), border-width calc(.3s * var(--dur)) var(--ease); }
+.bnr-w.gone { grid-template-rows: 0fr; opacity: 0; }
+.bnr { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 6px 6px 14px; border: 1px solid; border-radius: var(--r-lg); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); }
+.bnr-w.gone > .bnr { border-width: 0; padding-block: 0; }
+.bnr.info { background: var(--info-bg); color: var(--info-fg); border-color: color-mix(in srgb, var(--info-fg) 30%, transparent); }
+.bnr.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: color-mix(in srgb, var(--ok-fg) 30%, transparent); }
+.bnr.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: color-mix(in srgb, var(--warn-fg) 30%, transparent); }
+.bnr.dng { background: var(--danger-bg); color: var(--danger-fg); border-color: color-mix(in srgb, var(--danger-fg) 30%, transparent); }
+.bnr > .ic { flex: none; width: 18px; height: 18px; }
+.bnr-t { flex: 1; min-width: 0; margin: 0; padding: 6px 0; }
+.bnr-t strong { font-weight: 700; margin-right: 6px; }
+.bnr-a, .bnr-x { flex: none; display: inline-grid; place-items: center; height: 32px; border: 0; border-radius: max(4px, calc(var(--r-lg) - 6px)); background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; transition: background calc(.15s * var(--dur)), scale calc(.15s * var(--dur)); }
+.bnr-a { padding: 0 12px; background: color-mix(in srgb, currentColor 10%, transparent); }
+.bnr-x { width: 32px; }
+.bnr-x .ic { width: 16px; height: 16px; opacity: .75; }
+.bnr-a.hv { background: color-mix(in srgb, currentColor 18%, transparent); }
+.bnr-x.hv { background: color-mix(in srgb, currentColor 12%, transparent); }
+@media (hover: hover) and (pointer: fine) { .bnr-a:hover { background: color-mix(in srgb, currentColor 18%, transparent); } .bnr-x:hover { background: color-mix(in srgb, currentColor 12%, transparent); } }
+.bnr-a.is-press, .bnr-a:active, .bnr-x.is-press, .bnr-x:active { scale: .96; background: color-mix(in srgb, currentColor 22%, transparent); }
+.bnr :is(.bnr-a, .bnr-x):focus-visible, .bnr :is(.bnr-a, .bnr-x).is-focus { outline: 3px solid var(--focus); outline-offset: 1px; }
+@container (max-width: 480px) { .bnr { flex-wrap: wrap; row-gap: 0; } .bnr-t { flex-basis: calc(100% - 80px); } .bnr-a { order: 3; margin: 0 0 4px 28px; } }
+@media (prefers-reduced-motion: reduce) { .bnr-w, .bnr-w > .bnr { transition: none; } }
+
+/* 捲動區 Scroll area：原生捲動；內容超出時，還有內容的那一端淡出（mask），捲到底那端就不淡；可用鍵盤捲（tabindex=0、role=region＋名稱） */
+@property --scra-a { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --scra-b { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.scra { --scra-fade: 28px; position: relative; display: flex; flex-direction: column; width: 100%; min-width: 0; min-height: 0; max-height: var(--scra-h, none); }
+.scra-v { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 22%, transparent) transparent; border-radius: inherit; outline: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--scra-a), #000 calc(100% - var(--scra-b)), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--scra-a), #000 calc(100% - var(--scra-b)), transparent 100%);
+  transition: --scra-a calc(.2s * var(--dur)) var(--ease), --scra-b calc(.2s * var(--dur)) var(--ease); }
+.scra.h .scra-v { overflow-y: hidden; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--scra-a), #000 calc(100% - var(--scra-b)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--scra-a), #000 calc(100% - var(--scra-b)), transparent 100%); }
+.scra-v.fa { --scra-a: var(--scra-fade); }
+.scra-v.fb { --scra-b: var(--scra-fade); }
+.scra-v::-webkit-scrollbar { width: 6px; height: 6px; }
+.scra-v::-webkit-scrollbar-thumb { border-radius: 3px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.scra-v::-webkit-scrollbar-track { background: transparent; }
+.scra:has(> .scra-v:focus-visible), .scra:has(> .scra-v.is-focus) { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: var(--r-md); }
+@media (prefers-reduced-motion: reduce) { .scra-v { transition: none; } }
+
+/* 數字輸入 Number input：減、加按鈕夾著數字欄位（role=spinbutton）；長按連續加減（越按越快）；到上下限那顆按鈕停用；可直接輸入，離開時夾回範圍並對齊間距 */
+.numin { --num-w: 4ch; display: inline-flex; align-items: stretch; height: 40px; max-width: 100%; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--field); box-shadow: var(--inset); font-size: calc(14px * var(--fs-k) * var(--rk, 1)); transition: border-color calc(.15s * var(--dur)), box-shadow calc(.15s * var(--dur)); }
+.numin.sm { height: 32px; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); }
+.num-b { flex: none; display: grid; place-items: center; width: 38px; padding: 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; transition: background calc(.12s * var(--dur)), color calc(.12s * var(--dur)); }
+.numin.sm .num-b { width: 30px; }
+.num-b.dec { border-radius: calc(var(--r-md) - 1px) 0 0 calc(var(--r-md) - 1px); }
+.num-b.inc { border-radius: 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0; }
+.num-b .ic { width: 16px; height: 16px; transition: scale calc(.15s * var(--dur)) var(--spring, var(--ease)); }
+.num-b.hv { background: var(--hover); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .num-b:not(:disabled):hover { background: var(--hover); color: var(--ink); } }
+.num-b.is-press, .num-b:not(:disabled):active { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); }
+.num-b.is-press .ic, .num-b:not(:disabled):active .ic { scale: .82; }
+.num-b:disabled { color: var(--state-disabled-fg); opacity: .5; cursor: default; }
+.num-f { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 0 6px; border-inline: 1px solid var(--line-subtle); cursor: text; }
+.num-f input { width: calc(var(--num-w) + 2px); field-sizing: content; min-width: 2ch; max-width: 100%; padding: 0; border: 0; background: none; outline: none; font: inherit; font-weight: 600; color: var(--ink); text-align: center; font-variant-numeric: tabular-nums; }
+.num-f:has(.num-u) input { text-align: right; }
+.num-u { flex: none; color: var(--weak); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); }
+.numin:focus-within, .numin.is-focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus); }
+.numin.bad { border-color: var(--danger-fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 22%, transparent); }
+.numin.dis, .numin.ro { background: var(--soft); box-shadow: none; border-color: var(--line-subtle); }
+.numin.dis .num-f input, .numin.dis .num-u { color: var(--state-disabled-fg); }
+.numin.ro .num-f input { color: var(--muted); font-weight: 500; }
+.numin.ro .num-b { display: none; }
+.numin.ro .num-f { border: 0; justify-content: flex-start; padding: 0 12px; }
+.numin.is-focus, .scra-v.is-focus { outline: none; }   /* 示範狀態不套用通用的外框與縮小（各自已有聚焦、按下樣式） */
+.num-b.is-press, .bnr :is(.bnr-a, .bnr-x).is-press { transform: none; }
+
+.ff .numin { display: flex; width: 100%; }
+@media (prefers-reduced-motion: reduce) { .num-b .ic { transition: none; } }
 
 /* 統計卡、趨勢統計卡：右上角圖示（選用）：32px 淡色底塊＋18px 圖示，不佔內容的位置；重點卡用淡主色；不用紅綠（紅綠只留給變化值） */
 .stat:has(> .st-ic) { position: relative; }

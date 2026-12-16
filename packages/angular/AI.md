@@ -60,11 +60,12 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 區塊標題＋動作（section-actions） | `.ly-panel-head`＋`<button ccButton>`（Button） | 卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。 |
 | 表單操作列（form-actions） | `<button ccButton>`（Button）＋`<button ccButton>`（Button） | 表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。 |
 
-## 元件（62 個）
+## 元件（65 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
 |---|---|---|---|
 | 摺疊面板（accordion） | `<div ccAccordion>`（Accordion） | 常見問題、設定分組；次要、不必一次看完的內容。 | 每列都要看 → 直接展開寫在頁面上；切換不同內容 → `<div ccTabs>`（Tabs） |
 | 頭像群組（avatar-group） | `<div ccAvatarGroup>`（AvatarGroup） | 列表、卡片上的負責人、成員。 | 需要看到完整名單 → `<div ccDataTable>`（DataTable） |
+| 全寬公告條（banner） | `<div ccBanner>`（Banner） | 影響整個系統的訊息：維護預告、新版本上線、通訊中斷、資料延遲。 | 只跟頁面某一區有關的提示 → `<div ccCallout>`（Callout）；操作結果的短暫回饋 → `<div ccToaster>`（Toaster） |
 | 長條圖（bar-chart） | `<div ccBarChart>`（BarChart） | 比較各類別的數量（每天告警數、各站點件數）。 | 看隨時間的趨勢 → `<div ccLineChart>`（LineChart）；每根要再分組成 → `<div ccStackedChart>`（StackedChart）；類別超過 12 個或要精確比對 → `<div ccDataTable>`（DataTable） |
 | 麵包屑（breadcrumb） | `<div ccBreadcrumb>`（Breadcrumb） | 兩層以上的頁面：詳情頁、設定子頁。 | 只有一層 → 不放；同層切換 → `<div ccTabs>`（Tabs） |
 | 按鈕（button） | `<button ccButton>`（Button） | 執行一個動作：儲存、送出、取消、刪除。一個畫面只放一個主要按鈕。 | 前往另一頁，而且是句子的一部分 → 連結；立即切換開或關 → `<div ccSwitch>`（Switch） |
@@ -95,12 +96,14 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 操作選單（menu） | `<div ccMenu>`（Menu）、`<div ccMenuPanel>`（MenuPanel） | 一列或一張卡片上的次要動作，常用動作仍放在外面。 | 只有一到兩個動作 → `<button ccButton>`（Button）；是在選一個值，不是執行動作 → `<div ccCombo>`（Combo） |
 | 量表（meter） | `<div ccMeter>`（Meter） | 磁碟、記憶體、頻寬等使用量；多個項目並排比較；表格列裡的負載。 | 數字本身是重點、只有一兩個值 → `<div ccGauge>`（Gauge）；工作完成多少 → 進度條，不用量表 |
 | 多選下拉（multi-select） | `<div ccMultiSelect>`（MultiSelect） | 篩選條件（部門、客戶），可複選。 | 只能選一個 → `<div ccCombo>`（Combo） |
+| 數字輸入（number-input） | `<div ccNumberInput>`（NumberInput） | 要精確數字、範圍不大的設定：門檻、更新頻率、每頁筆數、功率設定值。 | 位置比精確數字重要 → `<div ccSlider>`（Slider）；少數幾個固定選項 → `<div ccSegmented>`（Segmented） |
 | 跳動數字（odometer） | `<div ccOdometer>`（Odometer） | 看的時候會變的數字：今日工單、線上人數、倒數的數字。 | 看一次、不會變的數字 → `<div ccStatRow>`（StatRow） |
 | 分頁（pagination） | `<div ccPagination>`（Pagination） | 列表、表格超過一頁時。 | 資料不多 → 一次顯示完，不分頁 |
 | 期間選擇（period-picker） | `<div ccPeriodPicker>`（PeriodPicker） | 報表、儀表板的資料期間。 | 只選一天 → `<div ccDatePicker>`（DatePicker） |
 | 圓餅圖（pie-chart） | `<div ccPieChart>`（PieChart） | 一個整體的組成比例（各類告警佔比），2–5 個部分。 | 部分超過 5 個或比例接近 → `<div ccBarChart>`（BarChart）；只是狀態分布、不需要圓形 → `<div ccSegmentedBar>`（SegmentedBar） |
 | 進度條（progress） | `<div ccProgress>`（Progress） | 上傳、匯出、批次處理、步驟進度。 | 不知道要多久 → `<div ccSpinner>`（Spinner）；已知範圍的量測值（容量、分數） → `<div ccMeter>`（Meter） |
 | 單選（radio-group） | `<div ccRadioGroup>`（RadioGroup） | 選項少、需要同時看到所有選項時。 | 選項超過 5 個 → `<div ccCombo>`（Combo）；切換檢視或篩選，選項很短 → `<div ccSegmented>`（Segmented） |
+| 捲動區（scroll-area） | `<div ccScrollArea>`（ScrollArea） | 固定高度的卡片裡放會變長的清單：即時告警、事件紀錄；放不下的一排標籤橫向捲動。 | 整頁捲動 → 不用包，交給頁面；大量資料要翻頁 → `<div ccPagination>`（Pagination） |
 | 分段統計條（segmented-bar） | `<div ccSegmentedBar>`（SegmentedBar） | 工單狀態分布。 | 分類超過 5 個 → 長條圖 |
 | 分段切換（segmented） | `<div ccSegmented>`（Segmented） | 切換檢視、時間範圍等短選項。 | 選項文字長或需要說明 → `<div ccRadioGroup>`（RadioGroup） |
 | 側邊選單（sidebar） | `<div ccSidebar>`（Sidebar） | 全站主要導覽。 | 同一頁內切換內容 → `<div ccTabs>`（Tabs） |

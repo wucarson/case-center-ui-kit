@@ -1,0 +1,56 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "scroll-area",
+  "title": "捲動區",
+  "tier": "logic",
+  "logic": "core/scroll.ts",
+  "description": "原生捲動；內容超出時，還有內容的那一端淡出（.fa 前端、.fb 後端），捲到底那端就不淡。內容超出才可用鍵盤聚焦（tabindex=\"0\"、role=\"region\"＋名稱）。直向或橫向（.h）。",
+  "use": "固定高度的卡片裡放會變長的清單：即時告警、事件紀錄；放不下的一排標籤橫向捲動。",
+  "instead": [
+    {
+      "when": "整頁捲動",
+      "use": "不用包，交給頁面"
+    },
+    {
+      "when": "大量資料要翻頁",
+      "use": "pagination"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".scra",
+      "element": "div",
+      "classes": {
+        "scra": "捲動區（--scra-h＝最大高度）",
+        "h": "橫向"
+      }
+    },
+    {
+      "name": "viewport",
+      "selector": ".scra > .scra-v",
+      "element": "div",
+      "classes": {
+        "scra-v": "捲動的內容",
+        "fa": "前端還有內容（淡出）",
+        "fb": "後端還有內容（淡出）",
+        "is-focus": "鍵盤聚焦"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "region"
+          ],
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0"
+          ]
+        }
+      },
+      "label": "區域名稱，例：即時告警"
+    }
+  ],
+  "example": "<div class=\"scra\" style=\"--scra-h:240px\"><div class=\"scra-v fb\" role=\"region\" tabindex=\"0\" aria-label=\"即時告警\">…清單…</div></div>"
+}

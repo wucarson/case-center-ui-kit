@@ -56,3 +56,6 @@ export { Mark, Highlight, type MarkProps, type HighlightProps } from './Mark';
 export { Tree, type TreeProps, type TreeNode } from './Tree';
 export { CommandPalette, type CommandPaletteProps, type CommandGroup, type CommandItem } from './CommandPalette';
 export { Splitter, type SplitterProps } from './Splitter';
+export { Banner, type BannerProps } from './Banner';
+export { ScrollArea, type ScrollAreaProps } from './ScrollArea';
+export { NumberInput, type NumberInputProps } from './NumberInput';

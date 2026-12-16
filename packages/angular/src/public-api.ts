@@ -40,3 +40,6 @@ export * from './mark';
 export * from './tree';
 export * from './command';
 export * from './splitter';
+export * from './banner';
+export * from './scroll-area';
+export * from './number-input';

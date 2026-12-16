@@ -4,7 +4,7 @@
   "title": "載入中",
   "tier": "logic",
   "logic": "core/progress.ts",
-  "description": "不知道要多久的等待：按鈕、文字旁的轉圈，顏色跟著文字；旁邊有文字時轉圈 aria-hidden、文字 role=\"status\"。已有內容重新載入時用區域重新載入（.busy＋aria-busy＋inert），160ms 後才蓋上半透明。",
+  "description": "不知道要多久的等待：按鈕、文字旁的轉圈，顏色跟著文字；旁邊有文字時轉圈 aria-hidden、文字 role=\"status\"。已有內容重新載入時用區域重新載入（.busy＋aria-busy＋inert），160ms 後才蓋上半透明；要讓人知道在做什麼時加 .busy-l（轉圈＋文字的小膠囊，role=\"status\"），取代單獨的轉圈。",
   "use": "按鈕送出中、檢查中；卡片、表格重新抓資料。",
   "instead": [
     {
@@ -58,6 +58,22 @@
       "classes": {
         "busy": "區域重新載入：加在已有內容的外框上",
         "spn-box": "展示頁的示意外框（不屬於元件，自己的 class 照常加）"
+      }
+    },
+    {
+      "name": "busy-text",
+      "selector": ".busy > .busy-l",
+      "element": "span",
+      "classes": {
+        "busy-l": "帶文字：轉圈＋文字（不更新時隱藏）"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "status"
+          ],
+          "required": true
+        }
       }
     },
     {

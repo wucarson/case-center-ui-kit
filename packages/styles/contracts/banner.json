@@ -1,0 +1,115 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "banner",
+  "title": "全寬公告條",
+  "tier": "logic",
+  "logic": "core/banner.ts",
+  "description": "頁面頂端一整條的系統公告；資訊、成功、警告、危險四種語氣（底色＋圖示＋文字，不靠顏色）。可帶一個操作、可關閉（高度收起）；危險一律不給關閉。警告、危險 role=\"alert\"，資訊、成功 role=\"status\"。",
+  "use": "影響整個系統的訊息：維護預告、新版本上線、通訊中斷、資料延遲。",
+  "instead": [
+    {
+      "when": "只跟頁面某一區有關的提示",
+      "use": "callout"
+    },
+    {
+      "when": "操作結果的短暫回饋",
+      "use": "toast"
+    }
+  ],
+  "parts": [
+    {
+      "name": "wrap",
+      "selector": ".bnr-w",
+      "element": "div",
+      "classes": {
+        "bnr-w": "外層（關閉時高度收起）",
+        "gone": "已關閉：收起、inert"
+      }
+    },
+    {
+      "name": "root",
+      "selector": ".bnr",
+      "element": "div",
+      "classes": {
+        "bnr": "公告條",
+        "info": "資訊",
+        "ok": "成功",
+        "warn": "警告",
+        "dng": "危險（不可關閉）"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "alert",
+            "status"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "selector": ".bnr > svg",
+      "element": "svg",
+      "classes": {
+        "ic": "圖示"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "text",
+      "selector": ".bnr-t",
+      "element": "p",
+      "classes": {
+        "bnr-t": "內容；<strong> 是粗體開頭"
+      }
+    },
+    {
+      "name": "action",
+      "selector": ".bnr-a",
+      "element": "button",
+      "classes": {
+        "bnr-a": "操作（最多一個）",
+        "hv": "滑過",
+        "is-focus": "鍵盤聚焦",
+        "is-press": "按下"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "close",
+      "selector": ".bnr-x",
+      "element": "button",
+      "classes": {
+        "bnr-x": "關閉",
+        "hv": "滑過",
+        "is-focus": "鍵盤聚焦",
+        "is-press": "按下"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        }
+      },
+      "label": "關閉公告"
+    }
+  ],
+  "example": "<div class=\"bnr-w\"><div class=\"bnr warn\" role=\"alert\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">…</svg><p class=\"bnr-t\"><strong>系統維護</strong>12/20（六）02:00–04:00 暫停服務</p><button type=\"button\" class=\"bnr-a\">查看公告</button><button type=\"button\" class=\"bnr-x\" aria-label=\"關閉公告\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">…</svg></button></div></div>"
+}

@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import { h, type Component } from 'vue';
-import { CASES, SPLIT_PANE } from '../../shared/cases';
+import { CASES, SCRA_ALERTS, SCRA_CHIPS, SCRA_DOT, SPLIT_PANE } from '../../shared/cases';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-vue';
 import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-vue';
 import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-vue';
 import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-vue';
 import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-vue';
+import { Banner, NumberInput, ScrollArea } from '@wucarson/amoebic-vue';
+
+// 第 4 批：公告條的 text 放插槽；數字輸入 defaultValue → v-model 初值、readOnly → readonly、field 是外框標籤；捲動區的 alerts／chips 是示意內容
+const bannerCase = (p: Record<string, any>) => { const { text, ...rest } = p; return h(Banner, rest as any, () => text); };
+const numCase = (p: Record<string, any>) => { const { field, help, defaultValue, readOnly, ...rest } = p; const n = h(NumberInput, { ...rest, modelValue: defaultValue, readonly: readOnly } as any); return field ? h(FormField, { label: field, help, group: true } as any, () => n) : n; };
+const scraCase = (p: Record<string, any>) => { const { alerts, chips, ...rest } = p; return h(ScrollArea, rest as any, () => chips ? h('div', { class: 'b4-chips' }, SCRA_CHIPS.map((t) => h('span', { class: 'b4-chip' }, t)))
+  : h('ul', { class: 'b4-al' }, SCRA_ALERTS.slice(0, alerts).map(([s, w, t, tm]) => h('li', [h('i', { class: 'b4-dot ' + s }, [h('span', { class: 'sr-t' }, SCRA_DOT[s])]), h('div', [h('b', w), h('span', t)]), h('time', tm)])))); };
 
 // 放在 FormField 裡的下拉／多選：field 是外框的設定
 const inField = (C: Component) => (p: Record<string, any>) => { const { field, ...rest } = p; return h(FormField, field, () => h(C, { ...rest, inField: true })); };
@@ -21,7 +28,7 @@ const sparkCase = (p: Record<string, any>) => { const { row, text, ...rest } = p
 const tooltipCase = (p: Record<string, any>) => { const { icon, btn, ...rest } = p; return h('div', { class: 'tt-demo' }, [h(Tooltip, rest as any, () => h(Button, { variant: 'outline', icon, 'aria-label': btn } as any))]); };
 // 第 1 批：載入中（文字、按鈕、區域重新載入）、抽屜（示意的欄位清單＋操作列）
 const spinnerCase = (p: Record<string, any>) => { const { text, button, busy, ...rest } = p; return button ? h(Button, { size: 'sm', loading: true } as any, () => button)
-  : busy !== undefined ? h(Busy, { busy, label: '本月工單', class: 'spn-box', style: 'width:100%' } as any, () => [h('div', [h('span', '新增'), h('b', '128')]), h('div', [h('span', '結案'), h('b', '96')])])
+  : busy !== undefined ? h(Busy, { busy, text: rest.busyText, label: '本月工單', class: 'spn-box', style: 'width:100%' } as any, () => [h('div', [h('span', '新增'), h('b', '128')]), h('div', [h('span', '結案'), h('b', '96')])])
   : h(Spinner, rest as any, text ? () => text : undefined); };
 const drawerCase = (p: Record<string, any>) => { const { footer, ...rest } = p; return h(Drawer, rest as any, { default: () => h('dl', { class: 'dw-kv' }, [h('dt', '負責人'), h('dd', '李小美'), h('dt', '到期日'), h('dd', '11 月 20 日'), h('dt', '狀態'), h('dd', '進行中')]), ...(footer ? { footer: () => [h(Button, { variant: 'outline' } as any, () => '取消'), h(Button, { size: 'sm' } as any, () => '儲存')] } : {}) }); };
 const sliderCase = (p: Record<string, any>) => { const { range, ...rest } = p; return h(range ? RangeSlider : Slider, rest as any); };
@@ -94,6 +101,9 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   tree: () => Tree,
   'command-palette': () => CommandPalette,
   splitter: () => splitCase as unknown as Component,
+  banner: () => bannerCase as unknown as Component,
+  'number-input': () => numCase as unknown as Component,
+  'scroll-area': () => scraCase as unknown as Component,
   'data-table': (p) => (p.badge ? (badgeTable as unknown as Component) : p.columns ? DataTable : p.state ? SortTh : DueCell),
 };
 const only = new URLSearchParams(location.search).get('c');

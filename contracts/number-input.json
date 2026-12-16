@@ -1,0 +1,126 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "number-input",
+  "title": "數字輸入",
+  "tier": "logic",
+  "logic": "core/number.ts",
+  "description": "減、加按鈕夾著數字欄位（role=\"spinbutton\"）。值夾在 min～max 並對齊 step；上下鍵 ±1 格、PageUp／PageDown ±10 格、Home／End 到上下限；可直接輸入，Enter 或離開時才夾回範圍。按鈕長按 400ms 後連續加減、越按越快；到上下限那顆按鈕停用。按鈕 tabindex=\"-1\"，Tab 只停在輸入框。",
+  "use": "要精確數字、範圍不大的設定：門檻、更新頻率、每頁筆數、功率設定值。",
+  "instead": [
+    {
+      "when": "位置比精確數字重要",
+      "use": "slider"
+    },
+    {
+      "when": "少數幾個固定選項",
+      "use": "segmented"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".numin",
+      "element": "div",
+      "classes": {
+        "numin": "數字輸入（--num-w＝欄位寬度）",
+        "sm": "精簡（32px）",
+        "is-focus": "聚焦（示範）",
+        "bad": "錯誤",
+        "dis": "停用",
+        "ro": "唯讀（按鈕隱藏）"
+      }
+    },
+    {
+      "name": "button",
+      "selector": ".num-b",
+      "element": "button",
+      "classes": {
+        "num-b": "加減按鈕",
+        "dec": "減少",
+        "inc": "增加",
+        "hv": "滑過",
+        "is-press": "按下（長按中）"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "-1"
+          ],
+          "required": true
+        }
+      },
+      "label": "減少／增加"
+    },
+    {
+      "name": "icon",
+      "selector": ".num-b > svg",
+      "element": "svg",
+      "classes": {
+        "ic": "圖示"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "field",
+      "selector": ".num-f",
+      "element": "label",
+      "classes": {
+        "num-f": "數字與單位"
+      }
+    },
+    {
+      "name": "input",
+      "selector": ".num-f > input",
+      "element": "input",
+      "classes": {},
+      "attrs": {
+        "role": {
+          "values": [
+            "spinbutton"
+          ],
+          "required": true
+        },
+        "inputmode": {
+          "values": [
+            "decimal"
+          ],
+          "required": true
+        },
+        "aria-valuenow": {
+          "required": true
+        },
+        "aria-valuemin": {},
+        "aria-valuemax": {},
+        "aria-valuetext": {},
+        "aria-invalid": {
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "label": "欄位名稱"
+    },
+    {
+      "name": "unit",
+      "selector": ".num-u",
+      "element": "span",
+      "classes": {
+        "num-u": "單位"
+      }
+    }
+  ],
+  "example": "<div class=\"numin\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\">…</button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" value=\"30\" aria-label=\"更新頻率\" aria-valuemin=\"5\" aria-valuemax=\"300\" aria-valuenow=\"30\" aria-valuetext=\"30 秒\"><span class=\"num-u\">秒</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\">…</button></div>"
+}

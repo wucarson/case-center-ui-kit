@@ -69,13 +69,15 @@ export interface BusyProps {
   busy?: boolean;
   /** 區塊名稱（報讀用） */
   label?: string;
+  /** 帶文字：轉圈＋文字放在浮起的小膠囊，例：更新中（要讓人知道在做什麼時才加） */
+  text?: string;
   children?: ReactNode;
   className?: string;
   style?: string | CSSProperties;
 }
 
 /** 區域重新載入：已有內容重新抓資料時用；第一次載入改用骨架。 */
-export function Busy({ busy, label, children, className, style }: BusyProps) {
+export function Busy({ busy, label, text, children, className, style }: BusyProps) {
   const attrs = busy ? ({ 'aria-busy': 'true', inert: '' } as Record<string, string>) : {};
-  return <div className={cx('busy', className)} style={styleOf(style)} aria-label={label} {...attrs}>{children}</div>;
+  return <div className={cx('busy', className)} style={styleOf(style)} aria-label={label} {...attrs}>{children}{text && <span className="busy-l" role="status"><span className="spn" aria-hidden="true" />{text}</span>}</div>;
 }

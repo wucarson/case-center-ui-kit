@@ -20,3 +20,20 @@ html, body { margin: 0; background: var(--card); color: var(--ink); font-size: 1
 .dw-kv { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 16px; margin: 0; }
 .dw-kv dt { color: var(--weak); }
 .dw-kv dd { margin: 0; color: var(--ink); }
+
+/* 第 4 批：公告條寬版；捲動區的示意內容（告警清單、案場標籤）樣式同展示牆 */
+.case[data-c="banner"] { width: 460px; }
+.b4-al { margin: 0; padding: 0; list-style: none; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); }
+.b4-al li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 4px; border-bottom: 1px solid var(--line-subtle); }
+.b4-al li:last-child { border-bottom: 0; }
+.b4-al li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.b4-al b { font-weight: 600; color: var(--ink); }
+.b4-al span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b4-al time { flex: none; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); color: var(--weak); font-variant-numeric: tabular-nums; }
+.b4-al li.new { animation: b4-in calc(.45s * var(--dur)) var(--ease); }
+@keyframes b4-in { from { opacity: 0; transform: translateY(-8px); background: color-mix(in srgb, var(--primary) 10%, transparent); } }
+.b4-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok-fg); }
+.b4-dot.warn { background: var(--warn); }
+.b4-dot.bad { background: var(--danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent); }
+.b4-chips { display: flex; gap: 8px; width: max-content; padding: 2px 0; }
+.b4-chip { flex: none; height: 28px; padding: 0 12px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--tile, var(--surface)); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); color: var(--muted); white-space: nowrap; }

@@ -1747,7 +1747,12 @@ fieldset.ly-panel { margin: 0; border: 0; }
 .busy::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; background: color-mix(in srgb, var(--surface) 72%, transparent); opacity: 0; pointer-events: none; transition: opacity calc(.15s * var(--dur)); }
 .busy::before { content: ""; position: absolute; z-index: 3; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; color: var(--primary); background: conic-gradient(from 90deg, color-mix(in srgb, currentColor 12%, transparent) 0 15%, currentColor); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px + .5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px + .5px)); opacity: 0; pointer-events: none; animation: spin calc(.72s * var(--dur)) linear infinite; transition: opacity calc(.15s * var(--dur)); }
 .busy[aria-busy="true"]::after, .busy[aria-busy="true"]::before { opacity: 1; transition-delay: calc(.16s * var(--dur)); }
-@media (prefers-reduced-motion: reduce) { .spn, .busy::before { animation-duration: 1.8s; } }
+/* 帶文字（.busy-l）：轉圈＋「更新中」放在浮起的小膠囊，取代單獨的轉圈；不更新時藏起來（讀屏也不唸） */
+.busy:has(> .busy-l)::before { display: none; }
+.busy-l { position: absolute; z-index: 3; left: 50%; top: 50%; translate: -50% -50%; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; border: 1px solid var(--card-edge); border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--shadow-lift); color: var(--muted); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; scale: .9; transition: opacity calc(.15s * var(--dur)), scale calc(.3s * var(--dur)) var(--spring, ease), visibility 0s linear calc(.15s * var(--dur)); }
+.busy-l .spn { color: var(--primary); }
+.busy[aria-busy="true"] > .busy-l { opacity: 1; visibility: visible; scale: 1; transition-delay: calc(.16s * var(--dur)); }
+@media (prefers-reduced-motion: reduce) { .spn, .busy::before { animation-duration: 1.8s; } .busy-l { transition-duration: 0s; } }
 .spn-demo { display: grid; gap: 14px; width: 100%; }
 .spn-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .spn-row .btn.sm { gap: 8px; }
@@ -2067,6 +2072,96 @@ dialog.cmdp-dl > .cmdp { max-height: 76vh; }
 .st-ic { position: absolute; top: 12px; right: 14px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--muted); }
 .st-ic > .ic { width: 18px; height: 18px; }
 .stat.hot > .st-ic { background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
+/* 全寬公告條 Banner：頁面頂端一整條；資訊、成功、警告、危險四種語氣（底色＋圖示＋文字，不靠顏色）；可帶一個操作、可關閉（高度收起） */
+.bnr-w { container-type: inline-size; width: 100%; display: grid; grid-template-rows: 1fr; min-width: 0; transition: grid-template-rows calc(.3s * var(--dur)) var(--ease), opacity calc(.2s * var(--dur)) var(--ease); }
+.bnr-w > .bnr { min-height: 0; overflow: hidden; }
+.bnr-w.gone { grid-template-rows: 0fr; opacity: 0; }
+.bnr { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 6px 6px 14px; border: 1px solid; border-radius: var(--r-lg); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); }
+.bnr-w.gone > .bnr { border-width: 0; }
+.bnr.info { background: var(--info-bg); color: var(--info-fg); border-color: color-mix(in srgb, var(--info-fg) 30%, transparent); }
+.bnr.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: color-mix(in srgb, var(--ok-fg) 30%, transparent); }
+.bnr.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: color-mix(in srgb, var(--warn-fg) 30%, transparent); }
+.bnr.dng { background: var(--danger-bg); color: var(--danger-fg); border-color: color-mix(in srgb, var(--danger-fg) 30%, transparent); }
+.bnr > .ic { flex: none; width: 18px; height: 18px; }
+.bnr-t { flex: 1; min-width: 0; margin: 0; padding: 6px 0; }
+.bnr-t strong { font-weight: 700; margin-right: 6px; }
+.bnr-a, .bnr-x { flex: none; display: inline-grid; place-items: center; height: 32px; border: 0; border-radius: max(4px, calc(var(--r-lg) - 6px)); background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; transition: background calc(.15s * var(--dur)), scale calc(.15s * var(--dur)); }
+.bnr-a { padding: 0 12px; background: color-mix(in srgb, currentColor 10%, transparent); }
+.bnr-x { width: 32px; }
+.bnr-x .ic { width: 16px; height: 16px; opacity: .75; }
+.bnr-a.hv { background: color-mix(in srgb, currentColor 18%, transparent); }
+.bnr-x.hv { background: color-mix(in srgb, currentColor 12%, transparent); }
+@media (hover: hover) and (pointer: fine) { .bnr-a:hover { background: color-mix(in srgb, currentColor 18%, transparent); } .bnr-x:hover { background: color-mix(in srgb, currentColor 12%, transparent); } }
+.bnr-a.is-press, .bnr-a:active, .bnr-x.is-press, .bnr-x:active { scale: .96; background: color-mix(in srgb, currentColor 22%, transparent); }
+.bnr :is(.bnr-a, .bnr-x):focus-visible, .bnr :is(.bnr-a, .bnr-x).is-focus { outline: 3px solid var(--focus); outline-offset: 1px; }
+@container (max-width: 480px) { .bnr { flex-wrap: wrap; row-gap: 0; } .bnr-t { flex-basis: calc(100% - 80px); } .bnr-a { order: 3; margin: 0 0 4px 28px; } }
+@media (prefers-reduced-motion: reduce) { .bnr-w { transition: none; } }
+
+/* 捲動區 Scroll area：原生捲動；內容超出時，還有內容的那一端淡出（mask），捲到底那端就不淡；可用鍵盤捲（tabindex=0、role=region＋名稱） */
+@property --scra-a { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --scra-b { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.scra { --scra-fade: 28px; position: relative; display: flex; flex-direction: column; width: 100%; min-width: 0; min-height: 0; max-height: var(--scra-h, none); }
+.scra-v { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 22%, transparent) transparent; border-radius: inherit; outline: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--scra-a), #000 calc(100% - var(--scra-b)), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--scra-a), #000 calc(100% - var(--scra-b)), transparent 100%);
+  transition: --scra-a calc(.2s * var(--dur)) var(--ease), --scra-b calc(.2s * var(--dur)) var(--ease); }
+.scra.h .scra-v { overflow-y: hidden; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--scra-a), #000 calc(100% - var(--scra-b)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--scra-a), #000 calc(100% - var(--scra-b)), transparent 100%); }
+.scra-v.fa { --scra-a: var(--scra-fade); }
+.scra-v.fb { --scra-b: var(--scra-fade); }
+.scra-v::-webkit-scrollbar { width: 6px; height: 6px; }
+.scra-v::-webkit-scrollbar-thumb { border-radius: 3px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.scra-v::-webkit-scrollbar-track { background: transparent; }
+.scra:has(> .scra-v:focus-visible), .scra:has(> .scra-v.is-focus) { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: var(--r-md); }
+@media (prefers-reduced-motion: reduce) { .scra-v { transition: none; } }
+
+/* 數字輸入 Number input：減、加按鈕夾著數字欄位（role=spinbutton）；長按連續加減（越按越快）；到上下限那顆按鈕停用；可直接輸入，離開時夾回範圍並對齊間距 */
+.num { --num-w: 4ch; display: inline-flex; align-items: stretch; height: 40px; max-width: 100%; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--field); box-shadow: var(--inset); font-size: calc(14px * var(--fs-k) * var(--rk, 1)); transition: border-color calc(.15s * var(--dur)), box-shadow calc(.15s * var(--dur)); }
+.num.sm { height: 32px; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); }
+.num-b { flex: none; display: grid; place-items: center; width: 38px; padding: 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; transition: background calc(.12s * var(--dur)), color calc(.12s * var(--dur)); }
+.num.sm .num-b { width: 30px; }
+.num-b.dec { border-radius: calc(var(--r-md) - 1px) 0 0 calc(var(--r-md) - 1px); }
+.num-b.inc { border-radius: 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0; }
+.num-b .ic { width: 16px; height: 16px; transition: scale calc(.15s * var(--dur)) var(--spring, var(--ease)); }
+.num-b.hv { background: var(--hover); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .num-b:not(:disabled):hover { background: var(--hover); color: var(--ink); } }
+.num-b.is-press, .num-b:not(:disabled):active { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); }
+.num-b.is-press .ic, .num-b:not(:disabled):active .ic { scale: .82; }
+.num-b:disabled { color: var(--state-disabled-fg); opacity: .5; cursor: default; }
+.num-f { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 0 6px; border-inline: 1px solid var(--line-subtle); cursor: text; }
+.num-f input { width: calc(var(--num-w) + 2px); field-sizing: content; min-width: 2ch; max-width: 100%; padding: 0; border: 0; background: none; outline: none; font: inherit; font-weight: 600; color: var(--ink); text-align: center; font-variant-numeric: tabular-nums; }
+.num-f:has(.num-u) input { text-align: right; }
+.num-u { flex: none; color: var(--weak); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); }
+.num:focus-within, .num.is-focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus); }
+.num.bad { border-color: var(--danger-fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 22%, transparent); }
+.num.dis, .num.ro { background: var(--soft); box-shadow: none; border-color: var(--line-subtle); }
+.num.dis .num-f input, .num.dis .num-u { color: var(--state-disabled-fg); }
+.num.ro .num-f input { color: var(--muted); font-weight: 500; }
+.num.ro .num-b { display: none; }
+.num.ro .num-f { border: 0; justify-content: flex-start; padding: 0 12px; }
+
+.ff .num { display: flex; width: 100%; }
+@media (prefers-reduced-motion: reduce) { .num-b .ic { transition: none; } }
+
+/* 第 4 批示範內容（只在元件牆）：小長條圖、表格列、告警清單、標籤列 */
+.b4-al { margin: 0; padding: 0; list-style: none; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); }
+.b4-al li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 4px; border-bottom: 1px solid var(--line-subtle); }
+.b4-al li:last-child { border-bottom: 0; }
+.b4-al li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.b4-al b { font-weight: 600; color: var(--ink); }
+.b4-al span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b4-al time { flex: none; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); color: var(--weak); font-variant-numeric: tabular-nums; }
+.b4-al li.new { animation: b4-in calc(.45s * var(--dur)) var(--ease); }
+@keyframes b4-in { from { opacity: 0; transform: translateY(-8px); background: color-mix(in srgb, var(--primary) 10%, transparent); } }
+.b4-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok-fg); }
+.b4-dot.warn { background: var(--warn); }
+.b4-dot.bad { background: var(--danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent); }
+.b4-chips { display: flex; gap: 8px; width: max-content; padding: 2px 0; }
+.b4-chip { flex: none; height: 28px; padding: 0 12px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--tile, var(--surface)); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); color: var(--muted); white-space: nowrap; }
+#scra-d > .scra { flex: 1 1 0; }
+.b4-num { display: grid; gap: 16px; width: 100%; max-width: 320px; }
+.b4-num .ff-l { margin-bottom: 6px; }
+.b4-bnr { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.b4-page { display: flex; gap: 8px; }
+.b4-page i { flex: 1; height: 44px; border-radius: var(--r-md); background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .tt-demo { display: flex; justify-content: center; align-items: center; min-height: 104px; width: 100%; }
 
 /* 對話框（repo confirm-dialog）：遮罩淡入、對話框彈性放大；破壞性操作確認鈕紅底、預設焦點在取消 */
@@ -4348,6 +4443,21 @@ body.reduce #wall > .cell::after { animation: none !important; }
       <div class="body"><div class="b3-split" id="split-d"></div></div>
     </section>
 
+    <section class="cell w2" id="c-bnr">
+      <header>全寬公告條<em>banner</em></header>
+      <div class="body"><div class="b4-bnr" id="bnr-d"></div></div>
+    </section>
+
+    <section class="cell" id="c-num">
+      <header>數字輸入<em>number input</em></header>
+      <div class="body"><div class="b4-num" id="num-d"></div></div>
+    </section>
+
+    <section class="cell h2" id="c-scra">
+      <header>捲動區<em>scroll area</em></header>
+      <div class="body t" id="scra-d"></div>
+    </section>
+
     <section class="cell w2" id="c-icon">
       <header>圖示<em>icon</em></header>
       <div class="body"><div class="icg" role="list" aria-label="圖示庫"></div><button type="button" class="icg-all">查看全部圖示</button></div>
@@ -4479,7 +4589,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
       <header>載入中<em>spinner</em></header>
       <div class="body"><div class="spn-demo">
         <div class="spn-row"><span class="btn sm" aria-busy="true"><span class="spn" aria-hidden="true"></span>儲存中</span><span class="spn-t" role="status"><span class="spn" aria-hidden="true"></span>正在同步 3 筆資料…</span></div>
-        <div class="spn-box busy" id="spn-b" aria-label="本月工單"><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div></div>
+        <div class="spn-box busy" id="spn-b" aria-label="本月工單"><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div><span class="busy-l" role="status"><span class="spn" aria-hidden="true"></span>更新中</span></div>
       </div></div>
     </section>
 
@@ -4836,6 +4946,68 @@ window.B3 = (() => {
   // 規格頁的兩欄內容（框架範例也照抄這段 style）
   const PANE = 'height:100%;padding:12px;border:1px solid var(--card-edge);border-radius:var(--r-lg);background:var(--surface);font-size:13px;line-height:20px;color:var(--ink)';
   return { ic, tree, flat, SITES, cmdp, CMD_HOME, CMD_Q, split, pane, PANE };
+})();
+</script>
+<script>
+/* 第 4 批元件的標記產生（卡片、規格頁共用）：區塊載入遮罩、全寬公告條、捲動區、數字輸入 */
+window.B4 = (() => {
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  // 圖示路徑照抄 core/icons.ts（框架輸出才會一樣）
+  const IC = {
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>',
+    ok: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/>',
+    warn: '<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.5"/>',
+    error: '<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/>',
+    x: '<path d="M18 6L6 18M6 6l12 12"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    dash: '<path d="M6 12h12"/>',
+    bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>',
+  };
+  const ic = (k, cls = 'ic') => '<svg class="' + cls + '" viewBox="0 0 24 24" aria-hidden="true">' + (IC[k] || '') + '</svg>';
+
+  // 全寬公告條：o.tone＝info|ok|warn|dng；o.title 粗體開頭；o.text；o.act＝操作文字；o.close＝可關閉；o.hv／o.focus／o.press＝示範狀態（'act'|'x'）
+  const TONE_IC = { info: 'info', ok: 'ok', warn: 'warn', dng: 'error' };
+  const bnr = (o = {}) => {
+    const tone = o.tone || 'info', st = (k) => (o.hv === k ? ' hv' : '') + (o.focus === k ? ' is-focus' : '') + (o.press === k ? ' is-press' : '');
+    return '<div class="bnr-w' + (o.gone ? ' gone' : '') + '"><div class="bnr ' + tone + '" role="' + (tone === 'dng' || tone === 'warn' ? 'alert' : 'status') + '">' + ic(TONE_IC[tone])
+      + '<p class="bnr-t">' + (o.title ? '<strong>' + esc(o.title) + '</strong>' : '') + esc(o.text || '') + '</p>'
+      + (o.act ? '<button type="button" class="bnr-a' + st('act') + '">' + esc(o.act) + '</button>' : '')
+      + (o.close ? '<button type="button" class="bnr-x' + st('x') + '" aria-label="關閉公告">' + ic('x') + '</button>' : '') + '</div></div>';
+  };
+
+  // 捲動區：o.h＝高度；o.dir＝'h' 橫向；o.a／o.b＝前、後端淡出（示範用，實際由捲動位置決定）；o.label＝區域名稱
+  const scra = (inner, o = {}) => '<div class="scra' + (o.dir === 'h' ? ' h' : '') + '"' + (o.h ? ' style="--scra-h:' + o.h + 'px"' : '') + '><div class="scra-v' + (o.a ? ' fa' : '') + (o.b !== false ? ' fb' : '') + (o.focus ? ' is-focus' : '') + '" role="region" tabindex="0" aria-label="' + esc(o.label || '捲動區') + '">' + inner + '</div></div>';
+  const ALERTS = [
+    ['bad', '二號儲能站', 'PCS-1 溫度 78°C，超過上限', '14:32'],
+    ['warn', '一號變電站', '饋線 F-12 負載 91%', '14:28'],
+    ['bad', '南區案場', '通訊中斷 6 分鐘', '14:25'],
+    ['warn', '三號太陽能場', '逆變器 INV-3 效率偏低', '14:19'],
+    ['ok', '北區案場', '電池櫃 B-01 已恢復正常', '14:12'],
+    ['warn', '中區案場', '空調 AC-2 濾網需更換', '14:05'],
+    ['ok', '一號變電站', '主變壓器 TR-1 巡檢完成', '13:58'],
+    ['warn', '二號儲能站', 'SOC 低於 20%', '13:51'],
+  ];
+  const DOT = { ok: '正常', warn: '注意', bad: '異常' };
+  const alerts = (list = ALERTS) => '<ul class="b4-al">' + list.map(([s, w, t, tm]) => '<li><i class="b4-dot ' + s + '"><span class="sr-t">' + DOT[s] + '</span></i><div><b>' + esc(w) + '</b><span>' + esc(t) + '</span></div><time>' + tm + '</time></li>').join('') + '</ul>';
+  const chips = (list) => '<div class="b4-chips">' + list.map((t) => '<span class="b4-chip">' + esc(t) + '</span>').join('') + '</div>';
+
+  // 數字輸入：o.v 值、o.min、o.max、o.step、o.unit、o.label（無障礙名稱）；o.sm 精簡；o.state＝focus|bad|dis|ro；o.hv／o.press＝'dec'|'inc'
+  const fmt = (v, step) => { const d = (String(step).split('.')[1] || '').length; return Number(v).toFixed(d); };
+  const num = (o = {}) => {
+    const v = o.v ?? 0, min = o.min ?? -Infinity, max = o.max ?? Infinity, step = o.step ?? 1, s = o.state;
+    const dis = s === 'dis', ro = s === 'ro';
+    const btn = (k, icn, lbl, off) => '<button type="button" class="num-b ' + k + (o.hv === k ? ' hv' : '') + (o.press === k ? ' is-press' : '') + '" tabindex="-1" aria-label="' + lbl + '"' + (off || dis || ro ? ' disabled' : '') + '>' + ic(icn) + '</button>';
+    return '<div class="num' + (o.sm ? ' sm' : '') + (s ? ' ' + ({ focus: 'is-focus', bad: 'bad', dis: 'dis', ro: 'ro' })[s] : '') + '"' + (o.w ? ' style="--num-w:' + o.w + 'ch"' : '') + '>'
+      + btn('dec', 'dash', '減少', v <= min)
+      + '<label class="num-f"><input type="text" inputmode="decimal" role="spinbutton" autocomplete="off" value="' + fmt(v, step) + '" aria-label="' + esc(o.label || '數值') + '"'
+      + (isFinite(min) ? ' aria-valuemin="' + min + '"' : '') + (isFinite(max) ? ' aria-valuemax="' + max + '"' : '') + ' aria-valuenow="' + v + '"' + (o.unit ? ' aria-valuetext="' + fmt(v, step) + ' ' + esc(o.unit) + '"' : '')
+      + (s === 'bad' ? ' aria-invalid="true"' : '') + (dis ? ' disabled' : '') + (ro ? ' readonly' : '') + ' data-step="' + step + '">' + (o.unit ? '<span class="num-u">' + esc(o.unit) + '</span>' : '') + '</label>'
+      + btn('inc', 'plus', '增加', v >= max) + '</div>';
+  };
+  // 表單欄位包數字輸入
+  const field = (label, inner, hint, err) => '<div class="ff' + (err ? ' bad' : '') + '"><div class="ff-l">' + esc(label) + '</div>' + inner + '<div class="ff-h"><span>' + esc(hint || '') + '</span></div>' + (err !== undefined ? '<div class="ff-x">' + esc(err || '') + '</div>' : '') + '</div>';
+
+  return { esc, ic, bnr, scra, alerts, ALERTS, chips, num, fmt, field };
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -7396,6 +7568,117 @@ void main(){
     live('c-split', (signal) => { h.classList.remove('hv', 'is-drag'); s.set(40); s.bind(signal); });
   }
 
+  /* 第 4 批：全寬公告條、區塊載入遮罩、數字輸入、捲動區（卡片動畫＋可操作模式） */
+  // 捲動區：依捲動位置切換前、後端淡出；內容沒超出時不能聚焦（和 core/scroll-area.ts 同樣的規則）
+  const b4Scroll = (v) => {
+    const h = v.parentElement.classList.contains('h');
+    const upd = () => {
+      const pos = h ? v.scrollLeft : v.scrollTop, size = h ? v.clientWidth : v.clientHeight, all = h ? v.scrollWidth : v.scrollHeight;
+      const over = all > size + 1;
+      v.classList.toggle('fa', over && pos > 1); v.classList.toggle('fb', over && pos + size < all - 1);
+      if (over) v.tabIndex = 0; else v.removeAttribute('tabindex');
+    };
+    v.addEventListener('scroll', upd, { passive: true }); new ResizeObserver(upd).observe(v); upd();
+    return upd;
+  };
+  // 數字輸入（和 core/number.ts 同樣的規則）：夾在上下限、對齊間距；方向鍵 ±1 格、PageUp／Down ±10 格、Home／End 到上下限；按鈕長按 400ms 後連續加減、越按越快
+  const b4Num = (el, o = {}) => {
+    const inp = $('input', el), dec = $('.num-b.dec', el), inc = $('.num-b.inc', el);
+    const step = +inp.dataset.step || 1, min = inp.hasAttribute('aria-valuemin') ? +inp.getAttribute('aria-valuemin') : -Infinity, max = inp.hasAttribute('aria-valuemax') ? +inp.getAttribute('aria-valuemax') : Infinity;
+    const unit = $('.num-u', el)?.textContent || '', dp = (String(step).split('.')[1] || '').length;
+    let v = +inp.getAttribute('aria-valuenow');
+    const snap = (x) => { const base = isFinite(min) ? min : 0; x = base + Math.round((x - base) / step) * step; return +Math.min(max, Math.max(min, x)).toFixed(dp); };
+    const set = (x, fire = true) => { const n = snap(x); const changed = n !== v; v = n; inp.value = n.toFixed(dp); inp.setAttribute('aria-valuenow', n); if (unit) inp.setAttribute('aria-valuetext', n.toFixed(dp) + ' ' + unit); dec.disabled = n <= min; inc.disabled = n >= max; if (changed && fire) o.change?.(n); return n; };
+    const get = () => v;
+    let t = 0, n = 0;
+    const stop = () => { clearTimeout(t); t = 0; el.querySelectorAll('.num-b').forEach((b) => b.classList.remove('is-press')); };
+    const hold = (d, b) => { stop(); n = 0; b.classList.add('is-press'); set(v + d * step); const rep = () => { if (b.disabled) return stop(); n++; set(v + d * step); t = setTimeout(rep, n > 10 ? 40 : 80); }; t = setTimeout(rep, 400); };
+    return { set, get, stop, hold, bind(signal) {
+      [[dec, -1], [inc, 1]].forEach(([b, d]) => {
+        b.addEventListener('pointerdown', (e) => { if (b.disabled || e.button !== 0) return; e.preventDefault(); inp.focus({ preventScroll: true }); hold(d, b); }, { signal });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach((k) => b.addEventListener(k, stop, { signal }));
+      });
+      inp.addEventListener('keydown', (e) => {
+        const k = e.key;
+        if (k === 'ArrowUp') set(v + step); else if (k === 'ArrowDown') set(v - step);
+        else if (k === 'PageUp') set(v + step * 10); else if (k === 'PageDown') set(v - step * 10);
+        else if (k === 'Home' && isFinite(min)) set(min); else if (k === 'End' && isFinite(max)) set(max);
+        else if (k === 'Enter') { commit(); return; } else return;
+        e.preventDefault();
+      }, { signal });
+      const commit = () => { const x = parseFloat(inp.value.replace(/[^\d.\-]/g, '')); set(isNaN(x) ? v : x); };
+      inp.addEventListener('blur', commit, { signal });
+    } };
+  };
+
+  /* 全寬公告條：維護預告 → 關閉 → 新版本上線 → 通訊中斷（不能關）→ 恢復 */
+  {
+    const sleep = own('c-bnr'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const box = $('#bnr-d'), page = '<div class="b4-page"><i></i><i></i><i></i></div>';
+    const SEQ = [
+      { tone: 'warn', title: '系統維護', text: '12/20（六）02:00–04:00 暫停服務', act: '查看公告', close: true },
+      { tone: 'info', title: '新版本', text: '戰情室 v2.3 已上線：告警可依案場篩選', act: '看更新內容', close: true },
+      { tone: 'dng', title: '通訊中斷', text: '南區案場 6 分鐘沒有回傳資料', act: '查看案場' },
+      { tone: 'ok', title: '已恢復', text: '南區案場恢復連線，資料已補齊', close: true },
+    ];
+    const show = (o, x = {}) => { box.innerHTML = B4.bnr({ ...o, ...x }) + page; };
+    const gone = async () => { $('.bnr-w', box).classList.add('gone'); await sleep(450); };
+    const enter = async (o) => { show(o, { gone: true }); await sleep(30); $('.bnr-w', box).classList.remove('gone'); await sleep(350); };
+    show(SEQ[0]);
+    loop(1200, async () => {
+      show(SEQ[0]); await sleep(1600);
+      show(SEQ[0], { hv: 'x' }); await sleep(500); show(SEQ[0], { press: 'x' }); await sleep(180); await gone(); await sleep(700);
+      await enter(SEQ[1]); await sleep(1500); show(SEQ[1], { hv: 'act' }); await sleep(600); show(SEQ[1], { press: 'act' }); await sleep(200); show(SEQ[1]); await sleep(900);
+      show(SEQ[1], { press: 'x' }); await sleep(180); await gone(); await sleep(600);
+      await enter(SEQ[2]); await sleep(2600);
+      show(SEQ[3]); await sleep(2000); show(SEQ[3], { press: 'x' }); await sleep(180); await gone(); await sleep(700);
+      await enter(SEQ[0]); await sleep(400);
+    });
+    live('c-bnr', (signal) => {
+      let i = 0; show(SEQ[i]);
+      box.addEventListener('click', async (e) => {
+        const b = e.target.closest('.bnr-x, .bnr-a'); if (!b) return;
+        if (b.classList.contains('bnr-a')) { b.classList.add('is-press'); setTimeout(() => b.classList.remove('is-press'), 180); return; }
+        $('.bnr-w', box).classList.add('gone'); await wait(900); i = (i + 1) % SEQ.length; show(SEQ[i], { gone: true }); await wait(30); $('.bnr-w', box)?.classList.remove('gone');
+      }, { signal });
+    });
+  }
+
+  /* 數字輸入：按兩下加 → 長按加到上限（加號停用）→ 減兩下 */
+  {
+    const sleep = own('c-num'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const box = $('#num-d');
+    const draw = () => { box.innerHTML = B4.field('告警門檻', B4.num({ v: 90, min: 50, max: 100, unit: '%', label: '告警門檻' }), '50–100%，超過就發出告警'); return b4Num($('.num', box)); };
+    let n = draw();
+    const btn = (k) => $('.num-b.' + k, box);
+    const tap = async (k, d) => { btn(k).classList.add('is-press'); n.set(n.get() + d); await sleep(160); btn(k).classList.remove('is-press'); await sleep(320); };
+    loop(1200, async () => {
+      n = draw(); await sleep(900);
+      await tap('inc', 1); await tap('inc', 1); await sleep(500);
+      btn('inc').classList.add('is-press'); await sleep(400);
+      while (n.get() < 100) { n.set(n.get() + 1); await sleep(140); }
+      btn('inc').classList.remove('is-press'); await sleep(1000);
+      await tap('dec', -1); await tap('dec', -1); await sleep(1600);
+    });
+    live('c-num', (signal) => { n = draw(); n.bind(signal); });
+  }
+
+  /* 捲動區：告警清單往下捲（上端出現淡出）→ 新告警進來，捲回頂端 */
+  {
+    const sleep = own('c-scra'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const box = $('#scra-d');
+    const draw = () => { box.innerHTML = B4.scra(B4.alerts(), { label: '即時告警' }); const v = $('.scra-v', box); return [v, b4Scroll(v)]; };
+    let [v] = draw();
+    const glide = async (to, ms) => { const from = v.scrollTop, t0 = performance.now(); for (;;) { const k = Math.min(1, (performance.now() - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; v.scrollTop = from + (to - from) * e; if (k >= 1) break; await sleep(16); } };
+    loop(1500, async () => {
+      [v] = draw(); await sleep(1200);
+      await glide(v.scrollHeight / 2 - v.clientHeight / 2, 1400); await sleep(1000);
+      await glide(v.scrollHeight, 1200); await sleep(1300);
+      await glide(0, 900); await sleep(400);
+      const ul = $('.b4-al', v); ul.insertAdjacentHTML('afterbegin', '<li class="new"><i class="b4-dot bad"><span class="sr-t">異常</span></i><div><b>一號變電站</b><span>主變壓器 TR-1 油溫 92°C</span></div><time>14:35</time></li>'); await sleep(2400);
+    });
+    live('c-scra', () => { [v] = draw(); });
+  }
   /* 熱度表 */
   {
     const sleep = own('c-ht'), loop = (d, fn) => loopOn(sleep, d, fn);
@@ -8882,7 +9165,7 @@ void main(){
     btn.addEventListener('click', () => { theme.motion.autoplay = !paused; lastAuto = theme.motion.autoplay; saveDraft(); renderPanes(); renderLib(); });
 
     /* ---- 元件格：名稱、類別、顯示與順序 ---- */
-    const CAT = { 輸入: ['c-dd', 'c-search', 'c-btn', 'c-seg', 'c-tg', 'c-hold', 'c-drag', 'c-ff', 'c-ms', 'c-ck', 'c-rad', 'c-chips', 'c-tp', 'c-dp', 'c-ps', 'c-sl', 'c-cpy'], 導覽: ['c-bc', 'c-acc', 'c-tabs', 'c-dtab', 'c-side', 'c-pg', 'c-fl', 'c-mn', 'c-cmdk', 'c-icon'], 狀態: ['c-co', 'c-nt', 'c-bdg', 'c-star', 'c-toast', 'c-sk', 'c-up', 'c-av', 'c-es', 'c-tt', 'c-ip', 'c-pr', 'c-spin', 'c-upt', 'c-dl', 'c-dw'], 資料: ['c-tb', 'c-li', 'c-tree', 'c-dli', 'c-stat', 'c-kpi', 'c-odo', 'c-cd', 'c-sb', 'c-ht', 'c-hm', 'c-mk', 'c-kbd', 'c-wx'], 圖表: ['c-bars', 'c-pie', 'c-line', 'c-stk', 'c-spark', 'c-gauge', 'c-meter', 'c-cmp', 'c-pf'], 版型: ['l-shell', 'l-list', 'l-detail', 'l-form', 'l-dash', 'l-error', 'l-blocks', 'c-split'] };
+    const CAT = { 輸入: ['c-dd', 'c-search', 'c-btn', 'c-seg', 'c-tg', 'c-hold', 'c-drag', 'c-ff', 'c-ms', 'c-ck', 'c-rad', 'c-chips', 'c-tp', 'c-dp', 'c-ps', 'c-sl', 'c-num', 'c-cpy'], 導覽: ['c-bc', 'c-acc', 'c-tabs', 'c-dtab', 'c-side', 'c-pg', 'c-fl', 'c-mn', 'c-cmdk', 'c-icon'], 狀態: ['c-co', 'c-bnr', 'c-nt', 'c-bdg', 'c-star', 'c-toast', 'c-sk', 'c-up', 'c-av', 'c-es', 'c-tt', 'c-ip', 'c-pr', 'c-spin', 'c-upt', 'c-dl', 'c-dw'], 資料: ['c-tb', 'c-li', 'c-tree', 'c-dli', 'c-stat', 'c-kpi', 'c-odo', 'c-cd', 'c-sb', 'c-ht', 'c-hm', 'c-mk', 'c-kbd', 'c-wx'], 圖表: ['c-bars', 'c-pie', 'c-line', 'c-stk', 'c-spark', 'c-gauge', 'c-meter', 'c-cmp', 'c-pf'], 版型: ['l-shell', 'l-list', 'l-detail', 'l-form', 'l-dash', 'l-error', 'l-blocks', 'c-split', 'c-scra'] };
     const catOf = (id) => Object.keys(CAT).find((k) => CAT[k].includes(id)) || '其他';
     const cells = $$('#wall > .cell').map((el) => ({ id: el.id, el, name: (el.querySelector('header')?.firstChild?.textContent || el.id).trim(), cat: catOf(el.id) }));
     const naturalOrder = cells.map((c) => c.id);
@@ -9874,6 +10157,9 @@ void main(){
       "c-tree": "<rect class=\"p\" x=\"5\" y=\"6\" width=\"16\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"11\" y=\"13\" width=\"18\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"17\" y=\"20\" width=\"16\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"5\" y=\"27\" width=\"14\" height=\"0\" rx=\"0\"/>",
       "c-cmdk": "<rect class=\"fo\" x=\"6\" y=\"5\" width=\"36\" height=\"22\" rx=\"3\"/><rect class=\"f\" x=\"10\" y=\"9\" width=\"20\" height=\"3\" rx=\"1.5\"/><rect class=\"p\" x=\"10\" y=\"15\" width=\"28\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"10\" y=\"21\" width=\"22\" height=\"3\" rx=\"1.5\"/>",
       "c-split": "<rect class=\"fo\" x=\"5\" y=\"6\" width=\"15\" height=\"20\" rx=\"3\"/><rect class=\"fo\" x=\"25\" y=\"6\" width=\"18\" height=\"20\" rx=\"3\"/><rect class=\"p\" x=\"21.5\" y=\"11\" width=\"2\" height=\"10\" rx=\"1\"/>",
+      "c-bnr": "<rect class=\"p\" x=\"4\" y=\"6\" width=\"40\" height=\"7\" rx=\"2.5\"/><rect class=\"f\" x=\"4\" y=\"17\" width=\"12\" height=\"9\" rx=\"2\"/><rect class=\"f\" x=\"18\" y=\"17\" width=\"12\" height=\"9\" rx=\"2\"/><rect class=\"f\" x=\"32\" y=\"17\" width=\"12\" height=\"9\" rx=\"2\"/>",
+      "c-num": "<rect class=\"fo\" x=\"5\" y=\"10\" width=\"38\" height=\"12\" rx=\"3\"/><rect class=\"p\" x=\"9\" y=\"15\" width=\"5\" height=\"2\" rx=\"1\"/><rect class=\"f\" x=\"19\" y=\"14\" width=\"10\" height=\"4\" rx=\"2\"/><rect class=\"p\" x=\"34\" y=\"15\" width=\"5\" height=\"2\" rx=\"1\"/><rect class=\"p\" x=\"35.5\" y=\"13.5\" width=\"2\" height=\"5\" rx=\"1\"/>",
+      "c-scra": "<rect class=\"fo\" x=\"6\" y=\"4\" width=\"36\" height=\"24\" rx=\"3\"/><rect class=\"f\" x=\"10\" y=\"9\" width=\"24\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"10\" y=\"15\" width=\"24\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"10\" y=\"21\" width=\"18\" height=\"3\" rx=\"1.5\"/><rect class=\"p\" x=\"37\" y=\"8\" width=\"2\" height=\"8\" rx=\"1\"/>",
       "c-tt": "<rect class=\"f\" x=\"12\" y=\"4\" width=\"24\" height=\"10\" rx=\"3\"/><path class=\"l\" d=\"M17 9h14\"/><rect class=\"fo\" x=\"18\" y=\"18\" width=\"12\" height=\"10\" rx=\"3\"/>",
       "c-ip": "<rect class=\"f\" x=\"6\" y=\"3\" width=\"30\" height=\"13\" rx=\"3\"/><path class=\"f\" d=\"M15 16l3 4 3-4z\"/><path class=\"l\" d=\"M10 8h20M10 12h14\"/><circle class=\"p\" cx=\"18\" cy=\"26\" r=\"3.5\"/>",
       "c-sk": "<circle class=\"f\" cx=\"10\" cy=\"10\" r=\"5\"/><rect class=\"f\" x=\"18\" y=\"7\" width=\"22\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"18\" y=\"12\" width=\"15\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"4\" y=\"20\" width=\"40\" height=\"3\" rx=\"1.5\"/><rect class=\"f\" x=\"4\" y=\"25\" width=\"30\" height=\"3\" rx=\"1.5\"/>"
@@ -11259,7 +11545,7 @@ ${stamp()}
       'c-li': { s: '穩定', d: '一列一筆：圖示＋標題＋說明＋時間或一個操作；未讀用淡底加圓點。', u: ['通知、公告、活動紀錄', '一列一則訊息，不需要欄位'], x: ['欄位多、要排序比對：用表格', '案件的變更紀錄：用歷程'], st: 'Default、Hover、Focus、Unread、Selected、Disabled', a: ['放在 ul 裡；整列可點時用連結', '未讀圓點有讀屏文字「未讀」'], r: 'ccListItem・packages/*/ListItem', k: 'list item notification feed 列表 通知 公告 項目' },
       'c-es': { s: '穩定', d: '沒有內容時說明原因並給下一步。', u: ['空列表、篩選無結果、載入失敗'], x: ['欄位沒有值：顯示「—」即可'], st: 'No data、No results、Error', a: ['標題用正確層級的 heading'], r: 'app-empty-state・shared/components/empty-state.ts', k: 'empty state zero state no data 空狀態 沒有資料' },
       'c-pr': { s: '穩定', d: '已知完成比例的工作：上傳、匯出、步驟；數字寫在標籤旁，完成或失敗要配文字。', u: ['上傳、匯出、批次處理', '步驟進度（分段）'], x: ['不知道要多久：用載入中', '已知範圍的量測值（容量、分數）：用量表'], st: '進行中、不確定、完成、失敗、分段、圓環', a: ['role="progressbar"，aria-valuenow／max；aria-valuetext 念完整句（例：3／5 個檔案）', '不確定進度不給 aria-valuenow'], r: 'Progress、ProgressRing・Angular：ccProgress、ccProgressRing', k: 'progress 進度 上傳 匯出 圓環' },
-      'c-spin': { s: '穩定', d: '不知道要多久的等待：按鈕、文字旁的轉圈；已有內容重新載入時整塊蓋上半透明。', u: ['按鈕送出中、檢查中', '卡片、表格重新抓資料'], x: ['知道比例：用進度條', '第一次載入、還沒有內容：用骨架'], st: '4 種尺寸、文字旁、按鈕內、區域重新載入', a: ['旁邊有文字時轉圈 aria-hidden，文字 role="status"', '區域重新載入：aria-busy＋inert，延遲 160ms 才出現'], r: 'Spinner、Busy・Angular：ccSpinner、ccBusy', k: 'spinner loading busy 載入 轉圈 讀取' },
+      'c-spin': { s: '穩定', d: '不知道要多久的等待：按鈕、文字旁的轉圈；已有內容重新載入時整塊蓋上半透明。', u: ['按鈕送出中、檢查中', '卡片、表格重新抓資料'], x: ['知道比例：用進度條', '第一次載入、還沒有內容：用骨架'], st: '4 種尺寸、文字旁、按鈕內、區域重新載入（可帶文字）', a: ['旁邊有文字時轉圈 aria-hidden，文字 role="status"', '區域重新載入：aria-busy＋inert，延遲 160ms 才出現'], r: 'Spinner、Busy・Angular：ccSpinner、ccBusy', k: 'spinner loading busy 載入 轉圈 讀取' },
       'c-bc': { s: '穩定', d: '目前頁面在第幾層；每層可回上層，最後一層是目前頁面（不可點）。', u: ['兩層以上的頁面：詳情頁、設定子頁'], x: ['只有一層：不放', '同層切換：用頁籤'], st: '標準、中間收合、長名稱截斷、手機只顯示上一層', a: ['nav 加 aria-label，清單用 ol', '最後一層 aria-current="page"；分隔符號不讀出'], r: 'Breadcrumb・Angular：ccBreadcrumb', k: 'breadcrumb 麵包屑 路徑 層級 導覽' },
       'c-acc': { s: '穩定', d: '一列一個標題，點開看內容；可設定一次只開一列。', u: ['常見問題、設定分組', '次要、不必一次看完的內容'], x: ['每列都要看：直接展開寫在頁面上', '切換不同內容：用頁籤'], st: 'Closed、Hover、Focus、Open、Disabled', a: ['原生 details／summary：Enter、Space 開合，頁內搜尋會自動展開', '停用列 aria-disabled'], r: 'Accordion・Angular：ccAccordion', k: 'accordion 摺疊 展開 常見問題 faq details' },
       'c-dw': { s: '穩定', d: '從側邊滑出的面板：看詳情、填篩選，不離開目前頁面。', u: ['列表點一列看詳情', '手機的篩選面板'], x: ['必須先決定才能繼續：用對話框', '只是補充說明：用說明氣泡'], st: '右側、左側、有操作列、手機滿寬', a: ['role="dialog" aria-modal，標題 aria-labelledby', '打開時焦點移進抽屜、留在裡面；Esc、點遮罩關閉，焦點回到原按鈕'], r: 'Drawer・Angular：ccDrawer', k: 'drawer 抽屜 側邊 面板 sheet panel' },
@@ -11275,6 +11561,9 @@ ${stamp()}
       'c-tree': { s: '穩定', d: '一層層的資料：展開瀏覽、選一個或勾多個。', u: ['案場 → 區域 → 設備', '文件分類、組織架構'], x: ['只有一層：用清單', '兩、三層的導覽：用側邊選單', '要比較欄位：用表格'], st: '標準、勾選、只有名稱、Hover、Focus、Selected、Expanded、Loading、Disabled', a: ['role="tree"＋treeitem，整棵樹只停一次 Tab', '上下移動、右展開／進子層、左收合／回上層、Home／End、打字跳列', '狀態點有讀屏文字，不只靠顏色'], r: 'Tree・Angular：ccTree', k: 'tree treeview hierarchy 樹狀 階層 案場 設備 展開' },
       'c-cmdk': { s: '穩定', d: '按 ⌘K／Ctrl+K 打開，用鍵盤找頁面、案件、執行動作。', u: ['常用的人快速跳頁、找案件', '把動作集中成一個入口'], x: ['只搜尋一種資料：用搜尋欄位', '唯一的入口：每個指令畫面上都要有其他地方能做到'], st: '標準、篩選、載入中、找不到、Active、Pressed', a: ['輸入框 role="combobox"、結果 role="listbox"、目前這項用 aria-activedescendant', 'Esc 先清掉輸入，再按一次關閉；焦點回到原位', '小螢幕全螢幕'], r: 'CommandPalette・Angular：ccCommandPalette', k: 'command palette cmdk 指令 面板 快捷 搜尋 跳頁' },
       'c-split': { s: '穩定', d: '兩欄之間的把手：拖曳調整寬度（或高度）。', u: ['清單＋詳情', '地圖＋清單'], x: ['寬度固定就好：用版型', '要收起一側：用抽屜'], st: '左右、上下、Default、Hover、Focus、Dragging、Disabled', a: ['把手 role="separator"，aria-valuenow＝第一欄的比例', '方向鍵每次 10%，Home／End 到最小、最大，Enter 或雙擊回到預設', '觸控時可抓範圍 24px'], r: 'Splitter・Angular：ccSplitter', k: 'splitter split pane resize 分隔 調整寬度 拖曳 兩欄' },
+      'c-bnr': { s: '穩定', d: '頁面頂端一整條：全站都要知道的消息、維護預告、正在發生的問題。', u: ['系統維護預告、新版本上線', '影響全站的異常（通訊中斷、資料延遲）'], x: ['只和某個區塊有關：用提示訊息', '操作結果：用 Toast', '要使用者決定：用對話框'], st: '資訊、成功、警告、危險、Default、Hover、Focus、Pressed、不可關閉', a: ['警告、危險用 role="alert"，其他用 role="status"', '語氣用圖示＋文字表達，不只靠顏色', '關閉鈕有名稱「關閉公告」；關閉後焦點移到下一個可操作的地方'], r: 'Banner・Angular：ccBanner', k: 'banner announcement 公告 橫幅 通知 維護 系統訊息' },
+      'c-num': { s: '穩定', d: '輸入數字：兩側減、加按鈕，可長按連續加減，也能直接輸入。', u: ['門檻、更新頻率、數量等有範圍的數字', '常在目前值附近微調'], x: ['範圍大、精確值不重要：用滑桿', '金額、電話等不會加減的數字：用一般輸入框'], st: 'Default、Hover、Focus、Pressed、到上限、Invalid、Disabled、Read-only', a: ['輸入框 role="spinbutton"，帶 aria-valuenow／min／max，有單位時 aria-valuetext 含單位', '上下鍵 ±1 格、PageUp／Down ±10 格、Home／End 到上下限', '加減按鈕不在 Tab 順序裡（鍵盤用上下鍵）'], r: 'NumberInput・Angular：ccNumberInput', k: 'number input stepper spinbutton 數字 輸入 加減 門檻 數量' },
+      'c-scra': { s: '穩定', d: '固定高度（或寬度）的捲動區：還有內容的那一端淡出。', u: ['告警、事件清單放在固定高度的面板', '一排篩選標籤超出寬度'], x: ['整頁捲動：不用包', '資料很多要翻頁：用分頁'], st: '頂端、中間、底端、Focus', a: ['role="region"＋名稱，內容超出時 tabindex=0 可用鍵盤捲', '用原生捲軸，不自己畫', '淡出只是提示，捲到底一定看得到最後一筆'], r: 'ScrollArea・Angular：ccScrollArea', k: 'scroll area overflow fade 捲動 淡出 清單 面板' },
       'c-tt': { s: '穩定', d: '只有圖示的按鈕、縮寫旁的幾個字說明；可帶快捷鍵。', u: ['只有圖示的按鈕', '縮寫、被截斷的文字'], x: ['要點的內容或一句以上：用說明氣泡', '必讀資訊：直接寫在畫面上'], st: 'Hidden、Hover、Focus、Below', a: ['按鈕仍要有 aria-label（觸控要長按才看得到）', 'aria-describedby 連到提示，讀屏念成描述', 'Esc 關閉'], r: 'Tooltip・Angular：<span ccTooltip>', k: 'tooltip hint 提示 工具提示 title 快捷鍵' },
       'c-ip': { s: '穩定', d: 'ⓘ 補充說明，只寫重點，不放操作。', u: ['指標算法、欄位定義'], x: ['必讀資訊：直接寫在畫面上'], st: 'Hover、Focus、Open、Close', a: ['觸發鈕可聚焦，Esc 關閉'], r: 'app-info-popover・shared/components/info-popover.ts', k: 'info popover tooltip help 說明 提示' },
       'c-sk': { s: '穩定', d: '載入時用灰色骨架佔住版面，載完淡入真內容。', u: ['列表、詳情首次載入'], x: ['很快完成的動作：不用骨架'], st: 'Shimmer、Fade in', a: ['容器 aria-busy=true'], r: 'app-list-skeleton・shared/components/skeletons.ts', k: 'skeleton loading placeholder 骨架 載入' },
@@ -11293,7 +11582,7 @@ ${stamp()}
     // 積木：規格來自 blocks/*.json（tools/ai-docs.mjs 同步到 #bk-data）；詳細頁列排列積木、組合積木（三框架範例）
     const BK_DATA = JSON.parse(document.getElementById('bk-data')?.textContent || '[]');
     if (BK_DATA.length) DOC['l-blocks'] = { s: '穩定', d: '畫面像拼積木：版型 → 組合積木 → 排列積木 → 元件。一般頁面不寫自訂 CSS，外觀就和元件庫一致。', u: ['區域裡要排列、做卡片、放常見的元件組合時'], x: [], st: '', a: [], r: 'blocks/*.json・npx amoebic explain 堆疊・npx amoebic explain 篩選列 --code', k: 'blocks 積木 排列 組合 stack row grid panel 篩選列 卡片 表單操作列 批次', bk: BK_DATA };
-    const SLUG = { 'c-tt': 'tooltip', 'c-tree': 'tree', 'c-cmdk': 'command-palette', 'c-split': 'splitter', 'c-dli': 'data-list', 'c-upt': 'uptime', 'c-hm': 'heatmap', 'c-cd': 'countdown', 'c-odo': 'odometer', 'c-cpy': 'copy', 'c-kbd': 'kbd', 'c-mk': 'mark', 'c-pr': 'progress', 'c-spin': 'spinner', 'c-bc': 'breadcrumb', 'c-acc': 'accordion', 'c-dw': 'drawer', 'c-sl': 'slider', 'c-kpi': 'stat-trend', 'c-spark': 'sparkline', 'c-gauge': 'gauge', 'c-meter': 'meter', 'c-cmp': 'chart-choice', 'c-icon': 'icon', 'c-wx': 'weather', 'c-dd': 'combo', 'c-search': 'tag-search', 'c-btn': 'button', 'c-seg': 'segmented', 'c-tg': 'switch', 'c-hold': 'hold-to-confirm', 'c-drag': 'drag-sort', 'c-ff': 'form-field', 'c-ms': 'multi-select', 'c-mn': 'menu', 'c-tabs': 'tabs', 'c-dtab': 'detail-tabs', 'c-side': 'sidebar', 'c-co': 'callout', 'c-nt': 'timeline', 'c-tb': 'data-table', 'c-bdg': 'status-badge', 'c-star': 'star-toggle', 'c-stat': 'stat-row', 'c-sb': 'segmented-bar', 'c-fl': 'stepper', 'c-ck': 'checkbox', 'c-rad': 'radio-group', 'c-bars': 'bar-chart', 'c-pie': 'pie-chart', 'c-line': 'line-chart', 'c-stk': 'stacked-chart', 'c-pf': 'power-flow', 'c-ht': 'heat-table', 'c-pg': 'pagination', 'c-up': 'upload', 'c-chips': 'filter-chips', 'c-tp': 'time-picker', 'c-dp': 'date-picker', 'c-ps': 'period-picker', 'c-av': 'avatar-group', 'c-toast': 'toast', 'c-dl': 'dialog', 'c-es': 'empty-state', 'c-li': 'list-item', 'c-ip': 'info-popover', 'c-sk': 'skeleton', 'l-shell': 'shell', 'l-list': 'list-page', 'l-detail': 'detail-page', 'l-form': 'form-page', 'l-dash': 'dashboard', 'l-error': 'error-page', 'l-blocks': 'blocks' };
+    const SLUG = { 'c-tt': 'tooltip', 'c-bnr': 'banner', 'c-num': 'number-input', 'c-scra': 'scroll-area', 'c-tree': 'tree', 'c-cmdk': 'command-palette', 'c-split': 'splitter', 'c-dli': 'data-list', 'c-upt': 'uptime', 'c-hm': 'heatmap', 'c-cd': 'countdown', 'c-odo': 'odometer', 'c-cpy': 'copy', 'c-kbd': 'kbd', 'c-mk': 'mark', 'c-pr': 'progress', 'c-spin': 'spinner', 'c-bc': 'breadcrumb', 'c-acc': 'accordion', 'c-dw': 'drawer', 'c-sl': 'slider', 'c-kpi': 'stat-trend', 'c-spark': 'sparkline', 'c-gauge': 'gauge', 'c-meter': 'meter', 'c-cmp': 'chart-choice', 'c-icon': 'icon', 'c-wx': 'weather', 'c-dd': 'combo', 'c-search': 'tag-search', 'c-btn': 'button', 'c-seg': 'segmented', 'c-tg': 'switch', 'c-hold': 'hold-to-confirm', 'c-drag': 'drag-sort', 'c-ff': 'form-field', 'c-ms': 'multi-select', 'c-mn': 'menu', 'c-tabs': 'tabs', 'c-dtab': 'detail-tabs', 'c-side': 'sidebar', 'c-co': 'callout', 'c-nt': 'timeline', 'c-tb': 'data-table', 'c-bdg': 'status-badge', 'c-star': 'star-toggle', 'c-stat': 'stat-row', 'c-sb': 'segmented-bar', 'c-fl': 'stepper', 'c-ck': 'checkbox', 'c-rad': 'radio-group', 'c-bars': 'bar-chart', 'c-pie': 'pie-chart', 'c-line': 'line-chart', 'c-stk': 'stacked-chart', 'c-pf': 'power-flow', 'c-ht': 'heat-table', 'c-pg': 'pagination', 'c-up': 'upload', 'c-chips': 'filter-chips', 'c-tp': 'time-picker', 'c-dp': 'date-picker', 'c-ps': 'period-picker', 'c-av': 'avatar-group', 'c-toast': 'toast', 'c-dl': 'dialog', 'c-es': 'empty-state', 'c-li': 'list-item', 'c-ip': 'info-popover', 'c-sk': 'skeleton', 'l-shell': 'shell', 'l-list': 'list-page', 'l-detail': 'detail-page', 'l-form': 'form-page', 'l-dash': 'dashboard', 'l-error': 'error-page', 'l-blocks': 'blocks' };
     const BY_SLUG = Object.fromEntries(Object.entries(SLUG).map(([k, v]) => [v, k]));
     const TITLE = {};
     $$('#wall > .cell').forEach((c) => {
@@ -11373,7 +11662,7 @@ ${stamp()}
     const STACK = (...xs) => '<div style="display:grid;gap:14px;width:100%">' + xs.join('') + '</div>';
     const ROW = (...xs) => '<div style="display:flex;align-items:center;justify-content:center;gap:20px;width:100%">' + xs.join('') + '</div>';
     const SPN = (cls = '', label = '載入中') => '<span class="spn' + (cls ? ' ' + cls : '') + '" role="status" aria-label="' + label + '"></span>';
-    const BUSY = (on) => '<div class="spn-box busy" style="width:100%" aria-label="本月工單"' + (on ? ' aria-busy="true" inert' : '') + '><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div></div>';
+    const BUSY = (on, text) => '<div class="spn-box busy" style="width:100%" aria-label="本月工單"' + (on ? ' aria-busy="true" inert' : '') + '><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div>' + (text ? '<span class="busy-l" role="status"><span class="spn" aria-hidden="true"></span>' + text + '</span>' : '') + '</div>';
     const BC_DOTS = '<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"5.5\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"18.5\" cy=\"12\" r=\"1\"/></svg>';
     const BC = (items, o = {}) => '<nav aria-label="位置" style="width:100%' + (o.open ? ';padding:28px 0 92px' : '') + '"><ol class="bc' + (o.open ? ' open' : '') + '">' + items.map((x, i) => i === items.length - 1 ? '<li><span aria-current="page">' + x + '</span></li>' : Array.isArray(x) ? '<li><button class="bc-more' + (o.moreHv ? ' hv' : '') + '" type="button" aria-label="顯示 ' + x.length + ' 個上層" aria-expanded="' + !!o.open + '" aria-haspopup="true">' + BC_DOTS + '</button><ul class="bc-m">' + x.map((y) => '<li><a href="#">' + y + '</a></li>').join('') + '</ul></li>' : '<li' + (i === items.length - 2 ? ' class="up"' : '') + '><a href="#"' + (o.hv === i ? ' class="hv"' : '') + '>' + x + '</a></li>').join('') + '</ol></nav>';
     const ACC_CHEV = '<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg>';
@@ -12096,10 +12385,13 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
           ['按鈕內 In button', '按鈕送出中（Button 的 loading）', '<span class="btn sm is-load" aria-busy="true"><i class="spin" aria-hidden="true"></i>儲存中</span>', '<Button size="sm" loading>儲存中</Button>'],
           ['區域重新載入 Busy', '已有內容重新抓取：蓋上半透明＋轉圈，160ms 後才出現', BUSY(true), `<Busy :busy="loading" label="本月工單">…</Busy>
 <!-- Angular：<div ccBusy [busy]="loading" label="本月工單">…</div> -->`],
+          ['區域重新載入・帶文字 Busy text', '轉圈旁寫出在做什麼（例：更新中、重新計算中），放在浮起的小膠囊；舊內容一樣蓋上半透明', BUSY(true, '更新中'), `<Busy :busy="loading" label="本月工單" text="更新中">…</Busy>
+<!-- Angular：<div ccBusy [busy]="loading" label="本月工單" text="更新中">…</div> -->`],
         ],
         s: [
           ['Busy off', BUSY(false)],
           ['Busy on', BUSY(true)],
+          ['Busy on・文字', BUSY(true, '更新中')],
         ],
       },
       'c-bc': {
@@ -12360,6 +12652,63 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
           ['Focus', '<div style="display:grid;width:100%;height:96px">' + B3.split({ focus: true, a: '<div style="' + B3.PANE + '">清單</div>', b: '<div style="' + B3.PANE + '">詳情</div>' }) + '</div>'],
           ['Dragging', '<div style="display:grid;width:100%;height:96px">' + B3.split({ drag: true, a: '<div style="' + B3.PANE + '">清單</div>', b: '<div style="' + B3.PANE + '">詳情</div>' }) + '</div>'],
           ['Disabled', '<div style="display:grid;width:100%;height:96px">' + B3.split({ dis: true, a: '<div style="' + B3.PANE + '">清單</div>', b: '<div style="' + B3.PANE + '">詳情</div>' }) + '</div>'],
+        ],
+      },
+      'c-bnr': {
+        wide: true,
+        v: [
+          ['資訊 Info', '全站都要知道的消息：新版本、功能異動；可關閉', B4.bnr({ tone: 'info', title: '新版本', text: '戰情室 v2.3 已上線：告警可依案場篩選', act: '看更新內容', close: true }), `<!-- React／Vue -->
+<Banner tone="info" title="新版本" action="看更新內容" dismissible @action="openNotes" @dismiss="hide">戰情室 v2.3 已上線</Banner>
+<!-- Angular -->
+<div ccBanner tone="info" title="新版本" action="看更新內容" dismissible (action)="openNotes()" (dismiss)="hide()">戰情室 v2.3 已上線</div>`],
+          ['警告 Warning', '事先預告會影響使用的事：維護、即將到期', B4.bnr({ tone: 'warn', title: '系統維護', text: '12/20（六）02:00–04:00 暫停服務', act: '查看公告', close: true }), '<Banner tone="warn" title="系統維護" action="查看公告" dismissible>12/20（六）02:00–04:00 暫停服務</Banner>'],
+          ['危險 Danger', '正在發生、影響全站的問題；問題解決前不給關閉', B4.bnr({ tone: 'dng', title: '通訊中斷', text: '南區案場 6 分鐘沒有回傳資料', act: '查看案場' }), '<!-- 不加 dismissible：問題解決後由程式移除，或改成 tone="ok" 的恢復通知 -->\n<Banner tone="danger" title="通訊中斷" action="查看案場">南區案場 6 分鐘沒有回傳資料</Banner>'],
+          ['成功 Success', '問題解決的通知；看過即可關閉', B4.bnr({ tone: 'ok', title: '已恢復', text: '南區案場恢復連線，資料已補齊', close: true }), '<Banner tone="ok" title="已恢復" dismissible>南區案場恢復連線，資料已補齊</Banner>'],
+        ],
+        s: [
+          ['Default', B4.bnr({ tone: 'warn', title: '系統維護', text: '12/20 02:00 起', act: '查看', close: true })],
+          ['Hover', B4.bnr({ tone: 'warn', title: '系統維護', text: '12/20 02:00 起', act: '查看', close: true, hv: 'act' })],
+          ['Focus', B4.bnr({ tone: 'warn', title: '系統維護', text: '12/20 02:00 起', act: '查看', close: true, focus: 'x' })],
+          ['Pressed', B4.bnr({ tone: 'warn', title: '系統維護', text: '12/20 02:00 起', act: '查看', close: true, press: 'act' })],
+          ['不可關閉', B4.bnr({ tone: 'dng', title: '通訊中斷', text: '南區案場', act: '查看' })],
+        ],
+      },
+      'c-num': {
+        wide: true,
+        v: [
+          ['標準 Default', '減、加按鈕夾著數字；長按連續加減；到上下限那顆按鈕停用；單位寫在數字旁', B4.num({ v: 30, min: 5, max: 300, step: 5, unit: '秒', label: '更新頻率' }), `<!-- React／Vue -->
+<NumberInput v-model="interval" :min="5" :max="300" :step="5" unit="秒" label="更新頻率" />
+<!-- Angular -->
+<div ccNumberInput [(value)]="interval" [min]="5" [max]="300" [step]="5" unit="秒" label="更新頻率"></div>`],
+          ['表單欄位 Field', '放進表單欄位：標籤、說明、錯誤訊息照表單欄位', B4.field('告警門檻', B4.num({ v: 85, min: 50, max: 100, unit: '%', label: '告警門檻' }), '超過就發出告警'), '<FormField label="告警門檻" hint="超過就發出告警"><NumberInput v-model="limit" :min="50" :max="100" unit="%" /></FormField>'],
+          ['小數 Decimal', 'step 決定小數位數；直接輸入時離開欄位會夾回範圍、對齊間距', B4.num({ v: 1.5, min: 0, max: 10, step: 0.5, unit: 'kW', label: '功率' }), '<NumberInput v-model="kw" :min="0" :max="10" :step="0.5" unit="kW" label="功率" />'],
+          ['精簡 Small', '放在工具列、表格裡，高 32px', B4.num({ v: 20, min: 10, max: 100, step: 10, label: '每頁筆數', sm: true, w: 4 }), '<NumberInput size="sm" v-model="pageSize" :min="10" :max="100" :step="10" label="每頁筆數" />'],
+        ],
+        s: [
+          ['Default', B4.num({ v: 30, min: 5, max: 300, step: 5, unit: '秒' })],
+          ['Hover', B4.num({ v: 30, min: 5, max: 300, step: 5, unit: '秒', hv: 'inc' })],
+          ['Focus', B4.num({ v: 30, min: 5, max: 300, step: 5, unit: '秒', state: 'focus' })],
+          ['Pressed', B4.num({ v: 35, min: 5, max: 300, step: 5, unit: '秒', state: 'focus', press: 'inc' })],
+          ['到上限 Max', B4.num({ v: 100, min: 50, max: 100, unit: '%' })],
+          ['Invalid', B4.num({ v: 0, min: 5, max: 300, step: 5, unit: '秒', state: 'bad' })],
+          ['Disabled', B4.num({ v: 30, min: 5, max: 300, step: 5, unit: '秒', state: 'dis' })],
+          ['Read-only', B4.num({ v: 30, min: 5, max: 300, step: 5, unit: '秒', state: 'ro' })],
+        ],
+      },
+      'c-scra': {
+        wide: true,
+        v: [
+          ['直向 Vertical', '還有內容的那一端淡出；捲到底那端就不淡。用原生捲動，可用鍵盤捲', B4.scra(B4.alerts(B4.ALERTS.slice(0, 6)), { h: 240, label: '即時告警', a: true }), `<!-- React／Vue：高度由外層決定（或給 maxHeight） -->
+<ScrollArea label="即時告警" :max-height="320"><AlertList … /></ScrollArea>
+<!-- Angular -->
+<div ccScrollArea label="即時告警" [maxHeight]="320">…</div>`],
+          ['橫向 Horizontal', '一排標籤、卡片超出寬度時左右淡出', B4.scra(B4.chips(['全部案場', '北區', '中區', '南區', '東區', '離島', '儲能站', '太陽能場', '變電站']), { dir: 'h', label: '案場篩選', a: false }), '<ScrollArea direction="horizontal" label="案場篩選"><FilterChips … /></ScrollArea>'],
+        ],
+        s: [
+          ['頂端 Top', B4.scra(B4.alerts(B4.ALERTS.slice(0, 4)), { h: 150, label: '告警' })],
+          ['中間 Middle', B4.scra(B4.alerts(B4.ALERTS.slice(0, 4)), { h: 150, label: '告警', a: true })],
+          ['底端 End', B4.scra(B4.alerts(B4.ALERTS.slice(0, 4)), { h: 150, label: '告警', a: true, b: false })],
+          ['Focus', B4.scra(B4.alerts(B4.ALERTS.slice(0, 4)), { h: 150, label: '告警', focus: true })],
         ],
       },
       'c-tt': {
@@ -12861,6 +13210,9 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
       'c-tree': '<path d="M5 5v14M5 9h5M5 17h5"/><rect x="12" y="7" width="8" height="4" rx="1.5"/><rect x="12" y="15" width="8" height="4" rx="1.5"/>',
       'c-cmdk': '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7 9.5h6M7 13h10M7 16h7"/>',
       'c-split': '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 5v14M10 10.5v3M14 10.5v3"/>',
+      'c-bnr': '<rect x="3" y="5" width="18" height="6" rx="2"/><path d="M3 15h18M3 19h12"/>',
+      'c-num': '<rect x="3" y="7" width="18" height="10" rx="2.5"/><path d="M6 12h3M15 12h3M16.5 10.5v3"/>',
+      'c-scra': '<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h6M8 12h6M8 16h4M17 7v5"/>',
       'c-tt': '<rect x="4" y="4" width="16" height="9" rx="2.5"/><path d="M12 13v3"/><rect x="8" y="16" width="8" height="4" rx="1.5"/>',
       'c-ip': '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>',
       'c-sk': '<rect x="3" y="5" width="6" height="6" rx="3"/><path d="M12 7h9M12 10h6M3 15h18M3 19h12"/>',

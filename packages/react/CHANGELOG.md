@@ -1,5 +1,13 @@
 # @wucarson/amoebic-react
 
+## 0.12.1
+
+### Patch Changes
+
+- Updated dependencies [59b276a]
+  - @wucarson/amoebic-styles@0.12.1
+  - @wucarson/amoebic-core@0.12.1
+
 ## 0.12.0
 
 ### Minor Changes

@@ -2433,6 +2433,7 @@ body.top-stuck .top-fade { opacity: 1; }
 /* 平板／手機：無外框的窄欄撐滿預覽區高度，兩側斜線底紋 */
 .dt-stage.dev { padding: 53px 0 0; align-items: stretch; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--line-strong) 35%, transparent) 0 1px, transparent 1px 9px), var(--dt-well); }
 .dt-stage.dev > .cell { display: none !important; }
+.dt-stage:not(.dev) > .dt-frame { display: none; }   /* 回到桌機時預覽框只藏起來，下次拖曳不用重新載入 */
 /* 寬度把手：預覽區右緣，拖曳自由縮放（雙擊回到全寬）；鍵盤 ←→ 調整、Home 最窄、End 全寬 */
 .dt-grip { position: absolute; top: 53px; bottom: 0; z-index: 3; width: 16px; margin-left: -8px; display: grid; place-items: center; cursor: ew-resize; touch-action: none; }
 .dt-grip i { width: 4px; height: 44px; border-radius: 2px; background: var(--line-strong); box-shadow: 0 0 0 1px color-mix(in srgb, var(--surface) 70%, transparent); transition: background calc(.2s * var(--dur)), height calc(.25s * var(--dur)) var(--spring-soft); }
@@ -13920,15 +13921,25 @@ ${aiComponents(id)}`;
     }
     addEventListener('resize', placeGrip);
     // 拖到接近全寬＝回到桌機（牆上的卡片直接展示）；其餘寬度用內嵌預覽頁
-    const setWidth = (w) => { const st = $('.dt-stage', dt), W = st.clientWidth; w = Math.round(Math.max(GRIP_MIN, Math.min(W, w))); setDev(w >= W - 12 ? 0 : w); };
+    // 拖曳中（hold）不切回桌機：接近全寬時來回會一直拆掉、重建預覽框（重新載入、閃回牆上的卡片）；放開時才判斷
+    const setWidth = (w, hold) => { const st = $('.dt-stage', dt), W = st.clientWidth; w = Math.round(Math.max(GRIP_MIN, Math.min(W, w))); setDev(!hold && w >= W - 12 ? 0 : w); };
+    // 預覽框：同一個元件只載入一次（切回桌機時藏起來）；滑鼠移到把手上就先在背景載入，開始拖曳時不卡
+    function makeFrame(st) {
+      let f = $('.dt-frame', st);
+      if (f && f.dataset.pv !== dtId) { f.remove(); f = null; }
+      if (!f) { f = document.createElement('iframe'); f.dataset.pv = dtId; f.className = 'dt-frame'; f.setAttribute('scrolling', 'no'); f.title = TITLE[dtId] + '（預覽）'; f.loading = 'eager'; f.addEventListener('load', () => syncFrame(f)); f.src = pvUrl(dtId); st.append(f); }
+      return f;
+    }
+    dt.addEventListener('pointerover', (e) => { const g = e.target.closest('.dt-grip'); if (g && dtId) makeFrame(g.closest('.dt-stage')); });
+    dt.addEventListener('focusin', (e) => { const g = e.target.closest('.dt-grip'); if (g && dtId) makeFrame(g.closest('.dt-stage')); });
     function setDev(w) {
       const st = $('.dt-stage', dt); if (!st || !dtId) return;
       devW = w; st.classList.toggle('dev', !!w);
       $$('.dt-dev [data-dev]', st).forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.dev === w)));   // 拖出來的自訂寬度：三個都不亮
       paintDevW();
       let f = $('.dt-frame', st);
-      if (!w) { f?.remove(); placeGrip(); return; }
-      if (!f) { f = document.createElement('iframe'); f.className = 'dt-frame'; f.setAttribute('scrolling', 'no'); f.title = TITLE[dtId] + '（預覽）'; f.loading = 'eager'; f.addEventListener('load', () => syncFrame(f)); f.src = pvUrl(dtId); st.append(f); }
+      if (!w) { placeGrip(); return; }   // 預覽框留著（藏起來），下次拖曳不用重新載入
+      f = makeFrame(st);
       f.style.width = w + 'px';
       placeGrip();
     }
@@ -14071,9 +14082,11 @@ ${aiComponents(id)}`;
         const fit = () => {   // 尺寸照牆上這個寬度時的實際大小：暫時拿掉預覽模式量一次（同一個工作內，不會畫出來）
           const de = document.documentElement; cell.style.width = cell.style.height = cell.style.minHeight = ''; de.classList.remove('pv-mode');
           const r = cell.getBoundingClientRect(); de.classList.add('pv-mode');
-          cell.style.width = Math.min(r.width, innerWidth - 32) + 'px'; cell.style.height = 'auto'; cell.style.minHeight = r.height + 'px';
+          cell.style.width = Math.min(r.width, innerWidth - 32) + 'px'; cell.style.height = 'auto'; cell.style.minHeight = r.height + 'px'; cell.dataset.w = r.width;
         };
-        fit(); addEventListener('resize', fit);
+        fit();
+        let fitT = 0;
+        addEventListener('resize', () => { cell.style.width = Math.min(+cell.dataset.w || cell.offsetWidth, innerWidth - 32) + 'px'; clearTimeout(fitT); fitT = setTimeout(fit, 160); });
         const report = () => { if (parent !== window) parent.postMessage({ type: 'wall-pv-h', h: Math.ceil(cell.getBoundingClientRect().bottom + 24) }, '*'); };
         new ResizeObserver(report).observe(cell); report();
       }
@@ -14102,8 +14115,9 @@ ${aiComponents(id)}`;
       const g = e.target.closest('.dt-grip'); if (!g) return;
       e.preventDefault(); g.setPointerCapture(e.pointerId);
       const st = $('.dt-stage', dt); st.classList.add('drag');
-      const mv = (ev) => { const r = st.getBoundingClientRect(); setWidth(2 * (ev.clientX - (r.left + r.width / 2))); };
-      const up = () => { st.classList.remove('drag'); g.removeEventListener('pointermove', mv); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up); };
+      let raf = 0, cx = 0;
+      const mv = (ev) => { cx = ev.clientX; if (!raf) raf = requestAnimationFrame(() => { raf = 0; const r = st.getBoundingClientRect(); setWidth(2 * (cx - (r.left + r.width / 2)), true); }); };   // 每幀最多調一次寬度
+      const up = () => { cancelAnimationFrame(raf); raf = 0; if (devW) setWidth(devW); st.classList.remove('drag'); g.removeEventListener('pointermove', mv); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up); };
       g.addEventListener('pointermove', mv); g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
     });
     dt.addEventListener('dblclick', (e) => { if (e.target.closest('.dt-grip')) setDev(0); });

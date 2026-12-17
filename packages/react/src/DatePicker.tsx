@@ -1,10 +1,10 @@
-import { forwardRef, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { forwardRef, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { MONTH_NEXT, MONTH_PREV, canPickDay, dateFieldLabel, dateGridKey, dayClass, isDateOpenKey, monthTitle, placeDaySel, shiftView, viewOf } from '@wucarson/amoebic-core/date';
 import { onOutsidePointer } from '@wucarson/amoebic-core/dom';
 import { PRESETS, WEEK, fmtDay, fromISO, monthCells, todayISO } from '@wucarson/amoebic-core/dates';
 import { FormValue, leaveHandler, useControlled, useFieldRef, type FieldProps } from './form';
 import { Icon } from './Icon';
-import { cx, styleOf } from './util';
+import { cx, styleOf, useIsoLayoutEffect } from './util';
 
 export interface DatePickerProps extends FieldProps {
   /** 受控：'YYYY-MM-DD'；空字串＝未選 */
@@ -41,7 +41,7 @@ export const DatePicker = forwardRef<HTMLElement, DatePickerProps>(function Date
   // 點外面關閉：焦點在彈出層裡時，彈出層一移除瀏覽器就不送 blur，先在這裡標記離開（touched）
   const blurRef = useRef(onBlur); blurRef.current = onBlur;
   useEffect(() => (open && root.current ? onOutsidePointer(root.current, () => { if (root.current?.contains(document.activeElement)) blurRef.current?.(); setOpen(false); }) : undefined), [open]);
-  useLayoutEffect(() => placeDaySel(grid.current, sel.current), [open, value, view]);
+  useIsoLayoutEffect(() => placeDaySel(grid.current, sel.current), [open, value, view]);
   // 選了就關閉；焦點原本在彈出層裡就回到日期欄（彈出層移除後焦點不會掉到頁面最上方）
   const pick = (d: string) => { if (!canPickDay(d, min)) return; set(d); setOpen(false); if (root.current?.contains(document.activeElement)) root.current.querySelector<HTMLElement>('.dp-f')?.focus(); };
   const onGridKey = (e: KeyboardEvent) => {

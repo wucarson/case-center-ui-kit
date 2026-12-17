@@ -1,4 +1,7 @@
-import { useCallback, useState, type CSSProperties, type FocusEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState, type CSSProperties, type FocusEvent } from 'react';
+
+/** 量版面、放動畫用：瀏覽器裡同 useLayoutEffect；伺服器渲染（Next.js 等）改用 useEffect，避免 React 18 的警告（伺服器本來就不會執行） */
+export const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /** 組 class：略過 false／空字串 */
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');

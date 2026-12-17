@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react';
+import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react';
 import {
   barClass, barKey, barLabel, barMax, barPeak, barStyle, barTitle, chartId, fmtNum, fmtShort, stackAxisMax, stackTicks, legendStyle, lineIndexAt, lineKey, lineLabel,
   lineTipPos, lineTipSide, lineTipValue, lineDraw, lineIsMulti, lineMultiLabel, lineTween, lineView, legendLocked, toggleHidden, stackShown, LEGEND_LABEL, pieGradient, pieLabel, pieSlices, pieSliceStyle, pieTotal, stackBarStyle, stackClass, stackColClass, stackLabel, stackMax, stackPeak, stackSegStyle, stackTotals,
@@ -6,7 +6,7 @@ import {
 } from '@wucarson/amoebic-core/chart';
 import { growEnter, growValue } from '@wucarson/amoebic-core/motion';
 import { useGrow } from './motion';
-import { cx, styleOf } from './util';
+import { cx, styleOf, useIsoLayoutEffect } from './util';
 
 export type { ChartItem, ChartSeries, LineSeries, PieItem, StackValueLabels };
 const st = (o: object) => o as CSSProperties;
@@ -156,7 +156,7 @@ export function LineChart({ label, labels, series, unit = '', max, height, anima
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [at, setAt] = useState(-1);
   const id = useMemo(() => chartId('lc'), []);
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = box.current; if (!el) return;
     const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
     ro.observe(el);
@@ -169,7 +169,7 @@ export function LineChart({ label, labels, series, unit = '', max, height, anima
   const [view, setView] = useState(target);
   const cur = useRef(view); cur.current = view;
   const was = useRef(hidden);
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     if (was.current === hidden) { setView(target); return; }
     was.current = hidden;
     return lineTween(box.current, cur.current, target, setView);
@@ -183,7 +183,7 @@ export function LineChart({ label, labels, series, unit = '', max, height, anima
   const visible = target.alpha.map((a, i) => (a >= 1 ? i : -1)).filter((i) => i >= 0);
   // 提示框量好尺寸後再定位
   const [tipAt, setTipAt] = useState('');
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     if (at < 0 || !tip.current) return;
     setTipAt(gm ? lineTipSide(gx(at), gm.pad.t, tip.current.offsetWidth, size.w) : lineTipPos(gx(at), ly(lead, at), tip.current.offsetWidth, tip.current.offsetHeight, size.w));
   }, [at, g, lead, size.w]);   // eslint-disable-line react-hooks/exhaustive-deps

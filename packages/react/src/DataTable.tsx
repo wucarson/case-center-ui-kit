@@ -1,11 +1,11 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import {
   dueTag, dueText, flipRows, isSortKey, measureRows, nextSort, rowClass, selectAllLabel, selectAllState, selectCols, selectRowLabel, sortRows, tagClass, thAriaSort, thLabel, thState, todayIso, toggleAll, toggleKey,
   type TableColumn, type TableSort, type ThState,
 } from '@wucarson/amoebic-core/table';
 import { Checkbox } from './Checkbox';
 import { useControlled } from './form';
-import { cx, styleOf } from './util';
+import { cx, styleOf, useIsoLayoutEffect } from './util';
 
 export type { TableColumn, TableSort, ThState };
 
@@ -91,7 +91,7 @@ export function DataTable({ label, columns, rows, sort: sortProp, onSortChange, 
   const keyOf = (r: TableRow) => String(r.key ?? r[columns[0]?.key]);
   const sorted = sortRows(rows, sort);
   const order = sorted.map(keyOf).join('|');
-  useLayoutEffect(() => { flipRows(root.current, before.current); before.current = new Map(); }, [order]);
+  useIsoLayoutEffect(() => { flipRows(root.current, before.current); before.current = new Map(); }, [order]);
   const sortBy = (key: string) => {
     before.current = measureRows(root.current);
     const next = nextSort(sort, key);

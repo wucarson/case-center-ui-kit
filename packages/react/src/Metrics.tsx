@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import {
-  legendDotStyle, numText, segmentBarLabel, segmentStyle, segmentTotal, statClass, statsStyle, type BarSegment, type StatItem,
+  legendDotStyle, numText, segmentBarLabel, segmentStyle, segmentTotal, statClass, statsClass, statsStyle, type BarSegment, type StatItem,
 } from '@wucarson/amoebic-core/metrics';
 import { fmtNum } from '@wucarson/amoebic-core/chart';
 import { DELTA_ARROW, DELTA_PT, deltaClass, deltaLabel, deltaText, targetPct, targetStyle, trendStatsStyle, type TrendStat } from '@wucarson/amoebic-core/measure';
@@ -23,14 +23,16 @@ export interface StatRowProps {
   items: StatItem[];
   /** 動態：第一次顯示時數字從 0 滾上來（趨勢線由左往右畫出），之後數字變動時滾動更新 */
   animate?: boolean;
+  /** 第一張是總數、後面是組成：放不下一排時總數佔滿一列，組成在下面並排（建議 3 張） */
+  lead?: boolean;
   className?: string;
   style?: string | CSSProperties;
 }
 
 /** 統計卡：一列重點數字；第一個常設為重點（hot，主色）。規則在 core/metrics.ts。 */
-export function StatRow({ items, animate, className, style }: StatRowProps) {
+export function StatRow({ items, animate, lead, className, style }: StatRowProps) {
   return (
-    <div className={cx('stats', className)} role="list" style={{ ...(statsStyle(items.length) as CSSProperties), ...(styleOf(style) ?? {}) }}>
+    <div className={cx(statsClass(lead), className)} role="list" style={{ ...(statsStyle(items.length) as CSSProperties), ...(styleOf(style) ?? {}) }}>
       {items.map((s) => (
         <div key={s.label} className={statClass(s.hot)} role="listitem">
           <span>{s.label}</span><Num value={s.value} animate={animate} />{s.unit && <small>{s.unit}</small>}{s.icon && <i className="st-ic" aria-hidden="true"><Icon name={s.icon} /></i>}

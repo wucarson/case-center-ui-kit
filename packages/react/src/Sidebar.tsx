@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type ElementType, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { isActivateKey } from '@wucarson/amoebic-core/dom';
 import {
   SIDEBAR_CHEVRON, placeSidebarIndicator, sidebarBrandLabel, sidebarClass, sidebarGroupToggleClass, sidebarHasActive, sidebarInitialOpen,
@@ -17,6 +17,8 @@ export interface SidebarProps {
   onChange?: (key: string, event?: MouseEvent<HTMLElement>) => void;
   /** 自訂圖示（例：@wucarson/amoebic-icons）：selected＝選中時的版本（例：填滿版）。不給就用 item.icon 的內建圖示 */
   renderIcon?: (item: SidebarItem, selected: boolean) => ReactNode;
+  /** 有網址的項目改用框架的連結元件（例：Next.js 的 Link、React Router 的 Link），換頁和預先載入交給框架；會傳入 href、className、aria-current、onClick。這時 onChange 不要 preventDefault() */
+  linkAs?: ElementType;
   /** 收合成圖示列 */
   collapsed?: boolean;
   /** 點品牌列切換收合 */
@@ -31,7 +33,7 @@ export interface SidebarProps {
 const enter = (fn: () => void) => (e: KeyboardEvent) => { if (isActivateKey(e.key)) { e.preventDefault(); fn(); } };
 
 /** 側邊選單：選中＝淡主色底＋填滿圖示，選中片彈性滑動；群組可收合；可收合成圖示列（滑過顯示名稱）。規則在 core/sidebar.ts。 */
-export function Sidebar({ groups, value, onChange, renderIcon, collapsed = false, onCollapsedChange, brand, user, className, style, ...aria }: SidebarProps) {
+export function Sidebar({ groups, value, onChange, renderIcon, linkAs: Link = 'a', collapsed = false, onCollapsedChange, brand, user, className, style, ...aria }: SidebarProps) {
   const [open, setOpen] = useState(() => sidebarInitialOpen(groups));
   const [tip, setTip] = useState<{ text: string; top: number } | null>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -57,7 +59,7 @@ export function Sidebar({ groups, value, onChange, renderIcon, collapsed = false
       </>
     );
     return it.href
-      ? <a key={it.key} href={it.href} {...common}>{body}</a>
+      ? <Link key={it.key} href={it.href} {...common}>{body}</Link>
       : <span key={it.key} role="link" tabIndex={0} onKeyDown={enter(() => onChange?.(it.key))} {...common}>{body}</span>;
   };
   const toggle = (k: number) => setOpen((o) => toggleAt(o, k));

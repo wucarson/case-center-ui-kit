@@ -13,6 +13,8 @@ export type { SidebarGroup, SidebarItem };
  * 側邊選單：選中＝淡主色底＋填滿圖示，選中片彈性滑動；群組可收合；可收合成圖示列（滑過顯示名稱）。
  *   <div ccSidebar [groups]="nav" [(value)]="page" [(collapsed)]="mini" collapsible [brand]="{ logo: '案', name: '案管中心' }"></div>
  * 項目給 href 時是真正的連結；(navigate) 帶點擊事件，單頁應用可 event.preventDefault() 後用 Router 換頁。
+ *   例：(navigate)="go($event)"，go({ key, event }) { event.preventDefault(); this.router.navigateByUrl(網址); }
+ *   （元件庫不依賴 @angular/router，所以不提供 routerLink；用 navigate 交給 Router 即可單頁換頁）
  * 自訂圖示：<ng-template #ic let-item let-selected="selected">…</ng-template> 傳給 [iconTemplate]="ic"（selected＝選中時的版本）
  */
 @Component({

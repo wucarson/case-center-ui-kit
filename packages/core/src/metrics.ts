@@ -16,6 +16,8 @@ export interface StatItem {
   icon?: IconName;
 }
 export const statClass = (hot?: boolean) => cx('stat', hot && 'hot');
+/** 外框 class；lead＝第一張是總數、後面是組成：放不下一排時總數佔滿一列，組成在下面並排（建議 3 張） */
+export const statsClass = (lead?: boolean) => cx('stats', lead && 'lead');
 /** 欄數跟著項目數 */
 export const statsStyle = (n: number) => ({ '--n': String(n) });
 

@@ -602,6 +602,10 @@ svg.ic .icx-alt path { stroke: none; }
 .stat small { font-size: calc(13px * var(--fs-k) * var(--rk, 1)); color: var(--muted); margin-left: 4px; }
 .stat.hot b { color: var(--primary-dark); }
 .ly-panel .stats { --st-gap: 8px; }
+/* 總數在前（lead）：放得下就一排等寬；放不下（< n 張最小寬＋間距）時第一張佔滿一列，其他張在下一列平分，再放不下就各佔一列 */
+.stats.lead { display: flex; flex-wrap: wrap; }
+.stats.lead > .stat { flex: 1 1 var(--st-min, 140px); }
+.stats.lead > .stat:first-child { flex-basis: clamp(var(--st-min, 140px), (var(--n, 3) * var(--st-min, 140px) + (var(--n, 3) - 1) * var(--st-gap) - 100%) * 999, 100%); }
 .ly-panel .stat { background: var(--soft); border-color: transparent; box-shadow: none; padding: 16px; }
 .sb { align-self: stretch; }
 .sb-h { display: flex; align-items: baseline; gap: 8px; }
@@ -1610,8 +1614,12 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
   .ly-page > .ly-actions { position: sticky; bottom: 0px; z-index: 4; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--page) 88%, transparent); backdrop-filter: saturate(1.6) blur(16px); }
   .ly-actions > * { flex: 1 1 0%; }
 }
-.ly-top { --top-gap: 16px; --top-x: 16px; top: var(--top-gap); box-sizing: border-box; width: auto; min-height: 56px; margin: var(--top-gap) var(--top-x) 0; padding: 0px 23px; border: 1px solid transparent; border-radius: var(--top-r, var(--r-2xl)); background: color-mix(in srgb, var(--card) 86%, transparent); box-shadow: var(--shadow); }
-.ly-main::before { content: ""; position: sticky; z-index: 4; top: 0px; display: block; height: var(--top-h, 72px); margin: calc(-1 * var(--top-h, 72px) - var(--layout-gutter)) -16px var(--layout-gutter); background: linear-gradient(var(--page) 22%, color-mix(in srgb, var(--page) 0%, transparent)); pointer-events: none; }
+.ly-top { --top-gap: 16px; --top-x: 16px; top: var(--top-gap); box-sizing: border-box; width: auto; min-height: 56px; margin: var(--top-gap) var(--top-x) 0; padding: 0px 23px; border: 1px solid transparent; border-radius: var(--top-r, var(--r-2xl)); background: color-mix(in srgb, var(--card) 48%, transparent); backdrop-filter: saturate(1.8) blur(24px); box-shadow: var(--shadow); }   /* 毛玻璃：透出底下模糊的內容，和卡片分出前後 */
+.ly-main::before { content: ""; position: sticky; z-index: 4; top: 0px; display: block; height: var(--top-fade, 104px); margin: calc(-1 * var(--top-fade, 104px) - var(--layout-gutter)) -16px var(--layout-gutter); background: linear-gradient(var(--page) 16px, color-mix(in srgb, var(--page) 45%, transparent) calc(var(--top-fade, 104px) - 32px), color-mix(in srgb, var(--page) 0%, transparent)); pointer-events: none; }   /* 從畫面頂端淡出到頂部列底緣再往下 32px（16＋56＋32）：頂部列底下透出淡淡內容給毛玻璃，下緣內容先變淡再碰到頂部列 */
+@supports (animation-timeline: scroll()) {
+  .ly-top { animation: ly-top-lift linear both; animation-timeline: scroll(); animation-range: 0px 48px; }   /* 往下捲 48px 內陰影加深，像浮起來；不支援的瀏覽器維持原本陰影 */
+}
+@keyframes ly-top-lift { to { box-shadow: var(--shadow-pop); } }
 .ly-nav { box-sizing: border-box; padding: 16px 0px 16px 16px; overflow: visible; }
 .ly-nav > .sd-app { border-color: transparent; border-radius: var(--nav-r, var(--r-2xl)); background: var(--surface); box-shadow: var(--shadow); overflow: visible; }
 .ly-nav .sd { padding-top: 14px; padding-inline: 7px; border-right: 0px; border-radius: inherit; }
@@ -1630,7 +1638,7 @@ fieldset.ly-panel { margin: 0px; border: 0px; }
   .ly-shell { --layout-gutter: 16px; }
   .ly-top { --top-gap: 16px; --top-x: 16px; top: calc(var(--top-gap) + env(safe-area-inset-top, 0px)); min-height: 48px; margin: calc(var(--top-gap) + env(safe-area-inset-top, 0px)) var(--top-x) 0; padding: 0px 7px; --top-r: 16px; --top-in: 8px; }
   .ly-top .ly-top-search .search { border-radius: calc(var(--top-r) - 8px); }
-  .ly-shell { --top-h: calc(16px + env(safe-area-inset-top, 0px) + 48px); }
+  .ly-shell { --top-h: calc(16px + env(safe-area-inset-top, 0px) + 48px); --top-fade: calc(var(--top-h) + 32px); }
   .ly-nav { padding: calc(16px + env(safe-area-inset-top, 0px)) 0 16px 16px; }
   .ly-scrim { display: block; position: fixed; inset: 0px; z-index: 29; background: rgba(10, 14, 24, 0.38); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity calc(.3s * var(--dur)) var(--ease); }
   .ly-nav.open + .ly-scrim { opacity: 1; pointer-events: auto; }

@@ -606,6 +606,10 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .stat.hot b { color: var(--primary-dark); }
 /* 放進卡片（.ly-panel）裡：改扁平淡底，不在卡片裡放有陰影的卡片；內距、間距照 8px 格線。獨立放在 KPI 列時維持浮起樣式 */
 .ly-panel .stats { --st-gap: 8px; }
+/* 總數在前（lead）：放得下就一排等寬；放不下（< n 張最小寬＋間距）時第一張佔滿一列，其他張在下一列平分，再放不下就各佔一列 */
+.stats.lead { display: flex; flex-wrap: wrap; }
+.stats.lead > .stat { flex: 1 1 var(--st-min, 140px); }
+.stats.lead > .stat:first-child { flex-basis: clamp(var(--st-min, 140px), (var(--n, 3) * var(--st-min, 140px) + (var(--n, 3) - 1) * var(--st-gap) - 100%) * 999, 100%); }
 .ly-panel .stat { background: var(--soft); border-color: transparent; box-shadow: none; padding: 16px; }
 
 /* 分段統計條 segmented-bar */
@@ -1653,8 +1657,12 @@ fieldset.ly-panel { margin: 0; border: 0; }
   .ly-actions > * { flex: 1; }
 }
 /* 頂部列區塊：浮起的圓角區塊（卡片底色），撐滿內容欄、與側欄和畫面邊緣各留 12px；捲動時固定，上方空隙與頂部列底下的內容漸層淡出（.ly-main::before） */
-.ly-top { --top-gap: 16px; --top-x: 16px; top: var(--top-gap); box-sizing: border-box; width: auto; min-height: 56px; margin: var(--top-gap) var(--top-x) 0; padding: 0 23px; border: 1px solid transparent; border-radius: var(--top-r, var(--r-2xl)); background: color-mix(in srgb, var(--card) 86%, transparent); box-shadow: var(--shadow); }
-.ly-main::before { content: ''; position: sticky; z-index: 4; top: 0; display: block; height: var(--top-h, 72px); margin: calc(-1 * var(--top-h, 72px) - var(--layout-gutter)) -16px var(--layout-gutter); background: linear-gradient(var(--page) 22%, color-mix(in srgb, var(--page) 0%, transparent)); pointer-events: none; }   /* 捲動時從畫面頂端到頂部列底緣（16＋56px）漸層淡出：內容碰到頂部列就開始變淡，不會在上方空隙又露出來 */
+.ly-top { --top-gap: 16px; --top-x: 16px; top: var(--top-gap); box-sizing: border-box; width: auto; min-height: 56px; margin: var(--top-gap) var(--top-x) 0; padding: 0 23px; border: 1px solid transparent; border-radius: var(--top-r, var(--r-2xl)); background: color-mix(in srgb, var(--card) 48%, transparent); backdrop-filter: saturate(1.8) blur(24px); box-shadow: var(--shadow); }   /* 毛玻璃：透出底下模糊的內容，和卡片分出前後 */
+.ly-main::before { content: ''; position: sticky; z-index: 4; top: 0; display: block; height: var(--top-fade, 104px); margin: calc(-1 * var(--top-fade, 104px) - var(--layout-gutter)) -16px var(--layout-gutter); background: linear-gradient(var(--page) 16px, color-mix(in srgb, var(--page) 45%, transparent) calc(var(--top-fade, 104px) - 32px), color-mix(in srgb, var(--page) 0%, transparent)); pointer-events: none; }   /* 從畫面頂端淡出到頂部列底緣再往下 32px（16＋56＋32）：頂部列底下透出淡淡內容給毛玻璃，下緣內容先變淡再碰到頂部列 */
+@supports (animation-timeline: scroll()) {
+  .ly-top { animation: ly-top-lift linear both; animation-timeline: scroll(); animation-range: 0px 48px; }   /* 往下捲 48px 內陰影加深，像浮起來；不支援的瀏覽器維持原本陰影 */
+}
+@keyframes ly-top-lift { to { box-shadow: var(--shadow-pop); } }
 /* 側欄區塊：離畫面邊緣 16px，圓角、卡片邊框與陰影；品牌列與頂部列中線對齊 */
 .ly-nav { box-sizing: border-box; padding: 16px 0 16px 16px; overflow: visible; }
 .ly-nav > .sd-app { border-color: transparent; border-radius: var(--nav-r, var(--r-2xl)); background: var(--surface); box-shadow: var(--shadow); overflow: visible; }   /* 收合時的名稱提示要能伸出側欄 */
@@ -1674,7 +1682,7 @@ fieldset.ly-panel { margin: 0; border: 0; }
   .ly-shell { --layout-gutter: 16px; }
   .ly-top { --top-gap: 16px; --top-x: 16px; top: calc(var(--top-gap) + env(safe-area-inset-top, 0px)); min-height: 48px; margin: calc(var(--top-gap) + env(safe-area-inset-top, 0px)) var(--top-x) 0; padding: 0 7px; --top-r: 16px; --top-in: 8px; }
   .ly-top .ly-top-search .search { border-radius: calc(var(--top-r) - 8px); }
-  .ly-shell { --top-h: calc(16px + env(safe-area-inset-top, 0px) + 48px); }   /* 淡出範圍＝上方空隙＋安全區域＋頂部列 48px */
+  .ly-shell { --top-h: calc(16px + env(safe-area-inset-top, 0px) + 48px); --top-fade: calc(var(--top-h) + 32px); }   /* 淡出範圍＝上方空隙＋安全區域＋頂部列 48px */
   .ly-nav { padding: calc(16px + env(safe-area-inset-top, 0px)) 0 16px 16px; }
   .ly-scrim { display: block; position: fixed; inset: 0; z-index: 29; background: rgb(10 14 24 / .38); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity calc(.3s * var(--dur)) var(--ease); }
   .ly-nav.open + .ly-scrim { opacity: 1; pointer-events: auto; }
@@ -12876,6 +12884,7 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
           ['兩個指標', '', STATS([['本週工時', 316, '小時'], ['逾期工單', 7, '件']])],
           ['放在卡片裡', '卡片（ly-panel）裡自動改扁平淡底：無框線、無陰影，避免卡片裡放卡片', '<div class="ly-panel" style="width:100%">' + STATS([['本週工時', 316, '小時'], ['逾期工單', 7, '件']]) + '</div>'],
           ['加圖示 Icon', '一排很多張、標題相近時用：右上角 32px 淡色底塊＋18px 圖示；重點卡用淡主色；同一排全部都加', STATS([['進行中案件', 42, '件', 1, 'cases'], ['逾期工單', 7, '件', 0, 'warn']]), "<StatRow :items=\"[{ label: '進行中案件', value: 42, unit: '件', icon: 'cases' }, …]\" />"],
+          ['總數在前 Lead', '第一張是總數、後面是組成時用：放不下一排時總數佔滿一列，組成在下面並排（依卡片最小寬自動判斷）', '<div style="width:100%;max-width:420px">' + STATS([['本月工時', 1240, '小時', 1], ['設計部', 760, '小時'], ['工程部', 480, '小時']]).replace('class="stats"', 'class="stats lead"') + '</div>', '<StatRow lead items={stats} />'],
         ],
       },
       'c-sb': {

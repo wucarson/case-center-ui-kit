@@ -125,7 +125,7 @@ const only = new URLSearchParams(location.search).get('c');
   <ng-template #tDrag let-p><div ccDragSort [items]="p.items"></div></ng-template>
   <ng-template #tUpload let-p><div ccUpload [name]="p.name" [status]="p.status" [progress]="p.progress ?? 0" [size]="p.size"></div></ng-template>
   <ng-template #tChips let-p><div ccFilterChips [items]="p.items"></div></ng-template>
-  <ng-template #tStat let-p><div ccStatRow [items]="p.items"></div></ng-template>
+  <ng-template #tStat let-p><div ccStatRow [items]="p.items" [lead]="!!p.lead"></div></ng-template>
   <!-- 趨勢統計卡的 style 由元件決定（--n），寬度放在外層 -->
   <ng-template #tTrend let-p><div style="width:100%"><div ccStatTrend [items]="p.items"></div></div></ng-template>
   <!-- 迷你趨勢線：row＝清單的一列；text＝放在句子裡（字串和線交錯） -->

@@ -601,6 +601,9 @@ svg.ic .icx-alt path { stroke: none; }
 .stat b { font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height: calc(36px * var(--fs-k) * var(--rk, 1)); font-weight: 600; letter-spacing: -0.02em; }
 .stat small { font-size: calc(13px * var(--fs-k) * var(--rk, 1)); color: var(--muted); margin-left: 4px; }
 .stat.hot b { color: var(--primary-dark); }
+/* 放進卡片（.ly-panel）裡：改扁平淡底，不在卡片裡放有陰影的卡片；內距、間距照 8px 格線。獨立放在 KPI 列時維持浮起樣式 */
+.ly-panel .stats { gap: 8px; }
+.ly-panel .stat { background: var(--soft); border-color: transparent; box-shadow: none; padding: 16px; }
 .sb { align-self: stretch; }
 .sb-h { display: flex; align-items: baseline; gap: 8px; }
 .sb-h b { font-size: calc(40px * var(--fs-k) * var(--rk, 1)); line-height: calc(44px * var(--fs-k) * var(--rk, 1)); font-weight: 600; letter-spacing: -0.03em; }

@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import type { ComponentType } from 'react';
-import { CASES, SPLIT_PANE, type Case } from '../../shared/cases';
+import { CASES, SCRA_ALERTS, SCRA_CHIPS, SCRA_DOT, SPLIT_PANE, type Case } from '../../shared/cases';
 import '@wucarson/amoebic-styles/components.css';
 import '../../shared/case.css';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-react';
@@ -8,6 +8,7 @@ import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-react';
 import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-react';
 import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-react';
 import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-react';
+import { Banner, NumberInput, ScrollArea } from '@wucarson/amoebic-react';
 import { styleOf } from './style';
 import { FormsDemo } from './forms';
 import { DrawerDemo } from './overlay';
@@ -43,7 +44,7 @@ const RENDER: Record<string, ComponentType<any>> = {
   'info-popover': InfoPopover,
   progress: ({ ring, ...p }: any) => (ring ? <ProgressRing {...p} /> : <Progress {...p} />),
   spinner: ({ text, button, busy, ...p }: any) => (button ? <Button size="sm" loading>{button}</Button>
-    : busy !== undefined ? <Busy busy={busy} label="本月工單" className="spn-box" style="width:100%"><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div></Busy>
+    : busy !== undefined ? <Busy busy={busy} text={p.busyText} label="本月工單" className="spn-box" style="width:100%"><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div></Busy>
     : <Spinner {...p}>{text}</Spinner>),
   breadcrumb: Breadcrumb,
   accordion: Accordion,
@@ -95,6 +96,13 @@ const RENDER: Record<string, ComponentType<any>> = {
   tree: Tree,
   'command-palette': CommandPalette,
   // 分隔欄：first／second 是兩欄的文字，外面包展示牆的面板樣式
+  // 第 4 批：公告條的 text 是內容；數字輸入的 field 是外框標籤（FormField group）；捲動區的 alerts／chips 是示意內容
+  banner: ({ text, action, ...p }: any) => <Banner {...p} action={action ? { label: action, onClick: () => {} } : undefined}>{text}</Banner>,
+  'number-input': ({ field, help, ...p }: any) => (field ? <FormField label={field} help={help} group><NumberInput {...p} /></FormField> : <NumberInput {...p} />),
+  'scroll-area': ({ alerts, chips, ...p }: any) => (
+    <ScrollArea {...p}>{chips ? <div className="b4-chips">{SCRA_CHIPS.map((t) => <span key={t} className="b4-chip">{t}</span>)}</div>
+      : <ul className="b4-al">{SCRA_ALERTS.slice(0, alerts).map(([s, w, t, tm]) => <li key={w + tm}><i className={'b4-dot ' + s}><span className="sr-t">{SCRA_DOT[s]}</span></i><div><b>{w}</b><span>{t}</span></div><time>{tm}</time></li>)}</ul>}</ScrollArea>
+  ),
   splitter: ({ first, second, ...p }: any) => <Splitter {...p} first={<div style={styleOf(SPLIT_PANE)}>{first}</div>} second={<div style={styleOf(SPLIT_PANE)}>{second}</div>} />,
   'data-table': ({ badge, ...p }: any) => (p.columns ? <DataTable {...p} cells={badge ? { [badge]: (r: any) => <StatusBadge label={r[badge]} tone={r.tone} /> } : undefined} /> : p.state ? <SortTh {...p} /> : <DueCell {...p} />),
 };

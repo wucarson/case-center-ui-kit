@@ -2074,10 +2074,10 @@ dialog.cmdp-dl > .cmdp { max-height: 76vh; }
 .stat.hot > .st-ic { background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
 /* 全寬公告條 Banner：頁面頂端一整條；資訊、成功、警告、危險四種語氣（底色＋圖示＋文字，不靠顏色）；可帶一個操作、可關閉（高度收起） */
 .bnr-w { container-type: inline-size; width: 100%; display: grid; grid-template-rows: 1fr; min-width: 0; transition: grid-template-rows calc(.3s * var(--dur)) var(--ease), opacity calc(.2s * var(--dur)) var(--ease); }
-.bnr-w > .bnr { min-height: 0; overflow: hidden; }
+.bnr-w > .bnr { min-height: 0; overflow: hidden; transition: padding calc(.3s * var(--dur)) var(--ease), border-width calc(.3s * var(--dur)) var(--ease); }
 .bnr-w.gone { grid-template-rows: 0fr; opacity: 0; }
 .bnr { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 6px 6px 14px; border: 1px solid; border-radius: var(--r-lg); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(20px * var(--fs-k) * var(--rk, 1)); }
-.bnr-w.gone > .bnr { border-width: 0; }
+.bnr-w.gone > .bnr { border-width: 0; padding-block: 0; }
 .bnr.info { background: var(--info-bg); color: var(--info-fg); border-color: color-mix(in srgb, var(--info-fg) 30%, transparent); }
 .bnr.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: color-mix(in srgb, var(--ok-fg) 30%, transparent); }
 .bnr.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: color-mix(in srgb, var(--warn-fg) 30%, transparent); }
@@ -2095,7 +2095,7 @@ dialog.cmdp-dl > .cmdp { max-height: 76vh; }
 .bnr-a.is-press, .bnr-a:active, .bnr-x.is-press, .bnr-x:active { scale: .96; background: color-mix(in srgb, currentColor 22%, transparent); }
 .bnr :is(.bnr-a, .bnr-x):focus-visible, .bnr :is(.bnr-a, .bnr-x).is-focus { outline: 3px solid var(--focus); outline-offset: 1px; }
 @container (max-width: 480px) { .bnr { flex-wrap: wrap; row-gap: 0; } .bnr-t { flex-basis: calc(100% - 80px); } .bnr-a { order: 3; margin: 0 0 4px 28px; } }
-@media (prefers-reduced-motion: reduce) { .bnr-w { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bnr-w, .bnr-w > .bnr { transition: none; } }
 
 /* 捲動區 Scroll area：原生捲動；內容超出時，還有內容的那一端淡出（mask），捲到底那端就不淡；可用鍵盤捲（tabindex=0、role=region＋名稱） */
 @property --scra-a { syntax: "<length>"; inherits: false; initial-value: 0px; }
@@ -2114,10 +2114,10 @@ dialog.cmdp-dl > .cmdp { max-height: 76vh; }
 @media (prefers-reduced-motion: reduce) { .scra-v { transition: none; } }
 
 /* 數字輸入 Number input：減、加按鈕夾著數字欄位（role=spinbutton）；長按連續加減（越按越快）；到上下限那顆按鈕停用；可直接輸入，離開時夾回範圍並對齊間距 */
-.num { --num-w: 4ch; display: inline-flex; align-items: stretch; height: 40px; max-width: 100%; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--field); box-shadow: var(--inset); font-size: calc(14px * var(--fs-k) * var(--rk, 1)); transition: border-color calc(.15s * var(--dur)), box-shadow calc(.15s * var(--dur)); }
-.num.sm { height: 32px; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); }
+.numin { --num-w: 4ch; display: inline-flex; align-items: stretch; height: 40px; max-width: 100%; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--field); box-shadow: var(--inset); font-size: calc(14px * var(--fs-k) * var(--rk, 1)); transition: border-color calc(.15s * var(--dur)), box-shadow calc(.15s * var(--dur)); }
+.numin.sm { height: 32px; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); }
 .num-b { flex: none; display: grid; place-items: center; width: 38px; padding: 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; transition: background calc(.12s * var(--dur)), color calc(.12s * var(--dur)); }
-.num.sm .num-b { width: 30px; }
+.numin.sm .num-b { width: 30px; }
 .num-b.dec { border-radius: calc(var(--r-md) - 1px) 0 0 calc(var(--r-md) - 1px); }
 .num-b.inc { border-radius: 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0; }
 .num-b .ic { width: 16px; height: 16px; transition: scale calc(.15s * var(--dur)) var(--spring, var(--ease)); }
@@ -2130,15 +2130,17 @@ dialog.cmdp-dl > .cmdp { max-height: 76vh; }
 .num-f input { width: calc(var(--num-w) + 2px); field-sizing: content; min-width: 2ch; max-width: 100%; padding: 0; border: 0; background: none; outline: none; font: inherit; font-weight: 600; color: var(--ink); text-align: center; font-variant-numeric: tabular-nums; }
 .num-f:has(.num-u) input { text-align: right; }
 .num-u { flex: none; color: var(--weak); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); }
-.num:focus-within, .num.is-focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus); }
-.num.bad { border-color: var(--danger-fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 22%, transparent); }
-.num.dis, .num.ro { background: var(--soft); box-shadow: none; border-color: var(--line-subtle); }
-.num.dis .num-f input, .num.dis .num-u { color: var(--state-disabled-fg); }
-.num.ro .num-f input { color: var(--muted); font-weight: 500; }
-.num.ro .num-b { display: none; }
-.num.ro .num-f { border: 0; justify-content: flex-start; padding: 0 12px; }
+.numin:focus-within, .numin.is-focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus); }
+.numin.bad { border-color: var(--danger-fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 22%, transparent); }
+.numin.dis, .numin.ro { background: var(--soft); box-shadow: none; border-color: var(--line-subtle); }
+.numin.dis .num-f input, .numin.dis .num-u { color: var(--state-disabled-fg); }
+.numin.ro .num-f input { color: var(--muted); font-weight: 500; }
+.numin.ro .num-b { display: none; }
+.numin.ro .num-f { border: 0; justify-content: flex-start; padding: 0 12px; }
+.numin.is-focus, .scra-v.is-focus { outline: none; }   /* 示範狀態不套用通用的外框與縮小（各自已有聚焦、按下樣式） */
+.num-b.is-press, .bnr :is(.bnr-a, .bnr-x).is-press { transform: none; }
 
-.ff .num { display: flex; width: 100%; }
+.ff .numin { display: flex; width: 100%; }
 @media (prefers-reduced-motion: reduce) { .num-b .ic { transition: none; } }
 
 /* 第 4 批示範內容（只在元件牆）：小長條圖、表格列、告警清單、標籤列 */
@@ -4976,7 +4978,7 @@ window.B4 = (() => {
   };
 
   // 捲動區：o.h＝高度；o.dir＝'h' 橫向；o.a／o.b＝前、後端淡出（示範用，實際由捲動位置決定）；o.label＝區域名稱
-  const scra = (inner, o = {}) => '<div class="scra' + (o.dir === 'h' ? ' h' : '') + '"' + (o.h ? ' style="--scra-h:' + o.h + 'px"' : '') + '><div class="scra-v' + (o.a ? ' fa' : '') + (o.b !== false ? ' fb' : '') + (o.focus ? ' is-focus' : '') + '" role="region" tabindex="0" aria-label="' + esc(o.label || '捲動區') + '">' + inner + '</div></div>';
+  const scra = (inner, o = {}) => '<div class="scra' + (o.dir === 'h' ? ' h' : '') + '"' + (o.h ? ' style="--scra-h:' + o.h + 'px"' : '') + '><div class="scra-v' + (o.a ? ' fa' : '') + (o.b !== false && !o.fit ? ' fb' : '') + (o.focus ? ' is-focus' : '') + '" role="region"' + (o.fit ? '' : ' tabindex="0"') + ' aria-label="' + esc(o.label || '捲動區') + '">' + inner + '</div></div>';
   const ALERTS = [
     ['bad', '二號儲能站', 'PCS-1 溫度 78°C，超過上限', '14:32'],
     ['warn', '一號變電站', '饋線 F-12 負載 91%', '14:28'],
@@ -4997,7 +4999,7 @@ window.B4 = (() => {
     const v = o.v ?? 0, min = o.min ?? -Infinity, max = o.max ?? Infinity, step = o.step ?? 1, s = o.state;
     const dis = s === 'dis', ro = s === 'ro';
     const btn = (k, icn, lbl, off) => '<button type="button" class="num-b ' + k + (o.hv === k ? ' hv' : '') + (o.press === k ? ' is-press' : '') + '" tabindex="-1" aria-label="' + lbl + '"' + (off || dis || ro ? ' disabled' : '') + '>' + ic(icn) + '</button>';
-    return '<div class="num' + (o.sm ? ' sm' : '') + (s ? ' ' + ({ focus: 'is-focus', bad: 'bad', dis: 'dis', ro: 'ro' })[s] : '') + '"' + (o.w ? ' style="--num-w:' + o.w + 'ch"' : '') + '>'
+    return '<div class="numin' + (o.sm ? ' sm' : '') + (s ? ' ' + ({ focus: 'is-focus', bad: 'bad', dis: 'dis', ro: 'ro' })[s] : '') + '"' + (o.w ? ' style="--num-w:' + o.w + 'ch"' : '') + '>'
       + btn('dec', 'dash', '減少', v <= min)
       + '<label class="num-f"><input type="text" inputmode="decimal" role="spinbutton" autocomplete="off" value="' + fmt(v, step) + '" aria-label="' + esc(o.label || '數值') + '"'
       + (isFinite(min) ? ' aria-valuemin="' + min + '"' : '') + (isFinite(max) ? ' aria-valuemax="' + max + '"' : '') + ' aria-valuenow="' + v + '"' + (o.unit ? ' aria-valuetext="' + fmt(v, step) + ' ' + esc(o.unit) + '"' : '')
@@ -7648,7 +7650,7 @@ void main(){
   {
     const sleep = own('c-num'), loop = (d, fn) => loopOn(sleep, d, fn);
     const box = $('#num-d');
-    const draw = () => { box.innerHTML = B4.field('告警門檻', B4.num({ v: 90, min: 50, max: 100, unit: '%', label: '告警門檻' }), '50–100%，超過就發出告警'); return b4Num($('.num', box)); };
+    const draw = () => { box.innerHTML = B4.field('告警門檻', B4.num({ v: 90, min: 50, max: 100, unit: '%', label: '告警門檻' }), '50–100%，超過就發出告警'); return b4Num($('.numin', box)); };
     let n = draw();
     const btn = (k) => $('.num-b.' + k, box);
     const tap = async (k, d) => { btn(k).classList.add('is-press'); n.set(n.get() + d); await sleep(160); btn(k).classList.remove('is-press'); await sleep(320); };
@@ -11563,7 +11565,7 @@ ${stamp()}
       'c-split': { s: '穩定', d: '兩欄之間的把手：拖曳調整寬度（或高度）。', u: ['清單＋詳情', '地圖＋清單'], x: ['寬度固定就好：用版型', '要收起一側：用抽屜'], st: '左右、上下、Default、Hover、Focus、Dragging、Disabled', a: ['把手 role="separator"，aria-valuenow＝第一欄的比例', '方向鍵每次 10%，Home／End 到最小、最大，Enter 或雙擊回到預設', '觸控時可抓範圍 24px'], r: 'Splitter・Angular：ccSplitter', k: 'splitter split pane resize 分隔 調整寬度 拖曳 兩欄' },
       'c-bnr': { s: '穩定', d: '頁面頂端一整條：全站都要知道的消息、維護預告、正在發生的問題。', u: ['系統維護預告、新版本上線', '影響全站的異常（通訊中斷、資料延遲）'], x: ['只和某個區塊有關：用提示訊息', '操作結果：用 Toast', '要使用者決定：用對話框'], st: '資訊、成功、警告、危險、Default、Hover、Focus、Pressed、不可關閉', a: ['警告、危險用 role="alert"，其他用 role="status"', '語氣用圖示＋文字表達，不只靠顏色', '關閉鈕有名稱「關閉公告」；關閉後焦點移到下一個可操作的地方'], r: 'Banner・Angular：ccBanner', k: 'banner announcement 公告 橫幅 通知 維護 系統訊息' },
       'c-num': { s: '穩定', d: '輸入數字：兩側減、加按鈕，可長按連續加減，也能直接輸入。', u: ['門檻、更新頻率、數量等有範圍的數字', '常在目前值附近微調'], x: ['範圍大、精確值不重要：用滑桿', '金額、電話等不會加減的數字：用一般輸入框'], st: 'Default、Hover、Focus、Pressed、到上限、Invalid、Disabled、Read-only', a: ['輸入框 role="spinbutton"，帶 aria-valuenow／min／max，有單位時 aria-valuetext 含單位', '上下鍵 ±1 格、PageUp／Down ±10 格、Home／End 到上下限', '加減按鈕不在 Tab 順序裡（鍵盤用上下鍵）'], r: 'NumberInput・Angular：ccNumberInput', k: 'number input stepper spinbutton 數字 輸入 加減 門檻 數量' },
-      'c-scra': { s: '穩定', d: '固定高度（或寬度）的捲動區：還有內容的那一端淡出。', u: ['告警、事件清單放在固定高度的面板', '一排篩選標籤超出寬度'], x: ['整頁捲動：不用包', '資料很多要翻頁：用分頁'], st: '頂端、中間、底端、Focus', a: ['role="region"＋名稱，內容超出時 tabindex=0 可用鍵盤捲', '用原生捲軸，不自己畫', '淡出只是提示，捲到底一定看得到最後一筆'], r: 'ScrollArea・Angular：ccScrollArea', k: 'scroll area overflow fade 捲動 淡出 清單 面板' },
+      'c-scra': { s: '穩定', d: '固定高度（或寬度）的捲動區：還有內容的那一端淡出。', u: ['告警、事件清單放在固定高度的面板', '一排篩選標籤超出寬度'], x: ['整頁捲動：不用包', '資料很多要翻頁：用分頁'], st: '超出（還有內容的一端淡出）、不需捲動、Focus', a: ['role="region"＋名稱，內容超出時 tabindex=0 可用鍵盤捲', '用原生捲軸，不自己畫', '淡出只是提示，捲到底一定看得到最後一筆'], r: 'ScrollArea・Angular：ccScrollArea', k: 'scroll area overflow fade 捲動 淡出 清單 面板' },
       'c-tt': { s: '穩定', d: '只有圖示的按鈕、縮寫旁的幾個字說明；可帶快捷鍵。', u: ['只有圖示的按鈕', '縮寫、被截斷的文字'], x: ['要點的內容或一句以上：用說明氣泡', '必讀資訊：直接寫在畫面上'], st: 'Hidden、Hover、Focus、Below', a: ['按鈕仍要有 aria-label（觸控要長按才看得到）', 'aria-describedby 連到提示，讀屏念成描述', 'Esc 關閉'], r: 'Tooltip・Angular：<span ccTooltip>', k: 'tooltip hint 提示 工具提示 title 快捷鍵' },
       'c-ip': { s: '穩定', d: 'ⓘ 補充說明，只寫重點，不放操作。', u: ['指標算法、欄位定義'], x: ['必讀資訊：直接寫在畫面上'], st: 'Hover、Focus、Open、Close', a: ['觸發鈕可聚焦，Esc 關閉'], r: 'app-info-popover・shared/components/info-popover.ts', k: 'info popover tooltip help 說明 提示' },
       'c-sk': { s: '穩定', d: '載入時用灰色骨架佔住版面，載完淡入真內容。', u: ['列表、詳情首次載入'], x: ['很快完成的動作：不用骨架'], st: 'Shimmer、Fade in', a: ['容器 aria-busy=true'], r: 'app-list-skeleton・shared/components/skeletons.ts', k: 'skeleton loading placeholder 骨架 載入' },
@@ -12698,16 +12700,15 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
       'c-scra': {
         wide: true,
         v: [
-          ['直向 Vertical', '還有內容的那一端淡出；捲到底那端就不淡。用原生捲動，可用鍵盤捲', B4.scra(B4.alerts(B4.ALERTS.slice(0, 6)), { h: 240, label: '即時告警', a: true }), `<!-- React／Vue：高度由外層決定（或給 maxHeight） -->
+          ['直向 Vertical', '還有內容的那一端淡出；捲到底那端就不淡。用原生捲動，可用鍵盤捲', B4.scra(B4.alerts(B4.ALERTS.slice(0, 6)), { h: 240, label: '即時告警' }), `<!-- React／Vue：高度由外層決定（或給 maxHeight） -->
 <ScrollArea label="即時告警" :max-height="320"><AlertList … /></ScrollArea>
 <!-- Angular -->
 <div ccScrollArea label="即時告警" [maxHeight]="320">…</div>`],
           ['橫向 Horizontal', '一排標籤、卡片超出寬度時左右淡出', B4.scra(B4.chips(['全部案場', '北區', '中區', '南區', '東區', '離島', '儲能站', '太陽能場', '變電站']), { dir: 'h', label: '案場篩選', a: false }), '<ScrollArea direction="horizontal" label="案場篩選"><FilterChips … /></ScrollArea>'],
         ],
         s: [
-          ['頂端 Top', B4.scra(B4.alerts(B4.ALERTS.slice(0, 4)), { h: 150, label: '告警' })],
-          ['中間 Middle', B4.scra(B4.alerts(B4.ALERTS.slice(0, 4)), { h: 150, label: '告警', a: true })],
-          ['底端 End', B4.scra(B4.alerts(B4.ALERTS.slice(0, 4)), { h: 150, label: '告警', a: true, b: false })],
+          ['超出 Overflow', B4.scra(B4.alerts(B4.ALERTS.slice(0, 4)), { h: 150, label: '告警' })],
+          ['不需捲動 Fits', B4.scra(B4.alerts(B4.ALERTS.slice(0, 2)), { h: 150, label: '告警', fit: true })],
           ['Focus', B4.scra(B4.alerts(B4.ALERTS.slice(0, 4)), { h: 150, label: '告警', focus: true })],
         ],
       },

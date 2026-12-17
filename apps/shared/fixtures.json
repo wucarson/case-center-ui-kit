@@ -1103,6 +1103,10 @@
       [
         "區域重新載入 Busy",
         "<div class=\"spn-box busy\" style=\"width:100%\" aria-label=\"本月工單\" aria-busy=\"true\" inert><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div></div>"
+      ],
+      [
+        "區域重新載入・帶文字 Busy text",
+        "<div class=\"spn-box busy\" style=\"width:100%\" aria-label=\"本月工單\" aria-busy=\"true\" inert><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div><span class=\"busy-l\" role=\"status\"><span class=\"spn\" aria-hidden=\"true\"></span>更新中</span></div>"
       ]
     ],
     "states": [
@@ -1113,6 +1117,10 @@
       [
         "Busy on",
         "<div class=\"spn-box busy\" style=\"width:100%\" aria-label=\"本月工單\" aria-busy=\"true\" inert><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div></div>"
+      ],
+      [
+        "Busy on・文字",
+        "<div class=\"spn-box busy\" style=\"width:100%\" aria-label=\"本月工單\" aria-busy=\"true\" inert><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div><span class=\"busy-l\" role=\"status\"><span class=\"spn\" aria-hidden=\"true\"></span>更新中</span></div>"
       ]
     ]
   },
@@ -1577,6 +1585,134 @@
       [
         "Disabled",
         "<div style=\"display:grid;width:100%;height:96px\"><div class=\"split dis\" style=\"--split:50%\"><div class=\"split-p\" id=\"b3s15\"><div style=\"height:100%;padding:12px;border:1px solid var(--card-edge);border-radius:var(--r-lg);background:var(--surface);font-size:13px;line-height:20px;color:var(--ink)\">清單</div></div><div class=\"split-h\" role=\"separator\" tabindex=\"-1\" aria-orientation=\"vertical\" aria-valuenow=\"50\" aria-valuemin=\"20\" aria-valuemax=\"80\" aria-label=\"調整寬度\" aria-controls=\"b3s15\" aria-disabled=\"true\"><i></i></div><div class=\"split-p\"><div style=\"height:100%;padding:12px;border:1px solid var(--card-edge);border-radius:var(--r-lg);background:var(--surface);font-size:13px;line-height:20px;color:var(--ink)\">詳情</div></div></div></div>"
+      ]
+    ]
+  },
+  "banner": {
+    "title": "全寬公告條",
+    "wide": true,
+    "variants": [
+      [
+        "資訊 Info",
+        "<div class=\"bnr-w\"><div class=\"bnr info\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5M12 7.5v.5\"/></svg><p class=\"bnr-t\"><strong>新版本</strong>戰情室 v2.3 已上線：告警可依案場篩選</p><button type=\"button\" class=\"bnr-a\">看更新內容</button><button type=\"button\" class=\"bnr-x\" aria-label=\"關閉公告\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg></button></div></div>"
+      ],
+      [
+        "警告 Warning",
+        "<div class=\"bnr-w\"><div class=\"bnr warn\" role=\"alert\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5l9.5 16.5h-19z\"/><path d=\"M12 10v4.5M12 17.5v.5\"/></svg><p class=\"bnr-t\"><strong>系統維護</strong>12/20（六）02:00–04:00 暫停服務</p><button type=\"button\" class=\"bnr-a\">查看公告</button><button type=\"button\" class=\"bnr-x\" aria-label=\"關閉公告\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg></button></div></div>"
+      ],
+      [
+        "危險 Danger",
+        "<div class=\"bnr-w\"><div class=\"bnr dng\" role=\"alert\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9l-6 6M9 9l6 6\"/></svg><p class=\"bnr-t\"><strong>通訊中斷</strong>南區案場 6 分鐘沒有回傳資料</p><button type=\"button\" class=\"bnr-a\">查看案場</button></div></div>"
+      ],
+      [
+        "成功 Success",
+        "<div class=\"bnr-w\"><div class=\"bnr ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16 10\"/></svg><p class=\"bnr-t\"><strong>已恢復</strong>南區案場恢復連線，資料已補齊</p><button type=\"button\" class=\"bnr-x\" aria-label=\"關閉公告\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg></button></div></div>"
+      ]
+    ],
+    "states": [
+      [
+        "Default",
+        "<div class=\"bnr-w\"><div class=\"bnr warn\" role=\"alert\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5l9.5 16.5h-19z\"/><path d=\"M12 10v4.5M12 17.5v.5\"/></svg><p class=\"bnr-t\"><strong>系統維護</strong>12/20 02:00 起</p><button type=\"button\" class=\"bnr-a\">查看</button><button type=\"button\" class=\"bnr-x\" aria-label=\"關閉公告\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg></button></div></div>"
+      ],
+      [
+        "Hover",
+        "<div class=\"bnr-w\"><div class=\"bnr warn\" role=\"alert\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5l9.5 16.5h-19z\"/><path d=\"M12 10v4.5M12 17.5v.5\"/></svg><p class=\"bnr-t\"><strong>系統維護</strong>12/20 02:00 起</p><button type=\"button\" class=\"bnr-a hv\">查看</button><button type=\"button\" class=\"bnr-x\" aria-label=\"關閉公告\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg></button></div></div>"
+      ],
+      [
+        "Focus",
+        "<div class=\"bnr-w\"><div class=\"bnr warn\" role=\"alert\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5l9.5 16.5h-19z\"/><path d=\"M12 10v4.5M12 17.5v.5\"/></svg><p class=\"bnr-t\"><strong>系統維護</strong>12/20 02:00 起</p><button type=\"button\" class=\"bnr-a\">查看</button><button type=\"button\" class=\"bnr-x is-focus\" aria-label=\"關閉公告\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg></button></div></div>"
+      ],
+      [
+        "Pressed",
+        "<div class=\"bnr-w\"><div class=\"bnr warn\" role=\"alert\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5l9.5 16.5h-19z\"/><path d=\"M12 10v4.5M12 17.5v.5\"/></svg><p class=\"bnr-t\"><strong>系統維護</strong>12/20 02:00 起</p><button type=\"button\" class=\"bnr-a is-press\">查看</button><button type=\"button\" class=\"bnr-x\" aria-label=\"關閉公告\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg></button></div></div>"
+      ],
+      [
+        "不可關閉",
+        "<div class=\"bnr-w\"><div class=\"bnr dng\" role=\"alert\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9l-6 6M9 9l6 6\"/></svg><p class=\"bnr-t\"><strong>通訊中斷</strong>南區案場</p><button type=\"button\" class=\"bnr-a\">查看</button></div></div>"
+      ]
+    ]
+  },
+  "number-input": {
+    "title": "數字輸入",
+    "wide": true,
+    "variants": [
+      [
+        "標準 Default",
+        "<div class=\"numin\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"30\" aria-label=\"更新頻率\" aria-valuemin=\"5\" aria-valuemax=\"300\" aria-valuenow=\"30\" aria-valuetext=\"30 秒\" data-step=\"5\"><span class=\"num-u\">秒</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div>"
+      ],
+      [
+        "表單欄位 Field",
+        "<div class=\"ff\"><div class=\"ff-l\">告警門檻</div><div class=\"numin\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"85\" aria-label=\"告警門檻\" aria-valuemin=\"50\" aria-valuemax=\"100\" aria-valuenow=\"85\" aria-valuetext=\"85 %\" data-step=\"1\"><span class=\"num-u\">%</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div><div class=\"ff-h\"><span>超過就發出告警</span></div></div>"
+      ],
+      [
+        "小數 Decimal",
+        "<div class=\"numin\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"1.5\" aria-label=\"功率\" aria-valuemin=\"0\" aria-valuemax=\"10\" aria-valuenow=\"1.5\" aria-valuetext=\"1.5 kW\" data-step=\"0.5\"><span class=\"num-u\">kW</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div>"
+      ],
+      [
+        "精簡 Small",
+        "<div class=\"numin sm\" style=\"--num-w:4ch\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"20\" aria-label=\"每頁筆數\" aria-valuemin=\"10\" aria-valuemax=\"100\" aria-valuenow=\"20\" data-step=\"10\"></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div>"
+      ]
+    ],
+    "states": [
+      [
+        "Default",
+        "<div class=\"numin\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"30\" aria-label=\"數值\" aria-valuemin=\"5\" aria-valuemax=\"300\" aria-valuenow=\"30\" aria-valuetext=\"30 秒\" data-step=\"5\"><span class=\"num-u\">秒</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div>"
+      ],
+      [
+        "Hover",
+        "<div class=\"numin\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"30\" aria-label=\"數值\" aria-valuemin=\"5\" aria-valuemax=\"300\" aria-valuenow=\"30\" aria-valuetext=\"30 秒\" data-step=\"5\"><span class=\"num-u\">秒</span></label><button type=\"button\" class=\"num-b inc hv\" tabindex=\"-1\" aria-label=\"增加\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div>"
+      ],
+      [
+        "Focus",
+        "<div class=\"numin is-focus\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"30\" aria-label=\"數值\" aria-valuemin=\"5\" aria-valuemax=\"300\" aria-valuenow=\"30\" aria-valuetext=\"30 秒\" data-step=\"5\"><span class=\"num-u\">秒</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div>"
+      ],
+      [
+        "Pressed",
+        "<div class=\"numin is-focus\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"35\" aria-label=\"數值\" aria-valuemin=\"5\" aria-valuemax=\"300\" aria-valuenow=\"35\" aria-valuetext=\"35 秒\" data-step=\"5\"><span class=\"num-u\">秒</span></label><button type=\"button\" class=\"num-b inc is-press\" tabindex=\"-1\" aria-label=\"增加\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div>"
+      ],
+      [
+        "到上限 Max",
+        "<div class=\"numin\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"100\" aria-label=\"數值\" aria-valuemin=\"50\" aria-valuemax=\"100\" aria-valuenow=\"100\" aria-valuetext=\"100 %\" data-step=\"1\"><span class=\"num-u\">%</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\" disabled><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div>"
+      ],
+      [
+        "Invalid",
+        "<div class=\"numin bad\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\" disabled><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"0\" aria-label=\"數值\" aria-valuemin=\"5\" aria-valuemax=\"300\" aria-valuenow=\"0\" aria-valuetext=\"0 秒\" aria-invalid=\"true\" data-step=\"5\"><span class=\"num-u\">秒</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div>"
+      ],
+      [
+        "Disabled",
+        "<div class=\"numin dis\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\" disabled><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"30\" aria-label=\"數值\" aria-valuemin=\"5\" aria-valuemax=\"300\" aria-valuenow=\"30\" aria-valuetext=\"30 秒\" disabled data-step=\"5\"><span class=\"num-u\">秒</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\" disabled><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div>"
+      ],
+      [
+        "Read-only",
+        "<div class=\"numin ro\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\" disabled><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"30\" aria-label=\"數值\" aria-valuemin=\"5\" aria-valuemax=\"300\" aria-valuenow=\"30\" aria-valuetext=\"30 秒\" readonly data-step=\"5\"><span class=\"num-u\">秒</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\" disabled><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div>"
+      ]
+    ]
+  },
+  "scroll-area": {
+    "title": "捲動區",
+    "wide": true,
+    "variants": [
+      [
+        "直向 Vertical",
+        "<div class=\"scra\" style=\"--scra-h:240px\"><div class=\"scra-v fb\" role=\"region\" tabindex=\"0\" aria-label=\"即時告警\"><ul class=\"b4-al\"><li><i class=\"b4-dot bad\"><span class=\"sr-t\">異常</span></i><div><b>二號儲能站</b><span>PCS-1 溫度 78°C，超過上限</span></div><time>14:32</time></li><li><i class=\"b4-dot warn\"><span class=\"sr-t\">注意</span></i><div><b>一號變電站</b><span>饋線 F-12 負載 91%</span></div><time>14:28</time></li><li><i class=\"b4-dot bad\"><span class=\"sr-t\">異常</span></i><div><b>南區案場</b><span>通訊中斷 6 分鐘</span></div><time>14:25</time></li><li><i class=\"b4-dot warn\"><span class=\"sr-t\">注意</span></i><div><b>三號太陽能場</b><span>逆變器 INV-3 效率偏低</span></div><time>14:19</time></li><li><i class=\"b4-dot ok\"><span class=\"sr-t\">正常</span></i><div><b>北區案場</b><span>電池櫃 B-01 已恢復正常</span></div><time>14:12</time></li><li><i class=\"b4-dot warn\"><span class=\"sr-t\">注意</span></i><div><b>中區案場</b><span>空調 AC-2 濾網需更換</span></div><time>14:05</time></li></ul></div></div>"
+      ],
+      [
+        "橫向 Horizontal",
+        "<div class=\"scra h\"><div class=\"scra-v fb\" role=\"region\" tabindex=\"0\" aria-label=\"案場篩選\"><div class=\"b4-chips\"><span class=\"b4-chip\">全部案場</span><span class=\"b4-chip\">北區</span><span class=\"b4-chip\">中區</span><span class=\"b4-chip\">南區</span><span class=\"b4-chip\">東區</span><span class=\"b4-chip\">離島</span><span class=\"b4-chip\">儲能站</span><span class=\"b4-chip\">太陽能場</span><span class=\"b4-chip\">變電站</span></div></div></div>"
+      ]
+    ],
+    "states": [
+      [
+        "超出 Overflow",
+        "<div class=\"scra\" style=\"--scra-h:150px\"><div class=\"scra-v fb\" role=\"region\" tabindex=\"0\" aria-label=\"告警\"><ul class=\"b4-al\"><li><i class=\"b4-dot bad\"><span class=\"sr-t\">異常</span></i><div><b>二號儲能站</b><span>PCS-1 溫度 78°C，超過上限</span></div><time>14:32</time></li><li><i class=\"b4-dot warn\"><span class=\"sr-t\">注意</span></i><div><b>一號變電站</b><span>饋線 F-12 負載 91%</span></div><time>14:28</time></li><li><i class=\"b4-dot bad\"><span class=\"sr-t\">異常</span></i><div><b>南區案場</b><span>通訊中斷 6 分鐘</span></div><time>14:25</time></li><li><i class=\"b4-dot warn\"><span class=\"sr-t\">注意</span></i><div><b>三號太陽能場</b><span>逆變器 INV-3 效率偏低</span></div><time>14:19</time></li></ul></div></div>"
+      ],
+      [
+        "不需捲動 Fits",
+        "<div class=\"scra\" style=\"--scra-h:150px\"><div class=\"scra-v\" role=\"region\" aria-label=\"告警\"><ul class=\"b4-al\"><li><i class=\"b4-dot bad\"><span class=\"sr-t\">異常</span></i><div><b>二號儲能站</b><span>PCS-1 溫度 78°C，超過上限</span></div><time>14:32</time></li><li><i class=\"b4-dot warn\"><span class=\"sr-t\">注意</span></i><div><b>一號變電站</b><span>饋線 F-12 負載 91%</span></div><time>14:28</time></li></ul></div></div>"
+      ],
+      [
+        "Focus",
+        "<div class=\"scra\" style=\"--scra-h:150px\"><div class=\"scra-v fb is-focus\" role=\"region\" tabindex=\"0\" aria-label=\"告警\"><ul class=\"b4-al\"><li><i class=\"b4-dot bad\"><span class=\"sr-t\">異常</span></i><div><b>二號儲能站</b><span>PCS-1 溫度 78°C，超過上限</span></div><time>14:32</time></li><li><i class=\"b4-dot warn\"><span class=\"sr-t\">注意</span></i><div><b>一號變電站</b><span>饋線 F-12 負載 91%</span></div><time>14:28</time></li><li><i class=\"b4-dot bad\"><span class=\"sr-t\">異常</span></i><div><b>南區案場</b><span>通訊中斷 6 分鐘</span></div><time>14:25</time></li><li><i class=\"b4-dot warn\"><span class=\"sr-t\">注意</span></i><div><b>三號太陽能場</b><span>逆變器 INV-3 效率偏低</span></div><time>14:19</time></li></ul></div></div>"
       ]
     ]
   },

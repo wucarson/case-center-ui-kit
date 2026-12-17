@@ -90,15 +90,17 @@ export class Spinner {
 
 /**
  * 區域重新載入：已有內容重新抓資料時蓋上半透明＋轉圈（160ms 後才出現），並擋住操作；第一次載入改用骨架。
- *   <div ccBusy [busy]="loading" label="本月工單">…</div>
+ *   <div ccBusy [busy]="loading" label="本月工單" text="更新中">…</div>
  */
 @Component({
   selector: '[ccBusy]',
   host: { class: 'busy', '[attr.aria-label]': 'label() ?? null', '[attr.aria-busy]': 'busy() ? "true" : null', '[attr.inert]': 'busy() ? "" : null' },
-  template: `<ng-content />`,
+  template: `<ng-content />@if (text()) {<span class="busy-l" role="status"><span class="spn" aria-hidden="true"></span>{{ text() }}</span>}`,
 })
 export class Busy {
   readonly busy = input(false);
   /** 區塊名稱（報讀用） */
   readonly label = input<string>();
+  /** 帶文字：轉圈＋文字放在浮起的小膠囊，例：更新中 */
+  readonly text = input<string>();
 }

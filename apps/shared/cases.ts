@@ -127,6 +127,20 @@ const CMD_Q = [
 const SP_STATE = { first: '清單', second: '詳情' };
 const SP_WRAP = 'display:grid;width:100%;height:96px';
 /** 分隔欄兩欄的內容（照抄展示牆 B3.PANE） */
+// 第 4 批：公告條、數字輸入的狀態共用設定；捲動區的示意內容（和展示牆樣本相同的 HTML，樣式在 case.css）
+const BN_STATE = { tone: 'warn', heading: '系統維護', text: '12/20 02:00 起', action: '查看', dismissible: true };
+const NUM_STATE = { defaultValue: 30, min: 5, max: 300, step: 5, unit: '秒', label: '數值' };
+export const SCRA_ALERTS: [string, string, string, string][] = [
+  ['bad', '二號儲能站', 'PCS-1 溫度 78°C，超過上限', '14:32'],
+  ['warn', '一號變電站', '饋線 F-12 負載 91%', '14:28'],
+  ['bad', '南區案場', '通訊中斷 6 分鐘', '14:25'],
+  ['warn', '三號太陽能場', '逆變器 INV-3 效率偏低', '14:19'],
+  ['ok', '北區案場', '電池櫃 B-01 已恢復正常', '14:12'],
+  ['warn', '中區案場', '空調 AC-2 濾網需更換', '14:05'],
+];
+export const SCRA_DOT: Record<string, string> = { ok: '正常', warn: '注意', bad: '異常' };
+export const SCRA_CHIPS = ['全部案場', '北區', '中區', '南區', '東區', '離島', '儲能站', '太陽能場', '變電站'];
+
 export const SPLIT_PANE = 'height:100%;padding:12px;border:1px solid var(--card-edge);border-radius:var(--r-lg);background:var(--surface);font-size:13px;line-height:20px;color:var(--ink)';
 
 export const CASES: Record<string, Case[]> = {
@@ -281,8 +295,10 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v1', props: { text: '正在同步 3 筆資料…' } },
     { id: 'v2', props: { button: '儲存中' } },
     { id: 'v3', props: { busy: true } },
+    { id: 'v4', props: { busy: true, busyText: '更新中' } },
     { id: 's0', props: { busy: false } },
     { id: 's1', props: { busy: true } },
+    { id: 's2', props: { busy: true, busyText: '更新中' } },
   ],
   breadcrumb: [
     { id: 'v0', props: { items: BC_ITEMS, style: 'width:100%' } },
@@ -636,5 +652,37 @@ export const CASES: Record<string, Case[]> = {
     { id: 's2', props: SP_STATE, wrap: SP_WRAP, interact: { type: 'focus', selector: '.split-h' } },
     { id: 's3', props: SP_STATE, wrap: SP_WRAP, interact: { type: 'press', selector: '.split-h' } },
     { id: 's4', props: { ...SP_STATE, disabled: true }, wrap: SP_WRAP },
+  ],
+  banner: [
+    { id: 'v0', props: { tone: 'info', heading: '新版本', text: '戰情室 v2.3 已上線：告警可依案場篩選', action: '看更新內容', dismissible: true } },
+    { id: 'v1', props: { tone: 'warn', heading: '系統維護', text: '12/20（六）02:00–04:00 暫停服務', action: '查看公告', dismissible: true } },
+    { id: 'v2', props: { tone: 'danger', heading: '通訊中斷', text: '南區案場 6 分鐘沒有回傳資料', action: '查看案場', dismissible: true } },
+    { id: 'v3', props: { tone: 'success', heading: '已恢復', text: '南區案場恢復連線，資料已補齊', dismissible: true } },
+    { id: 's0', props: BN_STATE },
+    { id: 's1', props: BN_STATE, interact: { type: 'hover', selector: '.bnr-a' } },
+    { id: 's2', props: BN_STATE, interact: { type: 'focus', selector: '.bnr-x' } },
+    { id: 's3', props: BN_STATE, interact: { type: 'press', selector: '.bnr-a' } },
+    { id: 's4', props: { tone: 'danger', heading: '通訊中斷', text: '南區案場', action: '查看', dismissible: true } },
+  ],
+  'number-input': [
+    { id: 'v0', props: { defaultValue: 30, min: 5, max: 300, step: 5, unit: '秒', label: '更新頻率' } },
+    { id: 'v1', props: { field: '告警門檻', help: '超過就發出告警', defaultValue: 85, min: 50, max: 100, unit: '%', label: '告警門檻' } },
+    { id: 'v2', props: { defaultValue: 1.5, min: 0, max: 10, step: 0.5, unit: 'kW', label: '功率' } },
+    { id: 'v3', props: { defaultValue: 20, min: 10, max: 100, step: 10, size: 'sm', width: 4, label: '每頁筆數' } },
+    { id: 's0', props: NUM_STATE },
+    { id: 's1', props: NUM_STATE, interact: { type: 'hover', selector: '.num-b.inc' } },
+    { id: 's2', props: NUM_STATE, interact: { type: 'focus', selector: 'input' } },
+    { id: 's3', props: NUM_STATE, interact: { type: 'press', selector: '.num-b.inc' } },
+    { id: 's4', props: { ...NUM_STATE, defaultValue: 100, min: 50, max: 100, step: 1, unit: '%' } },
+    { id: 's5', props: { ...NUM_STATE, defaultValue: 0, invalid: true } },
+    { id: 's6', props: { ...NUM_STATE, disabled: true } },
+    { id: 's7', props: { ...NUM_STATE, readOnly: true } },
+  ],
+  'scroll-area': [
+    { id: 'v0', props: { label: '即時告警', height: 240, alerts: 6 } },
+    { id: 'v1', props: { label: '案場篩選', direction: 'horizontal', chips: true } },
+    { id: 's0', props: { label: '告警', height: 150, alerts: 4 } },
+    { id: 's1', props: { label: '告警', height: 150, alerts: 2 } },
+    { id: 's2', props: { label: '告警', height: 150, alerts: 4 }, interact: { type: 'focus', selector: '.scra-v' } },
   ],
 };

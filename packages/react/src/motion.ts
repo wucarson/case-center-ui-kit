@@ -31,6 +31,7 @@ export function useCount<T extends HTMLElement>(value: number | string, animate?
  * 整頁進場（飛入）：放在頁面最外層（通常是 .ly-page）。第一次顯示時數字卡、摘要、內容區塊依位置飛入，標題列淡入；
  * 減少動態效果時不播。selector 可改要飛入的區塊（預設 ENTER_TARGETS；任何元素加 data-enter 也會飛入）。
  *   const page = useRef<HTMLDivElement>(null); usePageEnter(page);
+ * 伺服器渲染（例：Next.js）：.ly-page 加 data-entering，進場前不會先閃出內容（開始飛入時自動拿掉）。
  *   <div ref={page} className="ly-page" data-layout="dashboard">…</div>
  */
 export function usePageEnter(ref: RefObject<Element>, enabled = true, selector: string = ENTER_TARGETS) {

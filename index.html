@@ -598,14 +598,14 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .co > div { min-width: 0; flex: 1; }
 
 /* 統計卡 stat-row */
-.stats { align-self: stretch; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 10px; }
+.stats { --st-gap: 10px; align-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--st-min, 140px), (100% - (var(--n, 3) - 1) * var(--st-gap)) / var(--n, 3))), 1fr)); gap: var(--st-gap); }   /* 最多 --n 欄；每張至少 --st-min（預設 140px；數字長可加大），不夠寬就減少欄數往下排 */
 .stat { background: var(--tile); border: 1px solid var(--line-subtle); border-radius: var(--r-lg); box-shadow: var(--raise); padding: 12px 14px; min-width: 0; }
 .stat span { display: block; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stat b { font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height: calc(36px * var(--fs-k) * var(--rk, 1)); font-weight: 600; letter-spacing: -.02em; }
 .stat small { font-size: calc(13px * var(--fs-k) * var(--rk, 1)); color: var(--muted); margin-left: 4px; }
 .stat.hot b { color: var(--primary-dark); }
 /* 放進卡片（.ly-panel）裡：改扁平淡底，不在卡片裡放有陰影的卡片；內距、間距照 8px 格線。獨立放在 KPI 列時維持浮起樣式 */
-.ly-panel .stats { gap: 8px; }
+.ly-panel .stats { --st-gap: 8px; }
 .ly-panel .stat { background: var(--soft); border-color: transparent; box-shadow: none; padding: 16px; }
 
 /* 分段統計條 segmented-bar */
@@ -1500,7 +1500,7 @@ fieldset.ly-panel { margin: 0; border: 0; }
 .ly-kpi .stat { padding: var(--blk-pad, 24px); border-color: transparent; border-radius: var(--blk-r, var(--r-2xl)); background: var(--surface); box-shadow: var(--shadow); }
 .ly-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line-subtle); }
 .ly-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--layout-gap); }
-.ly-kpi .stats { gap: var(--layout-gap); }   /* 統計卡之間與內容區塊同間距 */
+.ly-kpi .stats { --st-gap: var(--layout-gap); }   /* 統計卡之間與內容區塊同間距 */
 .ly-page[data-layout="dashboard"] > .ly-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ly-page[data-layout="dashboard"] .ly-wide { grid-column: span 2; }
 @media (max-width: 1024px) {
@@ -1643,6 +1643,9 @@ fieldset.ly-panel { margin: 0; border: 0; }
   .ly-page[data-layout="dashboard"] .ly-wide { grid-column: auto; }
   .ly-kpi { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(160px, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; padding: 4px 16px 32px; margin: -4px -16px -32px; }   /* 捲動區預留陰影空間並延伸到畫面邊緣，陰影不被裁切 */
   .ly-kpi > * { scroll-snap-align: start; }
+  .ly-kpi:has(> .stats) { display: block; overflow: visible; padding: 0; margin: 0; }   /* 放統計列（StatRow）時：捲動改由統計列負責 */
+  .ly-kpi > .stats { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(160px, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; padding: 4px 16px 32px; margin: -4px -16px -32px; }
+  .ly-kpi > .stats > .stat { scroll-snap-align: start; }
   .ly-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ly-page > .ly-actions { position: sticky; bottom: 0; z-index: 4; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--page) 88%, transparent); backdrop-filter: saturate(1.6) blur(16px); }
   .ly-actions > * { flex: 1; }

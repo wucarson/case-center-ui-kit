@@ -4,7 +4,7 @@
   "title": "側邊選單",
   "tier": "logic",
   "logic": "core/sidebar.ts",
-  "description": "選中＝淡主色底＋填滿圖示，選中片彈性滑動；群組可收合；可收合成圖示列（滑過顯示名稱）。",
+  "description": "選中＝淡主色底＋填滿圖示，選中片彈性滑動；群組可收合；可收合成圖示列（滑過顯示名稱）。項目給網址（href）時畫成真正的連結 <a>；圖示可由專案自己畫（例：@wucarson/amoebic-icons 的線條版＋填滿版）。",
   "use": "全站主要導覽。",
   "instead": [
     {
@@ -140,7 +140,7 @@
     },
     {
       "name": "item",
-      "selector": ".sd-it",
+      "selector": "span.sd-it",
       "element": "span",
       "classes": {
         "sd-it": "項目",
@@ -157,6 +157,32 @@
           "values": [
             "0"
           ],
+          "required": true
+        },
+        "aria-current": {
+          "values": [
+            "page"
+          ]
+        }
+      },
+      "sync": [
+        {
+          "class": "on",
+          "attr": "aria-current",
+          "value": "page"
+        }
+      ]
+    },
+    {
+      "name": "item-link",
+      "selector": "a.sd-it",
+      "element": "a",
+      "classes": {
+        "sd-it": "項目",
+        "on": "目前頁"
+      },
+      "attrs": {
+        "href": {
           "required": true
         },
         "aria-current": {
@@ -240,7 +266,7 @@
   "keyboard": [
     {
       "keys": "Enter、Space",
-      "action": "前往項目；在群組標題上收合、展開；在品牌列上收合側欄"
+      "action": "前往項目（有網址的項目是原生連結，只有 Enter）；在群組標題上收合、展開；在品牌列上收合側欄"
     }
   ],
   "example": "<div class=\"sd-app\"><nav class=\"sd\"><div class=\"sd-list\"><i class=\"sd-ind\" aria-hidden=\"true\"></i><span class=\"sd-g\">工作</span><span class=\"sd-it on\" role=\"link\" tabindex=\"0\" aria-current=\"page\">…<span>首頁</span></span></div></nav></div>"

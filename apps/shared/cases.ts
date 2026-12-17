@@ -387,6 +387,7 @@ export const CASES: Record<string, Case[]> = {
   sidebar: [
     { id: 'v0', props: { ...SIDE_FULL, value: 'home' } },
     { id: 'v1', props: { ...SIDE_FULL, value: 'home', collapsed: true } },
+    { id: 'v2', props: { groups: [{ ...SIDE_WORK2, items: SIDE_WORK2.items.map((it) => ({ ...it, href: '#' + it.icon })) }], value: 'home' } },
     { id: 's0', props: { groups: [SIDE_WORK2] } },
     { id: 's1', props: { groups: [SIDE_WORK2] }, interact: { type: 'hover', selector: '.sd-it:nth-of-type(3)' } },
     { id: 's2', props: { groups: [SIDE_WORK2], value: 'home' } },

@@ -7,8 +7,10 @@ import { cx } from './dom';
 export interface SidebarItem {
   key: string;
   label: string;
-  /** 線條＋填滿兩版都有的圖示（選中時換填滿） */
-  icon: FillIconName;
+  /** 線條＋填滿兩版都有的圖示（選中時換填滿）。要用其他圖示（例：@wucarson/amoebic-icons）改用各框架的自訂圖示（React renderIcon、Vue #icon 插槽、Angular iconTemplate） */
+  icon?: FillIconName;
+  /** 網址：有給就畫成真正的連結 <a href>（可中鍵開新分頁、右鍵複製連結）；單頁應用在換頁事件裡 preventDefault() 後自己換頁 */
+  href?: string;
   /** 數量徽章 */
   count?: number;
 }
@@ -29,6 +31,8 @@ export const sidebarSubClass = (open: boolean) => cx('sd-sub', !open && 'shut');
 export const sidebarHasActive = (groups: SidebarGroup[], value?: string) => groups.some((g) => g.items.some((it) => it.key === value));
 /** 各群組一開始是否展開 */
 export const sidebarInitialOpen = (groups: SidebarGroup[]) => groups.map((g) => g.defaultOpen !== false);
+/** 點項目要不要選中：沒有網址一律選中；有網址時，⌘／Ctrl／Shift／Alt＋點擊或中鍵交給瀏覽器（開新分頁、新視窗），不選中 */
+export const sidebarPicks = (e: MouseEvent, href?: string) => !href || (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey);
 export const toggleAt = (open: boolean[], k: number) => open.map((v, j) => (j === k ? !v : v));
 /** 品牌列的收合鈕名稱 */
 export const sidebarBrandLabel = (collapsed?: boolean) => (collapsed ? '展開側欄' : '收合側欄');

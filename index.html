@@ -2246,6 +2246,9 @@ dialog.cmdp-dl > .cmdp { max-height: 76vh; }
 :is(.dtab, .sd-it).on .ic.fl { display: block; align-self: center; transform-origin: 50% 50%; animation: icFill calc(380ms * var(--dur)) var(--spring); }
 @keyframes icFill { from { transform: scale(.6); opacity: 0; } }
 .sd-it > span { flex: 1; min-width: 0; }
+a.sd-it { text-decoration: none; }   /* 有網址的項目是 <a>，外觀和沒網址的一樣 */
+.sd-ic { display: inline-flex; flex: 0 0 auto; }   /* 專案自訂圖示的外框（線條版 .ln、選中版 .fl 照樣切換） */
+.sd-it.on .sd-ic.fl { display: inline-flex; }   /* 選中版也維持置中（內建規則會改成 block，圖示落到基線） */
 .sd-it b { min-width: 20px; height: 18px; padding: 0 6px; border-radius: var(--r-pill); background: var(--soft); color: var(--weak); font-size: calc(11px * var(--fs-k) * var(--rk, 1)); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; transition: background calc(300ms * var(--dur)) var(--ease), color calc(300ms * var(--dur)) var(--ease); }
 .sd-it:is(.hv, :hover):not(.on) { background: var(--hover); color: var(--ink); }
 .sd-it:is(.hv, :hover) svg, .sd-it.on svg { color: var(--primary); }
@@ -11697,7 +11700,7 @@ ${stamp()}
       docs: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
     };
     const SD_IT = [['home', '首頁'], ['cases', '案件', 43], ['dispatch', '工單', 12], ['folder', '專案'], ['chart', '成員績效'], ['docs', '報表']];
-    const SDIT = (j, o) => { const [k, t, n] = SD_IT[j], c = [j === o.on && 'on', j === o.hv && 'hv'].filter(Boolean).join(' '); return '<span class="sd-it' + (c ? ' ' + c : '') + '"><svg class="ic ln" viewBox="0 0 24 24">' + SDI[k] + '</svg><svg class="ic fl" viewBox="0 0 24 24">' + ICON_FILL[k] + '</svg><span>' + t + '</span>' + (n ? '<b>' + n + '</b>' : '') + '</span>'; };
+    const SDIT = (j, o) => { const [k, t, n] = SD_IT[j], c = [j === o.on && 'on', j === o.hv && 'hv'].filter(Boolean).join(' '); const tag = o.link ? 'a' : 'span'; return '<' + tag + ' class="sd-it' + (c ? ' ' + c : '') + '"' + (o.link ? ' href="#' + k + '"' : '') + '><svg class="ic ln" viewBox="0 0 24 24">' + SDI[k] + '</svg><svg class="ic fl" viewBox="0 0 24 24">' + ICON_FILL[k] + '</svg><span>' + t + '</span>' + (n ? '<b>' + n + '</b>' : '') + '</' + tag + '>'; };
     // o：work＝「工作」群組的項目、admin＝加上可收合的「管理」群組、full＝品牌列與使用者、mini＝收合、on／hv＝選中／滑過的項目、shut＝「管理」收起
     const SD = (o = {}) => { const work = o.work || [0, 1, 2, 3], sh = o.shut ? ' shut' : '';
       return '<div class="sd-app' + (o.mini ? ' mini' : '') + '"><nav class="sd">' + (o.full ? '<div class="sd-brand"><i class="sd-logo">案</i><b>案管中心</b></div>' : '')
@@ -12283,6 +12286,7 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
   案件 <b>43</b>
 </a>`],
           ['收合 Collapsed', '只剩圖示；滑過顯示名稱', SD({ full: 1, admin: 1, on: 0, mini: 1 }), '<!-- 點品牌列收合；收合時每個項目要有提示文字 -->'],
+          ['連結 Link', '項目給網址（href）時是真正的連結：可中鍵開新分頁、右鍵複製連結；外觀不變', SD({ work: [0, 1], on: 0, link: 1 }), '<!-- 單頁應用：在換頁事件裡 preventDefault() 後自己換頁 -->'],
         ],
         s: [
           ['Default', SD({ work: [0, 1] })],

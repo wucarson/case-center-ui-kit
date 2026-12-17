@@ -2298,6 +2298,9 @@ dialog.cmdp-dl > .cmdp { max-height: 76vh; }
   0% { transform: scale(0.6); opacity: 0; }
 }
 .sd-it > span { flex: 1 1 0%; min-width: 0px; }
+a.sd-it { text-decoration: none; }   /* 有網址的項目是 <a>，外觀和沒網址的一樣 */
+.sd-ic { display: inline-flex; flex: 0 0 auto; }   /* 專案自訂圖示的外框（線條版 .ln、選中版 .fl 照樣切換） */
+.sd-it.on .sd-ic.fl { display: inline-flex; }   /* 選中版也維持置中（內建規則會改成 block，圖示落到基線） */
 .sd-it b { min-width: 20px; height: 18px; padding: 0px 6px; border-radius: var(--r-pill); background: var(--soft); color: var(--weak); font-size: calc(11px * var(--fs-k) * var(--rk, 1)); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; transition: background calc(300ms * var(--dur)) var(--ease), color calc(300ms * var(--dur)) var(--ease); }
 .sd-it:is(.hv, :hover):not(.on) { background: var(--state-hover-bg); color: var(--ink); }
 @media (hover: hover) and (pointer: fine) { .sd-it:is(:hover:not(.dis):not(.is-off), :hover):not(.on) { background: var(--state-hover-bg); color: var(--ink); } }

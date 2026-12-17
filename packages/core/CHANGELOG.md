@@ -1,5 +1,25 @@
 # @wucarson/amoebic-core
 
+## 0.13.0
+
+### Minor Changes
+
+- 7e15346: 新增 3 個元件（三框架）：
+
+  - 全寬公告條（`Banner`）：頁面頂端一整條的系統公告；資訊、成功、警告、危險四種語氣（底色＋圖示＋文字）；可帶一個操作、可關閉（高度收起）；危險一律不給關閉；警告、危險讀屏立刻念。
+  - 捲動區（`ScrollArea`）：原生捲動，還有內容的那一端淡出，捲到底就不淡；直向、橫向；內容超出才可用鍵盤聚焦，內容變多會自動重算。
+  - 數字輸入（`NumberInput`）：減、加按鈕夾著數字（spinbutton）；值夾在範圍內並對齊間距；上下鍵、PageUp／Down、Home／End；長按 0.4 秒後連續加減、越按越快；到上下限按鈕停用；可直接輸入，Enter 或離開時才夾回範圍。
+
+  區域重新載入（`Busy`）加 `text`：轉圈＋文字放在浮起的小膠囊，例：「更新中」。
+
+  Angular 用 `ccBanner`、`ccScrollArea`、`ccNumberInput`（可用 ngModel、formControl）；`ccBusy` 加 `text`。
+
+- f689077: 側邊選單：項目給 `href` 時畫成真正的連結 `<a>`（可中鍵、⌘／Ctrl ＋點擊開新分頁、右鍵複製連結；這些點擊交給瀏覽器、不選中），換頁事件帶點擊事件，單頁應用可 `preventDefault()` 後自己換頁。圖示可由專案自己畫（React `renderIcon`、Vue `#icon` 插槽、Angular `iconTemplate`），例：`@wucarson/amoebic-icons` 的線條版＋填滿版；`icon` 改為選填。（#44）
+
+### Patch Changes
+
+- 9232e1b: 整頁進場支援伺服器渲染：`.ly-page` 加 `data-entering` 時，要飛入的區塊在 JS 開始飛入前先透明，進場函式開始飛入（或決定不播）時自動拿掉，不會先閃出內容。減少動態效果時不藏；JS 沒載入或出錯時 3 秒後一定出現。（#56）
+
 ## 0.12.1
 
 ## 0.12.0

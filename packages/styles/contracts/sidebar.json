@@ -4,7 +4,7 @@
   "title": "側邊選單",
   "tier": "logic",
   "logic": "core/sidebar.ts",
-  "description": "選中＝淡主色底＋填滿圖示，選中片彈性滑動；群組可收合；可收合成圖示列（滑過顯示名稱）。項目給網址（href）時畫成真正的連結 <a>；圖示可由專案自己畫（例：@wucarson/amoebic-icons 的線條版＋填滿版）。",
+  "description": "選中＝淡主色底＋填滿圖示，選中片彈性滑動；群組可收合；可收合成圖示列（滑過顯示名稱）。項目給網址（href）時畫成真正的連結 <a>；圖示可由專案自己畫（例：@wucarson/amoebic-icons 的線條版＋填滿版）。React／Vue 可給 linkAs 換成框架的連結元件（Next.js Link、React Router Link、RouterLink、NuxtLink），換頁與預先載入交給框架；Angular 用 navigate 事件交給 Router。",
   "use": "全站主要導覽。",
   "instead": [
     {

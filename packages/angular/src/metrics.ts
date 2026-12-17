@@ -44,7 +44,7 @@ export class MetricNum {
 @Component({
   selector: '[ccStatRow]',
   imports: [MetricNum, Icon],
-  host: { class: 'stats', role: 'list', '[attr.style]': 'style()' },
+  host: { class: 'stats', role: 'list', '[class.lead]': 'lead()', '[attr.style]': 'style()' },
   template: `@for (s of items(); track s.label) {<div [class]="cls(s.hot)" role="listitem"><span>{{ s.label }}</span><b [ccNum]="s.value" [animate]="animate()"></b>@if (s.unit) {<small>{{ s.unit }}</small>}@if (s.icon) {<i class="st-ic" aria-hidden="true"><svg [ccIcon]="s.icon"></svg></i>}</div>}`,
 })
 export class StatRow {
@@ -52,6 +52,8 @@ export class StatRow {
   readonly items = input.required<StatItem[]>();
   /** 動態：第一次顯示時數字從 0 滾上來（趨勢線由左往右畫出），之後數字變動時滾動更新 */
   readonly animate = input(false);
+  /** 第一張是總數、後面是組成：放不下一排時總數佔滿一列，組成在下面並排（建議 3 張） */
+  readonly lead = input(false);
   protected readonly style = computed(() => css(statsStyle(this.items().length)));
   protected readonly cls = statClass;
 }

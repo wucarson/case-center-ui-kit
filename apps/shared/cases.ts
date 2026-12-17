@@ -519,6 +519,7 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v1', props: { items: STAT3.slice(1) } },
     { id: 'v2', props: { items: STAT3.slice(1) }, wrap: 'width:100%', wrapClass: 'ly-panel' },
     { id: 'v3', props: { items: [{ ...STAT3[0], icon: 'cases' }, { ...STAT3[2], icon: 'warn' }] } },
+    { id: 'v4', props: { items: [{ label: '本月工時', value: 1240, unit: '小時', hot: true }, { label: '設計部', value: 760, unit: '小時' }, { label: '工程部', value: 480, unit: '小時' }], lead: true }, wrap: 'width:100%;max-width:420px' },
   ],
   'segmented-bar': [
     { id: 'v0', props: { segments: SEG4, unit: '件工單' } },

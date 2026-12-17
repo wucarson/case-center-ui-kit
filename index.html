@@ -604,6 +604,9 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .stat b { font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height: calc(36px * var(--fs-k) * var(--rk, 1)); font-weight: 600; letter-spacing: -.02em; }
 .stat small { font-size: calc(13px * var(--fs-k) * var(--rk, 1)); color: var(--muted); margin-left: 4px; }
 .stat.hot b { color: var(--primary-dark); }
+/* 放進卡片（.ly-panel）裡：改扁平淡底，不在卡片裡放有陰影的卡片；內距、間距照 8px 格線。獨立放在 KPI 列時維持浮起樣式 */
+.ly-panel .stats { gap: 8px; }
+.ly-panel .stat { background: var(--soft); border-color: transparent; box-shadow: none; padding: 16px; }
 
 /* 分段統計條 segmented-bar */
 .sb { align-self: stretch; }
@@ -12862,6 +12865,7 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
         v: [
           ['三個指標', '第一個是重點數字（主色）', STATS([['進行中案件', 42, '件', 1], ['本週工時', 316, '小時'], ['逾期工單', 7, '件']]), '<app-stat-row [items]="stats" />'],
           ['兩個指標', '', STATS([['本週工時', 316, '小時'], ['逾期工單', 7, '件']])],
+          ['放在卡片裡', '卡片（ly-panel）裡自動改扁平淡底：無框線、無陰影，避免卡片裡放卡片', '<section class="ly-panel" style="width:100%"><h2>本月概況</h2>' + STATS([['本週工時', 316, '小時'], ['逾期工單', 7, '件']]) + '</section>'],
           ['加圖示 Icon', '一排很多張、標題相近時用：右上角 32px 淡色底塊＋18px 圖示；重點卡用淡主色；同一排全部都加', STATS([['進行中案件', 42, '件', 1, 'cases'], ['逾期工單', 7, '件', 0, 'warn']]), "<StatRow :items=\"[{ label: '進行中案件', value: 42, unit: '件', icon: 'cases' }, …]\" />"],
         ],
       },

@@ -1495,6 +1495,12 @@ fieldset.ly-panel { margin: 0; border: 0; }
 .ly-page[data-layout="error-page"] { margin-inline: auto; }   /* 錯誤頁維持置中 */
 /* 總覽的統計卡和內容區塊在同一層：用同一套圓角、陰影、底色（放在區塊裡時仍是小格子） */
 .ly-kpi .stat { padding: var(--blk-pad, 24px); border-color: transparent; border-radius: var(--blk-r, var(--r-2xl)); background: var(--surface); box-shadow: var(--shadow); }
+/* 等待進場（伺服器渲染）：.ly-page[data-entering] 裡要飛入的區塊先透明，進場函式開始飛入時拿掉屬性。
+   減少動態效果時不藏；JS 沒載入或出錯時 3 秒後一定出現 */
+@media (prefers-reduced-motion: no-preference) {
+  .ly-page[data-entering] :is(.ly-head, .ly-kpi .stat, .ly-summary, .ly-tabs, .ly-filters, .ly-body > *, [data-enter]) { opacity: 0; animation: ly-enter-fallback 1ms 3s forwards; }
+}
+@keyframes ly-enter-fallback { to { opacity: 1; } }
 .ly-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line-subtle); }
 .ly-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--layout-gap); }
 .ly-kpi .stats { gap: var(--layout-gap); }   /* 統計卡之間與內容區塊同間距 */

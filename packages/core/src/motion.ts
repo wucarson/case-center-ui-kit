@@ -66,14 +66,19 @@ export function enterTargets(root: Element, selector = ENTER_TARGETS): HTMLEleme
   return all.filter((el) => !all.some((o) => o !== el && o.contains(el)));
 }
 
+/** 等待進場：伺服器渲染的頁面在 .ly-page 加這個屬性，JS 開始飛入前區塊先透明，避免內容先閃出來；飛入開始（或不播）時自動拿掉 */
+export const ENTER_PENDING = 'data-entering';
+
 /**
  * 整頁進場：root（通常是 .ly-page）裡的區塊依位置飛入，標題列淡入。
  * 減少動態效果、--dur 為 0、瀏覽器不支援 Web Animations 時不播。回傳取消（停止並回到原位）。
+ * root 有 data-entering（伺服器渲染）時：動畫建立後才拿掉，畫面不會先閃出內容。
  */
 export function flyIn(root: Element, selector = ENTER_TARGETS): () => void {
-  if (reduceMotion() || typeof (root as HTMLElement).animate !== 'function') return () => {};
+  const ready = () => root.removeAttribute(ENTER_PENDING);
+  if (reduceMotion() || typeof (root as HTMLElement).animate !== 'function') { ready(); return () => {}; }
   const k = durOf(root);
-  if (!(k > 0)) return () => {};
+  if (!(k > 0)) { ready(); return () => {}; }
   const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2, md = Math.hypot(cx, cy) || 1;
   const anims: Animation[] = [];
   for (const el of enterTargets(root, selector)) {
@@ -86,6 +91,7 @@ export function flyIn(root: Element, selector = ENTER_TARGETS): () => void {
     [{ opacity: 0, transform: 'translateY(-12px)' }, { opacity: 1, transform: 'none' }],
     { duration: 500 * k, delay: 120 * k, easing: EASE, fill: 'backwards' },
   )));
+  ready();   // 動畫已用 fill: backwards 接手透明度，拿掉等待狀態不會閃
   // 飛行中的區塊會超出畫面：播放期間不出現橫向捲軸，播完還原
   const html = document.documentElement, was = html.style.overflowX;
   let back = false;

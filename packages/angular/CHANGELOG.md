@@ -1,5 +1,12 @@
 # @wucarson/amoebic-angular
 
+## 0.14.1
+
+### Patch Changes
+
+- @wucarson/amoebic-core@0.14.1
+- @wucarson/amoebic-styles@0.14.1
+
 ## 0.14.0
 
 ### Minor Changes

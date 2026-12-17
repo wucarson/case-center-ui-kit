@@ -112,7 +112,7 @@ function CaseView({ name, c }: { name: string; c: Case }) {
   const body = c.group ? c.group.map((p, i) => <C key={i} {...p} />) : <C {...c.props} />;
   return (
     <div className="case" data-c={name} data-id={c.id} data-interact={c.interact ? JSON.stringify(c.interact) : undefined}>
-      {c.wrap ? (c.wrapTag === 'span' ? <span style={styleOf(c.wrap)}>{body}</span> : <div style={styleOf(c.wrap)}>{body}</div>) : body}
+      {c.wrap ? (c.wrapTag === 'span' ? <span style={styleOf(c.wrap)}>{body}</span> : <div className={c.wrapClass} style={styleOf(c.wrap)}>{body}</div>) : body}
     </div>
   );
 }

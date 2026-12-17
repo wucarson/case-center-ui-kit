@@ -113,7 +113,7 @@ const list = Object.entries(CASES).filter(([n]) => (!only || n === only) && REND
 <template>
   <main class="cases">
     <div v-for="{ n, c } in list" :key="n + c.id" class="case" :data-c="n" :data-id="c.id" :data-interact="c.interact ? JSON.stringify(c.interact) : undefined">
-      <component :is="c.wrapTag === 'span' ? 'span' : 'div'" v-if="c.wrap" :style="c.wrap">
+      <component :is="c.wrapTag === 'span' ? 'span' : 'div'" v-if="c.wrap" :class="c.wrapClass" :style="c.wrap">
         <template v-if="c.group"><component :is="RENDER[n](p)" v-for="(p, i) in c.group" :key="i" v-bind="p" /></template>
         <component :is="RENDER[n](c.props ?? {})" v-else v-bind="c.props" />
       </component>

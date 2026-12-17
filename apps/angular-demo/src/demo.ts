@@ -61,7 +61,7 @@ const only = new URLSearchParams(location.search).get('c');
       } @else if (c.wrapTag === 'span') {
         <span [style]="c.wrap"><ng-container *ngTemplateOutlet="body; context: { $implicit: c, tpl }" /></span>
       } @else {
-        <div [style]="c.wrap"><ng-container *ngTemplateOutlet="body; context: { $implicit: c, tpl }" /></div>
+        <div [class]="c.wrapClass ?? ''" [style]="c.wrap"><ng-container *ngTemplateOutlet="body; context: { $implicit: c, tpl }" /></div>
       }
     </div>
   </ng-template>

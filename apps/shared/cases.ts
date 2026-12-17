@@ -15,6 +15,8 @@ export interface Case {
   wrap?: string;
   /** 外層元素的標籤（照樣本）：預設 div */
   wrapTag?: 'div' | 'span';
+  /** 外層元素的 class（照樣本，例：放在卡片 ly-panel 裡） */
+  wrapClass?: string;
   interact?: Interact;
 }
 
@@ -514,7 +516,8 @@ export const CASES: Record<string, Case[]> = {
   'stat-row': [
     { id: 'v0', props: { items: STAT3 } },
     { id: 'v1', props: { items: STAT3.slice(1) } },
-    { id: 'v2', props: { items: [{ ...STAT3[0], icon: 'cases' }, { ...STAT3[2], icon: 'warn' }] } },
+    { id: 'v2', props: { items: STAT3.slice(1) }, wrap: 'width:100%', wrapClass: 'ly-panel' },
+    { id: 'v3', props: { items: [{ ...STAT3[0], icon: 'cases' }, { ...STAT3[2], icon: 'warn' }] } },
   ],
   'segmented-bar': [
     { id: 'v0', props: { segments: SEG4, unit: '件工單' } },

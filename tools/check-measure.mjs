@@ -40,7 +40,8 @@ try {
     ['kpi-same-level', [1440], '.ly-kpi .stats { gap: 4px !important; }'],
     ['no-orphan', [900], '.ly-page[data-layout="dashboard"] > .ly-body > * { grid-column: auto !important; } .ly-page[data-layout="dashboard"] > .ly-body > .ly-wide { grid-column: span 2 !important; }'],
     ['rail', [900], '.ly-nav .sd-app.mini .sd { width: 168px !important; }'],
-    ['scroll-shadow', [390], '.ly-kpi { padding: 0 !important; margin: 0 !important; }'],
+    // 數字卡列在手機上改為換行（不捲動）：改用「專案自己把統計列做成捲動區，卻沒預留陰影空間」
+    ['scroll-shadow', [390], '.ly-kpi .stats { overflow-x: auto !important; padding: 0 !important; margin: 0 !important; }'],
     ['drawer-close', [390], '.ly-scrim { display: none !important; }'],
   ];
   for (const [rule, widths, css] of CASES) {

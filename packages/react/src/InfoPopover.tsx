@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { onOutsidePointer } from '@wucarson/amoebic-core/dom';
 import { POPOVER_DELAY, PopoverControl, placePopoverArrow, popoverButtonLabel, popoverId, popoverKey } from '@wucarson/amoebic-core/overlay';
 import { Icon } from './Icon';
-import { cx, styleOf, useFocusVisible } from './util';
+import { cx, styleOf, useFocusVisible, useIsoLayoutEffect } from './util';
 
 export interface InfoPopoverProps {
   /** 標籤（ⓘ 放在它後面） */
@@ -30,7 +30,7 @@ export function InfoPopover({ label, children, value, valueNote, defaultOpen, op
   const btn = useRef<HTMLSpanElement>(null);
   const pop = useRef<HTMLDivElement>(null);
   const [id] = useState(popoverId);
-  useLayoutEffect(() => { if (open) placePopoverArrow(btn.current, pop.current); }, [open]);
+  useIsoLayoutEffect(() => { if (open) placePopoverArrow(btn.current, pop.current); }, [open]);
   useEffect(() => (pinned && root.current ? onOutsidePointer(root.current, () => ctl.current!.close()) : undefined), [pinned]);
   useEffect(() => () => ctl.current?.dispose(), []);
   const c = ctl.current;

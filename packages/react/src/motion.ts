@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { ENTER_TARGETS, flyIn, growIn, growStart, type GrowPhase } from '@wucarson/amoebic-core/motion';
 import { countUp } from '@wucarson/amoebic-core/metrics';
+import { useIsoLayoutEffect } from './util';
 
 export type { GrowPhase };
 
@@ -18,7 +19,7 @@ export function useGrow(animate?: boolean): GrowPhase {
 export function useCount<T extends HTMLElement>(value: number | string, animate?: boolean, from = 0): RefObject<T> {
   const el = useRef<T>(null);
   const prev = useRef<number | string | null>(null);
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const old = prev.current; prev.current = value;
     if (!animate || !el.current || typeof value !== 'number') return;
     const start = old === null ? from : old;
@@ -35,5 +36,5 @@ export function useCount<T extends HTMLElement>(value: number | string, animate?
  *   <div ref={page} className="ly-page" data-layout="dashboard">…</div>
  */
 export function usePageEnter(ref: RefObject<Element>, enabled = true, selector: string = ENTER_TARGETS) {
-  useLayoutEffect(() => (enabled && ref.current ? flyIn(ref.current, selector) : undefined), []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useIsoLayoutEffect(() => (enabled && ref.current ? flyIn(ref.current, selector) : undefined), []);   // eslint-disable-line react-hooks/exhaustive-deps
 }

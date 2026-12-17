@@ -1,11 +1,11 @@
-import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type ElementType, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useRef, useState, type CSSProperties, type ElementType, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { isActivateKey } from '@wucarson/amoebic-core/dom';
 import {
   SIDEBAR_CHEVRON, placeSidebarIndicator, sidebarBrandLabel, sidebarClass, sidebarGroupToggleClass, sidebarHasActive, sidebarInitialOpen,
   sidebarItemClass, sidebarPicks, sidebarSubClass, sidebarTipTop, toggleAt, type SidebarGroup, type SidebarItem,
 } from '@wucarson/amoebic-core/sidebar';
 import { Icon } from './Icon';
-import { cx, styleOf } from './util';
+import { cx, styleOf, useIsoLayoutEffect } from './util';
 
 export type { SidebarGroup, SidebarItem };
 
@@ -39,7 +39,7 @@ export function Sidebar({ groups, value, onChange, renderIcon, linkAs: Link = 'a
   const list = useRef<HTMLDivElement>(null);
   const ind = useRef<HTMLElement>(null);
   const has = sidebarHasActive(groups, value);
-  useLayoutEffect(() => placeSidebarIndicator(list.current, ind.current), [value, collapsed, open]);
+  useIsoLayoutEffect(() => placeSidebarIndicator(list.current, ind.current), [value, collapsed, open]);
   const showTip = (el: HTMLElement, text: string) => { if (collapsed && list.current) setTip({ text, top: sidebarTipTop(list.current, el) }); };
   const item = (it: SidebarItem) => {
     const on = it.key === value;

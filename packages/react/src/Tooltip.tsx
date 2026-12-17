@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { TOOLTIP_DELAY, TooltipControl, tooltipClass, tooltipId, tooltipPlace, tooltipTrigger, type TooltipSide } from '@wucarson/amoebic-core/tooltip';
-import { cx, styleOf } from './util';
+import { cx, styleOf, useIsoLayoutEffect } from './util';
 
 export interface TooltipProps {
   /** 提示文字：只寫幾個字 */
@@ -35,7 +35,7 @@ export function Tooltip({ label, shortcut, side = 'top', delay = TOOLTIP_DELAY, 
   const tip = useRef<HTMLSpanElement>(null);
   const [id] = useState(tooltipId);
   useEffect(() => { tooltipTrigger(wrap.current, id); });
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const t = tooltipTrigger(wrap.current, id);
     if (!auto.current) { setPlace({ below: side === 'bottom', dx: 0 }); return; }
     if (open && t && tip.current) setPlace(tooltipPlace(t.getBoundingClientRect(), tip.current.offsetWidth, tip.current.offsetHeight, side));

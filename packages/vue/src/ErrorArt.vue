@@ -6,10 +6,12 @@ import { mountErrorArt, type ErrorArt } from '@wucarson/amoebic-core/error-art';
 const props = defineProps<{
   /** 狀態碼（'404'）或圖示情況（'401'、'maintenance'、'offline'、'browser'） */
   code: string;
+  /** 點燈管會閃、裂、破（預設 true）；false＝點了沒有反應 */
+  breakable?: boolean;
 }>();
 const root = ref<HTMLElement>();
 let art: ErrorArt | null = null;
-onMounted(() => { if (root.value) art = mountErrorArt(root.value, { code: props.code }); });
+onMounted(() => { if (root.value) art = mountErrorArt(root.value, { code: props.code, breakable: props.breakable !== false }); });
 watch(() => props.code, (c) => art?.show(c));
 onBeforeUnmount(() => { art?.destroy(); art = null; });
 </script>

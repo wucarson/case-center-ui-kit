@@ -14,11 +14,13 @@ import { mountErrorArt, type ErrorArt as ErrorArtApi } from '@wucarson/amoebic-c
 export class ErrorArt implements OnDestroy {
   /** 狀態碼（'404'）或圖示情況（'401'、'maintenance'、'offline'、'browser'） */
   readonly code = input.required<string>();
+  /** 點燈管會閃、裂、破（預設 true）；false＝點了沒有反應 */
+  readonly breakable = input(true);
   private readonly host = inject(ElementRef<HTMLElement>);
   private art: ErrorArtApi | null = null;
 
   constructor() {
-    afterNextRender(() => { this.art = mountErrorArt(this.host.nativeElement, { code: this.code() }); });
+    afterNextRender(() => { this.art = mountErrorArt(this.host.nativeElement, { code: this.code(), breakable: this.breakable() }); });
     effect(() => { const c = this.code(); this.art?.show(c); });
   }
 

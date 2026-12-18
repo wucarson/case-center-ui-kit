@@ -30,7 +30,8 @@ const byVer = new Map();
 for (const pkg of PKGS) {
   const md = fs.readFileSync(path.join(root, 'packages', pkg, 'CHANGELOG.md'), 'utf8').replace(/\r/g, '');
   for (const [, ver, body] of md.matchAll(/^## (\d+\.\d+\.\d+)\n([\s\S]*?)(?=^## |(?![\s\S]))/gm)) {
-    const notes = body.trim();
+    // 去掉依賴版號（Updated dependencies 與其下的 @wucarson/amoebic-x@版號），再去掉因此變空的段落標題
+    const notes = body.replace(/^[ \t]*- (Updated dependencies.*|@wucarson\/amoebic-[a-z]+@\S+)\r?\n?/gm, '').replace(/^### [A-Za-z]+ Changes\s*(?=^### |(?![\s\S]))/gm, '').trim();
     const entries = details.get(ver) || [];
     const same = entries.find((entry) => entry.notes === notes);
     if (same) same.packages.push('@wucarson/amoebic-' + pkg);
@@ -38,7 +39,8 @@ for (const pkg of PKGS) {
     details.set(ver, entries);
     const topics = byVer.get(ver) || new Map();
     byVer.set(ver, topics);
-    for (const [, line] of body.matchAll(/^- (.+)$/gm)) {
+    for (const m of body.matchAll(/^- (.+)$/gm)) {
+      const line = m[1], sec = [...body.slice(0, m.index).matchAll(/^### (Major|Minor|Patch) Changes/gm)].at(-1)?.[1] || 'Minor';   // 這行屬於哪一段
       // 拆成重點：沒有「：」主題的句子接回前一句（前一句有主題時，是它的補充說明）
       const clauses = [];
       for (let c of line.replace(/^[0-9a-f]{7}: /, '').split('；')) {
@@ -50,7 +52,7 @@ for (const pkg of PKGS) {
       for (const clause of clauses) {
         const i = clause.indexOf('：');
         const topic = i > 0 ? clause.slice(0, i) : clause;
-        const t = topics.get(topic) || { text: clause, bodies: new Set() };
+        const t = topics.get(topic) || { text: clause, bodies: new Set(), sec };
         t.bodies.add(clause);
         topics.set(topic, t);
       }
@@ -58,15 +60,20 @@ for (const pkg of PKGS) {
   }
 }
 
+// 類型：breaking 需改程式（Major Changes）、new 新增、improve 改進、fix 修正。手寫的字串依開頭判斷
+const kind = (text, sec) => (sec === 'Major' ? 'breaking' : /^(新增|新的)/.test(text) ? 'new' : sec === 'Patch' || /^(修正|修好|不再)/.test(text) || /(修正|不再出現)/.test(text.slice(0, 24)) ? 'fix' : 'improve');
+const typed = (h) => (typeof h === 'string' ? { type: kind(h), text: h } : h);
+const auto = (topics) => [...topics].map(([topic, t]) => ({ type: kind(t.text, t.sec), text: (t.bodies.size > 1 ? topic : t.text).replace(/。?$/, '。') }))
+  .filter((h) => !/^@wucarson\//.test(h.text));
 const num = (v) => v.split('.').reduce((a, n) => a * 1000 + Number(n), 0);
 const releases = [...byVer]
   .sort(([a], [b]) => num(b) - num(a))
   .map(([version, topics]) => ({
     version,
     date: old[version] || gitDate(version) || today(),
-    title: summaries[version]?.title || '元件與工具更新',
-    summary: summaries[version]?.summary || '查看本版元件、樣式與工具的調整。',
-    highlights: summaries[version]?.highlights || [],
+    title: summaries[version]?.title || ([...topics.keys()][0] || '元件與工具更新').slice(0, 24),
+    summary: summaries[version]?.summary || '',
+    highlights: summaries[version]?.highlights ? summaries[version].highlights.map(typed) : auto(topics),
     details: details.get(version) || [],
     items: [...topics].map(([topic, t]) => (t.bodies.size > 1 ? topic : t.text)),
   }))

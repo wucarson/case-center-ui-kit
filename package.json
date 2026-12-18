@@ -20,6 +20,7 @@
     "build": "npm run build:packages && npm run build:apps",
     "pack:check": "node tools/pack-check.mjs",
     "changeset": "changeset",
+    "version-packages": "changeset version && node tools/releases.mjs",
     "release": "npm run build:packages && npm run icons:install && npm run build --prefix packages/icons && node tools/publish.mjs",
     "icons:install": "npm ci --prefix packages/icons",
     "icons:build": "npm run bundle --prefix packages/icons",

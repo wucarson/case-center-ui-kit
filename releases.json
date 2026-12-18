@@ -1,5 +1,42 @@
 [
   {
+    "version": "0.15.0",
+    "date": "2026-12-18",
+    "title": "錯誤頁主視覺",
+    "summary": "",
+    "highlights": [
+      {
+        "type": "improve",
+        "text": "錯誤頁主視覺：點燈管會接觸不良閃一下，連點 4–9 下出現裂縫，第 10 下破裂（火花、碎片、冒煙後熄滅），之後那支不再反應；停手超過 2 秒連點次數歸零、裂縫保留。新增 breakable 參數（預設 true），false 可關閉。"
+      },
+      {
+        "type": "fix",
+        "text": "修正熱度圖：捲動區加上定位，讀屏文字不再跑出裁切範圍、把手機頁面撐寬。"
+      }
+    ],
+    "details": [
+      {
+        "packages": [
+          "@wucarson/amoebic-react",
+          "@wucarson/amoebic-vue",
+          "@wucarson/amoebic-angular",
+          "@wucarson/amoebic-core"
+        ],
+        "notes": "### Minor Changes\n\n- bc5f354: 錯誤頁主視覺：點燈管會接觸不良閃一下，連點 4–9 下出現裂縫，第 10 下破裂（火花、碎片、冒煙後熄滅），之後那支不再反應；停手超過 2 秒連點次數歸零、裂縫保留。新增 breakable 參數（預設 true），false 可關閉。"
+      },
+      {
+        "packages": [
+          "@wucarson/amoebic-styles"
+        ],
+        "notes": "### Patch Changes\n\n- a191ef6: 修正熱度圖：捲動區加上定位，讀屏文字不再跑出裁切範圍、把手機頁面撐寬。"
+      }
+    ],
+    "items": [
+      "錯誤頁主視覺：點燈管會接觸不良閃一下，連點 4–9 下出現裂縫，第 10 下破裂（火花、碎片、冒煙後熄滅），之後那支不再反應；停手超過 2 秒連點次數歸零、裂縫保留。新增 breakable 參數（預設 true），false 可關閉",
+      "修正熱度圖：捲動區加上定位，讀屏文字不再跑出裁切範圍、把手機頁面撐寬"
+    ]
+  },
+  {
     "version": "0.14.1",
     "date": "2026-12-17",
     "title": "Next.js 伺服器渲染警告修正",

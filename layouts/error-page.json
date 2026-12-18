@@ -7,7 +7,7 @@
     { "when": "操作當下的錯誤：資料衝突（409）、檔案太大或格式不符（413、415）、欄位驗證失敗（422）", "use": "原畫面的提示訊息（Callout）或欄位錯誤，不換頁" }
   ],
   "regions": [
-    { "name": "art", "class": "ly-error-art", "purpose": "主視覺（選用）：WebGL 霓虹燈管彎成狀態碼或圖示，顏色跟隨主色；游標靠近變亮，換情況時舊字熄滅、新字一支支點亮；aria-hidden。套件元件 ErrorArt（code 傳狀態碼或 401／maintenance／offline／browser），裡面放下面的狀態碼或圖示當備用", "required": false },
+    { "name": "art", "class": "ly-error-art", "purpose": "主視覺（選用）：WebGL 霓虹燈管彎成狀態碼或圖示，顏色跟隨主色；游標靠近變亮，換情況時舊字熄滅、新字一支支點亮；點燈管會接觸不良閃一下，連點出現裂縫，第 10 下破裂（火花、碎片、冒煙後熄滅），breakable: false 可關；aria-hidden。套件元件 ErrorArt（code 傳狀態碼或 401／maintenance／offline／browser），裡面放下面的狀態碼或圖示當備用", "required": false },
     { "name": "code", "class": "ly-error-code", "purpose": "狀態碼（例：404），大字淡色、aria-hidden；登入逾時、維護中、離線、不支援的瀏覽器不放，改放圖示（.ly-error-icon）。用主視覺時放在 .ly-error-art 裡當備用", "required": false },
     { "name": "title", "class": "ly-error-title", "purpose": "頁面標題（h1）：一句話說發生什麼", "required": true },
     { "name": "message", "class": "ly-error-msg", "purpose": "原因＋使用者可以做什麼，1–2 句", "required": true },

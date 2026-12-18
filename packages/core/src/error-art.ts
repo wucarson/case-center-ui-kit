@@ -11,7 +11,9 @@
  *
  * - 純裝飾：外層加 aria-hidden，標題與說明仍是文字
  * - 燈管顏色一律跟隨主色，情況用動態區分：每種情況都偶爾有一段接觸不良閃一下（5xx 連閃兩下、較頻繁）；429／503 慢慢呼吸；維護中時鐘外圈全亮，一道較亮的光沿外圈慢慢繞，像進度在跑
- * - 減少動態（prefers-reduced-motion，或 motion: 0）：完整點亮、不閃
+ * - 點燈管（一個數字一支；圖示整個算一支）：1–3 下接觸不良急閃；連點 4–9 下玻璃出現裂縫、越點越長；第 10 下破裂（亮一下、碎片掉落、燈芯熄滅），之後那支不再反應。
+ *   停手超過 2 秒連點次數歸零，裂縫保留；換情況或重新載入才換新燈管。breakable: false 可關閉
+ * - 減少動態（prefers-reduced-motion，或 motion: 0）：完整點亮、不閃；點了照樣出現裂縫與破裂，但不閃、不掉碎片
  * - 畫面捲出視窗或分頁切走時暫停；主題、主色改變時自動更新
  */
 
@@ -47,6 +49,8 @@ export interface ErrorArtOptions {
   code: string;
   /** 動畫速度倍率；0＝不播動畫。可傳函式（設定會變時）。不給時跟隨系統的減少動態設定 */
   motion?: number | (() => number);
+  /** 點燈管會閃、裂、破（預設 true）；false＝點了沒有反應 */
+  breakable?: boolean;
 }
 export interface ErrorArt {
   show(code: string): void;
@@ -82,7 +86,7 @@ void main(){
   float gA=(c.r*.62+c.g*.45*(1.+e*.9))*on*BR*boost*(1.+e*.8)*mix(.4,1.,DK);
   vec4 o=vec4(0.);
   o=ov(o,cP*(1.-DK)*.4,c.b*mix(.2,.42,DK)*(1.-b.r));
-  o=ov(o,cP,e*smoothstep(0.,.3,c.g)*mix(.22,.34,DK));
+  o=ov(o,cP,e*smoothstep(0.,.3,c.g)*mix(.22,.34,DK)*on);   // 熄滅的燈管：游標靠近也不灑光
   o=ov(o,cP,clamp(gA,0.,.88));
   o=ov(o,mix(mix(cLo,cHi,.55),cP,.18+.3*on),b.r*mix(.26,.2,DK));
   o=ov(o,cP*mix(.82,1.,DK),c.a*mix(.4,.3,DK)*(.45+.55*on));
@@ -96,7 +100,8 @@ void main(){
 
 type P = [number, number];
 type RGB = [number, number, number];
-interface Stroke { pts: P[]; len: number; closed: boolean; dot: boolean }
+/** g＝屬於第幾支燈管（一個數字一支；圖示整個算一支） */
+interface Stroke { pts: P[]; len: number; closed: boolean; dot: boolean; g: number }
 
 const LX = -0.45, LY = -0.89;   // 光從左上來
 const norm = (x: number, y: number): P => { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
@@ -114,7 +119,7 @@ const clamp01 = (k: number) => Math.max(0, Math.min(1, k));
 /** 把字或圖示換成燈管：取樣路徑、縮放置中 */
 function geometry(code: string, W: number, H: number) {
   const NS = 'http://www.w3.org/2000/svg', icon = ERROR_ART_ICONS[code];
-  const parts = icon ? icon.split(/(?=M)/).map((d) => ({ d, dx: 0 })) : [...code].flatMap((ch, i) => (DIGITS[ch] ? DIGITS[ch].split(/(?=M)/).map((d) => ({ d, dx: i * ADV })) : []));
+  const parts = icon ? icon.split(/(?=M)/).map((d) => ({ d, dx: 0, g: 0 })) : [...code].flatMap((ch, i) => (DIGITS[ch] ? DIGITS[ch].split(/(?=M)/).map((d) => ({ d, dx: i * ADV, g: i })) : []));
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('aria-hidden', 'true');
   svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none';
@@ -132,11 +137,11 @@ function geometry(code: string, W: number, H: number) {
   const k = Math.min((iw * 0.76) / Math.max(1, x1 - x0), (ih * 0.55) / Math.max(1, y1 - y0));
   const tw = Math.max(3, Math.min(11, k * (icon ? 1.9 : 2.3)));   // 管徑跟著字的大小：手機上字小、管子也細
   const ox = W / 2 - ((x0 + x1) / 2) * k, oy = PY + ih * 0.43 - ((y0 + y1) / 2) * k;
-  const strokes: Stroke[] = raw.map((r) => {
+  const strokes: Stroke[] = raw.map((r, idx) => {
     const pts = r.map(([x, y]) => [x * k + ox, y * k + oy] as P);
     let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
     const a = pts[0], b = pts[pts.length - 1];
-    return { pts, len, closed: len > tw * 3 && Math.hypot(a[0] - b[0], a[1] - b[1]) < tw * 0.4, dot: len < tw * 0.6 };
+    return { pts, len, closed: len > tw * 3 && Math.hypot(a[0] - b[0], a[1] - b[1]) < tw * 0.4, dot: len < tw * 0.6, g: parts[idx].g };
   });
   return { strokes, tw };
 }
@@ -170,7 +175,7 @@ function crossings(strokes: Stroke[], tw: number): Stroke[] {
       if (!hit || hits.some((h) => h.s === b && Math.abs(h.i - j) * step < tw * 2.5)) continue;
       hits.push({ s: b, i: j });
       const pts = pb.slice(Math.max(0, j - m), Math.min(pb.length, j + m + 1));
-      out.push({ pts, len: (pts.length - 1) * step, closed: false, dot: false });
+      out.push({ pts, len: (pts.length - 1) * step, closed: false, dot: false, g: sb.g });
     }
   });
   return out;
@@ -215,7 +220,10 @@ export function mountErrorArt(host: HTMLElement, opts: ErrorArtOptions): ErrorAr
   const stTex = texture(gl.NEAREST), stData = new Uint8Array(64);
   cv.setAttribute('aria-hidden', 'true');
   Object.assign(cv.style, { inset: `-${PY}px -${PX}px`, width: `calc(100% + ${PX * 2}px)`, height: `calc(100% + ${PY * 2}px)`, pointerEvents: 'none' });
-  host.append(cv); host.classList.add('is-on');
+  // 裂縫與碎片畫在疊在上面的 2D 畫布（和燈管畫布同位置、同大小）
+  const ovc = document.createElement('canvas'), ox = ovc.getContext('2d');
+  ovc.setAttribute('aria-hidden', 'true'); ovc.style.cssText = cv.style.cssText;
+  host.append(cv, ovc); host.classList.add('is-on');
 
   const motion = () => { const m = typeof opts.motion === 'function' ? opts.motion() : opts.motion; return m ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1); };
   let code = opts.code, pending: string | null = null, W = 0, H = 0, raf = 0, seen = true, last = 0, time = 0, tint = 0;
@@ -223,8 +231,32 @@ export function mountErrorArt(host: HTMLElement, opts: ErrorArtOptions): ErrorAr
   const head = new Float32Array(16).fill(-0.05), head0 = new Float32Array(16), bri = new Float32Array(16).fill(1);
   const flick = { j: -1, t: 0, next: 1.2 };
   const ptr = { x: -1e4, y: -1e4, on: false, pulse: 0 };
+  let shown: Built | null = null;   // 目前顯示的燈管（點選判斷、畫裂縫用）
 
-  type Built = { imgs: ImageData[]; n: number; tw: number };
+  // ---- 點燈管：閃、裂、破 ----
+  /** 裂縫記在筆畫上的相對位置（j＝筆畫、t＝沿筆畫 0–1、len＝長度幾倍管徑），換尺寸後照樣畫得回去 */
+  type Crack = { j: number; t: number; len: number; seed: number };
+  /** 一支燈管：連點次數、上次點的時間、裂縫、是否破了、正在播的閃爍（k：0 接觸不良、1 有裂縫、2 不穩小閃、3 破裂） */
+  type Tube = { hits: number; last: number; cracks: Crack[]; dead: boolean; fl: number; k: number };
+  type Shard = { x: number; y: number; vx: number; vy: number; a: number; va: number; s: number; life: number; pts: P[] };
+  /** 火花：破的瞬間往外噴的亮點，拖一小段尾巴；煙：從破口慢慢往上飄、變大、變淡 */
+  type Spark = { x: number; y: number; vx: number; vy: number; life: number; w: number };
+  type Puff = { x: number; y: number; vx: number; vy: number; r: number; life: number; delay: number };
+  let tubes: Tube[] = [], shards: Shard[] = [], sparks: Spark[] = [], puffs: Puff[] = [], ovDirty = true;
+  const tubeOf = (g: number) => (tubes[g] ??= { hits: 0, last: -1e9, cracks: [], dead: false, fl: -1, k: 0 });
+  const resetTubes = () => { tubes = []; shards = []; sparks = []; puffs = []; ovDirty = true; };
+  /** 閃爍曲線：[亮度, 到這個時間為止]；最後一段之後恢復 1（破裂的最後是 0） */
+  const FLICKS: [number, number][][] = [
+    [[0.15, 0.05], [1, 0.1], [0.25, 0.16], [0.9, 0.24], [0.4, 0.3]],
+    [[0.1, 0.05], [0.9, 0.1], [0.2, 0.15], [0.7, 0.22], [0.05, 0.3], [0.6, 0.38], [0.3, 0.44], [0.85, 0.5], [0.5, 0.55]],
+    [[0.35, 0.06], [0.8, 0.1], [0.5, 0.14]],
+    [[1, 0.06], [0.1, 0.12], [0.8, 0.18], [0.05, 0.26], [0.4, 0.3], [0, 0.34]],
+  ];
+  const flickAt = (k: number, t: number) => { for (const [b, e] of FLICKS[k]) if (t < e) return b; return -1; };
+  /** 簡單的固定亂數：同一條裂縫每次畫都一樣 */
+  const rng = (seed: number) => () => { seed = (seed + 0x6d2b79f5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+
+  type Built = { imgs: ImageData[]; n: number; tw: number; strokes: Stroke[] };
   const cache = new Map<string, Built>();
   /** 畫出燈管的各層，合成三張貼圖；同一個情況、同一個尺寸只算一次 */
   function build(c: string): Built {
@@ -350,7 +382,7 @@ export function mountErrorArt(host: HTMLElement, opts: ErrorArtOptions): ErrorAr
       t2.data[i] = dg[i + 3]; t2.data[i + 1] = dh[i + 3]; t2.data[i + 2] = dm[i]; t2.data[i + 3] = dm[i + 3];
       t3.data[i] = near[i + 3]; t3.data[i + 1] = far[i + 3]; t3.data[i + 2] = shadow[i + 3]; t3.data[i + 3] = dr[i + 3];
     }
-    return { imgs: [t1, t2, t3], n: Math.min(15, strokes.length), tw };
+    return { imgs: [t1, t2, t3], n: Math.min(15, strokes.length), tw, strokes: strokes.slice(0, 15) };
   }
 
   let cP: RGB = [0.1, 0.4, 0.94], cLo: RGB = [0.2, 0.22, 0.26], cHi: RGB = [0.85, 0.87, 0.9], dark = 0, needColor = true;
@@ -397,6 +429,132 @@ export function mountErrorArt(host: HTMLElement, opts: ErrorArtOptions): ErrorAr
         if (t > 0.45) { flick.j = -1; flick.next = hard ? 1.4 + Math.random() * 1.6 : 3 + Math.random() * 3; }
       }
     }
+    // 點出來的閃爍；有裂縫的燈管偶爾自己不穩一下（裂縫越多越常）
+    tubes.forEach((tb, g) => {
+      if (!tb) return;
+      if (tb.fl < 0 && !tb.dead && tb.cracks.length && Math.random() < dt * 0.15 * tb.cracks.length) { tb.fl = 0; tb.k = 2; }
+      if (tb.fl < 0) return;
+      const b = flickAt(tb.k, (tb.fl += dt));
+      if (b < 0) { tb.fl = -1; return; }
+      shown?.strokes.forEach((st, j) => { if (st.g === g) bri[j] = Math.min(bri[j], b); });
+    });
+  }
+
+  /** 一條裂縫（像玻璃）：被點的地方一道橫過管子的環狀裂紋，兩邊各拉出一道轉折很直的主裂紋，偶爾分出一小段斜紋 */
+  function crackLines(st: Stroke, c: Crack): P[][] {
+    const r = rng(c.seed), p = st.pts, m = p.length - 1, step = st.len / Math.max(1, m) || 1;
+    const at = (i: number) => { i = Math.max(0, Math.min(m, Math.round(i))); const a = p[Math.max(0, i - 2)], b = p[Math.min(m, i + 2)], d = norm(b[0] - a[0], b[1] - a[1]); return [p[i][0], p[i][1], -d[1], d[0], d[0], d[1]]; };
+    if (st.dot || !m) { const [x, y] = p[0]; return [[[x - tw * 0.3, y - tw * 0.15], [x + tw * 0.05, y + tw * 0.05], [x + tw * 0.28, y - tw * 0.25]]]; }
+    const c0 = c.t * m, half = (c.len * tw) / 2 / step, gap = Math.max(1, (tw * 0.6) / step), out: P[][] = [];
+    // 環狀裂紋：橫過管子，中間稍微彎
+    { const [x, y, nx, ny, tx, ty] = at(c0), bend = (r() - 0.5) * tw * 0.5; out.push([-0.46, 0, 0.46].map((k, q) => [x + nx * k * tw + tx * (q === 1 ? bend : 0), y + ny * k * tw + ty * (q === 1 ? bend : 0)] as P)); }
+    for (const dir of [-1, 1]) {
+      const line: P[] = []; let o = (r() - 0.5) * tw * 0.3;
+      for (let s = 0; s <= half + 0.01; s += gap) {
+        const [x, y, nx, ny] = at(c0 + dir * s);
+        o = Math.max(-0.38 * tw, Math.min(0.38 * tw, o + (r() - 0.5) * tw * 0.42));   // 每段只轉一點，像玻璃裂紋的折線
+        line.push([x + nx * o, y + ny * o]);
+        if (s > 0 && r() < 0.18) { const side = o > 0 ? 1 : -1, [x2, y2, nx2, ny2] = at(c0 + dir * (s + gap * 0.8)); out.push([[x + nx * o, y + ny * o], [x2 + nx2 * side * tw * 0.44, y2 + ny2 * side * tw * 0.44]]); }
+      }
+      if (line.length > 1) out.push(line);
+    }
+    return out;
+  }
+  /** 裂縫與碎片 */
+  function paintOverlay() {
+    ovDirty = false;
+    if (!ox || !W) return;
+    if (ovc.width !== cv.width || ovc.height !== cv.height) { ovc.width = cv.width; ovc.height = cv.height; }
+    const s = cv.width / W;
+    ox.setTransform(1, 0, 0, 1, 0, 0); ox.clearRect(0, 0, ovc.width, ovc.height); ox.setTransform(s, 0, 0, s, 0, 0);
+    if (!shown) return;
+    const w = Math.max(0.5, tw * 0.05); ox.lineCap = ox.lineJoin = 'round';
+    for (const tb of tubes) if (tb) for (const c of tb.cracks) {
+      const st = shown.strokes[c.j]; if (!st) continue;
+      const lines = crackLines(st, c);
+      // 先畫一道偏暗的影子（亮的燈芯上也看得到），再畫玻璃裂紋的亮線
+      for (const [col, d, lw] of [['rgba(0,0,0,.22)', w * 0.5, w * 1.1], ['rgba(255,255,255,.8)', 0, w]] as [string, number, number][]) {
+        ox.strokeStyle = col; ox.lineWidth = lw;
+        for (const l of lines) { ox.beginPath(); ox.moveTo(l[0][0] + d, l[0][1] + d); for (let i = 1; i < l.length; i++) ox.lineTo(l[i][0] + d, l[i][1] + d); ox.stroke(); }
+      }
+    }
+    // 煙畫在最下面：灰色柔邊圓，靠近畫布邊緣時淡掉（不會被畫布的邊切出直線）
+    const fadeEdge = (x: number, y: number) => clamp01(Math.min(x, W - x, y, H - y) / 32);
+    const smoke = dark ? '200,206,216' : '120,126,136';
+    for (const pf of puffs) {
+      if (pf.delay > 0) continue;
+      const a = Math.sin(Math.PI * clamp01(pf.life)) ** 1.5 * 0.2 * fadeEdge(pf.x, pf.y);
+      if (a <= 0.005) continue;
+      const g = ox.createRadialGradient(pf.x, pf.y, 0, pf.x, pf.y, pf.r);
+      g.addColorStop(0, `rgba(${smoke},${a})`); g.addColorStop(0.55, `rgba(${smoke},${a * 0.45})`); g.addColorStop(1, `rgba(${smoke},0)`);
+      ox.fillStyle = g; ox.beginPath(); ox.arc(pf.x, pf.y, pf.r, 0, 7); ox.fill();
+    }
+    const glass = cHi.map((v) => Math.round(v * 255)).join(',');
+    for (const sh of shards) {
+      const a = clamp01(sh.life);
+      ox.save(); ox.translate(sh.x, sh.y); ox.rotate(sh.a);
+      ox.beginPath(); sh.pts.forEach(([x, y], i) => (i ? ox.lineTo(x * sh.s, y * sh.s) : ox.moveTo(x * sh.s, y * sh.s))); ox.closePath();
+      ox.fillStyle = `rgba(${glass},${0.45 * a})`; ox.fill();
+      ox.strokeStyle = `rgba(255,255,255,${0.85 * a})`; ox.lineWidth = Math.max(0.5, tw * 0.06); ox.stroke();
+      ox.restore();
+    }
+    // 火花畫在最上面：頭白、尾巴由黃轉橘、帶橘色光暈；深色底用疊加發光，淺色底用一般疊色（疊加在淺色上會變白看不到）
+    if (sparks.length) {
+      ox.save(); ox.globalCompositeOperation = dark ? 'lighter' : 'source-over'; ox.lineCap = 'round';
+      ox.shadowColor = 'rgba(255,140,40,.9)'; ox.shadowBlur = tw * 1.1 * s;
+      for (const sp of sparks) {
+        const a = clamp01(sp.life), tail = 0.03 + 0.03 * a;
+        ox.strokeStyle = dark ? `rgba(255,${Math.round(150 + 90 * a)},${Math.round(60 + 140 * a * a)},${a})` : `rgba(255,${Math.round(120 + 70 * a)},${Math.round(20 + 60 * a)},${a})`;
+        ox.lineWidth = sp.w * (0.5 + 0.5 * a);
+        ox.beginPath(); ox.moveTo(sp.x, sp.y); ox.lineTo(sp.x - sp.vx * tail, sp.y - sp.vy * tail); ox.stroke();
+        ox.fillStyle = dark ? `rgba(255,255,235,${a})` : `rgba(255,214,120,${a})`; ox.beginPath(); ox.arc(sp.x, sp.y, sp.w * 0.7, 0, 7); ox.fill();
+      }
+      ox.restore();
+    }
+  }
+  /** 點到哪一支燈管：最近的筆畫取樣點，離管子中心 1.3 管徑內才算 */
+  const hitTube = (e: PointerEvent) => {
+    if (!shown || !W) return null;
+    const r = cv.getBoundingClientRect(), z = r.width / W || 1, x = (e.clientX - r.left) / z, y = (e.clientY - r.top) / z;
+    let bd = (tw * 1.3) ** 2, bj = -1, bi = 0;
+    shown.strokes.forEach((st, j) => st.pts.forEach((q, i) => { if (i % 2) return; const d = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (d < bd) { bd = d; bj = j; bi = i; } }));
+    return bj < 0 ? null : { j: bj, i: bi, t: bi / Math.max(1, shown.strokes[bj].pts.length - 1), x, y };
+  };
+  function hit(tb: Tube, h: NonNullable<ReturnType<typeof hitTube>>) {
+    const t = performance.now(), sp = motion(), seed = () => (Math.random() * 1e9) | 0;
+    if (t - tb.last > 2000) tb.hits = 0;   // 停手超過 2 秒：重新計數（裂縫保留）
+    tb.last = t; tb.hits++;
+    if (tb.hits >= 10) {
+      tb.dead = true; tb.k = 3;
+      for (let q = 0; q < 3; q++) tb.cracks.push({ j: h.j, t: h.t, len: 2.4 + q * 1.6, seed: seed() });
+      if (sp) {
+        ptr.x = h.x; ptr.y = h.y; ptr.pulse = 0.3;   // 破的瞬間亮一下
+        const st = shown!.strokes[h.j], p = st.pts, m = p.length - 1, span = Math.max(2, Math.round((tw * 1.6) / (st.len / Math.max(1, m) || 1)));
+        for (let q = 0; q < 14; q++) {
+          const i = Math.max(0, Math.min(m, h.i + Math.round((Math.random() - 0.5) * 2 * span))), k = Math.random();
+          const ang = [0, 1, 2].map((v) => (v * Math.PI * 2) / 3 + (Math.random() - 0.5) * 1.2);
+          shards.push({ x: p[i][0] + (Math.random() - 0.5) * tw * 0.6, y: p[i][1] + (Math.random() - 0.5) * tw * 0.6, vx: (Math.random() - 0.5) * 140, vy: -50 - Math.random() * 130,
+            a: Math.random() * 6, va: (Math.random() - 0.5) * 14, s: tw * (0.22 + k * 0.38), life: 0.8 + Math.random() * 0.4, pts: ang.map((v) => [Math.cos(v), Math.sin(v)] as P) });
+        }
+        // 火花：從破口往四面噴（偏上），很快落下熄掉
+        const [bx, by] = p[h.i];
+        for (let q = 0; q < 32; q++) {
+          const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.7, v = 140 + Math.random() * 300;
+          sparks.push({ x: bx, y: by, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, life: 0.45 + Math.random() * 0.5, w: Math.max(1.1, tw * (0.16 + Math.random() * 0.14)) });
+        }
+        // 煙：火花之後陸續冒出一縷縷淡煙，往上飄、邊飄邊散開
+        for (let q = 0; q < 16; q++) {
+          puffs.push({ x: bx + (Math.random() - 0.5) * tw * 0.8, y: by - Math.random() * tw * 0.4, vx: (Math.random() - 0.5) * 22, vy: -45 - Math.random() * 40,
+            r: tw * (0.45 + Math.random() * 0.35), life: 1, delay: 0.05 + q * 0.05 + Math.random() * 0.05 });
+        }
+      }
+    } else {
+      if (tb.hits >= 4) tb.cracks.push({ j: h.j, t: h.t, len: 1.2 + (tb.hits - 3) * 0.9, seed: seed() });
+      tb.k = tb.hits >= 4 ? 1 : 0;
+    }
+    tb.fl = sp ? 0 : -1;
+    ovDirty = true;
+    if (!sp) { paintOverlay(); draw(); }
   }
   const brightness = () => {
     const tone = errorArtTone(code);
@@ -420,6 +578,7 @@ export function mountErrorArt(host: HTMLElement, opts: ErrorArtOptions): ErrorAr
 
   function draw() {
     if (needColor) colors();
+    shown?.strokes.forEach((st, j) => { const tb = tubes[st.g]; if (tb?.dead && tb.fl < 0) bri[j] = 0; });   // 破掉的燈管：燈芯熄滅
     for (let j = 0; j < 16; j++) {
       stData[j * 4] = Math.round(clamp01((head[j] + 0.05) / 1.1) * 255); stData[j * 4 + 1] = Math.round(clamp01(bri[j]) * 255);
       const sweep = code === 'maintenance' && j === 0;   // 維護中：外圈一道較亮的光繞著跑
@@ -438,14 +597,14 @@ export function mountErrorArt(host: HTMLElement, opts: ErrorArtOptions): ErrorAr
 
   /** 換上已經建好的新字 */
   function swap() {
-    set = 1 - set; code = pending!; pending = null; n = next!.n; tw = next!.tw; next = null; colors();
+    set = 1 - set; code = pending!; pending = null; n = next!.n; tw = next!.tw; shown = next; next = null; colors(); resetTubes();
     phase = 'on'; pt = 0; head.fill(-0.05);
   }
   /** 不播動畫：直接完整點亮 */
   function still() {
     if (pending !== null) { if (!next) { next = build(pending); upload(next, sets[1 - set]); } swap(); }
     phase = 'idle'; head.fill(1.05); bri.fill(1);
-    draw();
+    draw(); if (ovDirty) paintOverlay();
   }
 
   function tick(now: number) {
@@ -455,7 +614,26 @@ export function mountErrorArt(host: HTMLElement, opts: ErrorArtOptions): ErrorAr
     const dt = Math.min(0.05, (now - (last || now)) / 1000) * sp; last = now;
     time += dt;
     if ((tint += dt) > 0.5) { tint = 0; colors(); }
-    states(dt); step(dt); draw(); loop();
+    states(dt); step(dt); draw();
+    if (shards.length) {   // 碎片：往外噴、受重力往下掉、邊轉邊淡出
+      for (const sh of shards) { sh.vy += 760 * dt; sh.x += sh.vx * dt; sh.y += sh.vy * dt; sh.a += sh.va * dt; sh.life -= dt / 1.1; }
+      shards = shards.filter((sh) => sh.life > 0); ovDirty = true;
+    }
+    if (sparks.length) {   // 火花：受重力、有空氣阻力，壽命短
+      const drag = Math.exp(-dt * 2.2);
+      for (const sp of sparks) { sp.vx *= drag; sp.vy = sp.vy * drag + 620 * dt; sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.life -= dt / 0.7; }
+      sparks = sparks.filter((sp) => sp.life > 0); ovDirty = true;
+    }
+    if (puffs.length) {   // 煙：往上飄、越飄越慢、邊飄邊變大，約 1.6 秒散掉
+      for (const pf of puffs) {
+        if ((pf.delay -= dt) > 0) continue;
+        pf.vy *= Math.exp(-dt * 0.9); pf.vx += (Math.random() - 0.5) * 60 * dt;
+        pf.x += pf.vx * dt; pf.y += pf.vy * dt; pf.r += tw * 1.8 * dt; pf.life -= dt / 1.6;
+      }
+      puffs = puffs.filter((pf) => pf.life > 0); ovDirty = true;
+    }
+    if (ovDirty) paintOverlay();
+    loop();
   }
   const loop = () => { if (!raf && seen && document.visibilityState === 'visible') raf = requestAnimationFrame(tick); };
 
@@ -468,7 +646,7 @@ export function mountErrorArt(host: HTMLElement, opts: ErrorArtOptions): ErrorAr
     cv.width = Math.max(1, Math.round(r.width * k)); cv.height = Math.max(1, Math.round(r.height * k));
     FH = Math.max(8, Math.round((FW * H) / W)); clearField();
     cache.clear();
-    const b = build(code); upload(b, sets[set]); n = b.n; tw = b.tw;
+    const b = build(code); upload(b, sets[set]); n = b.n; tw = b.tw; shown = b; ovDirty = true;
     if (pending !== null) { next = build(pending); upload(next, sets[1 - set]); }
     motion() ? loop() : still();
   }
@@ -479,7 +657,13 @@ export function mountErrorArt(host: HTMLElement, opts: ErrorArtOptions): ErrorAr
     if (ptr.on) loop();
   };
   const onLeave = () => { ptr.on = false; };
-  const onDown = (e: PointerEvent) => { if (e.pointerType === 'mouse') return; onMove(e); ptr.pulse = 0.35; ptr.on = false; loop(); };   // 手機：點一下亮一下
+  const onDown = (e: PointerEvent) => {
+    const h = opts.breakable === false ? null : hitTube(e), tb = h && tubeOf(shown!.strokes[h.j].g);
+    if (tb?.dead) return;   // 破掉的燈管：點了沒有反應
+    if (e.pointerType !== 'mouse') { onMove(e); ptr.pulse = 0.35; ptr.on = false; }   // 手機：點一下亮一下
+    if (h && tb && phase === 'idle' && e.button <= 0) hit(tb, h);
+    loop();
+  };
   const onVis = () => loop();
   addEventListener('pointermove', onMove, { passive: true });
   addEventListener('pointerdown', onDown, { passive: true });
@@ -504,7 +688,7 @@ export function mountErrorArt(host: HTMLElement, opts: ErrorArtOptions): ErrorAr
     destroy() {
       cancelAnimationFrame(raf); raf = 0; ro.disconnect(); io.disconnect(); mo.disconnect();
       removeEventListener('pointermove', onMove); removeEventListener('pointerdown', onDown); document.removeEventListener('pointerleave', onLeave); document.removeEventListener('visibilitychange', onVis);
-      gl.getExtension('WEBGL_lose_context')?.loseContext(); cv.remove(); host.classList.remove('is-on');
+      gl.getExtension('WEBGL_lose_context')?.loseContext(); cv.remove(); ovc.remove(); host.classList.remove('is-on');
     },
   };
 }

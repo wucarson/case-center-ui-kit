@@ -184,12 +184,12 @@ h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height:
 .vsw button[aria-selected="true"] { background: var(--tile); color: var(--ink); font-weight: 600; box-shadow: var(--raise, 0 1px 2px rgb(0 0 0 / .1)); }
 .vsw button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 /* 圖示頁：隱藏元件牆的分類列、卡片、播放鈕 */
-.shell.on-icons :is(.wf, .wall, .wq-none) { display: none; }
+.shell:is(.on-icons, .on-rel) :is(.wf, .wall, .wq-none) { display: none; }
 #toggle-play { display: none; }   /* 暫停示範動畫改在外觀設定的「自動播放」 */
 .wq { order: 1; margin-left: auto; }
 .top-a { order: 2; }
-.shell:is(.on-icons, .on-detail) .top-a { margin-left: auto; }
-.shell:is(.on-icons, .on-detail) .top .wq { display: none; }   /* 搜尋只篩元件牆；圖示頁有自己的搜尋，詳細頁按 ⌘K 會回元件牆 */
+.shell:is(.on-icons, .on-detail, .on-rel) .top-a { margin-left: auto; }
+.shell:is(.on-icons, .on-detail, .on-rel) .top .wq { display: none; }   /* 搜尋只篩元件牆；圖示頁有自己的搜尋，詳細頁按 ⌘K 會回元件牆 */
 .icp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 8px; }
 .icp[hidden] { display: none; }
 .icp > * { min-width: 0; }
@@ -1897,7 +1897,7 @@ fieldset.ly-panel { margin: 0; border: 0; }
 .hm-w.lg { --hm-s: 20px; }
 .hm-g { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; }
 .hm-y { display: grid; grid-template-rows: repeat(var(--hm-rows), var(--hm-s)); gap: var(--hm-g); margin-top: 20px; font-size: calc(11px * var(--fs-k) * var(--rk, 1)); line-height: var(--hm-s); }
-.hm-s { min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 2px; margin: -2px; }
+.hm-s { position: relative; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 2px; margin: -2px; }
 .hm-x { display: grid; grid-auto-flow: column; grid-auto-columns: var(--hm-s); gap: var(--hm-g); height: 16px; margin-bottom: 4px; white-space: nowrap; }
 .hm { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--hm-rows), var(--hm-s)); grid-auto-columns: var(--hm-s); gap: var(--hm-g); width: max-content; margin: 0; padding: 0; list-style: none; }
 .hm-w.fill :is(.hm, .hm-x) { grid-auto-columns: minmax(var(--hm-s), 1fr); width: auto; min-width: max-content; }
@@ -3012,9 +3012,10 @@ body.top-stuck .top-fade { opacity: 1; }
 [role="main"]:focus { outline: none; }
 .ver { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; margin-left: -6px; padding: 0 9px; border: 1px solid var(--line-subtle); border-radius: var(--r-pill); background: var(--soft); color: var(--muted); font: inherit; font-size: 12px; font-weight: 500; line-height: 24px; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; transition: background calc(.15s * var(--dur)), scale calc(.2s * var(--dur)) var(--spring); }
 .ver:hover { background: var(--hover); color: var(--ink); }
-.ver:focus-visible, .ver-d summary:focus-visible, .ver-a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.ver:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .ver:active { scale: .96; }
 .ver[hidden] { display: none; }
+.ver.has-new::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }   /* 有新版本：打開更新紀錄後消失 */
 .ver-label { display: inline-flex; align-items: center; gap: 6px; }
 .ver-label::before { content: '·'; color: var(--label); }
 @media (max-width: 760px) {
@@ -3022,35 +3023,100 @@ body.top-stuck .top-fade { opacity: 1; }
   .top:has(> .ver:not([hidden])) h1 { align-self: flex-start; margin-top: 1px; }
   .ver { position: absolute; top: 27px; left: 16px; margin: 0; min-height: 24px; padding: 0 7px; font-size: 11px; line-height: 20px; }
 }
-.sh.ver-d { width: min(560px, calc(100vw - 32px)); max-height: min(720px, calc(100dvh - 32px)); gap: 16px; }
-.ver-d .sh-h > div:first-child { display: block; }
-.ver-d .sh-h b { font-size: 20px; line-height: 28px; letter-spacing: 0; }
-.ver-d .sh-h small { display: block; margin-top: 4px; }
-.ver-d .sh-h small::before { display: none; }
-.ver-l { min-height: 0; overflow: auto; overscroll-behavior: contain; margin: 0 -18px; padding: 0 18px; scrollbar-gutter: stable; }
-.ver-release + .ver-release { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-subtle); }
-.ver-release > summary { position: relative; padding-right: 28px; list-style: none; cursor: pointer; border-radius: var(--r-xs); }
-.ver-release > summary::-webkit-details-marker, .ver-engineering > summary::-webkit-details-marker { display: none; }
-.ver-chevron { position: absolute; right: 2px; top: 3px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; color: var(--weak); }
-.ver-release[open] > summary .ver-chevron { rotate: 180deg; }
-.ver-h { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--weak); font-variant-numeric: tabular-nums; }
-.ver-version { color: var(--ink); font-size: 13px; font-weight: 600; }
-.ver-latest { padding: 1px 7px; border-radius: var(--r-pill); background: var(--tint); color: var(--primary-dark); font-size: 11px; font-weight: 600; }
-.ver-title { display: block; margin-top: 6px; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink); }
-.ver-summary { margin: 10px 0 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
-.ver-l ul { margin: 10px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.65; color: var(--ink); }
-.ver-l li + li { margin-top: 6px; }
-.ver-l code { padding: 1px 4px; border-radius: var(--r-xs); background: var(--soft); font: 500 .92em 'JetBrains Mono', ui-monospace, monospace; overflow-wrap: anywhere; }
-.ver-engineering { margin-top: 14px; }
-.ver-engineering > summary { display: flex; align-items: center; gap: 7px; width: fit-content; min-height: 32px; list-style: none; cursor: pointer; color: var(--primary-dark); font-size: 13px; font-weight: 600; border-radius: var(--r-xs); }
-.ver-engineering > summary::after { content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; margin: -3px 3px 0; }
-.ver-engineering[open] > summary::after { rotate: 225deg; margin-top: 3px; }
-.ver-notes { margin-top: 8px; padding: 14px; border: 1px solid var(--line-subtle); border-radius: var(--r-md); background: var(--soft); }
-.ver-notes section + section { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-.ver-notes h3 { margin: 0 0 8px; font-size: 12px; line-height: 1.6; font-weight: 600; color: var(--weak); overflow-wrap: anywhere; }
-.ver-note-body { margin: 0; font: inherit; font-size: 13px; line-height: 1.75; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
-.ver-a { align-self: flex-start; color: var(--primary-dark); font-size: 13px; text-decoration: none; }
-.ver-a:hover { text-decoration: underline; }
+/* 更新紀錄頁（#/releases）：一個區塊（外觀同詳細頁 .dt-hero）——返回列、標題、篩選列、全部版本
+   篩選列用元件庫積木（搜尋＋年份＋類型多選＋結果數；已套用條件用篩選標籤）；每一版左邊是日期方塊（只在這頁） */
+.rlp[hidden] { display: none; }
+:is(html, body):has(.rlp:not([hidden])) { scroll-padding-top: var(--rl-sp, 100px); }
+.rlp { margin-top: 8px; padding-bottom: 48px; }
+.rl-card { gap: 20px; }
+/* 區塊維持全寬（邊緣和頂部列切齊）；裡面的返回列、標題、篩選列、列表統一最寬 960px 置中：條列每行約 60 字，空白平均分到左右 */
+.rl-card { container: rlc / inline-size; }
+.rl-card > * { box-sizing: border-box; width: 100%; max-width: 960px; margin-inline: auto; }
+/* 區塊內寬 ≥1100：內容欄＋右側「本頁版本」目錄（176，間距 56）一起填滿區塊，內容欄不再置中 */
+.rl-body { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.rl-col { display: grid; gap: 20px; min-width: 0; }   /* 篩選列和列表之間同區塊其他段落的 20 */
+.rl-toc { display: none; }
+@container rlc (min-width: 1100px) {
+  .rl-card > * { max-width: none; }
+  .rl-body { grid-template-columns: minmax(0, 1fr) 176px; column-gap: 56px; }   /* 內容和目錄拉開，目錄讀起來是另一區 */
+  .rl-toc { display: grid; gap: 8px; position: sticky; top: 92px; max-height: calc(100dvh - 116px); overflow-y: auto; scrollbar-width: thin; }   /* 和篩選列的輸入框同一高度；捲動時跟著 */
+}
+.rl-toc-t { display: flex; align-items: center; gap: 6px; margin: 0; min-height: 40px; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--muted); }
+.rl-toc-t .ic { width: 16px; height: 16px; }
+/* 左側中性直線＝整份清單的範圍；主色刻度＝目前版本的位置，換版本時滑過去（同元件牆選中片的回彈曲線） */
+.rl-toc-l { position: relative; }
+.rl-toc-l::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--line); }   /* 直線與刻度同寬 3px，刻度完全蓋住直線 */
+.rl-toc-ind { position: absolute; z-index: 1; left: 0; top: 0; width: 3px; height: 32px; border-radius: 3px; background: var(--primary); opacity: 0; transition: transform calc(.45s * var(--dur)) var(--spring-soft), height calc(.45s * var(--dur)) var(--spring-soft), opacity calc(.2s * var(--dur)); }
+.rl-toc-ind.show { opacity: 1; }
+.rl-toc ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.rl-toc a { display: flex; align-items: center; min-height: 32px; padding: 0 12px 0 15px; border-radius: 0 var(--r-sm) var(--r-sm) 0; color: var(--muted); font-size: 13px; font-weight: 500; text-decoration: none; font-variant-numeric: tabular-nums; transition: background calc(.15s * var(--dur)), color calc(.15s * var(--dur)); }
+.rl-toc a:hover { color: var(--ink); }
+.rl-toc a.on { color: var(--primary-dark); font-weight: 600; }   /* 目前位置：主色文字＋左側刻度（使用者指定，目錄專用） */
+.rl-toc a:focus-visible { outline: 3px solid var(--focus); outline-offset: -1px; }
+/* 篩選列和列表同寬（同在 960 欄內），計數落在內容右緣；捲動時貼在頂部列下方（頂部列 16＋60＋16），毛玻璃和下方內容分層 */
+.rl-filters { position: sticky; top: 76px; z-index: 7; display: grid; gap: 12px; margin-top: -16px; padding: 16px 0; border-bottom: 1px solid var(--line-subtle); background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+@media (max-width: 540px) { .rl-filters { position: static; } }   /* 手機篩選列三行約 150px，貼頂太佔畫面 */
+.rl-filters .ly-filters { margin: 0; }
+.rl-q { flex: 1 1 260px; max-width: 380px; position: relative; }
+.rl-q .results { position: absolute; left: 0; right: 0; top: 100%; z-index: 8; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--float, 0 12px 32px -12px rgb(0 0 0 / .25)); }
+.rl-q .results:not(.show) { display: none; }
+.rl-year { flex: 0 0 180px; width: 180px; height: auto; }
+.rl-year .dd-t > input { flex: 1; min-width: 0; align-self: stretch; padding: 0; border: 0; background: none; outline: none; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.rl-year .dd-t > input.none { color: var(--label); }
+.rl-year .dd-m { z-index: 8; }
+.rl-year[hidden] { display: none; }   /* 只有一個年份時不顯示 */
+.rl-type { flex: 0 0 180px; width: 180px; height: auto; }
+.rl-type .ms-t { cursor: pointer; }
+.rl-type .ms-t:focus-visible { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus); }
+.rl-type .ms-p { z-index: 8; }
+/* 收起時面板不能被點到、也不給讀屏（套件是收起就不渲染；這頁面板常駐，所以用隱藏） */
+.rl-type:not(.open) .ms-p, .rl-year:not(.open) .dd-m { visibility: hidden; pointer-events: none; }
+.rl-type .ck { cursor: pointer; }
+.rl-type .ck em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--weak); font-variant-numeric: tabular-nums; }
+.rl-count { font-size: 12px; line-height: 18px; color: var(--weak); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rl-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rl-chips[hidden] { display: none; }
+.rl-chips .chip u { cursor: pointer; }
+.rl-chips .chip u:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+@media (max-width: 540px) {
+  .rl-q { flex-basis: 100%; max-width: none; }
+  .rl-year, .rl-type { flex: 1 1 0; width: auto; min-width: 0; }
+  .rl-filters .ly-tools { flex: none; margin-left: auto; }   /* 計數接在類型選單右邊，少一行 */
+}
+/* 每一版：日期方塊｜內容；之間用細線 */
+.rl-list { display: grid; min-width: 0; }
+.rl-v { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); scroll-margin-top: 0;   /* 換日實線用 --line；同一天虛線同色但斷開，自然較淡 */   /* 捲動位置由頁面的 scroll-padding-top（篩選列下方）統一預留，這裡不再加，免得加倍 */ --rl-col: 76px; }
+/* 同一天的第二筆起：虛線、從內容欄開始，同一天看起來是一組 */
+.rl-v:has(> span.rl-date) { border-top-color: transparent; background: repeating-linear-gradient(to right, var(--line) 0 4px, transparent 4px 8px) no-repeat var(--rl-col) 0 / calc(100% - var(--rl-col)) 1px; }   /* 同一天之內：虛線（換日才用實線） */
+.rl-v:first-child { padding-top: 4px; border-top: 0; }
+.rl-v.on .rl-main { animation: rl-flash calc(1.6s * var(--dur)) var(--ease); }
+@keyframes rl-flash { 0%, 40% { background: var(--tint); box-shadow: 0 0 0 8px var(--tint); } 100% { background: transparent; box-shadow: 0 0 0 8px transparent; } }
+.rl-main { min-width: 0; border-radius: var(--r-sm); }
+/* 換日：新的一天前後各多 8（線上下 32，同一天之內維持 24），不加框也分得出哪裡換日 */
+.rl-v:has(> time.rl-date):not(:first-child) { margin-top: 8px; padding-top: 32px; }
+/* 日期方塊：月（小、主色）／日（大）／星期（小）；紅色只留給「需改程式」 */
+.rl-date { position: relative; display: grid; justify-items: center; align-content: start; text-align: center; font-variant-numeric: tabular-nums; }
+.rl-date span { font-size: 11px; line-height: 16px; color: var(--weak); }
+.rl-date span:first-child { font-weight: 600; color: var(--primary-dark); }
+.rl-date b { font-size: 30px; line-height: 34px; font-weight: 700; color: var(--ink); letter-spacing: -.02em; }
+/* 文字比重：標題 16 粗 → 摘要 14 深 → 條列 13 淡 → 版號 12 淡 */
+.rl-v h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink); text-wrap: pretty; }
+.rl-v h3 .ver-latest { vertical-align: 2px; margin-left: 4px; }
+.rl-ver { margin: 2px 0 12px; font-size: 12px; line-height: 18px; color: var(--weak); font-variant-numeric: tabular-nums; }
+.rl-sum { margin: 0 0 12px; font-size: 14px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
+.ver-latest { padding: 0 6px; border-radius: var(--r-pill); background: var(--tint); color: var(--primary-dark); font-size: 11px; line-height: 18px; font-weight: 600; }
+.rl-list > .es { padding: 40px 0 16px; }
+/* 條列：區塊裡的淡底（第二層）；徽章欄＝這份清單最寬的徽章 */
+.ver-hl { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; row-gap: 10px; margin: 0; padding: 14px 16px; border-radius: var(--r-md); background: var(--soft); list-style: none; font-size: 13px; line-height: 21px; color: var(--muted); }
+.ver-hl > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; }
+.ver-hl > li > span:last-child { text-wrap: pretty; }
+.ver-hl .bdg { justify-self: start; min-height: 20px; padding: 0 7px; font-size: 11px; }
+.ver-hl code { padding: 1px 4px; border-radius: var(--r-xs); background: var(--surface); font: 500 .92em 'JetBrains Mono', ui-monospace, monospace; overflow-wrap: anywhere; }
+/* 連結降噪：淡底線，滑過才加深；顏色仍和內文不同 */
+.ver-link { color: var(--primary-dark); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 22%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color calc(.15s * var(--dur)); }
+.ver-link:hover { text-decoration-color: currentColor; }
+.ver-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+@media (max-width: 540px) { .rl-v { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; --rl-col: 52px; } .rl-date b { font-size: 24px; line-height: 28px; } .ver-hl { padding: 12px; } }
 /* 切換預覽語言：畫面上的標題逐字淡入上浮（只動透明度與位移，不用模糊） */
 .lt { display: inline-block; opacity: 0; translate: 0 .3em; animation: lt-in calc(.42s * var(--dur, 1)) var(--ease-sheet) forwards; animation-delay: calc(min(var(--i), 20) * 30ms * var(--dur, 1)); }
 @keyframes lt-in { to { opacity: 1; translate: 0 0; } }
@@ -3935,6 +4001,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
 @media (max-width: 760px) { .top { width: auto; align-self: stretch; } .top .top-a { gap: 2px; } .top :is(.top-a .ctl, .wq) { width: 34px; height: 34px; } .top .vsw { height: 34px; } .top .vsw button { width: 30px; height: 30px; } }   /* 手機：頂部列放得下所有按鈕 */
 /* ---- 外觀面板：外框對齊 Topbar（同底色、細框、模糊、淡陰影）；分頁＝主題選單下方一排彩色圓形圖示；選中一律淡主色底 ---- */
 #cz.cz { top: 28px; bottom: 24px; border: 1px solid var(--card-edge); border-radius: 30px; background: color-mix(in srgb, var(--card) 86%, transparent); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: 0 1px 2px rgb(17 17 26 / .03), 0 6px 16px -8px rgb(17 17 26 / .08), 0 24px 48px -28px rgb(0 0 0 / .32); }
+@media (max-width: 760px) { #cz.cz { top: auto; } }   /* 手機是靠下的底部面板：上面那條對齊頂部列的 top 只給桌機，否則收起時推不出畫面 */
 #cz .cz-h { min-height: 60px; box-sizing: border-box; padding: 0 12px 0 24px; border-bottom: 0; }
 #cz .cz-h h2 { font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: 0; }
 #cz .cz-ic { border-radius: 50%; }
@@ -4062,7 +4129,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
   <i class="top-sentinel" aria-hidden="true"></i>
   <div class="top" data-ic="flat">
     <h1>Amoebic UI</h1>
-    <button class="ver" id="ver" type="button" aria-haspopup="dialog" hidden></button>
+    <button class="ver" id="ver" type="button" hidden></button>
     <i class="top-sep" aria-hidden="true"></i>
     <div class="vsw" role="tablist" aria-label="檢視"><button type="button" role="tab" data-v="wall" aria-selected="true" aria-label="元件" title="元件"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" role="tab" data-v="icons" aria-selected="false" aria-label="圖示" title="圖示"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="3.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><path d="M7.5 13.5l4 6.5h-8z"/><path d="M14 17h6M17 14v6"/></svg></button></div>
     <div class="wq" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="wq" type="search" placeholder="篩選元件" aria-label="篩選元件（名稱、英文、程式名稱）" autocomplete="off" spellcheck="false" enterkeyhint="search"><kbd class="wq-k" aria-hidden="true">Ctrl K</kbd><button class="wq-x" id="wq-x" type="button" aria-label="清除篩選" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
@@ -4693,6 +4760,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     <section class="cell w2 h2" id="l-blocks"><header>積木<em>blocks</em></header><div class="lym" data-ly="blocks"></div></section>
   </div>
   <section class="icp" id="icons" role="main" aria-labelledby="icp-title" hidden></section>
+  <section class="rlp" id="releases" role="main" aria-labelledby="rl-title" hidden></section>
   <section class="cdp" id="detail" role="main" hidden></section>
 </div>
 
@@ -4720,15 +4788,6 @@ body.reduce #wall > .cell::after { animation: none !important; }
     <p class="sh-note" id="sh-note" aria-live="polite"></p>
     <button class="sh-all" type="button" data-act="pkg" id="sh-pkg"><svg viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span>下載</span></button>
   </div>
-</div>
-<div class="ck-bd" id="ver-bd" hidden></div>
-<div class="sh ver-d" id="ver-d" role="dialog" aria-modal="true" aria-labelledby="ver-t" aria-describedby="ver-sub" hidden>
-  <div class="sh-h">
-    <div><b id="ver-t">更新紀錄</b><small id="ver-sub"></small></div>
-    <button class="sh-x" type="button" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-  <div class="ver-l" id="ver-l"></div>
-  <a class="ver-a" href="https://github.com/wucarson/case-center-ui-kit/releases" target="_blank" rel="noopener">GitHub 完整紀錄</a>
 </div>
 <div class="cmdk" id="ck" role="dialog" aria-modal="true" aria-label="搜尋元件" hidden>
   <div class="ck-i"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="ck-q" type="text" role="combobox" aria-expanded="true" aria-controls="ck-l" aria-autocomplete="list" placeholder="搜尋元件：名稱、英文、程式名稱" autocomplete="off" spellcheck="false" enterkeyhint="go"><kbd>Esc</kbd><button class="ck-x" id="ck-x" type="button">取消</button></div>
@@ -7340,6 +7399,7 @@ void main(){
     addEventListener('scroll', () => tip.classList.remove('show'), { passive: true, capture: true });
     return {
       show(el, text) {
+        if (!el.getClientRects().length) { tip.classList.remove('show'); return; }   // 格子沒顯示（例：在更新紀錄頁、元件牆被隱藏）：示範動畫照跑，但不顯示提示，免得跑到左上角
         tip.textContent = text; tip.classList.add('now');
         const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
         tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
@@ -9553,42 +9613,206 @@ void main(){
       const m = $$('[role="main"]').find((x) => x.getClientRects().length);
       if (m) { m.tabIndex = -1; m.focus(); }
     });
-    // 版號入口＋更新紀錄：最新版本展開，舊版收合；各套件 CHANGELOG 原文保留在工程細節。
+    // 版號入口＋更新紀錄頁（#/releases）：左邊版本目錄、右邊全部版本；資料來自 releases.json
     (async () => {
       let rel;
       try { const r = await fetch('releases.json', { cache: 'no-cache' }); if (!r.ok) return; rel = await r.json(); } catch { return; }
       if (!Array.isArray(rel) || !rel.length) return;
-      const btn = $('#ver'), dlg = $('#ver-d'), bd = $('#ver-bd');
+      const btn = $('#ver'), page = $('#releases');
       const t = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
       const md = (s) => t(s).replace(/`([^`]+)`/g, '<code>$1</code>');
-      btn.innerHTML = `<span>v${t(rel[0].version)}</span><span class="ver-label">更新紀錄</span>`;
-      btn.setAttribute('aria-label', '元件庫版本 ' + rel[0].version + '：更新紀錄');
-      btn.setAttribute('aria-controls', 'ver-d');
-      btn.setAttribute('aria-expanded', 'false');
-      $('#ver-sub').textContent = '元件庫版本 · 最近 ' + Math.min(5, rel.length) + ' 版';
-      $('#ver-l').innerHTML = rel.slice(0, 5).map((r, i) => {
-        const notes = r.details?.length ? r.details : [{ packages: ['工程更新紀錄'], notes: (r.items || []).join('\n\n') }];
-        return `<details class="ver-release"${i === 0 ? ' open' : ''}>
-          <summary><span class="ver-h"><span class="ver-version">v${t(r.version)}</span>${i === 0 ? '<span class="ver-latest">最新</span>' : ''}<time datetime="${t(r.date)}">${t(r.date)}</time></span><span class="ver-title">${t(r.title || '元件與工具更新')}</span><svg class="ver-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <p class="ver-summary">${md(r.summary || '查看本版元件、樣式與工具的調整。')}</p>
-          ${r.highlights?.length ? `<ul>${r.highlights.map((h) => `<li>${md(h)}</li>`).join('')}</ul>` : ''}
-          <details class="ver-engineering"><summary>完整工程細節<span class="lt-sr">，v${t(r.version)}</span></summary><div class="ver-notes">${notes.map((n) => `<section><h3>${n.packages.map(t).join(' · ')}</h3><pre class="ver-note-body">${md(n.notes)}</pre></section>`).join('')}</div></details>
-        </details>`;
-      }).join('');
+      const link = (s) => md(s).replace(/\[([^\]]+)\]\(#([a-z0-9-]+)\)/g, '<a class="ver-link" href="#$2">$1</a>');
+      const label = '元件庫版本 ' + rel[0].version + '：更新紀錄';
+      btn.innerHTML = '<span>v' + t(rel[0].version) + '</span><span class="ver-label">更新紀錄</span>';
+      btn.setAttribute('aria-label', label);
+      // 類型：借用狀態徽章的外觀（不顯示圓點）。元件庫缺不帶狀態意義的「標籤」元件，已記待補
+      // breaking＝升級時要改程式（Changesets 的 Major Changes，或手寫標記），排最前面、紅色
+      const KIND = { breaking: ['需改程式', 't-d'], new: ['新增', 't-a'], improve: ['改進', 't-q'], fix: ['修正', 't-c'] };
+      const hl = (h) => (typeof h === 'string' ? { type: '', text: h } : h);
+      const id = (v) => 'rl-' + v.replace(/\./g, '-');
+      const esc = (q) => q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      // 搜尋字用元件庫「標記」（mark.mk）標出：只換標籤外的文字
+      const hlq = (html, q) => !q ? html : html.split(/(<[^>]+>)/).map((p) => (p.startsWith('<') ? p : p.replace(new RegExp(esc(t(q)), 'gi'), (m) => '<mark class="mk">' + m + '</mark>'))).join('');
+      const plain = (s) => String(s || '').replace(/\[([^\]]+)\]\(#[a-z0-9-]+\)/g, '$1').replace(/`/g, '');
+      const tile = (d) => { const [, m, dd] = d.split('-').map(Number); return '<time class="rl-date" datetime="' + t(d) + '"><span>' + m + '月</span><b>' + dd + '</b></time>'; };
+      // 篩選條件：搜尋字、年份（''＝全部）、類型（空＝全部）
+      const st = { q: '', year: '', types: new Set() };
+      const years = [...new Set(rel.map((r) => r.date.slice(0, 4)))];
+      const typeCount = (k) => rel.reduce((n, r) => n + (r.highlights || []).map(hl).filter((h) => h.type === k).length, 0);
+      // 每一版：日期方塊（同一天的第二筆起留白）｜標題（＋最新）→ 版號 → 摘要（條列兩條以上才放）→ 條列（直接展開）
+      const view = () => {
+        const q = st.q.trim().toLowerCase(); let prev = '';
+        const rows = rel.filter((r) => !st.year || r.date.startsWith(st.year)).map((r) => {
+          const all = (r.highlights || []).map(hl).sort((x, y) => (y.type === 'breaking') - (x.type === 'breaking'));
+          const byType = st.types.size ? all.filter((h) => st.types.has(h.type)) : all;
+          const head = !q || ('v' + r.version + ' ' + (r.title || '') + ' ' + plain(r.summary)).toLowerCase().includes(q);
+          const items = head ? byType : byType.filter((h) => ((KIND[h.type]?.[0] || '') + ' ' + plain(h.text)).toLowerCase().includes(q));   // 類型名稱也算進搜尋
+          if (!items.length && (st.types.size || !head)) return '';
+          const date = r.date === prev ? '<span class="rl-date"><span class="sr-t">' + (+r.date.slice(5, 7)) + '月' + (+r.date.slice(8)) + '日</span></span>' : tile(r.date); prev = r.date;   // 同一天第二筆起畫面留白，讀屏照念日期
+          const latest = r === rel[0] ? ' <span class="ver-latest">最新</span>' : '';
+          return '<article class="rl-v" data-v="' + t(r.version) + '" id="' + id(r.version) + '" aria-labelledby="' + id(r.version) + '-t">' + date + '<div class="rl-main">'
+            + '<h3 id="' + id(r.version) + '-t">' + hlq(t(r.title || '元件與工具更新'), st.q.trim()) + latest + '</h3>'
+            + '<p class="rl-ver">' + hlq('v' + t(r.version), st.q.trim()) + '</p>'
+            + (r.summary && all.length > 1 && !st.types.size && head ? '<p class="rl-sum">' + hlq(link(r.summary), st.q.trim()) + '</p>' : '')
+            + (items.length ? '<ul class="ver-hl">' + items.map((h) => '<li>' + (KIND[h.type] ? '<span class="bdg ' + KIND[h.type][1] + '">' + KIND[h.type][0] + '</span>' : '<span></span>') + '<span>' + hlq(link(h.text), st.q.trim()) + '</span></li>').join('') + '</ul>' : '')
+            + '</div></article>';
+        }).filter(Boolean);
+        listEl.innerHTML = rows.length ? rows.join('')
+          : '<div class="es info" role="status"><span class="es-m">' + I_SRCH + '</span><b>沒有符合的更新</b><p>換個關鍵字，或清除篩選條件。</p><button type="button" class="b2 rl-reset">清除篩選</button></div>';
+        countEl.textContent = rows.length + ' 次發佈';
+        tocEl.innerHTML = $$('.rl-v', listEl).map((a) => '<li><a href="#/releases/' + a.dataset.v + '" data-v="' + a.dataset.v + '">v' + a.dataset.v + '</a></li>').join('');
+        requestAnimationFrame(() => { fit(); spy(); });
+        // 已套用的條件：元件庫「篩選標籤」，可逐一移除
+        const chips = [...(st.year ? [['year', st.year + ' 年']] : []), ...[...st.types].map((k) => ['type:' + k, KIND[k][0]]), ...(st.q.trim() ? [['q', '「' + st.q.trim() + '」']] : [])];
+        chipsRow.hidden = !chips.length;
+        chipsEl.innerHTML = chips.map(([k, n]) => '<span class="chip" role="listitem">' + t(n) + '<u role="button" tabindex="0" data-k="' + t(k) + '" aria-label="移除篩選：' + t(n) + '"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></u></span>').join('');
+      };
+      const I_SRCH = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>';
+      const CHEV = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      const CHK = '<i><svg class="ic chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';
+      // 一個區塊：返回列 → 標題 → 篩選列（元件庫積木：搜尋、年份、類型多選、結果數；已套用條件）→ 全部版本
+      page.innerHTML = '<div class="dt-hero rl-card"><nav class="dt-nav" aria-label="位置"><button class="dt-back rl-back" type="button"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Amoebic UI</button><i>/</i><span>更新紀錄</span></nav>'
+        + '<header class="dt-hd"><h2 id="rl-title" tabindex="-1">更新紀錄</h2><p class="dt-def">元件庫每次發佈的新增、改進與修正。</p></header>'
+        + '<div class="rl-body"><div class="rl-col"><div class="rl-filters"><div class="ly-filters">'
+        + '<div class="tsr rl-q"><div class="search">' + I_SRCH + '<input class="ff-real" id="rl-q" role="combobox" aria-label="搜尋更新紀錄" aria-expanded="false" aria-controls="rl-q-l" aria-autocomplete="list" autocomplete="off" placeholder="搜尋版號、元件、內容"></div><div class="results" id="rl-q-l" role="listbox" aria-label="元件名稱建議"></div></div>'
+        + '<div class="dd rl-year"' + (years.length < 2 ? ' hidden' : '') + '><div class="dd-t"><input id="rl-year" role="combobox" readonly aria-label="年份" aria-expanded="false" aria-controls="rl-year-l" value="全部年份">' + CHEV + '</div><div class="dd-m" id="rl-year-l" role="listbox" aria-label="年份"></div></div>'
+        + '<div class="ms rl-type"><div class="ms-t" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-controls="rl-type-l" aria-label="篩選類型"><span class="roll none"><span>全部類型</span></span><span class="ms-n off">0</span>' + CHEV + '</div>'
+        + '<div class="ms-p" id="rl-type-l" role="listbox" aria-multiselectable="true" aria-label="類型"><div class="ms-l">' + Object.keys(KIND).map((k, i) => '<div class="ck" role="option" id="rl-ty-' + i + '" data-k="' + k + '" aria-checked="false">' + CHK + '<span>' + KIND[k][0] + '</span><em>' + typeCount(k) + '</em></div>').join('') + '</div>'
+        + '<div class="ms-f"><span>未選＝全部類型</span><u role="button" tabindex="0">清除</u></div></div></div>'
+        + '<div class="ly-tools"><span class="rl-count" aria-live="polite"></span></div></div>'
+        + '<div class="rl-chips" hidden><div class="chips" role="list" aria-label="目前的篩選條件"></div><button type="button" class="b2 rl-reset">清除全部</button></div></div>'
+        + '<div class="rl-list"></div></div>'
+        + '<nav class="rl-toc" aria-labelledby="rl-toc-t"><p class="rl-toc-t" id="rl-toc-t"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>本頁版本</p><div class="rl-toc-l"><i class="rl-toc-ind" aria-hidden="true"></i><ol></ol></div></nav></div></div>';
+      const tocEl = $('.rl-toc ol', page);
+      const listEl = $('.rl-list', page), countEl = $('.rl-count', page), chipsRow = $('.rl-chips', page), chipsEl = $('.rl-chips .chips', page);
       btn.hidden = false;
-      const dur = () => 200 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur')) || 1);
-      const open = () => { if (!dlg.hidden) return; dlg.hidden = bd.hidden = false; btn.setAttribute('aria-expanded', 'true'); void dlg.offsetWidth; dlg.classList.add('open'); bd.classList.add('open'); $('.sh-x', dlg).focus(); };
-      const close = () => { if (dlg.hidden) return; dlg.classList.remove('open'); bd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); setTimeout(() => { dlg.hidden = bd.hidden = true; }, dur()); btn.focus({ preventScroll: true }); };
-      btn.addEventListener('click', open);
-      $('.sh-x', dlg).addEventListener('click', close);
-      bd.addEventListener('click', close);
-      dlg.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
-        if (e.key !== 'Tab') return;
-        const f = $$('button, a[href], summary', dlg).filter((el) => el.checkVisibility()), first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      // 有新版本：版號旁加小圓點（記在這台瀏覽器；第一次來不提示），看過更新紀錄後消失
+      const SEEN = 'amoebic-ver-seen'; let seen = null;
+      try { seen = localStorage.getItem(SEEN); if (!seen) localStorage.setItem(SEEN, rel[0].version); } catch {}
+      if (seen && seen !== rel[0].version) { btn.classList.add('has-new'); btn.setAttribute('aria-label', label + '（有新版本）'); }
+      const markSeen = () => { if (!btn.classList.contains('has-new')) return; btn.classList.remove('has-new'); btn.setAttribute('aria-label', label); try { localStorage.setItem(SEEN, rel[0].version); } catch {} };
+      btn.addEventListener('click', () => window.__relOpen?.());
+      $('.rl-back', page).addEventListener('click', () => window.__relBack?.());
+      // 搜尋：輸入就篩選；建議清單列出名稱含搜尋字的元件（出現在幾個版本）
+      const qIn = $('#rl-q'), qBox = $('.rl-q .search', page), qList = $('#rl-q-l');
+      const comps = {}; rel.forEach((r) => { const seenC = new Set(); (r.highlights || []).map(hl).forEach((h) => [...h.text.matchAll(/\[([^\]]+)\]\(#[a-z0-9-]+\)/g)].forEach((m) => seenC.add(m[1]))); seenC.forEach((n) => { comps[n] = (comps[n] || 0) + 1; }); });
+      let qCur = -1, qShown = [];
+      const qPaint = () => {
+        const q = qIn.value.trim().toLowerCase();
+        qShown = q ? Object.keys(comps).filter((n) => n.toLowerCase().includes(q) && n.toLowerCase() !== q).slice(0, 6) : [];
+        if (qCur >= qShown.length) qCur = -1;
+        qList.innerHTML = qShown.map((n, i) => '<div class="res' + (i === qCur ? ' hl' : '') + '" role="option" id="rl-qo-' + i + '" aria-selected="' + (i === qCur) + '"><span>' + hlq(t(n), qIn.value.trim()) + '</span><em>' + comps[n] + ' 版</em></div>').join('');
+        const open = document.activeElement === qIn && qShown.length > 0;
+        qList.classList.toggle('show', open); qIn.setAttribute('aria-expanded', String(open));
+        if (open && qCur >= 0) qIn.setAttribute('aria-activedescendant', 'rl-qo-' + qCur); else qIn.removeAttribute('aria-activedescendant');
+      };
+      const setQ = (v) => { qIn.value = v; st.q = v; qCur = -1; view(); qPaint(); };
+      qIn.addEventListener('focus', () => { qBox.classList.add('focus'); qPaint(); });
+      qIn.addEventListener('blur', () => { qBox.classList.remove('focus'); qCur = -1; setTimeout(qPaint, 0); });
+      qIn.addEventListener('input', () => { st.q = qIn.value; qCur = -1; view(); qPaint(); });
+      qIn.addEventListener('keydown', (e) => {
+        if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && qShown.length) { e.preventDefault(); qCur = (qCur + (e.key === 'ArrowDown' ? 1 : -1) + qShown.length + (qCur < 0 && e.key === 'ArrowUp' ? 1 : 0)) % qShown.length; qPaint(); }
+        else if (e.key === 'Enter' && qCur >= 0) { e.preventDefault(); setQ(qShown[qCur]); }
+        else if (e.key === 'Escape') { if (qShown.length && qList.classList.contains('show')) { e.preventDefault(); e.stopPropagation(); qShown = []; qList.classList.remove('show'); qIn.setAttribute('aria-expanded', 'false'); } else if (qIn.value) { e.preventDefault(); e.stopPropagation(); setQ(''); } }
       });
+      qList.addEventListener('mousedown', (e) => { const o = e.target.closest('.res'); if (!o) return; e.preventDefault(); setQ(qShown[+o.id.slice(6)]); });
+      // 年份：元件庫下拉選單（只讀，不打字）
+      const yDd = $('.rl-year', page), yIn = $('#rl-year'), yList = $('#rl-year-l');
+      const yOpts = [['', '全部年份'], ...years.map((y) => [y, y + ' 年'])];
+      let yOpen = false, yCur = 0;
+      const yPaint = () => {
+        yList.innerHTML = yOpts.map(([v, n], i) => '<div role="option" id="rl-yo-' + i + '" aria-selected="' + (v === st.year) + '" class="' + [v === st.year && 'sel', i === yCur && 'hl'].filter(Boolean).join(' ') + '"><span>' + n + '</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>').join('');
+        yDd.classList.toggle('open', yOpen); yIn.setAttribute('aria-expanded', String(yOpen));
+        if (yOpen) yIn.setAttribute('aria-activedescendant', 'rl-yo-' + yCur); else yIn.removeAttribute('aria-activedescendant');
+        yIn.value = yOpts.find(([v]) => v === st.year)[1]; yIn.classList.toggle('none', !st.year);   // 未篩選：同多選的提示文字色
+      };
+      const setYear = (v) => { st.year = v; yOpen = false; yPaint(); view(); };
+      const yToggle = (on) => { yOpen = on; yCur = Math.max(0, yOpts.findIndex(([v]) => v === st.year)); yPaint(); };
+      yIn.addEventListener('click', () => yToggle(!yOpen));
+      yIn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!yOpen) return yToggle(true); yCur = (yCur + (e.key === 'ArrowDown' ? 1 : -1) + yOpts.length) % yOpts.length; yPaint(); }
+        else if ((e.key === 'Enter' || e.key === ' ') ) { e.preventDefault(); if (yOpen) setYear(yOpts[yCur][0]); else yToggle(true); }
+        else if (e.key === 'Escape' && yOpen) { e.preventDefault(); e.stopPropagation(); yToggle(false); }
+      });
+      yIn.addEventListener('blur', () => { if (yOpen) yToggle(false); });
+      yList.addEventListener('mousedown', (e) => { const o = e.target.closest('[role="option"]'); if (!o) return; e.preventDefault(); setYear(yOpts[+o.id.slice(6)][0]); });
+      // 類型：元件庫多選下拉（空格／Enter 勾選，Esc 關）
+      const ms = $('.rl-type', page), msT = $('.ms-t', ms), msOpts = $$('.ck', ms), msN = $('.ms-n', ms), msLabel = $('.ms-t .roll', ms), msFoot = $('.ms-f span', ms);
+      let msOpen = false, msCur = 0;
+      const msPaint = () => {
+        msOpts.forEach((o, i) => { const on = st.types.has(o.dataset.k); o.classList.toggle('on', on); o.setAttribute('aria-checked', String(on)); o.classList.toggle('hl', msOpen && i === msCur); });
+        const names = Object.keys(KIND).filter((k) => st.types.has(k)).map((k) => KIND[k][0]);
+        msLabel.classList.toggle('none', !names.length); msLabel.firstChild.textContent = names.length ? names.join('、') : '全部類型';
+        msN.textContent = names.length; msN.classList.toggle('off', !names.length);
+        msFoot.textContent = names.length ? '已選 ' + names.length + ' 項' : '未選＝全部類型';
+        ms.classList.toggle('open', msOpen); msT.setAttribute('aria-expanded', String(msOpen));
+        if (msOpen) msT.setAttribute('aria-activedescendant', msOpts[msCur].id); else msT.removeAttribute('aria-activedescendant');
+      };
+      const msToggleType = (k) => { st.types.has(k) ? st.types.delete(k) : st.types.add(k); msPaint(); view(); };
+      msT.addEventListener('click', () => { msOpen = !msOpen; msPaint(); });
+      msT.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!msOpen) { msOpen = true; return msPaint(); } msCur = (msCur + (e.key === 'ArrowDown' ? 1 : -1) + msOpts.length) % msOpts.length; msPaint(); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (msOpen) msToggleType(msOpts[msCur].dataset.k); else { msOpen = true; msPaint(); } }
+        else if (e.key === 'Escape' && msOpen) { e.preventDefault(); e.stopPropagation(); msOpen = false; msPaint(); }
+        else if (e.key === 'Tab' && msOpen) { msOpen = false; msPaint(); }
+      });
+      ms.addEventListener('mousedown', (e) => { const o = e.target.closest('.ck'); if (o) { e.preventDefault(); msCur = msOpts.indexOf(o); msToggleType(o.dataset.k); } });
+      const msClear = $('.ms-f u', ms);
+      msClear.addEventListener('mousedown', (e) => { e.preventDefault(); st.types.clear(); msPaint(); view(); });
+      msClear.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); st.types.clear(); msPaint(); view(); } });
+      document.addEventListener('pointerdown', (e) => { if (msOpen && !ms.contains(e.target)) { msOpen = false; msPaint(); } });
+      // 已套用條件：移除單一條件、清除全部；移除後焦點移到下一個標籤（沒有就回搜尋框）
+      const resetAll = () => { st.year = ''; st.types.clear(); yPaint(); msPaint(); setQ(''); };
+      const removeChip = (k) => { if (k === 'year') { st.year = ''; yPaint(); } else if (k === 'q') { qIn.value = ''; st.q = ''; } else { st.types.delete(k.slice(5)); msPaint(); } view(); };
+      chipsEl.addEventListener('click', (e) => { const u = e.target.closest('u[data-k]'); if (!u) return; const i = $$('u', chipsEl).indexOf(u); removeChip(u.dataset.k); ($$('u', chipsEl)[i] || $$('u', chipsEl)[i - 1] || qIn).focus(); });
+      chipsEl.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ' || e.key === 'Delete' || e.key === 'Backspace') && e.target.matches('u[data-k]')) { e.preventDefault(); e.target.click(); } });
+      page.addEventListener('click', (e) => { if (e.target.closest('.rl-reset')) { resetAll(); qIn.focus(); } });
+      // 篩選列高度（貼頂時要讓開）與底部留白：最後一版捲到篩選列下方時，下面還有足夠空間
+      const filtersEl = $('.rl-filters', page);
+      function fit() {
+        if (page.hidden) return;
+        const fh = filtersEl.offsetHeight; page.style.setProperty('--rl-fh', fh + 'px');
+        const last = $$('.rl-v', listEl).pop(); if (!last) { page.style.paddingBottom = ''; return; }   // 沒有結果：不用留白
+        const card = $('.rl-card', page).getBoundingClientRect(), tail = card.bottom - last.getBoundingClientRect().top;
+        const stuck = getComputedStyle(filtersEl).position === 'sticky', top = (stuck ? parseFloat(getComputedStyle(filtersEl).top) + fh : 84) + 8;
+        page.style.setProperty('--rl-sm', top + 'px'); document.documentElement.style.setProperty('--rl-sp', top + 'px');
+        page.style.paddingBottom = Math.max(48, innerHeight - top - tail) + 'px';
+      }
+      new ResizeObserver(() => fit()).observe(filtersEl); addEventListener('resize', fit);
+      view(); yPaint(); msPaint();
+      // 路由呼叫：v＝指定版本（網址 #/releases/0.12.0；被篩掉就先清除篩選），捲到那一列並短暫標示；first＝剛打開這頁
+      // 本頁版本目錄：捲動時標出目前讀到的版本（標題已捲到篩選列下方的最後一版）；點選後在使用者自己捲動前保持點的那一版
+      let tocLock = null, tocRaf = 0;
+      const tocInd = $('.rl-toc-ind', page), tocNav = $('.rl-toc', page);
+      const tocMark = (v) => {
+        let cur = null;
+        $$('a', tocEl).forEach((a) => { const on = a.dataset.v === v; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'); if (on) cur = a; });
+        tocInd.classList.toggle('show', !!cur);
+        if (!cur) return;
+        tocInd.style.transform = 'translateY(' + cur.offsetTop + 'px)'; tocInd.style.height = cur.offsetHeight + 'px';
+        const top = cur.offsetTop + tocEl.parentElement.offsetTop, bottom = top + cur.offsetHeight;
+        if (top < tocNav.scrollTop) tocNav.scrollTop = top - 8; else if (bottom > tocNav.scrollTop + tocNav.clientHeight) tocNav.scrollTop = bottom - tocNav.clientHeight + 8;
+      };
+      function spy() { tocRaf = 0; if (page.hidden || !tocEl.offsetParent) return; if (tocLock) return tocMark(tocLock); const line = (parseFloat(page.style.getPropertyValue('--rl-sm')) || 100) + 1; let cur = null; for (const a of $$('.rl-v', listEl)) { if (a.getBoundingClientRect().top <= line) cur = a; else break; } tocMark((cur || $('.rl-v', listEl))?.dataset.v); }
+      document.addEventListener('scroll', () => { if (!tocRaf) tocRaf = requestAnimationFrame(spy); }, { passive: true, capture: true });
+      ['wheel', 'touchmove', 'keydown'].forEach((ev) => addEventListener(ev, (e) => { if (ev === 'keydown' && !/^(Arrow|Page|Home|End| )/.test(e.key)) return; tocLock = null; }, { passive: true }));
+      tocEl.addEventListener('click', (e) => { const a = e.target.closest('a[data-v]'); if (!a) return; e.preventDefault(); history.replaceState(null, '', '#/releases/' + a.dataset.v); tocLock = a.dataset.v; tocMark(a.dataset.v); go(a.dataset.v, false, true); });
+      // smooth＝從目錄點選：平滑捲動（減少動態時直接跳），捲到定位後才閃一下標示
+      const go = (v, first, smooth) => {
+        markSeen(); fit();   // 這頁剛顯示：先量篩選列高度與底部留白，再捲動
+        let el = v && document.getElementById(id(v));
+        if (v && !el && rel.some((r) => r.version === v)) { resetAll(); el = document.getElementById(id(v)); }
+        if (el) {
+          const glide = smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const flash = () => { el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); };
+          el.scrollIntoView({ block: 'start', behavior: glide ? 'smooth' : 'auto' });
+          if (!glide) flash(); else { let done = false; const end = () => { if (done) return; done = true; document.removeEventListener('scrollend', end, true); flash(); }; document.addEventListener('scrollend', end, true); setTimeout(end, 900); }
+        }
+        else if (first) requestAnimationFrame(() => $('#rl-title')?.focus({ preventScroll: true }));
+      };
+
+      window.__relGo = go;
+      if (window.__relWant) { go(...window.__relWant); window.__relWant = null; }
     })();
     const PRIMARY_SWATCHES = [['#1a66f0', '藍'], ['#4f46e5', '靛'], ['#7c3aed', '紫'], ['#0f9d58', '綠'], ['#ea580c', '橘'], ['#e11d48', '紅']];
     window.__wallStyle = { list: STYLES.map(([k, n]) => [k, n]), get: () => theme.style.ui || 'standard',
@@ -14392,8 +14616,10 @@ ${aiComponents(id)}`;
     const route = () => {
       const [pth] = decodeURIComponent(location.hash.slice(1)).split('?');
       if (pth === '/icons' || pth.startsWith('/icons/')) { showIcons(pth.split('/')[2]); document.documentElement.classList.remove('boot-dt'); return; }
+      if (pth === '/releases' || pth.startsWith('/releases/')) { showReleases(pth.split('/')[2]); document.documentElement.classList.remove('boot-dt'); return; }
       if (icpOn) hideIcons();
       const [slug, sub] = pth.split('/'), id = BY_SLUG[slug];
+      hideReleases(!id);   // 去詳細頁時不捲回元件牆原位置
       const tab = sub === 'specs' || sub === 'variants' ? 'variants' : 'basic';
       if (!id) { document.documentElement.classList.remove('boot-dt'); return showWall(); }
       if (id === dtId) setTab(tab); else showDetail(id, tab);
@@ -14409,6 +14635,27 @@ ${aiComponents(id)}`;
       if (fromWall) history.back();
       else { history.pushState(null, '', location.pathname + location.search); route(); }
     }
+    /* ---- 更新紀錄頁（#/releases、#/releases/0.14.0）：內容由版號入口的程式產生 ---- */
+    const rlp = $('#releases'); let relOn = false, relFromWall = false;
+    function showReleases(v) {
+      if (dtId) { putBack(); dtId = null; dt.hidden = true; dt.innerHTML = ''; shell.classList.remove('on-detail'); }
+      if (icpOn) hideIcons();
+      const first = !relOn;
+      if (first) { relOn = true; rlp.hidden = false; shell.classList.add('on-rel'); document.title = `更新紀錄・${BASE_TITLE}`; scroller().scrollTop = 0; }
+      if (window.__relGo) window.__relGo(v, first); else window.__relWant = [v, first];
+    }
+    function hideReleases(restore = true) {
+      if (!relOn) return;
+      relOn = false; rlp.hidden = true; shell.classList.remove('on-rel'); document.title = BASE_TITLE;
+      const back = restore && relFromWall; relFromWall = false;
+      requestAnimationFrame(() => { dispatchEvent(new Event('resize')); if (back) scroller().scrollTop = wallY; });
+    }
+    window.__relOpen = () => {
+      if (relOn) return;
+      if (!icpOn && !dtId) { wallY = scroller().scrollTop; relFromWall = true; }
+      location.hash = '/releases';
+    };
+    window.__relBack = () => { if (relFromWall) history.back(); else { history.pushState(null, '', location.pathname + location.search); route(); } };
     addEventListener('hashchange', route);
     /* ---- 圖示頁（#/icons）：分類＋篩選、三種樣式、預覽顏色、尺寸；點圖示開右側詳情 ---- */
     const ICON_META = {"chevron-down":["dir","arrow down caret 下"],"chevron-up":["dir","arrow up caret 上"],"chevron-left":["dir","arrow back prev 左 返回"],"chevron-right":["dir","arrow forward next 右 前往"],"undo":["dir","back revert 返回"],"redo":["dir","forward again"],"search":["act","find magnifier 查詢 放大鏡"],"x":["act","close clear remove 刪除 取消"],"check":["act","done ok tick 勾"],"plus":["act","add new create 加"],"minus":["act","remove subtract 減"],"trash":["act","delete remove bin 垃圾桶"],"edit":["act","pencil write 筆 修改"],"copy":["act","duplicate clone"],"link":["act","url chain 相依"],"external":["act","open new tab 外部"],"download":["act","save export 匯出"],"upload":["act","upload import 上傳 匯入 檔案"],"refresh":["act","reload reset reset 重新整理"],"repeat":["act","repeat loop cycle recurring 重複 循環"],"grip":["act","drag handle reorder 排序"],"dots":["act","more menu ellipsis 選單"],"info":["st","help about 資訊"],"ok":["st","success done 完成 成功"],"warn":["st","warning alert caution 警告"],"danger":["st","error fail 失敗"],"lock":["st","locked secure private 權限"],"toggle":["st","switch on off 狀態"],"a11y":["st","accessibility person 人"],"empty":["st","no data blank 空狀態"],"home":["biz","house start 首頁"],"overview":["biz","grid dashboard 儀表板"],"cases":["biz","case dossier record 案件 案卷 紀錄"],"dispatch":["biz","clipboard work order task 任務"],"folder":["biz","project directory 資料夾"],"docs":["biz","report document 文件"],"file":["biz","document attachment 附件"],"book":["biz","knowledge library 書"],"chart":["biz","bar graph stats performance 圖表"],"calendar":["biz","date schedule 行事曆"],"clock":["biz","time hour 時鐘"],"pin":["biz","location map place 位置"],"ai":["ui","sparkle magic assistant 生成"],"desktop":["ui","monitor screen pc 電腦"],"tablet":["ui","ipad device 裝置"],"phone":["ui","mobile device 行動"]};
@@ -14449,7 +14696,7 @@ ${aiComponents(id)}`;
     $('.vsw').addEventListener('click', e => {
       const b = e.target.closest('button[data-v]'); if (!b) return;
       if (b.dataset.v === 'icons') { if (!icpOn) goIcons(); }
-      else if (icpOn) goWallFromIcons(); else if (dtId) goWall();
+      else if (icpOn || relOn) goWallFromIcons(); else if (dtId) goWall();
     });
     icp.addEventListener('click', e => { if (e.target.closest('[data-icons-retry]')) showIcons(location.hash.split('/')[2]); });
     document.addEventListener('click', e => { if (e.target.closest('.icg-all')) { e.stopPropagation(); goIcons(); } }, true);

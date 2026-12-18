@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
       - uses: changesets/action@v1
         with:
-          version: npx changeset version
+          version: npm run version-packages   # 順便重新產生 releases.json（展示牆的更新紀錄），一起放進版號 PR
           publish: npm run release
           title: 'Amoebic：版號與更新紀錄'
           commit: 'Amoebic：版號與更新紀錄'

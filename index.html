@@ -130,7 +130,6 @@ body::before {
 .shell { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
 /* 頂部列：浮動膠囊（同內容寬），半透明＋模糊底、柔和陰影；捲動時固定在頂部，分類不固定 */
 .top { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 12px 0 24px; box-sizing: border-box; border: 1px solid var(--card-edge); border-radius: 999px; background: color-mix(in srgb, var(--card) 86%, transparent); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: 0 1px 2px rgb(17 17 26 / .03), 0 6px 16px -8px rgb(17 17 26 / .08); transition: box-shadow calc(.3s * var(--dur)); }
-.top.stuck { box-shadow: 0 1px 2px rgb(17 17 26 / .04), 0 10px 28px -10px rgb(17 17 26 / .18); }
 :is(.top, .wf, #icons .iw-controls, #icons .iw-search-row) { font-family: var(--font); }   /* 字體固定標準：不繼承風格改過的 body 字體；圖示固定扁平（data-ic="flat"） */
 .top h1 { flex: none; margin: 0; font-size: 17px; line-height: 24px; font-weight: 600; white-space: nowrap; }
 .top-sep { flex: none; width: 1px; height: 22px; background: var(--line); }
@@ -140,7 +139,12 @@ h1 { margin: 0; font-size: calc(28px * var(--fs-k) * var(--rk, 1)); line-height:
    /* 標題列開始固定的位置（抵掉 .shell 的間距） */
 .top-a { display: flex; gap: 8px; }
 /* 標題列（含右側設定按鈕）捲動時固定在頂部；捲動後才浮出毛玻璃底與細分隔線。底色以視窗為準鋪滿整個畫面寬（設定面板開著時也一樣） */
-.top { position: sticky; top: 16px; z-index: 25; }
+/* 變形過渡：同一條曲線、同一個時間，各屬性一起動；用較長、尾段緩停的曲線（--top-ease），不會一下就停住 */
+.top { --top-t: calc(.5s * var(--dur)); --top-ease: cubic-bezier(.32, .72, 0, 1); position: sticky; top: 16px; z-index: 25; border-radius: calc(var(--top-h, 60px) / 2); transition: top var(--top-t) var(--top-ease), width var(--top-t) var(--top-ease), translate var(--top-t) var(--top-ease), margin var(--top-t) var(--top-ease), padding var(--top-t) var(--top-ease), border-radius var(--top-t) var(--top-ease), border-color var(--top-t) var(--top-ease), background-color var(--top-t) var(--top-ease), box-shadow var(--top-t) var(--top-ease); }   /* 圓角用實際半高（不用 999px），漸變才會從頭到尾都看得到
+/* 捲動後：浮動膠囊變成撐滿畫面的頂部列，貼齊頂端、直角、只留下緣細線；內容貼到畫面兩側 */
+.top.stuck { top: 0; width: calc(100% + var(--top-l, 0px) + var(--top-r, 0px)); translate: calc((var(--top-r, 0px) - var(--top-l, 0px)) / 2) 0; padding-inline: 24px 20px; border-color: transparent transparent var(--card-edge); border-radius: 0;   /* 框線不改粗細（會跳），改成上左右淡出 */  box-shadow: 0 6px 20px -12px rgb(17 17 26 / .18); }
+@media (max-width: 760px) { .top.stuck { width: auto; translate: none; margin-inline: calc(-1 * var(--top-l, 0px)) calc(-1 * var(--top-r, 0px)); padding-inline: 16px 12px; } }   /* 手機頂部列原本就撐滿內容區（寬度 auto），改用負邊距延伸 */
+@media (prefers-reduced-motion: reduce) { .top { transition: none; } }
 
 
 .ctl {
@@ -2283,10 +2287,18 @@ a.sd-it { text-decoration: none; }   /* 有網址的項目是 <a>，外觀和沒
 /* 面板開著時元件牆讓位：調設定永遠看得到即時變化 */
 /* 面板開著時：元件牆自己捲動，捲軸在內容區右側（面板左邊），不和面板疊在一起 */
 @media (min-width: 761px) { html:has(> body.cz-open) { overflow: hidden; } body.cz-open { position: fixed; inset: 0 460px 0 0; overflow-y: auto; overscroll-behavior: contain; } }
-@media (min-width: 761px) { body.cz-open .top { top: -12px; width: 100%; } body.cz-open .top-fade { right: 484px; } }   /* 外觀面板開著：捲動容器換成 body，頂部列抵掉 body 的上內距（28px）後仍離頂 16px；寬度縮回卡片區，不跑出畫面或被面板蓋住；淡出遮罩讓出面板 */
+@media (min-width: 761px) { body.cz-open .top { top: -12px; width: 100%; } body.cz-open .top.stuck { top: -28px; width: calc(100% + var(--top-l, 0px) + var(--top-r, 0px)); } body.cz-open .top-fade { right: 484px; } }   /* 外觀面板開著：捲動容器換成 body，頂部列抵掉 body 的上內距（28px）後仍離頂 16px；寬度縮回卡片區，不跑出畫面或被面板蓋住；淡出遮罩讓出面板 */
 /* 頂部列後方的淡出遮罩：捲動後才出現，卡片捲到頂部列附近會模糊淡出，不會從頂部列上方的縫隙露出；用模糊＋半透明頁面底色，任何風格的背景都適用 */
 .top-fade { position: fixed; z-index: 24; top: 0; left: 0; right: 0; height: calc(var(--top-h, 60px) + 44px); pointer-events: none; background: color-mix(in srgb, var(--page) 60%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(#000 calc(16px + var(--top-h, 60px) * .5), transparent); mask-image: linear-gradient(#000 calc(16px + var(--top-h, 60px) * .5), transparent); opacity: 0; transition: opacity calc(.1s * var(--dur)); }
-body.top-stuck .top-fade { opacity: 1; }
+/* 頂部列捲動後撐滿畫面、貼齊頂端，上方沒有縫隙，淡出遮罩不再顯示 */
+/* 回到頂端：捲過約兩個畫面才浮出（淡入＋上移），回到上方收起；右下角，手機避開安全區域；外觀面板開著時讓出面板（手機面板從下方出來時收起） */
+.to-top { position: fixed; z-index: 24; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; border-color: var(--card-edge); background: color-mix(in srgb, var(--card) 85%, transparent); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: 0 1px 2px rgb(17 17 26 / .04), 0 8px 24px -10px rgb(17 17 26 / .22); opacity: 0; translate: 0 12px; pointer-events: none; transition: opacity calc(.3s * var(--dur)) var(--ease), translate calc(.4s * var(--dur)) var(--ease), transform calc(.2s * var(--dur)) var(--spring), background calc(.2s * var(--dur)); }
+.to-top svg { width: 18px; height: 18px; }
+.to-top:hover { background: var(--card); }
+.to-top.show { opacity: 1; translate: 0 0; pointer-events: auto; }
+@media (min-width: 761px) { body.cz-open .to-top { right: 508px; } }
+@media (max-width: 760px) { .to-top { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); } body:is(.cz-open, .doc-open) .to-top { opacity: 0; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 @media (max-width: 760px) { body.cz-open, body.doc-open { padding-bottom: 62vh; } }
 
 /* ==== 元件詳細頁（2026-11-16 第一階段，參考 component.gallery 的元件頁）====
@@ -3039,7 +3051,7 @@ body.top-stuck .top-fade { opacity: 1; }
 @container rlc (min-width: 1100px) {
   .rl-card > * { max-width: none; }
   .rl-body { grid-template-columns: minmax(0, 1fr) 176px; column-gap: 56px; }   /* 內容和目錄拉開，目錄讀起來是另一區 */
-  .rl-toc { display: grid; gap: 8px; position: sticky; top: 92px; max-height: calc(100dvh - 116px); overflow-y: auto; scrollbar-width: thin; }   /* 和篩選列的輸入框同一高度；捲動時跟著 */
+  .rl-toc { display: grid; gap: 8px; position: sticky; top: calc(var(--top-h, 60px) + 16px); max-height: calc(100dvh - var(--top-h, 60px) - 40px); overflow-y: auto; scrollbar-width: thin; }   /* 和篩選列的輸入框同一高度；捲動時跟著 */
 }
 .rl-toc-t { display: flex; align-items: center; gap: 6px; margin: 0; min-height: 40px; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--muted); }
 .rl-toc-t .ic { width: 16px; height: 16px; }
@@ -3054,7 +3066,7 @@ body.top-stuck .top-fade { opacity: 1; }
 .rl-toc a.on { color: var(--primary-dark); font-weight: 600; }   /* 目前位置：主色文字＋左側刻度（使用者指定，目錄專用） */
 .rl-toc a:focus-visible { outline: 3px solid var(--focus); outline-offset: -1px; }
 /* 篩選列和列表同寬（同在 960 欄內），計數落在內容右緣；捲動時貼在頂部列下方（頂部列 16＋60＋16），毛玻璃和下方內容分層 */
-.rl-filters { position: sticky; top: 76px; z-index: 7; display: grid; gap: 12px; margin-top: -16px; padding: 16px 0; border-bottom: 1px solid var(--line-subtle); background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+.rl-filters { position: sticky; top: var(--top-h, 60px); z-index: 7; display: grid; gap: 12px; margin-top: -16px; padding: 16px 0; border-bottom: 1px solid var(--line-subtle); background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
 @media (max-width: 540px) { .rl-filters { position: static; } }   /* 手機篩選列三行約 150px，貼頂太佔畫面 */
 .rl-filters .ly-filters { margin: 0; }
 .rl-q { flex: 1 1 260px; max-width: 380px; position: relative; }
@@ -3991,8 +4003,9 @@ body.reduce #wall > .cell::after { animation: none !important; }
 .top .vsw button:is(:hover, [aria-selected="true"]) svg { opacity: 1; }
 .top .vsw [data-v="wall"] { --tc: #3d8bff; --tc2: #1561e8; }
 .top .vsw [data-v="icons"] { --tc: #b26bff; --tc2: #7a3ee0; }
-/* 頂部列：比卡片區寬 10%（不超出視窗），底色不透明度 66%；工具鈕不要外框和底色，滑過才有淡底；搜尋只留圖示，點了開搜尋視窗（篩選框不放在頂部列） */
-.top { width: min(110%, calc(100vw - 32px)); align-self: center; background: color-mix(in srgb, var(--card) 66%, transparent); }
+/* 頂部列：未捲動時和內容區（卡片）等寬，底色不透明度 66%；工具鈕不要外框和底色，滑過才有淡底；搜尋只留圖示，點了開搜尋視窗（篩選框不放在頂部列） */
+.top { width: 100%; align-self: center; background: color-mix(in srgb, var(--card) 66%, transparent); }
+.top.stuck { background-color: color-mix(in srgb, var(--card) 85%, transparent); }   /* 貼頂後背景跟著變實：內容捲到底下不那麼花；標題、按鈕不淡化 */
 .top .wq { display: none; }
 .top .top-a { gap: 4px; margin-left: auto; }
 .top #open-search svg { width: 18px; height: 18px; }
@@ -4127,6 +4140,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
 <a class="skip" href="#wall">跳到主要內容</a>
 <div class="shell">
   <i class="top-sentinel" aria-hidden="true"></i>
+  <button class="ctl to-top" id="to-top" type="button" title="回到頂端" aria-label="回到頂端" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4.5l7 7-1.4 1.4-4.6-4.6v11.2h-2V8.3l-4.6 4.6L5 11.5z"/></svg></button>
   <div class="top" data-ic="flat">
     <h1>Amoebic UI</h1>
     <button class="ver" id="ver" type="button" hidden></button>
@@ -6405,6 +6419,16 @@ void main(){
     const top = $('.top'), mark = $('.top-sentinel');
     new IntersectionObserver(([e]) => { top.classList.toggle('stuck', !e.isIntersecting); document.body.classList.toggle('top-stuck', !e.isIntersecting); }).observe(mark);
     new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px')).observe(top);
+    // 撐滿畫面用：內容區（.shell）到捲動區左右邊緣的距離；外觀面板開著時右邊界是 body 的右緣（讓出面板；body 的 clientWidth 此時仍回報整個視窗寬，不能用）
+    const shell = top.parentElement, root = document.documentElement;
+    const edge = () => { const sc = getComputedStyle(document.body).position === 'fixed' ? document.body : root, r = shell.getBoundingClientRect(), b = sc.getBoundingClientRect(); root.style.setProperty('--top-l', Math.max(0, r.left - b.left) + 'px'); root.style.setProperty('--top-r', Math.max(0, (sc === root ? root.clientWidth : b.right) - r.right) + 'px'); };
+    // 回到頂端：捲過約兩個畫面才出現；點了平滑捲回（減少動態時直接跳），焦點交給頂部列標題
+    const toTop = $('#to-top'), sc = () => (getComputedStyle(document.body).position === 'fixed' ? document.body : document.scrollingElement);
+    let ttRaf = 0;
+    const ttSync = () => { ttRaf = 0; const on = sc().scrollTop > innerHeight * 2; if (on === toTop.classList.contains('show')) return; toTop.classList.toggle('show', on); toTop.tabIndex = on ? 0 : -1; on ? toTop.removeAttribute('aria-hidden') : toTop.setAttribute('aria-hidden', 'true'); };
+    document.addEventListener('scroll', () => { if (!ttRaf) ttRaf = requestAnimationFrame(ttSync); }, { passive: true, capture: true });
+    toTop.addEventListener('click', () => { sc().scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); const h = $('.top h1 a, .top h1') ; h.tabIndex < 0 && !h.matches('a') && h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); });
+    edge(); new ResizeObserver(edge).observe(shell); new ResizeObserver(edge).observe(document.body); addEventListener('resize', edge); shell.addEventListener('transitionend', edge);
   }
 
   /* 液態玻璃背景：流動絲綢（WebGL）。只在液態玻璃風格下跑；色調取主色 --primary 與 --page；
@@ -9767,16 +9791,13 @@ void main(){
       chipsEl.addEventListener('click', (e) => { const u = e.target.closest('u[data-k]'); if (!u) return; const i = $$('u', chipsEl).indexOf(u); removeChip(u.dataset.k); ($$('u', chipsEl)[i] || $$('u', chipsEl)[i - 1] || qIn).focus(); });
       chipsEl.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ' || e.key === 'Delete' || e.key === 'Backspace') && e.target.matches('u[data-k]')) { e.preventDefault(); e.target.click(); } });
       page.addEventListener('click', (e) => { if (e.target.closest('.rl-reset')) { resetAll(); qIn.focus(); } });
-      // 篩選列高度（貼頂時要讓開）與底部留白：最後一版捲到篩選列下方時，下面還有足夠空間
+      // 篩選列高度（貼頂時要讓開）：算出捲動定位線（--rl-sm／--rl-sp）；尾端不補留白，最後幾版捲到底即可
       const filtersEl = $('.rl-filters', page);
       function fit() {
         if (page.hidden) return;
         const fh = filtersEl.offsetHeight; page.style.setProperty('--rl-fh', fh + 'px');
-        const last = $$('.rl-v', listEl).pop(); if (!last) { page.style.paddingBottom = ''; return; }   // 沒有結果：不用留白
-        const card = $('.rl-card', page).getBoundingClientRect(), tail = card.bottom - last.getBoundingClientRect().top;
         const stuck = getComputedStyle(filtersEl).position === 'sticky', top = (stuck ? parseFloat(getComputedStyle(filtersEl).top) + fh : 84) + 8;
         page.style.setProperty('--rl-sm', top + 'px'); document.documentElement.style.setProperty('--rl-sp', top + 'px');
-        page.style.paddingBottom = Math.max(48, innerHeight - top - tail) + 'px';
       }
       new ResizeObserver(() => fit()).observe(filtersEl); addEventListener('resize', fit);
       view(); yPaint(); msPaint();
@@ -9793,7 +9814,11 @@ void main(){
         const top = cur.offsetTop + tocEl.parentElement.offsetTop, bottom = top + cur.offsetHeight;
         if (top < tocNav.scrollTop) tocNav.scrollTop = top - 8; else if (bottom > tocNav.scrollTop + tocNav.clientHeight) tocNav.scrollTop = bottom - tocNav.clientHeight + 8;
       };
-      function spy() { tocRaf = 0; if (page.hidden || !tocEl.offsetParent) return; if (tocLock) return tocMark(tocLock); const line = (parseFloat(page.style.getPropertyValue('--rl-sm')) || 100) + 1; let cur = null; for (const a of $$('.rl-v', listEl)) { if (a.getBoundingClientRect().top <= line) cur = a; else break; } tocMark((cur || $('.rl-v', listEl))?.dataset.v); }
+      function spy() { tocRaf = 0; if (page.hidden || !tocEl.offsetParent) return; if (tocLock) return tocMark(tocLock);
+        // 尾端不再補留白：捲到底時最後幾版的標題到不了篩選列下方，這時標示最後一版
+        const sc = getComputedStyle(document.body).position === 'fixed' ? document.body : document.scrollingElement;
+        if (sc.scrollTop > 0 && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2) return tocMark($$('.rl-v', listEl).pop()?.dataset.v);
+        const line = (parseFloat(page.style.getPropertyValue('--rl-sm')) || 100) + 1; let cur = null; for (const a of $$('.rl-v', listEl)) { if (a.getBoundingClientRect().top <= line) cur = a; else break; } tocMark((cur || $('.rl-v', listEl))?.dataset.v); }
       document.addEventListener('scroll', () => { if (!tocRaf) tocRaf = requestAnimationFrame(spy); }, { passive: true, capture: true });
       ['wheel', 'touchmove', 'keydown'].forEach((ev) => addEventListener(ev, (e) => { if (ev === 'keydown' && !/^(Arrow|Page|Home|End| )/.test(e.key)) return; tocLock = null; }, { passive: true }));
       tocEl.addEventListener('click', (e) => { const a = e.target.closest('a[data-v]'); if (!a) return; e.preventDefault(); history.replaceState(null, '', '#/releases/' + a.dataset.v); tocLock = a.dataset.v; tocMark(a.dataset.v); go(a.dataset.v, false, true); });

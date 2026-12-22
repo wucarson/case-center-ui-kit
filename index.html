@@ -1950,8 +1950,8 @@ fieldset.ly-panel { margin: 0; border: 0; }
 .cpy .cpy-ok { position: absolute; inset: 0; margin: auto; color: var(--ok-fg); opacity: 0; scale: .6; }
 .cpy.done .cpy-i { opacity: 0; scale: .6; }
 .cpy.done .cpy-ok { opacity: 1; scale: 1; }
-.b2.gh.cpy.hv { background: var(--soft); color: var(--ink); }
-@media (hover: hover) and (pointer: fine) { .b2.gh.cpy:hover { background: var(--soft); border-color: transparent; color: var(--ink); } }
+.b2.gh.cpy.hv { background: var(--soft); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .b2.gh.cpy:hover { background: var(--soft); border-color: transparent; color: var(--ink); } }
 .cpy-f > .tt { left: auto; right: 14px; translate: 50% 3px; }
 .cpy-f > .tt.show { translate: 50% 0; }
 
@@ -3560,28 +3560,25 @@ h1 { --rk: var(--k-display); font-weight: var(--t-display-w); line-height: var(-
 :is(.stat b, .sb-h b, .seg-p b, .pie-m b, .tp-col .v, .num) { --rk: var(--k-numeric); font-weight: var(--t-numeric-w); letter-spacing: var(--t-numeric-ls); font-variant-numeric: tabular-nums; }
 .cz { font-size: 14px; line-height: 22px; font-weight: 400; }
 body.reduce *, body.reduce *::before, body.reduce *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
-/* 深淺色轉場：蟲洞（wormSwap）——頁面本身被吸進入口、切成環帶在通道裡迎面飛來。圖層：通道 .wm-bg（下）→ 新舊快照 → 光環與速度線 .wm-fg（上）。
-   快照只用縮放、旋轉、位移、遮罩、blur()／brightness()；紅藍殘影加在 group 的 drop-shadow（Chrome 158 起快照不套 SVG 濾鏡） */
-.vt-worm::view-transition-old(root), .vt-worm::view-transition-new(root), ::view-transition-group(wormbg), ::view-transition-old(wormbg), ::view-transition-new(wormbg), ::view-transition-group(wormfg), ::view-transition-old(wormfg), ::view-transition-new(wormfg) { animation: none; mix-blend-mode: normal; }
-::view-transition-group(wormbg) { z-index: 0; }
-.vt-worm::view-transition-group(root) { z-index: 1; filter: drop-shadow(var(--wm-ca, 0px) 0 0 rgb(255 40 130 / .55)) drop-shadow(calc(var(--wm-ca, 0px) * -1) 0 0 rgb(40 190 255 / .55)); }
-::view-transition-group(wormfg) { z-index: 3; }
-.vt-worm::view-transition-group(*.wmo) { z-index: 2; animation: none; }   /* 拆開的物件（卡片、標題列、分類列）：疊在底色上、光效下 */
-.vt-worm::view-transition-old(*.wmo), .vt-worm::view-transition-new(*.wmo) { animation: none; mix-blend-mode: normal; }
-.vt-worm::view-transition-old(root) { z-index: 1; transform-origin: 50% 50%; transform: scale(var(--wm-os, 1)) rotate(var(--wm-or, 0deg)); filter: blur(var(--wm-ob, 0px)) brightness(var(--wm-obr, 1)); -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(var(--wm-om, 4000px) - 28px), transparent var(--wm-om, 4000px)); mask: radial-gradient(circle at 50% 50%, #000 calc(var(--wm-om, 4000px) - 28px), transparent var(--wm-om, 4000px)); }
-.vt-worm::view-transition-new(root) { z-index: 2; transform-origin: 50% 50%; transform: translate(var(--wm-nx, 0px), var(--wm-ny, 0px)) scale(var(--wm-ns, 1)) rotate(var(--wm-nr, 0deg)); filter: blur(var(--wm-nb, 0px)) brightness(var(--wm-nbr, 1)); -webkit-mask: var(--wm-nm, none); mask: var(--wm-nm, none); }
-.vt-worm * { transition: none !important; }   /* 新畫面直接是新配色，不跑元件自己的顏色過渡 */
-.wm-bg, .wm-fg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
-.wm-bg { z-index: 199; view-transition-name: wormbg; }
-.wm-fg { z-index: 200; view-transition-name: wormfg; }
-.wm-bg canvas, .wm-fg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* 深淺色轉場：極光（auroraSwap）——舊畫面套由上往下推進的柔邊遮罩（--ay），極光光幕畫在 .aurora-fx（自己的 view-transition-name，疊在最上面） */
-@property --ay { syntax: '<length>'; inherits: false; initial-value: -60px; }
-.vt-aurora::view-transition-old(root), .vt-aurora::view-transition-new(root), ::view-transition-group(aurora), ::view-transition-old(aurora), ::view-transition-new(aurora) { animation: none; mix-blend-mode: normal; }
-.vt-aurora::view-transition-group(root) { animation: none; }
-.vt-aurora::view-transition-old(root) { z-index: 2; -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--ay) - 90px), #000 calc(var(--ay) + 40px)); mask-image: linear-gradient(to bottom, transparent calc(var(--ay) - 90px), #000 calc(var(--ay) + 40px)); }
-.aurora-fx { position: fixed; inset: 0; z-index: 200; pointer-events: none; overflow: hidden; view-transition-name: aurora; }
-.aurora-fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* 深淺色轉場：點陣（ditherSwap）——像印刷網點：畫面切成約 4px 的細格，一段抖動漸層帶從左上往右下斜向掃過（像印表機一行行印出），帶裡依 4×4 有序抖動（Bayer）決定先換哪些格子。
+   新畫面的遮罩是每格一個像素的小圖（逐張關鍵影格切換，pixelated 放大成俐落方格）；格子只有換／不換兩種，不柔化；不疊任何顏色 */
+.vt-dither::view-transition-old(root), .vt-dither::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.vt-dither::view-transition-group(root) { animation: none; }
+.vt-dither::view-transition-old(root) { z-index: 1; }
+.vt-dither::view-transition-new(root) { z-index: 2; image-rendering: pixelated; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.vt-dither * { transition: none !important; }
+body.top-snap .top { transition: none !important; }   /* 外觀面板開關的那一刻：捲動容器換了，頂部列直接到新寬度，不從舊寬度滑過來（滑的途中會被內容區裁掉） */   /* 新畫面直接是新配色，不跑元件自己的顏色過渡 */
+/* 深淺色轉場：電擊（shockSwap）——全域電網（電流在介面底下）：畫面浮現一層淡淡的電路網格，電流從多個點同時沿網格線流向四面八方；一格的四個角都通電（形成迴路）就換成新配色，整頁（含卡片）一格一格跟著電流換。
+   換色遮罩是預先畫好的方格圖（背景執行緒編碼，逐張關鍵影格切換）；頂部列、分類列、卡片區各一張快照疊在電流上面（不拆個別卡片，避免卡頓）；網格與電流畫在 .sk-fx 畫布。只改形狀、不改亮度，不閃光 */
+.vt-shock::view-transition-old(root), .vt-shock::view-transition-new(root), .vt-shock::view-transition-old(*.shk), .vt-shock::view-transition-new(*.shk), ::view-transition-group(shockfx), ::view-transition-old(shockfx), ::view-transition-new(shockfx) { animation: none; mix-blend-mode: normal; }
+.vt-shock::view-transition-group(root) { animation: none; z-index: 1; }
+.vt-shock::view-transition-group(*.shk) { animation: none; z-index: 3; }   /* 介面在電流上面：電流只在縫隙、頁面底色流動 */
+.vt-shock::view-transition-new(*.shk) { -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-image: var(--sk-m0); mask-image: var(--sk-m0); -webkit-mask-size: var(--sk-ms); mask-size: var(--sk-ms); }
+.vt-shock::view-transition-new(root) { -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-image: var(--sk-m0); mask-image: var(--sk-m0); -webkit-mask-size: var(--sk-ms); mask-size: var(--sk-ms); }   /* 動畫還沒接手前先用第一張（全遮住），任何一格延遲都不會露出整片新畫面 */
+::view-transition-group(shockfx) { z-index: 2; }
+.vt-shock * { transition: none !important; }
+.sk-fx { position: fixed; inset: 0; z-index: 200; pointer-events: none; overflow: hidden; view-transition-name: shockfx; }
+.sk-fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* 深淺色轉場：魔杖（wandSwap）——墨流遮罩淡出舊配色，讓底下的新配色沿前緣顯現。 */
 @property --wr { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @property --wf { syntax: '<length>'; inherits: false; initial-value: 160px; }
@@ -3660,7 +3657,8 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation-duration:
   .cz { top: auto; left: 24px; right: 24px; bottom: 24px; width: auto; max-width: none; height: calc(60vh - 24px); border: 1px solid var(--ev-line-2); border-radius: 22px; transform: translateY(calc(100% + 40px)); }
 }
 @media (min-width: 761px) {
-  body.cz-open { inset: 0 484px 0 0; margin: 0; scrollbar-width: none; }   /* 讓出面板寬＋右邊界；元件區照常捲動但不顯示捲動軸 */
+  body.cz-open { inset: 0; margin: 0; padding-right: calc(484px + max(16px, env(safe-area-inset-right, 0px))); scrollbar-width: none; }   /* 捲動區鋪滿視窗、用右內距讓出面板寬＋右邊界（貼頂的頂部列才能延伸到畫面右緣、藏在面板後面，不會在面板旁斷掉）；元件區照常捲動但不顯示捲動軸 */
+  body.cz-open .top.stuck { padding-right: calc(484px + 20px); }   /* 頂部列右側按鈕留在面板左邊 */
   body.cz-open::-webkit-scrollbar { display: none; }
 }
 
@@ -5325,112 +5323,156 @@ window.B4 = (() => {
     const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     const paint = () => { const d = isDark(); tb.querySelector('span').textContent = tb.title = d ? '淺色模式' : '深色模式'; tb.querySelector('path').setAttribute('d', d ? SUN : MOON); };
     try { const saved = localStorage.getItem('wall-theme'); if (saved === 'light' || saved === 'dark') root.dataset.theme = saved; } catch (e) {}
-    /* 深淺色轉場（極光，約 1.3 秒）：一道極光光幕由上往下垂落，掃過的地方換成新配色
-       · 換色：View Transitions 拍下舊畫面，舊畫面套一條由上往下推進的柔邊遮罩（--ay），新配色從上方露出
-       · 極光（WebGL，畫在換色邊界上、蓋住接縫）：底緣是一條水波般扭動的亮邊，往上漸淡的光幕帶垂直光柱紋理、像布幕一樣飄動；
-         顏色由下往上 淡綠 → 綠 → 青 → 紫；前後兩層光幕（後層在上方、偏青紫、較淡），底緣像水面一樣各自大幅起伏（視差）；光幕上方的新畫面浮出少量閃爍星點，極光過去後淡出
-       · WebGL 畫布與程式只建立一次（閒置時先編譯）；不支援 WebGL 時只有遮罩換色；減少動態效果時直接切換 */
-    const AURORA_FS = `precision highp float;
-uniform vec2 R;uniform float T,Y,A,DPR,ST;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h(vec2(i,0.)),h(vec2(i+1.,0.)),f);}
-float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-/* 一層光幕：邊緣線 e、往上的長度 L、光柱密度 k、相位 ph */
-vec4 curtain(vec2 p,float e,float L,float k,float ph,float back){
-  float d=e-p.y;                                                           /* 邊緣以上為正 */
-  if(d<-24.||d>L*1.6)return vec4(0.);
-  float x=p.x+sin(p.y*.006+T*.9+ph)*38.+sin(p.y*.017-T*1.3)*12.;          /* 光柱隨高度左右飄（布幕皺摺） */
-  float ray=.35+.65*pow(vn(vec2(x*k,T*.35+ph)),1.6)+.25*n1(x*k*3.1+T*.8);  /* 垂直光柱 */
-  float body=d>=0.?exp(-d/(L*.3))*.62+exp(-d/L)*.26:exp(d/4.);            /* 底緣最亮、往上漸淡；底緣以下很快消失 */
-  float rim=exp(-abs(d)/2.)*.55;                                            /* 底緣亮線 */
-  float u=clamp(d/L,0.,1.);
-  vec3 c=mix(vec3(.85,1.,.88),vec3(.3,1.,.55),smoothstep(0.,.04,u));   /* 底緣近白的淡綠 → 綠 */
-  c=mix(c,vec3(1.,.5,.7),smoothstep(.02,.05,u)*(1.-smoothstep(.05,.12,u))*.35);   /* 底部一點粉紅 */        /* 粉紅（底）→ 綠 */
-  c=mix(c,vec3(.22,.86,.92),smoothstep(.18,.5,u));                          /* → 青 */
-  c=mix(c,vec3(.58,.36,1.),smoothstep(.45,.95,u));                          /* → 紫 */
-  c=mix(c,mix(vec3(.3,.75,1.),vec3(.62,.4,1.),u),back*.65);                 /* 後層：整體偏青紫 */
-  float a=clamp(body*ray+rim,0.,1.);
-  return vec4(c*a,a);
-}
-void main(){
-  vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/DPR;float W=R.x/DPR,H=R.y/DPR;
-  /* 水面浮動：前後兩層各自一組長浪（振幅大、慢）＋短波，起伏方向與速度不同＝視差；光幕高度也隨位置高低起伏 */
-  float wave=44.*sin(p.x*.0042+T*1.25)+17.*sin(p.x*.0105-T*1.9)+6.*sin(p.x*.031+T*2.9);
-  float e=Y+wave;
-  float wave2=38.*sin(p.x*.0036-T*.95+1.7)+15.*sin(p.x*.0125+T*1.55+.6)+5.*sin(p.x*.027-T*2.3);
-  float e2=Y-H*.15+wave2;                                                   /* 後層在前層上方約 15% 畫面高 */
-  vec4 c1=curtain(p,e,H*.32*(.78+.3*sin(p.x*.0029+T*.7)),.035,0.,0.);
-  vec4 c2=curtain(p,e2,H*.3*(.75+.35*sin(p.x*.0024-T*.6+2.)),.045,2.7,1.)*.6;   /* 後層：較淡、偏青紫 */
-  vec4 o=c1+c2*(1.-c1.a);
-  /* 星點：光幕以上（已換成新配色的區域），隨極光經過浮現後淡出 */
-  float above=e-p.y;
-  if(above>0.){
-    vec2 g=floor(p/7.),f=fract(p/7.);float s=h(g);
-    float star=step(.985,s)*smoothstep(.22,0.,length(f-vec2(h(g+1.3),h(g+2.7))))*(.55+.45*sin(T*6.+s*60.));
-    float near=exp(-above/(H*.45));
-    o=vec4(o.rgb+vec3(.9,.95,1.)*star*near*ST*(1.-o.a),max(o.a,star*near*ST));
-  }
-  gl_FragColor=o*A;
-}`;
-    const auroraGL = { cv: null, gl: null, pr: null, U: null, buf: null };
-    function auroraGlPrep() {
-      if (auroraGL.gl && !auroraGL.gl.isContextLost()) return auroraGL;
-      const cv = document.createElement('canvas'); cv.className = 'aurora-gl';
-      const gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false });
-      if (!gl) return null;
-      const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error('auroraSwap shader', gl.getShaderInfoLog(o)); return o; };
-      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, AURORA_FS)); gl.linkProgram(pr);
-      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      const U = {}; for (const k of ['R', 'T', 'Y', 'A', 'DPR', 'ST']) U[k] = gl.getUniformLocation(pr, k);
-      Object.assign(auroraGL, { cv, gl, pr, U, buf });
-      return auroraGL;
-    }
-    function auroraSwap(next, apply) {
+    /* 深淺色轉場（電擊，約 1.15 秒）：全域電網
+       · 網格：約 56px 一格，預先畫成靜態圖；0–0.15 秒淡入、最後 0.25 秒淡出（很淡，只當電路底圖）
+       · 效能：電流不用陰影模糊，同一透明度的線段合成一條路徑畫；換色遮罩 31 張
+       · 電流層用 WebGL：片段著色器逐像素算每條線的電流芯、光暈與電流頭（白熱），走過的線依時間漸淡；不支援 WebGL 時退回 Canvas 2D
+       · 電流：從 4 個隨機交點同時出發（起跑時間錯開 0–0.12 秒），在交點圖上做多源最短路徑（邊成本隨機），電流頭沿每段線跑到下一個交點，走過的線留 0.35 秒漸淡的軌跡
+       · 換色：一格的四個角都通電就算形成迴路，那一格在 0.26 秒內柔和淡入新配色（不瞬間切換，避免頻閃），卡片跟著所在的格子換
+       · 不支援 View Transitions 或減少動態時直接切換 */
+    function shockSwap(next, apply) {
       if (shBusy) return;
       if (!document.startViewTransition || document.hidden || document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
       shBusy = true;
       const de = document.documentElement, W = innerWidth, H = innerHeight, K = parseFloat(getComputedStyle(de).getPropertyValue('--dur')) || 1;
-      const DUR = 1300, SWEEP = 1100, Y0 = -90, Y1 = H * 1.5;   // 光幕底緣從畫面上方 60px 落到畫面以下（整片光幕都要掃過）
-      const fx = document.createElement('div'); fx.className = 'aurora-fx'; fx.setAttribute('aria-hidden', 'true');
-      let G = null; try { G = auroraGlPrep(); } catch (e) { G = null; }
+      const BS = 56, T0 = 60, T1 = 700, DUR = 1150, RAMP = 260, TRAIL = 350, FR = 30;
+      const C = Math.ceil(W / BS), R = Math.ceil(H / BS), NC = C + 1, NR = R + 1, NN = NC * NR;
+      const cl = (x) => Math.min(1, Math.max(0, x));
+      let seed = 9; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      // 交點圖多源最短路徑（Float64：存入不捨入，比較才不會誤判）
+      const dist = new Float64Array(NN).fill(Infinity), par = new Int32Array(NN).fill(-1), heap = [];
+      const push = (d, k) => { heap.push([d, k]); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+      const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = i * 2 + 1, r = l + 1; let m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
+      const seeds = [];
+      for (let i = 0; i < 4; i++) { const k = Math.floor(rnd() * NR) * NC + Math.floor(rnd() * NC), d0 = rnd() * 1.2; if (d0 < dist[k]) { dist[k] = d0; push(d0, k); seeds.push(k); } }
+      while (heap.length) { const [d, k] = pop(); if (d > dist[k]) continue; const x = k % NC, y = (k / NC) | 0;
+        for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) { if (nx < 0 || ny < 0 || nx >= NC || ny >= NR) continue; const nk = ny * NC + nx, nd = d + 1 + rnd() * 1.5; if (nd < dist[nk]) { dist[nk] = nd; par[nk] = k; push(nd, nk); } } }
+      let dmax = 0; for (let k = 0; k < NN; k++) dmax = Math.max(dmax, dist[k]);
+      const at = new Float64Array(NN); for (let k = 0; k < NN; k++) at[k] = T0 + (T1 - T0) * dist[k] / dmax;   // 交點通電時間
+      const pt = (k) => [(k % NC) * BS, ((k / NC) | 0) * BS];
+      // 每格換色時間＝四個角裡最晚通電的那一個
+      const sw = new Float64Array(C * R);
+      for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) sw[y * C + x] = Math.max(at[y * NC + x], at[y * NC + x + 1], at[(y + 1) * NC + x], at[(y + 1) * NC + x + 1]);
+      // 遮罩每格畫成 14×14 像素（放大 4 倍），邊緣模糊只剩約 4px，方格俐落（遮罩不吃 image-rendering）
+      const MS = 14, masks = [], blobs = [];
+      for (let f = 0; f <= FR; f++) { const t = f / FR * DUR, mc = new OffscreenCanvas(C * MS, R * MS), mx = mc.getContext('2d'); for (let k = 0; k < C * R; k++) { const a = cl((t - sw[k]) / RAMP); if (a > 0) { mx.fillStyle = `rgba(255,255,255,${(a * a * (3 - 2 * a)).toFixed(3)})`; mx.fillRect((k % C) * MS, ((k / C) | 0) * MS, MS, MS); } } blobs.push(mc.convertToBlob()); }   // PNG 編碼在背景做，點擊不卡
+      const MW = C * BS, MH = R * BS;
       const DPR = Math.min(1.5, devicePixelRatio || 1);
-      if (G) { G.cv.width = Math.round(W * DPR); G.cv.height = Math.round(H * DPR); fx.append(G.cv); }
-      de.classList.add('vt-aurora');
-      let done = false, raf = 0;
-      const vt = document.startViewTransition(() => { apply(); if (!done) document.body.append(fx); });
-      const finish = () => {
-        if (done) return; done = true; cancelAnimationFrame(raf); fx.remove(); de.classList.remove('vt-aurora');
-        if (G) { const gl = G.gl; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
-        if (shSkip === skipAurora) shSkip = null; shBusy = false;
+      const fx = document.createElement('div'); fx.className = 'sk-fx'; fx.setAttribute('aria-hidden', 'true');
+      let cv = document.createElement('canvas'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); fx.append(cv);
+      // 電流層：優先用 WebGL（片段著色器逐像素算電流：芯、光暈、電流頭），不支援才退回 Canvas 2D
+      let gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true, failIfMajorPerformanceCaveat: true });   // 只有軟體繪圖（沒有顯示卡加速）時拿不到，改用 Canvas 2D，避免整頁停住
+      if (gl) { const di = gl.getExtension('WEBGL_debug_renderer_info'), rn = String(di ? gl.getParameter(di.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); if (/swiftshader|llvmpipe|software|basic render/i.test(rn)) { gl.getExtension('WEBGL_lose_context')?.loseContext(); cv.remove(); cv = document.createElement('canvas'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); fx.append(cv); gl = null; } }   // 軟體繪圖：改用 Canvas 2D
+      const g = gl ? null : cv.getContext('2d'); if (g) g.scale(DPR, DPR);
+      const gv = document.createElement('canvas'); gv.width = cv.width; gv.height = cv.height; fx.prepend(gv);
+      { const gg = gv.getContext('2d'); gg.scale(DPR, DPR); gg.globalAlpha = 0.16; gg.strokeStyle = getComputedStyle(de).getPropertyValue('--primary').trim() || '#3b82f6'; gg.lineWidth = 1; gg.beginPath(); for (let x = 0; x <= C; x++) { gg.moveTo(x * BS + .5, 0); gg.lineTo(x * BS + .5, H); } for (let y = 0; y <= R; y++) { gg.moveTo(0, y * BS + .5); gg.lineTo(W, y * BS + .5); } gg.stroke(); }
+      const acc = getComputedStyle(de).getPropertyValue('--primary').trim() || '#3b82f6';
+      const core = acc;
+      const edges = []; for (let k = 0; k < NN; k++) if (par[k] >= 0) edges.push({ a: par[k], b: k, ta: at[par[k]], tb: at[k] });
+      // 每格只畫線段，不用 shadowBlur（太吃效能）：同一透明度的線段合成一條路徑，光暈用一條寬的淡線代替
+      const BK = 6, paths = Array.from({ length: BK }, () => new Path2D()), heads = new Path2D();
+      let glFrame = null;
+      if (gl) {
+        // 邊資料貼圖：寬 2×NC（左半水平邊、右半垂直邊）、高 NR；R＝起點通電時間、G＝終點通電時間（÷DUR）、B＝電流方向、A＝是否為電流走的線
+        const tx = new Uint8Array(2 * NC * NR * 4), put = (x, y, a, b) => { const o = (y * 2 * NC + x) * 4, from = par[b] === a ? a : b, to = from === a ? b : a; tx[o] = Math.round(at[from] / DUR * 255); tx[o + 1] = Math.round(at[to] / DUR * 255); tx[o + 2] = from === a ? 255 : 0; tx[o + 3] = 255; };
+        for (let y = 0; y < NR; y++) for (let x = 0; x < NC; x++) { const k = y * NC + x;
+          if (x < NC - 1 && (par[k + 1] === k || par[k] === k + 1)) put(x, y, k, k + 1);
+          if (y < NR - 1 && (par[k + NC] === k || par[k] === k + NC)) put(NC + x, y, k, k + NC); }
+        const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+        const pg = gl.createProgram();
+        gl.attachShader(pg, sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }'));
+        gl.attachShader(pg, sh(gl.FRAGMENT_SHADER, `precision highp float;
+uniform vec2 res; uniform vec2 gs; uniform float dpr, bs, t, dur, trail; uniform vec3 acc; uniform sampler2D tex;
+vec4 E(float i, float j, float v) { return texture2D(tex, vec2((i + v * gs.x + .5) / (2. * gs.x), (j + .5) / gs.y)); }
+float seg(vec4 e, float u, float d) {
+  if (e.a < .5) return 0.;
+  float ta = e.r * dur, tb = e.g * dur, tp = ta + (e.b > .5 ? u : 1. - u) * (tb - ta), age = t - tp;
+  if (age < 0.) return 0.;
+  float k = exp(-age / trail), head = exp(-age / 28.);
+  float core = exp(-d * d / 1.1), glow = exp(-d / 5.5), halo = exp(-d / 16.);
+  return core * (.75 * k + 1.5 * head) + glow * (.32 * k + .7 * head) + halo * .22 * head;
+}
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, res.y * dpr - gl_FragCoord.y) / dpr, q = p / bs;
+  float j = floor(q.y + .5), i = floor(q.x), dH = abs(q.y - j) * bs;
+  float vi = floor(q.x + .5), vj = floor(q.y), dV = abs(q.x - vi) * bs;
+  float s = 0.;
+  if (dH < 40. && j < gs.y && i < gs.x - 1.) s = max(s, seg(E(i, j, 0.), fract(q.x), dH));
+  if (dV < 40. && vi < gs.x && vj < gs.y - 1.) s = max(s, seg(E(vi, vj, 1.), fract(q.y), dV));
+  float a = clamp(s, 0., 1.);
+  vec3 c = mix(acc, vec3(1.), clamp(s - 1., 0., 1.) * .75);
+  gl_FragColor = vec4(c * a, a);
+}`));
+        gl.linkProgram(pg); gl.useProgram(pg);
+        if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) console.warn('shock shader', gl.getProgramInfoLog(pg));
+        const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(pg, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 2 * NC, NR, 0, gl.RGBA, gl.UNSIGNED_BYTE, tx);
+        const U = (n) => gl.getUniformLocation(pg, n), uT = U('t');
+        const hex = (c) => { const m = document.createElement('canvas').getContext('2d'); m.fillStyle = c; const v = m.fillStyle; if (v[0] === '#') return [1, 3, 5].map((o) => parseInt(v.slice(o, o + 2), 16) / 255); const n = v.match(/[\d.]+/g) || [59, 130, 246]; return n.slice(0, 3).map((x) => +x / 255); };
+        gl.uniform2f(U('res'), W, H); gl.uniform2f(U('gs'), NC, NR); gl.uniform1f(U('dpr'), cv.width / W); gl.uniform1f(U('bs'), BS);
+        gl.uniform1f(U('dur'), DUR); gl.uniform1f(U('trail'), TRAIL); gl.uniform3fv(U('acc'), hex(acc)); gl.uniform1i(U('tex'), 0);
+        gl.viewport(0, 0, cv.width, cv.height);
+        glFrame = (t) => { gl.uniform1f(uT, t); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+        glFrame(0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));   // 先畫一次並等它畫完：著色器在轉場開始前就編譯好，轉場中不會卡一下
+      }
+      const frame = (t) => {
+        if (glFrame) return glFrame(t);
+        g.clearRect(0, 0, W, H); g.lineCap = 'round';
+        for (let q = 0; q < BK; q++) paths[q] = new Path2D(); const hp = new Path2D();
+        for (const e of edges) {
+          if (t < e.ta) continue; const age = t - e.tb; if (age > TRAIL) continue;
+          const u = cl((t - e.ta) / Math.max(1, e.tb - e.ta)), a = pt(e.a), b = pt(e.b), k = age > 0 ? 1 - age / TRAIL : 1;
+          const x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, p = paths[Math.min(BK - 1, Math.floor(k * BK))];
+          p.moveTo(a[0], a[1]); p.lineTo(x, y);
+          if (u < 1) { hp.moveTo(x + 3, y); hp.arc(x, y, 3, 0, Math.PI * 2); }
+        }
+        for (let q = 0; q < BK; q++) { const k = (q + 1) / BK;
+          g.globalAlpha = 0.22 * k; g.strokeStyle = acc; g.lineWidth = 8; g.stroke(paths[q]);
+          g.globalAlpha = k; g.strokeStyle = core; g.lineWidth = 2.2; g.stroke(paths[q]); }
+        g.globalAlpha = 0.3; g.strokeStyle = acc; g.lineWidth = 5; g.stroke(hp);
+        g.globalAlpha = 1; g.fillStyle = '#fff'; g.fill(hp); g.lineWidth = 1.6; g.strokeStyle = acc; g.stroke(hp);   // 電流頭：白芯、主色外框
       };
-      const skipAurora = () => { try { vt.skipTransition(); } catch (e) {} finish(); return vt.updateCallbackDone; };
-      shSkip = skipAurora;
-      const ease = (x) => (x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
-      const yAt = (t) => Y0 + (Y1 - Y0) * ease(Math.min(1, Math.max(0, t / SWEEP)));
-      vt.ready.then(() => {
-        // 舊畫面遮罩：邊界跟極光底緣同一條曲線（遮罩是直線＋柔邊，扭動的部分由極光亮邊蓋住）
-        const N = 24, kf = Array.from({ length: N + 1 }, (_, i) => ({ offset: i / N, '--ay': `${yAt(i / N * SWEEP).toFixed(1)}px` }));
-        de.animate(kf, { pseudoElement: '::view-transition-old(root)', duration: SWEEP * K, fill: 'both' });
-        de.animate([{ opacity: 1 }, { opacity: 1 }], { pseudoElement: '::view-transition-group(aurora)', duration: DUR * K });   // 讓轉場撐到極光淡出
-        if (!G) return;
-        const { gl, pr, U, buf, cv } = G;
-        const t0 = performance.now();
-        const tick = (now) => {
-          if (done) return;
-          const t = window.__auroraT ?? (now - t0) / K;   // 逐格檢查用：設定 __auroraT 定住時間
-          gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(pr);
-          gl.bindBuffer(gl.ARRAY_BUFFER, buf); const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-          gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.DPR, DPR); gl.uniform1f(U.T, t / 1000); gl.uniform1f(U.Y, yAt(t));
-          gl.uniform1f(U.A, Math.min(1, t / 120) * (1 - Math.min(1, Math.max(0, (t - (DUR - 260)) / 260))));   // 淡入 0.12 秒、最後 0.26 秒淡出
-          gl.uniform1f(U.ST, Math.min(1, Math.max(0, (t - 150) / 300)));
-          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
-          if (t < DUR || window.__auroraT != null) raf = requestAnimationFrame(tick);
+      // 先把遮罩圖編碼、解碼完再開始轉場；等待期間再按一次就直接換色
+      let cancelled = false;
+      shSkip = () => { cancelled = true; shSkip = null; shBusy = false; apply(); return Promise.resolve(); };
+      const urls = [];
+      Promise.all(blobs).then((bs) => Promise.all(bs.map((b) => { const u = URL.createObjectURL(b); urls.push(u); masks.push(`url(${u})`); const img = new Image(); img.src = u; return img.decode().catch(() => {}); }))).then(() => new Promise((res) => {
+        const pre = document.createElement('div'); pre.setAttribute('aria-hidden', 'true');
+        pre.style.cssText = 'position:fixed;left:0;top:0;width:4px;height:4px;opacity:0.01;pointer-events:none;background-size:4px 4px;background-image:' + masks.join(',');
+        document.body.append(pre); requestAnimationFrame(() => requestAnimationFrame(() => { pre.remove(); res(); }));   // 先畫過一次，轉場中不會有圖還沒好的空檔
+      })).then(() => {
+        if (cancelled) { urls.forEach((u) => URL.revokeObjectURL(u)); return; }
+        const layers = [['.top', 'shk-top'], ['#wf', 'shk-wf'], ['#wall', 'shk-wall']].map(([q, n]) => { const el = $(q); if (!el || !el.getClientRects().length) return null; const r = el.getBoundingClientRect(); el.style.viewTransitionName = n; el.style.viewTransitionClass = 'shk'; return { el, n, pos: `${(-r.left).toFixed(1)}px ${(-r.top).toFixed(1)}px` }; }).filter(Boolean);
+        de.style.setProperty('--sk-m0', masks[0]); de.style.setProperty('--sk-ms', `${MW}px ${MH}px`);
+        de.classList.add('vt-shock');
+        let done = false, raf = 0;
+        const vt = document.startViewTransition(() => { apply(); if (!done) document.body.append(fx); });
+        const finish = () => {
+          if (done) return; done = true; cancelAnimationFrame(raf); fx.remove(); de.classList.remove('vt-shock'); de.style.removeProperty('--sk-m0'); de.style.removeProperty('--sk-ms'); for (const l of layers) { l.el.style.viewTransitionName = ''; l.el.style.viewTransitionClass = ''; } if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
+          setTimeout(() => urls.forEach((u) => URL.revokeObjectURL(u)), 100);
+          if (shSkip === skipShock) shSkip = null; shBusy = false;
         };
-        raf = requestAnimationFrame(tick);
-      }).catch(() => {});
-      vt.finished.finally(finish);
-      setTimeout(finish, (DUR + 800) * K);   // 保險
+        const skipShock = () => { try { vt.skipTransition(); } catch (e) {} finish(); return vt.updateCallbackDone; };
+        shSkip = skipShock;
+        vt.ready.then(() => {
+          const STEP = 20, opt = { duration: DUR * K, fill: 'both', easing: 'linear' };
+          const sample = (fn) => { const kf = []; for (let t = 0; t <= DUR; t += STEP) kf.push({ offset: t / DUR, ...fn(t) }); if (kf[kf.length - 1].offset < 1) kf.push({ offset: 1, ...fn(DUR) }); return kf; };
+          const sz = `${MW}px ${MH}px`;
+          de.animate(masks.map((m, f) => ({ offset: f / FR, maskImage: m, webkitMaskImage: m, maskSize: sz, webkitMaskSize: sz, maskPosition: '0px 0px', webkitMaskPosition: '0px 0px', easing: 'steps(1, end)' })), { ...opt, pseudoElement: '::view-transition-new(root)' });   // 底色：方格跟著電流換
+          for (const l of layers) de.animate(masks.map((m, f) => ({ offset: f / FR, maskImage: m, webkitMaskImage: m, maskSize: sz, webkitMaskSize: sz, maskPosition: l.pos, webkitMaskPosition: l.pos, easing: 'steps(1, end)' })), { ...opt, pseudoElement: `::view-transition-new(${l.n})` });   // 介面同一組方格，對齊畫面位置
+          de.animate([{ opacity: 1 }, { opacity: 1 }], { pseudoElement: '::view-transition-group(shockfx)', duration: DUR * K });
+          gv.animate([{ opacity: 0 }, { opacity: 1, offset: 150 / DUR }, { opacity: 1, offset: (DUR - 250) / DUR }, { opacity: 0 }], { duration: DUR * K, fill: 'both' });   // 網格底圖淡入淡出
+          const t0 = performance.now();
+          const tick = (now) => { const t = window.__shockT ?? (now - t0) / K; if (window.__shockT != null) gv.getAnimations().forEach((x) => { x.pause(); x.currentTime = window.__shockT * K; }); frame(Math.min(t, DUR)); if (t < DUR || window.__shockT != null) raf = requestAnimationFrame(tick); };   // 逐格檢查用：設定 __shockT 定住時間
+          frame(0); raf = requestAnimationFrame(tick);
+        }).catch(() => {});
+        vt.finished.finally(finish);
+        setTimeout(finish, (DUR + 800) * K);   // 保險
+      });
     }
     /* 深淺色轉場（魔杖，約 1.45 秒）：魔杖在中央微微後收（光流沿杖身灌注），杖尖往前輕點，點下處泛起兩圈彗星色光環與一道鏡頭光暈，從中央燒開並噴出星塵與星光；配色取自彗星（青白、紫、粉橘），燒穿外緣是深藍紫夜空；魔杖一直留在畫面上，收尾才淡出（不顯示咒語字）。
        從杖尖燒穿舊畫面，洞向外不規則燒開（0.85 秒，由慢到快）：洞緣外側焦黑、洞緣一圈三色餘燼與白熱細線、少量火星與灰燼往上飄（WebGL＋2D 畫布逐幀畫）；不支援 WebGL 時改用預畫的墨色圖。Lumos 揭開淺色，Nox 揭開深色。
@@ -6168,203 +6210,56 @@ void main(){
     if ('requestIdleCallback' in window && document.startViewTransition
         && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       requestIdleCallback(() => { try { prepareWandArt(); getWandGl(); } catch { /* 按下切換時可直接換色 */ } });
-      const warmHole = () => requestIdleCallback(() => { try { wormGlPrep(); auroraGlPrep(); } catch { /* 點擊時再算 */ } });
-      warmHole(); addEventListener('resize', () => { clearTimeout(warmHole.t); warmHole.t = setTimeout(warmHole, 600); });   // 墨水圖與 WebGL 程式都先準備好，點擊時不卡
     }
-    /* 深淺色轉場（蟲洞，約 1.95 秒）：畫面上的物件一塊塊被吸進入口、在通道裡迎面擦身而過，再從出口飛回原位
-       ① 開門（0–0.3 秒）：中央張開發光的環形入口
-       ② 吸入（0.3–1.1 秒）：頁面底色先被裁成圓盤縮進入口；卡片、標題列、分類列依離中心遠近錯開，
-          各自沿螺旋軌跡被吸進去（邊轉、邊往入口傾斜、邊縮小、變模糊），後面露出通道
-       ③ 穿越（0.95–1.6 秒）：新配色的物件從通道深處一塊塊迎面飛來，帶透視傾斜放大，從鏡頭兩側擦身飛出畫面
-       ④ 出口（1.45–1.95 秒）：新底色從中央的圓擴張鋪滿，物件從中央飛回各自的位置落定（微微回彈），出口光環閃過
-       · 切深色＝藍紫通道、切淺色＝琥珀暖白通道
-       · 拆開：畫面內看得到的卡片（最多 24 張）、標題列、分類列各自設 view-transition-name（class wmo），成為獨立快照；
-         物件軌跡預先取樣成關鍵影格交給瀏覽器播放；底色（root 快照）、通道（.wm-bg，WebGL）、光效（.wm-fg，2D）每格更新
-       · 快照只用縮放、旋轉、位移、透視、遮罩、blur()（Chrome 158 起快照不套 SVG 濾鏡）；每一格只由時間 t 決定
-       · 不支援 View Transitions 或減少動態時直接切換；不支援 WebGL 時通道用純色底 */
-    const WORM_FS = `precision mediump float;
-uniform vec2 R;uniform float T,MODE,FLY;
-float h(float n){return fract(sin(n)*43758.5453);}
-void main(){
-  vec2 p=gl_FragCoord.xy-R*.5;float r=length(p),a=atan(p.y,p.x),m=min(R.x,R.y);
-  float z=m*.32/(r+m*.015);                                          /* 越靠中心越深 */
-  float sp=T*.0035*(1.+2.5*FLY);
-  float ring=pow(.5+.5*sin(z*5.-sp*7.),10.);                         /* 往外飛的光環 */
-  float seg=floor((a/6.2832+.5)*64.),st=h(seg);
-  float streak=smoothstep(.78,1.,st)*pow(fract(z*.35-sp*(.6+st)),10.)*(.25+FLY);
-  vec3 bg=MODE<.5?vec3(.015,.02,.07):vec3(.09,.06,.035);
-  vec3 c1=MODE<.5?vec3(.28,.42,1.):vec3(1.,.66,.3),c2=MODE<.5?vec3(.72,.36,1.):vec3(1.,.93,.78);
-  vec3 col=bg+mix(c1,c2,.5+.5*sin(a*3.+z*.7))*ring*.95+mix(c2,vec3(1.),.5)*streak+c2*exp(-r/(m*.05))*1.1;
-  gl_FragColor=vec4(min(col,vec3(1.)),1.);
-}`;
-    const wormGL = { cv: null, gl: null, pr: null, U: null };
-    function wormGlPrep() {
-      if (wormGL.gl && !wormGL.gl.isContextLost() && wormGL.pr) return wormGL;
-      const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
-      if (!gl) return null;
-      const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error('worm shader', gl.getShaderInfoLog(o)); return o; };
-      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, WORM_FS)); gl.linkProgram(pr);
-      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-      gl.useProgram(pr);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      const al = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-      const U = {}; for (const k of ['R', 'T', 'MODE', 'FLY']) U[k] = gl.getUniformLocation(pr, k);
-      cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); wormGL.pr = null; });
-      return Object.assign(wormGL, { cv, gl, pr, U });
-    }
-    function wormSwap(next, apply) {
+    /* 深淺色轉場（點陣，約 0.75 秒）：SaaS 日常切換用，短、斜向掃過、不閃
+       · 畫面切成約 4px 的細格；每格的門檻＝斜向位置（左上 0 → 右下 1）＋ 4×4 Bayer 抖動 × 漸層帶寬（BAND）
+       · 交界是一段抖動漸層帶：越靠前換過的格子越稀疏、越靠後越密，像印刷網點，新舊畫面自然融合
+       · 格子只有換／不換兩種，邊緣俐落（不柔化）；不疊顏色、不調亮度
+       · 遮罩：每格一個像素的小圖，預先算 36 張，用關鍵影格逐張切換（不用 WebGL，不讀畫面像素）
+       · 不支援 View Transitions 或減少動態時直接切換 */
+    function ditherSwap(next, apply, btn) {
       if (shBusy) return;
-      if (!document.startViewTransition || document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
+      if (!document.startViewTransition || document.hidden || document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
       shBusy = true;
-      const de = document.documentElement, dark = next === 'dark', W = innerWidth, H = innerHeight, M = Math.min(W, H), maxD = Math.hypot(W, H) / 2, C = [W / 2, H / 2];
-      const K = parseFloat(getComputedStyle(de).getPropertyValue('--dur')) || 1;   // 動畫速度設定（時間軸整條跟著縮放）
-      const cl = (x) => Math.max(0, Math.min(1, x)), seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
-      const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2), ein = (x) => x * x, eout = (x) => 1 - Math.pow(1 - x, 3);
-      const OPEN = 300, BG1 = 640, TRAV0 = 1050, TRAV1 = 1650, EXIT0 = 1500, END = 2000, SPIN = dark ? 1 : -1;
-      const rc = dark ? [180, 205, 255] : [255, 228, 180], cc = dark ? [190, 120, 255] : [255, 190, 110];   // 光環、速度線顏色
-      const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
-      const DISC = M * 0.42;   // 底色被裁成的圓盤半徑（快照座標）
-      let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-
-      /* ---- 拆開：畫面內看得到的物件各自成為一張快照 ---- */
-      const pick = [$('.top'), ...$$('#wall > .cell')].filter((el) => { if (!el || el.hidden) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W; }).slice(0, 26);
-      const objs = pick.map((el, i) => {
-        const r = el.getBoundingClientRect(), dx = r.left + r.width / 2 - C[0], dy = r.top + r.height / 2 - C[1], d = Math.hypot(dx, dy);
-        const ang = d > 8 ? Math.atan2(dy, dx) : rnd() * Math.PI * 2;
-        el.style.viewTransitionName = 'wmo-' + i; el.style.viewTransitionClass = 'wmo';
-        return { el, name: 'wmo-' + i, dx, dy, d, ux: Math.cos(ang), uy: Math.sin(ang), k: d / maxD, flyAt: 0, spin: (rnd() - 0.5) * 60 };
-      });
-      [...objs].sort(() => rnd() - 0.5).forEach((o, i, a) => { o.flyAt = TRAV0 + (i / Math.max(1, a.length - 1)) * 200; });   // 穿越時隨機順序迎面飛來
-
-      /* ---- 隧道內壁：依離中心遠近分三圈（遠＝前圈、近＝後圈），同一圈依原本的方向平均分佈；z＝深度（0＝前圈） ---- */
-      const RINGS = 3, Z0 = [0, 0.9, 2.2], RW = maxD * 0.72, SC = 0.55, TILT = -40;
-      const byD = [...objs].sort((a, b) => b.d - a.d), per = Math.ceil(byD.length / RINGS);
-      byD.forEach((o, i) => { o.ring = Math.min(RINGS - 1, Math.floor(i / per)); });
-      for (let j = 0; j < RINGS; j++) {
-        const g = objs.filter((o) => o.ring === j).sort((a, b) => Math.atan2(a.uy, a.ux) - Math.atan2(b.uy, b.ux));
-        g.forEach((o, i) => { o.th = (g.length ? Math.atan2(g[0].uy, g[0].ux) : 0) + j * 0.6 + i * 2 * Math.PI / g.length; });
+      const de = document.documentElement, W = innerWidth, H = innerHeight, K = parseFloat(getComputedStyle(de).getPropertyValue('--dur')) || 1;
+      const b = btn?.getBoundingClientRect?.(), ox = b ? b.left + b.width / 2 : W - 40, oy = b ? b.top + b.height / 2 : 40;
+      const DUR = 750, CELL = 4, BAND = 0.32, FR = 36;   // BAND：抖動漸層帶的寬度（佔整段距離的比例）
+      const C = Math.ceil(W / CELL), R = Math.ceil(H / CELL), cw = W / C, ch = H / R;
+      const BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+      const DMAX = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy));
+      const th = new Float32Array(C * R);
+      for (let j = 0; j < R; j++) for (let i = 0; i < C; i++) th[j * C + i] = ((i + .5) * cw + (j + .5) * ch) / (W + H) + ((BY[(j & 3) * 4 + (i & 3)] + .5) / 16 - .5) * BAND;
+      const prog = (t) => { const x = Math.min(1, Math.max(0, t / DUR)); return (x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2) * (1 + BAND) - BAND / 2; };   // −BAND/2 → 1＋BAND/2：頭尾都乾淨
+      const mc = document.createElement('canvas'); mc.width = C; mc.height = R; const mx = mc.getContext('2d'), im = mx.createImageData(C, R);
+      const masks = [];
+      for (let f = 0; f <= FR; f++) {
+        const p = prog(f / FR * DUR);
+        for (let k = 0; k < C * R; k++) { im.data[k * 4] = im.data[k * 4 + 1] = im.data[k * 4 + 2] = 255; im.data[k * 4 + 3] = th[k] < p ? 255 : 0; }
+        mx.putImageData(im, 0, 0); masks.push(`url(${mc.toDataURL()})`);
       }
-      const nrm = (d) => ((d + 540) % 360) - 180;   // 角度換到 -180～180，轉最短的方向
-      // 內壁上的位置：z 越深越靠中心、越小；卡片沿內壁切線擺放、往隧道深處倒
-      const wall = (o, z, rot) => {
-        const s = 1 / (1 + Math.max(-0.95, z)), a = o.th + rot, R = RW * s;
-        return { x: Math.cos(a) * R - o.dx, y: Math.sin(a) * R - o.dy, rz: nrm(a * 180 / Math.PI + 90), rx: TILT, s: SC * s };
-      };
-      const mix = (p, k) => ({ x: lerp(0, p.x, k), y: lerp(0, p.y, k), rz: lerp(0, p.rz, k), rx: lerp(0, p.rx, k), s: lerp(1, p.s, k) });   // 原位 → 內壁
-      const tw = (p) => `perspective(900px) translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) rotateZ(${p.rz.toFixed(1)}deg) rotateX(${p.rx.toFixed(1)}deg) scale(${p.s.toFixed(4)})`;
-
-      /* ---- 物件軌跡（t＝毫秒，回傳 transform／opacity／filter）---- */
-      // 吸入：先往外散開貼上內壁，再由最深的一圈開始，一圈圈沿內壁滑進中心點（邊滑邊轉）
-      const pullAt = (o, t) => {
-        const v = io(seg(t, 120 + 40 * o.ring, 520 + 40 * o.ring));
-        const a0 = 560 + (RINGS - 1 - o.ring) * 110, u = seg(t, a0, a0 + 420), e = ein(u);
-        const z = Z0[o.ring] + 9 * e, rot = SPIN * (0.25 * v + 1.6 * e), w = wall(o, z, rot);
-        return { transform: tw(u > 0 ? w : mix(w, v)), opacity: cl(1 - (z - 5) / 4), filter: `blur(${(1.2 * v + 4 * e).toFixed(2)}px)` };
-      };
-      // 穿越：從深處沿內壁往外飛，擦過鏡頭飛出畫面；出口：從前圈內壁滑回原位落定
-      const FLYD = 360, LANDD = 400;
-      const newAt = (o, t) => {
-        const fe = o.flyAt + FLYD, l0 = Math.max(EXIT0 + 60 * o.k, fe);   // 飛完才落定
-        const hidden = { transform: tw(wall(o, 9, 0)), opacity: 0, filter: 'blur(0px)' };
-        if (t < o.flyAt) return hidden;
-        if (t < fe) {
-          const f = seg(t, o.flyAt, fe), z = lerp(9, -0.75, Math.pow(f, 1.6));
-          return { transform: tw(wall(o, z, SPIN * -1.2 * (1 - f))), opacity: f < 0.15 ? f / 0.15 : f > 0.85 ? (1 - f) / 0.15 : 1, filter: `blur(${(f > 0.6 ? (f - 0.6) * 12 : 0).toFixed(2)}px)` };
-        }
-        if (t < l0) return hidden;
-        const u = seg(t, l0, l0 + LANDD), e = eout(u), back = u < 0.8 ? 0 : (u - 0.8) / 0.2;
-        const p = mix(wall(o, 1.2, SPIN * 0.3), 1 - e);
-        p.s *= 1 + 0.04 * Math.sin(Math.PI * Math.min(1, back * 1.0)) * (u > 0.8 ? 1 : 0);   // 落定時微微回彈
-        return { transform: tw(p), opacity: cl(u / 0.3), filter: `blur(${(4 * (1 - e)).toFixed(2)}px)` };
-      };
-
-      /* ---- 底色（root 快照）：舊＝裁成圓盤旋轉縮進入口；新＝出口時從中央的圓擴張 ---- */
-      const rootOld = (t) => {
-        const p = seg(t, OPEN, BG1), pe = ein(p), s = t < OPEN ? 1 - 0.03 * io(seg(t, 0, OPEN)) : lerp(0.97, 0.04, pe);
-        const mR = t < OPEN ? maxD + 40 : lerp(maxD + 40, DISC, eout(seg(t, OPEN, OPEN + 220)));
-        return { s, rot: SPIN * 160 * pe * pe, mR, blur: 7 * p, br: 1 + 0.12 * pe, vis: t < BG1 };
-      };
-      const Q = (t) => (maxD + 30) * eout(seg(t, EXIT0 - 50, END - 150));   // 新底色的圓
-      const fringe = (t) => t < OPEN ? 0 : t < BG1 ? 5 * seg(t, OPEN, BG1) : 5 * (1 - seg(t, EXIT0, END));
-      const FLY = (t) => t < OPEN ? 0 : t < TRAV0 ? seg(t, OPEN, TRAV0) : t < TRAV1 ? 1 : 1 - seg(t, TRAV1, END);
-
-      /* ---- 圖層：通道（下）與光效（上） ---- */
-      const DPR = Math.min(1.5, devicePixelRatio || 1);
-      const bg = document.createElement('div'); bg.className = 'wm-bg'; bg.setAttribute('aria-hidden', 'true');
-      const fg = document.createElement('div'); fg.className = 'wm-fg'; fg.setAttribute('aria-hidden', 'true');
-      const fc = document.createElement('canvas'); fc.width = Math.round(W * DPR); fc.height = Math.round(H * DPR); fg.append(fc);
-      const g2 = fc.getContext('2d');
-      let G = null; try { G = wormGlPrep(); } catch (e) { G = null; }
-      if (G) { G.cv.width = Math.round(W * DPR); G.cv.height = Math.round(H * DPR); bg.append(G.cv); }
-      else bg.style.background = dark ? '#05060f' : '#171008';
-      const streaks = Array.from({ length: 90 }, () => ({ a: rnd() * Math.PI * 2, o: rnd(), w: 0.6 + rnd() * 1.6, sp: 0.6 + rnd() * 0.8 }));
-      const paintBg = (t) => {
-        if (!G) return;
-        const { gl, U } = G;
-        gl.viewport(0, 0, G.cv.width, G.cv.height);
-        gl.uniform2f(U.R, G.cv.width, G.cv.height); gl.uniform1f(U.T, t); gl.uniform1f(U.MODE, dark ? 0 : 1); gl.uniform1f(U.FLY, FLY(t));
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      };
-      const ring = (R, a, widths) => { for (const [w, k] of widths) { g2.lineWidth = w; g2.strokeStyle = rgba(rc, k * a); g2.beginPath(); g2.arc(C[0], C[1], R, 0, Math.PI * 2); g2.stroke(); } };
-      const paintFg = (t, ro) => {
-        g2.setTransform(DPR, 0, 0, DPR, 0, 0); g2.clearRect(0, 0, W, H); g2.globalCompositeOperation = 'lighter'; g2.lineCap = 'round';
-        // 入口光環：開門時張開，吸入時貼著底色圓盤邊緣縮進去，之後留一圈小入口給物件鑽
-        const P = t < OPEN ? M * 0.12 * io(seg(t, 0, OPEN)) : ro.vis ? Math.max(M * 0.05, ro.mR * ro.s) : M * 0.05;
-        const pa = t < OPEN ? seg(t, 0, OPEN) : 1 - seg(t, TRAV0 + 100, TRAV0 + 300);
-        if (pa > 0) ring(P, pa, [[16, 0.12], [7, 0.35], [2.5, 0.95]]);
-        // 速度線：吸入時往中心流、穿越時往外飛
-        const fly = FLY(t), inward = t < TRAV0;
-        if (fly > 0) for (const q of streaks) {
-          const u = (q.o + t * 0.0012 * q.sp * (inward ? 1 : 2.4)) % 1, d = inward ? 1 - u : u;
-          const r1 = M * 0.05 + d * maxD, r0 = r1 - (inward ? -1 : 1) * (30 + 120 * fly * d), a = Math.sin(Math.PI * u) * 0.55 * fly;
-          g2.lineWidth = q.w; g2.strokeStyle = rgba(cc, a);
-          g2.beginPath(); g2.moveTo(C[0] + Math.cos(q.a) * r0, C[1] + Math.sin(q.a) * r0); g2.lineTo(C[0] + Math.cos(q.a) * r1, C[1] + Math.sin(q.a) * r1); g2.stroke();
-        }
-        // 出口光環：貼著新底色的圓往外閃過
-        const ex = seg(t, EXIT0, END);
-        if (ex > 0 && ex < 1) ring(Math.max(M * 0.05, Q(t)), Math.pow(1 - ex, 1.2), [[22, 0.1], [8, 0.3], [2.5, 0.8]]);
-      };
-      const set = (k, v) => de.style.setProperty(k, v);
-      const frame = (t) => {
-        const o = rootOld(t);
-        set('--wm-os', o.s.toFixed(4)); set('--wm-or', o.rot.toFixed(2) + 'deg'); set('--wm-om', (o.vis ? o.mR : 0).toFixed(1) + 'px');
-        set('--wm-ob', o.blur.toFixed(2) + 'px'); set('--wm-obr', o.br.toFixed(3));
-        const q = Q(t), ns = lerp(1.08, 1, eout(seg(t, EXIT0, END)));
-        set('--wm-ns', ns.toFixed(4)); set('--wm-nr', '0deg'); set('--wm-nx', '0px'); set('--wm-ny', '0px'); set('--wm-nb', '0px'); set('--wm-nbr', '1');
-        set('--wm-nm', q <= 0 ? 'linear-gradient(transparent, transparent)' : `radial-gradient(circle at 50% 50%, #000 ${Math.max(0, q / ns - 24).toFixed(1)}px, transparent ${(q / ns).toFixed(1)}px)`);
-        set('--wm-ca', fringe(t).toFixed(2) + 'px');
-        paintBg(t); paintFg(t, o);
-      };
-      window.__wormFrame = frame;   // 逐格檢查用：__wormFrame(t)
-
-      de.classList.add('vt-worm');
-      frame(0);
-      const vt = document.startViewTransition(() => { apply(); if (!done) document.body.append(bg, fg); });   // 連點時這段已被跳過並收尾：不再加特效層
-      let raf = 0, done = false, animStart = 0;
-      const VARS = ['--wm-os', '--wm-or', '--wm-om', '--wm-ob', '--wm-obr', '--wm-ns', '--wm-nr', '--wm-nx', '--wm-ny', '--wm-nb', '--wm-nbr', '--wm-nm', '--wm-ca'];
-      const finish = () => {
-        if (done) return; done = true; cancelAnimationFrame(raf); bg.remove(); fg.remove(); de.classList.remove('vt-worm'); delete window.__wormFrame;
-        for (const k of VARS) de.style.removeProperty(k);
-        for (const o of objs) { o.el.style.viewTransitionName = ''; o.el.style.viewTransitionClass = ''; }
-        if (G && !G.gl.isContextLost()) { G.gl.clearColor(0, 0, 0, 0); G.gl.clear(G.gl.COLOR_BUFFER_BIT); }   // 共用畫布：清空，下次轉場重用
-        if (shSkip === skipWorm) shSkip = null; shBusy = false;
-      };
-      const skipWorm = () => { try { vt.skipTransition(); } catch (e) {} finish(); return vt.updateCallbackDone; };
-      shSkip = skipWorm;
-      vt.ready.then(() => {
-        const opt = { duration: END * K, fill: 'both', easing: 'linear' }, STEP = 30;
-        const sample = (fn) => { const kf = []; for (let t = 0; t <= END; t += STEP) kf.push({ offset: t / END, ...fn(t) }); if (kf[kf.length - 1].offset < 1) kf.push({ offset: 1, ...fn(END) }); return kf; };
-        de.animate([{ opacity: 1 }, { opacity: 1 }], { ...opt, pseudoElement: '::view-transition-group(root)' });   // 撐住轉場到 END
-        for (const o of objs) {
-          de.animate(sample((t) => pullAt(o, t)), { ...opt, pseudoElement: `::view-transition-old(${o.name})` });
-          de.animate(sample((t) => newAt(o, t)), { ...opt, pseudoElement: `::view-transition-new(${o.name})` });
-        }
-        const t0 = animStart = performance.now();
-        const tick = (now) => { const t = (now - t0) / K; if (t >= END) { frame(END); return; } frame(t); raf = requestAnimationFrame(tick); };
-        raf = requestAnimationFrame(tick);
-      }).catch(() => {});
-      vt.finished.finally(() => setTimeout(finish, animStart ? Math.max(0, END * K - (performance.now() - animStart)) : 0));
-      setTimeout(finish, (END + 800) * K);   // 保險
+      // 先把遮罩圖解碼完再開始轉場（沒解碼完的影格會整張缺遮罩，變成新舊畫面半透明疊在一起）；等待期間再按一次就直接換色
+      let cancelled = false;
+      const skipWait = () => { cancelled = true; shSkip = null; shBusy = false; apply(); return Promise.resolve(); };
+      shSkip = skipWait;
+      Promise.all(masks.map((m) => { const im = new Image(); im.src = m.slice(4, -1); return im.decode().catch(() => {}); })).then(() => {
+        if (cancelled) return;
+        de.classList.add('vt-dither');
+        let done = false;
+        const vt = document.startViewTransition(apply);
+        const finish = () => {
+          if (done) return; done = true; de.classList.remove('vt-dither');
+          if (shSkip === skipDither) shSkip = null; shBusy = false;
+        };
+        const skipDither = () => { try { vt.skipTransition(); } catch (e) {} finish(); return vt.updateCallbackDone; };
+        shSkip = skipDither;
+        vt.ready.then(() => {
+          const kf = masks.map((m, f) => ({ offset: f / FR, maskImage: m, webkitMaskImage: m }));
+          const a = de.animate(kf, { pseudoElement: '::view-transition-new(root)', duration: DUR * K, fill: 'both', easing: 'linear' });
+          if (window.__ditherT != null) { a.pause(); a.currentTime = window.__ditherT * K; }   // 逐格檢查用：設定 __ditherT 定住時間
+        }).catch(() => {});
+        vt.finished.finally(finish);
+        setTimeout(finish, (DUR + 800) * K);   // 保險
+      });
     }
     let want = null, queue = Promise.resolve(), queued = false;   // want：最後要求的深淺色（轉場還沒換色時再按，也以它為準）
     tb.addEventListener('click', () => {
@@ -6378,7 +6273,7 @@ void main(){
         const mine = queue = queue.then(() => p).catch(() => {}).then(apply).finally(() => { if (queue === mine) queued = false; });
         return;
       }
-      ({ worm: wormSwap, aurora: auroraSwap, wand: wandSwap }[root.dataset.themeFx] || dimSwap)(next, apply, tb);
+      ({ dither: ditherSwap, shock: shockSwap, wand: wandSwap }[root.dataset.themeFx] || dimSwap)(next, apply, tb);
     });
     new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
@@ -9232,7 +9127,7 @@ void main(){
     let lastAuto = null;
     const glassAlpha = () => 50 + Math.max(0, 10 - theme.style.blur) * 3;   // 模糊 10px 以下：每少 1px 底色加濃 3%（0px 時 80%）
     function apply() {
-      document.documentElement.dataset.themeFx = ({ slash: 'aurora', hole: 'worm' }[theme.motion.themeFx] || (['worm', 'aurora', 'wand'].includes(theme.motion.themeFx) ? theme.motion.themeFx : 'dim'));   // 舊的黑洞（hole）改成蟲洞   // 深淺色轉場：右上角按鈕讀這個
+      document.documentElement.dataset.themeFx = ({ slash: 'shock', aurora: 'shock', domain: 'shock', explode: 'shock', hole: 'dither', worm: 'dither', battle: 'dither', film: 'dither', glass: 'dither' }[theme.motion.themeFx] || (['dither', 'shock', 'wand'].includes(theme.motion.themeFx) ? theme.motion.themeFx : 'dim'));   // 舊的黑洞（hole）、蟲洞（worm）、戰鬥（battle）、老片（film）、玻璃（glass）改成點陣；極光（aurora、slash）、展域（domain）、分解（explode）改成電擊   // 深淺色轉場：右上角按鈕讀這個
       // 舊版存過的風格（寫實、手繪）已移除：改回標準
       // 舊版的「緊湊」風格改成間距「緊」
       if (theme.style.ui === 'compact') { theme.style.ui = 'standard'; theme.layout.density = 'compact'; }
@@ -10523,7 +10418,7 @@ void main(){
       { cat: 'motion', key: 'enter', label: '進場效果', paths: ['motion.enter'],
         ui: () => pick('進場效果', [['line', '浮線'], ['fly', '飛入'], ['smoke', '煙霧'], ['stack', '疊放']], (v) => ({ fly: 'fly', smoke: 'smoke', tile: 'smoke', stack: 'stack' }[theme.motion.enter] || 'line') === v, (v) => { theme.motion.enter = v; }, () => requestAnimationFrame(() => replayEnter())) },
       { cat: 'motion', key: 'themeFx', label: '深淺色轉場', paths: ['motion.themeFx'],
-        ui: () => pick('深淺色轉場', [['dim', '亮度'], ['wand', '魔杖'], ['aurora', '極光'], ['worm', '蟲洞']], (v) => ({ worm: 'worm', hole: 'worm', aurora: 'aurora', slash: 'aurora', wand: 'wand' }[theme.motion.themeFx] || 'dim') === v, (v) => { theme.motion.themeFx = v; }) },
+        ui: () => pick('深淺色轉場', [['dim', '亮度'], ['wand', '魔杖'], ['shock', '電擊'], ['dither', '點陣']], (v) => ({ dither: 'dither', glass: 'dither', film: 'dither', battle: 'dither', worm: 'dither', hole: 'dither', aurora: 'shock', slash: 'shock', domain: 'shock', explode: 'shock', shock: 'shock', wand: 'wand' }[theme.motion.themeFx] || 'dim') === v, (v) => { theme.motion.themeFx = v; }) },
       { cat: 'layout', key: 'cols', label: '每列卡片數', paths: ['layout.cols'], ui: () => seg('layout.cols', [[2, '2'], [3, '3'], [4, '4'], [5, '5']], '每列卡片數') },
       { cat: 'layout', key: 'density', label: '疏密', paths: ['layout.density'], ui: () => seg('layout.density', [['compact', '緊'], ['standard', '標準'], ['relaxed', '鬆']], '疏密') },
       { cat: 'layout', key: 'shown', label: '顯示的元件', paths: ['layout.hidden'], block: true, lr: false, ui: shownEl },
@@ -11750,6 +11645,7 @@ ${stamp()}
     const open = (on) => {
       // 切換捲動容器（視窗 ↔ 內容區）時保留捲動位置
       const wide = matchMedia('(min-width: 761px)').matches, y = on ? scrollY : document.body.scrollTop;
+      document.body.classList.add('top-snap'); requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('top-snap')));   // 頂部列直接跳到新寬度
       cz.classList.toggle('open', on); cz.inert = !on; document.body.classList.toggle('cz-open', on);
       if (on) czReveal = true; else { aff(null); cz.classList.remove('kbd', 'tall'); $('#cz-grab').setAttribute('aria-expanded', 'false'); }
       if (wide) { if (on) document.body.scrollTop = y; else scrollTo(0, y); }

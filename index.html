@@ -3568,13 +3568,11 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation-duration:
 .vt-dither::view-transition-new(root) { z-index: 2; image-rendering: pixelated; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .vt-dither * { transition: none !important; }
 body.top-snap .top { transition: none !important; }   /* 外觀面板開關的那一刻：捲動容器換了，頂部列直接到新寬度，不從舊寬度滑過來（滑的途中會被內容區裁掉） */   /* 新畫面直接是新配色，不跑元件自己的顏色過渡 */
-/* 深淺色轉場：電擊（shockSwap）——全域電網（電流在介面底下）：畫面浮現一層淡淡的電路網格，電流從多個點同時沿網格線流向四面八方；一格的四個角都通電（形成迴路）就換成新配色，整頁（含卡片）一格一格跟著電流換。
-   換色遮罩是預先畫好的方格圖（背景執行緒編碼，逐張關鍵影格切換）；頂部列、分類列、卡片區各一張快照疊在電流上面（不拆個別卡片，避免卡頓）；網格與電流畫在 .sk-fx 畫布。只改形狀、不改亮度，不閃光 */
+/* 深淺色轉場：電擊（shockSwap）——全域電網（電流在介面底下）：畫面浮現一層淡淡的電路網格，電流從多個點同時沿網格線流向四面八方；整頁在電流擴散期間柔和淡入新配色。
+   頂部列、分類列、卡片區各一張快照疊在電流上面（不拆個別卡片，避免卡頓）；網格與電流畫在 .sk-fx 畫布。只改形狀、不改亮度，不閃光 */
 .vt-shock::view-transition-old(root), .vt-shock::view-transition-new(root), .vt-shock::view-transition-old(*.shk), .vt-shock::view-transition-new(*.shk), ::view-transition-group(shockfx), ::view-transition-old(shockfx), ::view-transition-new(shockfx) { animation: none; mix-blend-mode: normal; }
 .vt-shock::view-transition-group(root) { animation: none; z-index: 1; }
 .vt-shock::view-transition-group(*.shk) { animation: none; z-index: 3; }   /* 介面在電流上面：電流只在縫隙、頁面底色流動 */
-.vt-shock::view-transition-new(*.shk) { -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-image: var(--sk-m0); mask-image: var(--sk-m0); -webkit-mask-size: var(--sk-ms); mask-size: var(--sk-ms); }
-.vt-shock::view-transition-new(root) { -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-image: var(--sk-m0); mask-image: var(--sk-m0); -webkit-mask-size: var(--sk-ms); mask-size: var(--sk-ms); }   /* 動畫還沒接手前先用第一張（全遮住），任何一格延遲都不會露出整片新畫面 */
 ::view-transition-group(shockfx) { z-index: 2; }
 .vt-shock * { transition: none !important; }
 .sk-fx { position: fixed; inset: 0; z-index: 200; pointer-events: none; overflow: hidden; view-transition-name: shockfx; }
@@ -5325,17 +5323,17 @@ window.B4 = (() => {
     try { const saved = localStorage.getItem('wall-theme'); if (saved === 'light' || saved === 'dark') root.dataset.theme = saved; } catch (e) {}
     /* 深淺色轉場（電擊，約 1.15 秒）：全域電網
        · 網格：約 56px 一格，預先畫成靜態圖；0–0.15 秒淡入、最後 0.25 秒淡出（很淡，只當電路底圖）
-       · 效能：電流不用陰影模糊，同一透明度的線段合成一條路徑畫；換色遮罩 31 張
+       · 效能：電流不用陰影模糊，同一透明度的線段合成一條路徑畫；不用換色遮罩，按下就開始
        · 電流層用 WebGL：片段著色器逐像素算每條線的電流芯、光暈與電流頭（白熱），走過的線依時間漸淡；不支援 WebGL 時退回 Canvas 2D
        · 電流：從 4 個隨機交點同時出發（起跑時間錯開 0–0.12 秒），在交點圖上做多源最短路徑（邊成本隨機），電流頭沿每段線跑到下一個交點，走過的線留 0.35 秒漸淡的軌跡
-       · 換色：一格的四個角都通電就算形成迴路，那一格在 0.26 秒內柔和淡入新配色（不瞬間切換，避免頻閃），卡片跟著所在的格子換
+       · 換色：整頁（底色、頂部列、分類列、卡片區）在 0.2–0.82 秒柔和淡入新配色，電流先通過、畫面跟著亮起；不用方格，沒有遮罩載入的閃爍風險
        · 不支援 View Transitions 或減少動態時直接切換 */
     function shockSwap(next, apply) {
       if (shBusy) return;
       if (!document.startViewTransition || document.hidden || document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
       shBusy = true;
       const de = document.documentElement, W = innerWidth, H = innerHeight, K = parseFloat(getComputedStyle(de).getPropertyValue('--dur')) || 1;
-      const BS = 56, T0 = 60, T1 = 700, DUR = 1150, RAMP = 260, TRAIL = 350, FR = 30;
+      const BS = 56, T0 = 60, T1 = 700, DUR = 1150, TRAIL = 350, F0 = 200, F1 = 820;   // F0–F1：整頁淡入新配色的時間
       const C = Math.ceil(W / BS), R = Math.ceil(H / BS), NC = C + 1, NR = R + 1, NN = NC * NR;
       const cl = (x) => Math.min(1, Math.max(0, x));
       let seed = 9; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -5350,13 +5348,6 @@ window.B4 = (() => {
       let dmax = 0; for (let k = 0; k < NN; k++) dmax = Math.max(dmax, dist[k]);
       const at = new Float64Array(NN); for (let k = 0; k < NN; k++) at[k] = T0 + (T1 - T0) * dist[k] / dmax;   // 交點通電時間
       const pt = (k) => [(k % NC) * BS, ((k / NC) | 0) * BS];
-      // 每格換色時間＝四個角裡最晚通電的那一個
-      const sw = new Float64Array(C * R);
-      for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) sw[y * C + x] = Math.max(at[y * NC + x], at[y * NC + x + 1], at[(y + 1) * NC + x], at[(y + 1) * NC + x + 1]);
-      // 遮罩每格畫成 14×14 像素（放大 4 倍），邊緣模糊只剩約 4px，方格俐落（遮罩不吃 image-rendering）
-      const MS = 14, masks = [], blobs = [];
-      for (let f = 0; f <= FR; f++) { const t = f / FR * DUR, mc = new OffscreenCanvas(C * MS, R * MS), mx = mc.getContext('2d'); for (let k = 0; k < C * R; k++) { const a = cl((t - sw[k]) / RAMP); if (a > 0) { mx.fillStyle = `rgba(255,255,255,${(a * a * (3 - 2 * a)).toFixed(3)})`; mx.fillRect((k % C) * MS, ((k / C) | 0) * MS, MS, MS); } } blobs.push(mc.convertToBlob()); }   // PNG 編碼在背景做，點擊不卡
-      const MW = C * BS, MH = R * BS;
       const DPR = Math.min(1.5, devicePixelRatio || 1);
       const fx = document.createElement('div'); fx.className = 'sk-fx'; fx.setAttribute('aria-hidden', 'true');
       let cv = document.createElement('canvas'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); fx.append(cv);
@@ -5436,34 +5427,20 @@ void main() {
         g.globalAlpha = 0.3; g.strokeStyle = acc; g.lineWidth = 5; g.stroke(hp);
         g.globalAlpha = 1; g.fillStyle = '#fff'; g.fill(hp); g.lineWidth = 1.6; g.strokeStyle = acc; g.stroke(hp);   // 電流頭：白芯、主色外框
       };
-      // 先把遮罩圖編碼、解碼完再開始轉場；等待期間再按一次就直接換色
-      let cancelled = false;
-      shSkip = () => { cancelled = true; shSkip = null; shBusy = false; apply(); return Promise.resolve(); };
-      const urls = [];
-      Promise.all(blobs).then((bs) => Promise.all(bs.map((b) => { const u = URL.createObjectURL(b); urls.push(u); masks.push(`url(${u})`); const img = new Image(); img.src = u; return img.decode().catch(() => {}); }))).then(() => new Promise((res) => {
-        const pre = document.createElement('div'); pre.setAttribute('aria-hidden', 'true');
-        pre.style.cssText = 'position:fixed;left:0;top:0;width:4px;height:4px;opacity:0.01;pointer-events:none;background-size:4px 4px;background-image:' + masks.join(',');
-        document.body.append(pre); requestAnimationFrame(() => requestAnimationFrame(() => { pre.remove(); res(); }));   // 先畫過一次，轉場中不會有圖還沒好的空檔
-      })).then(() => {
-        if (cancelled) { urls.forEach((u) => URL.revokeObjectURL(u)); return; }
-        const layers = [['.top', 'shk-top'], ['#wf', 'shk-wf'], ['#wall', 'shk-wall']].map(([q, n]) => { const el = $(q); if (!el || !el.getClientRects().length) return null; const r = el.getBoundingClientRect(); el.style.viewTransitionName = n; el.style.viewTransitionClass = 'shk'; return { el, n, pos: `${(-r.left).toFixed(1)}px ${(-r.top).toFixed(1)}px` }; }).filter(Boolean);
-        de.style.setProperty('--sk-m0', masks[0]); de.style.setProperty('--sk-ms', `${MW}px ${MH}px`);
+      const layers = [['.top', 'shk-top'], ['#wf', 'shk-wf'], ['#wall', 'shk-wall']].map(([q, n]) => { const el = $(q); if (!el || !el.getClientRects().length) return null; el.style.viewTransitionName = n; el.style.viewTransitionClass = 'shk'; return { el, n }; }).filter(Boolean);
         de.classList.add('vt-shock');
         let done = false, raf = 0;
         const vt = document.startViewTransition(() => { apply(); if (!done) document.body.append(fx); });
         const finish = () => {
-          if (done) return; done = true; cancelAnimationFrame(raf); fx.remove(); de.classList.remove('vt-shock'); de.style.removeProperty('--sk-m0'); de.style.removeProperty('--sk-ms'); for (const l of layers) { l.el.style.viewTransitionName = ''; l.el.style.viewTransitionClass = ''; } if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
-          setTimeout(() => urls.forEach((u) => URL.revokeObjectURL(u)), 100);
+          if (done) return; done = true; cancelAnimationFrame(raf); fx.remove(); de.classList.remove('vt-shock'); for (const l of layers) { l.el.style.viewTransitionName = ''; l.el.style.viewTransitionClass = ''; } if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
           if (shSkip === skipShock) shSkip = null; shBusy = false;
         };
         const skipShock = () => { try { vt.skipTransition(); } catch (e) {} finish(); return vt.updateCallbackDone; };
         shSkip = skipShock;
         vt.ready.then(() => {
-          const STEP = 20, opt = { duration: DUR * K, fill: 'both', easing: 'linear' };
-          const sample = (fn) => { const kf = []; for (let t = 0; t <= DUR; t += STEP) kf.push({ offset: t / DUR, ...fn(t) }); if (kf[kf.length - 1].offset < 1) kf.push({ offset: 1, ...fn(DUR) }); return kf; };
-          const sz = `${MW}px ${MH}px`;
-          de.animate(masks.map((m, f) => ({ offset: f / FR, maskImage: m, webkitMaskImage: m, maskSize: sz, webkitMaskSize: sz, maskPosition: '0px 0px', webkitMaskPosition: '0px 0px', easing: 'steps(1, end)' })), { ...opt, pseudoElement: '::view-transition-new(root)' });   // 底色：方格跟著電流換
-          for (const l of layers) de.animate(masks.map((m, f) => ({ offset: f / FR, maskImage: m, webkitMaskImage: m, maskSize: sz, webkitMaskSize: sz, maskPosition: l.pos, webkitMaskPosition: l.pos, easing: 'steps(1, end)' })), { ...opt, pseudoElement: `::view-transition-new(${l.n})` });   // 介面同一組方格，對齊畫面位置
+          const opt = { duration: DUR * K, fill: 'both', easing: 'linear' };
+          const fade = [{ opacity: 0 }, { opacity: 0, offset: F0 / DUR, easing: 'cubic-bezier(.4, 0, .2, 1)' }, { opacity: 1, offset: F1 / DUR }, { opacity: 1 }];   // 電流起跑後整頁柔和淡入、電流跑完前完成
+          for (const n of ['root', ...layers.map((l) => l.n)]) de.animate(fade, { ...opt, pseudoElement: `::view-transition-new(${n})` });
           de.animate([{ opacity: 1 }, { opacity: 1 }], { pseudoElement: '::view-transition-group(shockfx)', duration: DUR * K });
           gv.animate([{ opacity: 0 }, { opacity: 1, offset: 150 / DUR }, { opacity: 1, offset: (DUR - 250) / DUR }, { opacity: 0 }], { duration: DUR * K, fill: 'both' });   // 網格底圖淡入淡出
           const t0 = performance.now();
@@ -5472,7 +5449,6 @@ void main() {
         }).catch(() => {});
         vt.finished.finally(finish);
         setTimeout(finish, (DUR + 800) * K);   // 保險
-      });
     }
     /* 深淺色轉場（魔杖，約 1.45 秒）：魔杖在中央微微後收（光流沿杖身灌注），杖尖往前輕點，點下處泛起兩圈彗星色光環與一道鏡頭光暈，從中央燒開並噴出星塵與星光；配色取自彗星（青白、紫、粉橘），燒穿外緣是深藍紫夜空；魔杖一直留在畫面上，收尾才淡出（不顯示咒語字）。
        從杖尖燒穿舊畫面，洞向外不規則燒開（0.85 秒，由慢到快）：洞緣外側焦黑、洞緣一圈三色餘燼與白熱細線、少量火星與灰燼往上飄（WebGL＋2D 畫布逐幀畫）；不支援 WebGL 時改用預畫的墨色圖。Lumos 揭開淺色，Nox 揭開深色。

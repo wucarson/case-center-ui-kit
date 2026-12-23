@@ -1837,6 +1837,107 @@ fieldset.ly-panel { margin: 0; border: 0; }
 .dw-kv dt { color: var(--weak); }
 .dw-kv dd { margin: 0; color: var(--ink); }
 
+/* 標籤 Label（.lbl）：不帶狀態意義的小標籤（分類、類型、數量）。預設中性；語氣 pri／ok／warn／bad；ol 外框；sm 小；pill 圓角；可放圖示、數字（b） */
+.lbl { --lb-fg: var(--label); --lb-bg: var(--soft); display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; height: 24px; padding: 0 8px; box-sizing: border-box; border: 1px solid transparent; border-radius: var(--r-sm); background: var(--lb-bg); color: var(--lb-fg); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; line-height: 1; white-space: nowrap; vertical-align: middle; font-variant-numeric: tabular-nums; }
+.lbl > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lbl > svg { flex: none; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lbl > b { flex: none; font-weight: 700; color: var(--ink); }
+.lbl.sm { height: 20px; padding: 0 6px; gap: 3px; }
+.lbl.pill { border-radius: var(--r-pill); }
+.lbl.pri { --lb-fg: var(--primary-dark); --lb-bg: var(--tint); }
+.lbl.ok { --lb-fg: var(--ok-fg); --lb-bg: var(--ok-bg); }
+.lbl.warn { --lb-fg: var(--warn-fg); --lb-bg: var(--warn-bg); }
+.lbl.bad { --lb-fg: var(--danger-fg); --lb-bg: var(--danger-bg); }
+.lbl:is(.pri, .ok, .warn, .bad) > b { color: inherit; }
+.lbl.ol { background: transparent; border-color: color-mix(in srgb, var(--lb-fg) 34%, transparent); }
+.lbls { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+
+/* 分隔線 Divider（.dvd）：先用間距分組，不夠才用線。橫向 hr.dvd；直向 .dvd.v（放在一排項目之間）；帶文字 .dvd-t */
+.dvd { flex: none; display: block; width: 100%; height: 1px; margin: 0; border: 0; background: var(--line); }
+.dvd.v { width: 1px; height: auto; min-height: 1em; align-self: stretch; }
+.dvd-t { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--label); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: 1.5; text-align: center; text-wrap: balance; }
+.dvd-t::before, .dvd-t::after { content: ""; flex: 1 0 24px; height: 1px; background: var(--line); }
+
+/* 行內編輯 Editable（.edt）：平常是文字（按鈕），滑過出現淡底與鉛筆；點一下或 Enter／Space 變成欄位。Enter 存、Esc 取消、離開欄位存（data-blur="cancel" 改成取消）；多行用 textarea、Ctrl／⌘＋Enter 存 */
+.edt { display: inline-grid; max-width: calc(100% + 12px); margin-inline: -6px; vertical-align: top; }
+.edt-p, .edt-f { grid-area: 1 / 1; min-width: 0; box-sizing: border-box; padding: 3px 6px; border: 1px solid transparent; border-radius: var(--r-sm); font: inherit; line-height: inherit; color: inherit; }
+.edt-p { display: inline-flex; align-items: baseline; gap: 6px; margin: 0; background: transparent; text-align: start; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; transition: background calc(.2s * var(--dur)) var(--ease), border-color calc(.2s * var(--dur)) var(--ease); }
+.edt-p > svg { flex: none; align-self: center; width: 14px; height: 14px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity calc(.15s * var(--dur)); }
+.edt-ph { color: var(--label); }
+.edt-p.hv { background: var(--soft); border-color: var(--line); }
+.edt-p.hv > svg, .edt-p.is-focus > svg, .edt-p:focus-visible > svg { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .edt-p:not(:disabled):hover { background: var(--soft); border-color: var(--line); } .edt-p:not(:disabled):hover > svg { opacity: 1; } }
+@media (hover: none) { .edt-p:not(:disabled) > svg { opacity: .7; } }
+.edt-p.is-focus, .edt-p:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+.edt-p.is-press, .edt-p:not(:disabled):active { background: var(--hover); }
+.edt-p:disabled { cursor: default; }
+.edt-f { display: none; width: 100%; min-width: 10ch; background: var(--field); border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus); outline: none; caret-color: var(--primary); }
+textarea.edt-f { resize: none; field-sizing: content; min-height: 0; }
+.edt.on > .edt-p { visibility: hidden; }
+.edt.on > .edt-f { display: block; }
+.edt.bad > .edt-f, .edt-f[aria-invalid="true"] { border-color: var(--danger-fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 22%, transparent); }
+.edt[aria-busy="true"] > .edt-p { color: var(--muted); pointer-events: none; cursor: progress; }
+.edt[aria-busy="true"] > .edt-p > svg { opacity: 0; }
+.edt-x { display: block; margin-top: 4px; color: var(--danger-fg); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: 1.5; }
+.edt-x:empty { display: none; }
+
+/* 工具列 Toolbar（.tbar，role="toolbar"）：一排低調按鈕作用在旁邊的內容上；方向鍵移動、Home／End 頭尾；切換鈕 aria-pressed；停用用 aria-disabled（方向鍵還走得到）。fl 浮動（選取多筆時的操作列）；v 直向 */
+.tbar { display: inline-flex; flex-wrap: nowrap; align-items: center; align-self: center; height: max-content; gap: 2px; max-width: 100%; padding: 4px; box-sizing: border-box; border: 1px solid var(--line); border-radius: calc(var(--r-md) + 4px); background: var(--tile); box-shadow: var(--raise); }
+.tbar .b2 { border-color: transparent; background: transparent; box-shadow: none; color: var(--muted); }
+.tbar .b2.hv { background: var(--soft); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .tbar .b2:not([aria-disabled="true"]):hover { background: var(--soft); color: var(--ink); } }
+.tbar .b2[aria-pressed="true"] { background: var(--tint); color: var(--primary-dark); box-shadow: var(--inset); }
+.tbar .b2.dng { color: var(--danger-fg); }
+.tbar .b2[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.tbar-s { flex: none; width: 1px; height: 20px; margin: 0 4px; background: var(--line); }
+.tbar-t { padding: 0 8px; color: var(--ink); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tbar.fl { border-color: var(--card-edge); background: var(--card); box-shadow: var(--shadow-pop); }
+.tbar.v { flex-direction: column; }
+.tbar.v .tbar-s { width: 20px; height: 1px; margin: 4px 0; }
+
+/* 展開全文 Expand（.xpd）：長文字先顯示幾行（--xpd-n，預設 3），超過才出現「展開全文」；展開時高度平滑變化，減少動態時直接切換 */
+.xpd { --xpd-n: 3; display: grid; justify-items: start; gap: 4px; min-width: 0; }
+.xpd-c { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--xpd-n); overflow: hidden; margin: 0; color: var(--ink); font-size: calc(14px * var(--fs-k) * var(--rk, 1)); line-height: 1.6; overflow-wrap: anywhere; }
+.xpd.open > .xpd-c { display: block; -webkit-line-clamp: unset; }
+.xpd-b { display: none; align-items: center; gap: 4px; margin: 0 -4px; padding: 2px 4px; border: 0; border-radius: var(--r-xs); background: transparent; color: var(--primary-dark); font: inherit; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); font-weight: 600; cursor: pointer; }
+.xpd.over > .xpd-b { display: inline-flex; }
+.xpd-b > svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate calc(.3s * var(--dur)) var(--spring, var(--ease)); }
+.xpd.open > .xpd-b > svg { rotate: 180deg; }
+.xpd-b.hv { background: var(--tint); }
+@media (hover: hover) and (pointer: fine) { .xpd-b:hover { background: var(--tint); } }
+.xpd-b.is-focus, .xpd-b:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+
+/* 返回頂端 Back to top（.to-top）：捲過約兩個畫面才浮出，回到上方收起；平滑捲回（減少動態時直接跳）；放在捲動區裡用 .in（貼在區塊右下角） */
+.to-top.in { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--card-edge); color: var(--ink); cursor: pointer; }
+.to-top.in svg { fill: currentColor; }
+.to-top.hv { background: var(--card); }
+.to-top.is-focus, .to-top:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tt-box { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--field); overflow: hidden; }
+.tt-sc { height: 100%; overflow: auto; scrollbar-width: thin; }
+
+/* 區間滑桿加輸入框（.rng-in）：要輸入精確數字時開；拖動時輸入框跟著變，輸入後 Enter 或離開欄位才更新滑桿；超出範圍自動調整並用文字說明（.rng-n） */
+.rng-in { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.rng-in > .numin { flex: 1 1 0; min-width: 0; }
+.rng-in > i { flex: none; width: 8px; height: 1px; background: var(--line-strong); }
+.rng-n { grid-column: 1 / -1; min-height: 18px; color: var(--label); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); }
+.rng-n:empty { min-height: 0; }
+
+/* Master UI 第一批：卡片內的示範排版（只在展示牆） */
+.cell .lbl-demo { display: grid; gap: 12px; width: 100%; }
+.cell .dvd-demo { display: grid; gap: 12px; width: 100%; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); }
+.cell .dvd-g { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-width: 0; }
+.cell .dvd-g b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.cell .dvd-g span { min-width: 0; color: var(--label); text-align: end; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cell .dvd-r { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--label); }
+.cell .dvd-r b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cell .edt-demo { display: grid; gap: 10px; width: 100%; font-size: calc(14px * var(--fs-k) * var(--rk, 1)); line-height: 1.5; color: var(--ink); }
+.cell .edt-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; gap: 8px; }
+.cell .edt-l { color: var(--label); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); }
+.cell .tbar-demo { display: grid; gap: 16px; justify-items: start; width: 100%; }
+.cell #top-box { width: 100%; height: 176px; }
+.cell .top-li { margin: 0; padding: 8px 12px 8px 36px; color: var(--ink); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: 2; font-variant-numeric: tabular-nums; }
+.cell .top-li li::marker { color: var(--label); }
+
 /* 滑桿 Slider：原生 range；填色用 --v（0～1，外殼依值更新）；數值寫在旁邊；區間 .rng：兩個 range 疊在一起，只有圓點接收拖曳 */
 .sld-w { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; row-gap: 4px; column-gap: 12px; width: 100%; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); color: var(--label); }
 .sld-w > b { font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -4342,6 +4443,15 @@ body.reduce #wall > .cell::after { animation: none !important; }
       </div></div>
     </section>
 
+    <section class="cell" id="c-lbl">
+      <header>標籤<em>label</em></header>
+      <div class="body"><div class="lbl-demo">
+        <div class="lbls"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><span>前端</span><b id="lbl-n">12</b></span><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><span>後端</span><b>8</b></span><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><span>設計</span><b>5</b></span></div>
+        <div class="lbls"><span class="lbl pri">新增</span><span class="lbl ok">改進</span><span class="lbl warn">修正</span><span class="lbl bad">移除</span></div>
+        <div class="lbls"><span class="lbl ol pill sm">v0.15.0</span><span class="lbl ol pri pill sm">Beta</span><span class="lbl sm" title="桃園觀音二期太陽能案場（屋頂型）" style="max-width:150px"><span>桃園觀音二期太陽能案場（屋頂型）</span></span></div>
+      </div></div>
+    </section>
+
     <section class="cell half" id="c-star">
       <header>追蹤星號<em>star-toggle</em></header>
       <div class="body c">
@@ -4474,6 +4584,11 @@ body.reduce #wall > .cell::after { animation: none !important; }
       </dl></div>
     </section>
 
+    <section class="cell" id="c-xpd">
+      <header>展開全文<em>expand</em></header>
+      <div class="body"><div class="xpd" id="xpd-1"><p class="xpd-c" id="xpd-c1">案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。</p><button type="button" class="xpd-b" aria-expanded="false" aria-controls="xpd-c1"><span>展開全文</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+    </section>
+
     <section class="cell w2" id="c-upt">
       <header>運作狀況條<em>uptime</em></header>
       <div class="body"><div class="b2-demo" id="upt-d"></div></div>
@@ -4508,6 +4623,14 @@ body.reduce #wall > .cell::after { animation: none !important; }
         <div><dt>案件編號</dt><dd><span class="cpy-f"><code id="cpy-v1">C-2087</code><button class="b2 ico gh cpy" type="button" aria-label="複製案件編號" data-copy="cpy-v1"><svg class="ic cpy-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="ic cpy-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><output class="cpy-s sr-t"></output><span class="tt" aria-hidden="true">已複製</span></span></dd></div>
         <div><dt>API 金鑰</dt><dd><span class="cpy-f"><code id="cpy-v2">ak_live_7f3c9e21b04d</code><button class="b2 ico gh cpy" type="button" aria-label="複製 API 金鑰" data-copy="cpy-v2"><svg class="ic cpy-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="ic cpy-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><output class="cpy-s sr-t"></output><span class="tt" aria-hidden="true">已複製</span></span></dd></div>
       </dl></div>
+    </section>
+
+    <section class="cell" id="c-tbar">
+      <header>工具列<em>toolbar</em></header>
+      <div class="body"><div class="tbar-demo">
+        <div class="tbar" role="toolbar" aria-label="告警列表" id="tbar-1"><span class="b2 ico" role="button" tabindex="-1" aria-label="重新整理" tabindex="0"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span><span class="b2 ico" role="button" tabindex="-1" aria-label="匯出"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"/><path d="M5 14v5h14v-5"/></svg></span><span class="b2 ico" role="button" tabindex="-1" aria-label="欄位"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M10 5v14M15 5v14"/></svg></span><i class="tbar-s" aria-hidden="true"></i><span class="b2 ico" role="button" tabindex="-1" aria-label="列表檢視" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></span><span class="b2 ico" role="button" tabindex="-1" aria-label="卡片檢視" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><i class="tbar-s" aria-hidden="true"></i><span class="b2 ico" role="button" tabindex="-1" aria-label="全螢幕" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span></div>
+        <div class="tbar fl" role="toolbar" aria-label="已選取的告警" id="tbar-2"><span class="tbar-t" id="tbar-n">已選 3 筆</span><i class="tbar-s" aria-hidden="true"></i><span class="b2" role="button" tabindex="0"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>指派</span><span class="b2 ico" role="button" tabindex="-1" aria-label="匯出"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"/><path d="M5 14v5h14v-5"/></svg></span><span class="b2 ico dng" role="button" tabindex="-1" aria-label="刪除"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></span></div>
+      </div></div>
     </section>
 
     <section class="cell" id="c-kbd">
@@ -4556,9 +4679,29 @@ body.reduce #wall > .cell::after { animation: none !important; }
       <div class="body"><div class="b4-num" id="num-d"></div></div>
     </section>
 
+    <section class="cell" id="c-edt">
+      <header>行內編輯<em>editable</em></header>
+      <div class="body"><div class="edt-demo">
+        <div class="edt-row"><span class="edt-l" id="edt-l1">案場名稱</span><span class="edt" id="edt-1"><button type="button" class="edt-p" aria-labelledby="edt-l1 edt-v1"><span id="edt-v1">桃園觀音二期</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><input class="edt-f" type="text" value="桃園觀音二期" aria-labelledby="edt-l1" required maxlength="30" tabindex="-1"></span></div>
+        <div class="edt-row"><span class="edt-l" id="edt-l2">備註</span><span class="edt" id="edt-2" data-ph="加上備註"><button type="button" class="edt-p" aria-labelledby="edt-l2 edt-v2"><span id="edt-v2" class="edt-ph">加上備註</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><textarea class="edt-f" rows="1" aria-labelledby="edt-l2" maxlength="200" tabindex="-1"></textarea></span></div>
+        <div class="edt-row"><span class="edt-l" id="edt-l3">案場編號</span><span class="edt"><button type="button" class="edt-p" disabled aria-labelledby="edt-l3 edt-v3"><span id="edt-v3">TY-0428</span></button></span></div>
+      </div></div>
+    </section>
+
     <section class="cell h2" id="c-scra">
       <header>捲動區<em>scroll area</em></header>
       <div class="body t" id="scra-d"></div>
+    </section>
+
+    <section class="cell" id="c-dvd">
+      <header>分隔線<em>divider</em></header>
+      <div class="body"><div class="dvd-demo">
+        <div class="dvd-g"><b>基本資料</b><span>桃園觀音二期・屋頂型</span></div>
+        <hr class="dvd">
+        <div class="dvd-g"><b>聯絡方式</b><span>王小明・03-1234567</span></div>
+        <p class="dvd-t" role="separator">或</p>
+        <div class="dvd-r"><span>今日發電 <b>1,284 kWh</b></span><i class="dvd v" aria-hidden="true"></i><span>可用率 <b>99.2%</b></span></div>
+      </div></div>
     </section>
 
     <section class="cell w2" id="c-icon">
@@ -4580,6 +4723,11 @@ body.reduce #wall > .cell::after { animation: none !important; }
         </div>
         <div class="pg-s"><span class="roll num"><span>顯示第 1–20 筆</span></span></div>
       </div>
+    </section>
+
+    <section class="cell" id="c-top">
+      <header>返回頂端<em>back to top</em></header>
+      <div class="body"><div class="tt-box" id="top-box"><div class="tt-sc" id="top-sc" tabindex="0" aria-label="告警紀錄"><ol class="top-li"><li>A-1042 逆變器溫度過高</li><li>A-1041 通訊中斷 3 分鐘</li><li>A-1040 日照計讀值異常</li><li>A-1039 電表回傳延遲</li><li>A-1038 逆變器重新啟動</li><li>A-1037 直流側絕緣偏低</li><li>A-1036 排程巡檢完成</li><li>A-1035 監控主機更新</li><li>A-1034 風速計校正完成</li><li>A-1033 告警門檻調整</li><li>A-1032 電池櫃溫度回穩</li><li>A-1031 每日報表產出</li><li>A-1030 案場連線恢復</li><li>A-1029 逆變器韌體更新</li></ol></div><button type="button" class="to-top in" aria-label="回到頂端" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l7 7-1.4 1.4-4.6-4.6v11.2h-2V8.3l-4.6 4.6L5 11.5z"/></svg></button></div></div>
     </section>
 
     <section class="cell w2" id="c-up">
@@ -8755,7 +8903,11 @@ void main(){
   {
     const sleep = own('c-sl'), loop = (d, fn) => loopOn(sleep, d, fn);
     const o = $('#c-sl .sld-w > .sld'), [ra, rb] = $$('#c-sl .rng .sld'), ob = $('#c-sl .sl-o'), rv = $('#c-sl .sl-r');
-    const paint = () => { sldSync(o); sldSync(ra); sldSync(rb); ob.textContent = o.value + '%'; rv.textContent = '$' + ra.value + ' – $' + rb.value; ra.setAttribute('aria-valuetext', '$' + ra.value); rb.setAttribute('aria-valuetext', '$' + rb.value); };
+    const paint = () => { sldSync(o); sldSync(ra); sldSync(rb); ob.textContent = o.value + '%'; rv.textContent = '$' + ra.value + ' – $' + rb.value; ra.setAttribute('aria-valuetext', '$' + ra.value); rb.setAttribute('aria-valuetext', '$' + rb.value); rngInSync(rw); };
+    // 價格區間加上兩個輸入框：拖動時跟著變，輸入後 Enter 或離開欄位才更新滑桿
+    const rw = ra.closest('.sld-w'); rw.dataset.unit = '';
+    rw.insertAdjacentHTML('beforeend', '<div class="rng-in">' + B4.num({ v: 120, min: 0, max: 500, step: 10, label: '最低價格', sm: true, w: 5 }) + '<i aria-hidden="true"></i>' + B4.num({ v: 380, min: 0, max: 500, step: 10, label: '最高價格', sm: true, w: 5 }) + '</div><div class="rng-n" aria-live="polite"></div>');
+    [ra, rb].forEach((i) => i.addEventListener('input', () => { rv.textContent = '$' + ra.value + ' – $' + rb.value; }));
     const glide = async (inp, to, ms) => {
       const from = +inp.value, t0 = performance.now(), st = +inp.step || 1;
       inp.classList.add('is-press');
@@ -8768,6 +8920,138 @@ void main(){
       await glide(ra, 120, 700); await glide(rb, 380, 700); await glide(o, 60, 700); await sleep(1500);
     });
     live('c-sl', (signal) => { [o, ra, rb].forEach((i) => { i.classList.remove('is-press'); i.addEventListener('input', paint, { signal }); }); });
+  }
+
+  /* ── Master UI 第一批：行內編輯、工具列、展開全文、返回頂端、區間輸入框的共用行為（整頁委派，詳細頁的樣本也能用） ── */
+  const reduceMo = () => document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 行內編輯：開啟時欄位帶目前的值並全選；Enter 存（多行：Ctrl／⌘＋Enter）、Esc 取消、離開欄位存；不合規定（必填、長度）時 Enter 留在欄位並說明，離開則還原
+  const edtSay = (ed, msg) => { let x = ed.nextElementSibling?.classList.contains('edt-x') ? ed.nextElementSibling : null; if (!x && msg) { x = document.createElement('span'); x.className = 'edt-x'; x.setAttribute('role', 'alert'); ed.after(x); } if (x) x.textContent = msg || ''; };
+  const edtOpen = (ed) => {
+    const p = ed.querySelector('.edt-p'), f = ed.querySelector('.edt-f'); if (!p || !f || p.disabled || ed.getAttribute('aria-busy') === 'true') return;
+    f.value = ed.dataset.v ?? (p.querySelector('.edt-ph') ? '' : p.firstElementChild?.textContent ?? ''); ed.dataset.v = f.value;
+    ed.classList.add('on'); f.tabIndex = 0; f.focus(); f.select?.();
+  };
+  const edtClose = (ed, save, keepFocus = true) => {
+    const p = ed.querySelector('.edt-p'), f = ed.querySelector('.edt-f'), t = p.firstElementChild;
+    if (save) { if (!f.checkValidity()) { f.setAttribute('aria-invalid', 'true'); edtSay(ed, f.validity.valueMissing ? '不能空白' : f.validationMessage); return false; } ed.dataset.v = f.value; }
+    f.removeAttribute('aria-invalid'); edtSay(ed, ''); f.tabIndex = -1;
+    const v = ed.dataset.v ?? ''; t.textContent = v || ed.dataset.ph || ''; t.classList.toggle('edt-ph', !v);
+    ed.classList.remove('on'); if (keepFocus) p.focus({ preventScroll: true });
+    if (save) ed.dispatchEvent(new CustomEvent('edt-save', { bubbles: true, detail: v }));
+    return true;
+  };
+  document.addEventListener('click', (e) => { const p = e.target.closest?.('.edt-p'); if (p) edtOpen(p.closest('.edt')); });
+  document.addEventListener('keydown', (e) => {
+    const f = e.target.closest?.('.edt-f'); if (!f || e.isComposing) return; const ed = f.closest('.edt'), multi = f.tagName === 'TEXTAREA';
+    if (e.key === 'Escape') { e.preventDefault(); edtClose(ed, false); }
+    else if (e.key === 'Enter' && (!multi || e.ctrlKey || e.metaKey)) { e.preventDefault(); edtClose(ed, true); }
+  });
+  document.addEventListener('input', (e) => { const f = e.target.closest?.('.edt-f'); if (f && f.getAttribute('aria-invalid') && f.checkValidity()) { f.removeAttribute('aria-invalid'); edtSay(f.closest('.edt'), ''); } });
+  document.addEventListener('focusout', (e) => { const f = e.target.closest?.('.edt-f'); if (!f) return; const ed = f.closest('.edt'); if (!ed.classList.contains('on')) return; if (ed.dataset.blur === 'cancel' || !edtClose(ed, true, false)) edtClose(ed, false, false); });
+
+  // 工具列：只有一個按鈕在 Tab 順序裡；方向鍵移到前後一個（頭尾相接），Home／End 到頭尾；切換鈕按了換 aria-pressed；aria-disabled 的按鈕走得到但按了沒反應
+  const tbarItems = (tb) => [...tb.querySelectorAll(':scope > .b2, :scope > button')];
+  document.addEventListener('keydown', (e) => {
+    const b = e.target.closest?.('.tbar > .b2, .tbar > button'); if (!b) return; const tb = b.parentElement, it = tbarItems(tb), i = it.indexOf(b), v = tb.classList.contains('v');
+    const go = { [v ? 'ArrowDown' : 'ArrowRight']: i + 1, [v ? 'ArrowUp' : 'ArrowLeft']: i - 1, Home: 0, End: it.length - 1 }[e.key];
+    if (go !== undefined) { e.preventDefault(); const n = it[(go + it.length) % it.length]; it.forEach((x) => (x.tabIndex = x === n ? 0 : -1)); n.focus(); return; }
+    if ((e.key === 'Enter' || e.key === ' ') && b.getAttribute('role') === 'button') { e.preventDefault(); b.click(); }
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest?.('.tbar > .b2, .tbar > button'); if (!b) return;
+    if (b.getAttribute('aria-disabled') === 'true') { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    tbarItems(b.parentElement).forEach((x) => (x.tabIndex = x === b ? 0 : -1));
+    if (b.hasAttribute('aria-pressed')) { const grp = b.dataset.group; if (grp) b.parentElement.querySelectorAll('[data-group="' + grp + '"]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); else b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); }
+  }, true);
+
+  // 展開全文：內容超過行數才顯示按鈕（.over）；展開／收合時高度平滑變化
+  const xpdMeasure = (x) => { const c = x.querySelector('.xpd-c'); if (!c || x.classList.contains('open')) return; x.classList.toggle('over', c.scrollHeight > c.clientHeight + 1); };
+  const xpdAll = (root = document) => root.querySelectorAll('.xpd').forEach(xpdMeasure);
+  const xpdRO = new ResizeObserver((es) => es.forEach((en) => { const x = en.target.closest('.xpd'); if (x) xpdMeasure(x); }));
+  const xpdWatch = (root = document) => root.querySelectorAll('.xpd > .xpd-c').forEach((c) => { if (!c.dataset.ro) { c.dataset.ro = 1; xpdRO.observe(c); } });
+  const xpdToggle = (x, open = !x.classList.contains('open')) => {
+    const c = x.querySelector('.xpd-c'), b = x.querySelector('.xpd-b'), h0 = c.getBoundingClientRect().height;
+    x.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); b.firstElementChild.textContent = open ? '收合' : '展開全文';
+    if (reduceMo()) return; const h1 = c.getBoundingClientRect().height;
+    if (!open) x.classList.add('open');   // 收合：先維持展開的內容做高度動畫，結束後才截斷
+    c.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: 320 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur')) || 1), easing: 'cubic-bezier(.32, .72, 0, 1)' }).finished.then(() => { if (!open) x.classList.remove('open'); }, () => {});
+  };
+  document.addEventListener('click', (e) => { const b = e.target.closest?.('.xpd-b'); if (b) xpdToggle(b.closest('.xpd')); });
+
+  // 返回頂端（放在捲動區裡的 .to-top.in）：捲過一個區塊高度才出現，點了平滑捲回
+  const topSync = (sc, bt) => { const on = sc.scrollTop > sc.clientHeight * .9; bt.classList.toggle('show', on); bt.tabIndex = on ? 0 : -1; bt.setAttribute('aria-hidden', String(!on)); };
+  document.addEventListener('scroll', (e) => { const sc = e.target; if (!(sc instanceof Element) || !sc.classList.contains('tt-sc')) return; const bt = sc.parentElement.querySelector('.to-top.in'); if (bt) topSync(sc, bt); }, true);
+  document.addEventListener('click', (e) => { const bt = e.target.closest?.('.to-top.in'); if (!bt) return; const sc = bt.parentElement.querySelector('.tt-sc'); sc.scrollTo({ top: 0, behavior: reduceMo() ? 'auto' : 'smooth' }); sc.focus({ preventScroll: true }); });
+
+  // 區間滑桿的輸入框：拖動時輸入框跟著變；輸入後 Enter 或離開欄位才更新滑桿；超出範圍或兩點太近時自動調整並說明
+  const rngInSync = (w) => { const [a, b] = w.querySelectorAll('.rng .sld'), ins = w.querySelectorAll('.rng-in input'); [a, b].forEach((s, k) => { const i = ins[k]; if (!i || document.activeElement === i) return; i.value = s.value; i.setAttribute('aria-valuenow', s.value); }); };
+  document.addEventListener('input', (e) => { const s = e.target.closest?.('.rng .sld'); const w = s?.closest('.sld-w'); if (w?.querySelector('.rng-in')) { rngInSync(w); const n = w.querySelector('.rng-n'); if (n) n.textContent = ''; } });
+  const rngCommit = (inp) => {
+    const w = inp.closest('.sld-w'), [a, b] = w.querySelectorAll('.rng .sld'), k = [...w.querySelectorAll('.rng-in input')].indexOf(inp), s = k ? b : a, o = k ? a : b, n = w.querySelector('.rng-n');
+    const min = +s.min, max = +s.max, st = +s.step || 1, gap = +(s.closest('.rng').dataset.gap || st), unit = w.dataset.unit || '';
+    const raw = parseFloat(String(inp.value).replace(/[^\d.\-]/g, '')); if (isNaN(raw)) { inp.value = s.value; return; }
+    let v = Math.round((raw - min) / st) * st + min, why = '';
+    if (v < min) { v = min; why = '下限'; } if (v > max) { v = max; why = '上限'; }
+    if (k === 0 && v > +o.value - gap) { v = +o.value - gap; why = '不能高於最高值'; } if (k === 1 && v < +o.value + gap) { v = +o.value + gap; why = '不能低於最低值'; }
+    if (!why && v !== raw) why = '間隔 ' + st;
+    s.value = v; inp.value = v; inp.setAttribute('aria-valuenow', v); s.dispatchEvent(new Event('input', { bubbles: true }));
+    if (n) n.textContent = why ? '已調整為 ' + v + unit + '（' + why + '）' : '';
+  };
+  document.addEventListener('keydown', (e) => { const i = e.target.closest?.('.rng-in input'); if (i && e.key === 'Enter') { e.preventDefault(); rngCommit(i); } });
+  document.addEventListener('focusout', (e) => { const i = e.target.closest?.('.rng-in input'); if (i) rngCommit(i); });
+  document.addEventListener('click', (e) => { const nb = e.target.closest?.('.rng-in .num-b'); if (!nb) return; const i = nb.parentElement.querySelector('input'), s = [...nb.closest('.sld-w').querySelectorAll('.rng .sld')][[...nb.closest('.rng-in').querySelectorAll('.numin')].indexOf(nb.closest('.numin'))]; i.value = +i.value + (nb.classList.contains('inc') ? 1 : -1) * (+s.step || 1); rngCommit(i); });
+
+  /* 標籤：數量變動時數字捲動更新 */
+  {
+    const sleep = own('c-lbl'), loop = (d, fn) => loopOn(sleep, d, fn), n = $('#lbl-n');
+    loop(1500, async () => { for (const v of [13, 14, 12]) { n.textContent = v; n.animate?.([{ translate: '0 6px', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 260 * PACE, easing: 'cubic-bezier(.34, 1.56, .64, 1)' }); await sleep(1800); } });
+  }
+
+  /* 行內編輯：滑過出現淡底 → 點開 → 打字 → Enter 儲存（儲存中淡化）→ 完成 */
+  {
+    const sleep = own('c-edt'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const ed = $('#edt-1'), p = $('.edt-p', ed), f = $('.edt-f', ed);
+    const run = async (to) => {
+      p.classList.add('hv'); await sleep(700); p.classList.add('is-press'); await sleep(140); p.classList.remove('is-press', 'hv');
+      ed.classList.add('on'); f.value = ed.dataset.v ?? p.firstElementChild.textContent; f.select(); await sleep(600);
+      f.value = ''; for (const ch of to) { f.value += ch; await sleep(110); } await sleep(500);
+      ed.dataset.v = to; p.firstElementChild.textContent = to; ed.classList.remove('on'); ed.setAttribute('aria-busy', 'true'); await sleep(900); ed.removeAttribute('aria-busy'); await sleep(2200);
+    };
+    loop(1200, async () => { await run('桃園觀音二期（屋頂型）'); await run('桃園觀音二期'); });
+    live('c-edt', () => { $$('.edt', $('#c-edt')).forEach((x) => { x.classList.remove('on'); x.removeAttribute('aria-busy'); }); $$('.edt-p', $('#c-edt')).forEach((x) => x.classList.remove('hv', 'is-press')); });
+  }
+
+  /* 工具列：焦點用方向鍵往右移、切換檢視；選取數量變動時浮動列數字更新 */
+  {
+    const sleep = own('c-tbar'), loop = (d, fn) => loopOn(sleep, d, fn);
+    const its = $$('#tbar-1 > .b2'), [vl, vg] = its.filter((x) => x.hasAttribute('aria-pressed')), cnt = $('#tbar-n');
+    vl.dataset.group = vg.dataset.group = 'view';
+    loop(1200, async () => {
+      for (const k of [0, 1, 2, 3]) { its.forEach((x) => x.classList.remove('is-focus')); its[k].classList.add('is-focus'); await sleep(500); }
+      vg.classList.add('is-press'); await sleep(150); vg.classList.remove('is-press'); vl.setAttribute('aria-pressed', 'false'); vg.setAttribute('aria-pressed', 'true'); await sleep(900);
+      its.forEach((x) => x.classList.remove('is-focus')); cnt.textContent = '已選 4 筆'; await sleep(1400); cnt.textContent = '已選 3 筆';
+      vl.setAttribute('aria-pressed', 'true'); vg.setAttribute('aria-pressed', 'false'); await sleep(1800);
+    });
+    live('c-tbar', () => its.forEach((x) => x.classList.remove('is-focus', 'is-press')));
+  }
+
+  /* 展開全文：點「展開全文」→ 停留 → 收合 */
+  {
+    const sleep = own('c-xpd'), loop = (d, fn) => loopOn(sleep, d, fn), x = $('#xpd-1'), b = $('.xpd-b', x);
+    xpdWatch(); xpdAll();
+    loop(1800, async () => { if (!x.classList.contains('over')) { await sleep(2000); return; } b.classList.add('hv'); await sleep(600); b.classList.remove('hv'); xpdToggle(x, true); await sleep(3200); xpdToggle(x, false); await sleep(2600); });
+    live('c-xpd', () => b.classList.remove('hv'));
+  }
+
+  /* 返回頂端：捲動區往下捲 → 按鈕浮出 → 點了平滑捲回頂端 */
+  {
+    const sleep = own('c-top'), loop = (d, fn) => loopOn(sleep, d, fn), sc = $('#top-sc'), bt = $('#top-box .to-top');
+    loop(1500, async () => {
+      sc.scrollTo({ top: sc.scrollHeight, behavior: reduceMo() ? 'auto' : 'smooth' }); await sleep(1800);
+      bt.classList.add('hv'); await sleep(500); bt.classList.add('is-press'); await sleep(140); bt.classList.remove('is-press', 'hv');
+      sc.scrollTo({ top: 0, behavior: reduceMo() ? 'auto' : 'smooth' }); await sleep(2400);
+    });
+    live('c-top', () => bt.classList.remove('hv', 'is-press'));
   }
 
   /* 提示：停留 0.5 秒出現；移到隔壁免等（0.3 秒內）；離開立即收；Esc 關閉；貼邊推回、上方不夠翻到下方 */
@@ -9243,7 +9527,7 @@ void main(){
     btn.addEventListener('click', () => { theme.motion.autoplay = !paused; lastAuto = theme.motion.autoplay; saveDraft(); renderPanes(); renderLib(); });
 
     /* ---- 元件格：名稱、類別、顯示與順序 ---- */
-    const CAT = { 輸入: ['c-dd', 'c-search', 'c-btn', 'c-seg', 'c-tg', 'c-hold', 'c-drag', 'c-ff', 'c-ms', 'c-ck', 'c-rad', 'c-chips', 'c-tp', 'c-dp', 'c-ps', 'c-sl', 'c-num', 'c-cpy'], 導覽: ['c-bc', 'c-acc', 'c-tabs', 'c-dtab', 'c-side', 'c-pg', 'c-fl', 'c-mn', 'c-cmdk', 'c-icon'], 狀態: ['c-co', 'c-bnr', 'c-nt', 'c-bdg', 'c-star', 'c-toast', 'c-sk', 'c-up', 'c-av', 'c-es', 'c-tt', 'c-ip', 'c-pr', 'c-spin', 'c-upt', 'c-dl', 'c-dw'], 資料: ['c-tb', 'c-li', 'c-tree', 'c-dli', 'c-stat', 'c-kpi', 'c-odo', 'c-cd', 'c-sb', 'c-ht', 'c-hm', 'c-mk', 'c-kbd', 'c-wx'], 圖表: ['c-bars', 'c-pie', 'c-line', 'c-stk', 'c-spark', 'c-gauge', 'c-meter', 'c-cmp', 'c-pf'], 版型: ['l-shell', 'l-list', 'l-detail', 'l-form', 'l-dash', 'l-error', 'l-blocks', 'c-split', 'c-scra'] };
+    const CAT = { 輸入: ['c-dd', 'c-search', 'c-btn', 'c-seg', 'c-tg', 'c-hold', 'c-drag', 'c-ff', 'c-ms', 'c-ck', 'c-rad', 'c-chips', 'c-tp', 'c-dp', 'c-ps', 'c-sl', 'c-num', 'c-cpy', 'c-edt', 'c-tbar'], 導覽: ['c-bc', 'c-acc', 'c-tabs', 'c-dtab', 'c-side', 'c-pg', 'c-fl', 'c-mn', 'c-cmdk', 'c-icon', 'c-top'], 狀態: ['c-co', 'c-bnr', 'c-nt', 'c-bdg', 'c-star', 'c-toast', 'c-sk', 'c-up', 'c-av', 'c-es', 'c-tt', 'c-ip', 'c-pr', 'c-spin', 'c-upt', 'c-dl', 'c-dw', 'c-lbl'], 資料: ['c-tb', 'c-li', 'c-tree', 'c-dli', 'c-stat', 'c-kpi', 'c-odo', 'c-cd', 'c-sb', 'c-ht', 'c-hm', 'c-mk', 'c-kbd', 'c-wx', 'c-xpd'], 圖表: ['c-bars', 'c-pie', 'c-line', 'c-stk', 'c-spark', 'c-gauge', 'c-meter', 'c-cmp', 'c-pf'], 版型: ['l-shell', 'l-list', 'l-detail', 'l-form', 'l-dash', 'l-error', 'l-blocks', 'c-split', 'c-scra', 'c-dvd'] };
     const catOf = (id) => Object.keys(CAT).find((k) => CAT[k].includes(id)) || '其他';
     const cells = $$('#wall > .cell').map((el) => ({ id: el.id, el, name: (el.querySelector('header')?.firstChild?.textContent || el.id).trim(), cat: catOf(el.id) }));
     const naturalOrder = cells.map((c) => c.id);
@@ -10396,6 +10680,12 @@ void main(){
       "c-odo": "<rect class=\"fo\" x=\"8\" y=\"7\" width=\"9\" height=\"18\" rx=\"2\"/><rect class=\"fo\" x=\"19\" y=\"7\" width=\"9\" height=\"18\" rx=\"2\"/><rect class=\"p\" x=\"30\" y=\"7\" width=\"9\" height=\"18\" rx=\"2\"/>",
       "c-cpy": "<rect class=\"f\" x=\"5\" y=\"12\" width=\"24\" height=\"8\" rx=\"2\"/><rect class=\"l\" x=\"33\" y=\"11\" width=\"8\" height=\"10\" rx=\"2\"/>",
       "c-kbd": "<rect class=\"fo\" x=\"7\" y=\"9\" width=\"14\" height=\"14\" rx=\"3\"/><rect class=\"p\" x=\"25\" y=\"9\" width=\"14\" height=\"14\" rx=\"3\"/>",
+      "c-lbl": "<rect class=\"fo\" x=\"5\" y=\"11\" width=\"16\" height=\"10\" rx=\"3\"/><rect class=\"p\" x=\"25\" y=\"11\" width=\"16\" height=\"10\" rx=\"3\"/>",
+      "c-dvd": "<rect class=\"f\" x=\"5\" y=\"8\" width=\"20\" height=\"4\" rx=\"2\"/><rect class=\"l\" x=\"5\" y=\"15.5\" width=\"38\" height=\"1\"/><rect class=\"f\" x=\"5\" y=\"20\" width=\"28\" height=\"4\" rx=\"2\"/>",
+      "c-edt": "<rect class=\"fo\" x=\"5\" y=\"10\" width=\"30\" height=\"12\" rx=\"3\"/><rect class=\"p\" x=\"9\" y=\"14\" width=\"16\" height=\"4\" rx=\"2\"/><rect class=\"l\" x=\"38\" y=\"12\" width=\"4\" height=\"8\" rx=\"1\"/>",
+      "c-tbar": "<rect class=\"fo\" x=\"4\" y=\"9\" width=\"40\" height=\"14\" rx=\"4\"/><rect class=\"f\" x=\"8\" y=\"13\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect class=\"f\" x=\"17\" y=\"13\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect class=\"p\" x=\"30\" y=\"13\" width=\"6\" height=\"6\" rx=\"1.5\"/>",
+      "c-xpd": "<rect class=\"f\" x=\"5\" y=\"7\" width=\"38\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"5\" y=\"14\" width=\"38\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"5\" y=\"21\" width=\"22\" height=\"4\" rx=\"2\"/><rect class=\"p\" x=\"30\" y=\"21\" width=\"13\" height=\"4\" rx=\"2\"/>",
+      "c-top": "<rect class=\"fo\" x=\"5\" y=\"5\" width=\"38\" height=\"22\" rx=\"3\"/><circle class=\"p\" cx=\"36\" cy=\"20\" r=\"4.5\"/>",
       "c-mk": "<rect class=\"f\" x=\"5\" y=\"14\" width=\"10\" height=\"4\" rx=\"2\"/><rect class=\"p\" x=\"17\" y=\"12\" width=\"14\" height=\"8\" rx=\"2\"/><rect class=\"f\" x=\"33\" y=\"14\" width=\"10\" height=\"4\" rx=\"2\"/>",
       "c-tree": "<rect class=\"p\" x=\"5\" y=\"6\" width=\"16\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"11\" y=\"13\" width=\"18\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"17\" y=\"20\" width=\"16\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"5\" y=\"27\" width=\"14\" height=\"0\" rx=\"0\"/>",
       "c-cmdk": "<rect class=\"fo\" x=\"6\" y=\"5\" width=\"36\" height=\"22\" rx=\"3\"/><rect class=\"f\" x=\"10\" y=\"9\" width=\"20\" height=\"3\" rx=\"1.5\"/><rect class=\"p\" x=\"10\" y=\"15\" width=\"28\" height=\"4\" rx=\"2\"/><rect class=\"f\" x=\"10\" y=\"21\" width=\"22\" height=\"3\" rx=\"1.5\"/>",
@@ -11793,7 +12083,7 @@ ${stamp()}
       'c-bc': { s: '穩定', d: '目前頁面在第幾層；每層可回上層，最後一層是目前頁面（不可點）。', u: ['兩層以上的頁面：詳情頁、設定子頁'], x: ['只有一層：不放', '同層切換：用頁籤'], st: '標準、中間收合、長名稱截斷、手機只顯示上一層', a: ['nav 加 aria-label，清單用 ol', '最後一層 aria-current="page"；分隔符號不讀出'], r: 'Breadcrumb・Angular：ccBreadcrumb', k: 'breadcrumb 麵包屑 路徑 層級 導覽' },
       'c-acc': { s: '穩定', d: '一列一個標題，點開看內容；可設定一次只開一列。', u: ['常見問題、設定分組', '次要、不必一次看完的內容'], x: ['每列都要看：直接展開寫在頁面上', '切換不同內容：用頁籤'], st: 'Closed、Hover、Focus、Open、Disabled', a: ['原生 details／summary：Enter、Space 開合，頁內搜尋會自動展開', '停用列 aria-disabled'], r: 'Accordion・Angular：ccAccordion', k: 'accordion 摺疊 展開 常見問題 faq details' },
       'c-dw': { s: '穩定', d: '從側邊滑出的面板：看詳情、填篩選，不離開目前頁面。', u: ['列表點一列看詳情', '手機的篩選面板'], x: ['必須先決定才能繼續：用對話框', '只是補充說明：用說明氣泡'], st: '右側、左側、有操作列、手機滿寬', a: ['role="dialog" aria-modal，標題 aria-labelledby', '打開時焦點移進抽屜、留在裡面；Esc、點遮罩關閉，焦點回到原按鈕'], r: 'Drawer・Angular：ccDrawer', k: 'drawer 抽屜 側邊 面板 sheet panel' },
-      'c-sl': { s: '穩定', d: '拖曳調整數值或區間；位置比精確數字重要時用，數字寫在旁邊。', u: ['透明度、音量、縮放', '價格、日期等區間篩選'], x: ['要輸入精確數字：用數字欄位', '只有幾個選項：用分段切換'], st: 'Default、Hover、Focus、Pressed、Disabled', a: ['原生 range：方向鍵、Home／End、PageUp／Down 內建', '區間兩點各有名稱（例：最低價格、最高價格），aria-valuetext 念單位'], r: 'Slider、RangeSlider・Angular：ccSlider、ccRangeSlider', k: 'slider range 滑桿 區間 拖曳' },
+      'c-sl': { s: '穩定', d: '拖曳調整數值或區間；位置比精確數字重要時用，數字寫在旁邊。', u: ['透明度、音量、縮放', '價格、日期等區間篩選'], x: ['單一值要輸入精確數字：用數字輸入', '只有幾個選項：用分段切換'], st: 'Default、Hover、Focus、Pressed、Disabled', a: ['原生 range：方向鍵、Home／End、PageUp／Down 內建', '區間兩點各有名稱（例：最低價格、最高價格），aria-valuetext 念單位', '區間開 inputs：兩個輸入框各有名稱，調整原因用文字說明（aria-live）'], r: 'Slider、RangeSlider・Angular：ccSlider、ccRangeSlider', k: 'slider range 滑桿 區間 拖曳' },
       'c-dli': { s: '穩定', d: '一件事的「欄位：值」：詳情頁、抽屜裡的基本資料。', u: ['案件、工單、帳號的基本資料', '抽屜、說明氣泡裡的摘要'], x: ['很多筆資料比較同樣欄位：用表格', '一個重點數字和變化：用統計卡'], st: '標準、分隔線、多欄堆疊、沒有值、窄容器', a: ['原生 dl／dt／dd，每組包在 div 裡', '沒有值顯示「—」，讀屏念「未填」'], r: 'DataList・Angular：ccDataList', k: 'data list description 描述清單 欄位 值 詳情 key value' },
       'c-upt': { s: '穩定', d: '一個服務過去 N 天的狀態，一天一根；旁邊一定附文字摘要。', u: ['服務狀態頁、戰情室的系統可用率', '表格裡每個服務一列'], x: ['只有目前狀態：用狀態標籤', '事件與時間：用時間軸', '每格是數量：用熱度格'], st: '正常、降級、中斷、無資料、Hover、小尺寸', a: ['ol 加 aria-label（服務名稱＋天數）', '每天都有讀屏文字（例：10/24・中斷 18 分鐘），不只靠顏色'], r: 'Uptime・Angular：ccUptime', k: 'uptime status 運作 可用率 狀態 服務 監控' },
       'c-hm': { s: '穩定', d: '很多小數字排成格子，越深越多：看每天、每小時的量。', u: ['每日工單量（日曆）', '一週各時段的忙碌程度'], x: ['幾個數字要分清楚：用圖表', '要比精確數字：用表格', '開／關狀態：用運作狀況條'], st: '日曆格、時段格、大尺寸、Hover', a: ['ol 加 aria-label（量什麼、哪段期間）', '每格都有讀屏文字（日期＋數量）；圖例不讀出'], r: 'Heatmap・Angular：ccHeatmap', k: 'heatmap calendar 熱度 日曆 時段 格子 分布' },
@@ -11801,6 +12091,12 @@ ${stamp()}
       'c-odo': { s: '穩定', d: '數字更新時，每位數像里程表一樣滾到新值。', u: ['看的時候會變的數字：今日工單、線上人數', '倒數的數字'], x: ['看一次、不會變的數字：用統計卡'], st: '整數、百分比、放在句子裡', a: ['讀屏只念一次完整數字；畫出來的位數 aria-hidden', '減少動態時直接換成新值'], r: 'Odometer・Angular：ccOdometer', k: 'odometer number roll ticker 跳動 數字 滾動 計數' },
       'c-cpy': { s: '穩定', d: '把值複製到剪貼簿，圖示變勾、提示「已複製」2 秒。', u: ['案件編號、網址、API 金鑰'], x: ['讓人改的值：用輸入欄位'], st: 'Default、Hover、Focus、Copied、只有按鈕', a: ['按鈕名稱寫要複製什麼（例：複製案件編號）', '複製後讀屏念「已複製」；焦點留在按鈕上', '不支援剪貼簿時改成選取文字'], r: 'Copy・Angular：ccCopy', k: 'copy clipboard 複製 剪貼簿' },
       'c-kbd': { s: '穩定', d: '快捷鍵的按鍵：放在文字、選單、提示裡。', u: ['快捷鍵說明', '選單、提示旁的快捷鍵'], x: ['指令、檔名等文字：用 code'], st: '行內、凸起、Pressed', a: ['原生 kbd，一個按鍵一個', 'mod 依系統顯示 ⌘ 或 Ctrl'], r: 'Kbd・Angular：ccKbd', k: 'kbd keyboard shortcut 按鍵 快捷鍵 鍵盤' },
+      'c-lbl': { s: '提案', d: '分類、類型、數量的小標籤；預設中性，不帶狀態意義。', u: ['分類、類型、版本', '更新紀錄的新增／改進／修正', '旁邊帶數量'], x: ['案件、工單狀態：用狀態徽章', '要點選來篩選：用篩選標籤'], st: '中性、主色、成功、警告、危險；淡底、外框；小', a: ['純文字，不能操作', '截斷時 title 帶完整文字', '顏色不是唯一的訊息：文字本身要說清楚'], r: 'Label・Angular：ccLabel', k: 'label tag badge category 標籤 分類 類型 數量' },
+      'c-dvd': { s: '提案', d: '區塊之間的細線；先用間距分組，不夠才用線。', u: ['表單、詳情的分段', '一排數字之間（直向）', '「或」等替代選項之間'], x: ['卡片裡的子區塊：用間距或淡底分區', '只是要空一點：加間距'], st: '橫向、直向、帶文字', a: ['用 hr 或 role="separator"', '只是裝飾的直線加 aria-hidden', '帶文字的分隔線不一定會被念出：兩側內容要自己說得清楚'], r: 'Divider・Angular：ccDivider', k: 'divider separator hr 分隔線 分隔 細線' },
+      'c-edt': { s: '提案', d: '平常是文字，點一下就地變成欄位；一次改一個值。', u: ['詳情頁的名稱、備註', '表格裡的單一欄位'], x: ['好幾個欄位一起存：用表單和儲存按鈕', '值很少改又很重要：放到編輯頁'], st: 'Default、Hover、Focus、Editing、Saving、Error、Disabled', a: ['平常是按鈕：念「欄位名稱、目前的值、按鈕」', 'Enter 存、Esc 取消、離開欄位存；多行用 Ctrl／⌘＋Enter', '錯誤用文字說明（role="alert"），不只靠紅框'], r: 'Editable・Angular：ccEditable', k: 'editable inline edit 行內編輯 就地編輯 改名' },
+      'c-tbar': { s: '提案', d: '一排低調按鈕，作用在旁邊的表格、圖表或選取的項目上。', u: ['表格、圖表上方的重新整理、匯出、欄位', '選取多筆時浮出的操作列', '畫布旁的直向工具'], x: ['網站導覽：用頂部列、側邊選單', '只有一兩個動作：直接放按鈕'], st: 'Default、Hover、Focus、Pressed（切換）、Disabled；浮動、直向', a: ['role="toolbar" 加名稱', '只有一個按鈕在 Tab 順序裡；方向鍵移動、Home／End 到頭尾', '切換鈕用 aria-pressed；停用用 aria-disabled（方向鍵還走得到）', '只有圖示的按鈕要有 aria-label'], r: 'Toolbar、ToolbarButton・Angular：ccToolbar', k: 'toolbar action bar 工具列 操作列 批次操作' },
+      'c-xpd': { s: '提案', d: '長文字先顯示幾行，點了才展開全文。', u: ['案場說明、備註、事件描述', '卡片裡長短不一的文字'], x: ['分好段的內容：用摺疊面板', '重要的警示：全部顯示'], st: 'Collapsed、Expanded、Hover、Focus', a: ['按鈕用 aria-expanded、aria-controls', '文字沒超過行數就不顯示按鈕', '減少動態時直接切換'], r: 'Expand・Angular：ccExpand', k: 'expand read more truncate clamp 展開全文 更多 收合' },
+      'c-top': { s: '提案', d: '長頁捲過約兩個畫面才浮出，點了回到頂端。', u: ['長列表、長表單、文件頁', '可捲動的區塊（貼在區塊右下角）'], x: ['一兩個畫面高的頁面：不用加'], st: 'Hidden、Shown、Hover、Focus', a: ['看不到時移出 Tab 順序（tabindex=-1、aria-hidden）', '回到頂端後焦點放回捲動區或頁面開頭', '減少動態時直接跳，不平滑捲動'], r: 'BackToTop・Angular：ccBackToTop', k: 'back to top scroll top 返回頂端 回到頂端' },
       'c-mk': { s: '穩定', d: '標出和目前情境相關的字，例如搜尋結果裡符合關鍵字的部分。', u: ['搜尋結果、篩選後的清單', '一頁的重點詞'], x: ['強調重要：用粗體', '人、團隊：用提及', '狀態、數量：用狀態標籤'], st: '預設、主色、底線、Current', a: ['原生 mark', '多筆符合時，目前這筆加 aria-current="true"'], r: 'Mark、Highlight・Angular：ccMark、ccHighlight', k: 'mark highlight 標記 螢光筆 搜尋 關鍵字' },
       'c-tree': { s: '穩定', d: '一層層的資料：展開瀏覽、選一個或勾多個。', u: ['案場 → 區域 → 設備', '文件分類、組織架構'], x: ['只有一層：用清單', '兩、三層的導覽：用側邊選單', '要比較欄位：用表格'], st: '標準、勾選、只有名稱、Hover、Focus、Selected、Expanded、Loading、Disabled', a: ['role="tree"＋treeitem，整棵樹只停一次 Tab', '上下移動、右展開／進子層、左收合／回上層、Home／End、打字跳列', '狀態點有讀屏文字，不只靠顏色'], r: 'Tree・Angular：ccTree', k: 'tree treeview hierarchy 樹狀 階層 案場 設備 展開' },
       'c-cmdk': { s: '穩定', d: '按 ⌘K／Ctrl+K 打開，用鍵盤找頁面、案件、執行動作。', u: ['常用的人快速跳頁、找案件', '把動作集中成一個入口'], x: ['只搜尋一種資料：用搜尋欄位', '唯一的入口：每個指令畫面上都要有其他地方能做到'], st: '標準、篩選、載入中、找不到、Active、Pressed', a: ['輸入框 role="combobox"、結果 role="listbox"、目前這項用 aria-activedescendant', 'Esc 先清掉輸入，再按一次關閉；焦點回到原位', '小螢幕全螢幕'], r: 'CommandPalette・Angular：ccCommandPalette', k: 'command palette cmdk 指令 面板 快捷 搜尋 跳頁' },
@@ -11826,7 +12122,7 @@ ${stamp()}
     // 積木：規格來自 blocks/*.json（tools/ai-docs.mjs 同步到 #bk-data）；詳細頁列排列積木、組合積木（三框架範例）
     const BK_DATA = JSON.parse(document.getElementById('bk-data')?.textContent || '[]');
     if (BK_DATA.length) DOC['l-blocks'] = { s: '穩定', d: '畫面像拼積木：版型 → 組合積木 → 排列積木 → 元件。一般頁面不寫自訂 CSS，外觀就和元件庫一致。', u: ['區域裡要排列、做卡片、放常見的元件組合時'], x: [], st: '', a: [], r: 'blocks/*.json・npx amoebic explain 堆疊・npx amoebic explain 篩選列 --code', k: 'blocks 積木 排列 組合 stack row grid panel 篩選列 卡片 表單操作列 批次', bk: BK_DATA };
-    const SLUG = { 'c-tt': 'tooltip', 'c-bnr': 'banner', 'c-num': 'number-input', 'c-scra': 'scroll-area', 'c-tree': 'tree', 'c-cmdk': 'command-palette', 'c-split': 'splitter', 'c-dli': 'data-list', 'c-upt': 'uptime', 'c-hm': 'heatmap', 'c-cd': 'countdown', 'c-odo': 'odometer', 'c-cpy': 'copy', 'c-kbd': 'kbd', 'c-mk': 'mark', 'c-pr': 'progress', 'c-spin': 'spinner', 'c-bc': 'breadcrumb', 'c-acc': 'accordion', 'c-dw': 'drawer', 'c-sl': 'slider', 'c-kpi': 'stat-trend', 'c-spark': 'sparkline', 'c-gauge': 'gauge', 'c-meter': 'meter', 'c-cmp': 'chart-choice', 'c-icon': 'icon', 'c-wx': 'weather', 'c-dd': 'combo', 'c-search': 'tag-search', 'c-btn': 'button', 'c-seg': 'segmented', 'c-tg': 'switch', 'c-hold': 'hold-to-confirm', 'c-drag': 'drag-sort', 'c-ff': 'form-field', 'c-ms': 'multi-select', 'c-mn': 'menu', 'c-tabs': 'tabs', 'c-dtab': 'detail-tabs', 'c-side': 'sidebar', 'c-co': 'callout', 'c-nt': 'timeline', 'c-tb': 'data-table', 'c-bdg': 'status-badge', 'c-star': 'star-toggle', 'c-stat': 'stat-row', 'c-sb': 'segmented-bar', 'c-fl': 'stepper', 'c-ck': 'checkbox', 'c-rad': 'radio-group', 'c-bars': 'bar-chart', 'c-pie': 'pie-chart', 'c-line': 'line-chart', 'c-stk': 'stacked-chart', 'c-pf': 'power-flow', 'c-ht': 'heat-table', 'c-pg': 'pagination', 'c-up': 'upload', 'c-chips': 'filter-chips', 'c-tp': 'time-picker', 'c-dp': 'date-picker', 'c-ps': 'period-picker', 'c-av': 'avatar-group', 'c-toast': 'toast', 'c-dl': 'dialog', 'c-es': 'empty-state', 'c-li': 'list-item', 'c-ip': 'info-popover', 'c-sk': 'skeleton', 'l-shell': 'shell', 'l-list': 'list-page', 'l-detail': 'detail-page', 'l-form': 'form-page', 'l-dash': 'dashboard', 'l-error': 'error-page', 'l-blocks': 'blocks' };
+    const SLUG = { 'c-tt': 'tooltip', 'c-bnr': 'banner', 'c-num': 'number-input', 'c-scra': 'scroll-area', 'c-tree': 'tree', 'c-cmdk': 'command-palette', 'c-split': 'splitter', 'c-dli': 'data-list', 'c-upt': 'uptime', 'c-hm': 'heatmap', 'c-cd': 'countdown', 'c-odo': 'odometer', 'c-cpy': 'copy', 'c-lbl': 'label', 'c-dvd': 'divider', 'c-edt': 'editable', 'c-tbar': 'toolbar', 'c-xpd': 'expand', 'c-top': 'back-to-top', 'c-kbd': 'kbd', 'c-mk': 'mark', 'c-pr': 'progress', 'c-spin': 'spinner', 'c-bc': 'breadcrumb', 'c-acc': 'accordion', 'c-dw': 'drawer', 'c-sl': 'slider', 'c-kpi': 'stat-trend', 'c-spark': 'sparkline', 'c-gauge': 'gauge', 'c-meter': 'meter', 'c-cmp': 'chart-choice', 'c-icon': 'icon', 'c-wx': 'weather', 'c-dd': 'combo', 'c-search': 'tag-search', 'c-btn': 'button', 'c-seg': 'segmented', 'c-tg': 'switch', 'c-hold': 'hold-to-confirm', 'c-drag': 'drag-sort', 'c-ff': 'form-field', 'c-ms': 'multi-select', 'c-mn': 'menu', 'c-tabs': 'tabs', 'c-dtab': 'detail-tabs', 'c-side': 'sidebar', 'c-co': 'callout', 'c-nt': 'timeline', 'c-tb': 'data-table', 'c-bdg': 'status-badge', 'c-star': 'star-toggle', 'c-stat': 'stat-row', 'c-sb': 'segmented-bar', 'c-fl': 'stepper', 'c-ck': 'checkbox', 'c-rad': 'radio-group', 'c-bars': 'bar-chart', 'c-pie': 'pie-chart', 'c-line': 'line-chart', 'c-stk': 'stacked-chart', 'c-pf': 'power-flow', 'c-ht': 'heat-table', 'c-pg': 'pagination', 'c-up': 'upload', 'c-chips': 'filter-chips', 'c-tp': 'time-picker', 'c-dp': 'date-picker', 'c-ps': 'period-picker', 'c-av': 'avatar-group', 'c-toast': 'toast', 'c-dl': 'dialog', 'c-es': 'empty-state', 'c-li': 'list-item', 'c-ip': 'info-popover', 'c-sk': 'skeleton', 'l-shell': 'shell', 'l-list': 'list-page', 'l-detail': 'detail-page', 'l-form': 'form-page', 'l-dash': 'dashboard', 'l-error': 'error-page', 'l-blocks': 'blocks' };
     const BY_SLUG = Object.fromEntries(Object.entries(SLUG).map(([k, v]) => [v, k]));
     const TITLE = {};
     $$('#wall > .cell').forEach((c) => {
@@ -11916,6 +12212,23 @@ ${stamp()}
     const DW = (o = {}) => '<div class="dw open' + (o.left ? ' left' : '') + '" style="height:280px;width:100%;border:1px solid var(--line)"><i class="dw-bd"></i><div class="dw-p" role="dialog" aria-modal="true" aria-labelledby="dw-s' + (o.id || 1) + '"><div class="dw-h"><h2 id="dw-s' + (o.id || 1) + '">' + (o.title || 'D-0998 首頁輪播圖更新') + '</h2><span class="b2 ico gh" role="button" tabindex="0" aria-label="關閉">' + DW_X + '</span></div><div class="dw-b"><dl class="dw-kv"><dt>負責人</dt><dd>李小美</dd><dt>到期日</dt><dd>11 月 20 日</dd><dt>狀態</dt><dd>進行中</dd></dl></div>' + (o.foot === false ? '' : '<div class="dw-f"><span class="b2">取消</span><span class="btn sm">儲存</span></div>') + '</div></div>';
     const SLD = (v, o = {}) => '<label class="sld-w"><span>' + (o.label || '透明度') + '</span>' + (o.noVal ? '' : '<b>' + v + '%</b>') + '<input class="sld' + (o.cls ? ' ' + o.cls : '') + '" type="range" min="0" max="100" step="5" value="' + v + '" style="--v:' + (v / 100) + '"' + (o.dis ? ' disabled' : '') + '></label>';
     const RNG = (a, b, o = {}) => '<div class="sld-w" role="group" aria-label="價格區間"><span>價格</span><b>$' + a + ' – $' + b + '</b><div class="rng' + (o.dis ? ' dis' : '') + '" style="--a:' + (a / 500) + ';--b:' + (b / 500) + '"><input class="sld" type="range" min="0" max="500" step="10" value="' + a + '" aria-label="最低價格" aria-valuetext="$' + a + '"' + (o.dis ? ' disabled' : '') + '><input class="sld" type="range" min="0" max="500" step="10" value="' + b + '" aria-label="最高價格" aria-valuetext="$' + b + '"' + (o.dis ? ' disabled' : '') + '></div></div>';
+    // Master UI 第一批的規格樣本：標籤、分隔線、行內編輯、工具列、展開全文、返回頂端、區間輸入框
+    const LB_T = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg>';
+    const LBL = (t, cls = '', o = {}) => '<span class="lbl' + (cls ? ' ' + cls : '') + '"' + (o.title ? ' title="' + o.title + '"' : '') + (o.w ? ' style="max-width:' + o.w + 'px"' : '') + '>' + (o.ic ? LB_T : '') + '<span>' + t + '</span>' + (o.n != null ? '<b>' + o.n + '</b>' : '') + '</span>';
+    const LBS = (...a) => '<div class="lbls">' + a.join('') + '</div>';
+    const EDT_PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+    const EDT = (v, o = {}) => '<div style="font-size:14px;line-height:1.5;color:var(--ink)"><span class="edt' + (o.on ? ' on' : '') + (o.bad ? ' bad' : '') + '"' + (o.busy ? ' aria-busy="true"' : '') + (o.ph ? ' data-ph="' + o.ph + '"' : '') + '><button type="button" class="edt-p' + (o.cls ? ' ' + o.cls : '') + '" aria-label="案場名稱：' + (v || o.ph || '') + '"' + (o.dis ? ' disabled' : '') + '><span' + (v ? '' : ' class="edt-ph"') + '>' + (v || o.ph || '') + '</span>' + (o.dis ? '' : EDT_PEN) + '</button>' + (o.multi ? '<textarea class="edt-f" rows="2" aria-label="備註" tabindex="-1">' + (o.typed ?? v) + '</textarea>' : '<input class="edt-f" type="text" value="' + (o.typed ?? v) + '" aria-label="案場名稱" required maxlength="30" tabindex="-1"' + (o.bad ? ' aria-invalid="true"' : '') + '>') + '</span>' + (o.bad ? '<span class="edt-x" role="alert">' + o.bad + '</span>' : '') + '</div>';
+    const TB_I = {"refresh":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M20 11a8 8 0 1 0-2.3 5.7\"/><path d=\"M20 5v6h-6\"/></svg>","export":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 4v11M7.5 8.5L12 4l4.5 4.5\"/><path d=\"M5 14v5h14v-5\"/></svg>","cols":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M10 5v14M15 5v14\"/></svg>","list":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M9 7h11M9 12h11M9 17h11\"/><path d=\"M4.5 7h.01M4.5 12h.01M4.5 17h.01\"/></svg>","grid":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>","full":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5\"/></svg>","user":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20a7 7 0 0 1 14 0\"/></svg>","trash":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13\"/></svg>","tag":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h7l9 9-7 7-9-9z\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.3\"/></svg>"};
+    const TBB = (ic, label, x = '', cls = '') => '<span class="b2 ico' + (cls ? ' ' + cls : '') + '" role="button" tabindex="' + (x.includes('tabindex="0"') ? 0 : -1) + '" aria-label="' + label + '"' + x.replace(' tabindex="0"', '') + '>' + TB_I[ic] + '</span>';
+    const TBS = '<i class="tbar-s" aria-hidden="true"></i>';
+    const TBAR = (o = {}) => '<div class="tbar' + (o.v ? ' v' : '') + '" role="toolbar" aria-label="告警列表"' + (o.v ? ' aria-orientation="vertical"' : '') + '>' + TBB('refresh', '重新整理', ' tabindex="0"', o.st === 'hv' ? 'hv' : o.st === 'focus' ? 'is-focus' : '') + TBB('export', '匯出') + (o.st ? '' : TBB('cols', '欄位')) + TBS + TBB('list', '列表檢視', ' data-group="view" aria-pressed="' + (o.grid ? 'false' : 'true') + '"') + TBB('grid', '卡片檢視', ' data-group="view" aria-pressed="' + (o.grid ? 'true' : 'false') + '"', o.st === 'press' ? 'is-press' : '') + (o.st ? '' : TBS + TBB('full', '全螢幕', ' aria-disabled="true"')) + '</div>';
+    const TBFL = (n = 3) => '<div class="tbar fl" role="toolbar" aria-label="已選取的告警"><span class="tbar-t">已選 ' + n + ' 筆</span>' + TBS + '<span class="b2" role="button" tabindex="0">' + TB_I.user + '指派</span><span class="b2" role="button" tabindex="-1">' + TB_I.export + '匯出</span>' + TBB('trash', '刪除', '', 'dng') + '</div>';
+    const XPD_T = '案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。';
+    let xpdK = 0;
+    const XPD = (o = {}) => { const id = 'xpd-s' + (++xpdK); return '<div class="xpd over' + (o.open ? ' open' : '') + '"' + ' style="max-width:420px' + (o.n ? ';--xpd-n:' + o.n : '') + '"><p class="xpd-c" id="' + id + '">' + (o.t || XPD_T) + '</p><button type="button" class="xpd-b' + (o.cls ? ' ' + o.cls : '') + '" aria-expanded="' + !!o.open + '" aria-controls="' + id + '"><span>' + (o.open ? '收合' : '展開全文') + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>'; };
+    const TOP_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l7 7-1.4 1.4-4.6-4.6v11.2h-2V8.3l-4.6 4.6L5 11.5z"/></svg>';
+    const TOPB = (o = {}) => '<div class="tt-box" style="width:100%;max-width:360px;height:160px"><div class="tt-sc" tabindex="0" aria-label="告警紀錄"><ol class="top-li" style="margin:0;padding:8px 12px 8px 36px;font-size:13px;line-height:2;color:var(--ink)">' + ["A-1042 逆變器溫度過高","A-1041 通訊中斷 3 分鐘","A-1040 日照計讀值異常","A-1039 電表回傳延遲","A-1038 逆變器重新啟動","A-1037 直流側絕緣偏低","A-1036 排程巡檢完成","A-1035 監控主機更新","A-1034 風速計校正完成","A-1033 告警門檻調整","A-1032 電池櫃溫度回穩","A-1031 每日報表產出","A-1030 案場連線恢復","A-1029 逆變器韌體更新"].map((r) => '<li>' + r + '</li>').join('') + '</ol></div><button type="button" class="to-top in' + (o.show === false ? '' : ' show') + (o.cls ? ' ' + o.cls : '') + '" aria-label="回到頂端"' + (o.show === false ? ' tabindex="-1" aria-hidden="true"' : '') + '>' + TOP_UP + '</button></div>';
+    const RNGI = (a, b, o = {}) => '<div class="sld-w" role="group" aria-label="告警門檻區間" data-unit="%"><span>告警門檻</span><b>' + a + '% – ' + b + '%</b><div class="rng" style="--a:' + (a / 100) + ';--b:' + (b / 100) + '"><input class="sld" type="range" min="0" max="100" step="5" value="' + a + '" aria-label="最低門檻" aria-valuetext="' + a + '%"><input class="sld" type="range" min="0" max="100" step="5" value="' + b + '" aria-label="最高門檻" aria-valuetext="' + b + '%"></div><div class="rng-in">' + B4.num({ v: a, min: 0, max: 100, step: 5, unit: '%', label: '最低門檻', sm: true, w: 5 }) + '<i aria-hidden="true"></i>' + B4.num({ v: b, min: 0, max: 100, step: 5, unit: '%', label: '最高門檻', sm: true, w: 5 }) + '</div><div class="rng-n" aria-live="polite">' + (o.note || '') + '</div></div>';
     const TT_IC = { copy: '<svg class="ic" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>', eye: '<svg class="ic" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>', "search":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4 4\"/></svg>","filter":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 5h16l-6 8v5l-4 2v-7z\"/></svg>","export":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/></svg>","refresh":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4\"/></svg>"};
     const TT = (tip, { show = false, below = false, cls = '', label = '搜尋', ic = 'search' } = {}) => '<div class="tt-demo"><span class="tt-w"><span class="b2 ico' + (cls ? ' ' + cls : '') + '" role="button" tabindex="0" aria-label="' + label + '">' + TT_IC[ic] + '</span><span class="tt' + (show ? ' show' : '') + (below ? ' below' : '') + '" role="tooltip">' + tip + '</span></span></div>';
     const IP = (cls = '', open = false) => '<div class="ip"><div class="ip-l">加權進度<span class="ip-b' + (cls ? ' ' + cls : '') + '">' + I_INFO + '</span></div><div class="ip-v">68%<small>3 / 5 個里程碑</small></div>' + (open ? '<div class="ip-p show" role="tooltip">依里程碑權重加總；沒設權重的平均分配。</div>' : '') + '</div>';
@@ -12693,6 +13006,7 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
         s: [],
       },
       'c-sl': {
+        wide: true,
         v: [
           ['單一值 Single', '數值寫在標籤旁', SLD(60), `<!-- React -->
 <Slider label="透明度" value={opacity} onChange={setOpacity} step={5} format={(v) => v + '%'} />
@@ -12703,6 +13017,8 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
 <!-- Angular -->
 <label ccSlider label="透明度" [(value)]="opacity" [step]="5" [format]="pct"></label>`],
           ['區間 Range', '兩點各有名稱，至少差一個 step', RNG(120, 380), `<RangeSlider label="價格" :value="[120, 380]" :max="500" :step="10" :names="['最低價格', '最高價格']" :format="(v) => '$' + v" />`],
+          ['區間＋輸入框 Inputs', '要輸入精確數字時開：拖動時輸入框跟著變，輸入後 Enter 或離開欄位才更新滑桿', RNGI(40, 85), '<RangeSlider label="告警門檻" :value="[40, 85]" :step="5" unit="%" inputs />'],
+          ['超出範圍 Clamped', '輸入超出範圍或兩點太近：自動調整並用文字說明', RNGI(40, 100, { note: '已調整為 100%（上限）' }), '<RangeSlider … inputs />'],
           ['不顯示數值 No value', '位置就夠清楚時', SLD(40, { noVal: true, label: '音量' }), '<Slider label="音量" :show-value="false" … />'],
           ['停用 Disabled', '', SLD(60, { dis: true }), '<Slider disabled … />'],
         ],
@@ -12822,6 +13138,121 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
         s: [
           ['Raised', B2.kbd('ctrl+P', { raised: true, mac: false })],
           ['Pressed', B2.kbd('ctrl+P', { raised: true, mac: false, press: 1 })],
+        ],
+      },
+      'c-lbl': {
+        v: [
+          ['中性 Neutral', '預設：分類、類型；可帶圖示與數量', LBS(LBL('前端', '', { ic: 1, n: 12 }), LBL('後端', '', { ic: 1, n: 8 }), LBL('設計')), `<!-- React／Vue -->
+<Label icon="tag" :count="12">前端</Label>
+
+<!-- Angular -->
+<span ccLabel icon="tag" [count]="12">前端</span>`],
+          ['語氣 Tone', '主色、成功、警告、危險：例如更新紀錄的新增、改進、修正、移除', LBS(LBL('新增', 'pri'), LBL('改進', 'ok'), LBL('修正', 'warn'), LBL('移除', 'bad')), '<Label tone="brand">新增</Label>  <!-- brand／success／warning／danger -->'],
+          ['外框 Outline', '放在有底色或圖片上時', LBS(LBL('v0.15.0', 'ol'), LBL('Beta', 'ol pri'), LBL('停產', 'ol bad')), '<Label variant="outline">v0.15.0</Label>'],
+          ['小、圓角 Small／Pill', '空間很小時；版本、型號', LBS(LBL('v0.15.0', 'sm pill ol'), LBL('Beta', 'sm pill pri'), LBL('3', 'sm pill')), '<Label size="sm" pill>v0.15.0</Label>'],
+          ['長文字 Truncate', '超過寬度以省略號截斷，滑過看完整文字', LBS(LBL('桃園觀音二期太陽能案場（屋頂型）', '', { title: '桃園觀音二期太陽能案場（屋頂型）', w: 160 })), '<Label :max-width="160">桃園觀音二期太陽能案場（屋頂型）</Label>'],
+        ],
+        s: [
+          ['Neutral', LBL('前端', '', { ic: 1, n: 12 })],
+          ['Brand', LBL('新增', 'pri')],
+          ['Outline', LBL('v0.15.0', 'ol')],
+          ['Small', LBL('Beta', 'sm pill pri')],
+        ],
+      },
+      'c-dvd': {
+        wide: true,
+        v: [
+          ['橫向 Horizontal', '區塊之間；先試著只用間距', '<div style="display:grid;gap:12px;width:100%;font-size:13px"><span>基本資料</span><hr class="dvd"><span>聯絡方式</span></div>', `<!-- React／Vue -->
+<Divider />
+
+<!-- Angular -->
+<hr ccDivider>`],
+          ['直向 Vertical', '一排數字或按鈕之間；只是裝飾時 aria-hidden', '<div style="display:flex;align-items:center;gap:16px;font-size:13px;color:var(--label)"><span>今日發電 <b style="color:var(--ink)">1,284 kWh</b></span><i class="dvd v" aria-hidden="true"></i><span>可用率 <b style="color:var(--ink)">99.2%</b></span></div>', '<Divider vertical />'],
+          ['帶文字 Label', '「或」等替代選項之間；文字長會換行，兩側保留線', '<div style="width:100%"><p class="dvd-t" role="separator">或</p></div>', '<Divider label="或" />'],
+        ],
+        s: [
+          ['Horizontal', '<div style="width:100%"><hr class="dvd"></div>'],
+          ['Label', '<div style="width:100%"><p class="dvd-t" role="separator">或</p></div>'],
+        ],
+      },
+      'c-edt': {
+        v: [
+          ['單行 Single line', 'Enter 存、Esc 取消、離開欄位存', EDT('桃園觀音二期'), `<!-- React／Vue -->
+<Editable label="案場名稱" v-model="name" required :maxlength="30" />
+
+<!-- Angular -->
+<span ccEditable label="案場名稱" [(value)]="name" required [maxlength]="30"></span>`],
+          ['多行 Multiline', 'Enter 換行，Ctrl／⌘＋Enter 存；空白時顯示提示字', EDT('', { ph: '加上備註', multi: 1 }), '<Editable label="備註" v-model="note" multiline placeholder="加上備註" />'],
+          ['離開時取消 Cancel on blur', '離開欄位不存，只有 Enter 才存', EDT('桃園觀音二期'), '<Editable label="案場名稱" v-model="name" blur="cancel" />'],
+          ['不能編輯 Disabled', '就是一般文字，沒有鉛筆', EDT('TY-0428', { dis: 1 }), '<Editable label="案場編號" :model-value="code" disabled />'],
+        ],
+        s: [
+          ['Default', EDT('桃園觀音二期')],
+          ['Hover', EDT('桃園觀音二期', { cls: 'hv' })],
+          ['Focus', EDT('桃園觀音二期', { cls: 'is-focus' })],
+          ['Editing', EDT('桃園觀音二期', { on: 1, typed: '桃園觀音二期（屋頂型）' })],
+          ['Saving', EDT('桃園觀音二期（屋頂型）', { busy: 1 })],
+          ['Error', EDT('桃園觀音二期', { on: 1, typed: '', bad: '不能空白' })],
+          ['Disabled', EDT('TY-0428', { dis: 1 })],
+        ],
+      },
+      'c-tbar': {
+        wide: true,
+        v: [
+          ['一般 Default', '表格、圖表上方；用分隔線分組', TBAR(), `<!-- React／Vue -->
+<Toolbar label="告警列表">
+  <ToolbarButton icon="refresh" label="重新整理" />
+  <ToolbarButton icon="export" label="匯出" />
+  <ToolbarSeparator />
+  <ToolbarButton icon="list" label="列表檢視" v-model:pressed="isList" />
+</Toolbar>
+
+<!-- Angular -->
+<div ccToolbar label="告警列表">…</div>`],
+          ['浮動 Floating', '選取多筆時浮出；最前面寫選了幾筆', TBFL(), '<Toolbar label="已選取的告警" floating>…</Toolbar>'],
+          ['直向 Vertical', '畫布、地圖旁；方向鍵改用上下', TBAR({ v: 1 }), '<Toolbar label="地圖工具" vertical>…</Toolbar>'],
+        ],
+        s: [
+          ['Default', TBAR({ st: 'df' })],
+          ['Hover', TBAR({ st: 'hv' })],
+          ['Focus', TBAR({ st: 'focus' })],
+          ['Pressed', TBAR({ grid: 1, st: 'press' })],
+        ],
+      },
+      'c-xpd': {
+        wide: true,
+        v: [
+          ['三行 Default', '預設先顯示 3 行；沒超過就不顯示按鈕', XPD(), `<!-- React／Vue -->
+<Expand :lines="3">{{ site.note }}</Expand>
+
+<!-- Angular -->
+<div ccExpand [lines]="3">{{ site.note }}</div>`],
+          ['兩行 Lines', '卡片裡空間小時', XPD({ n: 2 }), '<Expand :lines="2">…</Expand>'],
+          ['已展開 Expanded', '按鈕改成「收合」', XPD({ open: 1 }), '<Expand :lines="3" v-model:open="open">…</Expand>'],
+        ],
+        s: [
+          ['Collapsed', XPD()],
+          ['Hover', XPD({ cls: 'hv' })],
+          ['Focus', XPD({ cls: 'is-focus' })],
+          ['Expanded', XPD({ open: 1 })],
+        ],
+      },
+      'c-top': {
+        wide: true,
+        v: [
+          ['頁面 Page', '捲過約兩個畫面才浮出；右下角，手機避開安全區域', TOPB(), `<!-- React／Vue -->
+<BackToTop />            <!-- 整頁 -->
+<BackToTop :target="listEl" />   <!-- 捲動區 -->
+
+<!-- Angular -->
+<button ccBackToTop></button>`],
+          ['捲動區 In region', '貼在可捲動區塊的右下角，捲過一個區塊高度出現', TOPB(), '<BackToTop :target="listEl" :threshold="1" />'],
+        ],
+        s: [
+          ['Hidden', TOPB({ show: false })],
+          ['Shown', TOPB()],
+          ['Hover', TOPB({ cls: 'hv' })],
+          ['Focus', TOPB({ cls: 'is-focus' })],
         ],
       },
       'c-mk': {
@@ -13452,6 +13883,12 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
       'c-odo': '<rect x="3.5" y="6" width="7" height="12" rx="1.5"/><rect x="13.5" y="6" width="7" height="12" rx="1.5"/>',
       'c-cpy': '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
       'c-kbd': '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>',
+      'c-lbl': '<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/>',
+      'c-dvd': '<path d="M4 12h16"/><path d="M7 7h10M7 17h10" opacity=".45"/>',
+      'c-edt': '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+      'c-tbar': '<rect x="3" y="7" width="18" height="10" rx="3"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+      'c-xpd': '<path d="M4 6h16M4 11h16M4 16h9"/><path d="M15 15.5l2.5 2.5 2.5-2.5"/>',
+      'c-top': '<path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"/><path d="M5 3.5h14"/>',
       'c-mk': '<path d="M4 20h16M7 16l7.5-7.5 3 3L10 19H7z"/>',
       'c-tree': '<path d="M5 5v14M5 9h5M5 17h5"/><rect x="12" y="7" width="8" height="4" rx="1.5"/><rect x="12" y="15" width="8" height="4" rx="1.5"/>',
       'c-cmdk': '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7 9.5h6M7 13h10M7 16h7"/>',

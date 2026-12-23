@@ -3568,13 +3568,18 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation-duration:
 .vt-dither::view-transition-new(root) { z-index: 2; image-rendering: pixelated; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .vt-dither * { transition: none !important; }
 body.top-snap .top { transition: none !important; }   /* 外觀面板開關的那一刻：捲動容器換了，頂部列直接到新寬度，不從舊寬度滑過來（滑的途中會被內容區裁掉） */   /* 新畫面直接是新配色，不跑元件自己的顏色過渡 */
-/* 深淺色轉場：電擊（shockSwap）——全域電網（電流在介面底下）：畫面浮現一層淡淡的電路網格，電流從多個點同時沿網格線流向四面八方；整頁在電流擴散期間柔和淡入新配色。
-   頂部列、分類列、卡片區各一張快照疊在電流上面（不拆個別卡片，避免卡頓）；網格與電流畫在 .sk-fx 畫布。只改形狀、不改亮度，不閃光 */
-.vt-shock::view-transition-old(root), .vt-shock::view-transition-new(root), .vt-shock::view-transition-old(*.shk), .vt-shock::view-transition-new(*.shk), ::view-transition-group(shockfx), ::view-transition-old(shockfx), ::view-transition-new(shockfx) { animation: none; mix-blend-mode: normal; }
+/* 深淺色轉場：電擊（shockSwap）——電路板走線：45° 轉角的走線從幾個點鋪開，電流頭沿線前進、焊盤柔和亮起；走線在介面底下（縫隙與頁面底色），整頁交叉淡化到新配色。
+   走線畫在 .sk-fx 畫布（WebGL，沒有顯示卡加速時 Canvas 2D）；頂部列、分類列、卡片區各一張快照疊在上面。只改亮度、柔和爬升，不閃光 */
+.vt-shock::view-transition-old(root), .vt-shock::view-transition-new(root), .vt-shock::view-transition-old(*.shk), .vt-shock::view-transition-new(*.shk) { animation: none; mix-blend-mode: plus-lighter; }   /* 舊層淡出＋新層淡入相加：總不透明度剛好 100%，陰影不會疊成兩層、收尾不會突然變淡 */
+.vt-shock::view-transition-image-pair(root), .vt-shock::view-transition-image-pair(*.shk) { isolation: isolate; }
+::view-transition-group(shockfx), ::view-transition-old(shockfx), ::view-transition-new(shockfx) { animation: none; mix-blend-mode: normal; }
+.vt-shock::view-transition-group(shk-btn), .vt-shock::view-transition-old(shk-btn), .vt-shock::view-transition-new(shk-btn), ::view-transition-group(shockring), ::view-transition-old(shockring), ::view-transition-new(shockring) { animation: none; mix-blend-mode: normal; }
+.vt-shock::view-transition-group(shk-btn) { z-index: 4; }   /* 切換按鈕：圖示旋轉變形，疊在頂部列上面 */
+::view-transition-group(shockring) { z-index: 5; }
+.sk-ring { position: fixed; z-index: 201; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; border: 2px solid var(--primary); box-sizing: border-box; pointer-events: none; view-transition-name: shockring; }
 .vt-shock::view-transition-group(root) { animation: none; z-index: 1; }
 .vt-shock::view-transition-group(*.shk) { animation: none; z-index: 3; }   /* 介面在電流上面：電流只在縫隙、頁面底色流動 */
 ::view-transition-group(shockfx) { z-index: 2; }
-.vt-shock * { transition: none !important; }
 .sk-fx { position: fixed; inset: 0; z-index: 200; pointer-events: none; overflow: hidden; view-transition-name: shockfx; }
 .sk-fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* 深淺色轉場：魔杖（wandSwap）——墨流遮罩淡出舊配色，讓底下的新配色沿前緣顯現。 */
@@ -5321,134 +5326,219 @@ window.B4 = (() => {
     const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     const paint = () => { const d = isDark(); tb.querySelector('span').textContent = tb.title = d ? '淺色模式' : '深色模式'; tb.querySelector('path').setAttribute('d', d ? SUN : MOON); };
     try { const saved = localStorage.getItem('wall-theme'); if (saved === 'light' || saved === 'dark') root.dataset.theme = saved; } catch (e) {}
-    /* 深淺色轉場（電擊，約 1.15 秒）：全域電網
-       · 網格：約 56px 一格，預先畫成靜態圖；0–0.15 秒淡入、最後 0.25 秒淡出（很淡，只當電路底圖）
-       · 效能：電流不用陰影模糊，同一透明度的線段合成一條路徑畫；不用換色遮罩，按下就開始
-       · 電流層用 WebGL：片段著色器逐像素算每條線的電流芯、光暈與電流頭（白熱），走過的線依時間漸淡；不支援 WebGL 時退回 Canvas 2D
-       · 電流：從 4 個隨機交點同時出發（起跑時間錯開 0–0.12 秒），在交點圖上做多源最短路徑（邊成本隨機），電流頭沿每段線跑到下一個交點，走過的線留 0.35 秒漸淡的軌跡
-       · 換色：整頁（底色、頂部列、分類列、卡片區）在 0.2–0.82 秒柔和淡入新配色，電流先通過、畫面跟著亮起；不用方格，沒有遮罩載入的閃爍風險
-       · 不支援 View Transitions 或減少動態時直接切換 */
-    function shockSwap(next, apply) {
-      if (shBusy) return;
-      if (!document.startViewTransition || document.hidden || document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
-      shBusy = true;
-      const de = document.documentElement, W = innerWidth, H = innerHeight, K = parseFloat(getComputedStyle(de).getPropertyValue('--dur')) || 1;
-      const BS = 56, T0 = 60, T1 = 700, DUR = 1150, TRAIL = 350, F0 = 200, F1 = 820;   // F0–F1：整頁淡入新配色的時間
-      const C = Math.ceil(W / BS), R = Math.ceil(H / BS), NC = C + 1, NR = R + 1, NN = NC * NR;
+    /* 電擊轉場的準備工作（佈線、通電時間圖、WebGL 著色器與貼圖）：滑鼠移到切換按鈕上或聚焦時就先在空閒時做好，按下就直接開始 */
+    let shPrep = null;
+    const shKey = (next, btn) => { const r = btn?.getBoundingClientRect?.(); return [innerWidth, innerHeight, devicePixelRatio, Math.round(scrollY), next, getComputedStyle(document.documentElement).getPropertyValue('--primary').trim(), r ? Math.round(r.left) + ',' + Math.round(r.top) : ''].join('|'); };
+    function shockPrep(next, btn) {
+      const key = shKey(next, btn);
+      const de = document.documentElement, W = innerWidth, H = innerHeight;
+      const G = 14, T0 = 50, T1 = 540, DUR = 900, F0 = 120, F1 = 620;   // G：佈線格；F0–F1：整頁淡入新配色（標準長度 0.9 秒，與點陣一致）
       const cl = (x) => Math.min(1, Math.max(0, x));
-      let seed = 9; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-      // 交點圖多源最短路徑（Float64：存入不捨入，比較才不會誤判）
-      const dist = new Float64Array(NN).fill(Infinity), par = new Int32Array(NN).fill(-1), heap = [];
-      const push = (d, k) => { heap.push([d, k]); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
-      const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = i * 2 + 1, r = l + 1; let m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
-      const seeds = [];
-      for (let i = 0; i < 4; i++) { const k = Math.floor(rnd() * NR) * NC + Math.floor(rnd() * NC), d0 = rnd() * 1.2; if (d0 < dist[k]) { dist[k] = d0; push(d0, k); seeds.push(k); } }
-      while (heap.length) { const [d, k] = pop(); if (d > dist[k]) continue; const x = k % NC, y = (k / NC) | 0;
-        for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) { if (nx < 0 || ny < 0 || nx >= NC || ny >= NR) continue; const nk = ny * NC + nx, nd = d + 1 + rnd() * 1.5; if (nd < dist[nk]) { dist[nk] = nd; par[nk] = k; push(nd, nk); } } }
-      let dmax = 0; for (let k = 0; k < NN; k++) dmax = Math.max(dmax, dist[k]);
-      const at = new Float64Array(NN); for (let k = 0; k < NN; k++) at[k] = T0 + (T1 - T0) * dist[k] / dmax;   // 交點通電時間
-      const pt = (k) => [(k % NC) * BS, ((k / NC) | 0) * BS];
+      let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      // ── 佈線：8 個方向（45° 一格），佔用格子避免交叉 ──
+      const GC = Math.ceil(W / G) + 1, GR = Math.ceil(H / G) + 1, occ = new Uint8Array(GC * GR);
+      const DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1];
+      const traces = [], pads = [], queue = [];
+      const free = (x, y) => x >= 0 && y >= 0 && x < GC && y < GR && !occ[y * GC + x];
+      const ok = (x, y, a) => free(x + DX[a], y + DY[a]) && !(a % 2 && (!free(x + DX[a], y) || !free(x, y + DY[a])));   // 斜走不切過別條線
+      const br = btn?.getBoundingClientRect?.(), ox = br && br.width ? br.left + br.width / 2 : W / 2, oy = br && br.width ? br.top + br.height / 2 : H / 2;   // 起點＝按下的切換圖示（通電時間從這裡算）
+      pads.push({ x: ox / G, y: oy / G, kind: 'origin' });
+      // 全域展開：走線只依畫面大小均勻鋪滿（約每 200px 一個節點往外長），跟圖示在哪裡無關；頂部列浮動或貼頂全寬，鋪出的範圍都一樣，只有通電光帶從圖示出發
+      { const S = 15, hubs = [];
+        for (let y = Math.round(S * .45); y < GR; y += S) for (let x = Math.round(S * .45) + ((y / S | 0) % 2 ? S / 2 | 0 : 0); x < GC; x += S) hubs.push([Math.min(GC - 1, x + Math.round((rnd() - .5) * 4)), Math.min(GR - 1, y + Math.round((rnd() - .5) * 4))]);
+        for (let k = hubs.length - 1; k > 0; k--) { const m = Math.floor(rnd() * (k + 1)); [hubs[k], hubs[m]] = [hubs[m], hubs[k]]; }
+        hubs.forEach(([cx, cy], h) => { occ[cy * GC + cx] = 1; pads.push({ x: cx, y: cy, kind: 'hub' }); for (const n of [0, 2, 4, 6, 1, 5]) queue.push({ x: cx, y: cy, dir: n, depth: n % 2 ? 1 : 0, bus: h % 4 === 0 && n === 2 ? 3 + (h % 8 === 0) : 0 }); }); }
+      // 走線：直線至少 3 格才轉彎；被別條線擋住時先斜走 1 格（45° 切角）再轉 90°；匯流排 3–4 條平行線一起轉彎、不分岔
+      const LANE = 4.2 / G;
+      let buses = 0;
+      while (queue.length && traces.length < 900) {
+        const q = queue.splice(Math.floor(rnd() * Math.min(queue.length, 3)), 1)[0];
+        let { x, y, dir } = q; const pts = [[x, y]]; let run = 0, seg = dir % 2 ? 1 + Math.floor(rnd() * 2) : 3 + Math.floor(rnd() * (q.bus ? 6 : 8)), steps = 0, pend = -1, len = 0;
+        const turnTo = (a) => { if (a !== dir) pts.push([x, y]); dir = a; run = 0; };
+        for (;;) {
+          if (pend >= 0 && run >= 1) { const p2 = pend; pend = -1; if (ok(x, y, p2)) { turnTo(p2); seg = 3 + Math.floor(rnd() * 8); } }
+          else if (pend < 0 && run >= seg) {   // 主動轉 45°：斜段 1–2 格當切角，再回到水平／垂直；一般走線偶爾在這裡分岔
+            const turn = dir % 2 ? (rnd() < .5 ? 1 : -1) : (rnd() < .5 ? 1 : -1) * (rnd() < (q.bus ? .45 : .7) ? 1 : 0);
+            if (turn && ok(x, y, (dir + 8 + turn) % 8)) {
+              if (!q.bus && dir % 2 === 0 && rnd() < .65 && q.depth < 16) { const bd = (dir + (rnd() < .5 ? 2 : 6)) % 8; const wantBus = buses < 5 && q.depth < 4 && rnd() < .22 ? 3 : 0; if (wantBus) buses++; queue.push({ x, y, dir: bd, depth: q.depth + 1, bus: wantBus, back: wantBus ? 0 : rnd() < .4 ? 1 - (q.back || 0) : (q.back || 0) });   /* 穿過貫孔：有時換到背面層 */ pads.push({ x, y, kind: 'via' }); }
+              turnTo((dir + 8 + turn) % 8); seg = dir % 2 ? 1 + Math.floor(rnd() * 2) : 3 + Math.floor(rnd() * (q.bus ? 6 : 8));
+            } else if (dir % 2 === 0 && ok(x, y, (dir + 8 + 2 * (turn || 1)) % 8) && rnd() < .5) { turnTo((dir + 8 + 2 * (turn || 1)) % 8); seg = 3 + Math.floor(rnd() * 8); }   // 窄縫裡斜不過去：直接轉 90° 進岔路
+            else { run = 0; seg = 3 + Math.floor(rnd() * 6); }
+          }
+          if (!ok(x, y, dir)) {
+            if (steps > 220) break;
+            let opts = [1, 7].map((t) => (dir + t) % 8).filter((a) => ok(x, y, a));
+            if (!opts.length && dir % 2 === 0) { opts = [2, 6].map((t) => (dir + t) % 8).filter((a) => ok(x, y, a)); if (opts.length) { turnTo(opts[Math.floor(rnd() * opts.length)]); seg = 3 + Math.floor(rnd() * 8); continue; } }   // 縫太窄斜不過去：沿元件邊轉 90°
+            if (!opts.length) break;
+            const a = opts[Math.floor(rnd() * opts.length)];
+            if (dir % 2 === 0) pend = (a + (a === (dir + 1) % 8 ? 1 : 7)) % 8;   // 水平／垂直被擋：斜 1 格，接著轉成 90°
+            turnTo(a); seg = 3 + Math.floor(rnd() * 8); continue;
+          }
+          x += DX[dir]; y += DY[dir]; occ[y * GC + x] = 1; run++; steps++; len += dir % 2 ? 1.41 : 1;
+        }
+        pts.push([x, y]);
+        if (len < 3) continue;   // 太短的線不畫（不留抖動的小折線）
+        const kindEnd = 'end';
+        if (!q.bus) { pts.depth = q.depth; pts.back = q.back; traces.push(pts); pads.push({ x, y, kind: kindEnd }); continue; }
+        // 匯流排：沿主線往兩側等距偏移出平行線（轉角用斜接，間距不變）；主線兩側格子也佔住，別的線不會貼上來
+        const P = pts.filter((p, k) => !k || p[0] !== pts[k - 1][0] || p[1] !== pts[k - 1][1]), nl = q.bus;
+        for (let k = 0; k < P.length - 1; k++) { const dx = Math.sign(P[k + 1][0] - P[k][0]), dy = Math.sign(P[k + 1][1] - P[k][1]); for (let u = P[k][0], v = P[k][1]; ; u += dx, v += dy) { for (const sgn of [1, -1]) { const a = u - dy * sgn, b2 = v + dx * sgn; if (a >= 0 && b2 >= 0 && a < GC && b2 < GR && !occ[b2 * GC + a]) occ[b2 * GC + a] = 1; } if (u === P[k + 1][0] && v === P[k + 1][1]) break; } }
+        const nrm = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [-dy / L, dx / L]; };
+        for (let l = 0; l < nl; l++) { const o = (l - (nl - 1) / 2) * LANE, lane = P.map((p, k) => { const n1 = k ? nrm(P[k - 1], p) : nrm(p, P[k + 1]), n2 = k < P.length - 1 ? nrm(p, P[k + 1]) : n1, d = 1 + n1[0] * n2[0] + n1[1] * n2[1], m = [(n1[0] + n2[0]) / d, (n1[1] + n2[1]) / d]; return [p[0] + m[0] * o, p[1] + m[1] * o]; });
+          lane.depth = 3; lane.w = 1.25; traces.push(lane); const e = lane[lane.length - 1]; pads.push({ x: e[0], y: e[1], kind: 'bend' }); }
+      }
+      // 通電時間只看離圖示的直線距離：一道柔和的光帶從圖示往外推，經過哪裡、哪裡的走線就亮（所有線被同一道波帶動，不會各跑各的）
+      const OXp = pads[0].x * G, OYp = pads[0].y * G, RMAX = Math.max(...[[0, 0], [W, 0], [0, H], [W, H]].map(([x, y]) => Math.hypot(x - OXp, y - OYp)));
+      const tmR = (x, y) => T0 + (T1 - T0) * cl(Math.hypot(x - OXp, y - OYp) / RMAX);
       const DPR = Math.min(1.5, devicePixelRatio || 1);
       const fx = document.createElement('div'); fx.className = 'sk-fx'; fx.setAttribute('aria-hidden', 'true');
       let cv = document.createElement('canvas'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); fx.append(cv);
-      // 電流層：優先用 WebGL（片段著色器逐像素算電流：芯、光暈、電流頭），不支援才退回 Canvas 2D
-      let gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true, failIfMajorPerformanceCaveat: true });   // 只有軟體繪圖（沒有顯示卡加速）時拿不到，改用 Canvas 2D，避免整頁停住
-      if (gl) { const di = gl.getExtension('WEBGL_debug_renderer_info'), rn = String(di ? gl.getParameter(di.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); if (/swiftshader|llvmpipe|software|basic render/i.test(rn)) { gl.getExtension('WEBGL_lose_context')?.loseContext(); cv.remove(); cv = document.createElement('canvas'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); fx.append(cv); gl = null; } }   // 軟體繪圖：改用 Canvas 2D
-      const g = gl ? null : cv.getContext('2d'); if (g) g.scale(DPR, DPR);
-      const gv = document.createElement('canvas'); gv.width = cv.width; gv.height = cv.height; fx.prepend(gv);
-      { const gg = gv.getContext('2d'); gg.scale(DPR, DPR); gg.globalAlpha = 0.16; gg.strokeStyle = getComputedStyle(de).getPropertyValue('--primary').trim() || '#3b82f6'; gg.lineWidth = 1; gg.beginPath(); for (let x = 0; x <= C; x++) { gg.moveTo(x * BS + .5, 0); gg.lineTo(x * BS + .5, H); } for (let y = 0; y <= R; y++) { gg.moveTo(0, y * BS + .5); gg.lineTo(W, y * BS + .5); } gg.stroke(); }
       const acc = getComputedStyle(de).getPropertyValue('--primary').trim() || '#3b82f6';
-      const core = acc;
-      const edges = []; for (let k = 0; k < NN; k++) if (par[k] >= 0) edges.push({ a: par[k], b: k, ta: at[par[k]], tb: at[k] });
-      // 每格只畫線段，不用 shadowBlur（太吃效能）：同一透明度的線段合成一條路徑，光暈用一條寬的淡線代替
-      const BK = 6, paths = Array.from({ length: BK }, () => new Path2D()), heads = new Path2D();
-      let glFrame = null;
+      const endFade = (t) => 1 - cl((t - (DUR - 400)) / 250);
+      const toDark = next === 'dark', NC = toDark ? [.8, .83, .88] : [.2, .23, .29], NCS = `rgb(${NC.map((x) => Math.round(x * 255)).join(' ')})`;   // 走線用中性灰（換成的那一套主題的文字色調）   // 換成深色：電流頭白熱；換成淺色：深一階的主色（淺底上才看得清楚）
+      // 把走線切成約 3px 的小段，每段帶自己的通電時間
+      const bits = [];
+      const TW = (dp) => dp === 0 ? 2.6 : dp < 3 ? 2 : 1.4;   // 線寬：主幹粗、分支細（匯流排各線自帶 w）
+      for (const p of traces) for (let k = 1; k < p.length; k++) { const [x0, y0, d0] = p[k - 1], [x1, y1, d1] = p[k], L = Math.hypot(x1 - x0, y1 - y0) * G, n = Math.max(1, Math.ceil(L / 3)), w = (p.w || TW(p.depth));
+        for (let m = 0; m < n; m++) { const a = m / n, b = (m + 1) / n; const xa = (x0 + (x1 - x0) * a) * G, ya = (y0 + (y1 - y0) * a) * G, xb = (x0 + (x1 - x0) * b) * G, yb = (y0 + (y1 - y0) * b) * G; bits.push([xa, ya, xb, yb, tmR((xa + xb) / 2, (ya + yb) / 2), w]); } }
+      bits.sort((a, b) => a[4] - b[4]);
+      const padT = pads.map((p) => [p.x * G, p.y * G, tmR(p.x * G, p.y * G), p.kind]);
+      const drawPad = (c, x, y, kind) => {   // 起點：雙圈＋實心；貫孔：空心圓；線尾：實心焊盤
+        c.beginPath(); if (kind === 'origin') { c.arc(x, y, 7, 0, Math.PI * 2); c.lineWidth = 1.4; c.stroke(); c.beginPath(); c.arc(x, y, 3.4, 0, Math.PI * 2); c.fill(); }
+        else if (kind === 'hub') { c.arc(x, y, 4.6, 0, Math.PI * 2); c.lineWidth = 1.4; c.stroke(); c.beginPath(); c.arc(x, y, 1.8, 0, Math.PI * 2); c.fill(); } else if (kind === 'via') { c.arc(x, y, 3.2, 0, Math.PI * 2); c.lineWidth = 1.3; c.stroke(); } else if (kind === 'edge') { c.roundRect(x - 3, y - 3, 6, 6, 1.2); c.fill(); } else if (kind === 'bend') { c.arc(x, y, 1.7, 0, Math.PI * 2); c.fill(); } else { c.arc(x, y, 2.8, 0, Math.PI * 2); c.fill(); } };   // 接口／靠元件邊：方形焊盤；匯流排線尾：小圓
+      let gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true, failIfMajorPerformanceCaveat: true });
+      if (gl) { const di = gl.getExtension('WEBGL_debug_renderer_info'), rn = String(di ? gl.getParameter(di.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); if (/swiftshader|llvmpipe|software|basic render/i.test(rn)) { gl.getExtension('WEBGL_lose_context')?.loseContext(); cv.remove(); cv = document.createElement('canvas'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); fx.append(cv); gl = null; } }
+      let frame;
       if (gl) {
-        // 邊資料貼圖：寬 2×NC（左半水平邊、右半垂直邊）、高 NR；R＝起點通電時間、G＝終點通電時間（÷DUR）、B＝電流方向、A＝是否為電流走的線
-        const tx = new Uint8Array(2 * NC * NR * 4), put = (x, y, a, b) => { const o = (y * 2 * NC + x) * 4, from = par[b] === a ? a : b, to = from === a ? b : a; tx[o] = Math.round(at[from] / DUR * 255); tx[o + 1] = Math.round(at[to] / DUR * 255); tx[o + 2] = from === a ? 255 : 0; tx[o + 3] = 255; };
-        for (let y = 0; y < NR; y++) for (let x = 0; x < NC; x++) { const k = y * NC + x;
-          if (x < NC - 1 && (par[k + 1] === k || par[k] === k + 1)) put(x, y, k, k + 1);
-          if (y < NR - 1 && (par[k + NC] === k || par[k] === k + NC)) put(NC + x, y, k, k + NC); }
+        // 通電時間圖（一張畫布直接上傳，不讀回像素）：
+        //   R＝通電時間（÷ 轉場長度，8 位元約 3.5ms 一階）：每段直線用一條漸層畫完（不再切成 3px 小段一段段畫）
+        //   B＝覆蓋率：用「相加」模式疊畫細線（最多 127）與焊盤（再加 255），細線的平滑邊緣直接變成藍色深淺
+        const CW = cv.width, CH = cv.height, mp = document.createElement('canvas'); mp.width = CW; mp.height = CH;
+        const tx = mp.getContext('2d'); tx.scale(DPR, DPR); tx.lineCap = 'round';
+        //   G＝離貫孔／線尾焊盤中心的距離（13px 內，越近越亮）：通電到達時從焊盤擴散一圈光；背面層的線覆蓋率只有一半（較淡）
+        const rc = (t) => `rgb(${Math.round(cl(t / DUR) * 255)},0,0)`, ringP = padT.filter((p) => p[3] === 'via' || p[3] === 'end');
+        for (const [x, y, t] of ringP) { tx.fillStyle = rc(t); tx.beginPath(); tx.arc(x, y, 13, 0, Math.PI * 2); tx.fill(); }
+        for (const p of traces) { const w = (p.w || TW(p.depth)); tx.lineWidth = w + 5;
+          for (let k = 1; k < p.length; k++) { const x0 = p[k - 1][0] * G, y0 = p[k - 1][1] * G, x1 = p[k][0] * G, y1 = p[k][1] * G, gr = tx.createLinearGradient(x0, y0, x1, y1);
+            for (const u of [0, .25, .5, .75, 1]) gr.addColorStop(u, rc(tmR(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u)));
+            tx.strokeStyle = gr; tx.beginPath(); tx.moveTo(x0, y0); tx.lineTo(x1, y1); tx.stroke(); } }
+        for (const [x, y, t, kind] of padT) { tx.fillStyle = rc(t); tx.beginPath(); tx.arc(x, y, kind === 'origin' ? 10 : 6, 0, Math.PI * 2); tx.fill(); }
+        tx.globalCompositeOperation = 'lighter'; tx.strokeStyle = 'rgb(0,0,127)'; tx.lineJoin = 'round';
+        for (const p of traces) { tx.lineWidth = (p.w || TW(p.depth)); tx.strokeStyle = p.back ? 'rgb(0,0,58)' : 'rgb(0,0,127)'; tx.beginPath(); p.forEach(([x, y], k) => k ? tx.lineTo(x * G, y * G) : tx.moveTo(x * G, y * G)); tx.stroke(); }   // 每條走線一筆畫完
+        tx.strokeStyle = tx.fillStyle = 'rgb(0,0,255)'; for (const [x, y, , kind] of padT) drawPad(tx, x, y, kind);
+        tx.globalCompositeOperation = 'source-over'; for (const [x, y, t, kind] of padT) if (kind === 'via') { tx.fillStyle = rc(t); tx.beginPath(); tx.arc(x, y, 1.6, 0, Math.PI * 2); tx.fill(); }   // 貫孔中間留孔：走線停在圓圈外緣
+        tx.globalCompositeOperation = 'lighter'; for (const [x, y] of ringP) { const gr = tx.createRadialGradient(x, y, 0, x, y, 13); gr.addColorStop(0, 'rgb(0,255,0)'); gr.addColorStop(1, 'rgb(0,0,0)'); tx.fillStyle = gr; tx.beginPath(); tx.arc(x, y, 13, 0, Math.PI * 2); tx.fill(); }
+        tx.globalCompositeOperation = 'source-over';
         const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
         const pg = gl.createProgram();
-        gl.attachShader(pg, sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }'));
+        gl.attachShader(pg, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main() { v = p * .5 + .5; v.y = 1. - v.y; gl_Position = vec4(p, 0., 1.); }'));
         gl.attachShader(pg, sh(gl.FRAGMENT_SHADER, `precision highp float;
-uniform vec2 res; uniform vec2 gs; uniform float dpr, bs, t, dur, trail; uniform vec3 acc; uniform sampler2D tex;
-vec4 E(float i, float j, float v) { return texture2D(tex, vec2((i + v * gs.x + .5) / (2. * gs.x), (j + .5) / gs.y)); }
-float seg(vec4 e, float u, float d) {
-  if (e.a < .5) return 0.;
-  float ta = e.r * dur, tb = e.g * dur, tp = ta + (e.b > .5 ? u : 1. - u) * (tb - ta), age = t - tp;
-  if (age < 0.) return 0.;
-  float k = exp(-age / trail), head = exp(-age / 28.);
-  float core = exp(-d * d / 1.1), glow = exp(-d / 5.5), halo = exp(-d / 16.);
-  return core * (.75 * k + 1.5 * head) + glow * (.32 * k + .7 * head) + halo * .22 * head;
+varying vec2 v; uniform sampler2D tex; uniform vec2 px; uniform float t, dur, fade, dpr; uniform vec3 acc, hcol, ncol;
+float cov(vec4 c) { return clamp(c.b * 2.008, 0., 1.); }   // 線條或焊盤的平滑覆蓋率（藍色通道，細線滿格 127）
+float age(vec4 c) { return t - c.r * dur; }
+float on(vec4 c) { float a = age(c); return a < 0. ? 0. : smoothstep(0., 40., a); }   // 通電後柔和浮現
+float en(vec4 c) {   // 通電光帶（主色）：經過時最亮，之後退掉，只留中性灰的走線
+  float k = cov(c); if (k < .01) return 0.;
+  float a = age(c); if (a < 0.) return 0.;
+  return smoothstep(0., 14., a) * (exp(-a / 150.) + .55 * exp(-a / 35.)) * k;   // 前緣俐落、尖端最亮，後面拖一段漸淡的尾巴
 }
 void main() {
-  vec2 p = vec2(gl_FragCoord.x, res.y * dpr - gl_FragCoord.y) / dpr, q = p / bs;
-  float j = floor(q.y + .5), i = floor(q.x), dH = abs(q.y - j) * bs;
-  float vi = floor(q.x + .5), vj = floor(q.y), dV = abs(q.x - vi) * bs;
-  float s = 0.;
-  if (dH < 40. && j < gs.y && i < gs.x - 1.) s = max(s, seg(E(i, j, 0.), fract(q.x), dH));
-  if (dV < 40. && vi < gs.x && vj < gs.y - 1.) s = max(s, seg(E(vi, vj, 1.), fract(q.y), dV));
-  float a = clamp(s, 0., 1.);
-  vec3 c = mix(acc, vec3(1.), clamp(s - 1., 0., 1.) * .75);
-  gl_FragColor = vec4(c * a, a);
+  vec4 c = texture2D(tex, v);
+  float k = cov(c), ag = age(c), head = k > .01 && ag >= 0. ? exp(-ag / 35.) * k : 0., pad = smoothstep(.55, .95, c.b);
+  float glow = 0.;
+  for (int i = 0; i < 8; i++) { float a = float(i) * .7853982; vec2 dir = vec2(cos(a), sin(a)) * px * dpr;
+    glow += en(texture2D(tex, v + dir * 2.5)) * .09 + en(texture2D(tex, v + dir * 5.5)) * .045; }
+  float ring = 0.;   // 通電到達焊盤：外圈擴散一小圈光，0.3 秒內淡掉
+  if (c.g > .02 && ag > 0. && ag < 300.) { float u = ag / 300., d = (1. - c.g) * 13., rr = 3.5 + 9. * u; ring = exp(-(d - rr) * (d - rr) / 1.8) * (1. - u) * (1. - u) * .6; }
+  float aw = clamp((en(c) * (1. + pad * .5) + glow * (1. + pad * .8) + ring) * fade, 0., 1.);
+  float an = clamp(on(c) * k * (.2 + pad * .12) * fade, 0., 1.);   // 走線本身：中性灰、淡淡的；貫孔與焊盤稍深
+  vec3 col = mix(acc, hcol, clamp(head * .9, 0., 1.));
+  gl_FragColor = vec4(col * aw + ncol * an * (1. - aw), aw + an * (1. - aw));
 }`));
         gl.linkProgram(pg); gl.useProgram(pg);
         if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) console.warn('shock shader', gl.getProgramInfoLog(pg));
         const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         const loc = gl.getAttribLocation(pg, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
         const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 2 * NC, NR, 0, gl.RGBA, gl.UNSIGNED_BYTE, tx);
-        const U = (n) => gl.getUniformLocation(pg, n), uT = U('t');
+        for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mp);
+        const U = (n) => gl.getUniformLocation(pg, n), uT = U('t'), uF = U('fade');
         const hex = (c) => { const m = document.createElement('canvas').getContext('2d'); m.fillStyle = c; const v = m.fillStyle; if (v[0] === '#') return [1, 3, 5].map((o) => parseInt(v.slice(o, o + 2), 16) / 255); const n = v.match(/[\d.]+/g) || [59, 130, 246]; return n.slice(0, 3).map((x) => +x / 255); };
-        gl.uniform2f(U('res'), W, H); gl.uniform2f(U('gs'), NC, NR); gl.uniform1f(U('dpr'), cv.width / W); gl.uniform1f(U('bs'), BS);
-        gl.uniform1f(U('dur'), DUR); gl.uniform1f(U('trail'), TRAIL); gl.uniform3fv(U('acc'), hex(acc)); gl.uniform1i(U('tex'), 0);
+        gl.uniform2f(U('px'), 1 / cv.width, 1 / cv.height); gl.uniform1f(U('dur'), DUR); gl.uniform1f(U('dpr'), 1); const A3 = hex(acc); gl.uniform3fv(U('acc'), A3); gl.uniform3fv(U('hcol'), toDark ? [1, 1, 1] : A3.map((x) => x * .55)); gl.uniform3fv(U('ncol'), NC); gl.uniform1i(U('tex'), 0);
         gl.viewport(0, 0, cv.width, cv.height);
-        glFrame = (t) => { gl.uniform1f(uT, t); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-        glFrame(0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));   // 先畫一次並等它畫完：著色器在轉場開始前就編譯好，轉場中不會卡一下
-      }
-      const frame = (t) => {
-        if (glFrame) return glFrame(t);
-        g.clearRect(0, 0, W, H); g.lineCap = 'round';
-        for (let q = 0; q < BK; q++) paths[q] = new Path2D(); const hp = new Path2D();
-        for (const e of edges) {
-          if (t < e.ta) continue; const age = t - e.tb; if (age > TRAIL) continue;
-          const u = cl((t - e.ta) / Math.max(1, e.tb - e.ta)), a = pt(e.a), b = pt(e.b), k = age > 0 ? 1 - age / TRAIL : 1;
-          const x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, p = paths[Math.min(BK - 1, Math.floor(k * BK))];
-          p.moveTo(a[0], a[1]); p.lineTo(x, y);
-          if (u < 1) { hp.moveTo(x + 3, y); hp.arc(x, y, 3, 0, Math.PI * 2); }
-        }
-        for (let q = 0; q < BK; q++) { const k = (q + 1) / BK;
-          g.globalAlpha = 0.22 * k; g.strokeStyle = acc; g.lineWidth = 8; g.stroke(paths[q]);
-          g.globalAlpha = k; g.strokeStyle = core; g.lineWidth = 2.2; g.stroke(paths[q]); }
-        g.globalAlpha = 0.3; g.strokeStyle = acc; g.lineWidth = 5; g.stroke(hp);
-        g.globalAlpha = 1; g.fillStyle = '#fff'; g.fill(hp); g.lineWidth = 1.6; g.strokeStyle = acc; g.stroke(hp);   // 電流頭：白芯、主色外框
-      };
-      const layers = [['.top', 'shk-top'], ['#wf', 'shk-wf'], ['#wall', 'shk-wall']].map(([q, n]) => { const el = $(q); if (!el || !el.getClientRects().length) return null; el.style.viewTransitionName = n; el.style.viewTransitionClass = 'shk'; return { el, n }; }).filter(Boolean);
-        de.classList.add('vt-shock');
-        let done = false, raf = 0;
-        const vt = document.startViewTransition(() => { apply(); if (!done) document.body.append(fx); });
-        const finish = () => {
-          if (done) return; done = true; cancelAnimationFrame(raf); fx.remove(); de.classList.remove('vt-shock'); for (const l of layers) { l.el.style.viewTransitionName = ''; l.el.style.viewTransitionClass = ''; } if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
-          if (shSkip === skipShock) shSkip = null; shBusy = false;
+        frame = (t) => { gl.uniform1f(uT, t); gl.uniform1f(uF, endFade(t)); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+        frame(0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));   // 先畫一次並等它畫完：著色器在轉場開始前就編譯好
+      } else {
+        // Canvas 2D：底層只補畫新走過的線段（不清除），電流頭另一張每格清除；整層透明度跟著收尾淡出
+        const g = cv.getContext('2d'); g.scale(DPR, DPR); g.lineCap = 'round';
+        const hv = document.createElement('canvas'); hv.width = cv.width; hv.height = cv.height; hv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'; fx.append(hv);
+        const h = hv.getContext('2d'); h.scale(DPR, DPR); h.lineCap = 'round';
+        let bi = 0, pi = 0; const padS = padT.slice().sort((a, b) => a[2] - b[2]), hc2 = toDark ? '#fff' : `color-mix(in srgb, ${acc} 55%, #000)`;
+        frame = (t) => {
+          g.strokeStyle = NCS; g.globalAlpha = .26;
+          while (bi < bits.length && bits[bi][4] <= t) { const [x0, y0, x1, y1, , w] = bits[bi++]; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
+          g.fillStyle = NCS; g.globalAlpha = .36; while (pi < padS.length && padS[pi][2] <= t) { const [x, y, , kind] = padS[pi++]; drawPad(g, x, y, kind); }
+          h.clearRect(0, 0, W, H); const glow = new Path2D(), dots = new Path2D();
+          for (let k = Math.max(0, bi - 400); k < bi; k++) { const b = bits[k], age = t - b[4]; if (age > 60) continue; glow.moveTo(b[0], b[1]); glow.lineTo(b[2], b[3]); if (age < 16) { dots.moveTo(b[2] + 2.4, b[3]); dots.arc(b[2], b[3], 2.4, 0, Math.PI * 2); } }
+          h.globalAlpha = .25; h.strokeStyle = acc; h.lineWidth = 6; h.stroke(glow); h.globalAlpha = .75; h.strokeStyle = hc2; h.lineWidth = 1.4; h.stroke(glow); h.globalAlpha = 1; h.fillStyle = hc2; h.fill(dots);
+          fx.style.opacity = endFade(t);
         };
-        const skipShock = () => { try { vt.skipTransition(); } catch (e) {} finish(); return vt.updateCallbackDone; };
-        shSkip = skipShock;
-        vt.ready.then(() => {
-          const opt = { duration: DUR * K, fill: 'both', easing: 'linear' };
-          const fade = [{ opacity: 0 }, { opacity: 0, offset: F0 / DUR, easing: 'cubic-bezier(.4, 0, .2, 1)' }, { opacity: 1, offset: F1 / DUR }, { opacity: 1 }];   // 電流起跑後整頁柔和淡入、電流跑完前完成
-          for (const n of ['root', ...layers.map((l) => l.n)]) de.animate(fade, { ...opt, pseudoElement: `::view-transition-new(${n})` });
-          de.animate([{ opacity: 1 }, { opacity: 1 }], { pseudoElement: '::view-transition-group(shockfx)', duration: DUR * K });
-          gv.animate([{ opacity: 0 }, { opacity: 1, offset: 150 / DUR }, { opacity: 1, offset: (DUR - 250) / DUR }, { opacity: 0 }], { duration: DUR * K, fill: 'both' });   // 網格底圖淡入淡出
-          const t0 = performance.now();
-          const tick = (now) => { const t = window.__shockT ?? (now - t0) / K; if (window.__shockT != null) gv.getAnimations().forEach((x) => { x.pause(); x.currentTime = window.__shockT * K; }); frame(Math.min(t, DUR)); if (t < DUR || window.__shockT != null) raf = requestAnimationFrame(tick); };   // 逐格檢查用：設定 __shockT 定住時間
-          frame(0); raf = requestAnimationFrame(tick);
-        }).catch(() => {});
-        vt.finished.finally(finish);
-        setTimeout(finish, (DUR + 800) * K);   // 保險
+      }
+      return { key, W, H, DUR, F0, F1, fx, frame, gl };
+    }
+    /* 深淺色轉場（電擊，約 0.9 秒，標準長度）：電路板走線
+       · 觸發：按下的切換圖示旋轉變形（舊圖示轉走縮小、新圖示轉進來），外圈擴散一圈柔和光環；走線從圖示出發
+       · 走線：從按下的切換圖示出發，往外，在 14px 的佈線格上走 45° 轉角的線（像電路板），每條線佔用自己的格子、不交叉，轉角處偶爾分岔（貫孔）、線尾是圓形焊盤；約 0.05–0.54 秒鋪滿畫面
+       · 精緻度：主幹線 2.6px、分支 2px、末端 1.4px；起點雙圈焊盤、分岔處空心貫孔、線尾實心焊盤；通電時間與平滑邊緣分開存，斜線不鋸齒
+       · 擴散：通電時間只看離圖示的距離，前緣是一道從圖示往外推的柔和光帶（不是各條線各自衝出去）
+       · 電流：光帶經過的走線亮起（換成深色時白熱、換成淺色時深一階的主色），走過的線留下一層淡淡的亮度；經過焊盤或貫孔時，焊盤柔和亮起一圈再退回（柔和爬升，不閃）
+       · 繪製：走線在按下時畫成一張「通電時間圖」（顏色記錄每個像素何時通電），WebGL 片段著色器依時間算亮芯與光暈；沒有顯示卡加速時改用 Canvas 2D 逐格畫新走過的線段
+       · 層次：頂部列、分類列、卡片區各一張快照疊在走線上面，走線只在縫隙與頁面底色出現
+       · 換色：整頁在 0.12–0.62 秒交叉淡化到新配色（舊層淡出、新層淡入相加，陰影不疊加）
+       · 收尾：走線在 0.75 秒前淡完，最後 0.15 秒畫面靜止；換主題觸發的過渡在轉場開始時直接跳到結尾（新畫面還是透明），不必整頁多重算
+       · 不支援 View Transitions 或減少動態時直接切換 */
+    function shockSwap(next, apply, btn) {
+      if (shBusy) return;
+      if (!document.startViewTransition || document.hidden || document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
+      shBusy = true;
+      const de = document.documentElement, K = parseFloat(getComputedStyle(de).getPropertyValue('--dur')) || 1;
+      let P = shPrep; shPrep = null;   // 滑鼠移到按鈕上時已在背景準備好就直接用；畫面尺寸、主題、主色、按鈕位置有變就重做
+      if (!P || P.key !== shKey(next, btn)) { if (P?.gl) P.gl.getExtension('WEBGL_lose_context')?.loseContext(); P = shockPrep(next, btn); }
+      const { W, H, DUR, F0, F1, fx, frame, gl } = P;
+      const bb = btn?.getBoundingClientRect?.(), hasBtn = !!(bb && bb.width && btn.getClientRects().length);
+      const ring = hasBtn ? Object.assign(document.createElement('div'), { className: 'sk-ring' }) : null;   // 按下的地方擴散一圈柔和光環
+      if (ring) { ring.setAttribute('aria-hidden', 'true'); ring.style.left = `${bb.left + bb.width / 2}px`; ring.style.top = `${bb.top + bb.height / 2}px`; }
+      if (hasBtn) { btn.style.viewTransitionName = 'shk-btn'; }
+      // 頁面內容放在電流上面：元件牆（頂部列、篩選列、卡片牆）與詳細頁、更新紀錄等各頁區塊，任何頁面都同一種層次
+      const layers = [['.top', 'shk-top'], ['#wf', 'shk-wf'], ['#wall', 'shk-wall'], ...[...document.querySelectorAll('.shell > section')].map((el, k) => [el, 'shk-pg' + k])].map(([q, n]) => { const el = typeof q === 'string' ? $(q) : q; if (!el || !el.getClientRects().length) return null; el.style.viewTransitionName = n; el.style.viewTransitionClass = 'shk'; return { el, n }; }).filter(Boolean);
+      de.classList.add('vt-shock');
+      let done = false, raf = 0;
+      const vt = document.startViewTransition(() => { apply(); if (!done) { document.body.append(fx); if (ring) document.body.append(ring); } });
+      const finish = () => {
+        if (done) return; done = true; cancelAnimationFrame(raf); fx.remove(); ring?.remove(); if (hasBtn) btn.style.viewTransitionName = ''; de.classList.remove('vt-shock'); for (const l of layers) { l.el.style.viewTransitionName = ''; l.el.style.viewTransitionClass = ''; } if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
+        if (shSkip === skipShock) shSkip = null; shBusy = false;
+      };
+      const skipShock = () => { try { vt.skipTransition(); } catch (e) {} finish(); return vt.updateCallbackDone; };
+      shSkip = skipShock;
+      vt.ready.then(() => {
+        for (const a of document.getAnimations()) if ('transitionProperty' in a) a.finish();   // 換主題觸發的 CSS 過渡直接跳到結尾：新畫面此時還是全透明，看不出來，也不用為了暫停過渡多重算一次整頁
+        const opt = { duration: DUR * K, fill: 'both', easing: 'linear' }, ez = 'cubic-bezier(.45, 0, .55, 1)';   // 與亮度轉場同一條緩動
+        const fadeIn = [{ opacity: 0 }, { opacity: 0, offset: F0 / DUR, easing: ez }, { opacity: 1, offset: F1 / DUR }, { opacity: 1 }];
+        const fadeOut = [{ opacity: 1 }, { opacity: 1, offset: F0 / DUR, easing: ez }, { opacity: 0, offset: F1 / DUR }, { opacity: 0 }];   // 舊層同步淡出（相加剛好 100%）
+        for (const n of ['root', ...layers.map((l) => l.n)]) { de.animate(fadeIn, { ...opt, pseudoElement: `::view-transition-new(${n})` }); de.animate(fadeOut, { ...opt, pseudoElement: `::view-transition-old(${n})` }); }
+        de.animate([{ opacity: 1 }, { opacity: 1 }], { pseudoElement: '::view-transition-group(shockfx)', duration: DUR * K });
+        if (hasBtn) {   // 圖示變形：舊圖示轉走縮小、新圖示從另一側轉進來（0–0.45 秒）
+          const io = { duration: DUR * K, fill: 'both' }, e1 = 'cubic-bezier(.4, 0, 1, 1)', e2 = 'cubic-bezier(.2, .8, .3, 1)';
+          de.animate([{ transform: 'none', opacity: 1, easing: e1 }, { transform: 'rotate(-90deg) scale(.6)', opacity: 0, offset: 260 / DUR }, { transform: 'rotate(-90deg) scale(.6)', opacity: 0 }], { ...io, pseudoElement: '::view-transition-old(shk-btn)' });
+          de.animate([{ transform: 'rotate(90deg) scale(.6)', opacity: 0 }, { transform: 'rotate(90deg) scale(.6)', opacity: 0, offset: 140 / DUR, easing: e2 }, { transform: 'none', opacity: 1, offset: 450 / DUR }, { transform: 'none', opacity: 1 }], { ...io, pseudoElement: '::view-transition-new(shk-btn)' });
+        }
+        if (ring) de.animate([{ transform: 'scale(1)', opacity: .55, easing: 'cubic-bezier(.2, .7, .3, 1)' }, { transform: 'scale(2.8)', opacity: 0, offset: 450 / DUR }, { transform: 'scale(2.8)', opacity: 0 }], { duration: DUR * K, fill: 'both', pseudoElement: '::view-transition-new(shockring)' });   // 光環：亮度只往下退，不閃
+        const t0 = performance.now();
+        const tick = (now) => { const t = window.__shockT ?? (now - t0) / K; frame(Math.min(t, DUR)); if (t < DUR || window.__shockT != null) raf = requestAnimationFrame(tick); };   // 逐格檢查用：設定 __shockT 定住時間
+        frame(0); raf = requestAnimationFrame(tick);
+      }).catch(() => {});
+      vt.finished.finally(finish);
+      setTimeout(finish, (DUR + 800) * K);   // 保險
     }
     /* 深淺色轉場（魔杖，約 1.45 秒）：魔杖在中央微微後收（光流沿杖身灌注），杖尖往前輕點，點下處泛起兩圈彗星色光環與一道鏡頭光暈，從中央燒開並噴出星塵與星光；配色取自彗星（青白、紫、粉橘），燒穿外緣是深藍紫夜空；魔杖一直留在畫面上，收尾才淡出（不顯示咒語字）。
        從杖尖燒穿舊畫面，洞向外不規則燒開（0.85 秒，由慢到快）：洞緣外側焦黑、洞緣一圈三色餘燼與白熱細線、少量火星與灰燼往上飄（WebGL＋2D 畫布逐幀畫）；不支援 WebGL 時改用預畫的墨色圖。Lumos 揭開淺色，Nox 揭開深色。
@@ -6187,7 +6277,7 @@ void main(){
         && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       requestIdleCallback(() => { try { prepareWandArt(); getWandGl(); } catch { /* 按下切換時可直接換色 */ } });
     }
-    /* 深淺色轉場（點陣，約 0.75 秒）：SaaS 日常切換用，短、斜向掃過、不閃
+    /* 深淺色轉場（點陣，約 0.9 秒，標準長度）：SaaS 日常切換用，短、斜向掃過、不閃
        · 畫面切成約 4px 的細格；每格的門檻＝斜向位置（左上 0 → 右下 1）＋ 4×4 Bayer 抖動 × 漸層帶寬（BAND）
        · 交界是一段抖動漸層帶：越靠前換過的格子越稀疏、越靠後越密，像印刷網點，新舊畫面自然融合
        · 格子只有換／不換兩種，邊緣俐落（不柔化）；不疊顏色、不調亮度
@@ -6199,7 +6289,7 @@ void main(){
       shBusy = true;
       const de = document.documentElement, W = innerWidth, H = innerHeight, K = parseFloat(getComputedStyle(de).getPropertyValue('--dur')) || 1;
       const b = btn?.getBoundingClientRect?.(), ox = b ? b.left + b.width / 2 : W - 40, oy = b ? b.top + b.height / 2 : 40;
-      const DUR = 750, CELL = 4, BAND = 0.32, FR = 36;   // BAND：抖動漸層帶的寬度（佔整段距離的比例）
+      const DUR = 900, CELL = 4, BAND = 0.32, FR = 36;   // BAND：抖動漸層帶的寬度（佔整段距離的比例）
       const C = Math.ceil(W / CELL), R = Math.ceil(H / CELL), cw = W / C, ch = H / R;
       const BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
       const DMAX = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy));
@@ -6251,6 +6341,17 @@ void main(){
       }
       ({ dither: ditherSwap, shock: shockSwap, wand: wandSwap }[root.dataset.themeFx] || dimSwap)(next, apply, tb);
     });
+    // 預熱：選了電擊轉場時，滑鼠移到按鈕上或聚焦就在空閒時準備好（已備妥且仍適用就不重做）
+    const warmShock = () => {
+      if (shBusy || root.dataset.themeFx !== 'shock' || !document.startViewTransition || document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      (window.requestIdleCallback || ((fn) => setTimeout(fn, 50)))(() => {
+        const next = isDark() ? 'light' : 'dark';
+        if (shBusy || (shPrep && shPrep.key === shKey(next, tb))) return;
+        if (shPrep?.gl) shPrep.gl.getExtension('WEBGL_lose_context')?.loseContext();
+        try { shPrep = shockPrep(next, tb); } catch (e) { shPrep = null; }
+      }, { timeout: 300 });
+    };
+    tb.addEventListener('pointerenter', warmShock); tb.addEventListener('focus', warmShock);
     new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
     paint();
@@ -7205,7 +7306,8 @@ void main(){
       }
       raf = requestAnimationFrame(tick);
     }
-    new MutationObserver(rad).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style', 'data-ui'] });   // 主題、圓角設定改變時重算
+    let radQ = 0; const radLater = () => { if (!radQ) radQ = requestAnimationFrame(() => { radQ = 0; rad(); }); };   // 合併到下一格再讀，不在換設定的當下強制整頁重算樣式
+    new MutationObserver(radLater).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-ui'] });   // 圓角只跟介面風格、圓角設定有關（深淺色不影響，不必監聽 data-theme）
     return { cv, set(fx, instant) { next = fx; if (instant) { mode = fx; a = 1; g = 0; } dirty = true; }, frame(tt, fx, gg = 1) { t = tt; mode = next = fx; a = 1; g = gg; dirty = true; } };   // frame：逐格檢查用
   }
 
@@ -14449,9 +14551,10 @@ ${list.filter((b) => b.kind === 'combo').map((b) => `- ${b.title}（${b.name}）
               loop();
             }
           });
-          const mo = new MutationObserver(() => {
-            colors();
-            if (!motion()) draw();
+          let moQ = 0;
+          const mo = new MutationObserver(() => {   // 合併到下一格再讀顏色：不在換主題的當下連續強制整頁重算樣式
+            if (moQ) return;
+            moQ = requestAnimationFrame(() => { moQ = 0; colors(); if (!motion()) draw(); });
           });
           mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class", "data-theme"] });
           colors();

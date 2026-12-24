@@ -8,6 +8,8 @@ export interface NumberInputProps {
   value?: number;
   defaultValue?: number;
   onChange?: (v: number) => void;
+  /** 輸入的數字超出範圍或沒對齊間距、被自動調整時呼叫（raw＝輸入的，value＝調整後的） */
+  onAdjust?: (raw: number, value: number) => void;
   min?: number;
   max?: number;
   /** 間距（也決定小數位數，例：0.5） */
@@ -30,7 +32,7 @@ export interface NumberInputProps {
 }
 
 /** 數字輸入：減、加按鈕夾著數字；長按連續加減，到上下限按鈕停用；上下鍵、PageUp／Down、Home／End。規則在 core/number.ts。 */
-export function NumberInput({ value, defaultValue, onChange, min, max, step = 1, unit, label, size, width, invalid, disabled, readOnly, id, name, onBlur, className, style }: NumberInputProps) {
+export function NumberInput({ value, defaultValue, onChange, onAdjust, min, max, step = 1, unit, label, size, width, invalid, disabled, readOnly, id, name, onBlur, className, style }: NumberInputProps) {
   const r = { min, max, step };
   const [v, setV] = useControlled(value, defaultValue, onChange, min ?? 0);
   const [draft, setDraft] = useState<string | null>(null);
@@ -39,7 +41,7 @@ export function NumberInput({ value, defaultValue, onChange, min, max, step = 1,
   cur.current = v;
   useEffect(() => () => stop.current?.(), []);
   const set = (n: number) => { if (n !== cur.current) { cur.current = n; setV(n); } };
-  const commit = () => { if (draft === null) return; const x = parseNum(draft); setDraft(null); set(snapNum(x ?? cur.current, r)); };
+  const commit = () => { if (draft === null) return; const x = parseNum(draft); setDraft(null); const n = snapNum(x ?? cur.current, r); set(n); if (x !== null && x !== n) onAdjust?.(x, n); };
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') { commit(); return; }
     if (readOnly) return;

@@ -856,6 +856,10 @@
       [
         "收合 Collapsed",
         "<div class=\"sd-app mini\"><nav class=\"sd\"><div class=\"sd-brand\"><i class=\"sd-logo\">案</i><b>案管中心</b></div><div class=\"sd-list\"><i class=\"sd-ind\" style=\"height: 30px; transform: translateY(26px);\"></i><span class=\"sd-g\">工作</span><span class=\"sd-it on\"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><path d=\"M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5z\"></path></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><path d=\"M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5z\"></path></svg><span>首頁</span></span><span class=\"sd-it\"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2\"></rect><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7\"></path></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2\"></rect><path fill=\"none\" d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7\"></path><path class=\"k\" d=\"M3.5 12.5h17\"></path></svg><span>案件</span><b>43</b></span><span class=\"sd-it\"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><rect x=\"5.5\" y=\"4.5\" width=\"13\" height=\"16\" rx=\"2\"></rect><path d=\"M9 4.5V3.5h6v1M9 13l2 2 4-4\"></path></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><rect x=\"5.5\" y=\"4.5\" width=\"13\" height=\"16\" rx=\"2\"></rect><path fill=\"none\" d=\"M9 4.5V3.5h6v1\"></path><path class=\"k\" d=\"M9 13l2 2 4-4\"></path></svg><span>工單</span><b>12</b></span><span class=\"sd-it\"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><path d=\"M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z\"></path></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><path d=\"M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z\"></path></svg><span>專案</span></span><span class=\"sd-g sd-tg\">管理<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 9l6 6 6-6\"></path></svg></span><div class=\"sd-sub\"><div><span class=\"sd-it\"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"></path></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"10\" width=\"3.5\" height=\"10\" rx=\"1\"></rect><rect x=\"10.25\" y=\"4\" width=\"3.5\" height=\"16\" rx=\"1\"></rect><rect x=\"17.5\" y=\"13\" width=\"3.5\" height=\"7\" rx=\"1\"></rect></svg><span>成員績效</span></span><span class=\"sd-it\"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"></path><path d=\"M14 3v5h5M9 13h6M9 17h4\"></path></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"></path><path class=\"k\" d=\"M14 3v5h5M9 13h6M9 17h4\"></path></svg><span>報表</span></span></div></div></div><div class=\"sd-me\"><i class=\"av\">王</i><span>王小明</span></div></nav></div>"
+      ],
+      [
+        "連結 Link",
+        "<div class=\"sd-app\"><nav class=\"sd\"><div class=\"sd-list\"><i class=\"sd-ind\" style=\"height: 30px; transform: translateY(26px);\"></i><span class=\"sd-g\">工作</span><a class=\"sd-it on\" href=\"#home\"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><path d=\"M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5z\"></path></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><path d=\"M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5z\"></path></svg><span>首頁</span></a><a class=\"sd-it\" href=\"#cases\"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2\"></rect><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7\"></path></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2\"></rect><path fill=\"none\" d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7\"></path><path class=\"k\" d=\"M3.5 12.5h17\"></path></svg><span>案件</span><b>43</b></a></div></nav></div>"
       ]
     ],
     "states": [
@@ -1217,7 +1221,7 @@
   },
   "slider": {
     "title": "滑桿",
-    "wide": false,
+    "wide": true,
     "variants": [
       [
         "單一值 Single",
@@ -1226,6 +1230,14 @@
       [
         "區間 Range",
         "<div class=\"sld-w\" role=\"group\" aria-label=\"價格區間\"><span>價格</span><b>$120 – $380</b><div class=\"rng\" style=\"--a:0.24;--b:0.76\"><input class=\"sld\" type=\"range\" min=\"0\" max=\"500\" step=\"10\" value=\"120\" aria-label=\"最低價格\" aria-valuetext=\"$120\"><input class=\"sld\" type=\"range\" min=\"0\" max=\"500\" step=\"10\" value=\"380\" aria-label=\"最高價格\" aria-valuetext=\"$380\"></div></div>"
+      ],
+      [
+        "區間＋輸入框 Inputs",
+        "<div class=\"sld-w\" role=\"group\" aria-label=\"告警門檻區間\" data-unit=\"%\"><span>告警門檻</span><b>40% – 85%</b><div class=\"rng\" style=\"--a:0.4;--b:0.85\"><input class=\"sld\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"40\" aria-label=\"最低門檻\" aria-valuetext=\"40%\"><input class=\"sld\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"85\" aria-label=\"最高門檻\" aria-valuetext=\"85%\"></div><div class=\"rng-in\"><div class=\"numin sm\" style=\"--num-w:5ch\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"40\" aria-label=\"最低門檻\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\" aria-valuetext=\"40 %\" data-step=\"5\"><span class=\"num-u\">%</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div><i aria-hidden=\"true\"></i><div class=\"numin sm\" style=\"--num-w:5ch\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"85\" aria-label=\"最高門檻\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"85\" aria-valuetext=\"85 %\" data-step=\"5\"><span class=\"num-u\">%</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div></div><div class=\"rng-n\" aria-live=\"polite\"></div></div>"
+      ],
+      [
+        "超出範圍 Clamped",
+        "<div class=\"sld-w\" role=\"group\" aria-label=\"告警門檻區間\" data-unit=\"%\"><span>告警門檻</span><b>40% – 100%</b><div class=\"rng\" style=\"--a:0.4;--b:1\"><input class=\"sld\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"40\" aria-label=\"最低門檻\" aria-valuetext=\"40%\"><input class=\"sld\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"100\" aria-label=\"最高門檻\" aria-valuetext=\"100%\"></div><div class=\"rng-in\"><div class=\"numin sm\" style=\"--num-w:5ch\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"40\" aria-label=\"最低門檻\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"40\" aria-valuetext=\"40 %\" data-step=\"5\"><span class=\"num-u\">%</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div><i aria-hidden=\"true\"></i><div class=\"numin sm\" style=\"--num-w:5ch\"><button type=\"button\" class=\"num-b dec\" tabindex=\"-1\" aria-label=\"減少\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><label class=\"num-f\"><input type=\"text\" inputmode=\"decimal\" role=\"spinbutton\" autocomplete=\"off\" value=\"100\" aria-label=\"最高門檻\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"100\" aria-valuetext=\"100 %\" data-step=\"5\"><span class=\"num-u\">%</span></label><button type=\"button\" class=\"num-b inc\" tabindex=\"-1\" aria-label=\"增加\" disabled><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div></div><div class=\"rng-n\" aria-live=\"polite\">已調整為 100%（上限）</div></div>"
       ],
       [
         "不顯示數值 No value",
@@ -1437,6 +1449,234 @@
       [
         "Pressed",
         "<span class=\"kbds\"><kbd class=\"kbd raised\">Ctrl</kbd><kbd class=\"kbd raised is-press\">P</kbd></span>"
+      ]
+    ]
+  },
+  "label": {
+    "title": "標籤",
+    "wide": false,
+    "variants": [
+      [
+        "中性 Neutral",
+        "<div class=\"lbls\"><span class=\"lbl\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h7l9 9-7 7-9-9z\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.3\"/></svg><span>前端</span><b>12</b></span><span class=\"lbl\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h7l9 9-7 7-9-9z\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.3\"/></svg><span>後端</span><b>8</b></span><span class=\"lbl\"><span>設計</span></span></div>"
+      ],
+      [
+        "語氣 Tone",
+        "<div class=\"lbls\"><span class=\"lbl pri\"><span>新增</span></span><span class=\"lbl ok\"><span>改進</span></span><span class=\"lbl warn\"><span>修正</span></span><span class=\"lbl bad\"><span>移除</span></span></div>"
+      ],
+      [
+        "外框 Outline",
+        "<div class=\"lbls\"><span class=\"lbl ol\"><span>v0.15.0</span></span><span class=\"lbl ol pri\"><span>Beta</span></span><span class=\"lbl ol bad\"><span>停產</span></span></div>"
+      ],
+      [
+        "小、圓角 Small／Pill",
+        "<div class=\"lbls\"><span class=\"lbl sm pill ol\"><span>v0.15.0</span></span><span class=\"lbl sm pill pri\"><span>Beta</span></span><span class=\"lbl sm pill\"><span>3</span></span></div>"
+      ],
+      [
+        "長文字 Truncate",
+        "<div class=\"lbls\"><span class=\"lbl\" title=\"桃園觀音二期太陽能案場（屋頂型）\" style=\"max-width:160px\"><span>桃園觀音二期太陽能案場（屋頂型）</span></span></div>"
+      ]
+    ],
+    "states": [
+      [
+        "Neutral",
+        "<span class=\"lbl\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h7l9 9-7 7-9-9z\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.3\"/></svg><span>前端</span><b>12</b></span>"
+      ],
+      [
+        "Brand",
+        "<span class=\"lbl pri\"><span>新增</span></span>"
+      ],
+      [
+        "Outline",
+        "<span class=\"lbl ol\"><span>v0.15.0</span></span>"
+      ],
+      [
+        "Small",
+        "<span class=\"lbl sm pill pri\"><span>Beta</span></span>"
+      ]
+    ]
+  },
+  "divider": {
+    "title": "分隔線",
+    "wide": true,
+    "variants": [
+      [
+        "橫向 Horizontal",
+        "<div style=\"display:grid;gap:12px;width:100%;font-size:13px\"><span>基本資料</span><hr class=\"dvd\"><span>聯絡方式</span></div>"
+      ],
+      [
+        "直向 Vertical",
+        "<div style=\"display:flex;align-items:center;gap:16px;font-size:13px;color:var(--label)\"><span>今日發電 <b style=\"color:var(--ink)\">1,284 kWh</b></span><i class=\"dvd v\" aria-hidden=\"true\"></i><span>可用率 <b style=\"color:var(--ink)\">99.2%</b></span></div>"
+      ],
+      [
+        "帶文字 Label",
+        "<div style=\"width:100%\"><p class=\"dvd-t\" role=\"separator\">或</p></div>"
+      ]
+    ],
+    "states": [
+      [
+        "Horizontal",
+        "<div style=\"width:100%\"><hr class=\"dvd\"></div>"
+      ],
+      [
+        "Label",
+        "<div style=\"width:100%\"><p class=\"dvd-t\" role=\"separator\">或</p></div>"
+      ]
+    ]
+  },
+  "editable": {
+    "title": "行內編輯",
+    "wide": false,
+    "variants": [
+      [
+        "單行 Single line",
+        "<div style=\"font-size:14px;line-height:1.5;color:var(--ink)\"><span class=\"edt\"><button type=\"button\" class=\"edt-p\" aria-label=\"案場名稱：桃園觀音二期\"><span>桃園觀音二期</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"/></svg></button><input class=\"edt-f\" type=\"text\" value=\"桃園觀音二期\" aria-label=\"案場名稱\" required maxlength=\"30\" tabindex=\"-1\"></span></div>"
+      ],
+      [
+        "多行 Multiline",
+        "<div style=\"font-size:14px;line-height:1.5;color:var(--ink)\"><span class=\"edt\" data-ph=\"加上備註\"><button type=\"button\" class=\"edt-p\" aria-label=\"案場名稱：加上備註\"><span class=\"edt-ph\">加上備註</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"/></svg></button><textarea class=\"edt-f\" rows=\"2\" aria-label=\"備註\" tabindex=\"-1\"></textarea></span></div>"
+      ],
+      [
+        "離開時取消 Cancel on blur",
+        "<div style=\"font-size:14px;line-height:1.5;color:var(--ink)\"><span class=\"edt\"><button type=\"button\" class=\"edt-p\" aria-label=\"案場名稱：桃園觀音二期\"><span>桃園觀音二期</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"/></svg></button><input class=\"edt-f\" type=\"text\" value=\"桃園觀音二期\" aria-label=\"案場名稱\" required maxlength=\"30\" tabindex=\"-1\"></span></div>"
+      ],
+      [
+        "不能編輯 Disabled",
+        "<div style=\"font-size:14px;line-height:1.5;color:var(--ink)\"><span class=\"edt\"><button type=\"button\" class=\"edt-p\" aria-label=\"案場名稱：TY-0428\" disabled><span>TY-0428</span></button><input class=\"edt-f\" type=\"text\" value=\"TY-0428\" aria-label=\"案場名稱\" required maxlength=\"30\" tabindex=\"-1\"></span></div>"
+      ]
+    ],
+    "states": [
+      [
+        "Default",
+        "<div style=\"font-size:14px;line-height:1.5;color:var(--ink)\"><span class=\"edt\"><button type=\"button\" class=\"edt-p\" aria-label=\"案場名稱：桃園觀音二期\"><span>桃園觀音二期</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"/></svg></button><input class=\"edt-f\" type=\"text\" value=\"桃園觀音二期\" aria-label=\"案場名稱\" required maxlength=\"30\" tabindex=\"-1\"></span></div>"
+      ],
+      [
+        "Hover",
+        "<div style=\"font-size:14px;line-height:1.5;color:var(--ink)\"><span class=\"edt\"><button type=\"button\" class=\"edt-p hv\" aria-label=\"案場名稱：桃園觀音二期\"><span>桃園觀音二期</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"/></svg></button><input class=\"edt-f\" type=\"text\" value=\"桃園觀音二期\" aria-label=\"案場名稱\" required maxlength=\"30\" tabindex=\"-1\"></span></div>"
+      ],
+      [
+        "Focus",
+        "<div style=\"font-size:14px;line-height:1.5;color:var(--ink)\"><span class=\"edt\"><button type=\"button\" class=\"edt-p is-focus\" aria-label=\"案場名稱：桃園觀音二期\"><span>桃園觀音二期</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"/></svg></button><input class=\"edt-f\" type=\"text\" value=\"桃園觀音二期\" aria-label=\"案場名稱\" required maxlength=\"30\" tabindex=\"-1\"></span></div>"
+      ],
+      [
+        "Editing",
+        "<div style=\"font-size:14px;line-height:1.5;color:var(--ink)\"><span class=\"edt on\"><button type=\"button\" class=\"edt-p\" aria-label=\"案場名稱：桃園觀音二期\"><span>桃園觀音二期</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"/></svg></button><input class=\"edt-f\" type=\"text\" value=\"桃園觀音二期（屋頂型）\" aria-label=\"案場名稱\" required maxlength=\"30\" tabindex=\"-1\"></span></div>"
+      ],
+      [
+        "Saving",
+        "<div style=\"font-size:14px;line-height:1.5;color:var(--ink)\"><span class=\"edt\" aria-busy=\"true\"><button type=\"button\" class=\"edt-p\" aria-label=\"案場名稱：桃園觀音二期（屋頂型）\"><span>桃園觀音二期（屋頂型）</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"/></svg></button><input class=\"edt-f\" type=\"text\" value=\"桃園觀音二期（屋頂型）\" aria-label=\"案場名稱\" required maxlength=\"30\" tabindex=\"-1\"></span></div>"
+      ],
+      [
+        "Error",
+        "<div style=\"font-size:14px;line-height:1.5;color:var(--ink)\"><span class=\"edt on bad\"><button type=\"button\" class=\"edt-p\" aria-label=\"案場名稱：桃園觀音二期\"><span>桃園觀音二期</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"/></svg></button><input class=\"edt-f\" type=\"text\" value=\"\" aria-label=\"案場名稱\" required maxlength=\"30\" tabindex=\"-1\" aria-invalid=\"true\"><span class=\"edt-x\" role=\"alert\">不能空白</span></span></div>"
+      ],
+      [
+        "Disabled",
+        "<div style=\"font-size:14px;line-height:1.5;color:var(--ink)\"><span class=\"edt\"><button type=\"button\" class=\"edt-p\" aria-label=\"案場名稱：TY-0428\" disabled><span>TY-0428</span></button><input class=\"edt-f\" type=\"text\" value=\"TY-0428\" aria-label=\"案場名稱\" required maxlength=\"30\" tabindex=\"-1\"></span></div>"
+      ]
+    ]
+  },
+  "toolbar": {
+    "title": "工具列",
+    "wide": true,
+    "variants": [
+      [
+        "一般 Default",
+        "<div class=\"tbar\" role=\"toolbar\" aria-label=\"告警列表\"><span class=\"b2 ico\" role=\"button\" tabindex=\"0\" aria-label=\"重新整理\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4\"/></svg></span><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"匯出\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 4v11M7.5 8.5L12 4l4.5 4.5\"/><path d=\"M5 14v5h14v-5\"/></svg></span><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"欄位\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M10 5v14M15 5v14\"/></svg></span><i class=\"tbar-s\" aria-hidden=\"true\"></i><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"列表檢視\" data-group=\"view\" aria-pressed=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M9 7h11M9 12h11M9 17h11\"/><path d=\"M4.5 7h.01M4.5 12h.01M4.5 17h.01\"/></svg></span><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"卡片檢視\" data-group=\"view\" aria-pressed=\"false\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg></span><i class=\"tbar-s\" aria-hidden=\"true\"></i><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"全螢幕\" aria-disabled=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5\"/></svg></span></div>"
+      ],
+      [
+        "浮動 Floating",
+        "<div class=\"tbar fl\" role=\"toolbar\" aria-label=\"已選取的告警\"><span class=\"tbar-t\">已選 3 筆</span><i class=\"tbar-s\" aria-hidden=\"true\"></i><span class=\"b2\" role=\"button\" tabindex=\"0\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20a7 7 0 0 1 14 0\"/></svg>指派</span><span class=\"b2\" role=\"button\" tabindex=\"-1\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 4v11M7.5 8.5L12 4l4.5 4.5\"/><path d=\"M5 14v5h14v-5\"/></svg>匯出</span><span class=\"b2 ico dng\" role=\"button\" tabindex=\"-1\" aria-label=\"刪除\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3\"/></svg></span></div>"
+      ],
+      [
+        "直向 Vertical",
+        "<div class=\"tbar v\" role=\"toolbar\" aria-label=\"告警列表\" aria-orientation=\"vertical\"><span class=\"b2 ico\" role=\"button\" tabindex=\"0\" aria-label=\"重新整理\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4\"/></svg></span><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"匯出\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 4v11M7.5 8.5L12 4l4.5 4.5\"/><path d=\"M5 14v5h14v-5\"/></svg></span><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"欄位\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M10 5v14M15 5v14\"/></svg></span><i class=\"tbar-s\" aria-hidden=\"true\"></i><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"列表檢視\" data-group=\"view\" aria-pressed=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M9 7h11M9 12h11M9 17h11\"/><path d=\"M4.5 7h.01M4.5 12h.01M4.5 17h.01\"/></svg></span><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"卡片檢視\" data-group=\"view\" aria-pressed=\"false\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg></span><i class=\"tbar-s\" aria-hidden=\"true\"></i><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"全螢幕\" aria-disabled=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5\"/></svg></span></div>"
+      ]
+    ],
+    "states": [
+      [
+        "Default",
+        "<div class=\"tbar\" role=\"toolbar\" aria-label=\"告警列表\"><span class=\"b2 ico\" role=\"button\" tabindex=\"0\" aria-label=\"重新整理\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4\"/></svg></span><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"匯出\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 4v11M7.5 8.5L12 4l4.5 4.5\"/><path d=\"M5 14v5h14v-5\"/></svg></span><i class=\"tbar-s\" aria-hidden=\"true\"></i><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"列表檢視\" data-group=\"view\" aria-pressed=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M9 7h11M9 12h11M9 17h11\"/><path d=\"M4.5 7h.01M4.5 12h.01M4.5 17h.01\"/></svg></span><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"卡片檢視\" data-group=\"view\" aria-pressed=\"false\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg></span></div>"
+      ],
+      [
+        "Hover",
+        "<div class=\"tbar\" role=\"toolbar\" aria-label=\"告警列表\"><span class=\"b2 ico hv\" role=\"button\" tabindex=\"0\" aria-label=\"重新整理\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4\"/></svg></span><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"匯出\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 4v11M7.5 8.5L12 4l4.5 4.5\"/><path d=\"M5 14v5h14v-5\"/></svg></span><i class=\"tbar-s\" aria-hidden=\"true\"></i><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"列表檢視\" data-group=\"view\" aria-pressed=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M9 7h11M9 12h11M9 17h11\"/><path d=\"M4.5 7h.01M4.5 12h.01M4.5 17h.01\"/></svg></span><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"卡片檢視\" data-group=\"view\" aria-pressed=\"false\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg></span></div>"
+      ],
+      [
+        "Focus",
+        "<div class=\"tbar\" role=\"toolbar\" aria-label=\"告警列表\"><span class=\"b2 ico is-focus\" role=\"button\" tabindex=\"0\" aria-label=\"重新整理\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4\"/></svg></span><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"匯出\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 4v11M7.5 8.5L12 4l4.5 4.5\"/><path d=\"M5 14v5h14v-5\"/></svg></span><i class=\"tbar-s\" aria-hidden=\"true\"></i><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"列表檢視\" data-group=\"view\" aria-pressed=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M9 7h11M9 12h11M9 17h11\"/><path d=\"M4.5 7h.01M4.5 12h.01M4.5 17h.01\"/></svg></span><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"卡片檢視\" data-group=\"view\" aria-pressed=\"false\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg></span></div>"
+      ],
+      [
+        "Pressed",
+        "<div class=\"tbar\" role=\"toolbar\" aria-label=\"告警列表\"><span class=\"b2 ico\" role=\"button\" tabindex=\"0\" aria-label=\"重新整理\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4\"/></svg></span><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"匯出\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 4v11M7.5 8.5L12 4l4.5 4.5\"/><path d=\"M5 14v5h14v-5\"/></svg></span><i class=\"tbar-s\" aria-hidden=\"true\"></i><span class=\"b2 ico\" role=\"button\" tabindex=\"-1\" aria-label=\"列表檢視\" data-group=\"view\" aria-pressed=\"false\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M9 7h11M9 12h11M9 17h11\"/><path d=\"M4.5 7h.01M4.5 12h.01M4.5 17h.01\"/></svg></span><span class=\"b2 ico is-press\" role=\"button\" tabindex=\"-1\" aria-label=\"卡片檢視\" data-group=\"view\" aria-pressed=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg></span></div>"
+      ]
+    ]
+  },
+  "expand": {
+    "title": "展開全文",
+    "wide": true,
+    "variants": [
+      [
+        "三行 Default",
+        "<div class=\"xpd over\" style=\"max-width:420px\"><div class=\"xpd-c\" id=\"xpd-s1\">案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。</div><button type=\"button\" class=\"xpd-b\" aria-expanded=\"false\" aria-controls=\"xpd-s1\"><span>展開全文</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></button></div>"
+      ],
+      [
+        "兩行 Lines",
+        "<div class=\"xpd over\" style=\"max-width:420px;--xpd-n:2\"><div class=\"xpd-c\" id=\"xpd-s2\">案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。</div><button type=\"button\" class=\"xpd-b\" aria-expanded=\"false\" aria-controls=\"xpd-s2\"><span>展開全文</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></button></div>"
+      ],
+      [
+        "已展開 Expanded",
+        "<div class=\"xpd over open\" style=\"max-width:420px\"><div class=\"xpd-c\" id=\"xpd-s3\">案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。</div><button type=\"button\" class=\"xpd-b\" aria-expanded=\"true\" aria-controls=\"xpd-s3\"><span>收合</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></button></div>"
+      ]
+    ],
+    "states": [
+      [
+        "Collapsed",
+        "<div class=\"xpd over\" style=\"max-width:420px\"><div class=\"xpd-c\" id=\"xpd-s4\">案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。</div><button type=\"button\" class=\"xpd-b\" aria-expanded=\"false\" aria-controls=\"xpd-s4\"><span>展開全文</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></button></div>"
+      ],
+      [
+        "Hover",
+        "<div class=\"xpd over\" style=\"max-width:420px\"><div class=\"xpd-c\" id=\"xpd-s5\">案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。</div><button type=\"button\" class=\"xpd-b hv\" aria-expanded=\"false\" aria-controls=\"xpd-s5\"><span>展開全文</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></button></div>"
+      ],
+      [
+        "Focus",
+        "<div class=\"xpd over\" style=\"max-width:420px\"><div class=\"xpd-c\" id=\"xpd-s6\">案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。</div><button type=\"button\" class=\"xpd-b is-focus\" aria-expanded=\"false\" aria-controls=\"xpd-s6\"><span>展開全文</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></button></div>"
+      ],
+      [
+        "Expanded",
+        "<div class=\"xpd over open\" style=\"max-width:420px\"><div class=\"xpd-c\" id=\"xpd-s7\">案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。</div><button type=\"button\" class=\"xpd-b\" aria-expanded=\"true\" aria-controls=\"xpd-s7\"><span>收合</span><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></button></div>"
+      ]
+    ]
+  },
+  "back-to-top": {
+    "title": "返回頂端",
+    "wide": true,
+    "variants": [
+      [
+        "頁面 Page",
+        "<div class=\"tt-box\" style=\"width:100%;max-width:360px;height:160px\"><div class=\"tt-sc\" tabindex=\"0\" aria-label=\"告警紀錄\"><ol class=\"top-li\" style=\"margin:0;padding:8px 12px 8px 36px;font-size:13px;line-height:2;color:var(--ink)\"><li>A-1042 逆變器溫度過高</li><li>A-1041 通訊中斷 3 分鐘</li><li>A-1040 日照計讀值異常</li><li>A-1039 電表回傳延遲</li><li>A-1038 逆變器重新啟動</li><li>A-1037 直流側絕緣偏低</li><li>A-1036 排程巡檢完成</li><li>A-1035 監控主機更新</li><li>A-1034 風速計校正完成</li><li>A-1033 告警門檻調整</li><li>A-1032 電池櫃溫度回穩</li><li>A-1031 每日報表產出</li><li>A-1030 案場連線恢復</li><li>A-1029 逆變器韌體更新</li></ol></div><button type=\"button\" class=\"to-top in show\" aria-label=\"回到頂端\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4.5l7 7-1.4 1.4-4.6-4.6v11.2h-2V8.3l-4.6 4.6L5 11.5z\"/></svg></button></div>"
+      ],
+      [
+        "捲動區 In region",
+        "<div class=\"tt-box\" style=\"width:100%;max-width:360px;height:160px\"><div class=\"tt-sc\" tabindex=\"0\" aria-label=\"告警紀錄\"><ol class=\"top-li\" style=\"margin:0;padding:8px 12px 8px 36px;font-size:13px;line-height:2;color:var(--ink)\"><li>A-1042 逆變器溫度過高</li><li>A-1041 通訊中斷 3 分鐘</li><li>A-1040 日照計讀值異常</li><li>A-1039 電表回傳延遲</li><li>A-1038 逆變器重新啟動</li><li>A-1037 直流側絕緣偏低</li><li>A-1036 排程巡檢完成</li><li>A-1035 監控主機更新</li><li>A-1034 風速計校正完成</li><li>A-1033 告警門檻調整</li><li>A-1032 電池櫃溫度回穩</li><li>A-1031 每日報表產出</li><li>A-1030 案場連線恢復</li><li>A-1029 逆變器韌體更新</li></ol></div><button type=\"button\" class=\"to-top in show\" aria-label=\"回到頂端\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4.5l7 7-1.4 1.4-4.6-4.6v11.2h-2V8.3l-4.6 4.6L5 11.5z\"/></svg></button></div>"
+      ]
+    ],
+    "states": [
+      [
+        "Hidden",
+        "<div class=\"tt-box\" style=\"width:100%;max-width:360px;height:160px\"><div class=\"tt-sc\" tabindex=\"0\" aria-label=\"告警紀錄\"><ol class=\"top-li\" style=\"margin:0;padding:8px 12px 8px 36px;font-size:13px;line-height:2;color:var(--ink)\"><li>A-1042 逆變器溫度過高</li><li>A-1041 通訊中斷 3 分鐘</li><li>A-1040 日照計讀值異常</li><li>A-1039 電表回傳延遲</li><li>A-1038 逆變器重新啟動</li><li>A-1037 直流側絕緣偏低</li><li>A-1036 排程巡檢完成</li><li>A-1035 監控主機更新</li><li>A-1034 風速計校正完成</li><li>A-1033 告警門檻調整</li><li>A-1032 電池櫃溫度回穩</li><li>A-1031 每日報表產出</li><li>A-1030 案場連線恢復</li><li>A-1029 逆變器韌體更新</li></ol></div><button type=\"button\" class=\"to-top in\" aria-label=\"回到頂端\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4.5l7 7-1.4 1.4-4.6-4.6v11.2h-2V8.3l-4.6 4.6L5 11.5z\"/></svg></button></div>"
+      ],
+      [
+        "Shown",
+        "<div class=\"tt-box\" style=\"width:100%;max-width:360px;height:160px\"><div class=\"tt-sc\" tabindex=\"0\" aria-label=\"告警紀錄\"><ol class=\"top-li\" style=\"margin:0;padding:8px 12px 8px 36px;font-size:13px;line-height:2;color:var(--ink)\"><li>A-1042 逆變器溫度過高</li><li>A-1041 通訊中斷 3 分鐘</li><li>A-1040 日照計讀值異常</li><li>A-1039 電表回傳延遲</li><li>A-1038 逆變器重新啟動</li><li>A-1037 直流側絕緣偏低</li><li>A-1036 排程巡檢完成</li><li>A-1035 監控主機更新</li><li>A-1034 風速計校正完成</li><li>A-1033 告警門檻調整</li><li>A-1032 電池櫃溫度回穩</li><li>A-1031 每日報表產出</li><li>A-1030 案場連線恢復</li><li>A-1029 逆變器韌體更新</li></ol></div><button type=\"button\" class=\"to-top in show\" aria-label=\"回到頂端\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4.5l7 7-1.4 1.4-4.6-4.6v11.2h-2V8.3l-4.6 4.6L5 11.5z\"/></svg></button></div>"
+      ],
+      [
+        "Hover",
+        "<div class=\"tt-box\" style=\"width:100%;max-width:360px;height:160px\"><div class=\"tt-sc\" tabindex=\"0\" aria-label=\"告警紀錄\"><ol class=\"top-li\" style=\"margin:0;padding:8px 12px 8px 36px;font-size:13px;line-height:2;color:var(--ink)\"><li>A-1042 逆變器溫度過高</li><li>A-1041 通訊中斷 3 分鐘</li><li>A-1040 日照計讀值異常</li><li>A-1039 電表回傳延遲</li><li>A-1038 逆變器重新啟動</li><li>A-1037 直流側絕緣偏低</li><li>A-1036 排程巡檢完成</li><li>A-1035 監控主機更新</li><li>A-1034 風速計校正完成</li><li>A-1033 告警門檻調整</li><li>A-1032 電池櫃溫度回穩</li><li>A-1031 每日報表產出</li><li>A-1030 案場連線恢復</li><li>A-1029 逆變器韌體更新</li></ol></div><button type=\"button\" class=\"to-top in show hv\" aria-label=\"回到頂端\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4.5l7 7-1.4 1.4-4.6-4.6v11.2h-2V8.3l-4.6 4.6L5 11.5z\"/></svg></button></div>"
+      ],
+      [
+        "Focus",
+        "<div class=\"tt-box\" style=\"width:100%;max-width:360px;height:160px\"><div class=\"tt-sc\" tabindex=\"0\" aria-label=\"告警紀錄\"><ol class=\"top-li\" style=\"margin:0;padding:8px 12px 8px 36px;font-size:13px;line-height:2;color:var(--ink)\"><li>A-1042 逆變器溫度過高</li><li>A-1041 通訊中斷 3 分鐘</li><li>A-1040 日照計讀值異常</li><li>A-1039 電表回傳延遲</li><li>A-1038 逆變器重新啟動</li><li>A-1037 直流側絕緣偏低</li><li>A-1036 排程巡檢完成</li><li>A-1035 監控主機更新</li><li>A-1034 風速計校正完成</li><li>A-1033 告警門檻調整</li><li>A-1032 電池櫃溫度回穩</li><li>A-1031 每日報表產出</li><li>A-1030 案場連線恢復</li><li>A-1029 逆變器韌體更新</li></ol></div><button type=\"button\" class=\"to-top in show is-focus\" aria-label=\"回到頂端\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4.5l7 7-1.4 1.4-4.6-4.6v11.2h-2V8.3l-4.6 4.6L5 11.5z\"/></svg></button></div>"
       ]
     ]
   },
@@ -2064,8 +2304,16 @@
         "<div class=\"stats\" style=\"--n:2\"><div class=\"stat\"><span>本週工時</span><b class=\"num\">316</b><small>小時</small></div><div class=\"stat\"><span>逾期工單</span><b class=\"num\">7</b><small>件</small></div></div>"
       ],
       [
+        "放在卡片裡",
+        "<div class=\"ly-panel\" style=\"width:100%\"><div class=\"stats\" style=\"--n:2\"><div class=\"stat\"><span>本週工時</span><b class=\"num\">316</b><small>小時</small></div><div class=\"stat\"><span>逾期工單</span><b class=\"num\">7</b><small>件</small></div></div></div>"
+      ],
+      [
         "加圖示 Icon",
         "<div class=\"stats\" style=\"--n:2\"><div class=\"stat hot\"><span>進行中案件</span><b class=\"num\">42</b><small>件</small><i class=\"st-ic\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7\"/></svg></i></div><div class=\"stat\"><span>逾期工單</span><b class=\"num\">7</b><small>件</small><i class=\"st-ic\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5l9.5 16.5h-19z\"/><path d=\"M12 10v4.5M12 17.5v.5\"/></svg></i></div></div>"
+      ],
+      [
+        "總數在前 Lead",
+        "<div style=\"width:100%;max-width:420px\"><div class=\"stats lead\" style=\"--n:3\"><div class=\"stat hot\"><span>本月工時</span><b class=\"num\">1,240</b><small>小時</small></div><div class=\"stat\"><span>設計部</span><b class=\"num\">760</b><small>小時</small></div><div class=\"stat\"><span>工程部</span><b class=\"num\">480</b><small>小時</small></div></div></div>"
       ]
     ],
     "states": []

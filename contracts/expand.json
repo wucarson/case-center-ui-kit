@@ -1,0 +1,72 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "expand",
+  "title": "展開全文",
+  "tier": "logic",
+  "logic": "core/expand.ts",
+  "description": "長文字先顯示幾行（預設 3），超過才出現「展開全文」；高度平滑變化，減少動態時直接切換。",
+  "use": "案場說明、備註、事件描述；卡片裡長短不一的文字。",
+  "instead": [
+    {
+      "when": "分好段的內容",
+      "use": "accordion"
+    },
+    {
+      "when": "重要的警示",
+      "use": "全部顯示"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".xpd",
+      "element": "div",
+      "classes": {
+        "xpd": "展開全文",
+        "over": "超過行數（按鈕出現）",
+        "open": "已展開"
+      }
+    },
+    {
+      "name": "content",
+      "selector": ".xpd-c",
+      "element": "div",
+      "classes": {
+        "xpd-c": "內容"
+      },
+      "attrs": {
+        "id": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "button",
+      "selector": ".xpd-b",
+      "element": "button",
+      "classes": {
+        "xpd-b": "展開／收合"
+      },
+      "attrs": {
+        "aria-expanded": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "aria-controls": {
+          "required": true
+        }
+      },
+      "label": "展開全文"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter／Space",
+      "action": "展開、收合"
+    }
+  ],
+  "example": "<div class=\"xpd over\"><div class=\"xpd-c\" id=\"note\">…</div><button type=\"button\" class=\"xpd-b\" aria-expanded=\"false\" aria-controls=\"note\"><span>展開全文</span><svg class=\"ic\">…</svg></button></div>"
+}

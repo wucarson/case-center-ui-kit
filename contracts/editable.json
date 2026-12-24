@@ -1,0 +1,106 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "editable",
+  "title": "行內編輯",
+  "tier": "logic",
+  "logic": "core/editable.ts",
+  "description": "平常是文字（按鈕），點一下就地變成欄位；一次改一個值。Enter 存、Esc 取消、離開欄位存（可改成取消）；不合規定時留在欄位並用文字說明。",
+  "use": "詳情頁的名稱、備註；表格裡的單一欄位。",
+  "instead": [
+    {
+      "when": "好幾個欄位一起存",
+      "use": "form-field"
+    },
+    {
+      "when": "值很少改又很重要",
+      "use": "放到編輯頁"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".edt",
+      "element": "span",
+      "classes": {
+        "edt": "行內編輯",
+        "on": "編輯中",
+        "bad": "內容有誤"
+      }
+    },
+    {
+      "name": "text",
+      "selector": ".edt-p",
+      "element": "button",
+      "classes": {
+        "edt-p": "平常顯示的文字"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      },
+      "label": "欄位名稱：目前的值"
+    },
+    {
+      "name": "input",
+      "selector": "input.edt-f",
+      "element": "input",
+      "classes": {
+        "edt-f": "欄位"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "textarea",
+      "selector": "textarea.edt-f",
+      "element": "textarea",
+      "classes": {
+        "edt-f": "多行欄位"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "error",
+      "selector": ".edt-x",
+      "element": "span",
+      "classes": {
+        "edt-x": "錯誤說明"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "alert"
+          ],
+          "required": true
+        }
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter／Space",
+      "action": "在文字上：開始編輯"
+    },
+    {
+      "keys": "Enter",
+      "action": "存（多行：換行）"
+    },
+    {
+      "keys": "Ctrl／⌘＋Enter",
+      "action": "多行：存"
+    },
+    {
+      "keys": "Esc",
+      "action": "取消，還原"
+    }
+  ],
+  "example": "<span class=\"edt\"><button type=\"button\" class=\"edt-p\" aria-label=\"案場名稱：桃園觀音二期\"><span>桃園觀音二期</span><svg class=\"ic\">…</svg></button><input class=\"edt-f\" type=\"text\" aria-label=\"案場名稱\" tabindex=\"-1\"></span>"
+}

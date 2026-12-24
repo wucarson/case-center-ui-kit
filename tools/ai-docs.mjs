@@ -64,7 +64,7 @@ const FW = {
 // 規格名 → 元件名（同名的照 PascalCase；例外列在這裡）
 const pascal = (s) => s.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
 const MAIN = { dialog: 'ConfirmDialog', 'hold-to-confirm': 'HoldConfirm', toast: 'Toaster' };
-const EXTRA = { checkbox: ['CheckboxList'], menu: ['MenuPanel'], 'form-field': ['TextField', 'FieldControl'], 'data-table': ['DueCell', 'SortTh', 'TableCell'], toast: ['toast()'] };
+const EXTRA = { checkbox: ['CheckboxList'], menu: ['MenuPanel'], 'form-field': ['TextField', 'FieldControl'], 'data-table': ['DueCell', 'SortTh', 'TableCell'], toast: ['toast()'], toolbar: ['ToolbarButton', 'ToolbarSeparator', 'ToolbarText'] };
 const comps = (name, fw) => [MAIN[name] || pascal(name), ...(EXTRA[name] || [])].filter((n) => n.endsWith('()') || FW[fw].names.has(n));
 const shown = (n, fw) => (fw === 'angular' && NG[n] ? `\`${NG[n]}\`（${n}）` : `\`${n}\``);
 const nameOf = Object.fromEntries(specs.map((s) => [s.name, s]));

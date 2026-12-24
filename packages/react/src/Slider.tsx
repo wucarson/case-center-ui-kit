@@ -1,5 +1,6 @@
-import { useEffect, useState, type CSSProperties } from 'react';
-import { fracVar, rangeClamp, sliderFrac, sliderText } from '@wucarson/amoebic-core/slider';
+import { Fragment, useEffect, useState, type CSSProperties } from 'react';
+import { fracVar, rangeClamp, rangeNote, sliderFrac, sliderText, thumbRange } from '@wucarson/amoebic-core/slider';
+import { NumberInput } from './NumberInput';
 import { cx, styleOf } from './util';
 
 interface Base {
@@ -38,14 +39,20 @@ export interface RangeSliderProps extends Base {
   names?: [string, string];
   /** 兩點至少差多少（預設一個 step） */
   gap?: number;
+  /** 加兩個數字輸入框：要輸入精確數字時開；Enter 或離開欄位才更新滑桿，超出範圍自動調整並說明 */
+  inputs?: boolean;
+  /** 單位，例：%；輸入框和數值都會顯示 */
+  unit?: string;
 }
 
 /** 區間滑桿：兩個圓點選一段範圍（例：價格）。 */
-export function RangeSlider({ label, value, onChange, min = 0, max = 100, step = 1, gap = step, names, format, showValue = true, disabled, className, style }: RangeSliderProps) {
+export function RangeSlider({ label, value, onChange, min = 0, max = 100, step = 1, gap = step, names, inputs, unit, format: fmt, showValue = true, disabled, className, style }: RangeSliderProps) {
   const [v, setV] = useState<[number, number]>(value);
   useEffect(() => setV(value), [value[0], value[1]]);
+  const [note, setNote] = useState('');
+  const format = fmt ?? (unit ? (n: number) => n + unit : undefined);
   const nm = names ?? [`最低${label}`, `最高${label}`];
-  const set = (which: 0 | 1, n: number) => { const next = rangeClamp(n, which, v, gap); setV(next); onChange?.(next); };
+  const set = (which: 0 | 1, n: number) => { const next = rangeClamp(n, which, v, gap); setV(next); setNote(''); onChange?.(next); };
   return (
     <div className={cx('sld-w', className)} role="group" aria-label={`${label}區間`} style={styleOf(style)}>
       <span>{label}</span>
@@ -55,6 +62,20 @@ export function RangeSlider({ label, value, onChange, min = 0, max = 100, step =
           <input key={i} className="sld" type="range" min={min} max={max} step={step} value={v[i]} disabled={disabled} aria-label={nm[i]} aria-valuetext={sliderText(v[i], format)} onChange={(e) => set(i, +e.target.value)} />
         ))}
       </div>
+      {inputs && (
+        <div className="rng-in">
+          {([0, 1] as const).map((i) => {
+            const t = thumbRange(i, v, { min, max, step, gap });
+            return (
+              <Fragment key={i}>
+                {i === 1 && <i aria-hidden="true" />}
+                <NumberInput size="sm" width={5} label={nm[i]} value={v[i]} {...t} unit={unit} disabled={disabled} onChange={(n) => set(i, n)} onAdjust={(raw, n) => setNote(rangeNote(raw, n, { min, max, step }, t, format))} />
+              </Fragment>
+            );
+          })}
+        </div>
+      )}
+      {inputs && <div className="rng-n" aria-live="polite">{note}</div>}
     </div>
   );
 }

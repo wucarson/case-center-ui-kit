@@ -1,0 +1,38 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "label",
+  "title": "標籤",
+  "tier": "logic",
+  "logic": "core/label.ts",
+  "description": "分類、類型、數量的小標籤；預設中性，不帶狀態意義；可帶圖示與數量；超過寬度以省略號截斷，滑過看完整文字。",
+  "use": "分類、類型、版本；更新紀錄的新增／改進／修正；旁邊帶數量。",
+  "instead": [
+    {
+      "when": "案件、工單的狀態",
+      "use": "status-badge"
+    },
+    {
+      "when": "要點選來篩選",
+      "use": "filter-chips"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".lbl",
+      "element": "span",
+      "classes": {
+        "lbl": "標籤",
+        "pri": "主色",
+        "ok": "成功",
+        "warn": "警告",
+        "bad": "危險",
+        "ol": "外框",
+        "sm": "小（20px）",
+        "pill": "全圓角"
+      },
+      "label": "標籤文字"
+    }
+  ],
+  "example": "<span class=\"lbl\"><svg class=\"ic\">…</svg><span>前端</span><b>12</b></span>"
+}

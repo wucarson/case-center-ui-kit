@@ -2459,6 +2459,18 @@ a.sd-it { text-decoration: none; }   /* 有網址的項目是 <a>，外觀和沒
 .dt-share { margin-left: auto; height: 32px; padding: 0 12px 0 10px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--tile); box-shadow: var(--raise); color: var(--ink); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: transform calc(.2s * var(--dur)) var(--spring), color calc(.2s * var(--dur)), border-color calc(.2s * var(--dur)), background calc(.2s * var(--dur)); }
 .dt-share svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .dt-nav .dt-ai { margin-left: 0; }
+.dt-nav > * { flex: none; white-space: nowrap; }
+.dt-nav > span { flex: 0 1 auto; min-width: 0; }
+/* 極窄：放不下分類文字，標題上方的標籤已有同樣的分類 */
+@media (max-width: 359px) { .dt-hero:not(.rl-card) .dt-nav > :is(i, span) { display: none; } }
+/* 手機：複製連結／複製給 AI 只留圖示（文字仍給螢幕報讀器唸），點擊範圍 40px；複製失敗時文字才出現，不能只靠圖示 */
+@media (max-width: 640px) {
+  .dt-nav:has(.fail) { flex-wrap: wrap; }
+  .dt-nav .dt-back { height: 40px; }
+  .dt-nav .dt-share { position: relative; height: 40px; min-width: 40px; padding: 0 10px; justify-content: center; }
+  .dt-nav .dt-share svg { width: 18px; height: 18px; }
+  .dt-nav .dt-share:not(.fail) > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 /* 也稱為：搜尋關鍵字當別名標籤，點了用那個詞打開搜尋 */
 .dt-aka { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .dt-aka > b { margin-right: 2px; font-size: 12px; font-weight: 600; color: var(--weak); }
@@ -15225,8 +15237,8 @@ ${aiComponents(id)}`;
     }
     async function copyAi(btn) {
       const ok = await copyAiText(aiCopyText(dtId));
-      btn.classList.toggle('done', ok); btn.innerHTML = (ok ? ICON_YES : ICON_AI) + `<span>${ok ? '已複製' : '無法複製'}</span>`;
-      clearTimeout(btn._t); btn._t = setTimeout(() => { if (!btn.isConnected) return; btn.classList.remove('done'); btn.innerHTML = ICON_AI + '<span>複製給 AI</span>'; }, 2000);
+      btn.classList.toggle('done', ok); btn.classList.toggle('fail', !ok); btn.innerHTML = (ok ? ICON_YES : ICON_AI) + `<span>${ok ? '已複製' : '無法複製'}</span>`;
+      clearTimeout(btn._t); btn._t = setTimeout(() => { if (!btn.isConnected) return; btn.classList.remove('done', 'fail'); btn.innerHTML = ICON_AI + '<span>複製給 AI</span>'; }, 2000);
     }
     async function copyLink(btn) {
       const url = location.href;
@@ -15236,9 +15248,9 @@ ${aiComponents(id)}`;
         try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
       }
       const label = $('span', btn);
-      btn.classList.toggle('done', ok); label.textContent = ok ? '已複製' : '無法複製，請手動複製網址';
+      btn.classList.toggle('done', ok); btn.classList.toggle('fail', !ok); label.textContent = ok ? '已複製' : '無法複製，請手動複製網址';
       btn.innerHTML = (ok ? ICON_YES : ICON_LINK) + label.outerHTML;
-      clearTimeout(btn._t); btn._t = setTimeout(() => { if (!btn.isConnected) return; btn.classList.remove('done'); btn.innerHTML = ICON_LINK + '<span>複製連結</span>'; }, 2000);
+      clearTimeout(btn._t); btn._t = setTimeout(() => { if (!btn.isConnected) return; btn.classList.remove('done', 'fail'); btn.innerHTML = ICON_LINK + '<span>複製連結</span>'; }, 2000);
     }
     const seq = () => orderOf().filter((id) => DOC[id] && !theme.layout.hidden.includes(id) && (!wallCat || catOf(id) === wallCat));
     // 捲動容器：自訂面板開著時是 body，否則是視窗

@@ -1,4 +1,4 @@
-import { DestroyRef, Directive, ElementRef, afterNextRender, computed, effect, inject, input, signal, untracked, type Signal } from '@angular/core';
+import { DestroyRef, Directive, ElementRef, afterNextRender, afterRenderEffect, computed, effect, inject, input, signal, untracked, type Signal } from '@angular/core';
 import { ENTER_TARGETS, flyIn, growIn, growStart, type GrowPhase } from '@wucarson/amoebic-core/motion';
 import { countUp } from '@wucarson/amoebic-core/metrics';
 
@@ -8,11 +8,13 @@ export type { GrowPhase };
  * 第一次顯示的階段（animate 時 zero → grow → done；否則一開始就是 done）。規則在 core/motion.ts。
  * 在欄位初始化時呼叫；animate 只在第一次讀取時看一次（之後切換不重播）。
  */
-export function growPhase(animate: () => boolean | undefined): Signal<GrowPhase> {
+export function growPhase(animate: () => boolean | undefined, ready?: () => boolean): Signal<GrowPhase> {
   const p = signal<GrowPhase | null>(null);
   const phase = computed(() => p() ?? untracked(() => growStart(animate())));
   const destroy = inject(DestroyRef);
-  afterNextRender(() => { if (phase() === 'zero') destroy.onDestroy(growIn((v) => p.set(v))); });
+  if (!ready) afterNextRender(() => { if (phase() === 'zero') destroy.onDestroy(growIn((v) => p.set(v))); });
+  // 資料到了才開始
+  else afterRenderEffect((onCleanup) => { if (ready() && untracked(phase) !== 'done') onCleanup(growIn((v) => p.set(v))); });
   return phase;
 }
 

@@ -55,12 +55,12 @@ export const MARKS = {
   // A 變形 a：偏心的碗＋右側短柄，右下伸出一小段
   a: {
     body: trace(melt(13, circle(52, 63, 44), capsule(98, 34, 98, 90, 12.5), capsule(98, 90, 110, 104, 12.5, 11.5)), 67, 66, N, 4.5),
-    hole: ellipse(51, 63, 20.5, 22.5, .25, M),
+    hole: ellipse(51, 63, 12.3, 13.5, .25, M),
   },
   // A 小尺寸專用（32px 以下）：圓孔更大、缺口更深、尾巴更長
   as: {
     body: trace(melt(9, circle(51, 66, 45), capsule(100, 34, 100, 92, 13), capsule(100, 92, 110, 105, 13, 12.5)), 68, 66, N, 2.5),
-    hole: ellipse(50, 66, 23, 25, .2, M),
+    hole: ellipse(50, 66, 13.8, 15, .2, M),
   },
   // A 前一版，留作比較
   a0: {

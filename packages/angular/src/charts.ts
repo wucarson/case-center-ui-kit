@@ -1,10 +1,12 @@
-import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterRenderEffect, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import {
   barClass, barKey, barLabel, barMax, barPeak, barStyle, barTitle, chartId, fmtNum, fmtShort, stackAxisMax, stackTicks, legendStyle, lineIndexAt, lineKey, lineLabel,
   lineTipPos, lineTipSide, lineTipValue, lineDraw, lineIsMulti, lineMultiLabel, lineTween, lineView, legendLocked, toggleHidden, stackShown, LEGEND_LABEL, pieGradient, pieLabel, pieSlices, pieSliceStyle, pieTotal, stackBarStyle, stackClass, stackColClass, stackLabel, stackMax, stackPeak, stackSegStyle, stackTotals,
   type ChartItem, type ChartSeries, type LineSeries, type LineView, type PieItem, type PieSlice, type StackValueLabels,
 } from '@wucarson/amoebic-core/chart';
 import { growEnter, growValue } from '@wucarson/amoebic-core/motion';
+import { seriesEmpty } from '@wucarson/amoebic-core/state';
+import { DataBlank, DataBones, DataNote, DataStates } from './data-state';
 import { SvgPath } from './icon';
 import { growPhase } from './motion';
 
@@ -22,10 +24,12 @@ interface LegendItem { name: string; icon: string; style?: string }
  */
 @Component({
   selector: '[ccBarChart]',
+  imports: [DataBlank, DataBones, DataNote],
   host: { class: 'chart' },
-  template: `<div class="bars" role="img" [attr.aria-label]="aria()">@for (x of items(); track x.label; let k = $index) {<div [class]="cls(k === peak())" [attr.style]="key(k)" [attr.title]="title(x)"><div><i [attr.style]="bar(x.value)"></i></div>{{ x.label }}</div>}</div>`,
+  template: `@if (state().busy) {<i class="dst-l" aria-hidden="true"></i>}@if (state().view === 'load') {<div ccDataBones="bar"></div>} @else if (state().view !== 'ready') {<div ccDataBlank="bar" [state]="state()" [error]="error()" [emptyText]="emptyText()" [showRetry]="showRetry()" (retry)="retry.emit()"></div>} @else {<div class="bars" role="img" [attr.aria-label]="aria()">@for (x of items(); track x.label; let k = $index) {<div [class]="cls(k === peak())" [attr.style]="key(k)" [attr.title]="title(x)"><div><i [attr.style]="bar(x.value)"></i></div>{{ x.label }}</div>}</div>}@if (state().note) {<div [ccDataNote]="error()" [showRetry]="showRetry()" (retry)="retry.emit()"></div>}`,
 })
-export class BarChart {
+export class BarChart extends DataStates {
+  protected readonly noData = computed(() => !this.items().length);
   /** 圖表名稱（讀屏會念：名稱＋每個數值） */
   readonly label = input.required<string>();
   /** 3–12 個類別 */
@@ -36,7 +40,7 @@ export class BarChart {
   readonly max = input<number>();
   /** 動態：第一次顯示時由 0 長出來；減少動態效果時不播 */
   readonly animate = input(false);
-  private readonly p = growPhase(this.animate);
+  private readonly p = growPhase(this.animate, () => this.state().view === 'ready');
   protected readonly peak = computed(() => barPeak(this.items()));
   protected readonly m = computed(() => barMax(this.items(), this.max()));
   protected readonly aria = computed(() => barLabel(this.label(), this.items(), this.unit()));
@@ -52,10 +56,12 @@ export class BarChart {
  */
 @Component({
   selector: '[ccStackedChart]',
+  imports: [DataBlank, DataBones, DataNote],
   host: { class: 'chart' },
-  template: `<div class="lg" role="group" [attr.aria-label]="lgLabel" (mouseleave)="on.set(-1)">@for (s of series(); track s.name; let i = $index) {<button type="button" [attr.class]="on() >= 0 && on() !== i ? 'off' : null" [attr.aria-pressed]="!hidden().includes(i)" [attr.aria-disabled]="locked(i)" (click)="toggle(i)" (mouseenter)="on.set(i)"><i [attr.style]="dot(i, s.color)"></i>{{ s.name }}</button>}</div><div [class]="stkCls()" role="img" [attr.aria-label]="aria()">@if (peak()) {<div class="stk-y" aria-hidden="true">@if (unit()) {<b>{{ unit() }}</b>}@for (v of ticks(); track $index) {<span><em>{{ num(v) }}</em><small>{{ short(v) }}</small></span>}</div>}@for (l of labels(); track l; let k = $index) {<div [class]="colCls(k)" [attr.style]="key(k)"><div class="stk-p"><div class="stk-bar" [attr.style]="bar(k)"><b class="num">{{ num(tot()[k]) }}</b>@for (s of vis(); track s.name; let i = $index) {<i [attr.class]="segCls(i)" [attr.style]="seg(s, i, k)"></i>}</div></div><span>{{ l }}</span></div>}</div>`,
+  template: `<div class="lg" role="group" [attr.aria-label]="lgLabel" (mouseleave)="on.set(-1)">@for (s of series(); track s.name; let i = $index) {<button type="button" [attr.class]="on() >= 0 && on() !== i ? 'off' : null" [attr.aria-pressed]="!hidden().includes(i)" [attr.aria-disabled]="locked(i)" (click)="toggle(i)" (mouseenter)="on.set(i)"><i [attr.style]="dot(i, s.color)"></i>{{ s.name }}</button>}</div>@if (state().busy) {<i class="dst-l" aria-hidden="true"></i>}@if (state().view === 'load') {<div ccDataBones="stack"></div>} @else if (state().view !== 'ready') {<div ccDataBlank="stack" [state]="state()" [error]="error()" [emptyText]="emptyText()" [showRetry]="showRetry()" (retry)="retry.emit()"></div>} @else {<div [class]="stkCls()" role="img" [attr.aria-label]="aria()">@if (peak()) {<div class="stk-y" aria-hidden="true">@if (unit()) {<b>{{ unit() }}</b>}@for (v of ticks(); track $index) {<span><em>{{ num(v) }}</em><small>{{ short(v) }}</small></span>}</div>}@for (l of labels(); track l; let k = $index) {<div [class]="colCls(k)" [attr.style]="key(k)"><div class="stk-p"><div class="stk-bar" [attr.style]="bar(k)"><b class="num">{{ num(tot()[k]) }}</b>@for (s of vis(); track s.name; let i = $index) {<i [attr.class]="segCls(i)" [attr.style]="seg(s, i, k)"></i>}</div></div><span>{{ l }}</span></div>}</div>}@if (state().note) {<div [ccDataNote]="error()" [showRetry]="showRetry()" (retry)="retry.emit()"></div>}`,
 })
-export class StackedChart {
+export class StackedChart extends DataStates {
+  protected readonly noData = computed(() => seriesEmpty(this.labels(), this.series()));
   readonly label = input.required<string>();
   /** 類別（每根長條一個） */
   readonly labels = input.required<string[]>();
@@ -67,7 +73,7 @@ export class StackedChart {
   readonly valueLabels = input<StackValueLabels>('all');
   /** 動態：第一次顯示時由 0 長出來；減少動態效果時不播 */
   readonly animate = input(false);
-  private readonly p = growPhase(this.animate);
+  private readonly p = growPhase(this.animate, () => this.state().view === 'ready');
   protected readonly on = signal(-1);
   /** 圖例關掉的系列 */
   protected readonly hidden = signal<number[]>([]);
@@ -99,11 +105,12 @@ export class StackedChart {
  */
 @Component({
   selector: '[ccPieChart]',
-  imports: [SvgPath],
+  imports: [SvgPath, DataBlank, DataBones, DataNote],
   host: { class: 'chart' },
-  template: `<div class="pie" [class.focus]="on() >= 0"><div class="pie-c" [class.enter]="enter()" role="img" [attr.aria-label]="aria()"><svg viewBox="0 0 120 120" aria-hidden="true"><g [ccPath]="defs()"></g>@for (s of slices(); track $index; let k = $index) {<path class="sg" [class.on]="on() === k" [attr.d]="s.d" [attr.fill]="fill(k)" [attr.style]="slice(s, k)" (mouseenter)="on.set(k)" (mouseleave)="on.set(-1)"></path>}</svg><div class="pie-m" aria-hidden="true"><b class="num">{{ center() }}</b><small>{{ on() >= 0 ? items()[on()].label : totalLabel() }}</small></div></div><div class="pie-l">@for (x of items(); track x.label; let k = $index) {<div class="pie-r" [class.on]="on() === k" tabindex="0" (mouseenter)="on.set(k)" (mouseleave)="on.set(-1)" (focus)="on.set(k)" (blur)="on.set(-1)"><i [attr.style]="dot(k)"></i><span>{{ x.label }}</span><b>{{ num(x.value) }}</b><em>{{ slices()[k].pct }}%</em></div>}</div></div>`,
+  template: `@if (state().busy) {<i class="dst-l" aria-hidden="true"></i>}@if (state().view === 'load') {<div ccDataBones="pie"></div>} @else if (state().view !== 'ready') {<div ccDataBlank="pie" [state]="state()" [error]="error()" [emptyText]="emptyText()" [showRetry]="showRetry()" (retry)="retry.emit()"></div>} @else {<div class="pie" [class.focus]="on() >= 0"><div class="pie-c" [class.enter]="enter()" role="img" [attr.aria-label]="aria()"><svg viewBox="0 0 120 120" aria-hidden="true"><g [ccPath]="defs()"></g>@for (s of slices(); track $index; let k = $index) {<path class="sg" [class.on]="on() === k" [attr.d]="s.d" [attr.fill]="fill(k)" [attr.style]="slice(s, k)" (mouseenter)="on.set(k)" (mouseleave)="on.set(-1)"></path>}</svg><div class="pie-m" aria-hidden="true"><b class="num">{{ center() }}</b><small>{{ on() >= 0 ? items()[on()].label : totalLabel() }}</small></div></div><div class="pie-l">@for (x of items(); track x.label; let k = $index) {<div class="pie-r" [class.on]="on() === k" tabindex="0" (mouseenter)="on.set(k)" (mouseleave)="on.set(-1)" (focus)="on.set(k)" (blur)="on.set(-1)"><i [attr.style]="dot(k)"></i><span>{{ x.label }}</span><b>{{ num(x.value) }}</b><em>{{ slices()[k].pct }}%</em></div>}</div></div>}@if (state().note) {<div [ccDataNote]="error()" [showRetry]="showRetry()" (retry)="retry.emit()"></div>}`,
 })
-export class PieChart {
+export class PieChart extends DataStates {
+  protected readonly noData = computed(() => !this.items().length);
   readonly label = input.required<string>();
   /** 2–5 個部分 */
   readonly items = input.required<PieItem[]>();
@@ -112,7 +119,7 @@ export class PieChart {
   readonly totalLabel = input('總計');
   /** 動態：第一次顯示時轉開；減少動態效果時不播 */
   readonly animate = input(false);
-  private readonly p = growPhase(this.animate);
+  private readonly p = growPhase(this.animate, () => this.state().view === 'ready');
   protected readonly enter = computed(() => growEnter(this.p()));
   protected readonly on = signal(-1);
   private readonly id = chartId('pie');
@@ -132,11 +139,12 @@ export class PieChart {
  */
 @Component({
   selector: '[ccLineChart]',
-  imports: [SvgPath],
+  imports: [SvgPath, DataBlank, DataBones, DataNote],
   host: { class: 'chart', '[attr.style]': 'hostStyle()' },
-  template: `@if (series().length > 1) {<div class="lg" role="group" [attr.aria-label]="lgLabel">@for (x of legend(); track x.name; let i = $index) {<button type="button" [attr.aria-pressed]="!hidden().includes(i)" [attr.aria-disabled]="locked(i)" (click)="toggle(i)"><i [attr.class]="x.icon" [attr.style]="x.style ?? null"></i>{{ x.name }}</button>}</div>}<div #box class="lc" [class.show]="show()" [class.enter]="enter()" role="img" [attr.aria-label]="aria()" tabindex="0" (mousemove)="move($event)" (mouseleave)="at.set(-1)" (focus)="onFocus()" (blur)="at.set(-1)" (keydown)="key($event)"><svg aria-hidden="true" [attr.viewBox]="w() ? '0 0 ' + w() + ' ' + h() : null" [ccPath]="svg()"></svg><i class="lc-g" [style.transform]="show() ? 'translateX(' + gx(at()) + 'px)' : null" [style.top]="show() && gm() ? gm()!.pad.t + 'px' : null"></i>@if (gm(); as m) {@for (i of m.shown; track i) {<i class="lc-d lc-dm" [attr.style]="dm(i)"></i>}} @else {<i class="lc-d" [style.transform]="show() ? 'translate(' + gx(at()) + 'px, ' + ly(lead(), at()) + 'px)' : null"></i>}<div #tip class="lc-t" aria-hidden="true" [style.transform]="show() ? tipAt() : null">@if (at() >= 0) {@if (gm(); as m) {<span>{{ labels()[at()] }}</span>@for (i of m.shown; track i) {<p class="lc-r"><i [attr.style]="dot(i)"></i>{{ series()[i].name }}<b class="num">{{ val(series()[i].values[at()] ?? 0, unitOf(i)) }}</b></p>}} @else {<span>{{ labels()[at()] }}</span><b class="num">{{ val(series()[lead()]?.values?.[at()] ?? 0) }}</b>@if (lead() === 0 && g().shown.includes(1)) {<small>{{ series()[1].name }} {{ val(series()[1].values[at()] ?? 0) }}</small>}}}</div></div>`,
+  template: `@if (series().length > 1) {<div class="lg" role="group" [attr.aria-label]="lgLabel">@for (x of legend(); track x.name; let i = $index) {<button type="button" [attr.aria-pressed]="!hidden().includes(i)" [attr.aria-disabled]="locked(i)" (click)="toggle(i)"><i [attr.class]="x.icon" [attr.style]="x.style ?? null"></i>{{ x.name }}</button>}</div>}@if (state().busy) {<i class="dst-l" aria-hidden="true"></i>}@if (state().view === 'load') {<div ccDataBones="line"></div>} @else if (state().view !== 'ready') {<div ccDataBlank="line" [state]="state()" [error]="error()" [emptyText]="emptyText()" [showRetry]="showRetry()" (retry)="retry.emit()"></div>} @else {<div #box class="lc" [class.show]="show()" [class.enter]="enter()" role="img" [attr.aria-label]="aria()" tabindex="0" (mousemove)="move($event)" (mouseleave)="at.set(-1)" (focus)="onFocus()" (blur)="at.set(-1)" (keydown)="key($event)"><svg aria-hidden="true" [attr.viewBox]="w() ? '0 0 ' + w() + ' ' + h() : null" [ccPath]="svg()"></svg><i class="lc-g" [style.transform]="show() ? 'translateX(' + gx(at()) + 'px)' : null" [style.top]="show() && gm() ? gm()!.pad.t + 'px' : null"></i>@if (gm(); as m) {@for (i of m.shown; track i) {<i class="lc-d lc-dm" [attr.style]="dm(i)"></i>}} @else {<i class="lc-d" [style.transform]="show() ? 'translate(' + gx(at()) + 'px, ' + ly(lead(), at()) + 'px)' : null"></i>}<div #tip class="lc-t" aria-hidden="true" [style.transform]="show() ? tipAt() : null">@if (at() >= 0) {@if (gm(); as m) {<span>{{ labels()[at()] }}</span>@for (i of m.shown; track i) {<p class="lc-r"><i [attr.style]="dot(i)"></i>{{ series()[i].name }}<b class="num">{{ val(series()[i].values[at()] ?? 0, unitOf(i)) }}</b></p>}} @else {<span>{{ labels()[at()] }}</span><b class="num">{{ val(series()[lead()]?.values?.[at()] ?? 0) }}</b>@if (lead() === 0 && g().shown.includes(1)) {<small>{{ series()[1].name }} {{ val(series()[1].values[at()] ?? 0) }}</small>}}}</div></div>}@if (state().note) {<div [ccDataNote]="error()" [showRetry]="showRetry()" (retry)="retry.emit()"></div>}`,
 })
-export class LineChart {
+export class LineChart extends DataStates {
+  protected readonly noData = computed(() => seriesEmpty(this.labels(), this.series()));
   readonly label = input.required<string>();
   /** X 軸標籤（例：月份） */
   readonly labels = input.required<string[]>();
@@ -151,7 +159,7 @@ export class LineChart {
   readonly height = input<number>();
   /** 動態：第一次顯示時由左往右畫出；減少動態效果時不播 */
   readonly animate = input(false);
-  private readonly p = growPhase(this.animate);
+  private readonly p = growPhase(this.animate, () => this.state().view === 'ready');
   protected readonly enter = computed(() => growEnter(this.p()));
 
   protected readonly w = signal(0);
@@ -159,8 +167,8 @@ export class LineChart {
   protected readonly at = signal(-1);
   protected readonly tipAt = signal('');
   private readonly id = chartId('lc');
-  private readonly box = viewChild.required<ElementRef<HTMLDivElement>>('box');
-  private readonly tip = viewChild.required<ElementRef<HTMLDivElement>>('tip');
+  private readonly box = viewChild<ElementRef<HTMLDivElement>>('box');
+  private readonly tip = viewChild<ElementRef<HTMLDivElement>>('tip');
   /** 圖例關掉的系列 */
   protected readonly hidden = signal<number[]>([]);
   protected readonly lgLabel = LEGEND_LABEL;
@@ -189,12 +197,15 @@ export class LineChart {
   protected readonly hostStyle = computed(() => (this.height() ? `--chart-h: ${this.height()}px` : null));
 
   constructor() {
+    super();
     const destroy = inject(DestroyRef);
-    afterNextRender(() => {
-      const el = this.box().nativeElement;
+    // 圖表區出現時（資料到了）才量大小
+    afterRenderEffect((onCleanup) => {
+      const el = this.box()?.nativeElement;
+      if (!el) return;
       const ro = new ResizeObserver(() => { this.w.set(el.clientWidth); this.h.set(el.clientHeight); });
       ro.observe(el);
-      destroy.onDestroy(() => ro.disconnect());
+      onCleanup(() => ro.disconnect());
     });
     // hidden 變了才過渡（換資料、改大小由 view 直接到位）；下一次改變或銷毀時取消
     let stop = () => {}, was: number[] | undefined;
@@ -204,7 +215,7 @@ export class LineChart {
         stop(); stop = () => {};
         if (was === undefined || was === h) { was = h; return; }
         was = h;
-        stop = lineTween(this.box().nativeElement, this.view(), t, (v) => this.view.set(v));
+        stop = lineTween(this.box()?.nativeElement ?? null, this.view(), t, (v) => this.view.set(v));
       });
     });
     destroy.onDestroy(() => stop());
@@ -213,7 +224,7 @@ export class LineChart {
       const k = this.at(), gm = this.gm(), w = this.w();
       if (k < 0) return;
       const x = this.gx(k), y = gm ? 0 : this.ly(this.lead(), k);
-      requestAnimationFrame(() => { const t = this.tip().nativeElement; this.tipAt.set(gm ? lineTipSide(x, gm.pad.t, t.offsetWidth, w) : lineTipPos(x, y, t.offsetWidth, t.offsetHeight, w)); });
+      requestAnimationFrame(() => { const t = this.tip()?.nativeElement; if (t) this.tipAt.set(gm ? lineTipSide(x, gm.pad.t, t.offsetWidth, w) : lineTipPos(x, y, t.offsetWidth, t.offsetHeight, w)); });
     });
   }
   protected gx(k: number) { return this.g().x(k); }

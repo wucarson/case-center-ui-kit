@@ -4,6 +4,7 @@ import { CASES, SCRA_ALERTS, SCRA_CHIPS, SCRA_DOT, SPLIT_PANE, TOP_BOX, TOP_LIST
 import '@wucarson/amoebic-styles/components.css';
 import '../../shared/case.css';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-react';
+import { BarChart, LineChart, PieChart, StackedChart } from '@wucarson/amoebic-react';
 import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-react';
 import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-react';
 import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-react';
@@ -120,7 +121,11 @@ const RENDER: Record<string, ComponentType<any>> = {
       : <ul className="b4-al">{SCRA_ALERTS.slice(0, alerts).map(([s, w, t, tm]) => <li key={w + tm}><i className={'b4-dot ' + s}><span className="sr-t">{SCRA_DOT[s]}</span></i><div><b>{w}</b><span>{t}</span></div><time>{tm}</time></li>)}</ul>}</ScrollArea>
   ),
   splitter: ({ first, second, ...p }: any) => <Splitter {...p} first={<div style={styleOf(SPLIT_PANE)}>{first}</div>} second={<div style={styleOf(SPLIT_PANE)}>{second}</div>} />,
-  'data-table': ({ badge, ...p }: any) => (p.columns ? <DataTable {...p} cells={badge ? { [badge]: (r: any) => <StatusBadge label={r[badge]} tone={r.tone} /> } : undefined} /> : p.state ? <SortTh {...p} /> : <DueCell {...p} />),
+  'line-chart': (p: any) => <LineChart {...p} onRetry={() => {}} />,
+  'bar-chart': (p: any) => <BarChart {...p} onRetry={() => {}} />,
+  'stacked-chart': (p: any) => <StackedChart {...p} onRetry={() => {}} />,
+  'pie-chart': (p: any) => <PieChart {...p} onRetry={() => {}} />,
+  'data-table': ({ badge, ...p }: any) => (p.columns ? <DataTable {...p} onRetry={() => {}} cells={badge ? { [badge]: (r: any) => <StatusBadge label={r[badge]} tone={r.tone} /> } : undefined} /> : p.state ? <SortTh {...p} /> : <DueCell {...p} />),
 };
 
 function CaseView({ name, c }: { name: string; c: Case }) {

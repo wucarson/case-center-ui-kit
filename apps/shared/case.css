@@ -40,3 +40,6 @@ html, body { margin: 0; background: var(--card); color: var(--ink); font-size: 1
 
 /* 頁籤：寬版格，內容放得下才不會收進「更多」 */
 .case:is([data-c="tabs"], [data-c="detail-tabs"]) { width: 460px; }
+.case:is([data-c="line-chart"], [data-c="bar-chart"], [data-c="stacked-chart"], [data-c="pie-chart"]) { width: 460px; }
+.case > .chart { width: 100%; }
+.case[data-c="bar-chart"] { width: 470px; }   /* 四欄都是整數寬，圓角邊緣才不會有捨入差 */

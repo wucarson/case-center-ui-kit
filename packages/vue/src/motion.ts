@@ -4,11 +4,11 @@ import { countUp } from '@wucarson/amoebic-core/metrics';
 
 export type { GrowPhase };
 
-/** 第一次顯示的階段（animate 時 zero → grow → done；否則一開始就是 done）。規則在 core/motion.ts。 */
-export function useGrow(animate?: boolean): Ref<GrowPhase> {
+/** 第一次顯示的階段（animate 時 zero → grow → done；否則一開始就是 done）。ready＝資料到了才開始。規則在 core/motion.ts。 */
+export function useGrow(animate?: boolean, ready: () => boolean = () => true): Ref<GrowPhase> {
   const p = ref<GrowPhase>(growStart(animate));
   let stop = () => {};
-  onMounted(() => { if (p.value === 'zero') stop = growIn((v) => { p.value = v; }); });
+  onMounted(() => watch(ready, (r) => { stop(); stop = () => {}; if (r && p.value !== 'done') stop = growIn((v) => { p.value = v; }); }, { immediate: true, flush: 'post' }));
   onBeforeUnmount(() => stop());
   return p;
 }

@@ -2,6 +2,7 @@
 import { defineComponent, h, ref, type Component } from 'vue';
 import { CASES, SCRA_ALERTS, SCRA_CHIPS, SCRA_DOT, SPLIT_PANE, TOP_BOX, TOP_LIST, TOP_ROWS } from '../../shared/cases';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-vue';
+import { BarChart, LineChart, PieChart, StackedChart } from '@wucarson/amoebic-vue';
 import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-vue';
 import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-vue';
 import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-vue';
@@ -54,7 +55,9 @@ const progressCase = (p: Record<string, any>) => { const { ring, ...rest } = p; 
 const markCase = (p: Record<string, any>) => { const { children, ...rest } = p; return p.text !== undefined ? h(Highlight, rest as any) : h(Mark, rest as any, () => children); };
 const meterCase = (p: Record<string, any>) => h('div', { class: 'mts', style: 'width:100%' }, [h(Meter, p as any)]);
 // 自訂儲存格：badge 欄用插槽放狀態徽章
-const badgeTable = (p: Record<string, any>) => { const { badge, ...rest } = p; return h(DataTable, rest as any, { ['cell-' + badge]: ({ row }: { row: Record<string, any> }) => h(StatusBadge, { label: row[badge], tone: row.tone }) }); };
+const withRetry = (C: any) => (p: Record<string, any>) => h(C, { ...p, onRetry: () => {} } as any);
+const [LineCase, BarCase, StackCase, PieCase] = [LineChart, BarChart, StackedChart, PieChart].map((C) => withRetry(C) as unknown as Component);
+const badgeTable = (p: Record<string, any>) => { const { badge, ...rest } = p; return h(DataTable, { ...rest, onRetry: () => {} } as any, { ['cell-' + badge]: ({ row }: { row: Record<string, any> }) => h(StatusBadge, { label: row[badge], tone: row.tone }) }); };
 
 /** 展示頁：把 shared/cases.ts 的每個案例用元件畫出來，給 tools/compare.mjs 截圖比對 */
 // 分隔欄：first／second 是兩欄的文字，外面包展示牆的面板樣式
@@ -126,7 +129,11 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   banner: () => bannerCase as unknown as Component,
   'number-input': () => numCase as unknown as Component,
   'scroll-area': () => scraCase as unknown as Component,
-  'data-table': (p) => (p.badge ? (badgeTable as unknown as Component) : p.columns ? DataTable : p.state ? SortTh : DueCell),
+  'line-chart': () => LineCase,
+  'bar-chart': () => BarCase,
+  'stacked-chart': () => StackCase,
+  'pie-chart': () => PieCase,
+  'data-table': (p) => (p.badge ? (badgeTable as unknown as Component) : p.columns ? (withRetry(DataTable) as unknown as Component) : p.state ? SortTh : DueCell),
 };
 const only = new URLSearchParams(location.search).get('c');
 const list = Object.entries(CASES).filter(([n]) => (!only || n === only) && RENDER[n]).flatMap(([n, cs]) => cs.map((c) => ({ n, c })));

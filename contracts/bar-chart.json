@@ -27,6 +27,13 @@
       "element": "div",
       "classes": {
         "chart": "圖表外框"
+      },
+      "attrs": {
+        "aria-busy": {
+          "values": [
+            "true"
+          ]
+        }
       }
     },
     {
@@ -62,6 +69,59 @@
       "selector": ".bar > div > i",
       "element": "i",
       "classes": {}
+    },
+    {
+      "name": "skeleton",
+      "selector": ".chart > .dst-k",
+      "element": "div",
+      "classes": {
+        "dst-k": "載入骨架",
+        "k-bar": "形狀"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "status"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "blank",
+      "selector": ".chart > .dst",
+      "element": "div",
+      "classes": {
+        "dst": "沒有資料或載入失敗（裡面放 empty-state）",
+        "k-bar": "高度"
+      }
+    },
+    {
+      "name": "updating",
+      "selector": ".chart > .dst-l",
+      "element": "i",
+      "classes": {
+        "dst-l": "更新中的細線"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "stale-note",
+      "selector": ".chart > .dst-n",
+      "element": "div",
+      "classes": {
+        "dst-n": "更新失敗的提示列"
+      }
     }
   ],
   "states": [
@@ -70,6 +130,12 @@
       "name": "peak",
       "mark": ".max",
       "description": "最高值用主色＋粗體標籤"
+    },
+    {
+      "on": ".chart",
+      "name": "loading",
+      "mark": "aria-busy=\"true\"",
+      "description": "沒有資料時顯示骨架；已有資料時保留資料，上緣跑一條細線"
     }
   ],
   "properties": [

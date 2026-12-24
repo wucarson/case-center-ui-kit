@@ -5,10 +5,10 @@ import { useIsoLayoutEffect } from './util';
 
 export type { GrowPhase };
 
-/** 第一次顯示的階段（animate 時 zero → grow → done；否則一開始就是 done）。規則在 core/motion.ts。 */
-export function useGrow(animate?: boolean): GrowPhase {
+/** 第一次顯示的階段（animate 時 zero → grow → done；否則一開始就是 done）。ready＝資料到了才開始。規則在 core/motion.ts。 */
+export function useGrow(animate?: boolean, ready = true): GrowPhase {
   const [p, setP] = useState<GrowPhase>(() => growStart(animate));
-  useEffect(() => (p === 'zero' ? growIn(setP) : undefined), []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => (ready && p !== 'done' ? growIn(setP) : undefined), [ready]);   // eslint-disable-line react-hooks/exhaustive-deps
   return p;
 }
 

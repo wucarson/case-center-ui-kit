@@ -5,6 +5,8 @@ import {
   type ChartItem, type ChartSeries, type LineSeries, type PieItem, type StackValueLabels,
 } from '@wucarson/amoebic-core/chart';
 import { growEnter, growValue } from '@wucarson/amoebic-core/motion';
+import { dataState, seriesEmpty } from '@wucarson/amoebic-core/state';
+import { ChartBlank, DataLine, DataNote, type DataStateProps } from './DataState';
 import { useGrow } from './motion';
 import { cx, styleOf, useIsoLayoutEffect } from './util';
 
@@ -24,7 +26,7 @@ function Legend({ items, hidden, onToggle, hover, onHover }: { items: LegendItem
   );
 }
 
-interface ChartBase {
+interface ChartBase extends DataStateProps {
   /** 圖表名稱（讀屏會念：名稱＋每個數值） */
   label: string;
   /** 數值單位，例：件、小時 */
@@ -43,17 +45,20 @@ export interface BarChartProps extends ChartBase {
 }
 
 /** 長條圖：比較各類別的數量，最高的一根用主色；滑過顯示數值。規則在 core/chart.ts。 */
-export function BarChart({ label, items, unit = '', max, animate, className, style }: BarChartProps) {
-  const m = barMax(items, max), peak = barPeak(items), p = useGrow(animate);
+export function BarChart({ label, items, unit = '', max, animate, loading, error, emptyText, onRetry, className, style }: BarChartProps) {
+  const state = dataState({ loading, error, emptyText, empty: !items.length });
+  const m = barMax(items, max), peak = barPeak(items), p = useGrow(animate, state.view === 'ready');
   return (
-    <div className={cx('chart', className)} style={styleOf(style)}>
-      <div className="bars" role="img" aria-label={barLabel(label, items, unit)}>
+    <div className={cx('chart', className)} style={styleOf(style)} aria-busy={loading || undefined}>
+      <DataLine state={state} />
+      {state.view !== 'ready' ? <ChartBlank kind="bar" {...{ state, error, emptyText, onRetry }} /> : <div className="bars" role="img" aria-label={barLabel(label, items, unit)}>
         {items.map((x, k) => (
           <div key={x.label} className={barClass(k === peak)} style={st(barKey(k))} title={barTitle(x, unit)}>
             <div><i style={st(barStyle(growValue(p, x.value), m))} /></div>{x.label}
           </div>
         ))}
-      </div>
+      </div>}
+      <DataNote {...{ state, error, emptyText, onRetry }} />
     </div>
   );
 }
@@ -69,16 +74,18 @@ export interface StackedChartProps extends ChartBase {
 }
 
 /** 堆疊圖：同時看總量與各系列組成；滑過圖例只看那個系列，點圖例隱藏或顯示。規則在 core/chart.ts。 */
-export function StackedChart({ label, labels, series, unit = '', max, valueLabels = 'all', animate, className, style }: StackedChartProps) {
+export function StackedChart({ label, labels, series, unit = '', max, valueLabels = 'all', animate, loading, error, emptyText, onRetry, className, style }: StackedChartProps) {
+  const state = dataState({ loading, error, emptyText, empty: seriesEmpty(labels, series) });
   const [on, setOn] = useState(-1);
   const [hidden, setHidden] = useState<number[]>([]);
   const vis = stackShown(series, hidden);
   const peak = valueLabels === 'peak';
-  const m = peak ? stackAxisMax(labels, vis, max) : stackMax(labels, vis, max), tot = stackTotals(labels, vis), top = stackPeak(tot), p = useGrow(animate);
+  const m = peak ? stackAxisMax(labels, vis, max) : stackMax(labels, vis, max), tot = stackTotals(labels, vis), top = stackPeak(tot), p = useGrow(animate, state.view === 'ready');
   return (
-    <div className={cx('chart', className)} style={styleOf(style)}>
+    <div className={cx('chart', className)} style={styleOf(style)} aria-busy={loading || undefined}>
       <Legend items={series.map((s, i) => ({ name: s.name, style: legendStyle(i, s.color) }))} hidden={hidden} onToggle={(i) => setHidden((h) => toggleHidden(h, i, series.length))} hover={on} onHover={setOn} />
-      <div className={stackClass(on >= 0, valueLabels)} role="img" aria-label={stackLabel(label, labels, vis.filter((_, i) => !hidden.includes(i)), unit)}>
+      <DataLine state={state} />
+      {state.view !== 'ready' ? <ChartBlank kind="stack" {...{ state, error, emptyText, onRetry }} /> : <div className={stackClass(on >= 0, valueLabels)} role="img" aria-label={stackLabel(label, labels, vis.filter((_, i) => !hidden.includes(i)), unit)}>
         {peak && (
           <div className="stk-y" aria-hidden="true">
             {unit && <b>{unit}</b>}
@@ -94,7 +101,8 @@ export function StackedChart({ label, labels, series, unit = '', max, valueLabel
             <span>{l}</span>
           </div>
         ))}
-      </div>
+      </div>}
+      <DataNote {...{ state, error, emptyText, onRetry }} />
     </div>
   );
 }
@@ -107,16 +115,18 @@ export interface PieChartProps extends ChartBase {
 }
 
 /** 圓餅圖（環狀）：整體的組成比例，中央顯示總數；滑過或聚焦一段，中央改顯示佔比。規則在 core/chart.ts。 */
-export function PieChart({ label, items, unit = '', totalLabel = '總計', animate, className, style }: PieChartProps) {
+export function PieChart({ label, items, unit = '', totalLabel = '總計', animate, loading, error, emptyText, onRetry, className, style }: PieChartProps) {
+  const state = dataState({ loading, error, emptyText, empty: !items.length });
   const [on, setOn] = useState(-1);
-  const p = useGrow(animate);
+  const p = useGrow(animate, state.view === 'ready');
   const id = useMemo(() => chartId('pie'), []);
   const slices = useMemo(() => pieSlices(items), [items]);
   const defs = useMemo(() => `<defs>${slices.map((s, k) => pieGradient(id, s, k)).join('')}</defs>`, [slices, id]);
   const pick = (k: number) => () => setOn(k), off = () => setOn(-1);
   return (
-    <div className={cx('chart', className)} style={styleOf(style)}>
-      <div className={cx('pie', on >= 0 && 'focus')}>
+    <div className={cx('chart', className)} style={styleOf(style)} aria-busy={loading || undefined}>
+      <DataLine state={state} />
+      {state.view !== 'ready' ? <ChartBlank kind="pie" {...{ state, error, emptyText, onRetry }} /> : <div className={cx('pie', on >= 0 && 'focus')}>
         <div className={cx('pie-c', growEnter(p) && 'enter')} role="img" aria-label={pieLabel(label, items, unit)}>
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <g dangerouslySetInnerHTML={{ __html: defs }} />
@@ -131,7 +141,8 @@ export function PieChart({ label, items, unit = '', totalLabel = '總計', anima
             </div>
           ))}
         </div>
-      </div>
+      </div>}
+      <DataNote {...{ state, error, emptyText, onRetry }} />
     </div>
   );
 }
@@ -150,8 +161,9 @@ export interface LineChartProps extends ChartBase {
 }
 
 /** 折線圖：看隨時間的趨勢，可疊一條比較虛線；滑鼠或方向鍵逐點看數值。規則在 core/chart.ts。 */
-export function LineChart({ label, labels, series, unit = '', max, height, animate, className, style }: LineChartProps) {
-  const p = useGrow(animate);
+export function LineChart({ label, labels, series, unit = '', max, height, animate, loading, error, emptyText, onRetry, className, style }: LineChartProps) {
+  const state = dataState({ loading, error, emptyText, empty: seriesEmpty(labels, series) }), ready = state.view === 'ready';
+  const p = useGrow(animate, ready);
   const box = useRef<HTMLDivElement>(null), tip = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [at, setAt] = useState(-1);
@@ -161,7 +173,7 @@ export function LineChart({ label, labels, series, unit = '', max, height, anima
     const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [ready]);
   const [hidden, setHidden] = useState<number[]>([]);
   const multi = lineIsMulti(series), n = labels.length;
   // 目標畫面；點圖例時從目前畫面過渡過去（換資料、改大小直接到位）
@@ -197,9 +209,10 @@ export function LineChart({ label, labels, series, unit = '', max, height, anima
   const unitOf = (i: number) => series[i].unit ?? unit;
   const hs = { ...(styleOf(style) ?? {}), ...(height ? { '--chart-h': height + 'px' } : {}) } as CSSProperties;
   return (
-    <div className={cx('chart', className)} style={hs}>
+    <div className={cx('chart', className)} style={hs} aria-busy={loading || undefined}>
       {series.length > 1 && <Legend items={legend} hidden={hidden} onToggle={toggle} />}
-      <div ref={box} className={cx('lc', show && 'show', growEnter(p) && 'enter')} role="img" aria-label={multi ? lineMultiLabel(label, labels, series, visible, unit) : lineLabel(label, labels, series, unit, hidden)} tabIndex={0}
+      <DataLine state={state} />
+      {!ready ? <ChartBlank kind="line" {...{ state, error, emptyText, onRetry }} /> : <div ref={box} className={cx('lc', show && 'show', growEnter(p) && 'enter')} role="img" aria-label={multi ? lineMultiLabel(label, labels, series, visible, unit) : lineLabel(label, labels, series, unit, hidden)} tabIndex={0}
         onMouseMove={move} onMouseLeave={() => setAt(-1)} onFocus={() => setAt((a) => (a < 0 ? n - 1 : a))} onBlur={() => setAt(-1)} onKeyDown={key}>
         <svg aria-hidden="true" viewBox={size.w ? `0 0 ${size.w} ${size.h}` : undefined} dangerouslySetInnerHTML={{ __html: g.svg }} />
         <i className="lc-g" style={show ? { transform: `translateX(${gx(at)}px)`, ...(gm ? { top: gm.pad.t + 'px' } : {}) } : undefined} />
@@ -211,7 +224,8 @@ export function LineChart({ label, labels, series, unit = '', max, height, anima
             ? <><span>{labels[at]}</span>{gm.shown.map((i) => <p key={i} className="lc-r"><i style={st(legendStyle(i, series[i].color))} />{series[i].name}<b className="num">{lineTipValue(series[i].values[at] ?? 0, unitOf(i))}</b></p>)}</>
             : <><span>{labels[at]}</span><b className="num">{lineTipValue(series[lead]?.values[at] ?? 0, unit)}</b>{lead === 0 && g.shown.includes(1) && <small>{series[1].name} {lineTipValue(series[1].values[at] ?? 0, unit)}</small>}</>)}
         </div>
-      </div>
+      </div>}
+      <DataNote {...{ state, error, emptyText, onRetry }} />
     </div>
   );
 }

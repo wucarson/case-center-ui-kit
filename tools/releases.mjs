@@ -44,7 +44,7 @@ for (const pkg of PKGS) {
       // 拆成重點：沒有「：」主題的句子接回前一句（前一句有主題時，是它的補充說明）
       const clauses = [];
       for (let c of line.replace(/^[0-9a-f]{7}: /, '').split('；')) {
-        c = c.trim().replace(/。$/, '');
+        c = c.trim().replace(/[：。]+$/, '');   // 結尾的「：」後面接的是子項目（只取第一行），留著會變成「：。」
         if (!c || SKIP.test(c)) continue;
         if (!c.includes('：') && clauses.at(-1)?.includes('：')) clauses[clauses.length - 1] += '；' + c;
         else clauses.push(c);

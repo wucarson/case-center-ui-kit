@@ -5,6 +5,9 @@ import {
 } from '@wucarson/amoebic-core/chart';
 import { growEnter } from '@wucarson/amoebic-core/motion';
 import ChartLegend, { type LegendItem } from './ChartLegend.vue';
+import { dataState, seriesEmpty } from '@wucarson/amoebic-core/state';
+import DataBlank from './DataBlank.vue';
+import DataNote from './DataNote.vue';
 import { useGrow } from './motion';
 import type { StyleProp } from './util';
 
@@ -25,15 +28,25 @@ const p = withDefaults(defineProps<{
   height?: number;
   /** 動態：第一次顯示時由左往右畫出；減少動態效果時不播 */
   animate?: boolean;
+  /** 載入中：還沒有資料時顯示骨架；已有資料時保留資料，上緣跑一條細線 */
+  loading?: boolean;
+  /** 載入失敗：true 或說明文字。已有資料時保留資料，下方加一行提示 */
+  error?: boolean | string;
+  /** 沒有資料時的文字，預設「目前沒有資料」；空字串＝不顯示空狀態 */
+  emptyText?: string;
+  /** 按「重試」（@retry）；沒給就不顯示按鈕 */
+  onRetry?: () => void;
   style?: StyleProp;
 }>(), { unit: '' });
-const phase = useGrow(p.animate);
+const state = computed(() => dataState({ loading: p.loading, error: p.error, emptyText: p.emptyText, empty: seriesEmpty(p.labels, p.series) }));
+const phase = useGrow(p.animate, () => state.value.view === 'ready');
 const box = ref<HTMLDivElement>(), tip = ref<HTMLDivElement>();
 const w = ref(0), h = ref(0), at = ref(-1), tipAt = ref('');
 const hidden = ref<number[]>([]);
 const id = chartId('lc');
 let ro: ResizeObserver | undefined;
-onMounted(() => { const el = box.value!; ro = new ResizeObserver(() => { w.value = el.clientWidth; h.value = el.clientHeight; }); ro.observe(el); });
+// 圖表區出現時（資料到了）才量大小
+onMounted(() => watch(box, (el) => { ro?.disconnect(); if (!el) return; ro = new ResizeObserver(() => { w.value = el.clientWidth; h.value = el.clientHeight; }); ro.observe(el); }, { immediate: true, flush: 'post' }));
 const multi = computed(() => lineIsMulti(p.series));
 // 目標畫面；點圖例時從目前畫面過渡過去（換資料、改大小直接到位）
 const target = computed(() => lineView(p.series, hidden.value, p.unit, p.max, w.value || Infinity));
@@ -75,5 +88,5 @@ const hs = computed(() => (p.height ? { '--chart-h': p.height + 'px' } : {}));
 </script>
 
 <template>
-  <div class="chart" :style="[style, hs]"><ChartLegend v-if="series.length > 1" :items="legend" :hidden="hidden" @toggle="toggle" /><div ref="box" :class="['lc', { show, enter: growEnter(phase) }]" role="img" :aria-label="aria" tabindex="0" @mousemove="move" @mouseleave="at = -1" @focus="onFocus" @blur="at = -1" @keydown="key"><svg aria-hidden="true" :viewBox="w ? `0 0 ${w} ${h}` : undefined" v-html="g.svg" /><i class="lc-g" :style="gStyle" /><template v-if="multi"><i v-for="i in g.shown" :key="i" class="lc-d lc-dm" :style="dStyle(i)" /></template><i v-else class="lc-d" :style="show ? { transform: `translate(${gx(at)}px, ${ly(lead, at)}px)` } : undefined" /><div ref="tip" class="lc-t" aria-hidden="true" :style="show ? { transform: tipAt } : undefined"><template v-if="at >= 0 && multi"><span>{{ labels[at] }}</span><p v-for="i in g.shown" :key="i" class="lc-r"><i :style="legendStyle(i, series[i].color)" />{{ series[i].name }}<b class="num">{{ lineTipValue(series[i].values[at] ?? 0, unitOf(i)) }}</b></p></template><template v-else-if="at >= 0"><span>{{ labels[at] }}</span><b class="num">{{ lineTipValue(series[lead]?.values[at] ?? 0, unit) }}</b><small v-if="lead === 0 && g.shown.includes(1)">{{ series[1].name }} {{ lineTipValue(series[1].values[at] ?? 0, unit) }}</small></template></div></div></div>
+  <div class="chart" :aria-busy="loading || undefined" :style="[style, hs]"><ChartLegend v-if="series.length > 1" :items="legend" :hidden="hidden" @toggle="toggle" /><i v-if="state.busy" class="dst-l" aria-hidden="true" /><DataBlank v-if="state.view !== 'ready'" kind="line" :state="state" :error="error" :empty-text="emptyText" :on-retry="onRetry" /><div v-else ref="box" :class="['lc', { show, enter: growEnter(phase) }]" role="img" :aria-label="aria" tabindex="0" @mousemove="move" @mouseleave="at = -1" @focus="onFocus" @blur="at = -1" @keydown="key"><svg aria-hidden="true" :viewBox="w ? `0 0 ${w} ${h}` : undefined" v-html="g.svg" /><i class="lc-g" :style="gStyle" /><template v-if="multi"><i v-for="i in g.shown" :key="i" class="lc-d lc-dm" :style="dStyle(i)" /></template><i v-else class="lc-d" :style="show ? { transform: `translate(${gx(at)}px, ${ly(lead, at)}px)` } : undefined" /><div ref="tip" class="lc-t" aria-hidden="true" :style="show ? { transform: tipAt } : undefined"><template v-if="at >= 0 && multi"><span>{{ labels[at] }}</span><p v-for="i in g.shown" :key="i" class="lc-r"><i :style="legendStyle(i, series[i].color)" />{{ series[i].name }}<b class="num">{{ lineTipValue(series[i].values[at] ?? 0, unitOf(i)) }}</b></p></template><template v-else-if="at >= 0"><span>{{ labels[at] }}</span><b class="num">{{ lineTipValue(series[lead]?.values[at] ?? 0, unit) }}</b><small v-if="lead === 0 && g.shown.includes(1)">{{ series[1].name }} {{ lineTipValue(series[1].values[at] ?? 0, unit) }}</small></template></div></div><DataNote v-if="state.note" :error="error" :on-retry="onRetry" /></div>
 </template>

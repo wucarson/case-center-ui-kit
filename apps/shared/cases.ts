@@ -640,12 +640,37 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v5', props: {label: '電池電量', value: 32, warn: 40, danger: 20, goodHigh: true} },
     { id: 'v6', props: {label: '系統可用率', value: 99.95, warn: 99.9, danger: 99, goodHigh: true, decimals: 2} },
   ],
+  // 圖表：載入中、沒有資料、載入失敗、更新失敗
+  'line-chart': [
+    { id: 'v0', props: {label: '每月告警數', labels: [], series: [{name: '今年', values: []}, {name: '去年', values: []}], loading: true} },
+    { id: 'v1', props: {label: '每月告警數', labels: [], series: [{name: '今年', values: []}, {name: '去年', values: []}]} },
+    { id: 'v2', props: {label: '每月告警數', labels: [], series: [{name: '今年', values: []}, {name: '去年', values: []}], error: '連不到資料來源'} },
+  ],
+  'bar-chart': [
+    { id: 'v0', props: {label: '本週告警', items: [], loading: true} },
+    { id: 'v1', props: {label: '本週告警', items: [{label: '週一', value: 40}, {label: '週二', value: 60}, {label: '週三', value: 30}, {label: '週四', value: 80}], unit: '件', loading: true} },
+    { id: 'v2', props: {label: '本週告警', items: [], error: true} },
+    { id: 'v3', props: {label: '本週告警', items: [{label: '週一', value: 40}, {label: '週二', value: 60}, {label: '週三', value: 30}, {label: '週四', value: 80}], unit: '件', error: true} },
+  ],
+  'stacked-chart': [
+    { id: 'v0', props: {label: '各區告警', labels: [], series: [{name: '警告', values: []}, {name: '危險', values: []}], loading: true} },
+    { id: 'v1', props: {label: '各區告警', labels: [], series: [{name: '警告', values: []}, {name: '危險', values: []}], emptyText: '這段期間沒有告警'} },
+  ],
+  'pie-chart': [
+    { id: 'v0', props: {label: '告警類型', items: [], loading: true} },
+    { id: 'v1', props: {label: '告警類型', items: [], error: true} },
+  ],
   // 資料表格：columns＝整張表、state＝單獨的排序表頭、due＝單獨的到期日
   'data-table': [
-    { id: 'v0', props: { label: '案件列表', columns: TB_COLS, rows: [], sort: { key: 'due', dir: 'asc' }, cols: '1fr 1fr 1fr', style: 'width:100%' } },
+    { id: 'v0', props: { label: '案件列表', columns: TB_COLS, rows: [], emptyText: '', sort: { key: 'due', dir: 'asc' }, cols: '1fr 1fr 1fr', style: 'width:100%' } },
     { id: 'v1', group: [DUE('11-09'), DUE('11-12'), DUE('11-14'), DUE('11-28')], wrap: 'display:flex;flex-direction:column;gap:8px;align-self:center' },
     { id: 'v2', props: TB_BADGE },
     { id: 'v3', props: TB_SEL(['C-1042', 'C-1051']) },
+    { id: 'v4', props: {label: '案件列表', columns: [{key: 'id', label: '案號', cell: 'id'}, {key: 'nm', label: '名稱'}, {key: 'status', label: '狀態'}], cols: '76px minmax(0, 1fr) 84px', style: 'width:100%', rows: [], loading: true, loadingRows: 3} },
+    { id: 'v5', props: {label: '案件列表', columns: [{key: 'id', label: '案號', cell: 'id'}, {key: 'nm', label: '名稱'}, {key: 'status', label: '狀態'}], cols: '76px minmax(0, 1fr) 84px', style: 'width:100%', rows: [{id: 'C-1042', nm: '官網改版', status: '進行中', tone: 'active'}, {id: 'C-1038', nm: '機房巡檢', status: '已結案', tone: 'closed'}], badge: 'status', loading: true} },
+    { id: 'v6', props: {label: '案件列表', columns: [{key: 'id', label: '案號', cell: 'id'}, {key: 'nm', label: '名稱'}, {key: 'status', label: '狀態'}], cols: '76px minmax(0, 1fr) 84px', style: 'width:100%', rows: []} },
+    { id: 'v7', props: {label: '案件列表', columns: [{key: 'id', label: '案號', cell: 'id'}, {key: 'nm', label: '名稱'}, {key: 'status', label: '狀態'}], cols: '76px minmax(0, 1fr) 84px', style: 'width:100%', rows: [], error: true} },
+    { id: 'v8', props: {label: '案件列表', columns: [{key: 'id', label: '案號', cell: 'id'}, {key: 'nm', label: '名稱'}, {key: 'status', label: '狀態'}], cols: '76px minmax(0, 1fr) 84px', style: 'width:100%', rows: [{id: 'C-1042', nm: '官網改版', status: '進行中', tone: 'active'}, {id: 'C-1038', nm: '機房巡檢', status: '已結案', tone: 'closed'}], badge: 'status', error: true} },
     { id: 's0', props: { label: '到期日', state: 'none' } },
     { id: 's1', props: { label: '到期日', state: 'asc' } },
     { id: 's2', props: { label: '到期日', state: 'desc' } },

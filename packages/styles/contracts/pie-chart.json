@@ -23,6 +23,13 @@
       "element": "div",
       "classes": {
         "chart": "圖表外框"
+      },
+      "attrs": {
+        "aria-busy": {
+          "values": [
+            "true"
+          ]
+        }
       }
     },
     {
@@ -95,6 +102,59 @@
           "required": true
         }
       }
+    },
+    {
+      "name": "skeleton",
+      "selector": ".chart > .dst-k",
+      "element": "div",
+      "classes": {
+        "dst-k": "載入骨架",
+        "k-pie": "形狀"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "status"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "blank",
+      "selector": ".chart > .dst",
+      "element": "div",
+      "classes": {
+        "dst": "沒有資料或載入失敗（裡面放 empty-state）",
+        "k-pie": "高度"
+      }
+    },
+    {
+      "name": "updating",
+      "selector": ".chart > .dst-l",
+      "element": "i",
+      "classes": {
+        "dst-l": "更新中的細線"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "stale-note",
+      "selector": ".chart > .dst-n",
+      "element": "div",
+      "classes": {
+        "dst-n": "更新失敗的提示列"
+      }
     }
   ],
   "states": [
@@ -109,6 +169,12 @@
       "name": "enter",
       "mark": ".enter（第一次顯示的 1.6 秒內）",
       "description": "animate 時第一次顯示：圓環從 -200° 轉到位、放大，中央數字淡入；減少動態效果時不播"
+    },
+    {
+      "on": ".chart",
+      "name": "loading",
+      "mark": "aria-busy=\"true\"",
+      "description": "沒有資料時顯示骨架；已有資料時保留資料，上緣跑一條細線"
     }
   ],
   "properties": [

@@ -1,6 +1,8 @@
 import { Component, Directive, ElementRef, Injector, TemplateRef, afterNextRender, booleanAttribute, computed, contentChildren, inject, input, model, output } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
+import { LOADING_ROWS, times } from '@wucarson/amoebic-core/state';
 import { Checkbox } from './choice';
+import { DataBlank, DataNote, DataStates } from './data-state';
 import {
   dueTag, dueText, flipRows, isSortKey, measureRows, nextSort, rowClass, selectAllLabel, selectAllState, selectCols, selectRowLabel, sortRows, tagClass, thLabel, thState, todayIso, toggleAll, toggleKey,
   type TableColumn, type TableSort, type ThState,
@@ -71,11 +73,15 @@ export class TableCell {
  */
 @Component({
   selector: 'div[ccDataTable]',
-  imports: [SortTh, DueCell, NgTemplateOutlet, Checkbox],
+  imports: [SortTh, DueCell, NgTemplateOutlet, Checkbox, DataBlank, DataNote],
   host: { class: 'tb', role: 'table', '[class.sel]': 'selectable()', '[attr.aria-label]': 'label()' },
-  template: `@if (header()) {<div [class]="rowCls(true)" role="row" [style.grid-template-columns]="grid()">@if (selectable()) {<div class="tb-ck" role="columnheader"><div ccCheckbox [checked]="all() === 'on'" [indeterminate]="all() === 'some'" [attr.aria-label]="allLabel()" (checkedChange)="pickAll()"></div></div>}@for (c of columns(); track c.key) {@if (c.sortable) {<span ccSortTh [label]="c.label" [state]="th(c.key)" (sort)="sortBy(c.key)"></span>} @else {<span role="columnheader" [class.nm]="c.cell === 'nm'">{{ c.label }}</span>}}</div>}@for (r of sorted(); track keyOf(r); let i = $index) {<div [class]="rowCls(false, selectable() && isSel(r))" role="row" [attr.data-k]="keyOf(r)" [style.grid-template-columns]="grid()" [style.border-top]="!header() && i === 0 ? '0' : null">@if (selectable()) {<div class="tb-ck" role="cell"><div ccCheckbox [checked]="isSel(r)" [attr.aria-label]="rowLabel(r)" (checkedChange)="pick(r)"></div></div>}@for (c of columns(); track c.key) {@if (c.cell === 'due') {<span ccDueCell [due]="str(r[c.key])" [today]="today()" [closed]="!!r.closed" [inRow]="true"></span>} @else {<span [class]="c.cell ?? ''" role="cell">@if (tplOf(c.key); as t) {<ng-container *ngTemplateOutlet="t; context: { $implicit: r, value: r[c.key] }" />} @else {<ng-container>{{ r[c.key] }}</ng-container>}</span>}}</div>}`,
+  template: `@if (header()) {<div [class]="rowCls(true)" role="row" [style.grid-template-columns]="grid()">@if (selectable()) {<div class="tb-ck" role="columnheader"><div ccCheckbox [checked]="all() === 'on'" [indeterminate]="all() === 'some'" [attr.aria-label]="allLabel()" (checkedChange)="pickAll()"></div></div>}@for (c of columns(); track c.key) {@if (c.sortable) {<span ccSortTh [label]="c.label" [state]="th(c.key)" (sort)="sortBy(c.key)"></span>} @else {<span role="columnheader" [class.nm]="c.cell === 'nm'">{{ c.label }}</span>}}</div>}@if (state().busy) {<i class="dst-l" aria-hidden="true"></i>}@if (state().view === 'load') {@for (k of loads(); track k) {<div class="tr dst-r" aria-hidden="true" [style.grid-template-columns]="grid()">@if (selectable()) {<div class="tb-ck"></div>}@for (c of columns(); track c.key) {<span [attr.class]="c.cell ?? null"><i class="shim"></i></span>}</div>}} @else if (state().view !== 'ready') {<div ccDataBlank="table" [state]="state()" [error]="error()" [emptyText]="emptyText()" [showRetry]="showRetry()" (retry)="retry.emit()"></div>}@for (r of sorted(); track keyOf(r); let i = $index) {<div [class]="rowCls(false, selectable() && isSel(r))" role="row" [attr.data-k]="keyOf(r)" [style.grid-template-columns]="grid()" [style.border-top]="!header() && i === 0 ? '0' : null">@if (selectable()) {<div class="tb-ck" role="cell"><div ccCheckbox [checked]="isSel(r)" [attr.aria-label]="rowLabel(r)" (checkedChange)="pick(r)"></div></div>}@for (c of columns(); track c.key) {@if (c.cell === 'due') {<span ccDueCell [due]="str(r[c.key])" [today]="today()" [closed]="!!r.closed" [inRow]="true"></span>} @else {<span [class]="c.cell ?? ''" role="cell">@if (tplOf(c.key); as t) {<ng-container *ngTemplateOutlet="t; context: { $implicit: r, value: r[c.key] }" />} @else {<ng-container>{{ r[c.key] }}</ng-container>}</span>}}</div>}@if (state().note) {<div [ccDataNote]="error()" inTable [showRetry]="showRetry()" (retry)="retry.emit()"></div>}`,
 })
-export class DataTable {
+export class DataTable extends DataStates {
+  protected readonly noData = computed(() => !this.rows().length);
+  /** 載入骨架的列數；給平常的每頁筆數，載入後高度就不會跳 */
+  readonly loadingRows = input(LOADING_ROWS);
+  protected readonly loads = computed(() => times(this.loadingRows()));
   /** 表格名稱（讀屏用） */
   readonly label = input.required<string>();
   readonly columns = input.required<TableColumn[]>();

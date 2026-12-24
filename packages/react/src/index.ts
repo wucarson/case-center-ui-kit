@@ -65,3 +65,4 @@ export { Editable, type EditableProps } from './Editable';
 export { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText, type ToolbarButtonProps, type ToolbarProps } from './Toolbar';
 export { Expand, type ExpandProps } from './Expand';
 export { BackToTop, type BackToTopProps } from './BackToTop';
+export type { DataStateProps } from './DataState';

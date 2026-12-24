@@ -30,12 +30,17 @@
         },
         "aria-label": {
           "required": true
+        },
+        "aria-busy": {
+          "values": [
+            "true"
+          ]
         }
       }
     },
     {
       "name": "row",
-      "selector": ".tb > .tr",
+      "selector": ".tb > .tr:not(.dst-r)",
       "element": "div",
       "classes": {
         "tr": "一列",
@@ -54,7 +59,7 @@
     },
     {
       "name": "select-cell",
-      "selector": ".tr > .tb-ck",
+      "selector": ".tr:not(.dst-r) > .tb-ck",
       "element": "div",
       "classes": {
         "tb-ck": "勾選欄：表頭放全選本頁（columnheader）、每列放核取方塊（cell）"
@@ -163,7 +168,7 @@
     },
     {
       "name": "cell",
-      "selector": ".tr:not(.hd) > span",
+      "selector": ".tr:not(.hd, .dst-r) > span",
       "element": "span",
       "classes": {
         "id": "案號（主色、等寬數字）",
@@ -196,6 +201,72 @@
         "d": "逾期（紅）",
         "w": "今天、3 天內（琥珀）"
       }
+    },
+    {
+      "name": "loading-row",
+      "selector": ".tb > .dst-r",
+      "element": "div",
+      "classes": {
+        "tr": "列",
+        "dst-r": "載入中的骨架列"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "blank",
+      "selector": ".tb > .dst",
+      "element": "div",
+      "classes": {
+        "dst": "沒有資料或載入失敗（裡面放 empty-state）",
+        "k-table": "高度"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "row"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "updating",
+      "selector": ".tb > .dst-l",
+      "element": "i",
+      "classes": {
+        "dst-l": "更新中的細線"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "stale-note",
+      "selector": ".tb > .dst-n",
+      "element": "div",
+      "classes": {
+        "dst-n": "更新失敗的提示列"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "row"
+          ],
+          "required": true
+        }
+      }
     }
   ],
   "keyboard": [
@@ -215,6 +286,12 @@
       "name": "selected",
       "mark": ".on",
       "description": "列已勾選：淡主色底（比滑過淡），不加左側色條"
+    },
+    {
+      "on": ".tb",
+      "name": "loading",
+      "mark": "aria-busy=\"true\"",
+      "description": "沒有資料時顯示骨架；已有資料時保留資料，上緣跑一條細線"
     }
   ]
 }

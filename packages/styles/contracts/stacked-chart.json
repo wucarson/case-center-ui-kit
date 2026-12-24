@@ -23,6 +23,13 @@
       "element": "div",
       "classes": {
         "chart": "圖表外框"
+      },
+      "attrs": {
+        "aria-busy": {
+          "values": [
+            "true"
+          ]
+        }
       }
     },
     {
@@ -142,6 +149,59 @@
         "on": "聚焦的系列",
         "hid": "隱藏的系列（高度 0）"
       }
+    },
+    {
+      "name": "skeleton",
+      "selector": ".chart > .dst-k",
+      "element": "div",
+      "classes": {
+        "dst-k": "載入骨架",
+        "k-stack": "形狀"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "status"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "blank",
+      "selector": ".chart > .dst",
+      "element": "div",
+      "classes": {
+        "dst": "沒有資料或載入失敗（裡面放 empty-state）",
+        "k-stack": "高度"
+      }
+    },
+    {
+      "name": "updating",
+      "selector": ".chart > .dst-l",
+      "element": "i",
+      "classes": {
+        "dst-l": "更新中的細線"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "stale-note",
+      "selector": ".chart > .dst-n",
+      "element": "div",
+      "classes": {
+        "dst-n": "更新失敗的提示列"
+      }
     }
   ],
   "states": [
@@ -162,6 +222,12 @@
       "name": "hidden",
       "mark": "[aria-pressed=\"false\"]（刪除線、淡色；最後一個看得到的系列 aria-disabled，不能再隱藏）",
       "description": "點圖例隱藏或顯示那個系列，至少留一個；讀屏名稱只念看得到的系列"
+    },
+    {
+      "on": ".chart",
+      "name": "loading",
+      "mark": "aria-busy=\"true\"",
+      "description": "沒有資料時顯示骨架；已有資料時保留資料，上緣跑一條細線"
     }
   ],
   "properties": [

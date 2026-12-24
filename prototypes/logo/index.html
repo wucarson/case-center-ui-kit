@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amoebic UI 標誌造型對照</title>
+<link rel="stylesheet" href="../../packages/tokens/tokens.css">
+<link rel="stylesheet" href="../../packages/styles/components.css">
+<style>
+:root { --lg: var(--primary); --lg-off: #b4bfd0; }
+:root[data-theme="dark"] { --lg-off: #4a5a7c; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: var(--color-page); color: var(--ink); font: 14px/22px "Segoe UI", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1160px; margin: 0 auto; padding: 32px 24px 64px; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+h1 { margin: 0; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.01em; }
+h2 { margin: 40px 0 16px; font-size: 18px; line-height: 26px; font-weight: 600; }
+.seg { width: 176px; }
+.lg-opts { display: flex; gap: 12px; }
+.seg span { cursor: pointer; user-select: none; }
+.seg span:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.lg-box { border-radius: 24px; background: var(--color-surface); box-shadow: 0 0 0 1px var(--line), 0 16px 36px -24px rgb(20 50 110 / .3); }
+/* 動態舞台 */
+.lg-i { flex: none; display: block; }
+.lg-stage { overflow: hidden; }
+#logo { position: relative; aspect-ratio: 640 / 280; touch-action: pan-y; }
+#logo > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.glass-i { flex: none; display: block; }
+.lg-l rect { fill: var(--color-surface); }
+.lg-st { fill: none; stroke: var(--ink); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; } .lg-dot { fill: var(--lg); }
+.on-light { --ink: #111a2c; --lg: #1a66f0; } .on-dark { --ink: #f4f7fc; --lg: #6aa8ff; }
+.lg-lock b { font-weight: 600; }
+.lg-word { flex: none; display: block; }
+.lg-lock { display: flex; align-items: center; gap: 10px; font: 600 31px 'Segoe UI', system-ui, sans-serif; letter-spacing: -.7px; white-space: nowrap; }
+.lg-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .lg-cmp .lg-mk { container-type: inline-size; }
+.lg-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 124px; padding: 16px 28px; border-radius: 14px; } .lg-row .sm { display: flex; align-items: center; gap: 16px; }
+.lg-bar { display: flex; align-items: center; gap: 16px; padding: 12px 20px 16px; }
+.lg-bar .b2 { flex: none; min-width: 72px; height: 36px; justify-content: center; }
+.lg-bar .sld-w { flex: 1; min-width: 0; }
+.lg-bar .seg { flex: none; width: 152px; } .lg-bar #kind { width: 216px; }
+/* 四款造型 */
+.lg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.lg-mk { display: grid; gap: 16px; padding: 20px; }
+.lg-mk h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.lg-mk p { margin: 2px 0 0; color: var(--muted); }
+.lg-tag { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--tint); color: var(--primary-dark); font-size: 12px; line-height: 18px; font-weight: 600; vertical-align: 2px; }
+.lg-pn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lg-pn > div { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 168px; padding: 16px; border-radius: 14px; }
+.lg-pn svg { flex: none; display: block; }
+.lg-pn .sm { display: grid; justify-items: center; gap: 16px; }
+.on-light { background: #f3f6fb; color: #1a66f0; } .on-dark { background: #0c1220; color: #6aa8ff; }
+.on-light .lg-mono { color: #111a2c; } .on-dark .lg-mono { color: #fff; }
+/* 實際使用 */
+.lg-use { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.lg-ctx { display: grid; gap: 20px; padding: 24px; border-radius: 24px; }
+.lg-ctx.on-light { background: #e6ebf4; } .lg-ctx.on-dark { background: #0c1220; box-shadow: 0 0 0 1px var(--line); }
+.lg-nav { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 24px; border-radius: 30px; font-size: 17px; font-weight: 600; }
+.on-light .lg-nav, .on-light .lg-tab { background: #fff; } .on-dark .lg-nav, .on-dark .lg-tab { background: #182135; }
+.lg-nav b, .lg-tab b { font-weight: inherit; } .on-light b { color: #111a2c; } .on-dark b { color: #f4f7fc; }
+.lg-tab { display: flex; align-items: center; gap: 8px; width: 232px; max-width: 100%; height: 36px; padding: 0 12px; border-radius: 10px 10px 0 0; font-size: 12px; }
+.lg-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin: 40px 0 16px; } .lg-pick h2 { margin: 0; } .lg-pick .seg { width: 240px; }
+@container (max-width: 400px) { .lg-row { flex-direction: column; align-items: flex-start; justify-content: center; } }
+@media (max-width: 860px) { .lg-cmp, .lg-grid, .lg-use { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 360px) { .lg-row { padding: 16px; } .lg-lock { gap: 6px; font-size: 26px; } .lg-word { max-width: 150px; height: auto; } .lg-pn .sm { gap: 8px; } .lg-pn > div { padding: 12px 8px; } .lg-pn .lg-i[data-size="128"] > * { width: 100px !important; height: 100px !important; } .lg-pick .seg { width: 100%; } }
+@media (max-width: 540px) {
+  main { padding: 20px 16px 48px; } .lg-bar { flex-wrap: wrap; gap: 12px; } .lg-bar .sld-w { order: -1; flex-basis: 100%; } .lg-bar #kind { flex: 1 1 100%; width: 100%; order: -2; } .lg-bar #speed { margin-left: auto; }
+  .lg-mk { padding: 16px; } .lg-pn > div { flex-direction: column; } .lg-pn .sm { grid-auto-flow: column; align-items: center; } .lg-ctx { padding: 16px; } .lg-opts { width: 100%; } header .seg { flex: 1; width: auto; min-width: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>標誌造型對照</h1><div class="lg-opts"><div id="look"></div><div id="theme"></div></div></header>
+  <section class="lg-box lg-stage" aria-label="變形 a 動態初稿">
+    <div id="logo" role="img" aria-label="Amoebic UI 標誌動態：水滴匯聚成為 a，依序變成按鈕、開關、卡片，再變回標誌"></div>
+    <div class="lg-bar"><button class="b2" id="play" type="button">暫停</button>
+      <label class="sld-w"><span>時間</span><b id="now">0.0 秒</b><input class="sld" id="seek" type="range" min="0" max="8.3" step="0.01" value="0"></label>
+      <div id="kind"></div><div id="speed"></div></div>
+  </section>
+  <h2>新舊比較</h2>
+  <div class="lg-cmp" id="cmp"></div>
+  <h2>四款造型</h2>
+  <div class="lg-grid" id="marks"></div>
+  <div class="lg-pick"><h2>實際使用</h2><div id="which"></div></div>
+  <div class="lg-use" id="use"></div>
+</main>
+<script type="module">
+import { MARKS, markPath } from './shapes.js';
+import { wordSVG, WIDTH } from './wordmark.js';
+import { createGlass, hex } from './glass.js';
+import { createLogo } from './motion.js';
+const $ = (s) => document.querySelector(s);
+const PATH = Object.fromEntries(['a', 'as', 'a0', 'b', 'c', 'd'].map((k) => [k, markPath(k)]));
+// A 在 32px 以下改用小尺寸專用造型
+const fit = (k, s) => (k === 'a' && s <= 32 ? 'as' : k);
+const word = (h) => `<svg class="lg-word" width="${(WIDTH * h / 54).toFixed(1)}" height="${(h * 62 / 54).toFixed(1)}" viewBox="0 -58 ${WIDTH} 62" role="img" aria-label="Amoebic UI">${wordSVG()}</svg>`;
+const mark = (k, s, c = '') => `<svg class="${c}" width="${s}" height="${s}" viewBox="0 0 128 128" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${PATH[fit(k, s)]}"/></svg>`;
+const tile = (k, s) => `<span class="lg-i" data-mark="${k}" data-size="${s}">${mark(k, s)}</span>`;
+// 分段切換（元件庫樣式）：點選、左右鍵
+function seg(host, label, items, value, on) {
+  const n = items.length; host.className = 'seg'; host.setAttribute('role', 'radiogroup'); host.setAttribute('aria-label', label); host.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+  host.innerHTML = '<i></i>' + items.map(([, t]) => `<span role="radio">${t}</span>`).join('');
+  const sp = [...host.querySelectorAll('span')], th = host.querySelector('i'); th.style.width = `calc((100% - 6px) / ${n})`;
+  const set = (i, fire = true) => { sp.forEach((s, j) => { s.classList.toggle('on', i === j); s.setAttribute('aria-checked', i === j); s.tabIndex = i === j ? 0 : -1; }); th.style.transform = `translateX(${i * 100}%)`; if (fire) on(items[i][0]); };
+  sp.forEach((s, i) => { s.onclick = () => set(i); s.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const j = (i + d + n) % n; set(j); sp[j].focus(); } }; });
+  set(items.findIndex(([v]) => v === value));
+}
+// 靜態玻璃：同一塊畫布算好，再縮成各尺寸
+let look = 'glass', bake = null; const gcv = document.createElement('canvas'); try { bake = createGlass(gcv); } catch {}
+function paintStatic() {
+  document.querySelectorAll('[data-mark^="a"]').forEach((el) => {
+    const s = +el.dataset.size, dk = !!el.closest('.on-dark'), solid = bake && look === 'glass'; el.querySelector('svg').style.display = solid ? 'none' : ''; let c = el.querySelector('canvas');
+    if (!solid) { if (c) c.style.display = 'none'; return; }
+    if (!c) { c = document.createElement('canvas'); c.className = 'glass-i'; c.width = c.height = s * 2; c.style.width = c.style.height = s + 'px'; el.append(c); }
+    c.style.display = ''; const big = s < 100 ? s * 4 : s * 2; gcv.width = gcv.height = big;
+    bake({ body: MARKS[fit(el.dataset.mark, s)].body, hole: MARKS[fit(el.dataset.mark, s)].hole, view: [128, 128], unit: 1, mid: [64, 66], color: hex(dk ? '#6aa8ff' : '#1a66f0'), dark: dk ? 1 : 0 });
+    const x = c.getContext('2d'); x.clearRect(0, 0, s * 2, s * 2); x.imageSmoothingQuality = 'high'; x.drawImage(gcv, 0, 0, s * 2, s * 2);
+  });
+}
+let logo;
+const setTheme = (v) => { document.documentElement.dataset.theme = v; logo?.paint(); };
+seg($('#theme'), '外觀', [['light', '淺色'], ['dark', '深色']], matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', setTheme);
+seg($('#look'), '質感', [['glass', '通透'], ['flat', '平面']], look, (v) => { look = v; logo?.paint(v); paintStatic(); });
+
+const INFO = [['a', '變形 a', '有字母、有生命感；單色也成立。', '推薦'], ['b', '細胞分裂', '元件從一個長成一整套。'], ['c', '形狀變換', '圓與方之間，圓孔像開關的圓鈕。'], ['d', '三足變形蟲', '一個核心，伸向三個框架。']];
+$('#cmp').innerHTML = [['之前', 'a0'], ['現在', 'a']].map(([n, k]) => `<article class="lg-box lg-mk"><h3>${n}</h3>${['on-light', 'on-dark'].map((c) => `<div class="lg-row ${c}"><div class="lg-lock">${tile(k, 64)}${k === 'a' ? word(23) : '<b>Amoebic UI</b>'}</div><div class="sm">${tile(k, 32)}${tile(k, 16)}</div></div>`).join('')}</article>`).join('');
+$('#marks').innerHTML = INFO.map(([k, n, d, tag]) => {
+  const pn = (c) => `<div class="${c}">${tile(k, 128)}<div class="sm">${tile(k, 32)}${tile(k, 16)}${mark(k, 32, 'lg-mono')}</div></div>`;
+  return `<article class="lg-box lg-mk"><div><h3>${k.toUpperCase()}　${n}${tag ? `<span class="lg-tag">${tag}</span>` : ''}</h3><p>${d}</p></div><div class="lg-pn">${pn('on-light')}${pn('on-dark')}</div></article>`;
+}).join('');
+seg($('#which'), '造型', INFO.map(([k]) => [k, k.toUpperCase()]), 'a', (k) => {
+  $('#use').innerHTML = ['on-light', 'on-dark'].map((c) => `<div class="lg-ctx ${c}"><div class="lg-nav">${tile(k, 28)}${k === 'a' ? word(13) : '<b>Amoebic UI</b>'}</div><div class="lg-tab">${tile(k, 16)}<b>Amoebic UI</b></div></div>`).join(''); paintStatic();
+});
+
+const seek = $('#seek'), play = $('#play');
+logo = createLogo($('#logo'), { onTime(t, on) { seek.value = t; seek.style.setProperty('--v', t / (logo?.end || 8.3)); $('#now').textContent = t.toFixed(1) + ' 秒'; seek.setAttribute('aria-valuetext', t.toFixed(1) + ' 秒'); const s = on ? '暫停' : logo && t >= logo.end ? '重播' : '播放'; if (play.textContent !== s) play.textContent = s; } });
+play.onclick = () => logo.toggle();
+seek.oninput = () => logo.seek(+seek.value);
+seg($('#speed'), '速度', [[1, '正常'], [.3, '慢速']], 1, (v) => logo.speed(v));
+seg($('#kind'), '動態', [['morph', '聚合變形'], ['fill', '注入']], 'morph', (v) => { logo.kind(v); seek.max = logo.end; });
+window.__logo = logo;
+</script>
+</body>
+</html>

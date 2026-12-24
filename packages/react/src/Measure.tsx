@@ -1,7 +1,7 @@
 import { useMemo, type CSSProperties } from 'react';
 import { chartId } from '@wucarson/amoebic-core/chart';
 import {
-  GAUGE_WORDS, SPARK_H, gaugeClass, gaugeDash, gaugeEnd, gaugeGradient, gaugeGeometry, gaugeTickClass, gaugeText, blockStyle, meterFill, meterState, meterTick, sparkClass, sparkGeometry, sparkGradient, sparkLabel, zoneOf,
+  GAUGE_WORDS, SPARK_H, gaugeClass, gaugeDash, gaugeEnd, gaugeGradient, gaugeGeometry, gaugeTickClass, gaugeText, gaugeNum, gaugeRound, blockStyle, meterFill, meterState, meterTick, sparkClass, sparkGeometry, sparkGradient, sparkLabel, zoneOf,
   type MeterVariant, type SparkOptions, type Tone,
 } from '@wucarson/amoebic-core/measure';
 import { growEnter, growValue } from '@wucarson/amoebic-core/motion';
@@ -60,6 +60,10 @@ export interface GaugeProps {
   danger?: number;
   /** 單位，例：%、°C */
   unit?: string;
+  /** 小數位數，預設 0（整數）；功率因數 0.92 給 2 */
+  decimals?: number;
+  /** 越大越好（電池電量、良率）：低於門檻才警告 */
+  goodHigh?: boolean;
   /** sm：表格、側欄；lg：大螢幕的主角 */
   size?: 'sm' | 'md' | 'lg';
   /** 動態：第一次顯示時由下限長到目前值（數字跟著滾）；減少動態效果時不播 */
@@ -69,12 +73,12 @@ export interface GaugeProps {
 }
 
 /** 儀表：240° 半環看目前值落在哪個區間；跨過門檻整個儀表換色，數字下方寫出狀態。規則在 core/measure.ts。 */
-export function Gauge({ label, value, min = 0, max = 100, warn, danger, unit = '', size, animate, className, style }: GaugeProps) {
+export function Gauge({ label, value, min = 0, max = 100, warn, danger, unit = '', decimals = 0, goodHigh, size, animate, className, style }: GaugeProps) {
   const p = useGrow(animate), v = growValue(p, value, min);
-  const z = zoneOf(value, warn, danger), g = gaugeGeometry(min, max, warn, danger), e = gaugeEnd(v, min, max), r = Math.round(value), id = useMemo(() => chartId('gg'), []);
-  const num = useCount<HTMLElement>(r, animate, Math.round(min));
+  const z = zoneOf(value, warn, danger, goodHigh), g = gaugeGeometry(min, max, warn, danger), e = gaugeEnd(v, min, max), r = gaugeRound(value, decimals), id = useMemo(() => chartId('gg'), []);
+  const num = useCount<HTMLElement>(r, animate, Math.round(min), decimals || undefined);
   return (
-    <div className={cx(gaugeClass(z, size), className)} style={styleOf(style)} role="meter" aria-label={label} aria-valuemin={min} aria-valuemax={max} aria-valuenow={r} aria-valuetext={gaugeText(value, unit, z)}>
+    <div className={cx(gaugeClass(z, size), className)} style={styleOf(style)} role="meter" aria-label={label} aria-valuemin={min} aria-valuemax={max} aria-valuenow={r} aria-valuetext={gaugeText(value, unit, z, decimals)}>
       <div className="gg-c">
         <svg viewBox="0 0 120 100" aria-hidden="true">
           <defs dangerouslySetInnerHTML={{ __html: gaugeGradient(id) }} />
@@ -85,7 +89,7 @@ export function Gauge({ label, value, min = 0, max = 100, warn, danger, unit = '
           <text x={g.minAt.x} y={g.minAt.y} textAnchor="middle">{min}</text>
           <text x={g.maxAt.x} y={g.maxAt.y} textAnchor="middle">{max}</text>
         </svg>
-        <div className="gg-m"><b ref={num} className="num">{r}</b><small>{unit}</small><em className="gg-s">{GAUGE_WORDS.map((w) => <i key={w}>{w}</i>)}</em></div>
+        <div className="gg-m"><b ref={num} className="num">{gaugeNum(value, decimals)}</b><small>{unit}</small><em className="gg-s">{GAUGE_WORDS.map((w) => <i key={w}>{w}</i>)}</em></div>
       </div>
       <p className="gg-l">{label}</p>
     </div>
@@ -110,7 +114,9 @@ export interface MeterProps {
   steps?: number;
   /** 越大越好（分段版預設是） */
   goodHigh?: boolean;
-  /** 三個區間的文字，預設：正常／偏高／過高（分段版：良好／普通／微弱） */
+  /** 固定小數位數；不給最多 1 位 */
+  decimals?: number;
+  /** 三個區間的文字，預設：正常／偏高／過高（goodHigh：正常／偏低／過低；分段版：良好／普通／微弱） */
   words?: string[];
   /** 動態：第一次顯示時橫條由下限長到目前值；減少動態效果時不播 */
   animate?: boolean;
@@ -119,8 +125,8 @@ export interface MeterProps {
 }
 
 /** 量表：橫條顯示數值在已知範圍內的位置；門檻刻在軌道上，跨過時換色並寫出狀態。規則在 core/measure.ts。 */
-export function Meter({ label, value, min, max, warn, danger, unit, variant, steps, goodHigh, words, animate, className, style }: MeterProps) {
-  const m = meterState({ value, min, max, warn, danger, unit, variant, steps, goodHigh, words }), p = useGrow(animate);
+export function Meter({ label, value, min, max, warn, danger, unit, variant, steps, goodHigh, decimals, words, animate, className, style }: MeterProps) {
+  const m = meterState({ value, min, max, warn, danger, unit, variant, steps, goodHigh, decimals, words }), p = useGrow(animate);
   return (
     <div className={cx(m.cls, className)} style={styleOf(style)} role="meter" aria-label={label} aria-valuemin={m.min} aria-valuemax={m.max} aria-valuenow={value} aria-valuetext={m.valuetext}>
       <span>{label}</span>

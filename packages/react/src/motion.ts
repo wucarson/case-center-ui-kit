@@ -16,14 +16,14 @@ export function useGrow(animate?: boolean): GrowPhase {
  * 數字跑動：animate 時第一次顯示從 from 滾到 value，之後換值從舊值滾到新值；字串不滾。
  * 回傳給 <b className="num"> 的 ref。
  */
-export function useCount<T extends HTMLElement>(value: number | string, animate?: boolean, from = 0): RefObject<T> {
+export function useCount<T extends HTMLElement>(value: number | string, animate?: boolean, from = 0, digits?: number): RefObject<T> {
   const el = useRef<T>(null);
   const prev = useRef<number | string | null>(null);
   useIsoLayoutEffect(() => {
     const old = prev.current; prev.current = value;
     if (!animate || !el.current || typeof value !== 'number') return;
     const start = old === null ? from : old;
-    if (typeof start === 'number') return countUp(el.current, start, value);
+    if (typeof start === 'number') return countUp(el.current, start, value, undefined, digits);
   }, [value, animate]);   // eslint-disable-line react-hooks/exhaustive-deps
   return el;
 }

@@ -301,6 +301,7 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v0', props: { field: { label: '所屬專案', required: true }, label: '所屬專案', placeholder: '請選擇所屬專案', items: ['變電站季度保養', '機房巡檢', '設備汰換'] } },
     { id: 'v1', props: { field: { label: '所屬專案', required: true, error: '請選擇所屬專案' }, label: '所屬專案', placeholder: '請選擇所屬專案', invalid: true, items: ['變電站季度保養', '機房巡檢', '設備汰換'] } },
     { id: 'v2', props: { label: '工作類型', selfLabelled: true, value: '機房巡檢', items: ['機房巡檢', '設備汰換'] } },
+    { id: 'v3', props: { label: '所屬專案', value: 'P-101', items: [{ value: 'P-101', label: '變電站季度保養' }, { value: 'P-102', label: '機房巡檢' }] } },
     { id: 's0', props: { label: '所屬專案', placeholder: '請選擇所屬專案', items: ['變電站季度保養', '機房巡檢', '設備汰換'] } },
     { id: 's1', props: { label: '所屬專案', placeholder: '請選擇所屬專案', items: ['變電站季度保養', '機房巡檢', '設備汰換'] }, interact: { type: 'hover' } },
     { id: 's2', props: { label: '所屬專案', value: '變電站季度保養', items: ['變電站季度保養', '機房巡檢', '設備汰換'], defaultOpen: true, inlineMenu: true } },
@@ -313,6 +314,7 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v0', props: { noun: '部門', options: ['設計部', '研發部', '客服部'], value: ['設計部', '研發部'] } },
     { id: 'v1', props: { field: { label: '部門' }, noun: '部門', options: ['設計部', '研發部', '客服部'], value: [] } },
     { id: 'v2', props: { noun: '成員', single: true, options: ['王小明', '陳大文'], value: ['王小明'] } },
+    { id: 'v3', props: { noun: '部門', options: [{ value: 'D01', label: '設計部' }, { value: 'D02', label: '研發部' }, { value: 'D03', label: '客服部' }], value: ['D01', 'D02'] } },
     { id: 's0', props: { noun: '部門', options: ['設計部', '研發部', '客服部'], value: [] } },
     { id: 's1', props: { noun: '部門', options: ['設計部', '研發部', '客服部'], value: [] }, interact: { type: 'hover' } },
     { id: 's2', props: { noun: '部門', options: ['設計部', '研發部', '客服部'], value: ['設計部', '研發部'] } },
@@ -424,6 +426,7 @@ export const CASES: Record<string, Case[]> = {
   'date-picker': [
     { id: 'v0', props: { label: '結束日期', value: '2026-11-20', help: '結束日期・預設為一週後', today: '2026-11-13', min: '2026-11-13' } },
     { id: 'v1', props: { label: '結束日期', value: '2026-11-20', help: '結束日期・預設為一週後', today: '2026-11-13', min: '2026-11-13', defaultOpen: true } },
+    { id: 'v2', props: { label: '結束日期', value: '2026-11-20', help: '結束日期・預設為一週後', today: '2026-11-13', min: '2026-11-13', max: '2026-11-27', defaultOpen: true } },
     { id: 's0', props: { label: '結束日期', value: '2026-11-20', help: '結束日期・預設為一週後', today: '2026-11-13', min: '2026-11-13' } },
     { id: 's1', props: { label: '結束日期', value: '2026-11-20', help: '結束日期・預設為一週後', today: '2026-11-13', min: '2026-11-13' }, interact: { type: 'hover' } },
     { id: 's2', props: { label: '結束日期', value: '2026-11-20', help: '結束日期・預設為一週後', today: '2026-11-13', min: '2026-11-13', defaultOpen: true } },
@@ -624,6 +627,8 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v2', props: { label: 'CPU 負載', value: 64, unit: '%', warn: 70, danger: 90, size: 'lg' } },
     { id: 'v3', props: { label: '機房溫度', value: 31, unit: '°C', min: 15, max: 40, warn: 30, danger: 35 } },
     { id: 'v4', props: { label: '機房溫度', value: 36, unit: '°C', min: 15, max: 40, warn: 30, danger: 35 } },
+    { id: 'v5', props: {label: '功率因數', value: 0.92, min: 0, max: 1, warn: 0.9, danger: 0.8, decimals: 2, goodHigh: true} },
+    { id: 'v6', props: {label: '電池電量', value: 18, unit: '%', warn: 40, danger: 20, goodHigh: true} },
   ],
   // 量表：外層 .mts（和清單一樣多列時的容器）
   meter: [
@@ -632,6 +637,8 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v2', props: { label: '頻寬使用', value: 93, warn: 75, danger: 90 } },
     { id: 'v3', props: { label: '訊號強度', value: 3, steps: 4 } },
     { id: 'v4', props: { label: 'CPU 負載', value: 77, warn: 75, danger: 90, variant: 'blocks' } },
+    { id: 'v5', props: {label: '電池電量', value: 32, warn: 40, danger: 20, goodHigh: true} },
+    { id: 'v6', props: {label: '系統可用率', value: 99.95, warn: 99.9, danger: 99, goodHigh: true, decimals: 2} },
   ],
   // 資料表格：columns＝整張表、state＝單獨的排序表頭、due＝單獨的到期日
   'data-table': [

@@ -26,13 +26,15 @@ export class CountNum {
   readonly animate = input(false);
   /** 第一次顯示的起點 */
   readonly from = input(0);
+  /** 固定小數位數 */
+  readonly digits = input<number>();
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private prev: number | null = null;
   constructor() {
     effect((onCleanup) => {
       const v = this.value(), old = this.prev;
       this.prev = v;
-      if (untracked(this.animate)) onCleanup(countUp(this.el, old ?? untracked(this.from), v));
+      if (untracked(this.animate)) onCleanup(countUp(this.el, old ?? untracked(this.from), v, undefined, untracked(this.digits)));
     });
   }
 }

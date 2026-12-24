@@ -1,12 +1,13 @@
 import { forwardRef, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { onOutsidePointer } from '@wucarson/amoebic-core/dom';
-import { COMBO_EMPTY, comboClass, comboIcon, comboKey, comboListId, comboOptionClass, comboOptionId, filterItems } from '@wucarson/amoebic-core/listbox';
+import { COMBO_EMPTY, comboClass, comboIcon, comboKey, comboListId, comboOptionClass, comboOptionId, filterItems, labelOf, optionLabel, optionValue, type Option } from '@wucarson/amoebic-core/listbox';
 import { FormValue, leaveHandler, useControlled, useFieldRef, type FieldProps } from './form';
 import { Icon } from './Icon';
 import { cx, styleOf } from './util';
 
 export interface ComboProps extends FieldProps {
-  items: string[];
+  /** 文字，或 { value, label }：顯示名稱、回傳編號 */
+  items: Option[];
   /** 受控：選中的值 */
   value?: string;
   /** 非受控：初始值 */
@@ -39,20 +40,22 @@ export const Combo = forwardRef<HTMLInputElement, ComboProps>(function Combo({ i
   const inputId = id ?? auto;
   const listId = comboListId(inputId);
   const root = useRef<HTMLDivElement>(null);
+  const unit = useRef<HTMLSpanElement>(null);   // 放在欄位裡時，範圍是欄位的輸入框區
   const [open, setOpen] = useState(!!defaultOpen);
   const [query, setQuery] = useState<string | null>(defaultQuery ?? null);
   const [cursor, setCursor] = useState(defaultQuery ? 0 : -1);
   const shown = useMemo(() => filterItems(items, query), [items, query]);
   const close = () => { setOpen(false); setQuery(null); setCursor(-1); };
-  useEffect(() => (open && root.current ? onOutsidePointer(root.current, close) : undefined), [open]);
+  useEffect(() => { const box = root.current ?? unit.current?.parentElement; return open && box ? onOutsidePointer(box, close) : undefined; }, [open]);
   const pick = (t: string) => { set(t); close(); };
   const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Tab') { close(); return; }
     const r = comboKey(open, cursor, shown.length, e.key);
     if (!r) return;
     e.preventDefault();
     if (r.type === 'open') setOpen(true);
     else if (r.type === 'move') setCursor(r.index);
-    else if (r.type === 'pick') pick(shown[r.index]);
+    else if (r.type === 'pick') pick(optionValue(shown[r.index]));
     else close();
   };
   const input = (
@@ -69,7 +72,7 @@ export const Combo = forwardRef<HTMLInputElement, ComboProps>(function Combo({ i
       aria-label={selfLabelled ? label : undefined}
       autoComplete="off"
       placeholder={placeholder}
-      value={query ?? value}
+      value={query ?? labelOf(items, value)}
       onChange={(e) => { setQuery(e.target.value); setOpen(true); setCursor(0); }}
       onFocus={() => setOpen(true)}
       onKeyDown={onKeyDown}
@@ -78,18 +81,18 @@ export const Combo = forwardRef<HTMLInputElement, ComboProps>(function Combo({ i
   );
   const menu = open && (
     <div className="dd-m" id={listId} role="listbox" aria-label={label}>
-      {shown.length ? shown.map((t, i) => (
+      {shown.length ? shown.map((o, i) => { const t = optionValue(o); return (
         <div key={t} id={comboOptionId(inputId, i)} role="option" aria-selected={t === value} className={comboOptionClass(t === value, i === cursor) || undefined} onMouseDown={(e) => { e.preventDefault(); pick(t); }} onMouseMove={() => setCursor(i)}>
-          {t}<Icon name="check" />
+          {optionLabel(o)}<Icon name="check" />
         </div>
-      )) : <div className="none">{COMBO_EMPTY}</div>}
+      ); }) : <div className="none">{COMBO_EMPTY}</div>}
     </div>
   );
   if (inField) {
     return (
       <>
         {input}
-        <span className="unit" aria-hidden="true"><Icon name="chevronDown" /></span>
+        <span ref={unit} className="unit" aria-hidden="true"><Icon name="chevronDown" /></span>
         {menu}
         {hidden}
       </>

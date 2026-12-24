@@ -52,8 +52,8 @@ const RENDER: Record<string, ComponentType<any>> = {
   // radio：群組外框裡放單選
   'form-field': ({ radio, ...p }: any) => (radio ? <FormField {...p} group><RadioGroup {...radio} /></FormField> : <TextField {...p} />),
   // 放在 FormField 裡的下拉／多選：field 是外框的設定
-  combo: ({ field, ...p }: any) => (field ? <FormField {...field}><Combo {...p} inField /></FormField> : <Combo {...p} />),
-  'multi-select': ({ field, ...p }: any) => (field ? <FormField {...field}><MultiSelect {...p} inField /></FormField> : <MultiSelect {...p} />),
+  combo: ({ field, ...q }: any) => { const [v, set] = useState(q.value); const p = { ...q, value: v ?? '', onChange: set }; return field ? <FormField {...field}><Combo {...p} inField /></FormField> : <Combo {...p} />; },
+  'multi-select': ({ field, ...q }: any) => { const [v, set] = useState(q.value); const p = { ...q, value: v, onChange: set }; return field ? <FormField {...field}><MultiSelect {...p} inField /></FormField> : <MultiSelect {...p} />; },
   menu: (p: any) => (p.inline ? <MenuPanel {...p} /> : <Menu {...p} />),
   dialog: ConfirmDialog,
   toast: Toast,
@@ -70,7 +70,7 @@ const RENDER: Record<string, ComponentType<any>> = {
     </Drawer>),
   slider: ({ range, ...p }: any) => (range ? <RangeSlider {...p} /> : <Slider {...p} />),
   tooltip: ({ icon, btn, ...p }: any) => <div className="tt-demo"><Tooltip {...p}><Button variant="outline" icon={icon} aria-label={btn} /></Tooltip></div>,
-  'date-picker': DatePicker,
+  'date-picker': (p: any) => { const [v, set] = useState(p.value); return <DatePicker {...p} value={v} onChange={set} />; },
   'time-picker': TimePicker,
   'period-picker': PeriodPicker,
   pagination: Pagination,

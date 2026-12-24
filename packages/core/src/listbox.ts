@@ -4,8 +4,15 @@
 import type { IconName } from './icons';
 import { cx } from './dom';
 
-/** 篩選：有輸入字就只留包含它的項目 */
-export const filterItems = (items: string[], query: string | null | undefined) => (query ? items.filter((t) => t.includes(query)) : items);
+/** 選項：文字，或編號＋名稱（畫面顯示 label，選取後回傳 value） */
+export type Option = string | { value: string; label: string };
+export const optionValue = (o: Option) => (typeof o === 'string' ? o : o.value);
+export const optionLabel = (o: Option) => (typeof o === 'string' ? o : o.label);
+/** 值 → 名稱；清單裡找不到時顯示值本身 */
+export const labelOf = (options: Option[], value: string) => { const o = options.find((x) => optionValue(x) === value); return o === undefined ? value : optionLabel(o); };
+
+/** 篩選：有輸入字就只留名稱包含它的項目 */
+export const filterItems = (items: Option[], query: string | null | undefined) => (query ? items.filter((t) => optionLabel(t).includes(query)) : items);
 
 /* ---- 下拉 combo：從固定清單選一個值；打字可篩選。↑↓ 移動、Enter 選取、Esc 關閉。 ---- */
 export type ComboKeyResult = { type: 'open' } | { type: 'move'; index: number } | { type: 'pick'; index: number } | { type: 'close' };
@@ -36,7 +43,7 @@ export const COMBO_EMPTY = '沒有符合的選項';
 export interface MultiState { open: boolean; inlineMenu?: boolean }
 export const multiClass = (s: MultiState) => cx('ms', s.open && 'open', s.open && s.inlineMenu && 'pin');
 /** 按鈕文字：已選名稱，沒選＝「全部部門」 */
-export const multiText = (value: string[], noun: string) => (value.length ? value.join('、') : `全部${noun}`);
+export const multiText = (value: string[], noun: string, options: Option[] = []) => (value.length ? value.map((v) => labelOf(options, v)).join('、') : `全部${noun}`);
 /** 沒選時文字用提示色 */
 export const multiTextClass = (value: string[]) => (value.length ? '' : 'ph');
 export const multiTriggerLabel = (noun: string, ariaLabel?: string) => ariaLabel ?? `篩選${noun}`;

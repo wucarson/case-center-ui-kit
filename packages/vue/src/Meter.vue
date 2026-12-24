@@ -24,14 +24,16 @@ const p = withDefaults(defineProps<{
   steps?: number;
   /** 越大越好（分段版預設是） */
   goodHigh?: boolean;
-  /** 三個區間的文字，預設：正常／偏高／過高（分段版：良好／普通／微弱） */
+  /** 固定小數位數；不給最多 1 位 */
+  decimals?: number;
+  /** 三個區間的文字，預設：正常／偏高／過高（goodHigh：正常／偏低／過低；分段版：良好／普通／微弱） */
   words?: string[];
   /** 動態：第一次顯示時橫條由下限長到目前值；減少動態效果時不播 */
   animate?: boolean;
   style?: StyleProp;
 }>(), { goodHigh: undefined });
 const phase = useGrow(p.animate);
-const m = computed(() => meterState({ value: p.value, min: p.min, max: p.max, warn: p.warn, danger: p.danger, unit: p.unit, variant: p.variant, steps: p.steps, goodHigh: p.goodHigh, words: p.words }));
+const m = computed(() => meterState({ value: p.value, min: p.min, max: p.max, warn: p.warn, danger: p.danger, unit: p.unit, variant: p.variant, steps: p.steps, goodHigh: p.goodHigh, decimals: p.decimals, words: p.words }));
 </script>
 
 <template>

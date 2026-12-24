@@ -116,6 +116,7 @@
       "selector": ".dp-pre > span",
       "element": "span",
       "classes": {
+        "off": "不在可選範圍",
         "on": "等於目前值"
       },
       "attrs": {
@@ -130,6 +131,12 @@
             "0"
           ],
           "required": true
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ],
+          "required": false
         }
       }
     },
@@ -154,7 +161,8 @@
       "selector": ".dp-m svg",
       "element": "svg",
       "classes": {
-        "ic": "圖示"
+        "ic": "圖示",
+        "off": "整個月都不能選"
       },
       "attrs": {
         "role": {
@@ -171,6 +179,12 @@
         },
         "aria-label": {
           "required": true
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ],
+          "required": false
         }
       }
     },
@@ -218,7 +232,7 @@
       "selector": ".dp-g > span[role=\"gridcell\"]",
       "element": "span",
       "classes": {
-        "off": "早於最早可選",
+        "off": "不在可選範圍",
         "today": "今天",
         "on": "選中"
       },
@@ -229,6 +243,12 @@
             "false"
           ],
           "required": true
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ],
+          "required": false
         }
       },
       "sync": [
@@ -278,6 +298,24 @@
       "name": "selected",
       "mark": ".on ＋ aria-selected=\"true\"",
       "description": "選中"
+    },
+    {
+      "on": ".dp-pre > span",
+      "name": "disabled",
+      "mark": ".off ＋ aria-disabled=\"true\"",
+      "description": "不在可選範圍（min、max），不能選"
+    },
+    {
+      "on": ".dp-m svg",
+      "name": "disabled",
+      "mark": ".off ＋ aria-disabled=\"true\"",
+      "description": "整個月都不能選，不能換月"
+    },
+    {
+      "on": ".dp-g > span[role=\"gridcell\"]",
+      "name": "disabled",
+      "mark": ".off ＋ aria-disabled=\"true\"",
+      "description": "不在可選範圍（min、max），不能選"
     }
   ],
   "properties": [

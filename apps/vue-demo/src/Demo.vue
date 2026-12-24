@@ -45,6 +45,7 @@ const spinnerCase = (p: Record<string, any>) => { const { text, button, busy, ..
 const drawerCase = (p: Record<string, any>) => { const { footer, ...rest } = p; return h(Drawer, rest as any, { default: () => h('dl', { class: 'dw-kv' }, [h('dt', '負責人'), h('dd', '李小美'), h('dt', '到期日'), h('dd', '11 月 20 日'), h('dt', '狀態'), h('dd', '進行中')]), ...(footer ? { footer: () => [h(Button, { variant: 'outline' } as any, () => '取消'), h(Button, { size: 'sm' } as any, () => '儲存')] } : {}) }); };
 // 頁籤：示範頁自己記住選中的值，點了會切換
 const tabsCase = (C: any) => defineComponent({ inheritAttrs: false, setup(_, { attrs }) { const v = ref(attrs.value as string); return () => h(C, { ...attrs, value: v.value, 'onUpdate:value': (x: string) => { v.value = x; } } as any); } }) as Component;
+const ComboCase = tabsCase(Combo), MultiCase = tabsCase(MultiSelect), DateCase = tabsCase(DatePicker);
 const TabsCase = tabsCase(Tabs), DetailTabsCase = tabsCase(DetailTabs);
 const sliderCase = (p: Record<string, any>) => { const { range, ...rest } = p; return h(range ? RangeSlider : Slider, rest as any); };
 const progressCase = (p: Record<string, any>) => { const { ring, ...rest } = p; return h(ring ? ProgressRing : Progress, rest as any); };
@@ -65,8 +66,8 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   'radio-group': () => RadioGroup,
   segmented: () => Segmented,
   'form-field': (p) => (p.radio ? (groupField as unknown as Component) : TextField),
-  combo: (p) => (p.field ? (inField(Combo) as unknown as Component) : Combo),
-  'multi-select': (p) => (p.field ? (inField(MultiSelect) as unknown as Component) : MultiSelect),
+  combo: (p) => (p.field ? (inField(ComboCase) as unknown as Component) : ComboCase),
+  'multi-select': (p) => (p.field ? (inField(MultiCase) as unknown as Component) : MultiCase),
   menu: (p) => (p.inline ? MenuPanel : Menu),
   dialog: () => ConfirmDialog,
   toast: () => Toast,
@@ -78,7 +79,7 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   drawer: () => drawerCase as unknown as Component,
   slider: () => sliderCase as unknown as Component,
   tooltip: () => tooltipCase as unknown as Component,
-  'date-picker': () => DatePicker,
+  'date-picker': () => DateCase,
   'time-picker': () => TimePicker,
   'period-picker': () => PeriodPicker,
   pagination: () => Pagination,

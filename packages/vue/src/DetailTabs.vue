@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { focusNth } from '@wucarson/amoebic-core/choice';
-import { detailTabAriaLabel, detailTabClass, detailTabSeparator, tabsKey } from '@wucarson/amoebic-core/tabs';
+import { detailTabAriaLabel, detailTabClass, detailTabSeparator, focusSelectedTab, tabSeparators, tabsMoreItems, tabsNext, tabsRootClass } from '@wucarson/amoebic-core/tabs';
+import TabsMore from './TabsMore.vue';
+import { useTabsFit } from './tabsFit';
 import type { FillIconName } from '@wucarson/amoebic-core/icons';
 import Icon from './Icon.vue';
 import type { StyleProp } from './util';
@@ -17,7 +19,7 @@ export interface DetailTabItem {
   srCount?: string;
 }
 
-/** 詳情頁籤：圖示＋名稱＋數量，選中時淡主色底、圖示填滿。左右鍵切換、Home／End 跳頭尾。v-model:value。規則在 core/tabs.ts。 */
+/** 詳情頁籤：圖示＋名稱＋數量，選中時淡主色底、圖示填滿。左右鍵切換、Home／End 跳頭尾；放不下的收進「更多」。v-model:value。規則在 core/tabs.ts。 */
 const props = withDefaults(defineProps<{
   tabs: DetailTabItem[];
   value: string;
@@ -29,15 +31,20 @@ const props = withDefaults(defineProps<{
 }>(), { groupStarts: () => [] });
 const emit = defineEmits<{ 'update:value': [string] }>();
 const root = ref<HTMLElement>();
+const sel = computed(() => props.tabs.findIndex((t) => t.key === props.value));
+const starts = computed(() => props.tabs.map((t, i) => detailTabSeparator(i, t.key, props.groupStarts)));
+const fit = useTabsFit(root, () => ({ sel: sel.value, starts: starts.value }));
+const sepAt = computed(() => { const l = fit.value ? fit.value.shown : props.tabs.map((_, i) => i), s = tabSeparators(l, starts.value); return new Set(l.filter((_, k) => s[k])); });
 const onKey = (e: KeyboardEvent, i: number) => {
-  const j = tabsKey(e.key, i, props.tabs.length);
+  const j = tabsNext(e.key, i, props.tabs.length, fit.value);
   if (j < 0) return;
   e.preventDefault();
-  emit('update:value', props.tabs[j].key);
+  if (j < props.tabs.length) emit('update:value', props.tabs[j].key);
   if (root.value) focusNth(root.value, '[role="tab"]', j);
 };
+const pick = (key: string) => { emit('update:value', key); if (root.value) focusSelectedTab(root.value); };
 </script>
 
 <template>
-  <div ref="root" class="dt" :style="style" role="tablist" :aria-label="label"><template v-for="(t, i) in tabs" :key="t.key"><i v-if="detailTabSeparator(i, t.key, groupStarts)" class="sep" aria-hidden="true" /><span :class="detailTabClass(t.key === value)" role="tab" :aria-selected="t.key === value" :aria-label="detailTabAriaLabel(t) ?? undefined" :tabindex="t.key === value ? 0 : -1" @click="emit('update:value', t.key)" @keydown="onKey($event, i)"><Icon :name="t.icon" class="ln" /><Icon :name="t.icon" fill />{{ t.label }}<b v-if="t.count != null">{{ t.count }}</b></span></template></div>
+  <div ref="root" :class="['dt', tabsRootClass(fit)]" :style="style" role="tablist" :aria-label="label"><template v-for="(t, i) in tabs" :key="t.key"><i v-if="sepAt.has(i)" class="sep" aria-hidden="true" /><span :class="detailTabClass(t.key === value, fit?.hidden.includes(i))" role="tab" :aria-selected="t.key === value" :aria-label="detailTabAriaLabel(t) ?? undefined" :tabindex="t.key === value ? 0 : -1" @click="emit('update:value', t.key)" @keydown="onKey($event, i)"><Icon :name="t.icon" class="ln" /><Icon :name="t.icon" fill />{{ t.label }}<b v-if="t.count != null">{{ t.count }}</b></span></template><TabsMore v-if="fit" cls="dtab" :items="tabsMoreItems(tabs, fit, starts, pick)" :count="fit.hidden.length" :tab="sel < 0 ? 0 : -1" @key="onKey($event, tabs.length)" /></div>
 </template>

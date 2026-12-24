@@ -547,12 +547,35 @@ svg.ic .icx-alt path { stroke: none; }
 .seg i { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(33.3333% - 2px); border-radius: max(2px, calc(var(--r-md) - 3px)); background: var(--tile); box-shadow: var(--raise); transition: transform calc(.6s * var(--dur)) var(--spring-soft); }
 .seg-p { margin-top: 14px; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); color: var(--muted); }
 .seg-p b { font-size: calc(24px * var(--fs-k) * var(--rk, 1)); line-height: calc(30px * var(--fs-k) * var(--rk, 1)); font-weight: 600; color: var(--ink); margin-right: 6px; }
-.tabs { position: relative; display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
-.tab { height: 38px; padding: 0px 12px; display: flex; align-items: center; gap: 6px; font-size: calc(14px * var(--fs-k) * var(--rk, 1)); color: var(--weak); transition: color calc(.25s * var(--dur)); white-space: nowrap; }
+.tabs { position: relative; display: flex; gap: 4px; min-width: 0px; max-width: 100%; border-bottom: 1px solid var(--line); }
+.tab { flex: 0 0 auto; height: 38px; padding: 0px 12px; display: flex; align-items: center; gap: 6px; font-size: calc(14px * var(--fs-k) * var(--rk, 1)); color: var(--weak); transition: color calc(.25s * var(--dur)); white-space: nowrap; }
 .tab b { min-width: 20px; height: 18px; padding: 0px 6px; border-radius: var(--r-pill); background: var(--soft); color: var(--weak); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; transition: background calc(.3s * var(--dur)), color calc(.3s * var(--dur)); }
 .tab.on { color: var(--primary-dark); font-weight: 600; }
 .tab.on b { background: var(--state-checked); color: var(--state-checked-fg); }
 .tabs > i { position: absolute; left: 0px; bottom: -1px; height: 3px; border-radius: 3px 3px 0px 0px; background: var(--grad-v); box-shadow: 0 0 10px var(--glow); transition: transform calc(.6s * var(--dur)) var(--spring-soft), width calc(.6s * var(--dur)) var(--spring-soft); }
+.tabs.has-more,
+.dt.has-more { overflow: visible; }
+.has-more::after { content: ""; flex: 0 9999 auto; width: var(--tabs-rest, 0px); min-width: 0px; }
+.has-more > .out { position: absolute; right: 0px; visibility: hidden; pointer-events: none; }
+.has-more.tight > .on,
+.tight > .tab-more > :is(.tab, .dtab) { padding-inline: 4px; gap: 4px; }
+.has-more.tight > .on { flex: 0 1 auto; min-width: min-content; height: auto; min-height: 38px; white-space: normal; }
+.has-more.tight > .on > :is(svg, b) { flex: 0 0 auto; }
+.tight > .tab-more > .more > b { display: none; }
+.tab-more { flex: 0 0 auto; display: flex; }
+.tab.more,
+.dtab.more { cursor: pointer; }
+:is(.tab, .dtab).more svg { width: 16px; height: 16px; flex: 0 0 auto; color: currentcolor; transition: transform calc(.25s * var(--dur)) var(--ease); }
+:is(.tab, .dtab).more[aria-expanded="true"] { color: var(--ink); }
+:is(.tab, .dtab).more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.tab-more > .mn-p { left: var(--tabs-menu-x, 0px); right: auto; top: calc(100% + 6px); z-index: 20; width: 210px; max-height: min(320px, 60vh); overflow-y: auto; overscroll-behavior: contain; opacity: 1; transform: none; cursor: default; }
+.mn-i > b { margin-left: auto; flex: 0 0 auto; min-width: 20px; height: 18px; padding: 0px 6px; border-radius: var(--r-pill); background: var(--soft); color: var(--weak); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.mn-i > svg { flex: 0 0 auto; }
+@media (pointer: coarse) {
+  .tab-more .mn-i { min-height: 40px; }
+  .tab-more > .tab { position: relative; }
+  .tab-more > .tab::before { content: ""; position: absolute; inset: -1px 0px; }
+}
 .tab-p { margin-top: 14px; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(21px * var(--fs-k) * var(--rk, 1)); color: var(--muted); }
 .tgs { display: flex; flex-direction: column; gap: 6px; }
 .tgr { height: 32px; display: flex; align-items: center; justify-content: space-between; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); }
@@ -2455,7 +2478,7 @@ dialog.cmdp-dl > .cmdp { max-height: 76vh; }
 .stack .tip { position: absolute; bottom: calc(100% + 6px); left: 0px; padding: 3px 8px; border-radius: var(--r-xs); background: var(--ink); color: var(--surface); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity calc(.25s * var(--dur)), transform calc(.4s * var(--dur)) var(--spring), left calc(.5s * var(--dur)) var(--spring-soft); pointer-events: none; }
 .stack .tip.show { opacity: 1; transform: none; }
 .ppl-c { color: var(--weak); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); }
-.dt { position: relative; display: flex; align-items: center; gap: 4px; padding: 6px 8px; border: 1px solid var(--line); border-radius: calc(var(--r-2xl) - 4px); background: var(--surface); box-shadow: var(--raise); overflow-x: auto; scrollbar-width: none; }
+.dt { position: relative; display: flex; align-items: center; gap: 4px; min-width: 0px; max-width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: calc(var(--r-2xl) - 4px); background: var(--surface); box-shadow: var(--raise); overflow-x: auto; scrollbar-width: none; }
 .dt::-webkit-scrollbar { display: none; }
 .dt > .ind { position: absolute; top: 6px; bottom: 6px; left: 0px; width: 0px; border-radius: max(2px, calc(var(--r-2xl) - 11px)); background: var(--tint); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 20%, transparent), 0 6px 14px -6px var(--glow); transition: transform calc(560ms * var(--dur)) var(--spring-soft), width calc(560ms * var(--dur)) var(--spring-soft); }
 .dtab { position: relative; z-index: 1; flex: 0 0 auto; height: 40px; padding: 0px 10px; display: flex; align-items: center; gap: 7px; border-radius: max(2px, calc(var(--r-2xl) - 11px)); font-size: calc(14px * var(--fs-k) * var(--rk, 1)); color: var(--muted); white-space: nowrap; transition: color calc(200ms * var(--dur)) var(--ease), scale calc(420ms * var(--dur)) var(--spring); }

@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import { useRef, type ComponentType } from 'react';
+import { useRef, useState, type ComponentType } from 'react';
 import { CASES, SCRA_ALERTS, SCRA_CHIPS, SCRA_DOT, SPLIT_PANE, TOP_BOX, TOP_LIST, TOP_ROWS, type Case } from '../../shared/cases';
 import '@wucarson/amoebic-styles/components.css';
 import '../../shared/case.css';
@@ -76,7 +76,7 @@ const RENDER: Record<string, ComponentType<any>> = {
   pagination: Pagination,
   stepper: Stepper,
   sidebar: Sidebar,
-  tabs: Tabs,
+  tabs: (p: any) => { const [v, set] = useState(p.value); return <Tabs {...p} value={v} onChange={set} />; },
   'status-badge': StatusBadge,
   callout: Callout,
   'empty-state': EmptyState,
@@ -85,7 +85,7 @@ const RENDER: Record<string, ComponentType<any>> = {
   'avatar-group': AvatarGroup,
   skeleton: Skeleton,
   'star-toggle': StarToggle,
-  'detail-tabs': DetailTabs,
+  'detail-tabs': (p: any) => { const [v, set] = useState(p.value); return <DetailTabs {...p} value={v} onChange={set} />; },
   'tag-search': TagSearch,
   'hold-to-confirm': HoldConfirm,
   'drag-sort': DragSort,

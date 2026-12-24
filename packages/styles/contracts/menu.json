@@ -120,7 +120,8 @@
           "values": [
             "true"
           ]
-        }
+        },
+        "aria-label": {}
       },
       "sync": [
         {
@@ -129,6 +130,12 @@
           "value": "true"
         }
       ]
+    },
+    {
+      "name": "count",
+      "selector": ".mn-i > b",
+      "element": "b",
+      "classes": {}
     },
     {
       "name": "separator",

@@ -5,6 +5,7 @@
  */
 import { cx } from './dom';
 import { fmtNum } from './chart';
+import { numFixed } from './metrics';
 
 /** 區間：0＝正常、1＝警告（偏高）、2＝危險（過高） */
 export type Zone = 0 | 1 | 2;
@@ -125,11 +126,16 @@ export const gaugeGradient = (id: string) => `<linearGradient id="${id}" gradien
 /** 數值弧的長度：stroke-dasharray（pathLength=100） */
 export const gaugeDash = (value: number, min: number, max: number) => `${f2(clamp01((value - min) / (max - min || 1)) * 100)} 200`;
 export const gaugeClass = (z: Zone, size?: 'sm' | 'md' | 'lg') => cx('gg', ZONE_CLASS[z], size === 'sm' && 'gg-sm', size === 'lg' && 'gg-lg');
+/** 顯示的數值：預設整數；decimals 固定小數位數（功率因數 0.92） */
+export const gaugeRound = (value: number, decimals = 0) => +value.toFixed(decimals);
+export const gaugeNum = (value: number, decimals = 0) => (decimals ? numFixed(value, decimals) : String(Math.round(value)));
 /** aria-valuetext：「31 °C，警告」 */
-export const gaugeText = (value: number, unit: string, z: Zone) => `${Math.round(value)}${unit ? ' ' + unit : ''}，${GAUGE_WORDS[z]}`;
+export const gaugeText = (value: number, unit: string, z: Zone, decimals = 0) => `${gaugeNum(value, decimals)}${unit ? ' ' + unit : ''}，${GAUGE_WORDS[z]}`;
 
 /* ---- 量表 meter：橫條顯示數值在已知範圍內的位置；門檻刻在軌道上，跨過時換色並寫出狀態。分段版用在等級。 ---- */
 export const METER_WORDS = ['正常', '偏高', '過高'];
+/** 越大越好（goodHigh）時 */
+export const METER_LOW_WORDS = ['正常', '偏低', '過低'];
 export const STEP_WORDS = ['良好', '普通', '微弱'];
 export const meterClass = (z: Zone) => cx('mt', ZONE_CLASS[z]);
 /** 位置（%）：數值條寬度、門檻刻線 */
@@ -139,7 +145,7 @@ export const meterFill = (v: number, min: number, max: number) => ({ '--p': mete
 export const blockStyle = (j: number) => ({ '--j': String(j) });
 export const meterTick = (t: number, min: number, max: number) => ({ '--at': meterPos(t, min, max) });
 /** 顯示的數值：分段版「3 / 4」，其他「78%」「12 GB」 */
-export const meterValue = (v: number, unit: string, steps?: number) => (steps ? `${Math.round(v)} / ${steps}` : fmtValue(v, unit));
+export const meterValue = (v: number, unit: string, steps?: number, decimals?: number) => (steps ? `${Math.round(v)} / ${steps}` : decimals == null ? fmtValue(v, unit) : numFixed(v, decimals) + (unit === '%' ? '%' : unit ? ' ' + unit : ''));
 /** 分段版的預設門檻：剩一半以下是普通、只剩一格以下是微弱（越多越好） */
 export const stepThresholds = (steps: number) => ({ warn: Math.max(1, Math.floor(steps / 2)), danger: Math.max(0, Math.floor(steps / 4)) });
 
@@ -192,14 +198,14 @@ export const trendStatsStyle = (n: number) => ({ '--n': String(n) });
 /** 量表樣式：bar＝連續橫條（門檻刻線）；blocks＝10 格方塊，一格 10%（不畫刻線）；steps＝分段等級（越多越好） */
 export type MeterVariant = 'bar' | 'blocks' | 'steps';
 export const METER_BLOCKS = 10;
-export interface MeterInput { value: number; min?: number; max?: number; warn?: number; danger?: number; unit?: string; steps?: number; goodHigh?: boolean; words?: string[]; variant?: MeterVariant }
+export interface MeterInput { value: number; min?: number; max?: number; warn?: number; danger?: number; unit?: string; steps?: number; goodHigh?: boolean; words?: string[]; variant?: MeterVariant; decimals?: number }
 export function meterState(o: MeterInput) {
   const variant: MeterVariant = o.variant ?? (o.steps ? 'steps' : 'bar');
   const steps = variant === 'steps' ? Math.max(1, Math.round(o.steps ?? 4)) : undefined;
   const min = steps ? 0 : o.min ?? 0, max = steps ?? o.max ?? 100;
   const d = steps ? stepThresholds(steps) : { warn: undefined, danger: undefined };
   const warn = o.warn ?? d.warn, danger = o.danger ?? d.danger, goodHigh = o.goodHigh ?? !!steps;
-  const z = zoneOf(o.value, warn, danger, goodHigh), words = o.words ?? (steps ? STEP_WORDS : METER_WORDS), text = meterValue(o.value, o.unit ?? '%', steps);
+  const z = zoneOf(o.value, warn, danger, goodHigh), words = o.words ?? (steps ? STEP_WORDS : goodHigh ? METER_LOW_WORDS : METER_WORDS), text = meterValue(o.value, o.unit ?? '%', steps, o.decimals);
   return { z, cls: meterClass(z), text, valuetext: `${text}，${words[z]}`, words, warn, danger, min, max, steps, variant,
     /** 方塊版、分段版亮幾格 */
     on: steps ? Math.round(o.value) : variant === 'blocks' ? Math.round(Math.max(0, Math.min(1, (o.value - min) / (max - min || 1))) * METER_BLOCKS) : 0,

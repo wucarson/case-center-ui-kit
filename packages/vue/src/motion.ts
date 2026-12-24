@@ -17,11 +17,11 @@ export function useGrow(animate?: boolean): Ref<GrowPhase> {
  * 數字跑動：animate 時第一次顯示從 from 滾到 value，之後換值從舊值滾到新值；字串不滾。
  * el 是 <b class="num"> 的 ref。
  */
-export function useCount(el: Ref<HTMLElement | undefined>, value: () => number | string, animate: () => boolean | undefined, from: () => number = () => 0) {
+export function useCount(el: Ref<HTMLElement | undefined>, value: () => number | string, animate: () => boolean | undefined, from: () => number = () => 0, digits: () => number | undefined = () => undefined) {
   let stop = () => {};
   const run = (v: number | string, start: number | string) => {
     stop(); stop = () => {};
-    if (animate() && el.value && typeof v === 'number' && typeof start === 'number') stop = countUp(el.value, start, v);
+    if (animate() && el.value && typeof v === 'number' && typeof start === 'number') stop = countUp(el.value, start, v, undefined, digits());
   };
   onMounted(() => run(value(), from()));
   watch(value, (v, old) => run(v, old));

@@ -1,13 +1,14 @@
 import { forwardRef, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { isActivateKey, onOutsidePointer } from '@wucarson/amoebic-core/dom';
-import { filterItems, multiClass, multiFooter, multiKey, multiSearchLabel, multiShowCount, multiText, multiTextClass, multiToggle, multiTriggerLabel } from '@wucarson/amoebic-core/listbox';
+import { filterItems, multiClass, multiFooter, multiKey, multiSearchLabel, multiShowCount, multiText, multiTextClass, multiToggle, multiTriggerLabel, optionLabel, optionValue, type Option } from '@wucarson/amoebic-core/listbox';
 import { Checkbox } from './Checkbox';
 import { FormValue, leaveHandler, useControlled, useFieldRef, type FieldProps } from './form';
 import { Icon } from './Icon';
 import { cx, styleOf } from './util';
 
 export interface MultiSelectProps extends FieldProps {
-  options: string[];
+  /** 文字，或 { value, label }：顯示名稱、回傳編號 */
+  options: Option[];
   /** 受控：已選；空陣列＝全部 */
   value?: string[];
   /** 非受控：初始值 */
@@ -50,7 +51,7 @@ export const MultiSelect = forwardRef<HTMLElement, MultiSelectProps>(function Mu
     const r = multiKey(open, e.key);
     if (r) { e.preventDefault(); setOpen(r === 'open'); }
   };
-  const textEl = <span className={multiTextClass(value)}>{multiText(value, noun)}</span>;
+  const textEl = <span className={multiTextClass(value)}>{multiText(value, noun, options)}</span>;
   if (inField) return <>{textEl}<span className="unit" aria-hidden="true"><Icon name="chevronDown" /></span>{hidden}</>;
   return (
     <div ref={root} className={cx(multiClass({ open, inlineMenu }), disabled && 'dis', className)} style={styleOf(style)} onBlur={leaveHandler(onBlur)}>
@@ -63,7 +64,7 @@ export const MultiSelect = forwardRef<HTMLElement, MultiSelectProps>(function Mu
         <div className="ms-p" id={listId} role="listbox" aria-multiselectable={!single}>
           <div className="ms-s"><Icon name="search" /><input aria-label={multiSearchLabel(noun)} placeholder={multiSearchLabel(noun)} value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onKeyDown} /></div>
           <div className="ms-l">
-            {shown.map((t) => <Checkbox key={t} label={t} checked={value.includes(t)} onChange={() => toggle(t)} />)}
+            {shown.map((o) => { const t = optionValue(o); return <Checkbox key={t} label={optionLabel(o)} checked={value.includes(t)} onChange={() => toggle(t)} />; })}
           </div>
           <div className="ms-f">
             <span>{multiFooter(value, noun, unit)}</span>

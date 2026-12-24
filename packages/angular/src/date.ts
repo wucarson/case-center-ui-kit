@@ -1,7 +1,7 @@
 import { booleanAttribute, Component, DestroyRef, ElementRef, afterNextRender, afterRenderEffect, computed, effect, inject, input, model, signal, viewChild } from '@angular/core';
 import {
-  MONTH_NEXT, MONTH_PREV, canPickDay, dateFieldLabel, dateGridKey, dayClass, isDateOpenKey, monthTitle, periodIndex, periodKey, periodText,
-  placeDaySel, placePeriodPill, shiftView, watchPeriodPill, viewOf, type MonthView,
+  MONTH_NEXT, MONTH_PREV, canPickDay, canShift, clampDay, dateFieldLabel, dateGridKey, dayClass, isDateOpenKey, monthTitle, periodIndex, periodKey, periodText,
+  placeDaySel, placePeriodPill, presetClass, shiftView, watchPeriodPill, viewOf, type MonthView,
 } from '@wucarson/amoebic-core/date';
 import { focusNth } from '@wucarson/amoebic-core/choice';
 import { cx, onOutsidePointer } from '@wucarson/amoebic-core/dom';
@@ -19,7 +19,7 @@ import { Icon, SvgPath } from './icon';
   hostDirectives: [FormBridge],
   imports: [Icon, SvgPath],
   host: { '[class]': 'cls()' },
-  template: `<div class="dp-f" role="button" [attr.tabindex]="off() ? -1 : 0" [attr.aria-disabled]="off() || null" [attr.aria-label]="fieldLabel()" aria-haspopup="dialog" [attr.aria-expanded]="open()" (click)="!off() && open.set(!open())" (keydown)="onFieldKey($event)"><span class="roll"><span>{{ day() }}</span></span><svg ccIcon="calendar"></svg></div>@if (help()) {<div class="dp-h">{{ help() }}</div>}@if (open()) {<div class="dp-p" role="dialog" [attr.aria-label]="label()"><div class="dp-pre">@for (p of presets(); track p.label) {<span role="button" tabindex="0" [attr.class]="p.value === value() ? 'on' : null" (click)="pick(p.value)" (keydown.enter)="pick(p.value)">{{ p.label }}</span>}</div><div class="dp-c"><div class="dp-m"><span>{{ title() }}</span><span><svg class="ic" viewBox="0 0 24 24" role="button" tabindex="-1" aria-label="上個月" [ccPath]="prev" (click)="shift(-1)"></svg><svg class="ic" viewBox="0 0 24 24" role="button" tabindex="-1" aria-label="下個月" [ccPath]="next" (click)="shift(1)"></svg></span></div><div #grid class="dp-g" role="grid" tabindex="0" [attr.aria-label]="title()" (keydown)="onGridKey($event)"><i #sel class="dp-sel"></i>@for (w of week; track w) {<b>{{ w }}</b>}@for (d of cells(); track $index) {@if (d === null) {<span aria-hidden="true"></span>} @else {<span role="gridcell" [attr.aria-selected]="d === value()" [attr.class]="dayCls(d)" (click)="pick(d)">{{ date(d) }}</span>}}</div></div></div>}`,
+  template: `<div class="dp-f" role="button" [attr.tabindex]="off() ? -1 : 0" [attr.aria-disabled]="off() || null" [attr.aria-label]="fieldLabel()" aria-haspopup="dialog" [attr.aria-expanded]="open()" (click)="!off() && open.set(!open())" (keydown)="onFieldKey($event)"><span class="roll"><span>{{ day() }}</span></span><svg ccIcon="calendar"></svg></div>@if (help()) {<div class="dp-h">{{ help() }}</div>}@if (open()) {<div class="dp-p" role="dialog" [attr.aria-label]="label()"><div class="dp-pre">@for (p of presets(); track p.label) {<span role="button" tabindex="0" [attr.aria-disabled]="!can(p.value) || null" [attr.class]="preCls(p.value)" (click)="pick(p.value)" (keydown.enter)="pick(p.value)">{{ p.label }}</span>}</div><div class="dp-c"><div class="dp-m"><span>{{ title() }}</span><span><svg [attr.class]="canPrev() ? 'ic' : 'ic off'" viewBox="0 0 24 24" role="button" tabindex="-1" [attr.aria-disabled]="!canPrev() || null" aria-label="上個月" [ccPath]="prev" (click)="shift(-1)"></svg><svg [attr.class]="canNext() ? 'ic' : 'ic off'" viewBox="0 0 24 24" role="button" tabindex="-1" [attr.aria-disabled]="!canNext() || null" aria-label="下個月" [ccPath]="next" (click)="shift(1)"></svg></span></div><div #grid class="dp-g" role="grid" tabindex="0" [attr.aria-label]="title()" (keydown)="onGridKey($event)"><i #sel class="dp-sel"></i>@for (w of week; track w) {<b>{{ w }}</b>}@for (d of cells(); track $index) {@if (d === null) {<span aria-hidden="true"></span>} @else {<span role="gridcell" [attr.aria-selected]="d === value()" [attr.aria-disabled]="!can(d) || null" [attr.class]="dayCls(d)" (click)="pick(d)">{{ date(d) }}</span>}}</div></div></div>}`,
 })
 export class DatePicker {
   /** 'YYYY-MM-DD'；空字串＝未選 */
@@ -30,6 +30,8 @@ export class DatePicker {
   readonly help = input<string>();
   /** 最早可選（之前的日期變淡、不能選） */
   readonly min = input<string>();
+  /** 最晚可選（之後的日期變淡、不能選） */
+  readonly max = input<string>();
   /** 今天（測試、資料截止日用）；預設是系統今天 */
   readonly today = input<string>();
   readonly open = model(false);
@@ -55,20 +57,24 @@ export class DatePicker {
   protected readonly title = computed(() => monthTitle(this.view()));
   protected readonly cells = computed(() => monthCells(...this.view()));
   protected readonly date = (d: string) => fromISO(d).getDate();
-  protected dayCls(d: string) { return dayClass(d, this.value(), this.todayISO(), this.min()) ?? null; }
+  protected dayCls(d: string) { return dayClass(d, this.value(), this.todayISO(), this.min(), this.max()) ?? null; }
+  protected can(d: string) { return canPickDay(d, this.min(), this.max()); }
+  protected preCls(d: string) { return presetClass(d, this.value(), this.min(), this.max()) ?? null; }
+  protected readonly canPrev = computed(() => canShift(this.view(), -1, this.min(), this.max()));
+  protected readonly canNext = computed(() => canShift(this.view(), 1, this.min(), this.max()));
 
   constructor() {
-    effect(() => { const v = this.value() || this.todayISO(); this.view.set(viewOf(v)); this.cursor.set(v); });
+    effect(() => { const v = this.value() || clampDay(this.todayISO(), this.min(), this.max()); this.view.set(viewOf(v)); this.cursor.set(v); });
     effect((onCleanup) => { if (this.open()) onCleanup(onOutsidePointer(this.host.nativeElement, () => this.open.set(false))); });
     // 選中的圓：量選中日期格的位置（量法同展示牆）
     afterRenderEffect(() => { this.open(); this.value(); this.view(); placeDaySel(this.grid()?.nativeElement, this.sel()?.nativeElement); });
   }
 
-  protected pick(d: string) { if (!canPickDay(d, this.min())) return; this.value.set(d); this.open.set(false); }
-  protected shift(n: number) { this.view.set(shiftView(this.view(), n)); }
+  protected pick(d: string) { if (!this.can(d)) return; this.value.set(d); this.open.set(false); }
+  protected shift(n: number) { if (canShift(this.view(), n, this.min(), this.max())) this.view.set(shiftView(this.view(), n)); }
   protected onFieldKey(e: KeyboardEvent) { if (!this.off() && isDateOpenKey(e.key)) { e.preventDefault(); this.open.set(true); } }
   protected onGridKey(e: KeyboardEvent) {
-    const r = dateGridKey(this.cursor(), e.key);
+    const r = dateGridKey(this.cursor(), e.key, this.min(), this.max());
     if (!r) return;
     e.preventDefault();
     if (r.type === 'move') { this.cursor.set(r.cursor); this.view.set(r.view); }

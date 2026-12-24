@@ -270,11 +270,13 @@ svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-wid
 .wq-none { margin: 8px 0px 0px; padding: 48px 16px; border: 1px dashed var(--line); border-radius: var(--r-lg); text-align: center; color: var(--weak); }
 .wq-none b { color: var(--ink); }
 .wq-none button { margin-left: 6px; border: 0px; background: none; color: var(--primary); font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 600; cursor: pointer; }
-.vsw { display: inline-flex; flex: 0 0 auto; height: 36px; padding: 2px; gap: 2px; box-sizing: border-box; border-radius: var(--r-md); background: var(--soft); box-shadow: var(--inset, none); }
-.vsw button { height: 32px; display: flex; align-items: center; gap: 6px; padding: 0px 12px 0px 10px; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 13px; font-weight: 500; border: 0px; border-radius: max(2px, calc(var(--r-md) - 3px)); background: none; color: var(--weak); cursor: pointer; transition: background calc(.2s * var(--dur)), color calc(.2s * var(--dur)); }
-.vsw svg { width: 16px; height: 16px; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vsw { flex: 0 0 auto; display: inline-flex; gap: 4px; }
+.vsw button { position: relative; width: 36px; height: 36px; display: grid; place-items: center; padding: 0px; border: 0px; border-radius: var(--r-sm); background: none; color: var(--weak); cursor: pointer; transition: color calc(.25s * var(--dur)); }
+.vsw svg { width: 20px; height: 20px; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vsw button::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 0px; height: 3px; border-radius: 3px 3px 0px 0px; background: var(--grad-v); box-shadow: 0 0 10px var(--glow); scale: 0 1; transition: scale calc(.3s * var(--dur)) var(--ease); }
 .vsw button:hover { color: var(--ink); }
-.vsw button[aria-selected="true"] { background: var(--tile); color: var(--ink); font-weight: 600; box-shadow: var(--raise, 0 1px 2px rgb(0 0 0 / .1)); }
+.vsw button[aria-selected="true"] { color: var(--primary-dark); }
+.vsw button[aria-selected="true"]::after { scale: 1; }
 .vsw button:focus-visible { outline: 3px solid var(--state-focus-ring); outline-offset: 1px; }
 .wq { order: 1; margin-left: auto; }
 .icp { display: grid; grid-template-columns: minmax(0px, 1fr); gap: 18px; padding-top: 8px; }
@@ -326,8 +328,8 @@ svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-wid
 .icp-rel button:hover { background: var(--tint); }
 .icp-rel svg.ic { width: 18px; height: 18px; }
 .icp-gp { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: calc(13px * var(--fs-k)); }
-.icp-seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: var(--r-pill); background: var(--soft); }
-.icp-seg button { height: 28px; padding: 0px 12px; border: 0px; border-radius: var(--r-pill); background: none; color: var(--muted); font: inherit; cursor: pointer; transition: background calc(.2s * var(--dur)), color calc(.2s * var(--dur)); }
+.icp-seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: var(--r-md); background: var(--soft); box-shadow: var(--inset); }
+.icp-seg button { height: 30px; padding: 0px 12px; border: 0px; border-radius: max(2px, calc(var(--r-md) - 3px)); background: none; color: var(--muted); font: inherit; cursor: pointer; transition: background calc(.2s * var(--dur)), color calc(.2s * var(--dur)); }
 .icp-seg button:hover { color: var(--ink); }
 .icp-seg button[aria-checked="true"] { background: var(--tile); color: var(--ink); font-weight: 600; box-shadow: var(--raise, 0 1px 2px rgb(0 0 0 / .1)); }
 .icp-col { display: inline-flex; gap: 12px; }
@@ -404,8 +406,10 @@ svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-wid
 }
 @media (max-width: 760px) {
   .wq-k { display: none; }
-  .vsw span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .vsw button { width: 34px; padding: 0px; }
+}
+@media (max-width: 760px) {
+  .vsw { gap: 0px; margin-left: 4px; }
+  .vsw button { width: 34px; }
 }
 @keyframes rise { 
   0% { transform: none; }
@@ -1330,6 +1334,16 @@ button.wx-site:hover { background: var(--state-hover-bg); }
 .dp-g b { height: 24px; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 500; color: var(--label); text-align: center; }
 .dp-g span { height: 34px; display: flex; align-items: center; justify-content: center; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); font-variant-numeric: tabular-nums; position: relative; z-index: 1; border-radius: var(--r-sm); transition: color calc(.25s * var(--dur)), background calc(.2s * var(--dur)); }
 .dp-g span.off { color: var(--line-strong); }
+.ff-i:has(> .dd-m) { position: relative; z-index: 5; }
+.ff-i > .dd-m { left: -1px; right: -1px; top: 45px; opacity: 1; transform: none; }
+.ff-i .dd-m .ic { color: var(--primary); }
+.dp-g span.off.hv,
+.dp-pre span.off.hv { background: none; }
+@media (hover: hover) and (pointer: fine) { .dp-g span.off:hover:not(.dis):not(.is-off), .dp-pre span.off:hover:not(.dis):not(.is-off) { background: none; } }
+.dp-pre span.off,
+.dp-pre span.off.hv,
+.dp-m svg.off { color: var(--line-strong); cursor: default; }
+@media (hover: hover) and (pointer: fine) { .dp-pre span.off, .dp-pre span.off:hover:not(.dis):not(.is-off), .dp-m svg.off { color: var(--line-strong); cursor: default; } }
 .dp-g span.today { color: var(--primary-dark); font-weight: 600; box-shadow: inset 0 0 0 1px var(--primary); }
 .dp-g span.hv { background: var(--state-hover-bg); }
 @media (hover: hover) and (pointer: fine) { .dp-g span:hover:not(.dis):not(.is-off) { background: var(--state-hover-bg); } }
@@ -1340,8 +1354,8 @@ button.wx-site:hover { background: var(--state-hover-bg); }
   .ps { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .tabs::-webkit-scrollbar,
   .ps::-webkit-scrollbar { display: none; }
-  :is(.tabs, .ps, .dt, .wf-c).ovf { mask-image: linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 28px), transparent); }
-  :is(.tabs, .ps, .dt, .wf-c).ovf.end { mask-image: none; }
+  :is(.tabs, .ps, .dt).ovf { mask-image: linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 28px), transparent); }
+  :is(.tabs, .ps, .dt).ovf.end { mask-image: none; }
 }
 @media (max-width: 360px) {
   .ps-r { font-size: calc(12px * var(--fs-k) * var(--rk, 1)); }
@@ -2781,3 +2795,10 @@ a.sd-it { text-decoration: none; }
 .sk-ring { position: fixed; z-index: 201; width: 36px; height: 36px; margin: -18px 0px 0px -18px; border-radius: 50%; border: 2px solid var(--primary); box-sizing: border-box; pointer-events: none; view-transition-name: shockring; }
 .sk-fx { position: fixed; inset: 0px; z-index: 200; pointer-events: none; overflow: hidden; view-transition-name: shockfx; }
 .sk-fx canvas { position: absolute; inset: 0px; width: 100%; height: 100%; }
+@media (max-width: 389px) {
+  .vsw { margin-left: 0px; }
+  .vsw button { width: 30px; }
+}
+@media (max-width: 340px) {
+  .vsw button { width: 28px; }
+}

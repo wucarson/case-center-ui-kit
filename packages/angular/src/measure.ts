@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { chartId } from '@wucarson/amoebic-core/chart';
 import {
-  GAUGE_WORDS, SPARK_H, gaugeClass, gaugeDash, gaugeEnd, gaugeGradient, gaugeGeometry, gaugeText, gaugeTickClass, blockStyle, meterFill, meterState, meterTick, sparkClass, sparkGeometry, sparkGradient, sparkLabel, zoneOf,
+  GAUGE_WORDS, SPARK_H, gaugeClass, gaugeDash, gaugeEnd, gaugeGradient, gaugeGeometry, gaugeNum, gaugeRound, gaugeText, gaugeTickClass, blockStyle, meterFill, meterState, meterTick, sparkClass, sparkGeometry, sparkGradient, sparkLabel, zoneOf,
   type MeterVariant, type SparkOptions, type Tone,
 } from '@wucarson/amoebic-core/measure';
 import { growEnter, growValue } from '@wucarson/amoebic-core/motion';
@@ -63,7 +63,7 @@ export class Sparkline {
   selector: '[ccGauge]',
   imports: [SvgPath, CountNum],
   host: { '[class]': 'cls()', role: 'meter', '[attr.aria-label]': 'label()', '[attr.aria-valuemin]': 'min()', '[attr.aria-valuemax]': 'max()', '[attr.aria-valuenow]': 'r()', '[attr.aria-valuetext]': 'text()' },
-  template: `<div class="gg-c"><svg viewBox="0 0 120 100" aria-hidden="true"><g [ccPath]="defs"></g><path class="gg-tr" [attr.d]="g().track"></path><circle class="gg-h" [attr.cx]="e().cx" [attr.cy]="e().cy" r="10"></circle><path class="gg-v" [attr.d]="g().track" pathLength="100" [style.stroke]="stroke" [style.stroke-dasharray]="dash()"></path>@for (t of g().ticks; track $index) {<circle [attr.class]="tick(t.at)" [attr.cx]="t.cx" [attr.cy]="t.cy" r="2.6"></circle>}<text [attr.x]="g().minAt.x" [attr.y]="g().minAt.y" text-anchor="middle">{{ min() }}</text><text [attr.x]="g().maxAt.x" [attr.y]="g().maxAt.y" text-anchor="middle">{{ max() }}</text></svg><div class="gg-m"><b class="num" [ccCount]="r()" [animate]="animate()" [from]="from()">{{ r() }}</b><small>{{ unit() }}</small><em class="gg-s">@for (w of words; track w) {<i>{{ w }}</i>}</em></div></div><p class="gg-l">{{ label() }}</p>`,
+  template: `<div class="gg-c"><svg viewBox="0 0 120 100" aria-hidden="true"><g [ccPath]="defs"></g><path class="gg-tr" [attr.d]="g().track"></path><circle class="gg-h" [attr.cx]="e().cx" [attr.cy]="e().cy" r="10"></circle><path class="gg-v" [attr.d]="g().track" pathLength="100" [style.stroke]="stroke" [style.stroke-dasharray]="dash()"></path>@for (t of g().ticks; track $index) {<circle [attr.class]="tick(t.at)" [attr.cx]="t.cx" [attr.cy]="t.cy" r="2.6"></circle>}<text [attr.x]="g().minAt.x" [attr.y]="g().minAt.y" text-anchor="middle">{{ min() }}</text><text [attr.x]="g().maxAt.x" [attr.y]="g().maxAt.y" text-anchor="middle">{{ max() }}</text></svg><div class="gg-m"><b class="num" [ccCount]="r()" [animate]="animate()" [from]="from()" [digits]="decimals() || undefined">{{ num() }}</b><small>{{ unit() }}</small><em class="gg-s">@for (w of words; track w) {<i>{{ w }}</i>}</em></div></div><p class="gg-l">{{ label() }}</p>`,
 })
 export class Gauge {
   /** 名稱（顯示在下方，也是讀屏名稱） */
@@ -77,6 +77,10 @@ export class Gauge {
   readonly danger = input<number>();
   /** 單位，例：%、°C */
   readonly unit = input('');
+  /** 小數位數，預設 0（整數）；功率因數 0.92 給 2 */
+  readonly decimals = input(0);
+  /** 越大越好（電池電量、良率）：低於門檻才警告 */
+  readonly goodHigh = input<boolean>();
   /** sm：表格、側欄；lg：大螢幕的主角 */
   readonly size = input<'sm' | 'md' | 'lg'>();
   /** 動態：第一次顯示時由下限長到目前值（數字跟著滾）；減少動態效果時不播 */
@@ -87,14 +91,15 @@ export class Gauge {
   private readonly id = chartId('gg');
   protected readonly defs = `<defs>${gaugeGradient(this.id)}</defs>`;
   protected readonly stroke = `url(#${this.id})`;
-  protected readonly z = computed(() => zoneOf(this.value(), this.warn(), this.danger()));
+  protected readonly z = computed(() => zoneOf(this.value(), this.warn(), this.danger(), this.goodHigh()));
   protected readonly cls = computed(() => gaugeClass(this.z(), this.size()));
   protected readonly g = computed(() => gaugeGeometry(this.min(), this.max(), this.warn(), this.danger()));
-  protected readonly r = computed(() => Math.round(this.value()));
+  protected readonly r = computed(() => gaugeRound(this.value(), this.decimals()));
+  protected readonly num = computed(() => gaugeNum(this.value(), this.decimals()));
   protected readonly from = computed(() => Math.round(this.min()));
   /** 畫出來的值（第一次顯示時先畫下限） */
   private readonly v = computed(() => growValue(this.p(), this.value(), this.min()));
-  protected readonly text = computed(() => gaugeText(this.value(), this.unit(), this.z()));
+  protected readonly text = computed(() => gaugeText(this.value(), this.unit(), this.z(), this.decimals()));
   protected readonly dash = computed(() => gaugeDash(this.v(), this.min(), this.max()));
   protected readonly e = computed(() => gaugeEnd(this.v(), this.min(), this.max()));
   protected tick(at: number) { return gaugeTickClass(this.v(), at); }
@@ -129,13 +134,15 @@ export class Meter {
   readonly steps = input<number>();
   /** 越大越好（分段版預設是） */
   readonly goodHigh = input<boolean>();
-  /** 三個區間的文字，預設：正常／偏高／過高（分段版：良好／普通／微弱） */
+  /** 固定小數位數；不給最多 1 位 */
+  readonly decimals = input<number>();
+  /** 三個區間的文字，預設：正常／偏高／過高（goodHigh：正常／偏低／過低；分段版：良好／普通／微弱） */
   readonly words = input<string[]>();
   /** 動態：第一次顯示時橫條由下限長到目前值；減少動態效果時不播 */
   readonly animate = input(false);
   private readonly p = growPhase(this.animate);
 
-  protected readonly m = computed(() => meterState({ value: this.value(), min: this.min(), max: this.max(), warn: this.warn(), danger: this.danger(), unit: this.unit(), variant: this.variant(), steps: this.steps(), goodHigh: this.goodHigh(), words: this.words() }));
+  protected readonly m = computed(() => meterState({ value: this.value(), min: this.min(), max: this.max(), warn: this.warn(), danger: this.danger(), unit: this.unit(), variant: this.variant(), steps: this.steps(), goodHigh: this.goodHigh(), decimals: this.decimals(), words: this.words() }));
   protected readonly cells = computed(() => Array.from({ length: this.m().cells }, (_, j) => j));
   protected readonly fillStyle = computed(() => css(meterFill(growValue(this.p(), this.value(), this.m().min), this.m().min, this.m().max)));
   protected block(j: number) { return css(blockStyle(j)); }

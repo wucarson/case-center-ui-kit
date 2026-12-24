@@ -2,7 +2,7 @@
  * 日期類的共用邏輯：日期選擇 date-picker、期間選擇 period-picker（contracts/ 各一份）。
  * 日期計算本身在 shared/dates.ts；這裡是鍵盤、class、量位置。
  */
-import { PERIODS, addDays, fmtDay, fmtRange, fromISO, periodRange, type PeriodKey } from './dates';
+import { PERIODS, addDays, endOfMonth, fmtDay, fmtRange, fromISO, periodRange, type PeriodKey } from './dates';
 import { cx } from './dom';
 
 /* ---- 日期選擇 date-picker：左側快捷、右側月曆；選了就生效。 ---- */
@@ -12,19 +12,28 @@ export const viewOf = (iso: string): MonthView => { const d = fromISO(iso); retu
 export const shiftView = ([y, m]: MonthView, n: number): MonthView => { const d = new Date(y, m + n, 1); return [d.getFullYear(), d.getMonth()]; };
 export const monthTitle = ([y, m]: MonthView) => `${y} 年 ${m + 1} 月`;
 export const dateFieldLabel = (label: string, value: string) => (value ? `${label}：${fmtDay(value)}` : label);
-/** 最早可選之前的日期不能選 */
-export const canPickDay = (d: string, min?: string) => !(min && d < min);
-export const dayClass = (d: string, value: string, today: string, min?: string) =>
-  cx(min !== undefined && d < min && 'off', d === today && 'today', d === value && 'on') || undefined;
+/** 最早可選之前、最晚可選之後的日期不能選 */
+export const canPickDay = (d: string, min?: string, max?: string) => !(min && d < min) && !(max && d > max);
+/** 落在範圍外就移到最近的可選日 */
+export const clampDay = (d: string, min?: string, max?: string) => (max && d > max ? max : min && d < min ? min : d);
+/** 換月箭頭能不能按：整個月都不能選就停用 */
+export function canShift(view: MonthView, n: number, min?: string, max?: string): boolean {
+  const [y, m] = shiftView(view, n), first = `${y}-${String(m + 1).padStart(2, '0')}-01`;
+  return n < 0 ? !(min && endOfMonth(first) < min) : !(max && first > max);
+}
+/** 快捷的 class */
+export const presetClass = (d: string, value: string, min?: string, max?: string) => cx(!canPickDay(d, min, max) && 'off', d === value && 'on') || undefined;
+export const dayClass = (d: string, value: string, today: string, min?: string, max?: string) =>
+  cx(!canPickDay(d, min, max) && 'off', d === today && 'today', d === value && 'on') || undefined;
 /** 欄位上的按鍵：Enter、Space、↓ 打開 */
 export const isDateOpenKey = (key: string) => key === 'Enter' || key === ' ' || key === 'ArrowDown';
 
 const GRID_STEP: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
 export type DateGridKeyResult = { type: 'move'; cursor: string; view: MonthView } | { type: 'pick' } | { type: 'close' };
-/** 月曆上的按鍵：←→ 一天、↑↓ 一週（跨月時跟著換月）、Enter 選取、Esc 關閉 */
-export function dateGridKey(cursor: string, key: string): DateGridKeyResult | null {
+/** 月曆上的按鍵：←→ 一天、↑↓ 一週（跨月時跟著換月，不走出可選範圍）、Enter 選取、Esc 關閉 */
+export function dateGridKey(cursor: string, key: string, min?: string, max?: string): DateGridKeyResult | null {
   const step = GRID_STEP[key];
-  if (step) { const c = addDays(cursor, step); return { type: 'move', cursor: c, view: viewOf(c) }; }
+  if (step) { const c = clampDay(addDays(cursor, step), min, max); return { type: 'move', cursor: c, view: viewOf(c) }; }
   if (key === 'Enter') return { type: 'pick' };
   if (key === 'Escape') return { type: 'close' };
   return null;

@@ -1317,6 +1317,12 @@ button.wx-site:hover { background: var(--hover); }
 .dp-g b { height: 24px; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 500; color: var(--label); text-align: center; }
 .dp-g span { height: 34px; display: flex; align-items: center; justify-content: center; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); font-variant-numeric: tabular-nums; position: relative; z-index: 1; border-radius: var(--r-sm); transition: color calc(.25s * var(--dur)), background calc(.2s * var(--dur)); }
 .dp-g span.off { color: var(--line-strong); }
+/* 下拉放在表單欄位裡：清單對齊欄位外框 */
+.ff-i:has(> .dd-m) { position: relative; z-index: 5; }
+.ff-i > .dd-m { left: -1px; right: -1px; top: 45px; opacity: 1; transform: none; }
+.ff-i .dd-m .ic { color: var(--primary); }
+.dp-g span.off.hv, .dp-pre span.off.hv { background: none; }
+.dp-pre span.off, .dp-pre span.off.hv, .dp-m svg.off { color: var(--line-strong); cursor: default; }
 .dp-g span.today { color: var(--primary-dark); font-weight: 600; box-shadow: inset 0 0 0 1px var(--primary); }
 .dp-g span.hv { background: var(--hover); }
 .dp-g span.on { color: var(--on-primary); font-weight: 600; box-shadow: none; background: transparent; }
@@ -12728,10 +12734,10 @@ ${stamp()}
     const I_CAL = SVGI('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'), I_PREV = SVGI('<path d="M15 6l-6 6 6 6"/>'), I_NEXT = SVGI('<path d="M9 6l6 6-6 6"/>');
     const I_CLOCK = SVGI('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'), I_UP = SVGI('<path d="M6 15l6-6 6 6"/>'), I_DOWN = SVGI('<path d="M6 9l6 6 6-6"/>'), I_INFO = SVGI('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>');
     const DPW = '日一二三四五六';
-    const DPG = (sel, mark = {}) => '<div class="dp-g"><i class="dp-sel"></i>' + DPW.split('').map((w) => '<b>' + w + '</b>').join('')
-      + Array.from({ length: 30 }, (_, k) => { const d = k + 1, c = [d < 13 && 'off', d === 13 && 'today', d === sel && 'on', mark[d]].filter(Boolean).join(' '); return '<span' + (c ? ' class="' + c + '"' : '') + '>' + d + '</span>'; }).join('') + '</div>';
-    const DPP = (pre, sel, mark = {}, preHv = -1) => '<div class="dp-p"><div class="dp-pre">' + ['今天', '明天', '一週後', '月底'].map((t, i) => '<span' + (i === pre ? ' class="on"' : i === preHv ? ' class="hv"' : '') + '>' + t + '</span>').join('') + '</div><div class="dp-c"><div class="dp-m"><span>2026 年 11 月</span><span>' + I_PREV + I_NEXT + '</span></div>' + DPG(sel, mark) + '</div></div>';
-    const DP = (o = {}) => '<div class="dp' + (o.open ? ' open' : '') + '"><div class="dp-f"><span class="roll"><span>2026-11-20（五）</span></span>' + I_CAL + '</div><div class="dp-h">結束日期・預設為一週後</div>' + (o.open ? DPP(2, 20, o.mark, o.preHv) : '') + '</div>';
+    const DPG = (sel, mark = {}, max = 30) => '<div class="dp-g"><i class="dp-sel"></i>' + DPW.split('').map((w) => '<b>' + w + '</b>').join('')
+      + Array.from({ length: 30 }, (_, k) => { const d = k + 1, c = [(d < 13 || d > max) && 'off', d === 13 && 'today', d === sel && 'on', mark[d]].filter(Boolean).join(' '); return '<span' + (c ? ' class="' + c + '"' : '') + '>' + d + '</span>'; }).join('') + '</div>';
+    const DPP = (pre, sel, mark = {}, preHv = -1, max = 30) => '<div class="dp-p"><div class="dp-pre">' + ['今天', '明天', '一週後', '月底'].map((t, i) => '<span' + (i === 3 && max < 30 ? ' class="off"' : i === pre ? ' class="on"' : i === preHv ? ' class="hv"' : '') + '>' + t + '</span>').join('') + '</div><div class="dp-c"><div class="dp-m"><span>2026 年 11 月</span><span>' + I_PREV.replace('class="ic"', 'class="ic off"') + (max < 30 ? I_NEXT.replace('class="ic"', 'class="ic off"') : I_NEXT) + '</span></div>' + DPG(sel, mark, max) + '</div></div>';
+    const DP = (o = {}) => '<div class="dp' + (o.open ? ' open' : '') + '"><div class="dp-f"><span class="roll"><span>2026-11-20（五）</span></span>' + I_CAL + '</div><div class="dp-h">結束日期・預設為一週後</div>' + (o.open ? DPP(2, 20, o.mark, o.preHv, o.max) : '') + '</div>';
     const TPC = (v, hv) => '<div class="tp-col"><u' + (hv ? ' class="hv"' : '') + '>' + I_UP + '</u><span class="v"><span class="roll"><span>' + v + '</span></span></span><u>' + I_DOWN + '</u></div>';
     const TP = (hv) => '<div class="tp"><div class="tp-f"><span class="roll"><span>09:30</span></span>' + I_CLOCK + '</div><div class="tp-c">' + TPC('09', hv) + '<b>:</b>' + TPC('30') + '</div></div>';
     const PS = (on, range) => '<div style="width:100%"><div class="ps"><i></i>' + ['本月', '近 30 天', '近 90 天', '自訂'].map((t, i) => '<span' + (i === on ? ' class="on"' : '') + '>' + t + (i === 3 ? I_DOWN : '') + '</span>').join('') + '</div><div class="ps-r">' + range + '</div></div>';
@@ -12855,6 +12861,8 @@ ${stamp()}
         ["大","gg-lg：大螢幕的主角","<div class=\"gg gg-lg\" role=\"meter\" aria-label=\"CPU 負載\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"64\" aria-valuetext=\"64 %，正常\"><div class=\"gg-c\"><svg viewBox=\"0 0 120 100\" aria-hidden=\"true\"><defs><linearGradient id=\"ggs4\" gradientUnits=\"userSpaceOnUse\" x1=\"14\" y1=\"0\" x2=\"106\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:color-mix(in srgb, var(--gg-c) 45%, #fff)\"/><stop offset=\"1\" style=\"stop-color:var(--gg-c)\"/></linearGradient></defs><path class=\"gg-tr\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\"/><circle class=\"gg-h\" cx=\"85.46\" cy=\"21.69\" r=\"10\"/><path class=\"gg-v\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\" pathLength=\"100\" style=\"stroke:url(#ggs4);stroke-dasharray:64.00 200\"/><circle class=\"gg-k\" cx=\"94.18\" cy=\"29.22\" r=\"2.6\"/><circle class=\"gg-k\" cx=\"105.75\" cy=\"64.81\" r=\"2.6\"/><text x=\"20.16\" y=\"97\" text-anchor=\"middle\">0</text><text x=\"99.84\" y=\"97\" text-anchor=\"middle\">100</text></svg><div class=\"gg-m\"><b class=\"num\">64</b><small>%</small><em class=\"gg-s\"><i>正常</i><i>警告</i><i>危險</i></em></div></div><p class=\"gg-l\">CPU 負載</p></div>"],
         ["警告","跨過警告門檻","<div class=\"gg warn\" role=\"meter\" aria-label=\"機房溫度\" aria-valuemin=\"15\" aria-valuemax=\"40\" aria-valuenow=\"31\" aria-valuetext=\"31 °C，警告\"><div class=\"gg-c\"><svg viewBox=\"0 0 120 100\" aria-hidden=\"true\"><defs><linearGradient id=\"ggs5\" gradientUnits=\"userSpaceOnUse\" x1=\"14\" y1=\"0\" x2=\"106\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:color-mix(in srgb, var(--gg-c) 45%, #fff)\"/><stop offset=\"1\" style=\"stop-color:var(--gg-c)\"/></linearGradient></defs><path class=\"gg-tr\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\"/><circle class=\"gg-h\" cx=\"85.46\" cy=\"21.69\" r=\"10\"/><path class=\"gg-v\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\" pathLength=\"100\" style=\"stroke:url(#ggs5);stroke-dasharray:64.00 200\"/><circle class=\"gg-k on\" cx=\"78.71\" cy=\"17.98\" r=\"2.6\"/><circle class=\"gg-k\" cx=\"103.75\" cy=\"45.79\" r=\"2.6\"/><text x=\"20.16\" y=\"97\" text-anchor=\"middle\">15</text><text x=\"99.84\" y=\"97\" text-anchor=\"middle\">40</text></svg><div class=\"gg-m\"><b class=\"num\">31</b><small>°C</small><em class=\"gg-s\"><i>正常</i><i>警告</i><i>危險</i></em></div></div><p class=\"gg-l\">機房溫度</p></div>"],
         ["危險","跨過危險門檻","<div class=\"gg bad\" role=\"meter\" aria-label=\"機房溫度\" aria-valuemin=\"15\" aria-valuemax=\"40\" aria-valuenow=\"36\" aria-valuetext=\"36 °C，危險\"><div class=\"gg-c\"><svg viewBox=\"0 0 120 100\" aria-hidden=\"true\"><defs><linearGradient id=\"ggs6\" gradientUnits=\"userSpaceOnUse\" x1=\"14\" y1=\"0\" x2=\"106\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:color-mix(in srgb, var(--gg-c) 45%, #fff)\"/><stop offset=\"1\" style=\"stop-color:var(--gg-c)\"/></linearGradient></defs><path class=\"gg-tr\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\"/><circle class=\"gg-h\" cx=\"105.51\" cy=\"53.28\" r=\"10\"/><path class=\"gg-v\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\" pathLength=\"100\" style=\"stroke:url(#ggs6);stroke-dasharray:84.00 200\"/><circle class=\"gg-k on\" cx=\"78.71\" cy=\"17.98\" r=\"2.6\"/><circle class=\"gg-k on\" cx=\"103.75\" cy=\"45.79\" r=\"2.6\"/><text x=\"20.16\" y=\"97\" text-anchor=\"middle\">15</text><text x=\"99.84\" y=\"97\" text-anchor=\"middle\">40</text></svg><div class=\"gg-m\"><b class=\"num\">36</b><small>°C</small><em class=\"gg-s\"><i>正常</i><i>警告</i><i>危險</i></em></div></div><p class=\"gg-l\">機房溫度</p></div>"],
+        ["小數","decimals：固定小數位數","<div class=\"gg\" role=\"meter\" aria-label=\"功率因數\" aria-valuemin=\"0\" aria-valuemax=\"1\" aria-valuenow=\"0.92\" aria-valuetext=\"0.92，正常\"><div class=\"gg-c\"><svg viewBox=\"0 0 120 100\" aria-hidden=\"true\"><defs><linearGradient id=\"ggs7\" gradientUnits=\"userSpaceOnUse\" x1=\"14\" y1=\"0\" x2=\"106\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:color-mix(in srgb, var(--gg-c) 45%, #fff)\"/><stop offset=\"1\" style=\"stop-color:var(--gg-c)\"/></linearGradient></defs><path class=\"gg-tr\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\"/><circle class=\"gg-h\" cx=\"105.19\" cy=\"68.62\" r=\"10\"/><path class=\"gg-v\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\" pathLength=\"100\" style=\"stroke:url(#ggs7);stroke-dasharray:92.00 200\"/><circle class=\"gg-k on\" cx=\"105.75\" cy=\"64.81\" r=\"2.6\"/><circle class=\"gg-k on\" cx=\"103.75\" cy=\"45.79\" r=\"2.6\"/><text x=\"20.16\" y=\"97\" text-anchor=\"middle\">0</text><text x=\"99.84\" y=\"97\" text-anchor=\"middle\">1</text></svg><div class=\"gg-m\"><b class=\"num\">0.92</b><small></small><em class=\"gg-s\"><i>正常</i><i>警告</i><i>危險</i></em></div></div><p class=\"gg-l\">功率因數</p></div>"],
+        ["越大越好","goodHigh：低於門檻才警告","<div class=\"gg bad\" role=\"meter\" aria-label=\"電池電量\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"18\" aria-valuetext=\"18 %，危險\"><div class=\"gg-c\"><svg viewBox=\"0 0 120 100\" aria-hidden=\"true\"><defs><linearGradient id=\"ggs8\" gradientUnits=\"userSpaceOnUse\" x1=\"14\" y1=\"0\" x2=\"106\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:color-mix(in srgb, var(--gg-c) 45%, #fff)\"/><stop offset=\"1\" style=\"stop-color:var(--gg-c)\"/></linearGradient></defs><path class=\"gg-tr\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\"/><circle class=\"gg-h\" cx=\"15.22\" cy=\"49.50\" r=\"10\"/><path class=\"gg-v\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\" pathLength=\"100\" style=\"stroke:url(#ggs8);stroke-dasharray:18.00 200\"/><circle class=\"gg-k\" cx=\"41.29\" cy=\"17.98\" r=\"2.6\"/><circle class=\"gg-k\" cx=\"16.25\" cy=\"45.79\" r=\"2.6\"/><text x=\"20.16\" y=\"97\" text-anchor=\"middle\">0</text><text x=\"99.84\" y=\"97\" text-anchor=\"middle\">100</text></svg><div class=\"gg-m\"><b class=\"num\">18</b><small>%</small><em class=\"gg-s\"><i>正常</i><i>警告</i><i>危險</i></em></div></div><p class=\"gg-l\">電池電量</p></div>"],
       ] },
       'c-meter': { code: "<!-- React -->\nimport { Meter } from '@wucarson/amoebic-react';\n<Meter label=\"記憶體\" value={78} warn={75} danger={90} />\n\n<!-- Vue -->\nimport { Meter } from '@wucarson/amoebic-vue';\n<Meter label=\"記憶體\" :value=\"78\" :warn=\"75\" :danger=\"90\" />\n\n<!-- Angular：imports: [Meter] -->\n<div ccMeter label=\"記憶體\" [value]=\"78\" [warn]=\"75\" [danger]=\"90\"></div>\n\n<!-- 分段版（等級） -->\n<Meter label=\"訊號強度\" value={3} steps={4} />", wide: true, v: [
         ["正常","刻線是門檻（偏高、過高）","<div class=\"mts\" style=\"width:100%\"><div class=\"mt\" role=\"meter\" aria-label=\"磁碟空間\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"62\" aria-valuetext=\"62%，正常\"><span>磁碟空間</span><b><em class=\"mt-s\"><i>正常</i><i>偏高</i><i>過高</i></em><i class=\"num\">62%</i></b><div class=\"mt-b\" style=\"--p:62%\"><i></i><u style=\"--at:75%\"></u><u style=\"--at:90%\"></u></div></div></div>"],
@@ -12862,6 +12870,8 @@ ${stamp()}
         ["過高","跨過第二個門檻","<div class=\"mts\" style=\"width:100%\"><div class=\"mt bad\" role=\"meter\" aria-label=\"頻寬使用\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"93\" aria-valuetext=\"93%，過高\"><span>頻寬使用</span><b><em class=\"mt-s\"><i>正常</i><i>偏高</i><i>過高</i></em><i class=\"num\">93%</i></b><div class=\"mt-b\" style=\"--p:93%\"><i></i><u style=\"--at:75%\"></u><u style=\"--at:90%\"></u></div></div></div>"],
         ["分段","等級（越多越好）","<div class=\"mts\" style=\"width:100%\"><div class=\"mt\" role=\"meter\" aria-label=\"訊號強度\" aria-valuemin=\"0\" aria-valuemax=\"4\" aria-valuenow=\"3\" aria-valuetext=\"3 / 4，良好\"><span>訊號強度</span><b><em class=\"mt-s\"><i>良好</i><i>普通</i><i>微弱</i></em><i class=\"num\">3 / 4</i></b><div class=\"mt-b steps\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i></div></div></div>"],
         ["方塊","mt-b blocks：10 格一格 10%，大螢幕看大概","<div class=\"mts\" style=\"width:100%\"><div class=\"mt warn\" role=\"meter\" aria-label=\"CPU 負載\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"77\" aria-valuetext=\"77%，偏高\"><span>CPU 負載</span><b><em class=\"mt-s\"><i>正常</i><i>偏高</i><i>過高</i></em><i class=\"num\">77%</i></b><div class=\"mt-b blocks\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></div></div></div>"],
+        ["越大越好","goodHigh：低於門檻才警告","<div class=\"mts\" style=\"width:100%\"><div class=\"mt warn\" role=\"meter\" aria-label=\"電池電量\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"32\" aria-valuetext=\"32%，偏低\"><span>電池電量</span><b><em class=\"mt-s\"><i>正常</i><i>偏低</i><i>過低</i></em><i class=\"num\">32%</i></b><div class=\"mt-b\" style=\"--p:32%\"><i></i><u style=\"--at:40%\"></u><u style=\"--at:20%\"></u></div></div></div>"],
+        ["小數","decimals：固定小數位數","<div class=\"mts\" style=\"width:100%\"><div class=\"mt\" role=\"meter\" aria-label=\"系統可用率\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"99.95\" aria-valuetext=\"99.95%，正常\"><span>系統可用率</span><b><em class=\"mt-s\"><i>正常</i><i>偏低</i><i>過低</i></em><i class=\"num\">99.95%</i></b><div class=\"mt-b\" style=\"--p:99.95%\"><i></i><u style=\"--at:99.9%\"></u><u style=\"--at:99%\"></u></div></div></div>"],
       ] },
       'c-bars': { code: "<!-- React -->\nimport { BarChart } from '@wucarson/amoebic-react';\n<BarChart label=\"本週告警\" items={items} unit=\"件\" />\n\n<!-- Vue -->\nimport { BarChart } from '@wucarson/amoebic-vue';\n<BarChart label=\"本週告警\" :items=\"items\" unit=\"件\" />\n\n<!-- Angular：imports: [BarChart] -->\n<div ccBarChart label=\"本週告警\" [items]=\"items\" unit=\"件\"></div>" },
       'c-pie': { code: "<!-- React -->\nimport { PieChart } from '@wucarson/amoebic-react';\n<PieChart label=\"告警類型\" items={items} totalLabel=\"本月告警\" unit=\"件\" />\n\n<!-- Vue -->\nimport { PieChart } from '@wucarson/amoebic-vue';\n<PieChart label=\"告警類型\" :items=\"items\" total-label=\"本月告警\" unit=\"件\" />\n\n<!-- Angular：imports: [PieChart] -->\n<div ccPieChart label=\"告警類型\" [items]=\"items\" totalLabel=\"本月告警\" unit=\"件\"></div>" },
@@ -12988,6 +12998,8 @@ ${stamp()}
 <app-combo inputId="row-3-type" label="工作類型"
   [selfLabelled]="true"
   [items]="types" [(value)]="row.type" />`],
+          ['帶編號 With id', '畫面顯示名稱，選取後回傳編號', DD({ v: '變電站季度保養' }), `<!-- items = [{ value: 'P-101', label: '變電站季度保養' }, …] -->
+<div ccCombo [items]="projects" [(value)]="projectId" label="所屬專案"></div>`],
         ],
         s: [
           ['Closed', DD({ ph: '請選擇所屬專案' })],
@@ -13010,6 +13022,8 @@ ${stamp()}
 </app-form-field>`],
           ['單選 Single', '選一個就生效並關閉', MS({ t: '王小明', n: 0 }).replace('class="ph"', ''), `<app-multi-select noun="成員" [single]="true"
   [options]="members" [selected]="member()" (changed)="member.set($event)" />`],
+          ['帶編號 With id', '畫面顯示名稱，選取後回傳編號', MS({ t: '設計部、研發部', n: 2 }), `<!-- depts = [{ value: 'D01', label: '設計部' }, …] -->
+<div ccMultiSelect noun="部門" [options]="depts" [(value)]="deptIds"></div>`],
         ],
         s: [
           ['None', MS({ t: '全部部門', n: 0 })],
@@ -13976,6 +13990,7 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
         v: [
           ['欄位 Field', '值與說明；點了打開月曆', DP(), '<app-date-picker label="結束日期" [(value)]="due" help="預設為一週後" />'],
           ['展開 Open', '左側快捷、右側月曆；選了就生效', DP({ open: true }), '<!-- 快捷：今天、明天、一週後、月底（超出範圍的停用） -->'],
+          ['限制範圍 Range', 'min、max：範圍外的日期、快捷和換月都不能按', DP({ open: true, max: 27 }), '<app-date-picker label="結束日期" [(value)]="due" min="2026-11-13" max="2026-11-27" />'],
         ],
         s: [
           ['Closed', DP()],
@@ -14161,6 +14176,8 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
         ['min／max', 'number', '0／100', '範圍'],
         ['warn／danger', 'number', '—', '門檻：軌道上的小點；跨過時整個儀表換色'],
         ['unit', 'string', "''", '單位，例：%、°C'],
+        ['decimals', 'number', '0', '小數位數；功率因數 0.92 給 2'],
+        ['goodHigh', 'boolean', 'false', '越大越好（電池電量、良率）：低於門檻才警告'],
         ['size', "'sm' | 'md' | 'lg'", "'md'", 'sm：表格、側欄；lg：大螢幕的主角'],
       ],
       'c-meter': [
@@ -14171,7 +14188,8 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
         ['unit', 'string', "'%'", '單位'],
         ['steps', 'number', '—', '分段版：格數（訊號、強度等級）'],
         ['goodHigh', 'boolean', '分段版是', '越大越好：門檻改成小於等於'],
-        ['words', 'string[]', '正常／偏高／過高', '三個區間的文字'],
+        ['decimals', 'number', '最多 1 位', '固定小數位數'],
+        ['words', 'string[]', '正常／偏高／過高', '三個區間的文字；goodHigh 時預設：正常／偏低／過低'],
       ],
       'c-btn': [
         ['variant', "'default' | 'outline' | 'secondary' | 'ghost' | 'destructive' | 'link'", "'default'", '外觀。default＝主要（實心主色），一個畫面只放一個'],
@@ -14193,14 +14211,14 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
       'c-dd': [
         ['inputId', 'string', '—（必填）', '輸入框 id；外層 app-form-field 的 for 要對上'],
         ['label', 'string', '—（必填）', '欄位名稱，給展開鈕與清單念；不會命名輸入框'],
-        ['items', 'readonly string[]', '—（必填）', '選項'],
+        ['items', '(string | { value, label })[]', '—（必填）', '選項；給編號＋名稱時顯示 label、回傳 value'],
         ['[(value)]', 'string', "''", '目前值，雙向綁定'],
         ['placeholder', 'string', "''", '未選時的提示，寫「請選擇＋欄位名」'],
         ['invalid', 'boolean', 'false', '錯誤外框＋aria-invalid；訊息由 app-form-field 顯示'],
         ['selfLabelled', 'boolean', 'false', '沒有外部標籤時才開，改用 label 命名輸入框'],
       ],
       'c-ms': [
-        ['options', 'readonly string[]', '—（必填）', '選項'],
+        ['options', '(string | { value, label })[]', '—（必填）', '選項；給編號＋名稱時顯示 label、回傳 value'],
         ['selected', 'readonly string[]', '[]', '已選；空陣列＝全部'],
         ['(changed)', 'string[]', '—', '選取變更'],
         ['size', "'sm' | 'field'", "'sm'", 'sm＝頁首工具列；field＝篩選面板，跟欄位同寬'],

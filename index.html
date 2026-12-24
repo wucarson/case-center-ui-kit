@@ -1878,16 +1878,23 @@ textarea.edt-f { resize: none; field-sizing: content; min-height: 0; }
 .edt.bad > .edt-f, .edt-f[aria-invalid="true"] { border-color: var(--danger-fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 22%, transparent); }
 .edt[aria-busy="true"] > .edt-p { color: var(--muted); pointer-events: none; cursor: progress; }
 .edt[aria-busy="true"] > .edt-p > svg { opacity: 0; }
-.edt-x { display: block; margin-top: 4px; color: var(--danger-fg); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: 1.5; }
+.edt-x { display: block; margin: 4px 6px 0; color: var(--danger-fg); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: 1.5; }
 .edt-x:empty { display: none; }
 
 /* 工具列 Toolbar（.tbar，role="toolbar"）：一排低調按鈕作用在旁邊的內容上；方向鍵移動、Home／End 頭尾；切換鈕 aria-pressed；停用用 aria-disabled（方向鍵還走得到）。fl 浮動（選取多筆時的操作列）；v 直向 */
 .tbar { display: inline-flex; flex-wrap: nowrap; align-items: center; align-self: center; height: max-content; gap: 2px; max-width: 100%; padding: 4px; box-sizing: border-box; border: 1px solid var(--line); border-radius: calc(var(--r-md) + 4px); background: var(--tile); box-shadow: var(--raise); }
 .tbar .b2 { border-color: transparent; background: transparent; box-shadow: none; color: var(--muted); }
-.tbar .b2.hv { background: var(--soft); color: var(--ink); }
-@media (hover: hover) and (pointer: fine) { .tbar .b2:not([aria-disabled="true"]):hover { background: var(--soft); color: var(--ink); } }
+/* 滑過：只換淡底，不用一般按鈕的藍框；選中的保留選中色，停用的不變 */
+.tbar .b2.hv { background: var(--soft); border-color: transparent; color: var(--ink); }
 .tbar .b2[aria-pressed="true"] { background: var(--tint); color: var(--primary-dark); box-shadow: var(--inset); }
+.tbar .b2[aria-pressed="true"].hv { background: var(--tint); color: var(--primary-dark); }
 .tbar .b2.dng { color: var(--danger-fg); }
+.tbar .b2.dng.hv { background: var(--danger-bg); color: var(--danger-fg); }
+.tbar .b2[aria-disabled="true"].hv { background: transparent; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) {
+  .tbar .b2:not([aria-disabled="true"], [aria-pressed="true"], .dng):hover { background: var(--soft); color: var(--ink); }
+  .tbar .b2.dng:hover { background: var(--danger-bg); }
+}
 .tbar .b2[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 .tbar-s { flex: none; width: 1px; height: 20px; margin: 0 4px; background: var(--line); }
 .tbar-t { padding: 0 8px; color: var(--ink); font-size: calc(13px * var(--fs-k) * var(--rk, 1)); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -1908,8 +1915,9 @@ textarea.edt-f { resize: none; field-sizing: content; min-height: 0; }
 .xpd-b.is-focus, .xpd-b:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
 
 /* 返回頂端 Back to top（.to-top）：捲過約兩個畫面才浮出，回到上方收起；平滑捲回（減少動態時直接跳）；放在捲動區裡用 .in（貼在區塊右下角） */
-.to-top.in { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--card-edge); color: var(--ink); cursor: pointer; }
-.to-top.in svg { fill: currentColor; }
+.to-top { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--card-edge); color: var(--ink); cursor: pointer; }
+.to-top.in { position: absolute; right: 12px; bottom: 12px; z-index: 2; }
+.to-top svg { fill: currentColor; }
 .to-top.hv { background: var(--card); }
 .to-top.is-focus, .to-top:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .tt-box { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--field); overflow: hidden; }
@@ -2697,7 +2705,7 @@ a.sd-it { text-decoration: none; }   /* 有網址的項目是 <a>，外觀和沒
 .cell.held.live .btn, .cell.held.live .b2 { cursor: pointer; transition: transform calc(.25s * var(--dur)) var(--spring), filter calc(.2s * var(--dur)), background calc(.2s * var(--dur)), border-color calc(.2s * var(--dur)); }
 .cell.held.live .btn:hover { filter: brightness(.92); }
 .cell.held.live .btn:active, .cell.held.live .b2:active { transform: scale(.96); }
-.cell.held.live .b2:hover { background: var(--tint); border-color: var(--primary); }
+.cell.held.live .b2:where(:not(.tbar *)):hover { background: var(--tint); border-color: var(--primary); }
 .cell.held.live .b2.dng:hover { background: var(--danger-bg); border-color: var(--danger-fg); }
 .cell.held.live :is(.seg span, .tgr, .ck, .rad, .starb, .tab, .dtab, nav span, .chip u, .dd-t, .dd-m div, .ms-t, .ms-f u, .mn-h .b2, .mn-i:not(.dis), .dl-r .b2, .dl-a span, .ip-b, .btn.hold, .sd-it, .sd-tg, .sd-brand, .th[data-k], .up, .stack, .bar, .hc, .pie .sg, .pie-r, .toasts, .co, .tp-col u, .dp-f, .dp-pre span, .dp-g span:not(.off), .ps span) { cursor: pointer; }
 .cell.held.live :is(.tab, .dtab, .rad, .ck):hover { color: var(--ink); }
@@ -4446,7 +4454,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     <section class="cell" id="c-lbl">
       <header>標籤<em>label</em></header>
       <div class="body"><div class="lbl-demo">
-        <div class="lbls"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><span>前端</span><b id="lbl-n">12</b></span><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><span>後端</span><b>8</b></span><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><span>設計</span><b>5</b></span></div>
+        <div class="lbls"><span class="lbl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><span>前端</span><b id="lbl-n">12</b></span><span class="lbl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><span>後端</span><b>8</b></span><span class="lbl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><span>設計</span><b>5</b></span></div>
         <div class="lbls"><span class="lbl pri">新增</span><span class="lbl ok">改進</span><span class="lbl warn">修正</span><span class="lbl bad">移除</span></div>
         <div class="lbls"><span class="lbl ol pill sm">v0.15.0</span><span class="lbl ol pri pill sm">Beta</span><span class="lbl sm" title="桃園觀音二期太陽能案場（屋頂型）" style="max-width:150px"><span>桃園觀音二期太陽能案場（屋頂型）</span></span></div>
       </div></div>
@@ -4586,7 +4594,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
 
     <section class="cell" id="c-xpd">
       <header>展開全文<em>expand</em></header>
-      <div class="body"><div class="xpd" id="xpd-1"><p class="xpd-c" id="xpd-c1">案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。</p><button type="button" class="xpd-b" aria-expanded="false" aria-controls="xpd-c1"><span>展開全文</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+      <div class="body"><div class="xpd" id="xpd-1"><div class="xpd-c" id="xpd-c1">案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。</div><button type="button" class="xpd-b" aria-expanded="false" aria-controls="xpd-c1"><span>展開全文</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
     </section>
 
     <section class="cell w2" id="c-upt">
@@ -4628,8 +4636,8 @@ body.reduce #wall > .cell::after { animation: none !important; }
     <section class="cell" id="c-tbar">
       <header>工具列<em>toolbar</em></header>
       <div class="body"><div class="tbar-demo">
-        <div class="tbar" role="toolbar" aria-label="告警列表" id="tbar-1"><span class="b2 ico" role="button" tabindex="-1" aria-label="重新整理" tabindex="0"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span><span class="b2 ico" role="button" tabindex="-1" aria-label="匯出"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"/><path d="M5 14v5h14v-5"/></svg></span><span class="b2 ico" role="button" tabindex="-1" aria-label="欄位"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M10 5v14M15 5v14"/></svg></span><i class="tbar-s" aria-hidden="true"></i><span class="b2 ico" role="button" tabindex="-1" aria-label="列表檢視" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></span><span class="b2 ico" role="button" tabindex="-1" aria-label="卡片檢視" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><i class="tbar-s" aria-hidden="true"></i><span class="b2 ico" role="button" tabindex="-1" aria-label="全螢幕" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span></div>
-        <div class="tbar fl" role="toolbar" aria-label="已選取的告警" id="tbar-2"><span class="tbar-t" id="tbar-n">已選 3 筆</span><i class="tbar-s" aria-hidden="true"></i><span class="b2" role="button" tabindex="0"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>指派</span><span class="b2 ico" role="button" tabindex="-1" aria-label="匯出"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"/><path d="M5 14v5h14v-5"/></svg></span><span class="b2 ico dng" role="button" tabindex="-1" aria-label="刪除"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></span></div>
+        <div class="tbar" role="toolbar" aria-label="告警列表" id="tbar-1"><span class="b2 ico" role="button" tabindex="-1" aria-label="重新整理" tabindex="0"><svg class="ic" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></svg></span><span class="b2 ico" role="button" tabindex="-1" aria-label="匯出"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"/><path d="M5 14v5h14v-5"/></svg></span><span class="b2 ico" role="button" tabindex="-1" aria-label="欄位"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M10 5v14M15 5v14"/></svg></span><i class="tbar-s" aria-hidden="true"></i><span class="b2 ico" role="button" tabindex="-1" aria-label="列表檢視" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></span><span class="b2 ico" role="button" tabindex="-1" aria-label="卡片檢視" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><i class="tbar-s" aria-hidden="true"></i><span class="b2 ico" role="button" tabindex="-1" aria-label="全螢幕" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span></div>
+        <div class="tbar fl" role="toolbar" aria-label="已選取的告警" id="tbar-2"><span class="tbar-t" id="tbar-n">已選 3 筆</span><i class="tbar-s" aria-hidden="true"></i><span class="b2" role="button" tabindex="0"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>指派</span><span class="b2 ico" role="button" tabindex="-1" aria-label="匯出"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"/><path d="M5 14v5h14v-5"/></svg></span><span class="b2 ico dng" role="button" tabindex="-1" aria-label="刪除"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span></div>
       </div></div>
     </section>
 
@@ -4682,8 +4690,8 @@ body.reduce #wall > .cell::after { animation: none !important; }
     <section class="cell" id="c-edt">
       <header>行內編輯<em>editable</em></header>
       <div class="body"><div class="edt-demo">
-        <div class="edt-row"><span class="edt-l" id="edt-l1">案場名稱</span><span class="edt" id="edt-1"><button type="button" class="edt-p" aria-labelledby="edt-l1 edt-v1"><span id="edt-v1">桃園觀音二期</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><input class="edt-f" type="text" value="桃園觀音二期" aria-labelledby="edt-l1" required maxlength="30" tabindex="-1"></span></div>
-        <div class="edt-row"><span class="edt-l" id="edt-l2">備註</span><span class="edt" id="edt-2" data-ph="加上備註"><button type="button" class="edt-p" aria-labelledby="edt-l2 edt-v2"><span id="edt-v2" class="edt-ph">加上備註</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><textarea class="edt-f" rows="1" aria-labelledby="edt-l2" maxlength="200" tabindex="-1"></textarea></span></div>
+        <div class="edt-row"><span class="edt-l" id="edt-l1">案場名稱</span><span class="edt" id="edt-1"><button type="button" class="edt-p" aria-labelledby="edt-l1 edt-v1"><span id="edt-v1">桃園觀音二期</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button><input class="edt-f" type="text" value="桃園觀音二期" aria-labelledby="edt-l1" required maxlength="30" tabindex="-1"></span></div>
+        <div class="edt-row"><span class="edt-l" id="edt-l2">備註</span><span class="edt" id="edt-2" data-ph="加上備註"><button type="button" class="edt-p" aria-labelledby="edt-l2 edt-v2"><span id="edt-v2" class="edt-ph">加上備註</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button><textarea class="edt-f" rows="1" aria-labelledby="edt-l2" maxlength="200" tabindex="-1"></textarea></span></div>
         <div class="edt-row"><span class="edt-l" id="edt-l3">案場編號</span><span class="edt"><button type="button" class="edt-p" disabled aria-labelledby="edt-l3 edt-v3"><span id="edt-v3">TY-0428</span></button></span></div>
       </div></div>
     </section>
@@ -8925,7 +8933,7 @@ void main(){
   /* ── Master UI 第一批：行內編輯、工具列、展開全文、返回頂端、區間輸入框的共用行為（整頁委派，詳細頁的樣本也能用） ── */
   const reduceMo = () => document.body.classList.contains('reduce') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 行內編輯：開啟時欄位帶目前的值並全選；Enter 存（多行：Ctrl／⌘＋Enter）、Esc 取消、離開欄位存；不合規定（必填、長度）時 Enter 留在欄位並說明，離開則還原
-  const edtSay = (ed, msg) => { let x = ed.nextElementSibling?.classList.contains('edt-x') ? ed.nextElementSibling : null; if (!x && msg) { x = document.createElement('span'); x.className = 'edt-x'; x.setAttribute('role', 'alert'); ed.after(x); } if (x) x.textContent = msg || ''; };
+  const edtSay = (ed, msg) => { let x = ed.querySelector('.edt-x'); if (!x && msg) { x = document.createElement('span'); x.className = 'edt-x'; x.setAttribute('role', 'alert'); ed.append(x); } if (x) x.textContent = msg || ''; };
   const edtOpen = (ed) => {
     const p = ed.querySelector('.edt-p'), f = ed.querySelector('.edt-f'); if (!p || !f || p.disabled || ed.getAttribute('aria-busy') === 'true') return;
     f.value = ed.dataset.v ?? (p.querySelector('.edt-ph') ? '' : p.firstElementChild?.textContent ?? ''); ed.dataset.v = f.value;
@@ -8933,7 +8941,7 @@ void main(){
   };
   const edtClose = (ed, save, keepFocus = true) => {
     const p = ed.querySelector('.edt-p'), f = ed.querySelector('.edt-f'), t = p.firstElementChild;
-    if (save) { if (!f.checkValidity()) { f.setAttribute('aria-invalid', 'true'); edtSay(ed, f.validity.valueMissing ? '不能空白' : f.validationMessage); return false; } ed.dataset.v = f.value; }
+    if (save) { if (f.required && !f.value.trim()) f.value = ''; if (!f.checkValidity()) { f.setAttribute('aria-invalid', 'true'); edtSay(ed, f.validity.valueMissing ? '不能空白' : f.validationMessage); return false; } ed.dataset.v = f.value; }
     f.removeAttribute('aria-invalid'); edtSay(ed, ''); f.tabIndex = -1;
     const v = ed.dataset.v ?? ''; t.textContent = v || ed.dataset.ph || ''; t.classList.toggle('edt-ph', !v);
     ed.classList.remove('on'); if (keepFocus) p.focus({ preventScroll: true });
@@ -8979,7 +8987,7 @@ void main(){
   document.addEventListener('click', (e) => { const b = e.target.closest?.('.xpd-b'); if (b) xpdToggle(b.closest('.xpd')); });
 
   // 返回頂端（放在捲動區裡的 .to-top.in）：捲過一個區塊高度才出現，點了平滑捲回
-  const topSync = (sc, bt) => { const on = sc.scrollTop > sc.clientHeight * .9; bt.classList.toggle('show', on); bt.tabIndex = on ? 0 : -1; bt.setAttribute('aria-hidden', String(!on)); };
+  const topSync = (sc, bt) => { const on = sc.scrollTop > sc.clientHeight; bt.classList.toggle('show', on); bt.tabIndex = on ? 0 : -1; bt.setAttribute('aria-hidden', String(!on)); };
   document.addEventListener('scroll', (e) => { const sc = e.target; if (!(sc instanceof Element) || !sc.classList.contains('tt-sc')) return; const bt = sc.parentElement.querySelector('.to-top.in'); if (bt) topSync(sc, bt); }, true);
   document.addEventListener('click', (e) => { const bt = e.target.closest?.('.to-top.in'); if (!bt) return; const sc = bt.parentElement.querySelector('.tt-sc'); sc.scrollTo({ top: 0, behavior: reduceMo() ? 'auto' : 'smooth' }); sc.focus({ preventScroll: true }); });
 
@@ -12213,19 +12221,19 @@ ${stamp()}
     const SLD = (v, o = {}) => '<label class="sld-w"><span>' + (o.label || '透明度') + '</span>' + (o.noVal ? '' : '<b>' + v + '%</b>') + '<input class="sld' + (o.cls ? ' ' + o.cls : '') + '" type="range" min="0" max="100" step="5" value="' + v + '" style="--v:' + (v / 100) + '"' + (o.dis ? ' disabled' : '') + '></label>';
     const RNG = (a, b, o = {}) => '<div class="sld-w" role="group" aria-label="價格區間"><span>價格</span><b>$' + a + ' – $' + b + '</b><div class="rng' + (o.dis ? ' dis' : '') + '" style="--a:' + (a / 500) + ';--b:' + (b / 500) + '"><input class="sld" type="range" min="0" max="500" step="10" value="' + a + '" aria-label="最低價格" aria-valuetext="$' + a + '"' + (o.dis ? ' disabled' : '') + '><input class="sld" type="range" min="0" max="500" step="10" value="' + b + '" aria-label="最高價格" aria-valuetext="$' + b + '"' + (o.dis ? ' disabled' : '') + '></div></div>';
     // Master UI 第一批的規格樣本：標籤、分隔線、行內編輯、工具列、展開全文、返回頂端、區間輸入框
-    const LB_T = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg>';
+    const LB_T = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg>';
     const LBL = (t, cls = '', o = {}) => '<span class="lbl' + (cls ? ' ' + cls : '') + '"' + (o.title ? ' title="' + o.title + '"' : '') + (o.w ? ' style="max-width:' + o.w + 'px"' : '') + '>' + (o.ic ? LB_T : '') + '<span>' + t + '</span>' + (o.n != null ? '<b>' + o.n + '</b>' : '') + '</span>';
     const LBS = (...a) => '<div class="lbls">' + a.join('') + '</div>';
-    const EDT_PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
-    const EDT = (v, o = {}) => '<div style="font-size:14px;line-height:1.5;color:var(--ink)"><span class="edt' + (o.on ? ' on' : '') + (o.bad ? ' bad' : '') + '"' + (o.busy ? ' aria-busy="true"' : '') + (o.ph ? ' data-ph="' + o.ph + '"' : '') + '><button type="button" class="edt-p' + (o.cls ? ' ' + o.cls : '') + '" aria-label="案場名稱：' + (v || o.ph || '') + '"' + (o.dis ? ' disabled' : '') + '><span' + (v ? '' : ' class="edt-ph"') + '>' + (v || o.ph || '') + '</span>' + (o.dis ? '' : EDT_PEN) + '</button>' + (o.multi ? '<textarea class="edt-f" rows="2" aria-label="備註" tabindex="-1">' + (o.typed ?? v) + '</textarea>' : '<input class="edt-f" type="text" value="' + (o.typed ?? v) + '" aria-label="案場名稱" required maxlength="30" tabindex="-1"' + (o.bad ? ' aria-invalid="true"' : '') + '>') + '</span>' + (o.bad ? '<span class="edt-x" role="alert">' + o.bad + '</span>' : '') + '</div>';
-    const TB_I = {"refresh":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M20 11a8 8 0 1 0-2.3 5.7\"/><path d=\"M20 5v6h-6\"/></svg>","export":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 4v11M7.5 8.5L12 4l4.5 4.5\"/><path d=\"M5 14v5h14v-5\"/></svg>","cols":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M10 5v14M15 5v14\"/></svg>","list":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M9 7h11M9 12h11M9 17h11\"/><path d=\"M4.5 7h.01M4.5 12h.01M4.5 17h.01\"/></svg>","grid":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>","full":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5\"/></svg>","user":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20a7 7 0 0 1 14 0\"/></svg>","trash":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13\"/></svg>","tag":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h7l9 9-7 7-9-9z\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.3\"/></svg>"};
+    const EDT_PEN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>';
+    const EDT = (v, o = {}) => '<div style="font-size:14px;line-height:1.5;color:var(--ink)"><span class="edt' + (o.on ? ' on' : '') + (o.bad ? ' bad' : '') + '"' + (o.busy ? ' aria-busy="true"' : '') + (o.ph ? ' data-ph="' + o.ph + '"' : '') + '><button type="button" class="edt-p' + (o.cls ? ' ' + o.cls : '') + '" aria-label="案場名稱：' + (v || o.ph || '') + '"' + (o.dis ? ' disabled' : '') + '><span' + (v ? '' : ' class="edt-ph"') + '>' + (v || o.ph || '') + '</span>' + (o.dis ? '' : EDT_PEN) + '</button>' + (o.multi ? '<textarea class="edt-f" rows="2" aria-label="備註" tabindex="-1">' + (o.typed ?? v) + '</textarea>' : '<input class="edt-f" type="text" value="' + (o.typed ?? v) + '" aria-label="案場名稱" required maxlength="30" tabindex="-1"' + (o.bad ? ' aria-invalid="true"' : '') + '>') + (o.bad ? '<span class="edt-x" role="alert">' + o.bad + '</span>' : '') + '</span></div>';
+    const TB_I = {"refresh":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4\"/></svg>","export":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M12 4v11M7.5 8.5L12 4l4.5 4.5\"/><path d=\"M5 14v5h14v-5\"/></svg>","cols":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M10 5v14M15 5v14\"/></svg>","list":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M9 7h11M9 12h11M9 17h11\"/><path d=\"M4.5 7h.01M4.5 12h.01M4.5 17h.01\"/></svg>","grid":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>","full":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5\"/></svg>","user":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20a7 7 0 0 1 14 0\"/></svg>","trash":"<svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3\"/></svg>","tag":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h7l9 9-7 7-9-9z\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.3\"/></svg>"};
     const TBB = (ic, label, x = '', cls = '') => '<span class="b2 ico' + (cls ? ' ' + cls : '') + '" role="button" tabindex="' + (x.includes('tabindex="0"') ? 0 : -1) + '" aria-label="' + label + '"' + x.replace(' tabindex="0"', '') + '>' + TB_I[ic] + '</span>';
     const TBS = '<i class="tbar-s" aria-hidden="true"></i>';
     const TBAR = (o = {}) => '<div class="tbar' + (o.v ? ' v' : '') + '" role="toolbar" aria-label="告警列表"' + (o.v ? ' aria-orientation="vertical"' : '') + '>' + TBB('refresh', '重新整理', ' tabindex="0"', o.st === 'hv' ? 'hv' : o.st === 'focus' ? 'is-focus' : '') + TBB('export', '匯出') + (o.st ? '' : TBB('cols', '欄位')) + TBS + TBB('list', '列表檢視', ' data-group="view" aria-pressed="' + (o.grid ? 'false' : 'true') + '"') + TBB('grid', '卡片檢視', ' data-group="view" aria-pressed="' + (o.grid ? 'true' : 'false') + '"', o.st === 'press' ? 'is-press' : '') + (o.st ? '' : TBS + TBB('full', '全螢幕', ' aria-disabled="true"')) + '</div>';
     const TBFL = (n = 3) => '<div class="tbar fl" role="toolbar" aria-label="已選取的告警"><span class="tbar-t">已選 ' + n + ' 筆</span>' + TBS + '<span class="b2" role="button" tabindex="0">' + TB_I.user + '指派</span><span class="b2" role="button" tabindex="-1">' + TB_I.export + '匯出</span>' + TBB('trash', '刪除', '', 'dng') + '</div>';
     const XPD_T = '案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。';
     let xpdK = 0;
-    const XPD = (o = {}) => { const id = 'xpd-s' + (++xpdK); return '<div class="xpd over' + (o.open ? ' open' : '') + '"' + ' style="max-width:420px' + (o.n ? ';--xpd-n:' + o.n : '') + '"><p class="xpd-c" id="' + id + '">' + (o.t || XPD_T) + '</p><button type="button" class="xpd-b' + (o.cls ? ' ' + o.cls : '') + '" aria-expanded="' + !!o.open + '" aria-controls="' + id + '"><span>' + (o.open ? '收合' : '展開全文') + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>'; };
+    const XPD = (o = {}) => { const id = 'xpd-s' + (++xpdK); return '<div class="xpd over' + (o.open ? ' open' : '') + '"' + ' style="max-width:420px' + (o.n ? ';--xpd-n:' + o.n : '') + '"><div class="xpd-c" id="' + id + '">' + (o.t || XPD_T) + '</div><button type="button" class="xpd-b' + (o.cls ? ' ' + o.cls : '') + '" aria-expanded="' + !!o.open + '" aria-controls="' + id + '"><span>' + (o.open ? '收合' : '展開全文') + '</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>'; };
     const TOP_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l7 7-1.4 1.4-4.6-4.6v11.2h-2V8.3l-4.6 4.6L5 11.5z"/></svg>';
     const TOPB = (o = {}) => '<div class="tt-box" style="width:100%;max-width:360px;height:160px"><div class="tt-sc" tabindex="0" aria-label="告警紀錄"><ol class="top-li" style="margin:0;padding:8px 12px 8px 36px;font-size:13px;line-height:2;color:var(--ink)">' + ["A-1042 逆變器溫度過高","A-1041 通訊中斷 3 分鐘","A-1040 日照計讀值異常","A-1039 電表回傳延遲","A-1038 逆變器重新啟動","A-1037 直流側絕緣偏低","A-1036 排程巡檢完成","A-1035 監控主機更新","A-1034 風速計校正完成","A-1033 告警門檻調整","A-1032 電池櫃溫度回穩","A-1031 每日報表產出","A-1030 案場連線恢復","A-1029 逆變器韌體更新"].map((r) => '<li>' + r + '</li>').join('') + '</ol></div><button type="button" class="to-top in' + (o.show === false ? '' : ' show') + (o.cls ? ' ' + o.cls : '') + '" aria-label="回到頂端"' + (o.show === false ? ' tabindex="-1" aria-hidden="true"' : '') + '>' + TOP_UP + '</button></div>';
     const RNGI = (a, b, o = {}) => '<div class="sld-w" role="group" aria-label="告警門檻區間" data-unit="%"><span>告警門檻</span><b>' + a + '% – ' + b + '%</b><div class="rng" style="--a:' + (a / 100) + ';--b:' + (b / 100) + '"><input class="sld" type="range" min="0" max="100" step="5" value="' + a + '" aria-label="最低門檻" aria-valuetext="' + a + '%"><input class="sld" type="range" min="0" max="100" step="5" value="' + b + '" aria-label="最高門檻" aria-valuetext="' + b + '%"></div><div class="rng-in">' + B4.num({ v: a, min: 0, max: 100, step: 5, unit: '%', label: '最低門檻', sm: true, w: 5 }) + '<i aria-hidden="true"></i>' + B4.num({ v: b, min: 0, max: 100, step: 5, unit: '%', label: '最高門檻', sm: true, w: 5 }) + '</div><div class="rng-n" aria-live="polite">' + (o.note || '') + '</div></div>';
@@ -13204,12 +13212,18 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
   <ToolbarButton icon="refresh" label="重新整理" />
   <ToolbarButton icon="export" label="匯出" />
   <ToolbarSeparator />
-  <ToolbarButton icon="list" label="列表檢視" v-model:pressed="isList" />
+  <ToolbarButton icon="list" label="列表檢視" :pressed="view === 'list'" @click="view = 'list'" />
+  <ToolbarButton icon="grid" label="卡片檢視" :pressed="view === 'grid'" @click="view = 'grid'" />
 </Toolbar>
+<!-- 單獨的開關：v-model:pressed="on" -->
 
 <!-- Angular -->
-<div ccToolbar label="告警列表">…</div>`],
-          ['浮動 Floating', '選取多筆時浮出；最前面寫選了幾筆', TBFL(), '<Toolbar label="已選取的告警" floating>…</Toolbar>'],
+<div ccToolbar label="告警列表">
+  <button ccToolbarButton icon="refresh" label="重新整理" (click)="reload()"></button>
+  <i ccToolbarSeparator></i>
+  <button ccToolbarButton icon="list" label="列表檢視" [(pressed)]="on"></button>
+</div>`],
+          ['浮動 Floating', '選取多筆時浮出；最前面寫選了幾筆', TBFL(), '<Toolbar label="已選取的告警" floating><ToolbarText>已選 3 筆</ToolbarText><ToolbarSeparator /><ToolbarButton icon="user" label="指派" show-label />…</Toolbar>'],
           ['直向 Vertical', '畫布、地圖旁；方向鍵改用上下', TBAR({ v: 1 }), '<Toolbar label="地圖工具" vertical>…</Toolbar>'],
         ],
         s: [

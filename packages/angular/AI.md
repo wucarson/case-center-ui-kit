@@ -60,11 +60,12 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 區塊標題＋動作（section-actions） | `.ly-panel-head`＋`<button ccButton>`（Button） | 卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。 |
 | 表單操作列（form-actions） | `<button ccButton>`（Button）＋`<button ccButton>`（Button） | 表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。 |
 
-## 元件（65 個）
+## 元件（71 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
 |---|---|---|---|
 | 摺疊面板（accordion） | `<div ccAccordion>`（Accordion） | 常見問題、設定分組；次要、不必一次看完的內容。 | 每列都要看 → 直接展開寫在頁面上；切換不同內容 → `<div ccTabs>`（Tabs） |
 | 頭像群組（avatar-group） | `<div ccAvatarGroup>`（AvatarGroup） | 列表、卡片上的負責人、成員。 | 需要看到完整名單 → `<div ccDataTable>`（DataTable） |
+| 返回頂端（back-to-top） | `<button ccBackToTop>`（BackToTop） | 長列表、長表單、文件頁；可捲動的區塊。 | 一兩個畫面高的頁面 → 不用加 |
 | 全寬公告條（banner） | `<div ccBanner>`（Banner） | 影響整個系統的訊息：維護預告、新版本上線、通訊中斷、資料延遲。 | 只跟頁面某一區有關的提示 → `<div ccCallout>`（Callout）；操作結果的短暫回饋 → `<div ccToaster>`（Toaster） |
 | 長條圖（bar-chart） | `<div ccBarChart>`（BarChart） | 比較各類別的數量（每天告警數、各站點件數）。 | 看隨時間的趨勢 → `<div ccLineChart>`（LineChart）；每根要再分組成 → `<div ccStackedChart>`（StackedChart）；類別超過 12 個或要精確比對 → `<div ccDataTable>`（DataTable） |
 | 麵包屑（breadcrumb） | `<div ccBreadcrumb>`（Breadcrumb） | 兩層以上的頁面：詳情頁、設定子頁。 | 只有一層 → 不放；同層切換 → `<div ccTabs>`（Tabs） |
@@ -80,9 +81,12 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 日期選擇（date-picker） | `<div ccDatePicker>`（DatePicker） | 選一天，例：到期日、結束日期。 | 要選一段期間 → `<div ccPeriodPicker>`（PeriodPicker） |
 | 詳情頁籤（detail-tabs） | `<div ccDetailTabs>`（DetailTabs） | 專案、案件詳情頁的主要分區。 | 列表的篩選分類 → `<div ccTabs>`（Tabs） |
 | 確認對話框（dialog） | `<div ccConfirmDialog>`（ConfirmDialog） | 刪除、結案等不能復原或影響範圍大的動作。 | 可以復原 → toast（附「復原」） |
+| 分隔線（divider） | `<hr ccDivider>`（Divider） | 表單、詳情的分段；一排數字之間（直向）；「或」等替代選項之間。 | 只是要空一點 → 加間距；可以拖動的分隔 → `<div ccSplitter>`（Splitter） |
 | 拖移排序（drag-sort） | `<div ccDragSort>`（DragSort） | 欄位顯示順序、覆核順序。 | 跨群組移動 → menu（「移動到…」） |
 | 側邊抽屜（drawer） | `<div ccDrawer>`（Drawer） | 列表點一列看詳情；手機的篩選面板。 | 必須先決定才能繼續 → `<div ccConfirmDialog>`（ConfirmDialog）；只是補充說明 → `<div ccInfoPopover>`（InfoPopover） |
+| 行內編輯（editable） | `<span ccEditable>`（Editable） | 詳情頁的名稱、備註；表格裡的單一欄位。 | 好幾個欄位一起存 → `<div ccFormField>`（FormField）；值很少改又很重要 → 放到編輯頁 |
 | 空狀態（empty-state） | `<div ccEmptyState>`（EmptyState） | 列表、表格、面板沒有資料時。 | 只是某一個欄位沒有值 → 直接顯示「—」 |
+| 展開全文（expand） | `<div ccExpand>`（Expand） | 案場說明、備註、事件描述；卡片裡長短不一的文字。 | 分好段的內容 → `<div ccAccordion>`（Accordion）；重要的警示 → 全部顯示 |
 | 篩選標籤（filter-chips） | `<div ccFilterChips>`（FilterChips） | 列表頁的篩選列。 | 選擇條件本身 → `<div ccMultiSelect>`（MultiSelect） |
 | 表單欄位（form-field） | `<div ccFormField>`（FormField）、`<input ccFieldControl>`（FieldControl） | 表單裡的文字輸入；下拉、多選放進來時也用同一個外框。單選、勾選清單、日期要標籤與錯誤訊息時，用群組（group）。 | 系統帶入、不能修改的值 → form-field 的唯讀狀態（.ro）；從固定選項挑一個 → `<div ccCombo>`（Combo） |
 | 儀表（gauge） | `<div ccGauge>`（Gauge） | CPU、溫度、負載率等有上下限的即時值；一個畫面 3–4 個以內。 | 沒有上限或要看變化 → `<div ccStatTrend>`（StatTrend）；多個項目並排比較、表格列或空間有限 → `<div ccMeter>`（Meter） |
@@ -90,6 +94,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 按住確認（hold-to-confirm） | `<div ccHoldConfirm>`（HoldConfirm） | 結案、送出審核這類不可逆、但不需要輸入資訊的動作。 | 偶爾才做的刪除 → `<div ccConfirmDialog>`（ConfirmDialog） |
 | 資訊提示（info-popover） | `<div ccInfoPopover>`（InfoPopover） | 指標的算法、欄位的意思等補充說明。 | 一定要讀到的資訊 → callout，直接寫在畫面上 |
 | 按鍵（kbd） | `<div ccKbd>`（Kbd） | 快捷鍵說明；選單、提示旁的快捷鍵。 | 指令、檔名等文字 → code |
+| 標籤（label） | `<span ccLabel>`（Label） | 分類、類型、版本；更新紀錄的新增／改進／修正；旁邊帶數量。 | 案件、工單的狀態 → `<span ccStatusBadge>`（StatusBadge）；要點選來篩選 → `<div ccFilterChips>`（FilterChips） |
 | 折線圖（line-chart） | `<div ccLineChart>`（LineChart） | 看隨時間的趨勢（每月告警數、每小時負載）；同一時間軸、單位不同的量也可以同圖（發電量、日射量、PR）。 | 類別比較、沒有時間順序 → `<div ccBarChart>`（BarChart）；要看組成 → `<div ccStackedChart>`（StackedChart）；超過 4 條線或 3 種單位（或拆成多張小圖） → `<div ccDataTable>`（DataTable） |
 | 列表項目（list-item） | `<li ccListItem>`（ListItem） | 通知、公告、活動紀錄這類一列一則訊息的資料。 | 欄位多、要排序或比對 → `<div ccDataTable>`（DataTable）；案件、工單的變更紀錄 → `<div ccTimeline>`（Timeline） |
 | 標記（mark） | `<mark ccMark>`（Mark） | 搜尋結果、篩選後的清單；一頁的重點詞。 | 強調重要 → strong；狀態、數量 → `<span ccStatusBadge>`（StatusBadge） |
@@ -108,7 +113,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 分段切換（segmented） | `<div ccSegmented>`（Segmented） | 切換檢視、時間範圍等短選項。 | 選項文字長或需要說明 → `<div ccRadioGroup>`（RadioGroup） |
 | 側邊選單（sidebar） | `<div ccSidebar>`（Sidebar） | 全站主要導覽。 | 同一頁內切換內容 → `<div ccTabs>`（Tabs） |
 | 骨架（skeleton） | `<div ccSkeleton>`（Skeleton） | 人員列、卡片等載入中的佔位。 | 很快完成的動作（例：儲存） → button 的送出中狀態（.is-load） |
-| 滑桿（slider） | `<div ccSlider>`（Slider） | 透明度、音量、縮放；價格、日期等區間篩選。 | 要輸入精確數字 → form-field（數字欄位）；只有幾個選項 → `<div ccSegmented>`（Segmented） |
+| 滑桿（slider） | `<div ccSlider>`（Slider） | 透明度、音量、縮放；價格、日期等區間篩選。 | 單一值要輸入精確數字 → `<div ccNumberInput>`（NumberInput）；只有幾個選項 → `<div ccSegmented>`（Segmented） |
 | 迷你趨勢線（sparkline） | `<div ccSparkline>`（Sparkline） | 表格、清單、統計卡或句子裡看走勢（各站點負載、近 24 小時）。 | 要讀精確數值或比較多條線 → `<div ccLineChart>`（LineChart）；只看目前值落在哪個區間 → `<div ccGauge>`（Gauge） |
 | 載入中（spinner） | `<div ccSpinner>`（Spinner） | 按鈕送出中、檢查中；卡片、表格重新抓資料。 | 知道完成比例 → `<div ccProgress>`（Progress）；第一次載入、還沒有內容 → `<div ccSkeleton>`（Skeleton） |
 | 分隔欄（splitter） | `<div ccSplitter>`（Splitter） | 清單＋詳情、地圖＋設備清單這種要自己調寬度的兩欄。 | 固定的側欄 → `<div ccSidebar>`（Sidebar）；暫時打開的詳情 → `<div ccDrawer>`（Drawer） |
@@ -124,6 +129,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 時間選擇（time-picker） | `<div ccTimePicker>`（TimePicker） | 選一個時間點，例：開始時間、提醒時間。 | 要選一段期間 → `<div ccPeriodPicker>`（PeriodPicker） |
 | 歷程（timeline） | `<div ccTimeline>`（Timeline） | 案件、工單的變更紀錄。 | 需要有人處理的待辦 → toast 提醒，或另外的通知中心 |
 | 提示（toast） | `<div ccToaster>`（Toaster）、`toast()` | 儲存、送出、移除之後告知結果；可附「復原」。 | 要使用者先確認才繼續 → `<div ccConfirmDialog>`（ConfirmDialog） |
+| 工具列（toolbar） | `<div ccToolbar>`（Toolbar）、`<button ccToolbarButton>`（ToolbarButton）、`<i ccToolbarSeparator>`（ToolbarSeparator）、`<span ccToolbarText>`（ToolbarText） | 表格、圖表上方的重新整理、匯出、欄位；選取多筆時浮出的操作列；畫布旁的直向工具。 | 網站導覽 → `<div ccSidebar>`（Sidebar）；只有一兩個動作 → `<button ccButton>`（Button） |
 | 提示（tooltip） | `<div ccTooltip>`（Tooltip） | 只有圖示的按鈕、縮寫或被截斷的文字。 | 要點的內容（連結、按鈕）或一句以上的說明 → `<div ccInfoPopover>`（InfoPopover）；一定要讀到的資訊 → callout，直接寫在畫面上 |
 | 樹狀清單（tree） | `<ul ccTree>`（Tree） | 案場 → 變電站 → 設備、組織架構、文件分類；側欄的多層篩選。 | 只有一層 → `<li ccListItem>`（ListItem）；網站的頁面導覽 → `<div ccSidebar>`（Sidebar）；要排序、比較欄位 → `<div ccDataTable>`（DataTable） |
 | 檔案上傳（upload） | `<div ccUpload>`（Upload） | 案件、工單附件。 | 大量檔案管理 → 文件頁籤 |

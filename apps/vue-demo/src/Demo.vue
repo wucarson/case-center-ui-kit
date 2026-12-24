@@ -1,12 +1,24 @@
 <script setup lang="ts">
-import { h, type Component } from 'vue';
-import { CASES, SCRA_ALERTS, SCRA_CHIPS, SCRA_DOT, SPLIT_PANE } from '../../shared/cases';
+import { defineComponent, h, ref, type Component } from 'vue';
+import { CASES, SCRA_ALERTS, SCRA_CHIPS, SCRA_DOT, SPLIT_PANE, TOP_BOX, TOP_LIST, TOP_ROWS } from '../../shared/cases';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-vue';
 import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-vue';
 import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-vue';
 import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-vue';
 import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-vue';
 import { Banner, NumberInput, ScrollArea } from '@wucarson/amoebic-vue';
+import { BackToTop, Divider, Editable, Expand, Label, Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson/amoebic-vue';
+
+// Master UI 第一批
+const labelOf = (p: Record<string, any>) => { const { text, ...rest } = p; return h(Label, rest as any, () => text); };
+const labelCase = (p: Record<string, any>) => (p.items ? h('div', { class: 'lbls' }, p.items.map(labelOf)) : labelOf(p));
+const ink = { style: 'color:var(--ink)' };
+const dividerCase = (p: Record<string, any>) => (p.kind === 'rows' ? [h('span', '基本資料'), h(Divider), h('span', '聯絡方式')]
+  : p.kind === 'stats' ? [h('span', ['今日發電 ', h('b', ink, '1,284 kWh')]), h(Divider, { vertical: true }), h('span', ['可用率 ', h('b', ink, '99.2%')])] : h(Divider, p as any));
+const editableCase = (p: Record<string, any>) => { const { value, maxLength, ...rest } = p; return h(Editable, { ...rest, modelValue: value, maxlength: maxLength } as any); };
+const toolbarCase = (p: Record<string, any>) => { const { items, ...rest } = p; return h(Toolbar, rest as any, () => items.map((it: any) => (!it ? h(ToolbarSeparator) : it.text ? h(ToolbarText, () => it.text) : h(ToolbarButton, it)))); };
+const expandCase = (p: Record<string, any>) => { const { text, ...rest } = p; return h(Expand, { ...rest, style: 'max-width:420px' } as any, () => text); };
+const TopCase = defineComponent({ inheritAttrs: false, setup(_, { attrs }) { const sc = ref<HTMLElement | null>(null); return () => h('div', { class: 'tt-box', style: TOP_BOX }, [h('div', { ref: sc, class: 'tt-sc', tabindex: 0, 'aria-label': '告警紀錄' }, [h('ol', { style: TOP_LIST }, TOP_ROWS.map((t) => h('li', t)))]), h(BackToTop, { target: sc.value, ...attrs } as any)]); } });
 
 // 第 4 批：公告條的 text 放插槽；數字輸入 defaultValue → v-model 初值、readOnly → readonly、field 是外框標籤；捲動區的 alerts／chips 是示意內容
 const bannerCase = (p: Record<string, any>) => { const { text, ...rest } = p; return h(Banner, rest as any, () => text); };
@@ -101,6 +113,12 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   tree: () => Tree,
   'command-palette': () => CommandPalette,
   splitter: () => splitCase as unknown as Component,
+  label: () => labelCase as unknown as Component,
+  divider: () => dividerCase as unknown as Component,
+  editable: () => editableCase as unknown as Component,
+  toolbar: () => toolbarCase as unknown as Component,
+  expand: () => expandCase as unknown as Component,
+  'back-to-top': () => TopCase,
   banner: () => bannerCase as unknown as Component,
   'number-input': () => numCase as unknown as Component,
   'scroll-area': () => scraCase as unknown as Component,

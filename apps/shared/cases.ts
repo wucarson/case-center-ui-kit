@@ -6,7 +6,8 @@
  * wrap：樣本外層包的元素（照抄樣本的 style）。
  */
 /** selector：要操作的元素（沒給就用 target：第幾個可互動的子項） */
-export type Interact = { type: 'hover' | 'press' | 'focus'; target?: number; selector?: string };
+/** type＝在欄位打字（text）後按 Enter、離開 */
+export type Interact = { type: 'hover' | 'press' | 'focus' | 'type'; target?: number; selector?: string; text?: string };
 export interface Case {
   id: string;
   props?: Record<string, unknown>;
@@ -145,7 +146,78 @@ export const SCRA_CHIPS = ['全部案場', '北區', '中區', '南區', '東區
 
 export const SPLIT_PANE = 'height:100%;padding:12px;border:1px solid var(--card-edge);border-radius:var(--r-lg);background:var(--surface);font-size:13px;line-height:20px;color:var(--ink)';
 
+// Master UI 第一批：標籤、分隔線、行內編輯、工具列、展開全文、返回頂端（示意內容和展示牆樣本相同；kind 由各框架展示頁轉成實際寫法）
+const EDT_WRAP = 'font-size:14px;line-height:1.5;color:var(--ink)';
+const EDT_V = { label: '案場名稱', value: '桃園觀音二期', required: true, maxLength: 30 };
+export const TB_FULL = [
+  { icon: 'refresh', label: '重新整理' }, { icon: 'export', label: '匯出' }, { icon: 'columns', label: '欄位' }, null,
+  { icon: 'list', label: '列表檢視', pressed: true }, { icon: 'grid', label: '卡片檢視', pressed: false }, null, { icon: 'fullscreen', label: '全螢幕', disabled: true },
+];
+const TB_SHORT = (grid = false) => [{ icon: 'refresh', label: '重新整理' }, { icon: 'export', label: '匯出' }, null, { icon: 'list', label: '列表檢視', pressed: !grid }, { icon: 'grid', label: '卡片檢視', pressed: grid }];
+const TB_PICK = [{ text: '已選 3 筆' }, null, { icon: 'user', label: '指派', showLabel: true }, { icon: 'export', label: '匯出', showLabel: true }, { icon: 'trash', label: '刪除', danger: true }];
+const XPD_T = '案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。';
+export const TOP_BOX = 'width:100%;max-width:360px;height:160px';
+export const TOP_LIST = 'margin:0;padding:8px 12px 8px 36px;font-size:13px;line-height:2;color:var(--ink)';
+export const TOP_ROWS = ['A-1042 逆變器溫度過高', 'A-1041 通訊中斷 3 分鐘', 'A-1040 日照計讀值異常', 'A-1039 電表回傳延遲', 'A-1038 逆變器重新啟動', 'A-1037 直流側絕緣偏低', 'A-1036 排程巡檢完成', 'A-1035 監控主機更新', 'A-1034 風速計校正完成', 'A-1033 告警門檻調整', 'A-1032 電池櫃溫度回穩', 'A-1031 每日報表產出', 'A-1030 案場連線恢復', 'A-1029 逆變器韌體更新'];
+
 export const CASES: Record<string, Case[]> = {
+  label: [
+    { id: 'v0', props: { items: [{ text: '前端', icon: 'tag', count: 12 }, { text: '後端', icon: 'tag', count: 8 }, { text: '設計' }] } },
+    { id: 'v1', props: { items: [{ text: '新增', tone: 'brand' }, { text: '改進', tone: 'success' }, { text: '修正', tone: 'warning' }, { text: '移除', tone: 'danger' }] } },
+    { id: 'v2', props: { items: [{ text: 'v0.15.0', variant: 'outline' }, { text: 'Beta', variant: 'outline', tone: 'brand' }, { text: '停產', variant: 'outline', tone: 'danger' }] } },
+    { id: 'v3', props: { items: [{ text: 'v0.15.0', variant: 'outline', size: 'sm', pill: true }, { text: 'Beta', tone: 'brand', size: 'sm', pill: true }, { text: '3', size: 'sm', pill: true }] } },
+    { id: 'v4', props: { items: [{ text: '桃園觀音二期太陽能案場（屋頂型）', maxWidth: 160 }] } },
+    { id: 's0', props: { text: '前端', icon: 'tag', count: 12 } },
+    { id: 's1', props: { text: '新增', tone: 'brand' } },
+    { id: 's2', props: { text: 'v0.15.0', variant: 'outline' } },
+    { id: 's3', props: { text: 'Beta', tone: 'brand', size: 'sm', pill: true } },
+  ],
+  divider: [
+    { id: 'v0', props: { kind: 'rows' }, wrap: 'display:grid;gap:12px;width:100%;font-size:13px' },
+    { id: 'v1', props: { kind: 'stats' }, wrap: 'display:flex;align-items:center;gap:16px;font-size:13px;color:var(--label)' },
+    { id: 'v2', props: { label: '或' }, wrap: 'width:100%' },
+    { id: 's0', props: {}, wrap: 'width:100%' },
+    { id: 's1', props: { label: '或' }, wrap: 'width:100%' },
+  ],
+  editable: [
+    { id: 'v0', props: EDT_V, wrap: EDT_WRAP },
+    { id: 'v1', props: { label: '備註', value: '', placeholder: '加上備註', multiline: true }, wrap: EDT_WRAP },
+    { id: 'v2', props: { ...EDT_V, blur: 'cancel' }, wrap: EDT_WRAP },
+    { id: 'v3', props: { label: '案場編號', value: 'TY-0428', disabled: true }, wrap: EDT_WRAP },
+    { id: 's0', props: EDT_V, wrap: EDT_WRAP },
+    { id: 's1', props: EDT_V, wrap: EDT_WRAP, interact: { type: 'hover', selector: '.edt-p' } },
+    { id: 's2', props: EDT_V, wrap: EDT_WRAP, interact: { type: 'focus', selector: '.edt-p' } },
+    { id: 's3', props: { ...EDT_V, defaultEditing: true, defaultDraft: '桃園觀音二期（屋頂型）' }, wrap: EDT_WRAP },
+    { id: 's4', props: { ...EDT_V, value: '桃園觀音二期（屋頂型）', saving: true }, wrap: EDT_WRAP },
+    { id: 's5', props: { ...EDT_V, defaultEditing: true, defaultDraft: '', error: '不能空白' }, wrap: EDT_WRAP },
+    { id: 's6', props: { label: '案場編號', value: 'TY-0428', disabled: true }, wrap: EDT_WRAP },
+  ],
+  toolbar: [
+    { id: 'v0', props: { label: '告警列表', items: TB_FULL } },
+    { id: 'v1', props: { label: '已選取的告警', floating: true, items: TB_PICK } },
+    { id: 'v2', props: { label: '告警列表', vertical: true, items: TB_FULL } },
+    { id: 's0', props: { label: '告警列表', items: TB_SHORT() } },
+    { id: 's1', props: { label: '告警列表', items: TB_SHORT() }, interact: { type: 'hover', selector: '.b2' } },
+    { id: 's2', props: { label: '告警列表', items: TB_SHORT() }, interact: { type: 'focus', selector: '.b2' } },
+    { id: 's3', props: { label: '告警列表', items: TB_SHORT(true) }, interact: { type: 'press', selector: '[aria-label="卡片檢視"]' } },
+  ],
+  expand: [
+    { id: 'v0', props: { text: XPD_T } },
+    { id: 'v1', props: { text: XPD_T, lines: 2 } },
+    { id: 'v2', props: { text: XPD_T, defaultOpen: true } },
+    { id: 's0', props: { text: XPD_T } },
+    { id: 's1', props: { text: XPD_T }, interact: { type: 'hover', selector: '.xpd-b' } },
+    { id: 's2', props: { text: XPD_T }, interact: { type: 'focus', selector: '.xpd-b' } },
+    { id: 's3', props: { text: XPD_T, defaultOpen: true } },
+  ],
+  'back-to-top': [
+    { id: 'v0', props: { show: true } },
+    { id: 'v1', props: { show: true } },
+    { id: 's0', props: {} },
+    { id: 's1', props: { show: true } },
+    { id: 's2', props: { show: true }, interact: { type: 'hover', selector: '.to-top' } },
+    { id: 's3', props: { show: true }, interact: { type: 'focus', selector: '.to-top' } },
+  ],
   button: [
     { id: 'v0', props: { children: '儲存變更' } },
     { id: 'v1', props: { variant: 'outline', size: 'lg', children: '取消' } },
@@ -330,8 +402,10 @@ export const CASES: Record<string, Case[]> = {
   slider: [
     { id: 'v0', props: { label: '透明度', value: 60, step: 5, format: pct } },
     { id: 'v1', props: { range: true, label: '價格', value: [120, 380], max: 500, step: 10, format: money } },
-    { id: 'v2', props: { label: '音量', value: 40, step: 5, showValue: false } },
-    { id: 'v3', props: { label: '透明度', value: 60, step: 5, format: pct, disabled: true } },
+    { id: 'v2', props: { range: true, value: [40, 85], inputs: true, unit: '%', step: 5, label: '告警門檻', names: ['最低門檻', '最高門檻'] } },
+    { id: 'v3', props: { range: true, value: [40, 85], inputs: true, unit: '%', step: 5, label: '告警門檻', names: ['最低門檻', '最高門檻'] }, interact: { type: 'type', selector: '.rng-in .numin:last-child input', text: '150' } },
+    { id: 'v4', props: { label: '音量', value: 40, step: 5, showValue: false } },
+    { id: 'v5', props: { label: '透明度', value: 60, step: 5, format: pct, disabled: true } },
     { id: 's0', props: { label: '透明度', value: 50, step: 5, format: pct } },
     { id: 's1', props: { label: '透明度', value: 50, step: 5, format: pct }, interact: { type: 'hover', selector: 'input' } },
     { id: 's2', props: { label: '透明度', value: 50, step: 5, format: pct }, interact: { type: 'focus', selector: 'input' } },

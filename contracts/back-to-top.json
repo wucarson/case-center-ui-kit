@@ -1,0 +1,34 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "back-to-top",
+  "title": "返回頂端",
+  "tier": "logic",
+  "logic": "core/totop.ts",
+  "description": "長頁捲過約兩個畫面（捲動區是一個區塊高）才浮出，點了平滑捲回頂端；看不到時移出 Tab 順序；回到頂端後焦點交給捲動區或頁面主要內容。",
+  "use": "長列表、長表單、文件頁；可捲動的區塊。",
+  "instead": [
+    {
+      "when": "一兩個畫面高的頁面",
+      "use": "不用加"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".to-top",
+      "element": "button",
+      "classes": {
+        "to-top": "返回頂端",
+        "in": "放在捲動區裡",
+        "show": "顯示中"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      },
+      "label": "回到頂端"
+    }
+  ],
+  "example": "<button type=\"button\" class=\"to-top show\" aria-label=\"回到頂端\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">…</svg></button>"
+}

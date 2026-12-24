@@ -4,12 +4,12 @@
   "title": "滑桿",
   "tier": "logic",
   "logic": "core/slider.ts",
-  "description": "拖曳調整數值或區間；位置比精確數字重要時用，數值寫在標籤旁。原生 range（方向鍵、Home／End、PageUp／Down 內建）；填色用 --v；區間（.rng）兩點各有名稱，至少差一個 step。",
+  "description": "拖曳調整數值或區間；位置比精確數字重要時用，數值寫在標籤旁。原生 range（方向鍵、Home／End、PageUp／Down 內建）；填色用 --v；區間（.rng）兩點各有名稱，至少差一個 step。區間加 inputs：兩個數字輸入框，拖動時跟著變，Enter 或離開欄位才更新滑桿；超出範圍自動調整並用文字說明。",
   "use": "透明度、音量、縮放；價格、日期等區間篩選。",
   "instead": [
     {
-      "when": "要輸入精確數字",
-      "use": "form-field（數字欄位）"
+      "when": "單一值要輸入精確數字",
+      "use": "number-input"
     },
     {
       "when": "只有幾個選項",
@@ -67,6 +67,30 @@
       "classes": {
         "rng": "區間",
         "dis": "停用"
+      }
+    },
+    {
+      "name": "inputs",
+      "selector": ".rng-in",
+      "element": "div",
+      "classes": {
+        "rng-in": "兩個數字輸入框"
+      }
+    },
+    {
+      "name": "note",
+      "selector": ".rng-n",
+      "element": "div",
+      "classes": {
+        "rng-n": "自動調整的說明"
+      },
+      "attrs": {
+        "aria-live": {
+          "values": [
+            "polite"
+          ],
+          "required": true
+        }
       }
     }
   ],

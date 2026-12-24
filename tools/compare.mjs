@@ -87,6 +87,7 @@ try {
       const t = k.interact.selector ? await implEl.$(k.interact.selector) : targets[k.interact.target || 0];
       if (k.interact.type === 'hover') await t.hover();
       if (k.interact.type === 'focus') { await impl.keyboard.press('Shift'); await t.focus(); }
+      if (k.interact.type === 'type') { await t.click({ clickCount: 3 }); await impl.keyboard.type(k.interact.text); await impl.keyboard.press('Enter'); await impl.evaluate(() => document.activeElement?.blur()); await impl.mouse.move(1390, 890); }
       if (k.interact.type === 'press') { const b = await t.boundingBox(); await impl.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await impl.mouse.down(); release = () => impl.mouse.up(); }
     }
     await new Promise((r) => setTimeout(r, k.interact ? 100 : 30));   // 操作後等畫面更新（框架的狀態更新）

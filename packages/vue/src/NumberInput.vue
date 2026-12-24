@@ -23,14 +23,19 @@ const props = withDefaults(defineProps<{
   id?: string;
   name?: string;
 }>(), { modelValue: undefined, min: undefined, max: undefined, step: 1, unit: undefined, size: 'md', width: undefined, id: undefined, name: undefined });
-const emit = defineEmits<{ 'update:modelValue': [number]; blur: [] }>();
+const emit = defineEmits<{
+  'update:modelValue': [number];
+  blur: [];
+  /** 輸入的數字超出範圍或沒對齊間距、被自動調整（raw＝輸入的，value＝調整後的） */
+  adjust: [raw: number, value: number];
+}>();
 const r = computed(() => ({ min: props.min, max: props.max, step: props.step }));
 const v = ref(props.modelValue ?? props.min ?? 0), draft = ref<string | null>(null), press = ref<'dec' | 'inc' | null>(null), inp = ref<HTMLInputElement>();
 watch(() => props.modelValue, (n) => { if (n !== undefined) v.value = n; });
 let stop: (() => void) | null = null;
 onBeforeUnmount(() => stop?.());
 const set = (n: number) => { if (n !== v.value) { v.value = n; emit('update:modelValue', n); } };
-const commit = () => { if (draft.value === null) return; const x = parseNum(draft.value); draft.value = null; set(snapNum(x ?? v.value, r.value)); };
+const commit = () => { if (draft.value === null) return; const x = parseNum(draft.value); draft.value = null; const n = snapNum(x ?? v.value, r.value); set(n); if (x !== null && x !== n) emit('adjust', x, n); };
 const off = computed(() => props.disabled || props.readonly);
 const onKey = (e: KeyboardEvent) => {
   if (e.key === 'Enter') { commit(); return; }

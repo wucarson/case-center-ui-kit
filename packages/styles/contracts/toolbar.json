@@ -1,0 +1,108 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "toolbar",
+  "title": "工具列",
+  "tier": "logic",
+  "logic": "core/toolbar.ts",
+  "description": "一排低調按鈕，作用在旁邊的表格、圖表或選取的項目上。只佔一次 Tab，方向鍵移動；切換鈕 aria-pressed；停用用 aria-disabled（方向鍵還走得到，按了沒反應）。",
+  "use": "表格、圖表上方的重新整理、匯出、欄位；選取多筆時浮出的操作列；畫布旁的直向工具。",
+  "instead": [
+    {
+      "when": "網站導覽",
+      "use": "sidebar"
+    },
+    {
+      "when": "只有一兩個動作",
+      "use": "button"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".tbar",
+      "element": "div",
+      "classes": {
+        "tbar": "工具列",
+        "fl": "浮動",
+        "v": "直向"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "toolbar"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "button",
+      "selector": ".tbar .b2",
+      "element": "button",
+      "classes": {
+        "b2": "按鈕",
+        "ico": "只有圖示",
+        "dng": "不可復原的動作"
+      },
+      "attrs": {
+        "tabindex": {
+          "values": [
+            "0",
+            "-1"
+          ],
+          "required": true
+        },
+        "aria-pressed": {
+          "values": [
+            "true",
+            "false"
+          ]
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "label": "按鈕名稱"
+    },
+    {
+      "name": "separator",
+      "selector": ".tbar-s",
+      "element": "i",
+      "classes": {
+        "tbar-s": "分組線"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "text",
+      "selector": ".tbar-t",
+      "element": "span",
+      "classes": {
+        "tbar-t": "文字，例：已選 3 筆"
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "←／→（直向 ↑／↓）",
+      "action": "移到前後一個，頭尾相接"
+    },
+    {
+      "keys": "Home／End",
+      "action": "第一個、最後一個"
+    }
+  ],
+  "example": "<div class=\"tbar\" role=\"toolbar\" aria-label=\"告警列表\"><button type=\"button\" class=\"b2 ico\" tabindex=\"0\" aria-label=\"重新整理\">…</button><i class=\"tbar-s\" aria-hidden=\"true\"></i><button type=\"button\" class=\"b2 ico\" tabindex=\"-1\" aria-label=\"列表檢視\" aria-pressed=\"true\">…</button></div>"
+}

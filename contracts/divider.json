@@ -1,0 +1,63 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "divider",
+  "title": "分隔線",
+  "tier": "logic",
+  "logic": "core/divider.ts",
+  "description": "區塊之間的細線；先用間距分組，不夠才用線。橫向用 hr，直向是純裝飾（讀屏略過），帶文字用 role=\"separator\"。",
+  "use": "表單、詳情的分段；一排數字之間（直向）；「或」等替代選項之間。",
+  "instead": [
+    {
+      "when": "只是要空一點",
+      "use": "加間距"
+    },
+    {
+      "when": "可以拖動的分隔",
+      "use": "splitter"
+    }
+  ],
+  "parts": [
+    {
+      "name": "horizontal",
+      "selector": "hr",
+      "element": "hr",
+      "classes": {
+        "dvd": "橫向"
+      }
+    },
+    {
+      "name": "vertical",
+      "selector": ".dvd.v",
+      "element": "i",
+      "classes": {
+        "dvd": "分隔線",
+        "v": "直向"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "text",
+      "selector": ".dvd-t",
+      "element": "p",
+      "classes": {
+        "dvd-t": "帶文字"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "separator"
+          ],
+          "required": true
+        }
+      }
+    }
+  ],
+  "example": "<hr class=\"dvd\">"
+}

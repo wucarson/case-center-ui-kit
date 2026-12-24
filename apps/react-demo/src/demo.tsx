@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
-import type { ComponentType } from 'react';
-import { CASES, SCRA_ALERTS, SCRA_CHIPS, SCRA_DOT, SPLIT_PANE, type Case } from '../../shared/cases';
+import { useRef, type ComponentType } from 'react';
+import { CASES, SCRA_ALERTS, SCRA_CHIPS, SCRA_DOT, SPLIT_PANE, TOP_BOX, TOP_LIST, TOP_ROWS, type Case } from '../../shared/cases';
 import '@wucarson/amoebic-styles/components.css';
 import '../../shared/case.css';
 import { AvatarGroup, Button, Callout, Checkbox, CheckboxList, Combo, ConfirmDialog, DatePicker, DetailTabs, EmptyState, FormField, InfoPopover, Tooltip, ListItem, Menu, MenuPanel, MultiSelect, Pagination, PeriodPicker, RadioGroup, Segmented, Sidebar, Skeleton, StarToggle, StatusBadge, Stepper, Switch, Tabs, TextField, TimePicker, Timeline, Toast, DragSort, FilterChips, HoldConfirm, SegmentedBar, StatRow, TagSearch, Upload, DataTable, DueCell, SortTh } from '@wucarson/amoebic-react';
@@ -9,6 +9,7 @@ import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlide
 import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-react';
 import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-react';
 import { Banner, NumberInput, ScrollArea } from '@wucarson/amoebic-react';
+import { BackToTop, Divider, Editable, Expand, Label, Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson/amoebic-react';
 import { styleOf } from './style';
 import { FormsDemo } from './forms';
 import { DrawerDemo } from './overlay';
@@ -27,7 +28,22 @@ const PAGE_VIEWS: Record<string, () => JSX.Element> = { 'list-page': ListPage, '
 const PageView = PAGE_VIEWS[new URLSearchParams(location.search).get('page') || ''];
 
 /** 展示頁：把 shared/cases.ts 的每個案例用元件畫出來，給 tools/compare.mjs 截圖比對 */
+// Master UI 第一批
+function TopCase(p: any) {
+  const sc = useRef<HTMLDivElement>(null);
+  return <div className="tt-box" style={styleOf(TOP_BOX)}><div ref={sc} className="tt-sc" tabIndex={0} aria-label="告警紀錄"><ol style={styleOf(TOP_LIST)}>{TOP_ROWS.map((t) => <li key={t}>{t}</li>)}</ol></div><BackToTop target={sc} {...p} /></div>;
+}
+const labelOf = ({ text, ...p }: any) => <Label key={text} {...p}>{text}</Label>;
+const ink = { color: 'var(--ink)' };
+
 const RENDER: Record<string, ComponentType<any>> = {
+  label: ({ items, ...p }: any) => (items ? <div className="lbls">{items.map(labelOf)}</div> : labelOf(p)),
+  divider: ({ kind, ...p }: any) => (kind === 'rows' ? <><span>基本資料</span><Divider /><span>聯絡方式</span></>
+    : kind === 'stats' ? <><span>今日發電 <b style={ink}>1,284 kWh</b></span><Divider vertical /><span>可用率 <b style={ink}>99.2%</b></span></> : <Divider {...p} />),
+  editable: ({ value, ...p }: any) => <Editable defaultValue={value} {...p} />,
+  toolbar: ({ items, ...p }: any) => <Toolbar {...p}>{items.map((it: any, i: number) => (!it ? <ToolbarSeparator key={i} /> : it.text ? <ToolbarText key={i}>{it.text}</ToolbarText> : <ToolbarButton key={i} {...it} />))}</Toolbar>,
+  expand: ({ text, ...p }: any) => <Expand {...p} style="max-width:420px">{text}</Expand>,
+  'back-to-top': TopCase,
   button: Button,
   switch: Switch,
   checkbox: (p: any) => (p.list ? <CheckboxList {...p} /> : <Checkbox {...p} />),

@@ -281,7 +281,7 @@
 
 ### HTML 結構（class 對應 components.css）
 ```html
-<div class="body"><div class="drg" role="list"><i class="drg-ph"></i><div class="drg-r vis" role="listitem" style="transform: translateY(0px);"><span class="drg-h lk" title="固定欄位"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm29a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" class="icx-ko"></path></mask><mask id="icm29b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="5" y="11" width="14" height="9.5" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="5" y="11" width="14" height="9.5" rx="2"></rect></g><rect x="5" y="11" width="14" height="9.5" rx="2" class="icx-o icx-b"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" class="icx-o icx-d"></path><g class="icx-rim"><rect x="5" y="11" width="14" height="9.5" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm29a)"><rect x="5" y="11" width="14" height="9.5" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm29b)"><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></g></svg></span><span class="drg-n">名稱</span><button class="drg-s" type="button" role="switch" aria-checked="true" aria-label="名稱" disabled=""><span class="tg"><i></i></span></button></div><div class="drg-r vis" role="listitem" style="transform: translateY(32px);"><button class="drg-h" type="button" aria-label="拖移排序" title="拖移排序"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm30a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm30b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="9" cy="6" r="1" class="icx-kc"></circle><circle cx="15" cy="6" r="1" class="icx-kc"></circle><circle cx="9" cy="12" r="1" class="icx-kc"></circle><circle cx="15" cy="12" r="1" class="icx-kc"></circle><circle cx="9" cy="18" r="1" class="icx-kc"></circle><circle cx="15" cy="18" r="1" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><circle cx="9" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="18" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="18" r="1" class="icx-o icx-b"></circle><g class="icx-rim"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-sol" mask="url(#icm30a)"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-lin" mask="url(#icm30b)"></g></svg></button><span class="drg-n">狀態</span><button class="drg-s" type="button" role="switch" aria-checked="true" aria-label="狀態"><span class="tg"><i></i></span></button></div><div class="drg-r vis" role="listitem" style="transform: translateY(64px);"><button class="drg-h" type="button" aria-label="拖移排序" title="拖移排序"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm31a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm31b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="9" cy="6" r="1" class="icx-kc"></circle><circle cx="15" cy="6" r="1" class="icx-kc"></circle><circle cx="9" cy="12" r="1" class="icx-kc"></circle><circle cx="15" cy="12" r="1" class="icx-kc"></circle><circle cx="9" cy="18" r="1" class="icx-kc"></circle><circle cx="15" cy="18" r="1" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><circle cx="9" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="18" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="18" r="1" class="icx-o icx-b"></circle><g class="icx-rim"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-sol" mask="url(#icm31a)"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-lin" mask="url(#icm31b)"></g></svg></button><span class="drg-n">負責人</span><button class="drg-s" type="button" role="switch" aria-checked="true" aria-label="負責人"><span class="tg"><i></i></span></button></div><div class="drg-r" role="listitem" style="transform: translateY(96px);"><button class="drg-h" type="button" aria-label="拖移排序" title="拖移排序"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm32a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm32b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="9" cy="6" r="1" class="icx-kc"></circle><circle cx="15" cy="6" r="1" class="icx-kc"></circle><circle cx="9" cy="12" r="1" class="icx-kc"></circle><circle cx="15" cy="12" r="1" class="icx-kc"></circle><circle cx="9" cy="18" r="1" class="icx-kc"></circle><circle cx="15" cy="18" r="1" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><circle cx="9" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="18" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="18" r="1" class="icx-o icx-b"></circle><g class="icx-rim"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-sol" mask="url(#icm32a)"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-lin" mask="url(#icm32b)"></g></svg></button><span class="drg-n">到期日</span><button class="drg-s" type="button" role="switch" aria-checked="false" aria-label="到期日"><span class="tg"><i></i></span></button></div></div></div>
+<div class="body"><div class="drg" role="list"><i class="drg-ph"></i><div class="drg-r vis" role="listitem" style="transform: translateY(0px);"><span class="drg-h lk" title="固定欄位"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm53a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" class="icx-ko"></path></mask><mask id="icm53b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="5" y="11" width="14" height="9.5" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="5" y="11" width="14" height="9.5" rx="2"></rect></g><rect x="5" y="11" width="14" height="9.5" rx="2" class="icx-o icx-b"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" class="icx-o icx-d"></path><g class="icx-rim"><rect x="5" y="11" width="14" height="9.5" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm53a)"><rect x="5" y="11" width="14" height="9.5" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm53b)"><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></g></svg></span><span class="drg-n">名稱</span><button class="drg-s" type="button" role="switch" aria-checked="true" aria-label="名稱" disabled=""><span class="tg"><i></i></span></button></div><div class="drg-r vis" role="listitem" style="transform: translateY(32px);"><button class="drg-h" type="button" aria-label="拖移排序" title="拖移排序"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm54a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm54b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="9" cy="6" r="1" class="icx-kc"></circle><circle cx="15" cy="6" r="1" class="icx-kc"></circle><circle cx="9" cy="12" r="1" class="icx-kc"></circle><circle cx="15" cy="12" r="1" class="icx-kc"></circle><circle cx="9" cy="18" r="1" class="icx-kc"></circle><circle cx="15" cy="18" r="1" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><circle cx="9" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="18" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="18" r="1" class="icx-o icx-b"></circle><g class="icx-rim"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-sol" mask="url(#icm54a)"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-lin" mask="url(#icm54b)"></g></svg></button><span class="drg-n">狀態</span><button class="drg-s" type="button" role="switch" aria-checked="true" aria-label="狀態"><span class="tg"><i></i></span></button></div><div class="drg-r vis" role="listitem" style="transform: translateY(64px);"><button class="drg-h" type="button" aria-label="拖移排序" title="拖移排序"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm55a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm55b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="9" cy="6" r="1" class="icx-kc"></circle><circle cx="15" cy="6" r="1" class="icx-kc"></circle><circle cx="9" cy="12" r="1" class="icx-kc"></circle><circle cx="15" cy="12" r="1" class="icx-kc"></circle><circle cx="9" cy="18" r="1" class="icx-kc"></circle><circle cx="15" cy="18" r="1" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><circle cx="9" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="18" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="18" r="1" class="icx-o icx-b"></circle><g class="icx-rim"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-sol" mask="url(#icm55a)"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-lin" mask="url(#icm55b)"></g></svg></button><span class="drg-n">負責人</span><button class="drg-s" type="button" role="switch" aria-checked="true" aria-label="負責人"><span class="tg"><i></i></span></button></div><div class="drg-r" role="listitem" style="transform: translateY(96px);"><button class="drg-h" type="button" aria-label="拖移排序" title="拖移排序"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm56a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm56b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="9" cy="6" r="1" class="icx-kc"></circle><circle cx="15" cy="6" r="1" class="icx-kc"></circle><circle cx="9" cy="12" r="1" class="icx-kc"></circle><circle cx="15" cy="12" r="1" class="icx-kc"></circle><circle cx="9" cy="18" r="1" class="icx-kc"></circle><circle cx="15" cy="18" r="1" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><circle cx="9" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="18" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="18" r="1" class="icx-o icx-b"></circle><g class="icx-rim"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-sol" mask="url(#icm56a)"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-lin" mask="url(#icm56b)"></g></svg></button><span class="drg-n">到期日</span><button class="drg-s" type="button" role="switch" aria-checked="false" aria-label="到期日"><span class="tg"><i></i></span></button></div></div></div>
 ```
 
 ---
@@ -563,7 +563,7 @@
 ### HTML 結構（class 對應 components.css）
 ```html
 <div class="body">
-        <div class="dt end"><i class="ind" style="width: 71px; transform: translateX(8px);"></i><span class="dtab on"><svg class="ic ln icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm34a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm34b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="4" y="4" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="13" y="4" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="4" y="13" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="13" y="13" width="7" height="7" rx="1.5" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><rect x="4" y="4" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="13" y="4" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="4" y="13" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="13" y="13" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><g class="icx-rim"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><g class="icx-fl icx-sol" mask="url(#icm34a)"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><g class="icx-fl icx-lin" mask="url(#icm34b)"></g></svg><svg class="ic fl" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg>概覽</span><span class="dtab"><svg class="ic ln icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm35a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2" class="icx-ko"></path></mask><mask id="icm35b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="12" cy="12" r="8.5" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="12" cy="12" r="8.5"></circle></g><circle cx="12" cy="12" r="8.5" class="icx-o icx-b"></circle><path d="M12 7.5V12l3 2" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="12" cy="12" r="8.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm35a)"><circle cx="12" cy="12" r="8.5"></circle></g><g class="icx-fl icx-lin" mask="url(#icm35b)"><path d="M12 7.5V12l3 2"></path></g></svg><svg class="ic fl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path class="k" d="M12 7.5V12l3 2"></path></svg>里程碑<b>5</b></span><span class="dtab"><svg class="ic ln icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm36a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" class="icx-ko"></path></mask><mask id="icm36b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="3.5" y="7" width="17" height="12.5" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect></g><rect x="3.5" y="7" width="17" height="12.5" rx="2" class="icx-o icx-b"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" class="icx-o icx-d"></path><g class="icx-rim"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm36a)"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm36b)"><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"></path></g></svg><svg class="ic fl" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect><path fill="none" d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"></path><path class="k" d="M3.5 12.5h17"></path></svg>案件<b>256</b></span><span class="dtab"><svg class="ic ln icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm37a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M9 4.5V3.5h6v1M9 13l2 2 4-4" class="icx-ko"></path></mask><mask id="icm37b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-o icx-b"></rect><path d="M9 4.5V3.5h6v1M9 13l2 2 4-4" class="icx-o icx-d"></path><g class="icx-rim"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm37a)"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm37b)"><path d="M9 4.5V3.5h6v1M9 13l2 2 4-4"></path></g></svg><svg class="ic fl" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect><path fill="none" d="M9 4.5V3.5h6v1"></path><path class="k" d="M9 13l2 2 4-4"></path></svg>工單<b>575</b></span><span class="sep" aria-hidden="true"></span><span class="dtab"><svg class="ic ln icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm38a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3v5h5M9 13h6M9 17h4" class="icx-ko"></path></mask><mask id="icm38b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-o icx-b"></path><path d="M14 3v5h5M9 13h6M9 17h4" class="icx-o icx-d"></path><g class="icx-rim"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-sol" mask="url(#icm38a)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-lin" mask="url(#icm38b)"><path d="M14 3v5h5M9 13h6M9 17h4"></path></g></svg><svg class="ic fl" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path class="k" d="M14 3v5h5M9 13h6M9 17h4"></path></svg>文件<b>2</b></span></div>
+        <div class="dt end"><i class="ind" style="width: 71px; transform: translateX(8px);"></i><span class="dtab on"><svg class="ic ln icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm58a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm58b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="4" y="4" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="13" y="4" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="4" y="13" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="13" y="13" width="7" height="7" rx="1.5" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><rect x="4" y="4" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="13" y="4" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="4" y="13" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="13" y="13" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><g class="icx-rim"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><g class="icx-fl icx-sol" mask="url(#icm58a)"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><g class="icx-fl icx-lin" mask="url(#icm58b)"></g></svg><svg class="ic fl" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg>概覽</span><span class="dtab"><svg class="ic ln icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm59a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2" class="icx-ko"></path></mask><mask id="icm59b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="12" cy="12" r="8.5" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="12" cy="12" r="8.5"></circle></g><circle cx="12" cy="12" r="8.5" class="icx-o icx-b"></circle><path d="M12 7.5V12l3 2" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="12" cy="12" r="8.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm59a)"><circle cx="12" cy="12" r="8.5"></circle></g><g class="icx-fl icx-lin" mask="url(#icm59b)"><path d="M12 7.5V12l3 2"></path></g></svg><svg class="ic fl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path class="k" d="M12 7.5V12l3 2"></path></svg>里程碑<b>5</b></span><span class="dtab"><svg class="ic ln icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm60a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" class="icx-ko"></path></mask><mask id="icm60b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="3.5" y="7" width="17" height="12.5" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect></g><rect x="3.5" y="7" width="17" height="12.5" rx="2" class="icx-o icx-b"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" class="icx-o icx-d"></path><g class="icx-rim"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm60a)"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm60b)"><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"></path></g></svg><svg class="ic fl" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect><path fill="none" d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"></path><path class="k" d="M3.5 12.5h17"></path></svg>案件<b>256</b></span><span class="dtab"><svg class="ic ln icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm61a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M9 4.5V3.5h6v1M9 13l2 2 4-4" class="icx-ko"></path></mask><mask id="icm61b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-o icx-b"></rect><path d="M9 4.5V3.5h6v1M9 13l2 2 4-4" class="icx-o icx-d"></path><g class="icx-rim"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm61a)"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm61b)"><path d="M9 4.5V3.5h6v1M9 13l2 2 4-4"></path></g></svg><svg class="ic fl" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect><path fill="none" d="M9 4.5V3.5h6v1"></path><path class="k" d="M9 13l2 2 4-4"></path></svg>工單<b>575</b></span><span class="sep" aria-hidden="true"></span><span class="dtab"><svg class="ic ln icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm62a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3v5h5M9 13h6M9 17h4" class="icx-ko"></path></mask><mask id="icm62b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-o icx-b"></path><path d="M14 3v5h5M9 13h6M9 17h4" class="icx-o icx-d"></path><g class="icx-rim"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-sol" mask="url(#icm62a)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-lin" mask="url(#icm62b)"><path d="M14 3v5h5M9 13h6M9 17h4"></path></g></svg><svg class="ic fl" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path class="k" d="M14 3v5h5M9 13h6M9 17h4"></path></svg>文件<b>2</b></span></div>
         <div class="dt-p"><span class="roll"><span>變電站季度例行保養・維護中・負責人 王小明</span></span></div>
       </div>
 ```
@@ -647,6 +647,9 @@ tabs = computed<DetailTabItem[]>(() => [
 
 <!-- 收合 Collapsed：只剩圖示；滑過顯示名稱 -->
 <!-- 點品牌列收合；收合時每個項目要有提示文字 -->
+
+<!-- 連結 Link：項目給網址（href）時是真正的連結：可中鍵開新分頁、右鍵複製連結；外觀不變 -->
+<!-- 單頁應用：在換頁事件裡 preventDefault() 後自己換頁 -->
 ```
 
 ---
@@ -723,7 +726,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 ### HTML 結構（class 對應 components.css）
 ```html
-<div class="nts"><div class="nt"><i class="b"><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></i><div><p>陳大文 完成工單 D-2207</p><small>2 分鐘前</small></div></div><div class="nt"><i class="c"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm24a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm24b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm24a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm24b)"></g></svg></i><div><p>林小華 將到期日改為 11-20</p><small>10 分鐘前</small></div></div><div class="nt"><i class="a"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm25a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm25b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-o icx-b"></path><g class="icx-rim"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-sol" mask="url(#icm25a)"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-lin" mask="url(#icm25b)"></g></svg></i><div><p>張大同 新增附件 2 份</p><small>18 分鐘前</small></div></div><div class="nt"><i class="b"><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></i><div><p>黃小玲 通過審核</p><small>1 小時前</small></div></div><div class="nt"><i class="a"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm26a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm26b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-o icx-b"></path><g class="icx-rim"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-sol" mask="url(#icm26a)"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-lin" mask="url(#icm26b)"></g></svg></i><div><p>李小美 變更狀態為「進行中」</p><small>剛剛</small></div></div><div class="nt"><i class="b"><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></i><div><p>陳大文 完成工單 D-2207</p><small>2 分鐘前</small></div></div></div>
+<div class="nts"><div class="nt"><i class="b"><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></i><div><p>陳大文 完成工單 D-2207</p><small>2 分鐘前</small></div></div><div class="nt"><i class="c"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm38a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm38b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm38a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm38b)"></g></svg></i><div><p>林小華 將到期日改為 11-20</p><small>10 分鐘前</small></div></div><div class="nt"><i class="a"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm39a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm39b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-o icx-b"></path><g class="icx-rim"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-sol" mask="url(#icm39a)"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-lin" mask="url(#icm39b)"></g></svg></i><div><p>張大同 新增附件 2 份</p><small>18 分鐘前</small></div></div><div class="nt"><i class="b"><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></i><div><p>黃小玲 通過審核</p><small>1 小時前</small></div></div><div class="nt"><i class="a"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm40a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm40b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-o icx-b"></path><g class="icx-rim"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-sol" mask="url(#icm40a)"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-lin" mask="url(#icm40b)"></g></svg></i><div><p>李小美 變更狀態為「進行中」</p><small>剛剛</small></div></div><div class="nt"><i class="b"><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></i><div><p>陳大文 完成工單 D-2207</p><small>2 分鐘前</small></div></div></div>
 ```
 
 ### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
@@ -736,7 +739,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 ## 資料表格（data-table）
 
-可排序的資料列表，到期欄會標逾期與即將到期。
+可排序的資料列表，到期欄會標逾期與即將到期；可勾選多列做批次處理。
 
 - 實作來源（Angular 參考）：app-data-list・th[appSortTh]・app-due-cell
 - 使用時機：案件、工單、專案列表
@@ -746,13 +749,14 @@ tabs = computed<DetailTabItem[]>(() => [
 
 ### HTML 結構（class 對應 components.css）
 ```html
-<div class="tb">
+<div class="tb sel">
         <div class="tr hd">
+          <div class="tb-ck"><div class="ck" role="checkbox" aria-checked="false" tabindex="0" aria-label="全選本頁"><i><svg class="ic chk icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg><svg class="ic dash icx" viewBox="0 0 24 24"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></i></div></div>
           <span><span class="th" data-k="id" data-s="none">案號<svg viewBox="0 0 12 14"><path class="up" d="M6 1l4 5H2z"></path><path class="dn" d="M6 13l4-5H2z"></path></svg></span></span>
           <span class="nm">名稱</span><span>狀態</span>
           <span><span class="th" data-k="d" data-s="asc">到期日<svg viewBox="0 0 12 14"><path class="up" d="M6 1l4 5H2z"></path><path class="dn" d="M6 13l4-5H2z"></path></svg></span></span>
         </div>
-        <div class="tb-b"><div class="tr"><span class="id">C-1029</span><span class="nm">資料遷移</span><span><span class="bdg t-c"><i></i>已結案</span></span><span class="due">11-05</span></div><div class="tr"><span class="id">C-1038</span><span class="nm">會員系統升級</span><span><span class="bdg t-p"><i></i>暫停</span></span><span class="due">11-09<span class="tagx d">逾期 3 天</span></span></div><div class="tr"><span class="id">C-1047</span><span class="nm">行動版調整</span><span><span class="bdg t-a"><i></i>進行中</span></span><span class="due">11-12<span class="tagx w">今天</span></span></div><div class="tr"><span class="id">C-1042</span><span class="nm">官網改版</span><span><span class="bdg t-a"><i></i>進行中</span></span><span class="due">11-14<span class="tagx w">2 天內</span></span></div><div class="tr"><span class="id">C-1055</span><span class="nm">權限重構</span><span><span class="bdg t-q"><i></i>規劃中</span></span><span class="due">11-20</span></div><div class="tr"><span class="id">C-1051</span><span class="nm">報表模組</span><span><span class="bdg t-q"><i></i>規劃中</span></span><span class="due">11-28</span></div></div>
+        <div class="tb-b"><div class="tr"><div class="tb-ck"><div class="ck" role="checkbox" aria-checked="false" tabindex="0" aria-label="選取 C-1029"><i><svg class="ic chk icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg><svg class="ic dash icx" viewBox="0 0 24 24"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></i></div></div><span class="id">C-1029</span><span class="nm">資料遷移</span><span><span class="bdg t-c"><i></i>已結案</span></span><span class="due">11-05</span></div><div class="tr"><div class="tb-ck"><div class="ck" role="checkbox" aria-checked="false" tabindex="0" aria-label="選取 C-1038"><i><svg class="ic chk icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg><svg class="ic dash icx" viewBox="0 0 24 24"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></i></div></div><span class="id">C-1038</span><span class="nm">會員系統升級</span><span><span class="bdg t-p"><i></i>暫停</span></span><span class="due">11-09<span class="tagx d">逾期 3 天</span></span></div><div class="tr"><div class="tb-ck"><div class="ck" role="checkbox" aria-checked="false" tabindex="0" aria-label="選取 C-1047"><i><svg class="ic chk icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg><svg class="ic dash icx" viewBox="0 0 24 24"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></i></div></div><span class="id">C-1047</span><span class="nm">行動版調整</span><span><span class="bdg t-a"><i></i>進行中</span></span><span class="due">11-12<span class="tagx w">今天</span></span></div><div class="tr"><div class="tb-ck"><div class="ck" role="checkbox" aria-checked="false" tabindex="0" aria-label="選取 C-1042"><i><svg class="ic chk icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg><svg class="ic dash icx" viewBox="0 0 24 24"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></i></div></div><span class="id">C-1042</span><span class="nm">官網改版</span><span><span class="bdg t-a"><i></i>進行中</span></span><span class="due">11-14<span class="tagx w">2 天內</span></span></div><div class="tr"><div class="tb-ck"><div class="ck" role="checkbox" aria-checked="false" tabindex="0" aria-label="選取 C-1055"><i><svg class="ic chk icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg><svg class="ic dash icx" viewBox="0 0 24 24"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></i></div></div><span class="id">C-1055</span><span class="nm">權限重構</span><span><span class="bdg t-q"><i></i>規劃中</span></span><span class="due">11-20</span></div><div class="tr"><div class="tb-ck"><div class="ck" role="checkbox" aria-checked="false" tabindex="0" aria-label="選取 C-1051"><i><svg class="ic chk icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg><svg class="ic dash icx" viewBox="0 0 24 24"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></i></div></div><span class="id">C-1051</span><span class="nm">報表模組</span><span><span class="bdg t-q"><i></i>規劃中</span></span><span class="due">11-28</span></div></div>
       </div>
 ```
 
@@ -776,6 +780,16 @@ tabs = computed<DetailTabItem[]>(() => [
 </div>
 <!-- React：cells={{ status: (row) => <StatusBadge … /> }}
      Vue：<template #cell-status="{ row }"><StatusBadge … /></template> -->
+
+<!-- 勾選 Select：第一欄勾選、表頭全選本頁（部分選取為半選）；選中列淡主色底；有勾選時表格上方出現批次列（bulk-bar 積木）。React -->
+<DataTable label="告警" columns={cols} rows={rows} selectable selected={sel} onSelectedChange={setSel} />
+
+<!-- Vue -->
+<DataTable label="告警" :columns="cols" :rows="rows" selectable v-model:selected="sel" />
+
+<!-- Angular -->
+<div ccDataTable label="告警" [columns]="cols" [rows]="rows" selectable [(selected)]="sel"></div>
+<!-- selected＝勾選列的 key 陣列；全選只選本頁 -->
 ```
 
 ### 參數
@@ -909,6 +923,12 @@ tabs = computed<DetailTabItem[]>(() => [
 ```html
 <!-- 三個指標：第一個是重點數字（主色） -->
 <app-stat-row [items]="stats" />
+
+<!-- 加圖示 Icon：一排很多張、標題相近時用：右上角 32px 淡色底塊＋18px 圖示；重點卡用淡主色；同一排全部都加 -->
+<StatRow :items="[{ label: '進行中案件', value: 42, unit: '件', icon: 'cases' }, …]" />
+
+<!-- 總數在前 Lead：第一張是總數、後面是組成時用：放不下一排時總數佔滿一列，組成在下面並排（依卡片最小寬自動判斷） -->
+<StatRow lead items={stats} />
 ```
 
 ---
@@ -1050,16 +1070,24 @@ tabs = computed<DetailTabItem[]>(() => [
 
 比較各類別的數量，滑過顯示數值。
 
-- 實作來源（Angular 參考）：app-chart・shared/components/chart
-- 使用時機：每週、每人完成件數
+- 實作來源（Angular 參考）：BarChart・Angular：ccBarChart
+- 使用時機：每天告警數、各站點件數
 - 不要用：看趨勢：用折線圖
 - 狀態：Grow、Hover、Peak
-- 無障礙：提供數字表格或 aria 描述
+- 無障礙：label 必填：讀屏念出名稱與每個數值
 
 ### HTML 結構（class 對應 components.css）
 ```html
 <div class="body"><div class="bars"><div class="bar" style="--k:0"><div><i style="--h: 42%;"></i></div>一</div><div class="bar" style="--k:1"><div><i style="--h: 58%;"></i></div>二</div><div class="bar" style="--k:2"><div><i style="--h: 75%;"></i></div>三</div><div class="bar max" style="--k:3"><div><i style="--h: 96%;"></i></div>四</div><div class="bar" style="--k:4"><div><i style="--h: 64%;"></i></div>五</div><div class="bar" style="--k:5"><div><i style="--h: 30%;"></i></div>六</div><div class="bar" style="--k:6"><div><i style="--h: 22%;"></i></div>日</div></div></div>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 圖表名稱，讀屏會念出名稱與每個數值 |
+| `items` | `{ label, value }[]` | `—（必填）` | 3–12 個類別；最高的一根用主色 |
+| `unit` | `string` | `''` | 數值單位，例：件 |
+| `max` | `number` | `—` | 長條的上限；沒給用最大值 |
 
 ---
 
@@ -1067,36 +1095,55 @@ tabs = computed<DetailTabItem[]>(() => [
 
 整體的組成比例，中央顯示目前項目。
 
-- 實作來源（Angular 參考）：app-chart・shared/components/chart
-- 使用時機：各部門工時占比
+- 實作來源（Angular 參考）：PieChart・Angular：ccPieChart
+- 使用時機：各類告警佔比
 - 不要用：類別超過 5 個或比例接近：用長條圖
 - 狀態：Hover、Focus、Center value
-- 無障礙：圖例列出數值與百分比
+- 無障礙：圖例列出數值與百分比；圖例列可用 Tab 聚焦，中央顯示佔比
 
 ### HTML 結構（class 對應 components.css）
 ```html
 <div class="body"><div class="pie">
-        <div class="pie-c"><svg viewBox="0 0 120 120"><defs><linearGradient id="pg0" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="108" y2="108"><stop offset="0" style="stop-color:color-mix(in srgb, var(--c1) 55%, #fff)"></stop><stop offset="1" style="stop-color:var(--c1)"></stop></linearGradient><linearGradient id="pg1" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="108" y2="108"><stop offset="0" style="stop-color:color-mix(in srgb, var(--c3) 55%, #fff)"></stop><stop offset="1" style="stop-color:var(--c3)"></stop></linearGradient><linearGradient id="pg2" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="108" y2="108"><stop offset="0" style="stop-color:color-mix(in srgb, var(--c2) 55%, #fff)"></stop><stop offset="1" style="stop-color:var(--c2)"></stop></linearGradient><linearGradient id="pg3" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="108" y2="108"><stop offset="0" style="stop-color:color-mix(in srgb, var(--c4) 55%, #fff)"></stop><stop offset="1" style="stop-color:var(--c4)"></stop></linearGradient></defs><path class="sg" fill="url(#pg0)" style="--c:var(--c1)" d="M114.98 61.50A55 55 0 0 1 20.83 98.61L31.07 89.05A41 41 0 0 0 100.97 61.50Z"></path><path class="sg" fill="url(#pg1)" style="--c:var(--c3)" d="M18.78 96.42A55 55 0 0 1 24.18 18.26L33.01 29.14A41 41 0 0 0 29.02 86.86Z"></path><path class="sg" fill="url(#pg2)" style="--c:var(--c2)" d="M26.51 16.37A55 55 0 0 1 82.67 9.89L76.55 22.49A41 41 0 0 0 35.34 27.25Z"></path><path class="sg" fill="url(#pg3)" style="--c:var(--c4)" d="M85.37 11.20A55 55 0 0 1 114.98 58.50L100.97 58.50A41 41 0 0 0 79.25 23.80Z"></path></svg><div class="pie-m"><b class="roll num"><span>820</span></b><small class="roll"><span>總工時</span></small></div></div>
-        <div class="pie-l"><div class="pie-r"><i style="--c:var(--c1)"></i><span>設計部</span><b>312</b><em>38%</em></div><div class="pie-r"><i style="--c:var(--c3)"></i><span>研發部</span><b>214</b><em>26%</em></div><div class="pie-r"><i style="--c:var(--c2)"></i><span>客服部</span><b>148</b><em>18%</em></div><div class="pie-r"><i style="--c:var(--c4)"></i><span>業務部</span><b>146</b><em>18%</em></div></div>
+        <div class="pie-c"><svg viewBox="0 0 120 120"><defs><linearGradient id="pg0" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="108" y2="108"><stop offset="0" style="stop-color:color-mix(in srgb, var(--c1) 55%, #fff)"></stop><stop offset="1" style="stop-color:var(--c1)"></stop></linearGradient><linearGradient id="pg1" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="108" y2="108"><stop offset="0" style="stop-color:color-mix(in srgb, var(--c3) 55%, #fff)"></stop><stop offset="1" style="stop-color:var(--c3)"></stop></linearGradient><linearGradient id="pg2" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="108" y2="108"><stop offset="0" style="stop-color:color-mix(in srgb, var(--c2) 55%, #fff)"></stop><stop offset="1" style="stop-color:var(--c2)"></stop></linearGradient><linearGradient id="pg3" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="108" y2="108"><stop offset="0" style="stop-color:color-mix(in srgb, var(--c4) 55%, #fff)"></stop><stop offset="1" style="stop-color:var(--c4)"></stop></linearGradient></defs><path class="sg" fill="url(#pg0)" style="--c:var(--c1)" d="M114.98 61.50A55 55 0 0 1 16.40 93.53L27.73 85.30A41 41 0 0 0 100.97 61.50Z"></path><path class="sg" fill="url(#pg1)" style="--c:var(--c3)" d="M14.64 91.10A55 55 0 0 1 31.21 13.14L38.21 25.27A41 41 0 0 0 25.97 82.87Z"></path><path class="sg" fill="url(#pg2)" style="--c:var(--c2)" d="M33.81 11.64A55 55 0 0 1 95.67 18.14L86.30 28.55A41 41 0 0 0 40.81 23.77Z"></path><path class="sg" fill="url(#pg3)" style="--c:var(--c4)" d="M97.90 20.15A55 55 0 0 1 114.98 58.50L100.97 58.50A41 41 0 0 0 88.53 30.56Z"></path></svg><div class="pie-m"><b class="roll num"><span>120</span></b><small class="roll"><span>本月告警</span></small></div></div>
+        <div class="pie-l"><div class="pie-r"><i style="--c:var(--c1)"></i><span>設備異常</span><b>48</b><em>40%</em></div><div class="pie-r"><i style="--c:var(--c3)"></i><span>通訊中斷</span><b>32</b><em>27%</em></div><div class="pie-r"><i style="--c:var(--c2)"></i><span>電力</span><b>24</b><em>20%</em></div><div class="pie-r"><i style="--c:var(--c4)"></i><span>環境</span><b>16</b><em>13%</em></div></div>
       </div></div>
 ```
 
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 圖表名稱，讀屏會念出名稱與每個數值 |
+| `items` | `{ label, value, color? }[]` | `—（必填）` | 2–5 個部分；沒給顏色依序用系列色 |
+| `unit` | `string` | `''` | 數值單位，例：件 |
+| `totalLabel` | `string` | `'總計'` | 中央總數下方的說明 |
+
 ---
 
-## 折線圖・案件完成數（line-chart）
+## 折線圖（line-chart）
 
-看隨時間的趨勢，可疊去年虛線比較。
+看隨時間的趨勢，可疊去年虛線比較；單位不同的量可同圖（最多 4 條線、3 個 Y 軸）。
 
-- 實作來源（Angular 參考）：app-chart・shared/components/chart
-- 使用時機：每月完成件數
+- 實作來源（Angular 參考）：LineChart・Angular：ccLineChart
+- 使用時機：每月告警數、每小時負載
 - 不要用：類別比較：用長條圖
-- 狀態：Draw、Hover cursor、Legend
-- 無障礙：提供重點數字摘要
+- 狀態：Draw、Hover cursor、Legend toggle（淡出／畫出、軸跟著變形）、Multi-axis
+- 無障礙：label 必填：讀屏念出名稱與每個數值；方向鍵逐點看數值，Home／End 跳到頭尾
 
 ### HTML 結構（class 對應 components.css）
 ```html
-<div class="lc"><svg viewBox="0 0 714 344"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--c2)"></stop><stop offset=".55" style="stop-color:var(--c1)"></stop><stop offset="1" style="stop-color:var(--c3)"></stop></linearGradient><linearGradient id="lgArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1);stop-opacity:.32"></stop><stop offset="1" style="stop-color:var(--c1);stop-opacity:0"></stop></linearGradient></defs><g class="grid"><line class="gl" x1="30" x2="702" y1="320" y2="320"></line><text x="24" y="324" text-anchor="end">0</text><line class="gl" x1="30" x2="702" y1="243" y2="243"></line><text x="24" y="247" text-anchor="end">30</text><line class="gl" x1="30" x2="702" y1="166" y2="166"></line><text x="24" y="170" text-anchor="end">60</text><line class="gl" x1="30" x2="702" y1="89" y2="89"></line><text x="24" y="93" text-anchor="end">90</text><line class="gl" x1="30" x2="702" y1="12" y2="12"></line><text x="24" y="16" text-anchor="end">120</text><text x="30" y="338" text-anchor="middle">1月</text><text x="91.0909090909091" y="338" text-anchor="middle">2月</text><text x="152.1818181818182" y="338" text-anchor="middle">3月</text><text x="213.27272727272728" y="338" text-anchor="middle">4月</text><text x="274.3636363636364" y="338" text-anchor="middle">5月</text><text x="335.45454545454544" y="338" text-anchor="middle">6月</text><text x="396.54545454545456" y="338" text-anchor="middle">7月</text><text x="457.6363636363636" y="338" text-anchor="middle">8月</text><text x="518.7272727272727" y="338" text-anchor="middle">9月</text><text x="579.8181818181819" y="338" text-anchor="middle">10月</text><text x="640.9090909090909" y="338" text-anchor="middle">11月</text><text x="702" y="338" text-anchor="middle">12月</text></g><path class="ar" d="M30,212.20000000000002 C40.99636363636364,209.428 69.09818181818181,198.18599999999998 91.0909090909091,196.79999999999998 C113.08363636363637,195.414 130.1890909090909,209.12 152.1818181818182,204.5 C174.17454545454547,199.88 191.28,178.98733333333334 213.27272727272728,171.13333333333333 C235.26545454545456,163.2793333333333 252.3709090909091,159.48066666666665 274.3636363636364,160.86666666666665 C296.35636363636365,162.25266666666664 313.46181818181816,182.52933333333334 335.45454545454544,178.83333333333334 C357.4472727272727,175.13733333333334 374.5527272727273,150.0353333333333 396.54545454545456,140.33333333333331 C418.53818181818184,130.63133333333332 435.64363636363635,125.85733333333333 457.6363636363636,124.93333333333334 C479.6290909090909,124.00933333333334 496.73454545454547,138.896 518.7272727272727,135.2 C540.72,131.504 557.8254545454546,112.71600000000002 579.8181818181819,104.40000000000002 C601.8109090909091,96.08400000000002 618.9163636363636,94.54400000000001 640.9090909090909,89 C662.9018181818182,83.45599999999999 691.0036363636364,76.372 702,73.6 L702,320 L30,320 Z" style="opacity: 0;"></path><path class="lb" d="M30,237.86666666666667 C40.99636363636364,236.48066666666668 69.09818181818181,232.93866666666665 91.0909090909091,230.16666666666666 C113.08363636363637,227.39466666666667 130.1890909090909,224.77666666666667 152.1818181818182,222.46666666666667 C174.17454545454547,220.15666666666667 191.28,220.10533333333333 213.27272727272728,217.33333333333334 C235.26545454545456,214.56133333333335 252.3709090909091,209.83866666666665 274.3636363636364,207.06666666666666 C296.35636363636365,204.29466666666667 313.46181818181816,204.70533333333333 335.45454545454544,201.93333333333334 C357.4472727272727,199.16133333333335 374.5527272727273,194.43866666666665 396.54545454545456,191.66666666666666 C418.53818181818184,188.89466666666667 435.64363636363635,188.84333333333333 457.6363636363636,186.53333333333333 C479.6290909090909,184.22333333333333 496.73454545454547,181.60533333333333 518.7272727272727,178.83333333333334 C540.72,176.06133333333335 557.8254545454546,173.90533333333332 579.8181818181819,171.13333333333333 C601.8109090909091,168.36133333333333 618.9163636363636,166.20533333333333 640.9090909090909,163.43333333333334 C662.9018181818182,160.66133333333335 691.0036363636364,157.11933333333334 702,155.73333333333335"></path><path class="la" d="M30,212.20000000000002 C40.99636363636364,209.428 69.09818181818181,198.18599999999998 91.0909090909091,196.79999999999998 C113.08363636363637,195.414 130.1890909090909,209.12 152.1818181818182,204.5 C174.17454545454547,199.88 191.28,178.98733333333334 213.27272727272728,171.13333333333333 C235.26545454545456,163.2793333333333 252.3709090909091,159.48066666666665 274.3636363636364,160.86666666666665 C296.35636363636365,162.25266666666664 313.46181818181816,182.52933333333334 335.45454545454544,178.83333333333334 C357.4472727272727,175.13733333333334 374.5527272727273,150.0353333333333 396.54545454545456,140.33333333333331 C418.53818181818184,130.63133333333332 435.64363636363635,125.85733333333333 457.6363636363636,124.93333333333334 C479.6290909090909,124.00933333333334 496.73454545454547,138.896 518.7272727272727,135.2 C540.72,131.504 557.8254545454546,112.71600000000002 579.8181818181819,104.40000000000002 C601.8109090909091,96.08400000000002 618.9163636363636,94.54400000000001 640.9090909090909,89 C662.9018181818182,83.45599999999999 691.0036363636364,76.372 702,73.6" style="stroke-dasharray: 715.859; stroke-dashoffset: 715.859;"></path></svg><i class="lc-g"></i><i class="lc-d"></i><div class="lc-t"></div></div>
+<div class="lg cell-lg" role="group" aria-label="圖例：點選顯示或隱藏"><button type="button" aria-pressed="true"><i class="ln grd"></i>今年</button><button type="button" aria-pressed="true"><i class="ln dsh" style="--c:var(--line-strong)"></i>去年</button></div>
+      <div class="lc"><svg viewBox="0 0 714 320"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--c2)"></stop><stop offset=".55" style="stop-color:var(--c1)"></stop><stop offset="1" style="stop-color:var(--c3)"></stop></linearGradient><linearGradient id="lgArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1);stop-opacity:.32"></stop><stop offset="1" style="stop-color:var(--c1);stop-opacity:0"></stop></linearGradient></defs><g class="grid"><line class="gl" x1="30" x2="702" y1="296" y2="296"></line><text x="24" y="300" text-anchor="end">0</text><line class="gl" x1="30" x2="702" y1="225" y2="225"></line><text x="24" y="229" text-anchor="end">30</text><line class="gl" x1="30" x2="702" y1="154" y2="154"></line><text x="24" y="158" text-anchor="end">60</text><line class="gl" x1="30" x2="702" y1="83" y2="83"></line><text x="24" y="87" text-anchor="end">90</text><line class="gl" x1="30" x2="702" y1="12" y2="12"></line><text x="24" y="16" text-anchor="end">120</text><text x="30" y="314" text-anchor="middle">1月</text><text x="91.0909090909091" y="314" text-anchor="middle">2月</text><text x="152.1818181818182" y="314" text-anchor="middle">3月</text><text x="213.27272727272728" y="314" text-anchor="middle">4月</text><text x="274.3636363636364" y="314" text-anchor="middle">5月</text><text x="335.45454545454544" y="314" text-anchor="middle">6月</text><text x="396.54545454545456" y="314" text-anchor="middle">7月</text><text x="457.6363636363636" y="314" text-anchor="middle">8月</text><text x="518.7272727272727" y="314" text-anchor="middle">9月</text><text x="579.8181818181819" y="314" text-anchor="middle">10月</text><text x="640.9090909090909" y="314" text-anchor="middle">11月</text><text x="702" y="314" text-anchor="middle">12月</text></g><path class="ar" d="M30,196.6 C40.99636363636364,194.04399999999998 69.09818181818181,183.678 91.0909090909091,182.4 C113.08363636363637,181.122 130.1890909090909,193.76 152.1818181818182,189.5 C174.17454545454547,185.24 191.28,165.9753333333333 213.27272727272728,158.73333333333332 C235.26545454545456,151.49133333333333 252.3709090909091,147.98866666666666 274.3636363636364,149.26666666666665 C296.35636363636365,150.54466666666664 313.46181818181816,169.24133333333333 335.45454545454544,165.83333333333334 C357.4472727272727,162.42533333333336 374.5527272727273,139.2793333333333 396.54545454545456,130.33333333333331 C418.53818181818184,121.38733333333332 435.64363636363635,116.98533333333333 457.6363636363636,116.13333333333334 C479.6290909090909,115.28133333333335 496.73454545454547,129.008 518.7272727272727,125.60000000000001 C540.72,122.19200000000001 557.8254545454546,104.86800000000002 579.8181818181819,97.20000000000002 C601.8109090909091,89.53200000000001 618.9163636363636,88.11200000000001 640.9090909090909,83 C662.9018181818182,77.88799999999999 691.0036363636364,71.35599999999998 702,68.79999999999998 L702,296 L30,296 Z" style="opacity: 0;"></path><path class="lb" d="M30,220.26666666666668 C40.99636363636364,218.9886666666667 69.09818181818181,215.72266666666667 91.0909090909091,213.16666666666666 C113.08363636363637,210.61066666666665 130.1890909090909,208.19666666666666 152.1818181818182,206.06666666666666 C174.17454545454547,203.93666666666667 191.28,203.88933333333335 213.27272727272728,201.33333333333334 C235.26545454545456,198.77733333333333 252.3709090909091,194.42266666666666 274.3636363636364,191.86666666666665 C296.35636363636365,189.31066666666663 313.46181818181816,189.68933333333337 335.45454545454544,187.13333333333335 C357.4472727272727,184.57733333333334 374.5527272727273,180.22266666666667 396.54545454545456,177.66666666666666 C418.53818181818184,175.11066666666665 435.64363636363635,175.06333333333333 457.6363636363636,172.93333333333334 C479.6290909090909,170.80333333333334 496.73454545454547,168.38933333333335 518.7272727272727,165.83333333333334 C540.72,163.27733333333333 557.8254545454546,161.28933333333333 579.8181818181819,158.73333333333332 C601.8109090909091,156.1773333333333 618.9163636363636,154.18933333333337 640.9090909090909,151.63333333333335 C662.9018181818182,149.07733333333334 691.0036363636364,145.81133333333332 702,144.53333333333333"></path><path class="la" d="M30,196.6 C40.99636363636364,194.04399999999998 69.09818181818181,183.678 91.0909090909091,182.4 C113.08363636363637,181.122 130.1890909090909,193.76 152.1818181818182,189.5 C174.17454545454547,185.24 191.28,165.9753333333333 213.27272727272728,158.73333333333332 C235.26545454545456,151.49133333333333 252.3709090909091,147.98866666666666 274.3636363636364,149.26666666666665 C296.35636363636365,150.54466666666664 313.46181818181816,169.24133333333333 335.45454545454544,165.83333333333334 C357.4472727272727,162.42533333333336 374.5527272727273,139.2793333333333 396.54545454545456,130.33333333333331 C418.53818181818184,121.38733333333332 435.64363636363635,116.98533333333333 457.6363636363636,116.13333333333334 C479.6290909090909,115.28133333333335 496.73454545454547,129.008 518.7272727272727,125.60000000000001 C540.72,122.19200000000001 557.8254545454546,104.86800000000002 579.8181818181819,97.20000000000002 C601.8109090909091,89.53200000000001 618.9163636363636,88.11200000000001 640.9090909090909,83 C662.9018181818182,77.88799999999999 691.0036363636364,71.35599999999998 702,68.79999999999998" style="stroke-dasharray: 709.627; stroke-dashoffset: 709.627;"></path></svg><i class="lc-g"></i><i class="lc-d"></i><div class="lc-t"></div></div>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 圖表名稱，讀屏會念出名稱與每個數值 |
+| `labels` | `string[]` | `—（必填）` | X 軸標籤，例：月份 |
+| `series` | `{ name, values }[]` | `—（必填）` | 第一個是主系列；第二個是比較用的虛線 |
+| `unit` | `string` | `''` | 數值單位，例：件 |
+| `max` | `number` | `—` | 縱軸上限；沒給依資料取整 |
+| `height` | `number` | `220` | 圖的高度（px） |
 
 ---
 
@@ -1104,16 +1151,172 @@ tabs = computed<DetailTabItem[]>(() => [
 
 同時看總量與各狀態組成。
 
-- 實作來源（Angular 參考）：app-chart・shared/components/chart
-- 使用時機：每週各狀態件數
+- 實作來源（Angular 參考）：StackedChart・Angular：ccStackedChart
+- 使用時機：各區告警依等級
 - 不要用：只看單一指標：用長條圖
-- 狀態：Grow、Hover segment
-- 無障礙：圖例與數值要能讀
+- 狀態：Grow、Hover segment、Legend toggle（點圖例隱藏）、Peak label＋縱軸（類別多時只標最高的一根）
+- 無障礙：圖例與數值要能讀；滑過圖例只看那個系列
 
 ### HTML 結構（class 對應 components.css）
 ```html
-<div class="body"><div class="stk"><div class="stk-c" style="--k:0"><div class="stk-p"><div class="stk-bar" style="--h: 68.18181818181817%;"><b class="roll num" data-v="30"><span>30</span></b><i style="--c: var(--c1); --f: 18;"></i><i style="--c: var(--c2); --f: 8;"></i><i style="--c: var(--c4); --f: 4;"></i></div></div><span>設計</span></div><div class="stk-c" style="--k:1"><div class="stk-p"><div class="stk-bar" style="--h: 90.9090909090909%;"><b class="roll num" data-v="40"><span>40</span></b><i style="--c: var(--c1); --f: 22;"></i><i style="--c: var(--c2); --f: 12;"></i><i style="--c: var(--c4); --f: 6;"></i></div></div><span>研發</span></div><div class="stk-c" style="--k:2"><div class="stk-p"><div class="stk-bar" style="--h: 61.36363636363637%;"><b class="roll num" data-v="27"><span>27</span></b><i style="--c: var(--c1); --f: 12;"></i><i style="--c: var(--c2); --f: 6;"></i><i style="--c: var(--c4); --f: 9;"></i></div></div><span>客服</span></div><div class="stk-c" style="--k:3"><div class="stk-p"><div class="stk-bar" style="--h: 52.27272727272727%;"><b class="roll num" data-v="23"><span>23</span></b><i style="--c: var(--c1); --f: 15;"></i><i style="--c: var(--c2); --f: 5;"></i><i style="--c: var(--c4); --f: 3;"></i></div></div><span>業務</span></div><div class="stk-c" style="--k:4"><div class="stk-p"><div class="stk-bar" style="--h: 29.545454545454547%;"><b class="roll num" data-v="13"><span>13</span></b><i style="--c: var(--c1); --f: 8;"></i><i style="--c: var(--c2); --f: 3;"></i><i style="--c: var(--c4); --f: 2;"></i></div></div><span>行政</span></div><div class="stk-c" style="--k:5"><div class="stk-p"><div class="stk-bar" style="--h: 79.54545454545455%;"><b class="roll num" data-v="35"><span>35</span></b><i style="--c: var(--c1); --f: 20;"></i><i style="--c: var(--c2); --f: 10;"></i><i style="--c: var(--c4); --f: 5;"></i></div></div><span>資訊</span></div></div></div>
+<div class="lg cell-lg" role="group" aria-label="圖例：點選顯示或隱藏"><button type="button" aria-pressed="true"><i style="--c:var(--primary)"></i>緊急</button><button type="button" aria-pressed="true"><i style="--c:color-mix(in srgb, var(--primary) 58%, var(--surface))"></i>重要</button><button type="button" aria-pressed="true"><i style="--c:color-mix(in srgb, var(--primary) 28%, var(--surface))"></i>一般</button></div>
+      <div class="body"><div class="stk"><div class="stk-c" style="--k:0"><div class="stk-p"><div class="stk-bar" style="--h: 68.18181818181817%;"><b class="roll num" data-v="30"><span>30</span></b><i style="--c: var(--primary); --f: 4;"></i><i style="--c: color-mix(in srgb, var(--primary) 58%, var(--surface)); --f: 8;"></i><i style="--c: color-mix(in srgb, var(--primary) 28%, var(--surface)); --f: 18;"></i></div></div><span>北區</span></div><div class="stk-c" style="--k:1"><div class="stk-p"><div class="stk-bar" style="--h: 90.9090909090909%;"><b class="roll num" data-v="40"><span>40</span></b><i style="--c: var(--primary); --f: 6;"></i><i style="--c: color-mix(in srgb, var(--primary) 58%, var(--surface)); --f: 12;"></i><i style="--c: color-mix(in srgb, var(--primary) 28%, var(--surface)); --f: 22;"></i></div></div><span>中區</span></div><div class="stk-c" style="--k:2"><div class="stk-p"><div class="stk-bar" style="--h: 61.36363636363637%;"><b class="roll num" data-v="27"><span>27</span></b><i style="--c: var(--primary); --f: 9;"></i><i style="--c: color-mix(in srgb, var(--primary) 58%, var(--surface)); --f: 6;"></i><i style="--c: color-mix(in srgb, var(--primary) 28%, var(--surface)); --f: 12;"></i></div></div><span>南區</span></div><div class="stk-c" style="--k:3"><div class="stk-p"><div class="stk-bar" style="--h: 52.27272727272727%;"><b class="roll num" data-v="23"><span>23</span></b><i style="--c: var(--primary); --f: 3;"></i><i style="--c: color-mix(in srgb, var(--primary) 58%, var(--surface)); --f: 5;"></i><i style="--c: color-mix(in srgb, var(--primary) 28%, var(--surface)); --f: 15;"></i></div></div><span>東區</span></div><div class="stk-c" style="--k:4"><div class="stk-p"><div class="stk-bar" style="--h: 29.545454545454547%;"><b class="roll num" data-v="13"><span>13</span></b><i style="--c: var(--primary); --f: 2;"></i><i style="--c: color-mix(in srgb, var(--primary) 58%, var(--surface)); --f: 3;"></i><i style="--c: color-mix(in srgb, var(--primary) 28%, var(--surface)); --f: 8;"></i></div></div><span>離島</span></div></div></div>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 圖表名稱，讀屏會念出名稱與每個數值 |
+| `labels` | `string[]` | `—（必填）` | 每根長條的類別 |
+| `series` | `{ name, values, color? }[]` | `—（必填）` | 2–4 個系列（每根長條的分段） |
+| `unit` | `string` | `''` | 數值單位，例：件 |
+| `max` | `number` | `—` | 縱軸上限；沒給依資料取整 |
+
+---
+
+## 趨勢統計卡（stat-trend）
+
+統計卡加上和前期比較的變化（箭頭是增減、顏色是好壞），以及迷你趨勢線或目標進度。
+
+- 實作來源（Angular 參考）：StatTrend・Angular：ccStatTrend
+- 使用時機：戰情室最上方的重點數字
+- 不要用：只要數字、不用比較：用統計卡；沒有好壞之分的數字：變化用中性灰
+- 狀態：Count up、Delta、Neutral、Sparkline、Target
+- 無障礙：箭頭不念；讀屏念「比昨日增加 15%，變差」；比例的變化寫「個百分點」，不寫 %
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="stats">
+        <div class="stat"><span>未處理告警</span><div class="st-m"><p><b class="num">23</b><small>件</small></p><div class="spk"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="spk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c);stop-opacity:.26"></stop><stop offset="1" style="stop-color:var(--c);stop-opacity:0"></stop></linearGradient></defs><line class="spk-bl" x1="0" x2="100" y1="16.56" y2="16.56"></line><g><path fill="url(#spk1)" d="M0.00,22.16L9.09,19.92L18.18,21.04L27.27,18.80L36.36,16.56L45.45,17.68L54.55,15.44L63.64,13.20L72.73,14.32L81.82,12.08L90.91,13.20L100.00,9.84L100.00,32L0,32Z"></path><path class="spk-l" d="M0.00,22.16L9.09,19.92L18.18,21.04L27.27,18.80L36.36,16.56L45.45,17.68L54.55,15.44L63.64,13.20L72.73,14.32L81.82,12.08L90.91,13.20L100.00,9.84"></path></g></svg><i class="spk-d" style="top: 30.75%;"></i></div></div><p class="st-dr"><strong class="st-d up bad" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5l4.2 6.5H.8z"></path></svg><i class="num">15%</i></strong><em aria-hidden="true">較昨日</em><em class="st-sr">比昨日增加 15%，變差</em></p></div>
+        <div class="stat"><span>平均處理時間</span><div class="st-m"><p><b class="num">18</b><small>分鐘</small></p><div class="spk"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="spk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c);stop-opacity:.26"></stop><stop offset="1" style="stop-color:var(--c);stop-opacity:0"></stop></linearGradient></defs><line class="spk-bl" x1="0" x2="100" y1="13.20" y2="13.20"></line><g><path fill="url(#spk2)" d="M0.00,7.60L9.09,9.00L18.18,7.60L27.27,10.40L36.36,11.80L45.45,11.80L54.55,13.20L63.64,14.60L72.73,16.00L81.82,16.00L90.91,17.40L100.00,18.80L100.00,32L0,32Z"></path><path class="spk-l" d="M0.00,7.60L9.09,9.00L18.18,7.60L27.27,10.40L36.36,11.80L45.45,11.80L54.55,13.20L63.64,14.60L72.73,16.00L81.82,16.00L90.91,17.40L100.00,18.80"></path></g></svg><i class="spk-d" style="top: 58.75%;"></i></div></div><p class="st-dr"><strong class="st-d down good" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5l4.2 6.5H.8z"></path></svg><i class="num">8%</i></strong><em aria-hidden="true">較昨日</em><em class="st-sr">比昨日減少 8%，變好</em></p></div>
+        <div class="stat"><span>本月結案</span><div class="st-m"><p><b class="num">842</b><small>件</small></p></div><div class="st-t" style="--p:84.2%"><i></i><p class="st-tc"><strong class="num">84%</strong><em>已達成</em><em class="r">目標</em><strong class="num">1,000</strong></p></div></div>
+      </div></div>
+```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `items` | `{ label, value, unit?, delta?, better?, compare?, trend?, baseline?, target? }[]` | `—（必填）` | 2–4 個數字；delta 是和前期比的變化（%） |
+| `items[].better` | `'up' | 'down'` | `—` | 哪個方向是變好；不給＝變化用中性灰 |
+| `items[].compare` | `string` | `'較昨日'` | 比較對象，讀屏念「比昨日增加 15%，變差」 |
+| `items[].trend` | `number[]` | `—` | 數字右邊的迷你趨勢線 |
+| `items[].target` | `number` | `—` | 目標值：顯示達成進度（不顯示趨勢線） |
+| `animate` | `boolean` | `false` | 數字變動時滾動更新 |
+
+---
+
+## 迷你趨勢線（sparkline）
+
+沒有座標軸的小折線，放在表格、清單、統計卡或句子裡看走勢；可加門檻（超過整列轉紅）或基準線（平均、目標、上期）。
+
+- 實作來源（Angular 參考）：Sparkline・Angular：ccSparkline
+- 使用時機：各站點負載、近 24 小時走勢
+- 不要用：要讀精確數值或比較多條線：用折線圖
+- 狀態：Live、Threshold、Baseline、Inline
+- 無障礙：旁邊有數值時隱藏；單獨使用時用 role="img" 寫出走勢，例：持續上升
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="spl">
+        <div class="spr"><span>北區負載</span><div class="spk"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="spk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c);stop-opacity:.26"></stop><stop offset="1" style="stop-color:var(--c);stop-opacity:0"></stop></linearGradient></defs><line class="spk-th" x1="0" x2="100" y1="5.77" y2="5.77"></line><g><path fill="url(#spk3)" d="M0.00,18.15L4.35,14.38L8.70,11.15L13.04,11.69L17.39,10.62L21.74,13.85L26.09,14.92L30.43,16.00L34.78,20.31L39.13,21.38L43.48,24.08L47.83,23.00L52.17,20.31L56.52,19.77L60.87,16.00L65.22,14.92L69.57,12.23L73.91,10.08L78.26,12.23L82.61,12.23L86.96,16.00L91.30,17.62L95.65,19.23L100.00,22.46L100.00,32L0,32Z"></path><path class="spk-l" d="M0.00,18.15L4.35,14.38L8.70,11.15L13.04,11.69L17.39,10.62L21.74,13.85L26.09,14.92L30.43,16.00L34.78,20.31L39.13,21.38L43.48,24.08L47.83,23.00L52.17,20.31L56.52,19.77L60.87,16.00L65.22,14.92L69.57,12.23L73.91,10.08L78.26,12.23L82.61,12.23L86.96,16.00L91.30,17.62L95.65,19.23L100.00,22.46"></path></g></svg><i class="spk-d" style="top: 70.19%;"></i></div><b class="num">54%</b></div>
+        <div class="spr"><span>中區負載</span><div class="spk"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="spk4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c);stop-opacity:.26"></stop><stop offset="1" style="stop-color:var(--c);stop-opacity:0"></stop></linearGradient></defs><line class="spk-th" x1="0" x2="100" y1="5.77" y2="5.77"></line><g><path fill="url(#spk4)" d="M0.00,14.92L4.35,17.08L8.70,17.62L13.04,18.69L17.39,22.46L21.74,23.54L26.09,26.23L30.43,25.15L34.78,23.00L39.13,23.00L43.48,19.77L47.83,19.23L52.17,16.54L56.52,14.38L60.87,16.00L65.22,16.00L69.57,19.23L73.91,20.31L78.26,21.38L82.61,24.62L86.96,24.62L91.30,26.23L95.65,24.08L100.00,21.38L100.00,32L0,32Z"></path><path class="spk-l" d="M0.00,14.92L4.35,17.08L8.70,17.62L13.04,18.69L17.39,22.46L21.74,23.54L26.09,26.23L30.43,25.15L34.78,23.00L39.13,23.00L43.48,19.77L47.83,19.23L52.17,16.54L56.52,14.38L60.87,16.00L65.22,16.00L69.57,19.23L73.91,20.31L78.26,21.38L82.61,24.62L86.96,24.62L91.30,26.23L95.65,24.08L100.00,21.38"></path></g></svg><i class="spk-d" style="top: 66.83%;"></i></div><b class="num">56%</b></div>
+        <div class="spr"><span>南區負載</span><div class="spk"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="spk5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c);stop-opacity:.26"></stop><stop offset="1" style="stop-color:var(--c);stop-opacity:0"></stop></linearGradient></defs><line class="spk-th" x1="0" x2="100" y1="5.77" y2="5.77"></line><g><path fill="url(#spk5)" d="M0.00,14.38L4.35,13.85L8.70,15.46L13.04,13.85L17.39,11.15L21.74,11.15L26.09,7.92L30.43,7.92L34.78,5.23L39.13,4.15L43.48,6.31L47.83,6.85L52.17,10.62L56.52,12.23L60.87,13.31L65.22,16.54L69.57,16.54L73.91,18.15L78.26,16.54L82.61,13.85L86.96,13.85L91.30,10.62L95.65,10.62L100.00,8.46L100.00,32L0,32Z"></path><path class="spk-l" d="M0.00,14.38L4.35,13.85L8.70,15.46L13.04,13.85L17.39,11.15L21.74,11.15L26.09,7.92L30.43,7.92L34.78,5.23L39.13,4.15L43.48,6.31L47.83,6.85L52.17,10.62L56.52,12.23L60.87,13.31L65.22,16.54L69.57,16.54L73.91,18.15L78.26,16.54L82.61,13.85L86.96,13.85L91.30,10.62L95.65,10.62L100.00,8.46"></path></g></svg><i class="spk-d" style="top: 26.44%;"></i></div><b class="num">80%</b></div>
+        <div class="spr"><span>東區負載</span><div class="spk"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="spk6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c);stop-opacity:.26"></stop><stop offset="1" style="stop-color:var(--c);stop-opacity:0"></stop></linearGradient></defs><line class="spk-th" x1="0" x2="100" y1="5.77" y2="5.77"></line><g><path fill="url(#spk6)" d="M0.00,25.15L4.35,25.69L8.70,23.00L13.04,23.00L17.39,19.77L21.74,17.62L26.09,18.69L30.43,18.15L34.78,20.85L39.13,21.38L43.48,22.46L47.83,25.69L52.17,25.69L56.52,27.85L60.87,26.23L65.22,24.08L69.57,24.08L73.91,20.85L78.26,20.85L82.61,18.69L86.96,17.08L91.30,19.23L95.65,19.23L100.00,23.00L100.00,32L0,32Z"></path><path class="spk-l" d="M0.00,25.15L4.35,25.69L8.70,23.00L13.04,23.00L17.39,19.77L21.74,17.62L26.09,18.69L30.43,18.15L34.78,20.85L39.13,21.38L43.48,22.46L47.83,25.69L52.17,25.69L56.52,27.85L60.87,26.23L65.22,24.08L69.57,24.08L73.91,20.85L78.26,20.85L82.61,18.69L86.96,17.08L91.30,19.23L95.65,19.23L100.00,23.00"></path></g></svg><i class="spk-d" style="top: 71.88%;"></i></div><b class="num">53%</b></div>
+      </div></div>
+```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `values` | `number[]` | `—（必填）` | 數值（舊→新），8–30 個點 |
+| `label` | `string` | `—` | 單獨使用時給：讀屏念出走勢與目前值；旁邊已有數字時不給 |
+| `threshold` | `number` | `—` | 門檻（灰色虛線） |
+| `baseline` | `number` | `—` | 基準線（灰色點線）：平均、目標、上期 |
+| `min／max` | `number` | `依資料` | 縱軸範圍 |
+| `tone` | `'ok' | 'warn' | 'bad'` | `主色` | 線色；超過門檻時改 bad |
+| `size` | `'sm' | 'md'` | `'md'` | sm：放在句子裡 |
+
+---
+
+## 儀表（gauge）
+
+半環儀表看目前值落在哪個區間；外圈標出警告、危險門檻，跨過門檻整個儀表換色並寫出區間；危險時末端光暈一亮一暗。
+
+- 實作來源（Angular 參考）：Gauge・Angular：ccGauge
+- 使用時機：CPU、溫度、負載率等有上下限的即時值
+- 不要用：沒有上限或要看變化：用統計卡或迷你趨勢線；表格列或空間有限：用量表
+- 狀態：Live、Warn、Danger、S／M／L
+- 無障礙：role="meter"，aria-valuetext 念出數值、單位與區間，例：31 °C，警告
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="gauges"><div class="gg" role="meter" aria-label="CPU 負載" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-valuetext="64 %，正常"><div class="gg-c"><svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="ggl0" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="106" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb, var(--gg-c) 45%, #fff)"></stop><stop offset="1" style="stop-color:var(--gg-c)"></stop></linearGradient></defs><path class="gg-tr" d="M20.16 83.00A46 46 0 1 1 99.84 83.00"></path><circle class="gg-h" r="10" cx="85.46" cy="21.69"></circle><path class="gg-v" d="M20.16 83.00A46 46 0 1 1 99.84 83.00" pathLength="100" style="stroke: url(&quot;#ggl0&quot;); stroke-dasharray: 64, 200;"></path><circle class="gg-k" cx="94.18" cy="29.22" r="2.6"></circle><circle class="gg-k" cx="105.75" cy="64.81" r="2.6"></circle><text x="20.16" y="97" text-anchor="middle">0</text><text x="99.84" y="97" text-anchor="middle">100</text></svg><div class="gg-m"><b class="num">64</b><small>%</small><em class="gg-s"><i>正常</i><i>警告</i><i>危險</i></em></div></div><p class="gg-l">CPU 負載</p></div><div class="gg" role="meter" aria-label="機房溫度" aria-valuemin="15" aria-valuemax="40" aria-valuenow="26" aria-valuetext="26 °C，正常"><div class="gg-c"><svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="ggl1" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="106" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb, var(--gg-c) 45%, #fff)"></stop><stop offset="1" style="stop-color:var(--gg-c)"></stop></linearGradient></defs><path class="gg-tr" d="M20.16 83.00A46 46 0 1 1 99.84 83.00"></path><circle class="gg-h" r="10" cx="48.56" cy="15.45"></circle><path class="gg-v" d="M20.16 83.00A46 46 0 1 1 99.84 83.00" pathLength="100" style="stroke: url(&quot;#ggl1&quot;); stroke-dasharray: 44, 200;"></path><circle class="gg-k" cx="78.71" cy="17.98" r="2.6"></circle><circle class="gg-k" cx="103.75" cy="45.79" r="2.6"></circle><text x="20.16" y="97" text-anchor="middle">15</text><text x="99.84" y="97" text-anchor="middle">40</text></svg><div class="gg-m"><b class="num">26</b><small>°C</small><em class="gg-s"><i>正常</i><i>警告</i><i>危險</i></em></div></div><p class="gg-l">機房溫度</p></div><div class="gg" role="meter" aria-label="UPS 負載" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" aria-valuetext="45 %，正常"><div class="gg-c"><svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="ggl2" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="106" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb, var(--gg-c) 45%, #fff)"></stop><stop offset="1" style="stop-color:var(--gg-c)"></stop></linearGradient></defs><path class="gg-tr" d="M20.16 83.00A46 46 0 1 1 99.84 83.00"></path><circle class="gg-h" r="10" cx="50.44" cy="15.01"></circle><path class="gg-v" d="M20.16 83.00A46 46 0 1 1 99.84 83.00" pathLength="100" style="stroke: url(&quot;#ggl2&quot;); stroke-dasharray: 45, 200;"></path><circle class="gg-k" cx="99.84" cy="37.00" r="2.6"></circle><circle class="gg-k" cx="105.75" cy="64.81" r="2.6"></circle><text x="20.16" y="97" text-anchor="middle">0</text><text x="99.84" y="97" text-anchor="middle">100</text></svg><div class="gg-m"><b class="num">45</b><small>%</small><em class="gg-s"><i>正常</i><i>警告</i><i>危險</i></em></div></div><p class="gg-l">UPS 負載</p></div></div></div>
+```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 名稱，顯示在下方，也是讀屏名稱 |
+| `value` | `number` | `—（必填）` | 目前值 |
+| `min／max` | `number` | `0／100` | 範圍 |
+| `warn／danger` | `number` | `—` | 門檻：軌道上的小點；跨過時整個儀表換色 |
+| `unit` | `string` | `''` | 單位，例：%、°C |
+| `size` | `'sm' | 'md' | 'lg'` | `'md'` | sm：表格、側欄；lg：大螢幕的主角 |
+
+---
+
+## 怎麼選（chart-choice）
+
+同一筆資料分別用儀表、量表、迷你趨勢線畫出來，看該選哪一個：看現在離上限多遠用儀表；多個項目並排比較用量表；看這段時間怎麼變化用迷你趨勢線。
+
+- 實作來源（Angular 參考）：說明卡
+- 使用時機：不確定要用儀表、量表還是迷你趨勢線時
+- 不要用：這是說明卡，不是元件，不要放進頁面
+- 狀態：靜態
+- 無障礙：三個範例各自有 role 與文字說明
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="cmp">
+        <figure><div class="cmp-v"><div class="gg gg-sm" role="meter" aria-label="CPU 負載" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-valuetext="64 %，正常"><div class="gg-c"><svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="ggs1" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="106" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb, var(--gg-c) 45%, #fff)"></stop><stop offset="1" style="stop-color:var(--gg-c)"></stop></linearGradient></defs><path class="gg-tr" d="M20.16 83.00A46 46 0 1 1 99.84 83.00"></path><path class="gg-v" d="M20.16 83.00A46 46 0 1 1 99.84 83.00" pathLength="100" style="stroke:url(#ggs1);stroke-dasharray:64.00 200"></path><circle class="gg-k" cx="94.19" cy="29.22" r="2.6"></circle><circle class="gg-k" cx="105.75" cy="64.81" r="2.6"></circle></svg><div class="gg-m"><b class="num">64</b><small>%</small></div></div></div></div><figcaption><b>儀表</b>現在離上限多遠</figcaption></figure>
+        <figure><div class="cmp-v"><div class="mt" role="meter" aria-label="CPU 負載" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-valuetext="64%，正常"><span>CPU 負載</span><b><i class="num">64%</i></b><div class="mt-b" style="--p:64%"><i></i><u style="--at:70%"></u><u style="--at:90%"></u></div></div></div><figcaption><b>量表</b>多個項目並排比較</figcaption></figure>
+        <figure><div class="cmp-v"><div class="spk" role="img" aria-label="近 24 小時 CPU 負載，目前 64%"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="spk7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c);stop-opacity:.26"></stop><stop offset="1" style="stop-color:var(--c);stop-opacity:0"></stop></linearGradient></defs><g><path fill="url(#spk7)" d="M0.00,21.20L9.09,20.00L18.18,20.80L27.27,18.80L36.36,17.60L45.45,19.20L54.55,18.00L63.64,16.80L72.73,18.40L81.82,17.20L90.91,15.60L100.00,16.40L100.00,32L0,32Z"></path><path class="spk-l" d="M0.00,21.20L9.09,20.00L18.18,20.80L27.27,18.80L36.36,17.60L45.45,19.20L54.55,18.00L63.64,16.80L72.73,18.40L81.82,17.20L90.91,15.60L100.00,16.40"></path></g></svg><i class="spk-d" style="top: 51.25%;"></i></div><p class="cmp-n num">64%</p></div><figcaption><b>迷你趨勢線</b>這段時間怎麼變化</figcaption></figure>
+      </div></div>
+```
+
+---
+
+## 量表（meter）
+
+橫條顯示數值在已知範圍內的位置；門檻刻在軌道上，跨過時換色並寫出狀態。分段版用在等級（訊號、強度）。
+
+- 實作來源（Angular 參考）：Meter・Angular：ccMeter
+- 使用時機：磁碟、記憶體、頻寬等使用量；表格列裡的負載
+- 不要用：數字本身是重點：用儀表；工作完成多少：用進度，不用量表
+- 狀態：Live、Warn、Danger、Segmented
+- 無障礙：role="meter"，aria-valuetext 念出數值與狀態，例：78%，偏高
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="mts">
+        <div class="mt" role="meter" aria-label="磁碟空間" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-valuetext="62%，正常"><span>磁碟空間</span><b><em class="mt-s"><i>正常</i><i>偏高</i><i>過高</i></em><i class="num">62%</i></b><div class="mt-b" style="--p:62%"><i></i><u style="--at:75%"></u><u style="--at:90%"></u></div></div>
+        <div class="mt warn" role="meter" aria-label="記憶體" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78" aria-valuetext="78%，偏高"><span>記憶體</span><b><em class="mt-s"><i>正常</i><i>偏高</i><i>過高</i></em><i class="num">78%</i></b><div class="mt-b" style="--p:78%"><i></i><u style="--at:75%"></u><u style="--at:90%"></u></div></div>
+        <div class="mt bad" role="meter" aria-label="頻寬使用" aria-valuemin="0" aria-valuemax="100" aria-valuenow="93" aria-valuetext="93%，過高"><span>頻寬使用</span><b><em class="mt-s"><i>正常</i><i>偏高</i><i>過高</i></em><i class="num">93%</i></b><div class="mt-b" style="--p:93%"><i></i><u style="--at:75%"></u><u style="--at:90%"></u></div></div>
+        <div class="mt" role="meter" aria-label="CPU 負載" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-valuetext="64%，正常"><span>CPU 負載</span><b><em class="mt-s"><i>正常</i><i>偏高</i><i>過高</i></em><i class="num">64%</i></b><div class="mt-b blocks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+      </div></div>
+```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 名稱，也是讀屏名稱 |
+| `value` | `number` | `—（必填）` | 目前值；分段版是亮幾格 |
+| `min／max` | `number` | `0／100` | 範圍 |
+| `warn／danger` | `number` | `—` | 門檻：軌道上的刻線；跨過時換色並寫出狀態 |
+| `unit` | `string` | `'%'` | 單位 |
+| `steps` | `number` | `—` | 分段版：格數（訊號、強度等級） |
+| `goodHigh` | `boolean` | `分段版是` | 越大越好：門檻改成小於等於 |
+| `words` | `string[]` | `正常／偏高／過高` | 三個區間的文字 |
 
 ---
 
@@ -1129,47 +1332,8 @@ tabs = computed<DetailTabItem[]>(() => [
 
 ### HTML 結構（class 對應 components.css）
 ```html
-<div class="pf run" role="img" aria-label="電力潮流：發電廠到變電站 94 MW、負載 52%（正常）；變電站到工業區 44 MW、負載 55%（正常）；變電站到住宅區 50 MW、負載 66%（正常）。母線電壓：發電廠 1.02 pu、儲能 1.00 pu、變電站 1.01 pu、工業區 1.00 pu、住宅區 0.99 pu。過載 0、電壓越限 0"><svg aria-hidden="true" viewBox="0 0 574 344"><g class="pf-w ok" style="--sw: 3.58px;"><path class="g" d="M142,75.68 C179.5,75.68 179.5,172 217,172"></path><path class="c" d="M142,75.68 C179.5,75.68 179.5,172 217,172"></path><path class="k" d="M142,75.68 C179.5,75.68 179.5,172 217,172" style="stroke-dasharray: 46, 175.227; stroke-dashoffset: 41.1521;"></path><path class="kh" d="M142,75.68 C179.5,75.68 179.5,172 217,172" style="stroke-dasharray: 10, 175.227; stroke-dashoffset: 5.15206;"></path><circle class="pt" r="4" cx="142" cy="75.68"></circle><circle class="pt" r="4" cx="217" cy="172"></circle><path class="h" d="M142,75.68 C179.5,75.68 179.5,172 217,172"></path></g><g class="pf-w ok" style="--sw: 2.48px;"><path class="g" d="M357,172 C394.5,172 394.5,75.68 432,75.68"></path><path class="c" d="M357,172 C394.5,172 394.5,75.68 432,75.68"></path><path class="k" d="M357,172 C394.5,172 394.5,75.68 432,75.68" style="stroke-dasharray: 46, 175.227; stroke-dashoffset: -129.227;"></path><path class="kh" d="M357,172 C394.5,172 394.5,75.68 432,75.68" style="stroke-dasharray: 10, 175.227; stroke-dashoffset: -165.227;"></path><circle class="pt" r="4" cx="357" cy="172"></circle><circle class="pt" r="4" cx="432" cy="75.68"></circle><path class="h" d="M357,172 C394.5,172 394.5,75.68 432,75.68"></path></g><g class="pf-w ok" style="--sw: 2.60px;"><path class="g" d="M357,172 C394.5,172 394.5,275.2 432,275.2"></path><path class="c" d="M357,172 C394.5,172 394.5,275.2 432,275.2"></path><path class="k" d="M357,172 C394.5,172 394.5,275.2 432,275.2" style="stroke-dasharray: 46, 180.973; stroke-dashoffset: -134.973;"></path><path class="kh" d="M357,172 C394.5,172 394.5,275.2 432,275.2" style="stroke-dasharray: 10, 180.973; stroke-dashoffset: -170.973;"></path><circle class="pt" r="4" cx="357" cy="172"></circle><circle class="pt" r="4" cx="432" cy="275.2"></circle><path class="h" d="M357,172 C394.5,172 394.5,275.2 432,275.2"></path></g><g class="pf-w off ok" style="--sw: 1.50px;"><path class="g" d="M142,275.2 C287,275.2 287,275.2 432,275.2"></path><path class="c" d="M142,275.2 C287,275.2 287,275.2 432,275.2"></path><path class="k" d="M142,275.2 C287,275.2 287,275.2 432,275.2" style="stroke-dasharray: 46, 336; stroke-dashoffset: -290;"></path><path class="kh" d="M142,275.2 C287,275.2 287,275.2 432,275.2" style="stroke-dasharray: 10, 336; stroke-dashoffset: -326;"></path><circle class="pt" r="4" cx="142" cy="275.2"></circle><circle class="pt" r="4" cx="432" cy="275.2"></circle><path class="h" d="M142,275.2 C287,275.2 287,275.2 432,275.2"></path></g></svg><div class="pf-s" data-h="&lt;span&gt;60.00 Hz&lt;/span&gt;&lt;span class=&quot;&quot;&gt;過載 0&lt;/span&gt;&lt;span class=&quot;&quot;&gt;電壓越限 0&lt;/span&gt;&lt;span&gt;15:40:44&lt;/span&gt;"><span>60.00 Hz</span><span class="">過載 0</span><span class="">電壓越限 0</span><span>15:40:44</span></div><div class="pf-t"></div><div class="pf-n" data-n="gen" style="transform: translate(2px, 33.18px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></b><span>發電廠</span><small class="pq num">94 MW／21 MVar</small><small class="v num ok" data-h="351.9 kV・1.02 pu">351.9 kV・1.02 pu</small><i></i></div><div class="pf-n" data-n="sto" style="transform: translate(2px, 232.7px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 6h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm2 3v6h2V9H6Zm5 0v6h2V9h-2Z"></path><rect x="21" y="9" width="2" height="6" rx="1"></rect></svg></b><span>儲能</span><small class="pq num">待命</small><small class="v num ok" data-h="22.8 kV・1.00 pu">22.8 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="sub" style="transform: translate(217px, 138.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="8" rx="2"></rect><rect x="2" y="14" width="8" height="8" rx="2"></rect><rect x="14" y="14" width="8" height="8" rx="2"></rect><path d="M11 9h2v2h6v4h-2v-2H7v2H5v-4h6Z"></path></svg></b><span>變電站</span><small class="pq num"></small><small class="v num ok" data-h="162.5 kV・1.01 pu">162.5 kV・1.01 pu</small><i style="--wc: var(--success);"></i></div><div class="pf-n" data-n="ind" style="transform: translate(432px, 33.18px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 21V11l5 3v-3l5 3V7l8 4v10H3Zm3-4v2h3v-2H6Zm5 0v2h3v-2h-3Zm5 0v2h3v-2h-3Z"></path></svg></b><span>工業區</span><small class="pq num">44 MW／14 MVar</small><small class="v num ok" data-h="161.1 kV・1.00 pu">161.1 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="res" style="transform: translate(432px, 232.7px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 9-1.4 1.5L19 11v10h-5v-6h-4v6H5V11l-1.6 1.5L2 11Z"></path></svg></b><span>住宅區</span><small class="pq num">49 MW／15 MVar</small><small class="v num ok" data-h="159.0 kV・0.99 pu">159.0 kV・0.99 pu</small><i style="--wc: var(--success);"></i></div><span class="pf-l ok" data-h="94 MW" style="transform: translate(154.5px, 114.84px);">94 MW</span><span class="pf-l ok" data-h="44 MW" style="transform: translate(369.5px, 114.84px);">44 MW</span><span class="pf-l ok" data-h="50 MW" style="transform: translate(369.5px, 214.6px);">50 MW</span><span class="pf-l off" data-h="" style="transform: translate(280px, 275.2px);"></span></div>
-```
-
----
-
-## 熱度表（heatmap）
-
-人×時間的矩陣，用深淺看高低。
-
-- 實作來源（Angular 參考）：reports/member-performance
-- 使用時機：成員每週達成率
-- 不要用：精確數字比較：用表格
-- 狀態：Scale (5 levels)、Hover row／column
-- 無障礙：格子內要有數字
-
-### HTML 結構（class 對應 components.css）
-```html
-<div class="body"><div class="ht"><span></span><span>W40</span><span>W41</span><span>W42</span><span>W43</span><span>W44</span><span>W45</span><span>W46</span><span>W47</span><b>李小美</b><span class="hc" style="--v: 50.00;">50</span><span class="hc hi" style="--v: 80.00;">80</span><span class="hc hi" style="--v: 92.00;">92</span><span class="hc hi" style="--v: 78.00;">78</span><span class="hc" style="--v: 48.00;">48</span><span class="hc" style="--v: 18.00;">18</span><span class="hc" style="--v: 8.00;">8</span><span class="hc" style="--v: 23.00;">23</span><b>陳大文</b><span class="hc hi" style="--v: 92.00;">92</span><span class="hc hi" style="--v: 75.00;">75</span><span class="hc" style="--v: 43.00;">43</span><span class="hc" style="--v: 16.00;">16</span><span class="hc" style="--v: 9.00;">9</span><span class="hc" style="--v: 27.00;">27</span><span class="hc" style="--v: 59.00;">59</span><span class="hc hi" style="--v: 86.00;">86</span><b>林小華</b><span class="hc" style="--v: 39.00;">39</span><span class="hc" style="--v: 13.00;">13</span><span class="hc" style="--v: 10.00;">10</span><span class="hc" style="--v: 30.00;">30</span><span class="hc" style="--v: 63.00;">63</span><span class="hc hi" style="--v: 88.00;">88</span><span class="hc hi" style="--v: 90.00;">90</span><span class="hc" style="--v: 67.00;">67</span><b>張大同</b><span class="hc" style="--v: 11.00;">11</span><span class="hc" style="--v: 34.00;">34</span><span class="hc" style="--v: 67.00;">67</span><span class="hc hi" style="--v: 89.00;">89</span><span class="hc hi" style="--v: 88.00;">88</span><span class="hc" style="--v: 63.00;">63</span><span class="hc" style="--v: 31.00;">31</span><span class="hc" style="--v: 10.00;">10</span></div></div>
-```
-
----
-
-## 圖示（icon）
-
-共用 24×24 圖示造型，提供 Outline／Filled／Duotone 三種樣式；不適合填色的圖示保留線條呈現。
-
-- 實作來源（Angular 參考）：app-icon・shared/components/icon.ts
-- 使用時機：按鈕、選單、頁籤、提示框、工具列的圖示
-- 不要用：說明流程或情境的插圖：改用插圖；元件縮圖：用元件示意圖
-- 狀態：Outline、Filled、Duotone
-- 無障礙：圖示一律 aria-hidden；只有圖示的按鈕要有 aria-label，例：「刪除」
-
-### HTML 結構（class 對應 components.css）
-```html
-<div class="body"><div class="icg" role="list" aria-label="圖示庫"><span role="listitem" title="搜尋" aria-label="搜尋"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="search" data-form="outline" data-ic-preserve="true"><g></g><circle cx="10.25" cy="10.25" r="6.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></circle><path d="M15.25 15.25L20.5 20.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="關閉" aria-label="關閉"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="x" data-form="outline" data-ic-preserve="true"><g></g><path d="M5.5 5.5L18.5 18.5M18.5 5.5L5.5 18.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="完成" aria-label="完成"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="check" data-form="outline" data-ic-preserve="true"><g></g><path d="M5 12.25L9.5 16.5L19.25 6.75" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="新增" aria-label="新增"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="plus" data-form="outline" data-ic-preserve="true"><g></g><path d="M12 4.75V19.25M4.75 12H19.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="展開" aria-label="展開"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="chevron-down" data-form="outline" data-ic-preserve="true"><g></g><path d="M6.25 9.25L12 15L17.75 9.25" transform="rotate(0 12 12)" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="刪除" aria-label="刪除"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="trash" data-form="outline" data-ic-preserve="true"><g><path d="M5.25 8.25H18.75V18.5Q18.75 20.5 16.75 20.5H7.25Q5.25 20.5 5.25 18.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M4.25 5.75H19.75M9 5.75V3.5H15V5.75" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><path d="M9.5 11.5V17M14.5 11.5V17" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="編輯" aria-label="編輯"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="edit" data-form="outline" data-ic-preserve="true"><g><path d="M4.25 16.25L15.75 4.75Q16.75 3.75 17.75 4.75L19.25 6.25Q20.25 7.25 19.25 8.25L7.75 19.75L3.75 20.25Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M14.25 7.25L16.75 9.75" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="複製" aria-label="複製"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="copy" data-form="outline" data-ic-preserve="true"><g><rect x="8" y="8" width="12.25" height="12.75" rx="1.75" ry="1.75" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></rect></g><path d="M15.25 5.25V4.75Q15.25 3 13.5 3H5Q3 3 3 5V13.5Q3 15.25 4.75 15.25H5.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="連結" aria-label="連結"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="link" data-form="outline" data-ic-preserve="true"><g></g><path d="M9.25 7.25L11 5.5A5 5 0 0 1 18.5 12L16.75 13.75M7.25 9.25L5.5 11A5 5 0 0 0 13 18.5L14.75 16.75M8.75 15.25L15.25 8.75" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="下載" aria-label="下載"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="download" data-form="outline" data-ic-preserve="true"><g></g><path d="M12 3.75V14.75M7.5 10.25L12 14.75L16.5 10.25M4.25 16.75V18.75Q4.25 20.5 6 20.5H18Q19.75 20.5 19.75 18.75V16.75" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="重設" aria-label="重設"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="refresh" data-form="outline" data-ic-preserve="true"><g></g><path d="M4.75 9.75A7.75 7.75 0 1 1 5 16.75M4.75 4.5V9.75H10" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="更多" aria-label="更多"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="dots" data-form="outline" data-ic-preserve="true"><g></g><circle cx="5.25" cy="12" r="1.25" style="fill:currentColor;stroke:none"></circle><circle cx="12" cy="12" r="1.25" style="fill:currentColor;stroke:none"></circle><circle cx="18.75" cy="12" r="1.25" style="fill:currentColor;stroke:none"></circle></svg></span><span role="listitem" title="說明" aria-label="說明"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="info" data-form="outline" data-ic-preserve="true"><g><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></circle></g><path d="M12 10.75V16.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><circle cx="12" cy="7.5" r="0.8" style="fill:currentColor;stroke:none"></circle></svg></span><span role="listitem" title="成功" aria-label="成功"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="ok" data-form="outline" data-ic-preserve="true"><g><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></circle></g><path d="M7.75 12.25L10.5 15L16.5 9" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="注意" aria-label="注意"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="warn" data-form="outline" data-ic-preserve="true"><g><path d="M10.25 4.5Q12 1.5 13.75 4.5L21 17.5Q22.5 20 19.5 20H4.5Q1.5 20 3 17.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M12 9.25V13.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><circle cx="12" cy="17" r="0.85" style="fill:currentColor;stroke:none"></circle></svg></span><span role="listitem" title="鎖定" aria-label="鎖定"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="lock" data-form="outline" data-ic-preserve="true"><g><rect x="5" y="10.5" width="14" height="10" rx="2.25" ry="2.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></rect></g><path d="M8 10.5V7.25A4 4 0 0 1 16 7.25V10.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><circle cx="12" cy="14.25" r="0.85" style="fill:currentColor;stroke:none"></circle><path d="M12 15V17" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round;stroke-width:calc(0.6666666666666666 * var(--icp-sw,1.8))"></path></svg></span><span role="listitem" title="首頁" aria-label="首頁"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="home" data-form="outline" data-ic-preserve="true"><g><path d="M3.75 10.75L10.75 4.5Q12 3.5 13.25 4.5L20.25 10.75V18.5Q20.25 20.5 18.25 20.5H14.5V14.75H9.5V20.5H5.75Q3.75 20.5 3.75 18.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g></svg></span><span role="listitem" title="案件" aria-label="案件"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="cases" data-form="outline" data-ic-preserve="true"><g><path d="M5.25 5.5H8V3.5H13V5.5H18.75Q20.75 5.5 20.75 7.5V18.5Q20.75 20.5 18.75 20.5H5.25Q3.25 20.5 3.25 18.5V7.5Q3.25 5.5 5.25 5.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M7.25 9.25V16.75M11.25 10H16.75M11.25 14H15.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="工單" aria-label="工單"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="dispatch" data-form="outline" data-ic-preserve="true"><g><path d="M7 3.5H16.5Q18.5 3.5 18.5 5.5V8.5H15.5Q13 8.5 13 11.5Q13 14.5 15.5 14.5H18.5V18.5Q18.5 20.5 16.5 20.5H7Q5 20.5 5 18.5V5.5Q5 3.5 7 3.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M8.25 7H11M8.25 17H11" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><path d="M16 11.5H21.75M19.25 9L21.75 11.5L19.25 14" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="專案" aria-label="專案"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="folder" data-form="outline" data-ic-preserve="true"><g><path d="M5.25 4.5H9.5L12 7H18.75Q20.75 7 20.75 9V18.5Q20.75 20.5 18.75 20.5H5.25Q3.25 20.5 3.25 18.5V6.5Q3.25 4.5 5.25 4.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M8.85 14H10.65M13.35 14H15.15" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round;stroke-width:calc(0.6111111111111112 * var(--icp-sw,1.8))"></path><circle cx="7.5" cy="14" r="1.35" style="fill:currentColor;stroke:none"></circle><circle cx="12" cy="14" r="1.35" style="fill:currentColor;stroke:none"></circle><circle cx="16.5" cy="14" r="1.35" style="fill:currentColor;stroke:none"></circle></svg></span><span role="listitem" title="報表" aria-label="報表"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="docs" data-form="outline" data-ic-preserve="true"><g><path d="M7 3.5H17Q19 3.5 19 5.5V18.5Q19 20.5 17 20.5H7Q5 20.5 5 18.5V5.5Q5 3.5 7 3.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M8.5 7.5H15.5M9 16V12.5M14.5 16V10.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="績效" aria-label="績效"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="chart" data-form="outline" data-ic-preserve="true"><g><circle cx="18.5" cy="6.5" r="2.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></circle></g><path d="M4.5 15.5L9 11L12.5 13L16.75 8.25M4 20H20" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="日期" aria-label="日期"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="calendar" data-form="outline" data-ic-preserve="true"><g><rect x="3.5" y="5.25" width="17" height="15.25" rx="2" ry="2" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></rect></g><path d="M8 3.25V7M16 3.25V7" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><path d="M4.75 10H19.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><circle cx="8.25" cy="14.5" r="1" style="fill:currentColor;stroke:none"></circle><circle cx="14.75" cy="14.5" r="1" style="fill:currentColor;stroke:none"></circle></svg></span><span role="listitem" title="AI" aria-label="AI"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="ai" data-form="outline" data-ic-preserve="true"><g><path d="M10.5 3L12.5 8L17.5 10L12.5 12L10.5 17L8.5 12L3.5 10L8.5 8Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><circle cx="18.5" cy="18.5" r="2" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></circle></g></svg></span></div><button type="button" class="icg-all">查看全部圖示</button></div>
-```
-
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
-```html
-<!-- 整套圖示：共用固定造型；點一下複製 Outline SVG（線寬 2、currentColor） -->
-<app-icon name="search" />
+<div class="lg cell-lg"><span><i style="--c:var(--success)"></i>正常</span><span><i style="--c:var(--warn)"></i>接近上限</span><span><i style="--c:var(--danger)"></i>過載</span></div>
+      <div class="pf" role="img" aria-label="電力潮流：發電廠到變電站 92 MW、負載 51%（正常）；變電站到工業區 44 MW、負載 55%（正常）；變電站到住宅區 48 MW、負載 64%（正常）。母線電壓：發電廠 1.02 pu、儲能 1.00 pu、變電站 1.01 pu、工業區 1.00 pu、住宅區 0.99 pu。過載 0、電壓越限 0"><svg aria-hidden="true" viewBox="0 0 714 320"><g class="pf-w ok" style="--sw: 3.54px;"><path class="g" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="c" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="k" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="142" cy="72.5"></circle><circle class="pt" r="4" cx="287" cy="160"></circle><path class="h" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path></g><g class="pf-w ok" style="--sw: 2.48px;"><path class="g" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="c" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="k" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="72.5"></circle><path class="h" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path></g><g class="pf-w ok" style="--sw: 2.57px;"><path class="g" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="c" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="k" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 46, 227.746;"></path><path class="kh" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 10, 227.746;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M427,160 C499.5,160 499.5,256 572,256"></path></g><g class="pf-w off ok" style="--sw: 1.50px;"><path class="g" d="M142,256 C357,256 357,256 572,256"></path><path class="c" d="M142,256 C357,256 357,256 572,256"></path><path class="k" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 46, 476;"></path><path class="kh" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 10, 476;"></path><circle class="pt" r="4" cx="142" cy="256"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M142,256 C357,256 357,256 572,256"></path></g></svg><div class="pf-s" data-h="&lt;span&gt;60.00 Hz&lt;/span&gt;&lt;span class=&quot;&quot;&gt;過載 0&lt;/span&gt;&lt;span class=&quot;&quot;&gt;電壓越限 0&lt;/span&gt;&lt;span&gt;09:10:26&lt;/span&gt;"><span>60.00 Hz</span><span class="">過載 0</span><span class="">電壓越限 0</span><span>09:10:26</span></div><div class="pf-t"></div><div class="pf-n" data-n="gen" style="transform: translate(2px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></b><span>發電廠</span><small class="pq num">92 MW／20 MVar</small><small class="v num ok" data-h="351.9 kV・1.02 pu">351.9 kV・1.02 pu</small><i></i></div><div class="pf-n" data-n="sto" style="transform: translate(2px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 6h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm2 3v6h2V9H6Zm5 0v6h2V9h-2Z"></path><rect x="21" y="9" width="2" height="6" rx="1"></rect></svg></b><span>儲能</span><small class="pq num">待命</small><small class="v num ok" data-h="22.8 kV・1.00 pu">22.8 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="sub" style="transform: translate(287px, 126.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="8" rx="2"></rect><rect x="2" y="14" width="8" height="8" rx="2"></rect><rect x="14" y="14" width="8" height="8" rx="2"></rect><path d="M11 9h2v2h6v4h-2v-2H7v2H5v-4h6Z"></path></svg></b><span>變電站</span><small class="pq num"></small><small class="v num ok" data-h="162.6 kV・1.01 pu">162.6 kV・1.01 pu</small><i></i></div><div class="pf-n" data-n="ind" style="transform: translate(572px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 21V11l5 3v-3l5 3V7l8 4v10H3Zm3-4v2h3v-2H6Zm5 0v2h3v-2h-3Zm5 0v2h3v-2h-3Z"></path></svg></b><span>工業區</span><small class="pq num">44 MW／14 MVar</small><small class="v num ok" data-h="161.1 kV・1.00 pu">161.1 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="res" style="transform: translate(572px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 9-1.4 1.5L19 11v10h-5v-6h-4v6H5V11l-1.6 1.5L2 11Z"></path></svg></b><span>住宅區</span><small class="pq num">47 MW／15 MVar</small><small class="v num ok" data-h="159.4 kV・0.99 pu">159.4 kV・0.99 pu</small><i></i></div><span class="pf-l ok" data-h="92 MW" style="transform: translate(189.5px, 107.25px);">92 MW</span><span class="pf-l ok" data-h="44 MW" style="transform: translate(474.5px, 107.25px);">44 MW</span><span class="pf-l ok" data-h="48 MW" style="transform: translate(474.5px, 199px);">48 MW</span><span class="pf-l off" data-h="" style="transform: translate(350px, 256px);"></span></div>
 ```
 
 ---
@@ -1186,7 +1350,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 ### HTML 結構（class 對應 components.css）
 ```html
-<div class="body"><div class="wx"><div class="wx-top"><div class="wx-pick"><button type="button" class="wx-site" aria-haspopup="listbox" aria-expanded="false" aria-label="外勤地點：變電站 A，台中市西屯區"><svg viewBox="0 0 24 24" aria-hidden="true" class="icx icx-c"><defs><mask id="icm27a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="12" cy="10" r="2.3" class="icx-kc"></circle></mask><mask id="icm27b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path></g><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" class="icx-o icx-b"></path><circle cx="12" cy="10" r="2.3" class="icx-o icx-d"></circle><g class="icx-rim"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path></g><g class="icx-fl icx-sol" mask="url(#icm27a)"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path></g><g class="icx-fl icx-lin" mask="url(#icm27b)"></g></svg><span>變電站 A</span><small>台中市西屯區</small><svg viewBox="0 0 24 24" aria-hidden="true" class="icx"><path d="M7 10l5 5 5-5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M7 10l5 5 5-5"></path></g></svg></button>
+<div class="body"><div class="wx"><div class="wx-top"><div class="wx-pick"><button type="button" class="wx-site" aria-haspopup="listbox" aria-expanded="false" aria-label="外勤地點：變電站 A，台中市西屯區"><svg viewBox="0 0 24 24" aria-hidden="true" class="icx icx-c"><defs><mask id="icm41a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="12" cy="10" r="2.3" class="icx-kc"></circle></mask><mask id="icm41b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path></g><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" class="icx-o icx-b"></path><circle cx="12" cy="10" r="2.3" class="icx-o icx-d"></circle><g class="icx-rim"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path></g><g class="icx-fl icx-sol" mask="url(#icm41a)"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path></g><g class="icx-fl icx-lin" mask="url(#icm41b)"></g></svg><span>變電站 A</span><small>台中市西屯區</small><svg viewBox="0 0 24 24" aria-hidden="true" class="icx"><path d="M7 10l5 5 5-5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M7 10l5 5 5-5"></path></g></svg></button>
         <div class="wx-menu" role="listbox" aria-label="外勤地點" hidden=""><button type="button" role="option" data-i="0" aria-selected="true"><svg class="wxi" data-k="sun" viewBox="0 0 24 24" aria-hidden="true"><circle class="su" cx="12" cy="12" r="5"></circle><path class="sr" d="M12 2.6v1.6M12 19.8v1.6M5.4 5.4l1.1 1.1M17.5 17.5l1.1 1.1M2.6 12h1.6M19.8 12h1.6M5.4 18.6l1.1-1.1M17.5 6.5l1.1-1.1"></path></svg><span>變電站 A</span><small>台中市西屯區</small></button><button type="button" role="option" data-i="1" aria-selected="false"><svg class="wxi" data-k="cloud" viewBox="0 0 24 24" aria-hidden="true"><path class="cl" d="M7 19h10.2a4.3 4.3 0 0 0 .5-8.57A6.2 6.2 0 0 0 5.9 11.6 3.75 3.75 0 0 0 7 19z"></path></svg><span>辦公室 E</span><small>台北市信義區</small></button><button type="button" role="option" data-i="2" aria-selected="false"><svg class="wxi" data-k="rain" viewBox="0 0 24 24" aria-hidden="true"><path class="cl" d="M7 15h10.2a4.1 4.1 0 0 0 .5-8.17A6 6 0 0 0 5.9 7.9 3.6 3.6 0 0 0 7 15z"></path><path class="dr" d="M8.6 17.6l-.9 2.6M12.6 17.6l-.9 2.6M16.6 17.6l-.9 2.6"></path></svg><span>機房 B</span><small>新北市板橋區</small></button><button type="button" role="option" data-i="3" aria-selected="false"><svg class="wxi" data-k="sun" viewBox="0 0 24 24" aria-hidden="true"><circle class="su" cx="12" cy="12" r="5"></circle><path class="sr" d="M12 2.6v1.6M12 19.8v1.6M5.4 5.4l1.1 1.1M17.5 17.5l1.1 1.1M2.6 12h1.6M19.8 12h1.6M5.4 18.6l1.1-1.1M17.5 6.5l1.1-1.1"></path></svg><span>基地台 C</span><small>高雄市楠梓區</small></button><button type="button" role="option" data-i="4" aria-selected="false"><svg class="wxi" data-k="cloud" viewBox="0 0 24 24" aria-hidden="true"><path class="cl" d="M7 19h10.2a4.3 4.3 0 0 0 .5-8.57A6.2 6.2 0 0 0 5.9 11.6 3.75 3.75 0 0 0 7 19z"></path></svg><span>中繼站 D</span><small>南投縣仁愛鄉（合歡山）</small></button><button type="button" role="option" data-i="5" aria-selected="false"><svg class="wxi" data-k="typhoon" viewBox="0 0 24 24" aria-hidden="true"><path class="ty" fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6zm0 2.6a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z"></path><path class="ty" d="M15.2 3.4C9.6 2.2 4.6 5.4 3.8 11.2l2.6-.2C7.3 7.6 10 5.7 13.4 5.9z"></path><path class="ty" d="M8.8 20.6c5.6 1.2 10.6-2 11.4-7.8l-2.6.2c-.9 3.4-3.6 5.3-7 5.1z"></path></svg><span>港區站 F</span><small>基隆市中正區</small></button></div></div><small class="wx-upd">10:00 更新</small></div><div class="wx-now" role="group" aria-label="變電站 A，現在 晴，28 度，最高 31 度、最低 22 度"><svg class="wxi" data-k="sun" viewBox="0 0 24 24" aria-hidden="true"><circle class="su" cx="12" cy="12" r="5"></circle><path class="sr" d="M12 2.6v1.6M12 19.8v1.6M5.4 5.4l1.1 1.1M17.5 17.5l1.1 1.1M2.6 12h1.6M19.8 12h1.6M5.4 18.6l1.1-1.1M17.5 6.5l1.1-1.1"></path></svg><b class="num" aria-hidden="true">28</b><span aria-hidden="true">°C</span>
       <div class="wx-ns" aria-hidden="true"><b>晴</b><span>高 31° · 低 22°</span></div></div><div class="wx-tabs" role="tablist" aria-label="時段"><button type="button" role="tab" data-v="day" aria-selected="true">當日</button><button type="button" role="tab" data-v="week" aria-selected="false">當週</button></div><p class="wx-sum">今天降雨機率低，適合外勤</p><div class="wx-pane" role="tabpanel"><div class="wx-dc"><i class="wx-nowcol" style="--n:0" aria-hidden="true"></i>
       <div class="wx-dt" aria-hidden="true"><span><svg class="wxi" data-k="sun" viewBox="0 0 24 24" aria-hidden="true"><circle class="su" cx="12" cy="12" r="5"></circle><path class="sr" d="M12 2.6v1.6M12 19.8v1.6M5.4 5.4l1.1 1.1M17.5 17.5l1.1 1.1M2.6 12h1.6M19.8 12h1.6M5.4 18.6l1.1-1.1M17.5 6.5l1.1-1.1"></path></svg><small class="wx-rp"></small></span><span><svg class="wxi" data-k="sun" viewBox="0 0 24 24" aria-hidden="true"><circle class="su" cx="12" cy="12" r="5"></circle><path class="sr" d="M12 2.6v1.6M12 19.8v1.6M5.4 5.4l1.1 1.1M17.5 17.5l1.1 1.1M2.6 12h1.6M19.8 12h1.6M5.4 18.6l1.1-1.1M17.5 6.5l1.1-1.1"></path></svg><small class="wx-rp"></small></span><span><svg class="wxi" data-k="sun" viewBox="0 0 24 24" aria-hidden="true"><circle class="su" cx="12" cy="12" r="5"></circle><path class="sr" d="M12 2.6v1.6M12 19.8v1.6M5.4 5.4l1.1 1.1M17.5 17.5l1.1 1.1M2.6 12h1.6M19.8 12h1.6M5.4 18.6l1.1-1.1M17.5 6.5l1.1-1.1"></path></svg><small class="wx-rp"></small></span><span><svg class="wxi" data-k="sun" viewBox="0 0 24 24" aria-hidden="true"><circle class="su" cx="12" cy="12" r="5"></circle><path class="sr" d="M12 2.6v1.6M12 19.8v1.6M5.4 5.4l1.1 1.1M17.5 17.5l1.1 1.1M2.6 12h1.6M19.8 12h1.6M5.4 18.6l1.1-1.1M17.5 6.5l1.1-1.1"></path></svg><small class="wx-rp"></small></span><span><svg class="wxi" data-k="sun" viewBox="0 0 24 24" aria-hidden="true"><circle class="su" cx="12" cy="12" r="5"></circle><path class="sr" d="M12 2.6v1.6M12 19.8v1.6M5.4 5.4l1.1 1.1M17.5 17.5l1.1 1.1M2.6 12h1.6M19.8 12h1.6M5.4 18.6l1.1-1.1M17.5 6.5l1.1-1.1"></path></svg><small class="wx-rp"></small></span><span><svg class="wxi" data-k="sun" viewBox="0 0 24 24" aria-hidden="true"><circle class="su" cx="12" cy="12" r="5"></circle><path class="sr" d="M12 2.6v1.6M12 19.8v1.6M5.4 5.4l1.1 1.1M17.5 17.5l1.1 1.1M2.6 12h1.6M19.8 12h1.6M5.4 18.6l1.1-1.1M17.5 6.5l1.1-1.1"></path></svg><small class="wx-rp"></small></span><span><svg class="wxi" data-k="sun" viewBox="0 0 24 24" aria-hidden="true"><circle class="su" cx="12" cy="12" r="5"></circle><path class="sr" d="M12 2.6v1.6M12 19.8v1.6M5.4 5.4l1.1 1.1M17.5 17.5l1.1 1.1M2.6 12h1.6M19.8 12h1.6M5.4 18.6l1.1-1.1M17.5 6.5l1.1-1.1"></path></svg><small class="wx-rp"></small></span></div>
@@ -1211,13 +1375,13 @@ tabs = computed<DetailTabItem[]>(() => [
 
 ---
 
-## 熱度表（heatmap）
+## 熱度表（heat-table）
 
 人×時間的矩陣，用深淺看高低。
 
 - 實作來源（Angular 參考）：reports/member-performance
 - 使用時機：成員每週達成率
-- 不要用：精確數字比較：用表格
+- 不要用：精確數字比較：用表格；每天、每小時的量：用熱度格
 - 狀態：Scale (5 levels)、Hover row／column
 - 無障礙：格子內要有數字
 
@@ -1291,7 +1455,7 @@ tabs = computed<DetailTabItem[]>(() => [
 ### HTML 結構（class 對應 components.css）
 ```html
 <div class="body"><div class="up">
-        <span class="up-i"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm15a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3v5h5" class="icx-ko"></path></mask><mask id="icm15b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-o icx-b"></path><path d="M14 3v5h5" class="icx-o icx-d"></path><g class="icx-rim"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-sol" mask="url(#icm15a)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-lin" mask="url(#icm15b)"><path d="M14 3v5h5"></path></g></svg></span>
+        <span class="up-i"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm26a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3v5h5" class="icx-ko"></path></mask><mask id="icm26b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-o icx-b"></path><path d="M14 3v5h5" class="icx-o icx-d"></path><g class="icx-rim"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-sol" mask="url(#icm26a)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-lin" mask="url(#icm26b)"><path d="M14 3v5h5"></path></g></svg></span>
         <div class="up-m">
           <div class="up-r"><span class="roll nm"><span>設計規範_v3.pdf</span></span><span class="st num">0%</span></div>
           <div class="up-b"><i></i></div>
@@ -1337,7 +1501,7 @@ tabs = computed<DetailTabItem[]>(() => [
 ### HTML 結構（class 對應 components.css）
 ```html
 <div class="body c"><div class="tp">
-        <div class="tp-f"><span class="roll"><span>09:30</span></span><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm16a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2" class="icx-ko"></path></mask><mask id="icm16b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="12" cy="12" r="8.5" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="12" cy="12" r="8.5"></circle></g><circle cx="12" cy="12" r="8.5" class="icx-o icx-b"></circle><path d="M12 7.5V12l3 2" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="12" cy="12" r="8.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm16a)"><circle cx="12" cy="12" r="8.5"></circle></g><g class="icx-fl icx-lin" mask="url(#icm16b)"><path d="M12 7.5V12l3 2"></path></g></svg></div>
+        <div class="tp-f"><span class="roll"><span>09:30</span></span><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm27a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2" class="icx-ko"></path></mask><mask id="icm27b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="12" cy="12" r="8.5" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="12" cy="12" r="8.5"></circle></g><circle cx="12" cy="12" r="8.5" class="icx-o icx-b"></circle><path d="M12 7.5V12l3 2" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="12" cy="12" r="8.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm27a)"><circle cx="12" cy="12" r="8.5"></circle></g><g class="icx-fl icx-lin" mask="url(#icm27b)"><path d="M12 7.5V12l3 2"></path></g></svg></div>
         <div class="tp-c">
           <div class="tp-col"><u><svg class="ic icx" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 15l6-6 6 6"></path></g></svg></u><span class="v"><span class="roll"><span>09</span></span></span><u><svg class="ic icx" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 9l6 6 6-6"></path></g></svg></u></div>
           <b>:</b>
@@ -1367,7 +1531,7 @@ tabs = computed<DetailTabItem[]>(() => [
 ### HTML 結構（class 對應 components.css）
 ```html
 <div class="body t"><div class="dp">
-        <div class="dp-f"><span class="roll"><span>2026-11-20（五）</span></span><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm17a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M3.5 10h17M8 3v4M16 3v4" class="icx-ko"></path></mask><mask id="icm17b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="3.5" y="5" width="17" height="15" rx="2.5" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect></g><rect x="3.5" y="5" width="17" height="15" rx="2.5" class="icx-o icx-b"></rect><path d="M3.5 10h17M8 3v4M16 3v4" class="icx-o icx-d"></path><g class="icx-rim"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect></g><g class="icx-fl icx-sol" mask="url(#icm17a)"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect></g><g class="icx-fl icx-lin" mask="url(#icm17b)"><path d="M3.5 10h17M8 3v4M16 3v4"></path></g></svg></div>
+        <div class="dp-f"><span class="roll"><span>2026-11-20（五）</span></span><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm28a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M3.5 10h17M8 3v4M16 3v4" class="icx-ko"></path></mask><mask id="icm28b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="3.5" y="5" width="17" height="15" rx="2.5" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect></g><rect x="3.5" y="5" width="17" height="15" rx="2.5" class="icx-o icx-b"></rect><path d="M3.5 10h17M8 3v4M16 3v4" class="icx-o icx-d"></path><g class="icx-rim"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect></g><g class="icx-fl icx-sol" mask="url(#icm28a)"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect></g><g class="icx-fl icx-lin" mask="url(#icm28b)"><path d="M3.5 10h17M8 3v4M16 3v4"></path></g></svg></div>
         <div class="dp-h">結束日期・預設為一週後</div>
         <div class="dp-p">
           <div class="dp-pre"><span>今天</span><span>明天</span><span class="on">一週後</span><span>月底</span></div>
@@ -1459,7 +1623,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 ### HTML 結構（class 對應 components.css）
 ```html
-<div class="toasts"><div class="toast-bg"><b></b><b></b><b></b></div><div class="toast ok"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm28a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm28b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6"></path></g><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6"></path></g><g class="icx-fl icx-sol" mask="url(#icm28a)"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6"></path></g><g class="icx-fl icx-lin" mask="url(#icm28b)"></g></svg><span>已儲存變更</span><em>復原</em></div></div>
+<div class="toasts"><div class="toast-bg"><b></b><b></b><b></b></div><div class="toast ok"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm52a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm52b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6"></path></g><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6"></path></g><g class="icx-fl icx-sol" mask="url(#icm52a)"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6"></path></g><g class="icx-fl icx-lin" mask="url(#icm52b)"></g></svg><span>已儲存變更</span><em>復原</em></div></div>
 ```
 
 ### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
@@ -1569,9 +1733,9 @@ this.dialog.open<boolean>(ConfirmDialog, {
 ### HTML 結構（class 對應 components.css）
 ```html
 <div class="body"><ul class="lst">
-        <li><a class="lit new" href="#list-item"><span class="lit-m info" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm18a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm18b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-o icx-b"></path><g class="icx-rim"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-sol" mask="url(#icm18a)"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-lin" mask="url(#icm18b)"></g></svg></span><span class="lit-b"><b>王小明 指派工單 D-1024 給你</b><small>機房設備巡檢・明天 10:00 前完成</small></span><span class="lit-t">剛剛</span><i class="lit-d" role="img" aria-label="未讀"></i></a></li>
+        <li><a class="lit new" href="#list-item"><span class="lit-m info" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm29a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm29b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-o icx-b"></path><g class="icx-rim"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-sol" mask="url(#icm29a)"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-lin" mask="url(#icm29b)"></g></svg></span><span class="lit-b"><b>王小明 指派工單 D-1024 給你</b><small>機房設備巡檢・明天 10:00 前完成</small></span><span class="lit-t">剛剛</span><i class="lit-d" role="img" aria-label="未讀"></i></a></li>
         <li><a class="lit" href="#list-item"><span class="lit-m ok" aria-hidden="true"><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></span><span class="lit-b"><b>案件 C-2087 已結案</b><small>陳大文 完成驗收</small></span><span class="lit-t">10:24</span></a></li>
-        <li><a class="lit" href="#list-item"><span class="lit-m warn" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm19a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm19b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm19a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm19b)"></g></svg></span><span class="lit-b"><b>工單 D-0998 明天到期</b><small>李小美 負責</small></span><span class="lit-t">昨天</span></a></li>
+        <li><a class="lit" href="#list-item"><span class="lit-m warn" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm30a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm30b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm30a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm30b)"></g></svg></span><span class="lit-b"><b>工單 D-0998 明天到期</b><small>李小美 負責</small></span><span class="lit-t">昨天</span></a></li>
       </ul></div>
 ```
 
@@ -1621,7 +1785,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 ### HTML 結構（class 對應 components.css）
 ```html
-<div class="body c"><div class="es info"><span class="es-m"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm33a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M9 4.5V3.5h6v1M9 11h6M9 15h4" class="icx-ko"></path></mask><mask id="icm33b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-o icx-b"></rect><path d="M9 4.5V3.5h6v1M9 11h6M9 15h4" class="icx-o icx-d"></path><g class="icx-rim"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm33a)"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm33b)"><path d="M9 4.5V3.5h6v1M9 11h6M9 15h4"></path></g></svg></span><b>還沒有工單</b><p>建立第一張工單開始派工</p><span class="b2">新增工單</span></div></div>
+<div class="body c"><div class="es info"><span class="es-m"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm57a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M9 4.5V3.5h6v1M9 11h6M9 15h4" class="icx-ko"></path></mask><mask id="icm57b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-o icx-b"></rect><path d="M9 4.5V3.5h6v1M9 11h6M9 15h4" class="icx-o icx-d"></path><g class="icx-rim"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm57a)"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm57b)"><path d="M9 4.5V3.5h6v1M9 11h6M9 15h4"></path></g></svg></span><b>還沒有工單</b><p>建立第一張工單開始派工</p><span class="b2">新增工單</span></div></div>
 ```
 
 ### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
@@ -1639,6 +1803,1031 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 ---
 
+## 進度條（progress）
+
+已知完成比例的工作：上傳、匯出、步驟；數字寫在標籤旁，完成或失敗要配文字。
+
+- 實作來源（Angular 參考）：Progress、ProgressRing・Angular：ccProgress、ccProgressRing
+- 使用時機：上傳、匯出、批次處理；步驟進度（分段）
+- 不要用：不知道要多久：用載入中；已知範圍的量測值（容量、分數）：用量表
+- 狀態：進行中、不確定、完成、失敗、分段、圓環
+- 無障礙：role="progressbar"，aria-valuenow／max；aria-valuetext 念完整句（例：3／5 個檔案）；不確定進度不給 aria-valuenow
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="prg-demo">
+        <div class="prg" id="pr-a"><span>上傳 <i class="pr-n">3</i>／5 個檔案</span><b>60%</b><div class="prg-t" role="progressbar" aria-label="上傳檔案" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" aria-valuetext="3／5 個檔案"><i style="--p:60%"></i></div></div>
+        <div class="prg sm"><span>匯出報表</span><b>處理中</b><div class="prg-t ind" role="progressbar" aria-label="匯出報表"><i></i></div></div>
+        <span class="prg-r lg" id="pr-r" role="progressbar" aria-label="同步進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" style="--p:40">40%</span>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 標準 Default：數字寫在標籤旁，和條用同一單位。React／Vue -->
+<Progress label="上傳檔案" :value="3" :max="5" value-text="3／5 個檔案" />
+
+<!-- Angular -->
+<div ccProgress label="上傳檔案" [value]="3" [max]="5" valueText="3／5 個檔案"></div>
+<!-- React：value={3} max={5} valueText="3／5 個檔案" -->
+
+<!-- 尺寸 Size：sm 4px、預設 6px、lg 8px -->
+<Progress size="sm" … />　<Progress size="lg" … />
+
+<!-- 不確定 Indeterminate：不知道比例時等速來回；減少動態時改成靜止淡色 -->
+<Progress label="匯出報表" indeterminate />
+
+<!-- 分段 Steps：步驟進度：一段一步 -->
+<Progress label="步驟 2／4" :value="2" :steps="4" detail="填寫資料" />
+
+<!-- 圓環 Ring：空間小或放在卡片角落；預設 40px、lg 64px -->
+<ProgressRing label="同步進度" :value="72" size="lg" />
+```
+
+---
+
+## 載入中（spinner）
+
+不知道要多久的等待：按鈕、文字旁的轉圈；已有內容重新載入時整塊蓋上半透明。
+
+- 實作來源（Angular 參考）：Spinner、Busy・Angular：ccSpinner、ccBusy
+- 使用時機：按鈕送出中、檢查中；卡片、表格重新抓資料
+- 不要用：知道比例：用進度條；第一次載入、還沒有內容：用骨架
+- 狀態：4 種尺寸、文字旁、按鈕內、區域重新載入（可帶文字）
+- 無障礙：旁邊有文字時轉圈 aria-hidden，文字 role="status"；區域重新載入：aria-busy＋inert，延遲 160ms 才出現
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="spn-demo">
+        <div class="spn-row"><span class="btn sm" aria-busy="true"><span class="spn" aria-hidden="true"></span>儲存中</span><span class="spn-t" role="status"><span class="spn" aria-hidden="true"></span>正在同步 3 筆資料…</span></div>
+        <div class="spn-box busy" id="spn-b" aria-label="本月工單"><div><span>新增</span><b>128</b></div><div><span>結案</span><b>96</b></div><span class="busy-l" role="status"><span class="spn" aria-hidden="true"></span>更新中</span></div>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 尺寸 Size：12、16、24、36px；顏色跟著文字。React／Vue -->
+<Spinner size="lg" label="載入中" />
+
+<!-- Angular -->
+<span ccSpinner size="lg" label="載入中"></span>
+
+<!-- 文字旁 With text：有文字時轉圈不讀出，文字 role="status" -->
+<Spinner>正在同步 3 筆資料…</Spinner>
+<!-- Angular：<span ccSpinner text="正在同步 3 筆資料…"></span> -->
+
+<!-- 按鈕內 In button：按鈕送出中（Button 的 loading） -->
+<Button size="sm" loading>儲存中</Button>
+
+<!-- 區域重新載入 Busy：已有內容重新抓取：蓋上半透明＋轉圈，160ms 後才出現 -->
+<Busy :busy="loading" label="本月工單">…</Busy>
+<!-- Angular：<div ccBusy [busy]="loading" label="本月工單">…</div> -->
+
+<!-- 區域重新載入・帶文字 Busy text：轉圈旁寫出在做什麼（例：更新中、重新計算中），放在浮起的小膠囊；舊內容一樣蓋上半透明 -->
+<Busy :busy="loading" label="本月工單" text="更新中">…</Busy>
+<!-- Angular：<div ccBusy [busy]="loading" label="本月工單" text="更新中">…</div> -->
+```
+
+---
+
+## 麵包屑（breadcrumb）
+
+目前頁面在第幾層；每層可回上層，最後一層是目前頁面（不可點）。
+
+- 實作來源（Angular 參考）：Breadcrumb・Angular：ccBreadcrumb
+- 使用時機：兩層以上的頁面：詳情頁、設定子頁
+- 不要用：只有一層：不放；同層切換：用頁籤
+- 狀態：標準、中間收合、長名稱截斷、手機只顯示上一層
+- 無障礙：nav 加 aria-label，清單用 ol；最後一層 aria-current="page"；分隔符號不讀出
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body" style="justify-content:flex-start"><nav aria-label="位置" style="width:100%;margin-top:6px"><ol class="bc">
+        <li><a href="#">首頁</a></li>
+        <li><button class="bc-more" type="button" aria-label="顯示 3 個上層" aria-expanded="false" aria-haspopup="true"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm31a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm31b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="5.5" cy="12" r="1" class="icx-kc"></circle><circle cx="12" cy="12" r="1" class="icx-kc"></circle><circle cx="18.5" cy="12" r="1" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="5.5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="18.5" cy="12" r="1"></circle></g><circle cx="5.5" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="12" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="18.5" cy="12" r="1" class="icx-o icx-b"></circle><g class="icx-rim"><circle cx="5.5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="18.5" cy="12" r="1"></circle></g><g class="icx-fl icx-sol" mask="url(#icm31a)"><circle cx="5.5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="18.5" cy="12" r="1"></circle></g><g class="icx-fl icx-lin" mask="url(#icm31b)"></g></svg></button><ul class="bc-m"><li><a href="#">專案</a></li><li><a href="#">資訊部</a></li><li><a href="#">工單</a></li></ul></li>
+        <li class="up"><a href="#">官網改版</a></li>
+        <li><span aria-current="page">D-0998</span></li>
+      </ol></nav></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 標準 Default：最後一層是目前頁面（不可點）。React／Vue -->
+<Breadcrumb :items="[{ label: '首頁', href: '/' }, { label: '官網改版', href: '/p/12' }, { label: '工單', href: '/p/12/tasks' }, { label: 'D-0998' }]" />
+
+<!-- Angular -->
+<nav ccBreadcrumb [items]="crumbs"></nav>
+<!-- 最後一項是目前頁面，不給 href -->
+
+<!-- 收合 Collapsed：超過 max（預設 4）層時，中間收成「…」選單 -->
+<Breadcrumb :items="crumbs" :max="4" />
+
+<!-- 長名稱 Long：每層最寬 16rem，超過加 … -->
+<!-- 自動截斷，完整名稱在提示裡 -->
+```
+
+---
+
+## 摺疊面板（accordion）
+
+一列一個標題，點開看內容；可設定一次只開一列。
+
+- 實作來源（Angular 參考）：Accordion・Angular：ccAccordion
+- 使用時機：常見問題、設定分組；次要、不必一次看完的內容
+- 不要用：每列都要看：直接展開寫在頁面上；切換不同內容：用頁籤
+- 狀態：Closed、Hover、Focus、Open、Disabled
+- 無障礙：原生 details／summary：Enter、Space 開合，頁內搜尋會自動展開；停用列 aria-disabled
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="acc">
+        <details class="acc-i" name="faq"><summary class="acc-h">什麼時候會收到到期提醒？<svg class="ic icx" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 9l6 6 6-6"></path></g></svg></summary><div class="acc-c">到期前 3 天與當天早上 9 點各通知一次；逾期後每天提醒負責人。</div></details>
+        <details class="acc-i" name="faq"><summary class="acc-h">可以一次指派給多人嗎？<svg class="ic icx" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 9l6 6 6-6"></path></g></svg></summary><div class="acc-c">可以。第一位是主要負責人，其他人會收到副本通知。</div></details>
+        <details class="acc-i" name="faq"><summary class="acc-h">刪除的案件能復原嗎？<svg class="ic icx" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 9l6 6 6-6"></path></g></svg></summary><div class="acc-c">30 天內可以在「已刪除」裡復原，之後會永久刪除。</div></details>
+        <details class="acc-i dis"><summary class="acc-h" aria-disabled="true" tabindex="-1">匯入歷史資料（管理員才能使用）<svg class="ic icx" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 9l6 6 6-6"></path></g></svg></summary><div class="acc-c"></div></details>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 一次開一列 Single：同一組 name 相同：開一列會收起其他列。React／Vue -->
+<Accordion single :items="[{ title: '什麼時候會收到到期提醒？', content: '…' }, …]" />
+
+<!-- Angular -->
+<div ccAccordion single [items]="faq"></div>
+
+<!-- 可同時展開 Multiple：不設 single：每列各自開合 -->
+<Accordion :items="faq" />
+
+<!-- 停用 Disabled：沒有權限的分組：不能展開，寫出原因 -->
+<Accordion :items="[…, { title: '匯入歷史資料（管理員才能使用）', disabled: true }]" />
+
+<!-- 標題層級 Heading：頁面大綱需要時，標題包 h2／h3 -->
+<Accordion :items="faq" :level="3" />
+```
+
+---
+
+## 側邊抽屜（drawer）
+
+從側邊滑出的面板：看詳情、填篩選，不離開目前頁面。
+
+- 實作來源（Angular 參考）：Drawer・Angular：ccDrawer
+- 使用時機：列表點一列看詳情；手機的篩選面板
+- 不要用：必須先決定才能繼續：用對話框；只是補充說明：用說明氣泡
+- 狀態：右側、左側、有操作列、手機滿寬
+- 無障礙：role="dialog" aria-modal，標題 aria-labelledby；打開時焦點移進抽屜、留在裡面；Esc、點遮罩關閉，焦點回到原按鈕
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="dw">
+        <div class="dw-pg">
+          <div class="dw-r" role="button" tabindex="0"><span>D-0998 首頁輪播圖更新</span><small>李小美</small></div>
+          <div class="dw-r" role="button" tabindex="0"><span>D-1001 會員頁載入變慢</span><small>王大明</small></div>
+          <div class="dw-r" role="button" tabindex="0"><span>D-1003 匯出格式調整</span><small>陳怡君</small></div>
+        </div>
+        <i class="dw-bd"></i>
+        <div class="dw-p" role="dialog" aria-modal="true" aria-labelledby="dw-t">
+          <div class="dw-h"><h2 id="dw-t">D-0998 首頁輪播圖更新</h2><span class="b2 ico gh dw-x" role="button" tabindex="0" aria-label="關閉"><svg class="ic icx" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M18 6L6 18M6 6l12 12"></path></g></svg></span></div>
+          <div class="dw-b"><dl class="dw-kv"><dt>負責人</dt><dd>李小美</dd><dt>到期日</dt><dd>11 月 20 日</dd><dt>狀態</dt><dd>進行中</dd></dl></div>
+          <div class="dw-f"><span class="b2">取消</span><span class="btn sm">儲存</span></div>
+        </div>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 右側 Right：標題、內容、底部操作列；點遮罩、Esc 關閉。React -->
+<Drawer open={open} onClose={() => setOpen(false)} title="D-0998 首頁輪播圖更新" footer={<><Button variant="outline">取消</Button><Button size="sm">儲存</Button></>}>…</Drawer>
+
+<!-- Vue -->
+<Drawer v-model:open="open" title="D-0998 首頁輪播圖更新">…<template #footer>…</template></Drawer>
+
+<!-- Angular -->
+<div ccDrawer [(open)]="open" title="D-0998 首頁輪播圖更新">…<div ccDrawerFooter>…</div></div>
+
+<!-- 左側 Left：篩選面板等從左邊出來 -->
+<Drawer side="left" title="篩選" …>…</Drawer>
+
+<!-- 沒有操作列 No footer：只看資料、不用送出 -->
+<Drawer title="…">…</Drawer>
+```
+
+---
+
+## 滑桿（slider）
+
+拖曳調整數值或區間；位置比精確數字重要時用，數字寫在旁邊。
+
+- 實作來源（Angular 參考）：Slider、RangeSlider・Angular：ccSlider、ccRangeSlider
+- 使用時機：透明度、音量、縮放；價格、日期等區間篩選
+- 不要用：單一值要輸入精確數字：用數字輸入；只有幾個選項：用分段切換
+- 狀態：Default、Hover、Focus、Pressed、Disabled
+- 無障礙：原生 range：方向鍵、Home／End、PageUp／Down 內建；區間兩點各有名稱（例：最低價格、最高價格），aria-valuetext 念單位；區間開 inputs：兩個輸入框各有名稱，調整原因用文字說明（aria-live）
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="sld-demo">
+        <label class="sld-w"><span>透明度</span><b class="sl-o">60%</b><input class="sld" type="range" min="0" max="100" step="5" value="60" style="--v:.6"></label>
+        <div class="sld-w" role="group" aria-label="價格區間" data-unit=""><span>價格</span><b class="sl-r">$120 – $380</b><div class="rng" style="--a:.24;--b:.76"><input class="sld" type="range" min="0" max="500" step="10" value="120" aria-label="最低價格" aria-valuetext="$120"><input class="sld" type="range" min="0" max="500" step="10" value="380" aria-label="最高價格" aria-valuetext="$380"></div><div class="rng-in"><div class="numin sm" style="--num-w:5ch"><button type="button" class="num-b dec" tabindex="-1" aria-label="減少"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></button><label class="num-f"><input type="text" inputmode="decimal" role="spinbutton" autocomplete="off" value="120" aria-label="最低價格" aria-valuemin="0" aria-valuemax="500" aria-valuenow="120" data-step="10"></label><button type="button" class="num-b inc" tabindex="-1" aria-label="增加"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" class="icx-o icx-d"></path><g class="icx-hl"><path d="M12 5v14M5 12h14"></path></g></svg></button></div><i aria-hidden="true"></i><div class="numin sm" style="--num-w:5ch"><button type="button" class="num-b dec" tabindex="-1" aria-label="減少"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></button><label class="num-f"><input type="text" inputmode="decimal" role="spinbutton" autocomplete="off" value="380" aria-label="最高價格" aria-valuemin="0" aria-valuemax="500" aria-valuenow="380" data-step="10"></label><button type="button" class="num-b inc" tabindex="-1" aria-label="增加"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" class="icx-o icx-d"></path><g class="icx-hl"><path d="M12 5v14M5 12h14"></path></g></svg></button></div></div><div class="rng-n" aria-live="polite"></div></div>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 單一值 Single：數值寫在標籤旁。React -->
+<Slider label="透明度" value={opacity} onChange={setOpacity} step={5} format={(v) => v + '%'} />
+
+<!-- Vue -->
+<Slider label="透明度" v-model="opacity" :step="5" :format="(v) => v + '%'" />
+
+<!-- Angular -->
+<label ccSlider label="透明度" [(value)]="opacity" [step]="5" [format]="pct"></label>
+
+<!-- 區間 Range：兩點各有名稱，至少差一個 step -->
+<RangeSlider label="價格" :value="[120, 380]" :max="500" :step="10" :names="['最低價格', '最高價格']" :format="(v) => '$' + v" />
+
+<!-- 區間＋輸入框 Inputs：要輸入精確數字時開：拖動時輸入框跟著變，輸入後 Enter 或離開欄位才更新滑桿 -->
+<RangeSlider label="告警門檻" :value="[40, 85]" :step="5" unit="%" inputs />
+
+<!-- 超出範圍 Clamped：輸入超出範圍或兩點太近：自動調整並用文字說明 -->
+<RangeSlider … inputs />
+
+<!-- 不顯示數值 No value：位置就夠清楚時 -->
+<Slider label="音量" :show-value="false" … />
+
+<!-- 停用 Disabled： -->
+<Slider disabled … />
+```
+
+---
+
+## 描述清單（data-list）
+
+一件事的「欄位：值」：詳情頁、抽屜裡的基本資料。
+
+- 實作來源（Angular 參考）：DataList・Angular：ccDataList
+- 使用時機：案件、工單、帳號的基本資料；抽屜、說明氣泡裡的摘要
+- 不要用：很多筆資料比較同樣欄位：用表格；一個重點數字和變化：用統計卡
+- 狀態：標準、分隔線、多欄堆疊、沒有值、窄容器
+- 無障礙：原生 dl／dt／dd，每組包在 div 裡；沒有值顯示「—」，讀屏念「未填」
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><dl class="dli">
+        <div><dt>案件編號</dt><dd>C-2087</dd></div>
+        <div><dt>負責人</dt><dd>李小美</dd></div>
+        <div><dt>預算</dt><dd>NT$ 1,280,000</dd></div>
+        <div><dt>備註</dt><dd class="none"><span aria-hidden="true">—</span><span class="sr-t">未填</span></dd></div>
+      </dl></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 標準 Default：欄位寬 128px；值用等寬數字，長值可以斷行。React／Vue -->
+<DataList :items="[{ label: '案件編號', value: 'C-2087' }, { label: '負責人', value: '李小美' }, { label: '到期日', value: '2026-12-20' }]" />
+
+<!-- Angular -->
+<dl ccDataList [items]="facts"></dl>
+<!-- React：items={facts} -->
+
+<!-- 分隔線 Ruled：每列之間一條細線，首尾也有 -->
+<DataList :items="facts" ruled />
+
+<!-- 多欄堆疊 Stacked：欄位在上、值在下，依寬度自動分欄（每欄至少 128px） -->
+<DataList :items="facts" stacked />
+
+<!-- 沒有值 Empty：顯示「—」，讀屏念「未填」 -->
+<DataList :items="[…, { label: '備註', value: null }]" />
+
+<!-- 窄容器 Narrow：容器窄於 240px 時改成上下排 -->
+<!-- 自動：依容器寬度，不用另外設定 -->
+```
+
+---
+
+## 運作狀況條（uptime）
+
+一個服務過去 N 天的狀態，一天一根；旁邊一定附文字摘要。
+
+- 實作來源（Angular 參考）：Uptime・Angular：ccUptime
+- 使用時機：服務狀態頁、戰情室的系統可用率；表格裡每個服務一列
+- 不要用：只有目前狀態：用狀態標籤；事件與時間：用時間軸；每格是數量：用熱度格
+- 狀態：正常、降級、中斷、無資料、Hover、小尺寸
+- 無障礙：ol 加 aria-label（服務名稱＋天數）；每天都有讀屏文字（例：10/24・中斷 18 分鐘），不只靠顏色
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="b2-demo" id="upt-d"><div class="upt-w"><div class="upt-h"><b>官網 API</b><span>可用率 99.92%・目前正常</span></div><ol class="upt" aria-label="官網 API 近 90 天運作狀況"><li class="none"><span class="sr-t">9/16・無資料</span></li><li class="none"><span class="sr-t">9/17・無資料</span></li><li class="none"><span class="sr-t">9/18・無資料</span></li><li><span class="sr-t">9/19・正常</span></li><li><span class="sr-t">9/20・正常</span></li><li><span class="sr-t">9/21・正常</span></li><li><span class="sr-t">9/22・正常</span></li><li><span class="sr-t">9/23・正常</span></li><li><span class="sr-t">9/24・正常</span></li><li><span class="sr-t">9/25・正常</span></li><li><span class="sr-t">9/26・正常</span></li><li><span class="sr-t">9/27・正常</span></li><li><span class="sr-t">9/28・正常</span></li><li><span class="sr-t">9/29・正常</span></li><li><span class="sr-t">9/30・正常</span></li><li><span class="sr-t">10/01・正常</span></li><li><span class="sr-t">10/02・正常</span></li><li><span class="sr-t">10/03・正常</span></li><li class="deg"><span class="sr-t">10/04・回應變慢 40 分鐘</span></li><li><span class="sr-t">10/05・正常</span></li><li><span class="sr-t">10/06・正常</span></li><li><span class="sr-t">10/07・正常</span></li><li><span class="sr-t">10/08・正常</span></li><li><span class="sr-t">10/09・正常</span></li><li><span class="sr-t">10/10・正常</span></li><li><span class="sr-t">10/11・正常</span></li><li><span class="sr-t">10/12・正常</span></li><li><span class="sr-t">10/13・正常</span></li><li><span class="sr-t">10/14・正常</span></li><li><span class="sr-t">10/15・正常</span></li><li><span class="sr-t">10/16・正常</span></li><li><span class="sr-t">10/17・正常</span></li><li><span class="sr-t">10/18・正常</span></li><li><span class="sr-t">10/19・正常</span></li><li><span class="sr-t">10/20・正常</span></li><li><span class="sr-t">10/21・正常</span></li><li><span class="sr-t">10/22・正常</span></li><li class="deg"><span class="sr-t">10/23・回應變慢 2 小時</span></li><li><span class="sr-t">10/24・正常</span></li><li><span class="sr-t">10/25・正常</span></li><li><span class="sr-t">10/26・正常</span></li><li><span class="sr-t">10/27・正常</span></li><li><span class="sr-t">10/28・正常</span></li><li><span class="sr-t">10/29・正常</span></li><li><span class="sr-t">10/30・正常</span></li><li><span class="sr-t">10/31・正常</span></li><li><span class="sr-t">11/01・正常</span></li><li><span class="sr-t">11/02・正常</span></li><li><span class="sr-t">11/03・正常</span></li><li><span class="sr-t">11/04・正常</span></li><li><span class="sr-t">11/05・正常</span></li><li><span class="sr-t">11/06・正常</span></li><li><span class="sr-t">11/07・正常</span></li><li><span class="sr-t">11/08・正常</span></li><li><span class="sr-t">11/09・正常</span></li><li><span class="sr-t">11/10・正常</span></li><li><span class="sr-t">11/11・正常</span></li><li><span class="sr-t">11/12・正常</span></li><li><span class="sr-t">11/13・正常</span></li><li><span class="sr-t">11/14・正常</span></li><li><span class="sr-t">11/15・正常</span></li><li><span class="sr-t">11/16・正常</span></li><li><span class="sr-t">11/17・正常</span></li><li><span class="sr-t">11/18・正常</span></li><li><span class="sr-t">11/19・正常</span></li><li><span class="sr-t">11/20・正常</span></li><li class="down"><span class="sr-t">11/21・中斷 18 分鐘</span></li><li><span class="sr-t">11/22・正常</span></li><li><span class="sr-t">11/23・正常</span></li><li><span class="sr-t">11/24・正常</span></li><li><span class="sr-t">11/25・正常</span></li><li><span class="sr-t">11/26・正常</span></li><li><span class="sr-t">11/27・正常</span></li><li><span class="sr-t">11/28・正常</span></li><li><span class="sr-t">11/29・正常</span></li><li><span class="sr-t">11/30・正常</span></li><li><span class="sr-t">12/01・正常</span></li><li><span class="sr-t">12/02・正常</span></li><li><span class="sr-t">12/03・正常</span></li><li><span class="sr-t">12/04・正常</span></li><li><span class="sr-t">12/05・正常</span></li><li><span class="sr-t">12/06・正常</span></li><li><span class="sr-t">12/07・正常</span></li><li><span class="sr-t">12/08・正常</span></li><li><span class="sr-t">12/09・正常</span></li><li><span class="sr-t">12/10・正常</span></li><li><span class="sr-t">12/11・正常</span></li><li><span class="sr-t">12/12・正常</span></li><li><span class="sr-t">12/13・正常</span></li><li><span class="sr-t">12/14・正常</span></li></ol><div class="upt-f" aria-hidden="true"><span>90 天前</span><span>今天</span></div></div><div class="upt-w"><div class="upt-h"><b>會員服務</b><span>可用率 99.99%・目前正常</span></div><ol class="upt sm" aria-label="會員服務 近 90 天運作狀況"><li><span class="sr-t">9/16・正常</span></li><li><span class="sr-t">9/17・正常</span></li><li><span class="sr-t">9/18・正常</span></li><li><span class="sr-t">9/19・正常</span></li><li><span class="sr-t">9/20・正常</span></li><li><span class="sr-t">9/21・正常</span></li><li><span class="sr-t">9/22・正常</span></li><li><span class="sr-t">9/23・正常</span></li><li><span class="sr-t">9/24・正常</span></li><li><span class="sr-t">9/25・正常</span></li><li><span class="sr-t">9/26・正常</span></li><li><span class="sr-t">9/27・正常</span></li><li><span class="sr-t">9/28・正常</span></li><li><span class="sr-t">9/29・正常</span></li><li><span class="sr-t">9/30・正常</span></li><li><span class="sr-t">10/01・正常</span></li><li><span class="sr-t">10/02・正常</span></li><li><span class="sr-t">10/03・正常</span></li><li><span class="sr-t">10/04・正常</span></li><li><span class="sr-t">10/05・正常</span></li><li><span class="sr-t">10/06・正常</span></li><li><span class="sr-t">10/07・正常</span></li><li><span class="sr-t">10/08・正常</span></li><li><span class="sr-t">10/09・正常</span></li><li><span class="sr-t">10/10・正常</span></li><li><span class="sr-t">10/11・正常</span></li><li><span class="sr-t">10/12・正常</span></li><li><span class="sr-t">10/13・正常</span></li><li><span class="sr-t">10/14・正常</span></li><li><span class="sr-t">10/15・正常</span></li><li><span class="sr-t">10/16・正常</span></li><li><span class="sr-t">10/17・正常</span></li><li><span class="sr-t">10/18・正常</span></li><li><span class="sr-t">10/19・正常</span></li><li><span class="sr-t">10/20・正常</span></li><li><span class="sr-t">10/21・正常</span></li><li><span class="sr-t">10/22・正常</span></li><li><span class="sr-t">10/23・正常</span></li><li><span class="sr-t">10/24・正常</span></li><li><span class="sr-t">10/25・正常</span></li><li><span class="sr-t">10/26・正常</span></li><li><span class="sr-t">10/27・正常</span></li><li><span class="sr-t">10/28・正常</span></li><li><span class="sr-t">10/29・正常</span></li><li><span class="sr-t">10/30・正常</span></li><li><span class="sr-t">10/31・正常</span></li><li><span class="sr-t">11/01・正常</span></li><li><span class="sr-t">11/02・正常</span></li><li><span class="sr-t">11/03・正常</span></li><li class="deg"><span class="sr-t">11/04・回應變慢 25 分鐘</span></li><li><span class="sr-t">11/05・正常</span></li><li><span class="sr-t">11/06・正常</span></li><li><span class="sr-t">11/07・正常</span></li><li><span class="sr-t">11/08・正常</span></li><li><span class="sr-t">11/09・正常</span></li><li><span class="sr-t">11/10・正常</span></li><li><span class="sr-t">11/11・正常</span></li><li><span class="sr-t">11/12・正常</span></li><li><span class="sr-t">11/13・正常</span></li><li><span class="sr-t">11/14・正常</span></li><li><span class="sr-t">11/15・正常</span></li><li><span class="sr-t">11/16・正常</span></li><li><span class="sr-t">11/17・正常</span></li><li><span class="sr-t">11/18・正常</span></li><li><span class="sr-t">11/19・正常</span></li><li><span class="sr-t">11/20・正常</span></li><li><span class="sr-t">11/21・正常</span></li><li><span class="sr-t">11/22・正常</span></li><li><span class="sr-t">11/23・正常</span></li><li><span class="sr-t">11/24・正常</span></li><li><span class="sr-t">11/25・正常</span></li><li><span class="sr-t">11/26・正常</span></li><li><span class="sr-t">11/27・正常</span></li><li><span class="sr-t">11/28・正常</span></li><li><span class="sr-t">11/29・正常</span></li><li><span class="sr-t">11/30・正常</span></li><li><span class="sr-t">12/01・正常</span></li><li><span class="sr-t">12/02・正常</span></li><li><span class="sr-t">12/03・正常</span></li><li><span class="sr-t">12/04・正常</span></li><li><span class="sr-t">12/05・正常</span></li><li><span class="sr-t">12/06・正常</span></li><li><span class="sr-t">12/07・正常</span></li><li><span class="sr-t">12/08・正常</span></li><li><span class="sr-t">12/09・正常</span></li><li><span class="sr-t">12/10・正常</span></li><li><span class="sr-t">12/11・正常</span></li><li><span class="sr-t">12/12・正常</span></li><li><span class="sr-t">12/13・正常</span></li><li><span class="sr-t">12/14・正常</span></li></ol></div></div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 標準 Default：近 90 天，一天一根；正常用中性灰，異常才跳出來；要附文字摘要。React／Vue -->
+<Uptime label="官網 API" summary="可用率 99.92%・目前正常" :days="days" />
+<!-- days：舊到新，[{ date: '2026-12-03', status: 'ok' | 'degraded' | 'down' | 'none', note: '中斷 18 分鐘' }] -->
+
+<!-- Angular -->
+<div ccUptime label="官網 API" summary="可用率 99.92%・目前正常" [days]="days"></div>
+
+<!-- 近 30 天 30 days：天數跟著 days 的長度 -->
+<Uptime label="官網 API" :days="last30" summary="…" />
+
+<!-- 小尺寸 Small：放在表格列裡：高 16px、間距 1px，不顯示頭尾日期 -->
+<Uptime size="sm" :show-range="false" … />
+```
+
+---
+
+## 熱度格（heatmap）
+
+很多小數字排成格子，越深越多：看每天、每小時的量。
+
+- 實作來源（Angular 參考）：Heatmap・Angular：ccHeatmap
+- 使用時機：每日工單量（日曆）；一週各時段的忙碌程度
+- 不要用：幾個數字要分清楚：用圖表；要比精確數字：用表格；開／關狀態：用運作狀況條
+- 狀態：日曆格、時段格、大尺寸、Hover
+- 無障礙：ol 加 aria-label（量什麼、哪段期間）；每格都有讀屏文字（日期＋數量）；圖例不讀出
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div id="hm-d" style="width:100%"><div class="hm-w"><div class="hm-g"><div class="hm-y" aria-hidden="true"><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span></span></div><div class="hm-s"><div class="hm-x" aria-hidden="true"><span style="grid-column:2">6月</span><span style="grid-column:7">7月</span><span style="grid-column:11">8月</span><span style="grid-column:16">9月</span><span style="grid-column:20">10月</span><span style="grid-column:24">11月</span><span style="grid-column:29">12月</span></div><ol class="hm" aria-label="近 30 週每日工單量"><li class="l3"><span class="sr-t">5/25（一）・25 件</span></li><li class="l2"><span class="sr-t">5/26（二）・19 件</span></li><li class="l1"><span class="sr-t">5/27（三）・4 件</span></li><li class="l1"><span class="sr-t">5/28（四）・11 件</span></li><li class="l2"><span class="sr-t">5/29（五）・17 件</span></li><li><span class="sr-t">5/30（六）・0 件</span></li><li><span class="sr-t">5/31（日）・0 件</span></li><li class="l3"><span class="sr-t">6/01（一）・28 件</span></li><li class="l3"><span class="sr-t">6/02（二）・24 件</span></li><li class="l3"><span class="sr-t">6/03（三）・24 件</span></li><li class="l4"><span class="sr-t">6/04（四）・41 件</span></li><li class="l4"><span class="sr-t">6/05（五）・40 件</span></li><li class="l1"><span class="sr-t">6/06（六）・9 件</span></li><li class="l2"><span class="sr-t">6/07（日）・18 件</span></li><li class="l4"><span class="sr-t">6/08（一）・41 件</span></li><li class="l3"><span class="sr-t">6/09（二）・24 件</span></li><li class="l2"><span class="sr-t">6/10（三）・23 件</span></li><li class="l3"><span class="sr-t">6/11（四）・28 件</span></li><li class="l2"><span class="sr-t">6/12（五）・13 件</span></li><li><span class="sr-t">6/13（六）・0 件</span></li><li><span class="sr-t">6/14（日）・0 件</span></li><li class="l2"><span class="sr-t">6/15（一）・12 件</span></li><li class="l1"><span class="sr-t">6/16（二）・4 件</span></li><li class="l2"><span class="sr-t">6/17（三）・19 件</span></li><li class="l3"><span class="sr-t">6/18（四）・26 件</span></li><li class="l2"><span class="sr-t">6/19（五）・18 件</span></li><li class="l1"><span class="sr-t">6/20（六）・8 件</span></li><li class="l2"><span class="sr-t">6/21（日）・21 件</span></li><li class="l3"><span class="sr-t">6/22（一）・33 件</span></li><li class="l3"><span class="sr-t">6/23（二）・33 件</span></li><li class="l4"><span class="sr-t">6/24（三）・44 件</span></li><li class="l4"><span class="sr-t">6/25（四）・35 件</span></li><li class="l2"><span class="sr-t">6/26（五）・22 件</span></li><li class="l1"><span class="sr-t">6/27（六）・8 件</span></li><li class="l1"><span class="sr-t">6/28（日）・4 件</span></li><li class="l1"><span class="sr-t">6/29（一）・8 件</span></li><li class="l2"><span class="sr-t">6/30（二）・12 件</span></li><li class="l2"><span class="sr-t">7/01（三）・18 件</span></li><li class="l1"><span class="sr-t">7/02（四）・5 件</span></li><li class="l1"><span class="sr-t">7/03（五）・8 件</span></li><li class="l1"><span class="sr-t">7/04（六）・3 件</span></li><li><span class="sr-t">7/05（日）・0 件</span></li><li class="l2"><span class="sr-t">7/06（一）・18 件</span></li><li class="l4"><span class="sr-t">7/07（二）・36 件</span></li><li class="l4"><span class="sr-t">7/08（三）・38 件</span></li><li class="l3"><span class="sr-t">7/09（四）・29 件</span></li><li class="l4"><span class="sr-t">7/10（五）・39 件</span></li><li class="l2"><span class="sr-t">7/11（六）・23 件</span></li><li class="l1"><span class="sr-t">7/12（日）・7 件</span></li><li class="l3"><span class="sr-t">7/13（一）・27 件</span></li><li class="l3"><span class="sr-t">7/14（二）・33 件</span></li><li class="l2"><span class="sr-t">7/15（三）・18 件</span></li><li class="l1"><span class="sr-t">7/16（四）・8 件</span></li><li class="l2"><span class="sr-t">7/17（五）・18 件</span></li><li><span class="sr-t">7/18（六）・0 件</span></li><li><span class="sr-t">7/19（日）・0 件</span></li><li class="l2"><span class="sr-t">7/20（一）・15 件</span></li><li class="l2"><span class="sr-t">7/21（二）・22 件</span></li><li class="l2"><span class="sr-t">7/22（三）・14 件</span></li><li class="l3"><span class="sr-t">7/23（四）・24 件</span></li><li class="l4"><span class="sr-t">7/24（五）・39 件</span></li><li class="l1"><span class="sr-t">7/25（六）・11 件</span></li><li class="l1"><span class="sr-t">7/26（日）・10 件</span></li><li class="l4"><span class="sr-t">7/27（一）・45 件</span></li><li class="l4"><span class="sr-t">7/28（二）・38 件</span></li><li class="l3"><span class="sr-t">7/29（三）・26 件</span></li><li class="l3"><span class="sr-t">7/30（四）・33 件</span></li><li class="l3"><span class="sr-t">7/31（五）・30 件</span></li><li><span class="sr-t">8/01（六）・0 件</span></li><li><span class="sr-t">8/02（日）・0 件</span></li><li class="l2"><span class="sr-t">8/03（一）・20 件</span></li><li class="l1"><span class="sr-t">8/04（二）・6 件</span></li><li class="l1"><span class="sr-t">8/05（三）・5 件</span></li><li class="l2"><span class="sr-t">8/06（四）・20 件</span></li><li class="l2"><span class="sr-t">8/07（五）・16 件</span></li><li><span class="sr-t">8/08（六）・0 件</span></li><li class="l1"><span class="sr-t">8/09（日）・9 件</span></li><li class="l4"><span class="sr-t">8/10（一）・36 件</span></li><li class="l3"><span class="sr-t">8/11（二）・27 件</span></li><li class="l4"><span class="sr-t">8/12（三）・37 件</span></li><li class="l4"><span class="sr-t">8/13（四）・46 件</span></li><li class="l3"><span class="sr-t">8/14（五）・32 件</span></li><li class="l1"><span class="sr-t">8/15（六）・9 件</span></li><li class="l2"><span class="sr-t">8/16（日）・16 件</span></li><li class="l3"><span class="sr-t">8/17（一）・24 件</span></li><li class="l2"><span class="sr-t">8/18（二）・12 件</span></li><li class="l2"><span class="sr-t">8/19（三）・21 件</span></li><li class="l2"><span class="sr-t">8/20（四）・16 件</span></li><li class="l1"><span class="sr-t">8/21（五）・2 件</span></li><li><span class="sr-t">8/22（六）・0 件</span></li><li><span class="sr-t">8/23（日）・0 件</span></li><li class="l1"><span class="sr-t">8/24（一）・10 件</span></li><li class="l2"><span class="sr-t">8/25（二）・18 件</span></li><li class="l3"><span class="sr-t">8/26（三）・34 件</span></li><li class="l3"><span class="sr-t">8/27（四）・29 件</span></li><li class="l3"><span class="sr-t">8/28（五）・28 件</span></li><li class="l2"><span class="sr-t">8/29（六）・23 件</span></li><li class="l2"><span class="sr-t">8/30（日）・20 件</span></li><li class="l3"><span class="sr-t">8/31（一）・29 件</span></li><li class="l4"><span class="sr-t">9/01（二）・36 件</span></li><li class="l4"><span class="sr-t">9/02（三）・36 件</span></li><li class="l2"><span class="sr-t">9/03（四）・18 件</span></li><li class="l2"><span class="sr-t">9/04（五）・17 件</span></li><li class="l1"><span class="sr-t">9/05（六）・2 件</span></li><li><span class="sr-t">9/06（日）・0 件</span></li><li class="l1"><span class="sr-t">9/07（一）・4 件</span></li><li class="l2"><span class="sr-t">9/08（二）・17 件</span></li><li class="l2"><span class="sr-t">9/09（三）・14 件</span></li><li class="l1"><span class="sr-t">9/10（四）・8 件</span></li><li class="l3"><span class="sr-t">9/11（五）・25 件</span></li><li class="l1"><span class="sr-t">9/12（六）・11 件</span></li><li class="l1"><span class="sr-t">9/13（日）・3 件</span></li><li class="l3"><span class="sr-t">9/14（一）・34 件</span></li><li class="l4"><span class="sr-t">9/15（二）・45 件</span></li><li class="l3"><span class="sr-t">9/16（三）・34 件</span></li><li class="l3"><span class="sr-t">9/17（四）・32 件</span></li><li class="l4"><span class="sr-t">9/18（五）・41 件</span></li><li class="l1"><span class="sr-t">9/19（六）・9 件</span></li><li><span class="sr-t">9/20（日）・0 件</span></li><li class="l3"><span class="sr-t">9/21（一）・24 件</span></li><li class="l2"><span class="sr-t">9/22（二）・20 件</span></li><li class="l1"><span class="sr-t">9/23（三）・4 件</span></li><li class="l1"><span class="sr-t">9/24（四）・10 件</span></li><li class="l2"><span class="sr-t">9/25（五）・18 件</span></li><li><span class="sr-t">9/26（六）・0 件</span></li><li><span class="sr-t">9/27（日）・0 件</span></li><li class="l3"><span class="sr-t">9/28（一）・29 件</span></li><li class="l3"><span class="sr-t">9/29（二）・25 件</span></li><li class="l3"><span class="sr-t">9/30（三）・24 件</span></li><li class="l4"><span class="sr-t">10/01（四）・40 件</span></li><li class="l4"><span class="sr-t">10/02（五）・41 件</span></li><li class="l1"><span class="sr-t">10/03（六）・9 件</span></li><li class="l2"><span class="sr-t">10/04（日）・17 件</span></li><li class="l4"><span class="sr-t">10/05（一）・41 件</span></li><li class="l2"><span class="sr-t">10/06（二）・23 件</span></li><li class="l2"><span class="sr-t">10/07（三）・21 件</span></li><li class="l3"><span class="sr-t">10/08（四）・27 件</span></li><li class="l2"><span class="sr-t">10/09（五）・13 件</span></li><li><span class="sr-t">10/10（六）・0 件</span></li><li><span class="sr-t">10/11（日）・0 件</span></li><li class="l2"><span class="sr-t">10/12（一）・13 件</span></li><li class="l1"><span class="sr-t">10/13（二）・5 件</span></li><li class="l2"><span class="sr-t">10/14（三）・19 件</span></li><li class="l3"><span class="sr-t">10/15（四）・27 件</span></li><li class="l2"><span class="sr-t">10/16（五）・20 件</span></li><li class="l1"><span class="sr-t">10/17（六）・8 件</span></li><li class="l2"><span class="sr-t">10/18（日）・22 件</span></li><li class="l3"><span class="sr-t">10/19（一）・34 件</span></li><li class="l3"><span class="sr-t">10/20（二）・32 件</span></li><li class="l4"><span class="sr-t">10/21（三）・44 件</span></li><li class="l4"><span class="sr-t">10/22（四）・35 件</span></li><li class="l2"><span class="sr-t">10/23（五）・21 件</span></li><li class="l1"><span class="sr-t">10/24（六）・7 件</span></li><li class="l1"><span class="sr-t">10/25（日）・4 件</span></li><li class="l1"><span class="sr-t">10/26（一）・7 件</span></li><li class="l1"><span class="sr-t">10/27（二）・11 件</span></li><li class="l2"><span class="sr-t">10/28（三）・18 件</span></li><li class="l1"><span class="sr-t">10/29（四）・6 件</span></li><li class="l1"><span class="sr-t">10/30（五）・8 件</span></li><li class="l1"><span class="sr-t">10/31（六）・3 件</span></li><li><span class="sr-t">11/01（日）・0 件</span></li><li class="l2"><span class="sr-t">11/02（一）・19 件</span></li><li class="l4"><span class="sr-t">11/03（二）・36 件</span></li><li class="l4"><span class="sr-t">11/04（三）・40 件</span></li><li class="l3"><span class="sr-t">11/05（四）・30 件</span></li><li class="l4"><span class="sr-t">11/06（五）・38 件</span></li><li class="l2"><span class="sr-t">11/07（六）・23 件</span></li><li class="l1"><span class="sr-t">11/08（日）・7 件</span></li><li class="l3"><span class="sr-t">11/09（一）・25 件</span></li><li class="l3"><span class="sr-t">11/10（二）・32 件</span></li><li class="l2"><span class="sr-t">11/11（三）・18 件</span></li><li class="l1"><span class="sr-t">11/12（四）・8 件</span></li><li class="l2"><span class="sr-t">11/13（五）・17 件</span></li><li><span class="sr-t">11/14（六）・0 件</span></li><li><span class="sr-t">11/15（日）・0 件</span></li><li class="l2"><span class="sr-t">11/16（一）・14 件</span></li><li class="l2"><span class="sr-t">11/17（二）・23 件</span></li><li class="l2"><span class="sr-t">11/18（三）・15 件</span></li><li class="l2"><span class="sr-t">11/19（四）・23 件</span></li><li class="l4"><span class="sr-t">11/20（五）・39 件</span></li><li class="l2"><span class="sr-t">11/21（六）・12 件</span></li><li class="l1"><span class="sr-t">11/22（日）・10 件</span></li><li class="l4"><span class="sr-t">11/23（一）・44 件</span></li><li class="l4"><span class="sr-t">11/24（二）・39 件</span></li><li class="l3"><span class="sr-t">11/25（三）・26 件</span></li><li class="l3"><span class="sr-t">11/26（四）・32 件</span></li><li class="l3"><span class="sr-t">11/27（五）・30 件</span></li><li><span class="sr-t">11/28（六）・0 件</span></li><li><span class="sr-t">11/29（日）・0 件</span></li><li class="l2"><span class="sr-t">11/30（一）・19 件</span></li><li class="l1"><span class="sr-t">12/01（二）・7 件</span></li><li class="l1"><span class="sr-t">12/02（三）・5 件</span></li><li class="l2"><span class="sr-t">12/03（四）・20 件</span></li><li class="l2"><span class="sr-t">12/04（五）・18 件</span></li><li><span class="sr-t">12/05（六）・0 件</span></li><li class="l1"><span class="sr-t">12/06（日）・9 件</span></li><li class="l4"><span class="sr-t">12/07（一）・37 件</span></li><li class="l3"><span class="sr-t">12/08（二）・28 件</span></li><li class="l4"><span class="sr-t">12/09（三）・37 件</span></li><li class="l4"><span class="sr-t">12/10（四）・46 件</span></li><li class="l3"><span class="sr-t">12/11（五）・32 件</span></li><li class="l1"><span class="sr-t">12/12（六）・8 件</span></li><li class="l2"><span class="sr-t">12/13（日）・16 件</span></li><li class="l3"><span class="sr-t">12/14（一）・24 件</span></li></ol></div></div><div class="hm-lg" aria-hidden="true"><span>少</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>多</span></div></div></div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 日曆格 Calendar：一欄一週（一到日），最後一欄到今天；5 級深淺附圖例。React／Vue -->
+<Heatmap label="近 20 週每日工單量" :cells="cells" :col-labels="months" :row-labels="['一', '', '三', '', '五', '', '']" unit="件" />
+<!-- cells：一欄一欄由上往下排，[{ label: '12/03（三）', value: 42 }]；日曆可用 calendarCells(today, values) 產生 -->
+
+<!-- Angular -->
+<div ccHeatmap label="近 20 週每日工單量" [cells]="cells" [colLabels]="months" [rowLabels]="days" unit="件"></div>
+
+<!-- 時段格 Hours：一列一天、一欄一小時；撐滿寬度（fill） -->
+<Heatmap label="近 4 週各時段平均工單量" :cells="cells" :rows="7" :row-labels="WEEK" :col-labels="HOURS" fill unit="件" />
+
+<!-- 大尺寸 Large：格子 20px：資料少、要放在顯眼處 -->
+<Heatmap size="lg" … />
+```
+
+---
+
+## 倒數（countdown）
+
+距離某個時間還剩多久：天、時、分、秒。
+
+- 實作來源（Angular 參考）：Countdown・Angular：ccCountdown
+- 使用時機：系統升級、報名截止、活動開始；維護時段倒數
+- 不要用：一連串事件：用時間軸；一個會變的數字：用跳動數字；工作進度：用進度條
+- 狀態：標準、方塊、行內、Warn、Ended
+- 無障礙：用 <time datetime> 標示剩餘時間；不是即時讀報區：讀屏讀到時才念，不會每秒念
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="cd-demo">
+        <span>距離系統升級</span>
+        <time class="cd tiles" id="cd-a" datetime="P2DT14H5M30S"><span class="cd-u"><b class="cd-v"><span class="odo"><span class="odo-v sr-t">02</span><span class="odo-f" aria-hidden="true"><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span></span></b><small class="cd-l">天</small></span><span class="cd-u"><b class="cd-v"><span class="odo"><span class="odo-v sr-t">14</span><span class="odo-f" aria-hidden="true"><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span></span></b><small class="cd-l">時</small></span><span class="cd-u"><b class="cd-v"><span class="odo"><span class="odo-v sr-t">05</span><span class="odo-f" aria-hidden="true"><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span></span></b><small class="cd-l">分</small></span><span class="cd-u"><b class="cd-v"><span class="odo"><span class="odo-v sr-t">30</span><span class="odo-f" aria-hidden="true"><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span></span></b><small class="cd-l">秒</small></span></time>
+        <span>報名截止還有 <time class="cd inline" datetime="PT3H12M"><span class="cd-u"><b class="cd-v">3</b><small class="cd-l">小時</small></span><span class="cd-u"><b class="cd-v">12</b><small class="cd-l">分</small></span></time></span>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 標準 Default：大數字＋冒號；不是即時讀報區，讀屏不會每秒念。React／Vue -->
+<Countdown to="2026-12-20T09:00:00+08:00" @end="reload" />
+
+<!-- Angular -->
+<time ccCountdown to="2026-12-20T09:00:00+08:00" (end)="reload()"></time>
+<!-- React：onEnd={reload} -->
+
+<!-- 方塊 Tiles：每個單位一格、標籤在下；沒有冒號 -->
+<Countdown to="…" variant="tiles" />
+
+<!-- 行內 Inline：放在句子裡，跟著文字大小 -->
+報名截止還有 <Countdown to="…" variant="inline" units="hm" />
+
+<!-- 單位 Units：只顯示需要的單位（例：時、分、秒） -->
+<Countdown to="…" units="hms" />
+```
+
+---
+
+## 跳動數字（odometer）
+
+數字更新時，每位數像里程表一樣滾到新值。
+
+- 實作來源（Angular 參考）：Odometer・Angular：ccOdometer
+- 使用時機：看的時候會變的數字：今日工單、線上人數；倒數的數字
+- 不要用：看一次、不會變的數字：用統計卡
+- 狀態：整數、百分比、放在句子裡
+- 無障礙：讀屏只念一次完整數字；畫出來的位數 aria-hidden；減少動態時直接換成新值
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="odo-demo">
+        <span>今日新增工單</span>
+        <b><span class="odo" id="odo-a"><span class="odo-v sr-t">1,284</span><span class="odo-f" aria-hidden="true"><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="odo-s">,</span><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span></span><small>件</small></b>
+        <em>可用率 <span class="odo" id="odo-b"><span class="odo-v sr-t">99.92%</span><span class="odo-f" aria-hidden="true"><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="odo-s">.</span><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="odo-d"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="odo-s">%</span></span></span></em>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 整數 Number：千分位逗號不滾；個位數先動，往左每位晚 24ms。React／Vue -->
+<Odometer :value="1284" />
+
+<!-- Angular -->
+<span ccOdometer [value]="count"></span>
+<!-- 讀屏念完整數字；減少動態時直接換成新值 -->
+
+<!-- 百分比 Percent：用 format 決定文字；小數點、% 不滾 -->
+<Odometer :value="0.9992" :format="(v) => (v * 100).toFixed(2) + '%'" />
+
+<!-- 跟著字型 Inherit：沒有自己的外框，字型跟著所在位置 -->
+本月結案 <Odometer :value="96" /> 件
+```
+
+---
+
+## 複製（copy）
+
+把值複製到剪貼簿，圖示變勾、提示「已複製」2 秒。
+
+- 實作來源（Angular 參考）：Copy・Angular：ccCopy
+- 使用時機：案件編號、網址、API 金鑰
+- 不要用：讓人改的值：用輸入欄位
+- 狀態：Default、Hover、Focus、Copied、只有按鈕
+- 無障礙：按鈕名稱寫要複製什麼（例：複製案件編號）；複製後讀屏念「已複製」；焦點留在按鈕上；不支援剪貼簿時改成選取文字
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><dl class="dli">
+        <div><dt>案件編號</dt><dd><span class="cpy-f"><code id="cpy-v1">C-2087</code><button class="b2 ico gh cpy" type="button" aria-label="複製案件編號" data-copy="cpy-v1"><svg class="ic cpy-i icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm18a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" class="icx-ko"></path></mask><mask id="icm18b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="8" y="8" width="12" height="12" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="8" y="8" width="12" height="12" rx="2"></rect></g><rect x="8" y="8" width="12" height="12" rx="2" class="icx-o icx-b"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" class="icx-o icx-d"></path><g class="icx-rim"><rect x="8" y="8" width="12" height="12" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm18a)"><rect x="8" y="8" width="12" height="12" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm18b)"><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></g></svg><svg class="ic cpy-ok icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></button><output class="cpy-s sr-t"></output><span class="tt" aria-hidden="true">已複製</span></span></dd></div>
+        <div><dt>API 金鑰</dt><dd><span class="cpy-f"><code id="cpy-v2">ak_live_7f3c9e21b04d</code><button class="b2 ico gh cpy" type="button" aria-label="複製 API 金鑰" data-copy="cpy-v2"><svg class="ic cpy-i icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm19a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" class="icx-ko"></path></mask><mask id="icm19b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="8" y="8" width="12" height="12" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="8" y="8" width="12" height="12" rx="2"></rect></g><rect x="8" y="8" width="12" height="12" rx="2" class="icx-o icx-b"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" class="icx-o icx-d"></path><g class="icx-rim"><rect x="8" y="8" width="12" height="12" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm19a)"><rect x="8" y="8" width="12" height="12" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm19b)"><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></g></svg><svg class="ic cpy-ok icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></button><output class="cpy-s sr-t"></output><span class="tt" aria-hidden="true">已複製</span></span></dd></div>
+      </dl></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 值＋按鈕 Value：值照常顯示，旁邊放小圖示鈕；按鈕名稱寫要複製什麼。React／Vue -->
+<Copy value="C-2087" label="案件編號" />
+
+<!-- Angular -->
+<span ccCopy value="C-2087" label="案件編號"></span>
+
+<!-- 只有按鈕 Button only：值已經在旁邊（例：表格欄位） -->
+<Copy value="C-2087" label="案件編號" :show-value="false" />
+
+<!-- 長值 Long：超過寬度加 …，複製時仍是完整的值 -->
+<Copy :value="apiKey" label="API 金鑰" />
+```
+
+---
+
+## 按鍵（kbd）
+
+快捷鍵的按鍵：放在文字、選單、提示裡。
+
+- 實作來源（Angular 參考）：Kbd・Angular：ccKbd
+- 使用時機：快捷鍵說明；選單、提示旁的快捷鍵
+- 不要用：指令、檔名等文字：用 code
+- 狀態：行內、凸起、Pressed
+- 無障礙：原生 kbd，一個按鍵一個；mod 依系統顯示 ⌘ 或 Ctrl
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="kbd-demo">
+        <span>按 <span class="kbds"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span> 開啟搜尋</span>
+        <span class="kbds" id="kbd-r"><kbd class="kbd raised">Ctrl</kbd><kbd class="kbd raised">Shift</kbd><kbd class="kbd raised">P</kbd></span>
+        <span>按 <kbd class="kbd">Esc</kbd> 關閉視窗</span>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 行內 Inline：放在文字、選單、提示裡；一個按鍵一個 kbd。React／Vue -->
+<Kbd keys="mod+K" />
+
+<!-- Angular -->
+<span ccKbd keys="mod+K"></span>
+<!-- mod：Mac 顯示 ⌘、其他顯示 Ctrl -->
+
+<!-- 凸起 Raised：教學、說明頁用 -->
+<Kbd keys="ctrl+shift+P" raised />
+
+<!-- Mac／Windows：mod、alt、shift 依系統換符號 -->
+<Kbd keys="mod+shift+S" />
+```
+
+---
+
+## 標籤（label）
+
+分類、類型、數量的小標籤；預設中性，不帶狀態意義。
+
+- 實作來源（Angular 參考）：Label・Angular：ccLabel
+- 使用時機：分類、類型、版本；更新紀錄的新增／改進／修正；旁邊帶數量
+- 不要用：案件、工單狀態：用狀態徽章；要點選來篩選：用篩選標籤
+- 狀態：中性、主色、成功、警告、危險；淡底、外框；小
+- 無障礙：純文字，不能操作；截斷時 title 帶完整文字；顏色不是唯一的訊息：文字本身要說清楚
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="lbl-demo">
+        <div class="lbls"><span class="lbl"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm15a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="8.5" cy="8.5" r="1.3" class="icx-kc"></circle></mask><mask id="icm15b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 4h7l9 9-7 7-9-9z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 4h7l9 9-7 7-9-9z"></path></g><path d="M4 4h7l9 9-7 7-9-9z" class="icx-o icx-b"></path><circle cx="8.5" cy="8.5" r="1.3" class="icx-o icx-d"></circle><g class="icx-rim"><path d="M4 4h7l9 9-7 7-9-9z"></path></g><g class="icx-fl icx-sol" mask="url(#icm15a)"><path d="M4 4h7l9 9-7 7-9-9z"></path></g><g class="icx-fl icx-lin" mask="url(#icm15b)"></g></svg><span>前端</span><b id="lbl-n">12</b></span><span class="lbl"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm16a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="8.5" cy="8.5" r="1.3" class="icx-kc"></circle></mask><mask id="icm16b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 4h7l9 9-7 7-9-9z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 4h7l9 9-7 7-9-9z"></path></g><path d="M4 4h7l9 9-7 7-9-9z" class="icx-o icx-b"></path><circle cx="8.5" cy="8.5" r="1.3" class="icx-o icx-d"></circle><g class="icx-rim"><path d="M4 4h7l9 9-7 7-9-9z"></path></g><g class="icx-fl icx-sol" mask="url(#icm16a)"><path d="M4 4h7l9 9-7 7-9-9z"></path></g><g class="icx-fl icx-lin" mask="url(#icm16b)"></g></svg><span>後端</span><b>8</b></span><span class="lbl"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm17a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="8.5" cy="8.5" r="1.3" class="icx-kc"></circle></mask><mask id="icm17b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 4h7l9 9-7 7-9-9z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 4h7l9 9-7 7-9-9z"></path></g><path d="M4 4h7l9 9-7 7-9-9z" class="icx-o icx-b"></path><circle cx="8.5" cy="8.5" r="1.3" class="icx-o icx-d"></circle><g class="icx-rim"><path d="M4 4h7l9 9-7 7-9-9z"></path></g><g class="icx-fl icx-sol" mask="url(#icm17a)"><path d="M4 4h7l9 9-7 7-9-9z"></path></g><g class="icx-fl icx-lin" mask="url(#icm17b)"></g></svg><span>設計</span><b>5</b></span></div>
+        <div class="lbls"><span class="lbl pri">新增</span><span class="lbl ok">改進</span><span class="lbl warn">修正</span><span class="lbl bad">移除</span></div>
+        <div class="lbls"><span class="lbl ol pill sm">v0.15.0</span><span class="lbl ol pri pill sm">Beta</span><span class="lbl sm" title="桃園觀音二期太陽能案場（屋頂型）" style="max-width:150px"><span>桃園觀音二期太陽能案場（屋頂型）</span></span></div>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 中性 Neutral：預設：分類、類型；可帶圖示與數量。React／Vue -->
+<Label icon="tag" :count="12">前端</Label>
+
+<!-- Angular -->
+<span ccLabel icon="tag" [count]="12">前端</span>
+
+<!-- 語氣 Tone：主色、成功、警告、危險：例如更新紀錄的新增、改進、修正、移除 -->
+<Label tone="brand">新增</Label>  <!-- brand／success／warning／danger -->
+
+<!-- 外框 Outline：放在有底色或圖片上時 -->
+<Label variant="outline">v0.15.0</Label>
+
+<!-- 小、圓角 Small／Pill：空間很小時；版本、型號 -->
+<Label size="sm" pill>v0.15.0</Label>
+
+<!-- 長文字 Truncate：超過寬度以省略號截斷，滑過看完整文字 -->
+<Label :max-width="160">桃園觀音二期太陽能案場（屋頂型）</Label>
+```
+
+---
+
+## 分隔線（divider）
+
+區塊之間的細線；先用間距分組，不夠才用線。
+
+- 實作來源（Angular 參考）：Divider・Angular：ccDivider
+- 使用時機：表單、詳情的分段；一排數字之間（直向）；「或」等替代選項之間
+- 不要用：卡片裡的子區塊：用間距或淡底分區；只是要空一點：加間距
+- 狀態：橫向、直向、帶文字
+- 無障礙：用 hr 或 role="separator"；只是裝飾的直線加 aria-hidden；帶文字的分隔線不一定會被念出：兩側內容要自己說得清楚
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="dvd-demo">
+        <div class="dvd-g"><b>基本資料</b><span>桃園觀音二期・屋頂型</span></div>
+        <hr class="dvd">
+        <div class="dvd-g"><b>聯絡方式</b><span>王小明・03-1234567</span></div>
+        <p class="dvd-t" role="separator">或</p>
+        <div class="dvd-r"><span>今日發電 <b>1,284 kWh</b></span><i class="dvd v" aria-hidden="true"></i><span>可用率 <b>99.2%</b></span></div>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 橫向 Horizontal：區塊之間；先試著只用間距。React／Vue -->
+<Divider />
+
+<!-- Angular -->
+<hr ccDivider>
+
+<!-- 直向 Vertical：一排數字或按鈕之間；只是裝飾時 aria-hidden -->
+<Divider vertical />
+
+<!-- 帶文字 Label：「或」等替代選項之間；文字長會換行，兩側保留線 -->
+<Divider label="或" />
+```
+
+---
+
+## 行內編輯（editable）
+
+平常是文字，點一下就地變成欄位；一次改一個值。
+
+- 實作來源（Angular 參考）：Editable・Angular：ccEditable
+- 使用時機：詳情頁的名稱、備註；表格裡的單一欄位
+- 不要用：好幾個欄位一起存：用表單和儲存按鈕；值很少改又很重要：放到編輯頁
+- 狀態：Default、Hover、Focus、Editing、Saving、Error、Disabled
+- 無障礙：平常是按鈕：念「欄位名稱、目前的值、按鈕」；Enter 存、Esc 取消、離開欄位存；多行用 Ctrl／⌘＋Enter；錯誤用文字說明（role="alert"），不只靠紅框
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="edt-demo">
+        <div class="edt-row"><span class="edt-l" id="edt-l1">案場名稱</span><span class="edt" id="edt-1"><button type="button" class="edt-p" aria-labelledby="edt-l1 edt-v1"><span id="edt-v1">桃園觀音二期</span><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm24a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm24b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-o icx-b"></path><g class="icx-rim"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-sol" mask="url(#icm24a)"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-lin" mask="url(#icm24b)"></g></svg></button><input class="edt-f" type="text" value="桃園觀音二期" aria-labelledby="edt-l1" required="" maxlength="30" tabindex="-1"></span></div>
+        <div class="edt-row"><span class="edt-l" id="edt-l2">備註</span><span class="edt" id="edt-2" data-ph="加上備註"><button type="button" class="edt-p" aria-labelledby="edt-l2 edt-v2"><span id="edt-v2" class="edt-ph">加上備註</span><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm25a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm25b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-o icx-b"></path><g class="icx-rim"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-sol" mask="url(#icm25a)"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-lin" mask="url(#icm25b)"></g></svg></button><textarea class="edt-f" rows="1" aria-labelledby="edt-l2" maxlength="200" tabindex="-1"></textarea></span></div>
+        <div class="edt-row"><span class="edt-l" id="edt-l3">案場編號</span><span class="edt"><button type="button" class="edt-p" disabled="" aria-labelledby="edt-l3 edt-v3"><span id="edt-v3">TY-0428</span></button></span></div>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 單行 Single line：Enter 存、Esc 取消、離開欄位存。React／Vue -->
+<Editable label="案場名稱" v-model="name" required :maxlength="30" />
+
+<!-- Angular -->
+<span ccEditable label="案場名稱" [(value)]="name" required [maxlength]="30"></span>
+
+<!-- 多行 Multiline：Enter 換行，Ctrl／⌘＋Enter 存；空白時顯示提示字 -->
+<Editable label="備註" v-model="note" multiline placeholder="加上備註" />
+
+<!-- 離開時取消 Cancel on blur：離開欄位不存，只有 Enter 才存 -->
+<Editable label="案場名稱" v-model="name" blur="cancel" />
+
+<!-- 不能編輯 Disabled：就是一般文字，沒有鉛筆 -->
+<Editable label="案場編號" :model-value="code" disabled />
+```
+
+---
+
+## 工具列（toolbar）
+
+一排低調按鈕，作用在旁邊的表格、圖表或選取的項目上。
+
+- 實作來源（Angular 參考）：Toolbar、ToolbarButton・Angular：ccToolbar
+- 使用時機：表格、圖表上方的重新整理、匯出、欄位；選取多筆時浮出的操作列；畫布旁的直向工具
+- 不要用：網站導覽：用頂部列、側邊選單；只有一兩個動作：直接放按鈕
+- 狀態：Default、Hover、Focus、Pressed（切換）、Disabled；浮動、直向
+- 無障礙：role="toolbar" 加名稱；只有一個按鈕在 Tab 順序裡；方向鍵移動、Home／End 到頭尾；切換鈕用 aria-pressed；停用用 aria-disabled（方向鍵還走得到）；只有圖示的按鈕要有 aria-label
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="tbar-demo">
+        <div class="tbar" role="toolbar" aria-label="告警列表" id="tbar-1"><span class="b2 ico" role="button" tabindex="-1" aria-label="重新整理"><svg class="ic icx" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" class="icx-o icx-d"></path><g class="icx-hl"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"></path></g></svg></span><span class="b2 ico" role="button" tabindex="-1" aria-label="匯出"><svg class="ic icx" viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5" class="icx-o icx-d"></path><path d="M5 14v5h14v-5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"></path><path d="M5 14v5h14v-5"></path></g></svg></span><span class="b2 ico" role="button" tabindex="-1" aria-label="欄位"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm20a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M10 5v14M15 5v14" class="icx-ko"></path></mask><mask id="icm20b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="4" y="5" width="16" height="14" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="4" y="5" width="16" height="14" rx="2"></rect></g><rect x="4" y="5" width="16" height="14" rx="2" class="icx-o icx-b"></rect><path d="M10 5v14M15 5v14" class="icx-o icx-d"></path><g class="icx-rim"><rect x="4" y="5" width="16" height="14" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm20a)"><rect x="4" y="5" width="16" height="14" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm20b)"><path d="M10 5v14M15 5v14"></path></g></svg></span><i class="tbar-s" aria-hidden="true"></i><span class="b2 ico" role="button" tabindex="-1" aria-label="列表檢視" aria-pressed="true" data-group="view"><svg class="ic icx" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11" class="icx-o icx-d"></path><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 7h11M9 12h11M9 17h11"></path><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"></path></g></svg></span><span class="b2 ico" role="button" tabindex="-1" aria-label="卡片檢視" aria-pressed="false" data-group="view"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm21a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm21b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="4" y="4" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="13" y="4" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="4" y="13" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="13" y="13" width="7" height="7" rx="1.5" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><rect x="4" y="4" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="13" y="4" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="4" y="13" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="13" y="13" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><g class="icx-rim"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><g class="icx-fl icx-sol" mask="url(#icm21a)"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><g class="icx-fl icx-lin" mask="url(#icm21b)"></g></svg></span><i class="tbar-s" aria-hidden="true"></i><span class="b2 ico" role="button" tabindex="-1" aria-label="全螢幕" aria-disabled="true"><svg class="ic icx" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></g></svg></span></div>
+        <div class="tbar fl" role="toolbar" aria-label="已選取的告警" id="tbar-2"><span class="tbar-t" id="tbar-n">已選 3 筆</span><i class="tbar-s" aria-hidden="true"></i><span class="b2" role="button" tabindex="0"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm22a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M5 20a7 7 0 0 1 14 0" class="icx-ko"></path></mask><mask id="icm22b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="12" cy="8" r="3.5" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="12" cy="8" r="3.5"></circle></g><circle cx="12" cy="8" r="3.5" class="icx-o icx-b"></circle><path d="M5 20a7 7 0 0 1 14 0" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="12" cy="8" r="3.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm22a)"><circle cx="12" cy="8" r="3.5"></circle></g><g class="icx-fl icx-lin" mask="url(#icm22b)"><path d="M5 20a7 7 0 0 1 14 0"></path></g></svg>指派</span><span class="b2 ico" role="button" tabindex="-1" aria-label="匯出"><svg class="ic icx" viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5" class="icx-o icx-d"></path><path d="M5 14v5h14v-5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"></path><path d="M5 14v5h14v-5"></path></g></svg></span><span class="b2 ico dng" role="button" tabindex="-1" aria-label="刪除"><svg class="ic icx icx-a-flat" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" class="icx-o icx-d"></path><g class="icx-alt icx-alt-flat"><path fill="currentColor" d="M9 3h6a1.2 1.2 0 0 1 1.2 1.2V6H20a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2h3.8V4.2A1.2 1.2 0 0 1 9 3zm1.2 1.8V6h3.6V4.8z"></path><path fill="currentColor" fill-rule="evenodd" d="M5.6 9.4h12.8l-1 10.8A2 2 0 0 1 15.4 22H8.6a2 2 0 0 1-2-1.8zM10 12a1 1 0 0 0-1 1v5a1 1 0 0 0 2 0v-5a1 1 0 0 0-1-1zm4 0a1 1 0 0 0-1 1v5a1 1 0 0 0 2 0v-5a1 1 0 0 0-1-1z"></path></g><g class="icx-hl"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></g></svg></span></div>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 一般 Default：表格、圖表上方；用分隔線分組。React／Vue -->
+<Toolbar label="告警列表">
+  <ToolbarButton icon="refresh" label="重新整理" />
+  <ToolbarButton icon="export" label="匯出" />
+  <ToolbarSeparator />
+  <ToolbarButton icon="list" label="列表檢視" :pressed="view === 'list'" @click="view = 'list'" />
+  <ToolbarButton icon="grid" label="卡片檢視" :pressed="view === 'grid'" @click="view = 'grid'" />
+</Toolbar>
+<!-- 單獨的開關：v-model:pressed="on" -->
+
+<!-- Angular -->
+<div ccToolbar label="告警列表">
+  <button ccToolbarButton icon="refresh" label="重新整理" (click)="reload()"></button>
+  <i ccToolbarSeparator></i>
+  <button ccToolbarButton icon="list" label="列表檢視" [(pressed)]="on"></button>
+</div>
+
+<!-- 浮動 Floating：選取多筆時浮出；最前面寫選了幾筆 -->
+<Toolbar label="已選取的告警" floating><ToolbarText>已選 3 筆</ToolbarText><ToolbarSeparator /><ToolbarButton icon="user" label="指派" show-label />…</Toolbar>
+
+<!-- 直向 Vertical：畫布、地圖旁；方向鍵改用上下 -->
+<Toolbar label="地圖工具" vertical>…</Toolbar>
+```
+
+---
+
+## 展開全文（expand）
+
+長文字先顯示幾行，點了才展開全文。
+
+- 實作來源（Angular 參考）：Expand・Angular：ccExpand
+- 使用時機：案場說明、備註、事件描述；卡片裡長短不一的文字
+- 不要用：分好段的內容：用摺疊面板；重要的警示：全部顯示
+- 狀態：Collapsed、Expanded、Hover、Focus
+- 無障礙：按鈕用 aria-expanded、aria-controls；文字沒超過行數就不顯示按鈕；減少動態時直接切換
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="xpd over" id="xpd-1"><div class="xpd-c" id="xpd-c1" data-ro="1">案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。</div><button type="button" class="xpd-b" aria-expanded="false" aria-controls="xpd-c1"><span>展開全文</span><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 9l6 6 6-6"></path></g></svg></button></div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 三行 Default：預設先顯示 3 行；沒超過就不顯示按鈕。React／Vue -->
+<Expand :lines="3">{{ site.note }}</Expand>
+
+<!-- Angular -->
+<div ccExpand [lines]="3">{{ site.note }}</div>
+
+<!-- 兩行 Lines：卡片裡空間小時 -->
+<Expand :lines="2">…</Expand>
+
+<!-- 已展開 Expanded：按鈕改成「收合」 -->
+<Expand :lines="3" v-model:open="open">…</Expand>
+```
+
+---
+
+## 返回頂端（back-to-top）
+
+長頁捲過約兩個畫面才浮出，點了回到頂端。
+
+- 實作來源（Angular 參考）：BackToTop・Angular：ccBackToTop
+- 使用時機：長列表、長表單、文件頁；可捲動的區塊（貼在區塊右下角）
+- 不要用：一兩個畫面高的頁面：不用加
+- 狀態：Hidden、Shown、Hover、Focus
+- 無障礙：看不到時移出 Tab 順序（tabindex=-1、aria-hidden）；回到頂端後焦點放回捲動區或頁面開頭；減少動態時直接跳，不平滑捲動
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="tt-box" id="top-box"><div class="tt-sc" id="top-sc" tabindex="0" aria-label="告警紀錄"><ol class="top-li"><li>A-1042 逆變器溫度過高</li><li>A-1041 通訊中斷 3 分鐘</li><li>A-1040 日照計讀值異常</li><li>A-1039 電表回傳延遲</li><li>A-1038 逆變器重新啟動</li><li>A-1037 直流側絕緣偏低</li><li>A-1036 排程巡檢完成</li><li>A-1035 監控主機更新</li><li>A-1034 風速計校正完成</li><li>A-1033 告警門檻調整</li><li>A-1032 電池櫃溫度回穩</li><li>A-1031 每日報表產出</li><li>A-1030 案場連線恢復</li><li>A-1029 逆變器韌體更新</li></ol></div><button type="button" class="to-top in" aria-label="回到頂端" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l7 7-1.4 1.4-4.6-4.6v11.2h-2V8.3l-4.6 4.6L5 11.5z"></path></svg></button></div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 頁面 Page：捲過約兩個畫面才浮出；右下角，手機避開安全區域。React／Vue -->
+<BackToTop />            <!-- 整頁 -->
+<BackToTop :target="listEl" />   <!-- 捲動區 -->
+
+<!-- Angular -->
+<button ccBackToTop></button>
+
+<!-- 捲動區 In region：貼在可捲動區塊的右下角，捲過一個區塊高度出現 -->
+<BackToTop :target="listEl" :threshold="1" />
+```
+
+---
+
+## 標記（mark）
+
+標出和目前情境相關的字，例如搜尋結果裡符合關鍵字的部分。
+
+- 實作來源（Angular 參考）：Mark、Highlight・Angular：ccMark、ccHighlight
+- 使用時機：搜尋結果、篩選後的清單；一頁的重點詞
+- 不要用：強調重要：用粗體；人、團隊：用提及；狀態、數量：用狀態標籤
+- 狀態：預設、主色、底線、Current
+- 無障礙：原生 mark；多筆符合時，目前這筆加 aria-current="true"
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="mk-demo">
+        <div class="mk-q"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm23a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M16 16l4 4" class="icx-ko"></path></mask><mask id="icm23b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask></defs><g class="icx-gl"><circle cx="11" cy="11" r="6.5"></circle></g><circle cx="11" cy="11" r="6.5" class="icx-o icx-b icx-ring"></circle><path d="M16 16l4 4" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="11" cy="11" r="6.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm23a)"></g><g class="icx-fl icx-lin" mask="url(#icm23b)"><path d="M16 16l4 4"></path><circle cx="11" cy="11" r="6.5"></circle></g></svg><b>官網</b><small id="mk-n">1／2</small></div>
+        <ul class="mk-r" id="mk-r">
+          <li><mark class="mk" aria-current="true">官網</mark>改版第二期</li>
+          <li>行動版<mark class="mk">官網</mark>效能調整</li>
+        </ul>
+        <p class="mk-p">重點：<mark class="mk brand">續約率</mark>、<mark class="mk line">回覆時間</mark></p>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 預設 Default：淡琥珀，像螢光筆：標出和目前情境相關的字。React／Vue -->
+<Highlight text="官網改版第二期：官網首頁與活動頁" query="官網" />
+
+<!-- Angular -->
+<span ccHighlight text="官網改版第二期：官網首頁與活動頁" query="官網"></span>
+<!-- 自己包：<mark class="mk">官網</mark>；Angular：<mark ccMark>官網</mark> -->
+
+<!-- 主色 Brand：整頁只標一個重點詞 -->
+<Mark tone="brand">會員續約率</Mark>
+
+<!-- 底線 Underline：不想蓋住文字時 -->
+<Mark tone="line">客服回覆時間</Mark>
+
+<!-- 目前這筆 Current：多筆符合時，目前切到的那筆用實色（aria-current） -->
+<Highlight :text="title" query="官網" :current="1" />
+```
+
+---
+
+## 樹狀清單（tree）
+
+一層層的資料：展開瀏覽、選一個或勾多個。
+
+- 實作來源（Angular 參考）：Tree・Angular：ccTree
+- 使用時機：案場 → 區域 → 設備；文件分類、組織架構
+- 不要用：只有一層：用清單；兩、三層的導覽：用側邊選單；要比較欄位：用表格
+- 狀態：標準、勾選、只有名稱、Hover、Focus、Selected、Expanded、Loading、Disabled
+- 無障礙：role="tree"＋treeitem，整棵樹只停一次 Tab；上下移動、右展開／進子層、左收合／回上層、Home／End、打字跳列；狀態點有讀屏文字，不只靠顏色
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="b3-tree" id="tree-d"><ul class="tree" role="tree" aria-label="案場"><li class="tr-i" role="treeitem" aria-level="1" aria-expanded="true" tabindex="-1"><div class="tr-r"><span class="tr-c"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></span><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm42a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm42b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm42a)"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm42b)"></g></svg><span class="tr-t">北區案場</span><span class="tr-n">3</span></div><ul class="tr-g" role="group"><li class="tr-i" role="treeitem" aria-level="2" aria-expanded="true" tabindex="-1"><div class="tr-r"><span class="tr-c"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></span><span class="tr-t">一號變電站</span><span class="tr-dot"><span class="sr-t">正常</span></span></div><ul class="tr-g" role="group"><li class="tr-i" role="treeitem" aria-level="3" aria-selected="true" tabindex="0"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">主變壓器 TR-1</span><span class="tr-dot"><span class="sr-t">正常</span></span></div></li><li class="tr-i" role="treeitem" aria-level="3" tabindex="-1"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">饋線 F-12</span><span class="tr-dot warn"><span class="sr-t">注意</span></span></div></li></ul></li><li class="tr-i" role="treeitem" aria-level="2" aria-expanded="false" tabindex="-1"><div class="tr-r"><span class="tr-c"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></span><span class="tr-t">二號儲能站</span><span class="tr-dot bad"><span class="sr-t">異常</span></span></div><ul class="tr-g" role="group"><li class="tr-i" role="treeitem" aria-level="3" tabindex="-1"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">電池櫃 B-01</span><span class="tr-dot bad"><span class="sr-t">異常</span></span></div></li><li class="tr-i" role="treeitem" aria-level="3" tabindex="-1"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">PCS-1</span><span class="tr-dot"><span class="sr-t">正常</span></span></div></li></ul></li><li class="tr-i" role="treeitem" aria-level="2" aria-expanded="false" tabindex="-1"><div class="tr-r"><span class="tr-c"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></span><span class="tr-t">三號太陽能場</span><span class="tr-dot"><span class="sr-t">正常</span></span></div><ul class="tr-g" role="group"><li class="tr-i" role="treeitem" aria-level="3" tabindex="-1"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">逆變器 INV-3</span><span class="tr-dot"><span class="sr-t">正常</span></span></div></li></ul></li></ul></li><li class="tr-i" role="treeitem" aria-level="1" aria-expanded="false" tabindex="-1"><div class="tr-r"><span class="tr-c"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></span><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm43a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm43b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm43a)"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm43b)"></g></svg><span class="tr-t">中區案場</span><span class="tr-n">5</span></div><ul class="tr-g" role="group"><li class="tr-i" role="treeitem" aria-level="2" tabindex="-1"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">四號變電站</span><span class="tr-dot"><span class="sr-t">正常</span></span></div></li><li class="tr-i" role="treeitem" aria-level="2" tabindex="-1"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">五號儲能站</span><span class="tr-dot off"><span class="sr-t">離線</span></span></div></li></ul></li><li class="tr-i" role="treeitem" aria-level="1" aria-expanded="false" aria-busy="true" tabindex="-1"><div class="tr-r"><span class="tr-c"><span class="spn sm" aria-hidden="true"></span></span><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm44a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm44b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm44a)"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm44b)"></g></svg><span class="tr-t">南區案場</span></div></li><li class="tr-i" role="treeitem" aria-level="1" aria-expanded="false" aria-disabled="true" tabindex="-1"><div class="tr-r"><span class="tr-c"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></span><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm45a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm45b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm45a)"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm45b)"></g></svg><span class="tr-t">東區案場（建置中）</span></div><ul class="tr-g" role="group"></ul></li></ul></div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 標準 Default：每層縮排 16px；分支有箭頭，列上可放圖示、狀態點、數量；選中用淡底色。React／Vue -->
+<Tree label="案場" :items="sites" v-model:selected="current" v-model:expanded="open" @load="loadChildren" />
+<!-- items：[{ id, label, icon?, status?: 'ok'|'warn'|'bad'|'off', count?, children?, disabled?, lazy? }] -->
+<!-- Angular -->
+<ul ccTree label="案場" [items]="sites" [(selected)]="current" [(expanded)]="open" (load)="loadChildren($event)"></ul>
+
+<!-- 勾選 Checkbox：勾上層＝全部子層；子層只勾一部分時上層顯示「—」（aria-checked="mixed"） -->
+<Tree checkable label="要匯出的案場" :items="sites" v-model:checked="ids" />
+
+<!-- 只有名稱 Plain：沒有圖示、狀態時就只放名稱 -->
+<Tree label="文件分類" :items="docs" />
+```
+
+---
+
+## 指令面板（command-palette）
+
+按 ⌘K／Ctrl+K 打開，用鍵盤找頁面、案件、執行動作。
+
+- 實作來源（Angular 參考）：CommandPalette・Angular：ccCommandPalette
+- 使用時機：常用的人快速跳頁、找案件；把動作集中成一個入口
+- 不要用：只搜尋一種資料：用搜尋欄位；唯一的入口：每個指令畫面上都要有其他地方能做到
+- 狀態：標準、篩選、載入中、找不到、Active、Pressed
+- 無障礙：輸入框 role="combobox"、結果 role="listbox"、目前這項用 aria-activedescendant；Esc 先清掉輸入，再按一次關閉；焦點回到原位；小螢幕全螢幕
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="b3-cmd" id="cmdp-d"><div class="cmdp"><div class="cmdp-q"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm46a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M16 16l4 4" class="icx-ko"></path></mask><mask id="icm46b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask></defs><g class="icx-gl"><circle cx="11" cy="11" r="6.5"></circle></g><circle cx="11" cy="11" r="6.5" class="icx-o icx-b icx-ring"></circle><path d="M16 16l4 4" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="11" cy="11" r="6.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm46a)"></g><g class="icx-fl icx-lin" mask="url(#icm46b)"><path d="M16 16l4 4"></path><circle cx="11" cy="11" r="6.5"></circle></g></svg><input role="combobox" aria-expanded="true" aria-controls="b3c1-l" aria-autocomplete="list" aria-activedescendant="b3c1-o0" aria-label="搜尋指令" placeholder="搜尋頁面、案件或動作…" value=""></div><div class="cmdp-l" role="listbox" id="b3c1-l" aria-label="結果"><div class="cmdp-g" role="group" aria-labelledby="b3c1-g0"><div class="cmdp-h" id="b3c1-g0">最近使用</div><div class="cmdp-o hl" role="option" id="b3c1-o0" aria-selected="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm47a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" class="icx-ko"></path></mask><mask id="icm47b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="3.5" y="7" width="17" height="12.5" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect></g><rect x="3.5" y="7" width="17" height="12.5" rx="2" class="icx-o icx-b"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" class="icx-o icx-d"></path><g class="icx-rim"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm47a)"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm47b)"><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"></path></g></svg><span class="cmdp-t">C-2087 官網改版第二期</span><span class="cmdp-d">案件・資訊部</span></div><div class="cmdp-o" role="option" id="b3c1-o1" aria-selected="false"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm48a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M9 4.5V3.5h6v1M9 13l2 2 4-4" class="icx-ko"></path></mask><mask id="icm48b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-o icx-b"></rect><path d="M9 4.5V3.5h6v1M9 13l2 2 4-4" class="icx-o icx-d"></path><g class="icx-rim"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm48a)"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm48b)"><path d="M9 4.5V3.5h6v1M9 13l2 2 4-4"></path></g></svg><span class="cmdp-t">D-0998 首頁輪播圖更新</span><span class="cmdp-d">工單・李小美</span></div></div><div class="cmdp-g" role="group" aria-labelledby="b3c1-g1"><div class="cmdp-h" id="b3c1-g1">頁面</div><div class="cmdp-o" role="option" id="b3c1-o2" aria-selected="false"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm49a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm49b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="4" y="4" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="13" y="4" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="4" y="13" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="13" y="13" width="7" height="7" rx="1.5" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><rect x="4" y="4" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="13" y="4" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="4" y="13" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="13" y="13" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><g class="icx-rim"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><g class="icx-fl icx-sol" mask="url(#icm49a)"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><g class="icx-fl icx-lin" mask="url(#icm49b)"></g></svg><span class="cmdp-t">總覽</span><span class="kbds"><kbd class="kbd">G</kbd><kbd class="kbd">O</kbd></span></div><div class="cmdp-o" role="option" id="b3c1-o3" aria-selected="false"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" class="icx-o icx-d"></path><g class="icx-hl"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></g></svg><span class="cmdp-t">成員績效</span><span class="kbds"><kbd class="kbd">G</kbd><kbd class="kbd">P</kbd></span></div></div><div class="cmdp-g" role="group" aria-labelledby="b3c1-g2"><div class="cmdp-h" id="b3c1-g2">動作</div><div class="cmdp-o" role="option" id="b3c1-o4" aria-selected="false"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" class="icx-o icx-d"></path><g class="icx-hl"><path d="M12 5v14M5 12h14"></path></g></svg><span class="cmdp-t">新增案件</span><span class="kbds"><kbd class="kbd">⌘</kbd><kbd class="kbd">⇧</kbd><kbd class="kbd">N</kbd></span></div><div class="cmdp-o" role="option" id="b3c1-o5" aria-selected="false"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" class="icx-o icx-d"></path><g class="icx-hl"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"></path></g></svg><span class="cmdp-t">重新整理資料</span><span class="kbds"><kbd class="kbd">R</kbd></span></div><div class="cmdp-o dis" role="option" id="b3c1-o6" aria-selected="false" aria-disabled="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm50a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3v5h5M9 13h6M9 17h4" class="icx-ko"></path></mask><mask id="icm50b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-o icx-b"></path><path d="M14 3v5h5M9 13h6M9 17h4" class="icx-o icx-d"></path><g class="icx-rim"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-sol" mask="url(#icm50a)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-lin" mask="url(#icm50b)"><path d="M14 3v5h5M9 13h6M9 17h4"></path></g></svg><span class="cmdp-t">匯出報表</span><span class="cmdp-d">需要管理員權限</span></div></div></div><div class="cmdp-f" aria-hidden="true"><span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd>移動</span><span><kbd class="kbd">↵</kbd>開啟</span><span><kbd class="kbd">Esc</kbd>關閉</span></div></div></div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 標準 Default：⌘K／Ctrl+K 打開；還沒輸入時列出最近使用、頁面、動作；右邊是快捷鍵。React／Vue：hotkey 預設 mod+k，畫面任何地方按都會打開 -->
+<CommandPalette v-model:open="open" :groups="commands" :recent="recent" @select="run" />
+<!-- groups：[{ label, items: [{ id, label, icon?, description?, shortcut?, disabled? }] }] -->
+<!-- Angular -->
+<div ccCommandPalette [(open)]="open" [groups]="commands" (select)="run($event)"></div>
+
+<!-- 篩選 Filtered：輸入時篩選名稱與說明，相符的字用標記標出；第一筆自動成為目前這項 -->
+<!-- 預設比對 label＋description；要搜尋遠端資料時改用 @search＋:loading -->
+
+<!-- 載入中 Loading：搜尋遠端資料時顯示「搜尋中…」 -->
+<CommandPalette :groups="results" :loading="busy" @search="fetchResults" />
+
+<!-- 找不到 Empty：沒有結果時說明下一步 -->
+<!-- 文字可用 empty-text 改 -->
+```
+
+---
+
+## 分隔欄（splitter）
+
+兩欄之間的把手：拖曳調整寬度（或高度）。
+
+- 實作來源（Angular 參考）：Splitter・Angular：ccSplitter
+- 使用時機：清單＋詳情；地圖＋清單
+- 不要用：寬度固定就好：用版型；要收起一側：用抽屜
+- 狀態：左右、上下、Default、Hover、Focus、Dragging、Disabled
+- 無障礙：把手 role="separator"，aria-valuenow＝第一欄的比例；方向鍵每次 10%，Home／End 到最小、最大，Enter 或雙擊回到預設；觸控時可抓範圍 24px
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="b3-split" id="split-d"><div class="split" style="--split:40%"><div class="split-p" id="b3s2"><div class="b3-pane"><b>案件清單</b><i style="width:88%"></i><i style="width:64%"></i><i style="width:76%"></i><i style="width:52%"></i></div></div><div class="split-h" role="separator" tabindex="0" aria-orientation="vertical" aria-valuenow="40" aria-valuemin="25" aria-valuemax="75" aria-label="調整案件清單寬度" aria-controls="b3s2"><i></i></div><div class="split-p"><div class="b3-pane"><b>C-2087 官網改版第二期</b><i style="width:88%"></i><i style="width:64%"></i><i style="width:76%"></i></div></div></div></div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 左右 Horizontal：把手平常是細線，滑過出現握把；每邊有最小寬度；雙擊回到預設比例。React／Vue -->
+<Splitter v-model="width" :default="40" :min="25" :max="75" label="調整案件清單寬度" persist="cases-split">
+  <template #first>…清單…</template>
+  <template #second>…詳情…</template>
+</Splitter>
+<!-- Angular：兩欄用 ccSplitFirst、ccSplitSecond 標示 -->
+<div ccSplitter [(value)]="width" [default]="40" label="調整案件清單寬度"><div ccSplitFirst>…</div><div ccSplitSecond>…</div></div>
+
+<!-- 上下 Vertical：direction="vertical"：上下堆疊（例：地圖＋清單） -->
+<Splitter direction="vertical" :default="60" label="調整地圖高度">…</Splitter>
+```
+
+---
+
+## 全寬公告條（banner）
+
+頁面頂端一整條：全站都要知道的消息、維護預告、正在發生的問題。
+
+- 實作來源（Angular 參考）：Banner・Angular：ccBanner
+- 使用時機：系統維護預告、新版本上線；影響全站的異常（通訊中斷、資料延遲）
+- 不要用：只和某個區塊有關：用提示訊息；操作結果：用 Toast；要使用者決定：用對話框
+- 狀態：資訊、成功、警告、危險、Default、Hover、Focus、Pressed、不可關閉
+- 無障礙：警告、危險用 role="alert"，其他用 role="status"；語氣用圖示＋文字表達，不只靠顏色；關閉鈕有名稱「關閉公告」；關閉後焦點移到下一個可操作的地方
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="b4-bnr" id="bnr-d"><div class="bnr-w"><div class="bnr warn" role="alert"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm51a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 10v4.5M12 17.5v.5" class="icx-ko"></path></mask><mask id="icm51b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 3.5l9.5 16.5h-19z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 3.5l9.5 16.5h-19z"></path></g><path d="M12 3.5l9.5 16.5h-19z" class="icx-o icx-b"></path><path d="M12 10v4.5M12 17.5v.5" class="icx-o icx-d"></path><g class="icx-rim"><path d="M12 3.5l9.5 16.5h-19z"></path></g><g class="icx-fl icx-sol" mask="url(#icm51a)"><path d="M12 3.5l9.5 16.5h-19z"></path></g><g class="icx-fl icx-lin" mask="url(#icm51b)"><path d="M12 10v4.5M12 17.5v.5"></path></g></svg><p class="bnr-t"><strong>系統維護</strong>12/20（六）02:00–04:00 暫停服務</p><button type="button" class="bnr-a">查看公告</button><button type="button" class="bnr-x" aria-label="關閉公告"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M18 6L6 18M6 6l12 12"></path></g></svg></button></div></div><div class="b4-page"><i></i><i></i><i></i></div></div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 資訊 Info：全站都要知道的消息：新版本、功能異動；可關閉。React／Vue -->
+<Banner tone="info" title="新版本" action="看更新內容" dismissible @action="openNotes" @dismiss="hide">戰情室 v2.3 已上線</Banner>
+<!-- Angular -->
+<div ccBanner tone="info" title="新版本" action="看更新內容" dismissible (action)="openNotes()" (dismiss)="hide()">戰情室 v2.3 已上線</div>
+
+<!-- 警告 Warning：事先預告會影響使用的事：維護、即將到期 -->
+<Banner tone="warn" title="系統維護" action="查看公告" dismissible>12/20（六）02:00–04:00 暫停服務</Banner>
+
+<!-- 危險 Danger：正在發生、影響全站的問題；問題解決前不給關閉。不加 dismissible：問題解決後由程式移除，或改成 tone="ok" 的恢復通知 -->
+<Banner tone="danger" title="通訊中斷" action="查看案場">南區案場 6 分鐘沒有回傳資料</Banner>
+
+<!-- 成功 Success：問題解決的通知；看過即可關閉 -->
+<Banner tone="ok" title="已恢復" dismissible>南區案場恢復連線，資料已補齊</Banner>
+```
+
+---
+
+## 數字輸入（number-input）
+
+輸入數字：兩側減、加按鈕，可長按連續加減，也能直接輸入。
+
+- 實作來源（Angular 參考）：NumberInput・Angular：ccNumberInput
+- 使用時機：門檻、更新頻率、數量等有範圍的數字；常在目前值附近微調
+- 不要用：範圍大、精確值不重要：用滑桿；金額、電話等不會加減的數字：用一般輸入框
+- 狀態：Default、Hover、Focus、Pressed、到上限、Invalid、Disabled、Read-only
+- 無障礙：輸入框 role="spinbutton"，帶 aria-valuenow／min／max，有單位時 aria-valuetext 含單位；上下鍵 ±1 格、PageUp／Down ±10 格、Home／End 到上下限；加減按鈕不在 Tab 順序裡（鍵盤用上下鍵）
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="b4-num" id="num-d"><div class="ff"><div class="ff-l">告警門檻</div><div class="numin"><button type="button" class="num-b dec" tabindex="-1" aria-label="減少"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></button><label class="num-f"><input type="text" inputmode="decimal" role="spinbutton" autocomplete="off" value="90" aria-label="告警門檻" aria-valuemin="50" aria-valuemax="100" aria-valuenow="90" aria-valuetext="90 %" data-step="1"><span class="num-u">%</span></label><button type="button" class="num-b inc" tabindex="-1" aria-label="增加"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" class="icx-o icx-d"></path><g class="icx-hl"><path d="M12 5v14M5 12h14"></path></g></svg></button></div><div class="ff-h"><span>50–100%，超過就發出告警</span></div></div></div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 標準 Default：減、加按鈕夾著數字；長按連續加減；到上下限那顆按鈕停用；單位寫在數字旁。React／Vue -->
+<NumberInput v-model="interval" :min="5" :max="300" :step="5" unit="秒" label="更新頻率" />
+<!-- Angular -->
+<div ccNumberInput [(value)]="interval" [min]="5" [max]="300" [step]="5" unit="秒" label="更新頻率"></div>
+
+<!-- 表單欄位 Field：放進表單欄位：標籤、說明、錯誤訊息照表單欄位 -->
+<FormField label="告警門檻" hint="超過就發出告警"><NumberInput v-model="limit" :min="50" :max="100" unit="%" /></FormField>
+
+<!-- 小數 Decimal：step 決定小數位數；直接輸入時離開欄位會夾回範圍、對齊間距 -->
+<NumberInput v-model="kw" :min="0" :max="10" :step="0.5" unit="kW" label="功率" />
+
+<!-- 精簡 Small：放在工具列、表格裡，高 32px -->
+<NumberInput size="sm" v-model="pageSize" :min="10" :max="100" :step="10" label="每頁筆數" />
+```
+
+---
+
+## 捲動區（scroll-area）
+
+固定高度（或寬度）的捲動區：還有內容的那一端淡出。
+
+- 實作來源（Angular 參考）：ScrollArea・Angular：ccScrollArea
+- 使用時機：告警、事件清單放在固定高度的面板；一排篩選標籤超出寬度
+- 不要用：整頁捲動：不用包；資料很多要翻頁：用分頁
+- 狀態：超出（還有內容的一端淡出）、不需捲動、Focus
+- 無障礙：role="region"＋名稱，內容超出時 tabindex=0 可用鍵盤捲；用原生捲軸，不自己畫；淡出只是提示，捲到底一定看得到最後一筆
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body t" id="scra-d"><div class="scra"><div class="scra-v fb" role="region" tabindex="0" aria-label="即時告警"><ul class="b4-al"><li><i class="b4-dot bad"><span class="sr-t">異常</span></i><div><b>二號儲能站</b><span>PCS-1 溫度 78°C，超過上限</span></div><time>14:32</time></li><li><i class="b4-dot warn"><span class="sr-t">注意</span></i><div><b>一號變電站</b><span>饋線 F-12 負載 91%</span></div><time>14:28</time></li><li><i class="b4-dot bad"><span class="sr-t">異常</span></i><div><b>南區案場</b><span>通訊中斷 6 分鐘</span></div><time>14:25</time></li><li><i class="b4-dot warn"><span class="sr-t">注意</span></i><div><b>三號太陽能場</b><span>逆變器 INV-3 效率偏低</span></div><time>14:19</time></li><li><i class="b4-dot ok"><span class="sr-t">正常</span></i><div><b>北區案場</b><span>電池櫃 B-01 已恢復正常</span></div><time>14:12</time></li><li><i class="b4-dot warn"><span class="sr-t">注意</span></i><div><b>中區案場</b><span>空調 AC-2 濾網需更換</span></div><time>14:05</time></li><li><i class="b4-dot ok"><span class="sr-t">正常</span></i><div><b>一號變電站</b><span>主變壓器 TR-1 巡檢完成</span></div><time>13:58</time></li><li><i class="b4-dot warn"><span class="sr-t">注意</span></i><div><b>二號儲能站</b><span>SOC 低於 20%</span></div><time>13:51</time></li></ul></div></div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 直向 Vertical：還有內容的那一端淡出；捲到底那端就不淡。用原生捲動，可用鍵盤捲。React／Vue：高度由外層決定（或給 maxHeight） -->
+<ScrollArea label="即時告警" :max-height="320"><AlertList … /></ScrollArea>
+<!-- Angular -->
+<div ccScrollArea label="即時告警" [maxHeight]="320">…</div>
+
+<!-- 橫向 Horizontal：一排標籤、卡片超出寬度時左右淡出 -->
+<ScrollArea direction="horizontal" label="案場篩選"><FilterChips … /></ScrollArea>
+```
+
+---
+
+## 提示（tooltip）
+
+只有圖示的按鈕、縮寫旁的幾個字說明；可帶快捷鍵。
+
+- 實作來源（Angular 參考）：Tooltip・Angular：<span ccTooltip>
+- 使用時機：只有圖示的按鈕；縮寫、被截斷的文字
+- 不要用：要點的內容或一句以上：用說明氣泡；必讀資訊：直接寫在畫面上
+- 狀態：Hidden、Hover、Focus、Below
+- 無障礙：按鈕仍要有 aria-label（觸控要長按才看得到）；aria-describedby 連到提示，讀屏念成描述；Esc 關閉
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="ttb" role="toolbar" aria-label="列表工具">
+        <span class="tt-w"><span class="b2 ico" role="button" tabindex="0" aria-label="搜尋" aria-describedby="tt-1"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm32a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M16 16l4 4" class="icx-ko"></path></mask><mask id="icm32b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask></defs><g class="icx-gl"><circle cx="11" cy="11" r="6.5"></circle></g><circle cx="11" cy="11" r="6.5" class="icx-o icx-b icx-ring"></circle><path d="M16 16l4 4" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="11" cy="11" r="6.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm32a)"></g><g class="icx-fl icx-lin" mask="url(#icm32b)"><path d="M16 16l4 4"></path><circle cx="11" cy="11" r="6.5"></circle></g></svg></span><span class="tt" id="tt-1" role="tooltip">搜尋<kbd>/</kbd></span></span><span class="tt-w"><span class="b2 ico" role="button" tabindex="0" aria-label="篩選" aria-describedby="tt-2"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm33a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm33b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 5h16l-6 8v5l-4 2v-7z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 5h16l-6 8v5l-4 2v-7z"></path></g><path d="M4 5h16l-6 8v5l-4 2v-7z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M4 5h16l-6 8v5l-4 2v-7z"></path></g><g class="icx-fl icx-sol" mask="url(#icm33a)"><path d="M4 5h16l-6 8v5l-4 2v-7z"></path></g><g class="icx-fl icx-lin" mask="url(#icm33b)"></g></svg></span><span class="tt" id="tt-2" role="tooltip">篩選<kbd>F</kbd></span></span><span class="tt-w"><span class="b2 ico" role="button" tabindex="0" aria-label="匯出" aria-describedby="tt-3"><svg class="ic icx" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" class="icx-o icx-d"></path><g class="icx-hl"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></g></svg></span><span class="tt" id="tt-3" role="tooltip">匯出 Excel</span></span><span class="tt-w"><span class="b2 ico" role="button" tabindex="0" aria-label="重新整理" aria-describedby="tt-4"><svg class="ic icx" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" class="icx-o icx-d"></path><g class="icx-hl"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"></path></g></svg></span><span class="tt" id="tt-4" role="tooltip">重新整理<kbd>R</kbd></span></span>
+      </div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 標準 Default：只有圖示的按鈕：停留 0.5 秒出現在上方，只寫幾個字。React -->
+<Tooltip label="複製連結"><Button variant="outline" icon="copy" aria-label="複製" /></Tooltip>
+
+<!-- Vue -->
+<Tooltip label="複製連結"><Button variant="outline" icon="copy" aria-label="複製" /></Tooltip>
+
+<!-- Angular -->
+<span ccTooltip="複製連結"><button ccButton variant="outline" icon="copy" aria-label="複製"></button></span>
+<!-- 按鈕仍要有 aria-label：觸控要長按才看得到提示 -->
+
+<!-- 快捷鍵 Shortcut：名稱後面帶按鍵 -->
+<Tooltip label="搜尋" shortcut="/">…</Tooltip>
+<!-- Angular：<span ccTooltip="搜尋" shortcut="/">…</span> -->
+
+<!-- 翻到下方 Below：上方空間不夠（頁首工具列）時自動翻到下方 -->
+<Tooltip label="重新整理" shortcut="R" side="bottom">…</Tooltip>
+<!-- 上方放不下時自動換邊；貼齊視窗左右邊時往內推 -->
+
+<!-- 換行 Wrap：最寬 16rem，超過才換行並平均分行 -->
+<!-- 要寫成一句以上：改用說明氣泡 -->
+```
+
+---
+
 ## 說明氣泡（info-popover）
 
 ⓘ 補充說明，只寫重點，不放操作。
@@ -1652,7 +2841,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 ### HTML 結構（class 對應 components.css）
 ```html
 <div class="body t"><div class="ip">
-        <div class="ip-l">加權進度<span class="ip-b"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm20a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 11v5M12 7.5v.5" class="icx-ko"></path></mask><mask id="icm20b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="12" cy="12" r="9" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="12" cy="12" r="9"></circle></g><circle cx="12" cy="12" r="9" class="icx-o icx-b"></circle><path d="M12 11v5M12 7.5v.5" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="12" cy="12" r="9"></circle></g><g class="icx-fl icx-sol" mask="url(#icm20a)"><circle cx="12" cy="12" r="9"></circle></g><g class="icx-fl icx-lin" mask="url(#icm20b)"><path d="M12 11v5M12 7.5v.5"></path></g></svg></span></div>
+        <div class="ip-l">加權進度<span class="ip-b"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm34a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 11v5M12 7.5v.5" class="icx-ko"></path></mask><mask id="icm34b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="12" cy="12" r="9" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="12" cy="12" r="9"></circle></g><circle cx="12" cy="12" r="9" class="icx-o icx-b"></circle><path d="M12 11v5M12 7.5v.5" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="12" cy="12" r="9"></circle></g><g class="icx-fl icx-sol" mask="url(#icm34a)"><circle cx="12" cy="12" r="9"></circle></g><g class="icx-fl icx-lin" mask="url(#icm34b)"><path d="M12 11v5M12 7.5v.5"></path></g></svg></span></div>
         <div class="ip-v">68%<small>3 / 5 個里程碑</small></div>
         <div class="ip-p" role="tooltip" style="--ax: 63px;">依里程碑權重加總；沒設權重的平均分配。</div>
       </div></div>
@@ -1694,4 +2883,29 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 <!-- 載入完成 Loaded：淡入實際內容 -->
 <!-- 內容就緒後 loading=false，骨架淡出、內容淡入 -->
+```
+
+---
+
+## 積木（blocks）
+
+畫面像拼積木：版型 → 組合積木 → 排列積木 → 元件。一般頁面不寫自訂 CSS，外觀就和元件庫一致。
+
+- 實作來源（Angular 參考）：blocks/*.json・npx amoebic explain 堆疊・npx amoebic explain 篩選列 --code
+- 使用時機：區域裡要排列、做卡片、放常見的元件組合時
+- 不要用：
+- 狀態：
+- 無障礙：
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="lym" data-ly="blocks" style="--lz: 0.6375;"><div class="lym-z" aria-hidden="true"><div class="ly-page"><div class="ly-filters" data-r=".ly-filters"><div class="search" style="width:260px"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm178a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M16 16l4 4" class="icx-ko"></path></mask><mask id="icm178b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask></defs><g class="icx-gl"><circle cx="11" cy="11" r="6.5"></circle></g><circle cx="11" cy="11" r="6.5" class="icx-o icx-b icx-ring"></circle><path d="M16 16l4 4" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="11" cy="11" r="6.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm178a)"></g><g class="icx-fl icx-lin" mask="url(#icm178b)"><path d="M16 16l4 4"></path><circle cx="11" cy="11" r="6.5"></circle></g></svg><span class="ph">搜尋案號、名稱</span></div><div class="ms"><div class="ms-t"><span class="">設計部、研發部</span><span class="ms-n">2</span><svg class="ic icx" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 9l6 6 6-6"></path></g></svg></div></div><div class="ly-tools"><div class="seg sm" style="grid-template-columns:repeat(2,1fr)"><i style="width:calc((100% - 6px) / 2)"></i><span class="on">清單</span><span>看板</span></div></div></div><div class="ly-row" data-r=".ly-row"><span>已選 3 筆</span><div class="ly-tools"><span class="b2">指派</span><span class="b2 dng">刪除</span></div></div><div class="ly-grid" data-r=".ly-grid" data-cols="3"><section class="ly-panel"><p style="margin:0">王小明・12-20 到期</p></section><section class="ly-panel"><ul class="lst" style="width:100%"><li><a class="lit" href="#list-item"><span class="lit-m warn" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm180a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm180b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm180a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm180b)"></g></svg></span><span class="lit-b"><b title="工單 D-0998 明天到期">工單 D-0998 明天到期</b><small>李小美 負責</small></span><span class="lit-t">12-08</span></a></li><li><a class="lit" href="#list-item"><span class="lit-m warn" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm181a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm181b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm181a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm181b)"></g></svg></span><span class="lit-b"><b title="工單 D-1003 後天到期">工單 D-1003 後天到期</b><small>王小明 負責</small></span><span class="lit-t">12-09</span></a></li></ul></section><section class="ly-panel"><h2>快速新增</h2><div class="ly-stack" data-r=".ly-stack" data-gap="3"><div class="ff ">
+      <div class="ff-l">工單名稱<span class="req">*</span><span class="ff-e">尚未填寫</span></div>
+      <div class="ff-i"><span class="ph">例如：機房巡檢</span></div>
+      <div class="ff-h"><span>顯示在工單列表與通知</span><span class="cnt">0 / 50</span></div>
+      <div class="ff-x"></div></div><div class="ff ">
+      <div class="ff-l">備註<span class="opt">（選填）</span></div>
+      <div class="ff-i"><span class="ph">補充說明</span></div>
+      <div class="ff-h"><span>只有內部成員看得到</span></div>
+      <div class="ff-x"></div></div></div><footer class="ly-actions" data-r=".ly-actions"><span class="b2">取消</span><span class="btn sm">建立</span></footer></section></div></div></div></div>
 ```

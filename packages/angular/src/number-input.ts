@@ -34,6 +34,8 @@ export class NumberInput {
   readonly inputId = input<string>();
   readonly name = input<string>();
   readonly blurred = output<void>();
+  /** 輸入的數字超出範圍或沒對齊間距、被自動調整（raw＝輸入的，value＝調整後的） */
+  readonly adjusted = output<{ raw: number; value: number }>();
   protected readonly form = inject<FormBridge<number>>(FormBridge).attach(this.value, 0);
   protected readonly draft = signal<string | null>(null);
   private readonly press = signal<'dec' | 'inc' | null>(null);
@@ -55,7 +57,11 @@ export class NumberInput {
   private set(n: number) { if (n !== this.value()) this.value.set(n); this.inp().nativeElement.value = formatNum(n, this.step()); }
   protected commit() {
     const d = this.draft();
-    if (d !== null) { this.draft.set(null); this.set(snapNum(parseNum(d) ?? this.value(), this.range())); }
+    if (d !== null) {
+      const x = parseNum(d), n = snapNum(x ?? this.value(), this.range());
+      this.draft.set(null); this.set(n);
+      if (x !== null && x !== n) this.adjusted.emit({ raw: x, value: n });
+    }
     this.blurred.emit();
   }
   protected onKey(e: KeyboardEvent) {

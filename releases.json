@@ -1,5 +1,61 @@
 [
   {
+    "version": "0.17.0",
+    "date": "2026-12-24",
+    "title": "表格與圖表加入載入、失敗與沒有資料的畫面",
+    "summary": "資料表格和四種圖表自動處理載入中、沒有資料、載入失敗與更新失敗；選項可以帶編號，日期可以設上限。",
+    "highlights": [
+      {
+        "type": "new",
+        "text": "[資料表格](#data-table)、[折線圖](#line-chart)、[長條圖](#bar-chart)、[堆疊圖](#stacked-chart)、[圓餅圖](#pie-chart)新增 loading、error 和重試：第一次載入顯示骨架，失敗顯示說明與「重試」。"
+      },
+      {
+        "type": "new",
+        "text": "更新資料時保留原本的內容，上緣跑一條細線；更新失敗也保留資料，下方加一行提示。"
+      },
+      {
+        "type": "new",
+        "text": "下拉選單、多選下拉的選項可以帶編號（{ value, label }）；只給文字的用法不變。"
+      },
+      {
+        "type": "new",
+        "text": "日期選擇新增 max（最晚可選）；儀表、量表新增 decimals（小數位數），儀表新增 goodHigh（越大越好）。"
+      },
+      {
+        "type": "improve",
+        "text": "沒有資料時自動顯示「目前沒有資料」；頁面已自己處理的，給 emptyText=\"\" 關掉。"
+      },
+      {
+        "type": "improve",
+        "text": "圖表的首次動畫改成資料到了才播。"
+      },
+      {
+        "type": "fix",
+        "text": "下拉選單放在表單欄位裡時看不到清單；現在會正常顯示，點外面或按 Tab 離開會收起。"
+      },
+      {
+        "type": "fix",
+        "text": "量表越大越好時，低於門檻的說明由「偏高」改正為「偏低」。"
+      }
+    ],
+    "details": [
+      {
+        "packages": [
+          "@wucarson/amoebic-react",
+          "@wucarson/amoebic-vue",
+          "@wucarson/amoebic-angular",
+          "@wucarson/amoebic-styles",
+          "@wucarson/amoebic-core"
+        ],
+        "notes": "### Minor Changes\n\n- 5d9830a: 表格與圖表的資料狀態\n\n  - 資料表格、折線圖、長條圖、堆疊圖、圓餅圖：新增 `loading`、`error`、`emptyText` 和重試（React `onRetry`、Vue `@retry`、Angular `(retry)`）。\n  - 還沒有資料：載入中顯示骨架，失敗顯示說明與「重試」。\n  - 已有資料：更新中保留資料，上緣跑一條細線；更新失敗也保留資料，下方加一行提示。\n  - 沒有資料時會自動顯示「目前沒有資料」；頁面已經自己處理空狀態的，給 `emptyText=\"\"` 關掉。\n  - 資料表格新增 `loadingRows`（骨架列數）。\n  - 圖表的第一次顯示動畫改成資料到了才播。\n\n- 95e944e: 選項帶編號、日期上限、儀表小數\n\n  - 下拉選單、多選下拉：選項可以是 `{ value, label }`，畫面顯示名稱、回傳編號；只給文字的用法不變。\n  - 日期選擇：新增 `max`（最晚可選）；範圍外的日期、快捷和換月箭頭都不能按。\n  - 儀表、量表：新增 `decimals`（固定小數位數）；儀表新增 `goodHigh`（越大越好，低於門檻才警告）。\n  - 修正：量表 `goodHigh` 低於門檻時誤寫「偏高／過高」，改為「偏低／過低」。\n  - 修正：下拉選單放在表單欄位裡時看不到清單；現在會顯示，點外面或按 Tab 離開會收起。"
+      }
+    ],
+    "items": [
+      "表格與圖表的資料狀態",
+      "選項帶編號、日期上限、儀表小數"
+    ]
+  },
+  {
     "version": "0.16.0",
     "date": "2026-12-24",
     "title": "新增 6 個元件，頁籤自動收合",

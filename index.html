@@ -391,6 +391,22 @@ body.hush :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
 .body.c { align-items: center; }
 .body.t { justify-content: flex-start; }
+/* 內容較滿的卡片：收緊內部間距，標題下方才有空間 */
+#c-meter .mts { gap: 5px; } #c-meter .mt { row-gap: 3px; }
+#c-cmp .cmp > figure { gap: 6px; padding-block: 8px; }
+#c-upt .b2-demo { gap: 10px; } #c-upt .upt-w { gap: 6px; }
+#c-hm .hm-w { --hm-s: 11px; --hm-g: 3px; gap: 5px; }
+#c-sl .sld-demo { gap: 10px; }
+#c-acc .body { justify-content: flex-start; padding-top: 6px; }   /* 從上面開始排，展開時標題列不跳動 */
+/* 手機：單欄，會換行變高的卡片跟著內容長高，不壓到標題 */
+@media (max-width: 540px) {
+  .wall { grid-auto-rows: auto; }
+  .wall > .cell { height: var(--row); } .wall > .cell:is(.h2, .ph2) { height: calc(var(--row) * 2 + var(--gap)); grid-row: auto; }
+  .wall > :is(#c-stat, #c-kpi, #c-cmp, #c-upt, #c-dli, #c-bnr, #c-spin, #c-hm, #c-meter) { height: auto; min-height: var(--row); }
+  #c-cmp .mt { grid-template-columns: minmax(0, 1fr); } #c-cmp .mt > b { grid-row: 3; justify-self: end; }   /* 名稱不截斷，數值移到量表下方（和迷你趨勢線一致） */
+  .wall > #c-wx { height: calc(var(--row) * 3 + var(--gap) * 2); }
+  .wall > .cell > .body { padding-top: 6px; }
+}
 .num { font-variant-numeric: tabular-nums; }
 svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 /* 圖示風格引擎：所有 24×24 線框圖示以「標準」造形為來源，衍生出 6 大風格各自的一套（衍生一次，切換風格只靠 CSS）
@@ -1094,13 +1110,14 @@ button.wx-site:hover { background: var(--hover); }
 .stat:has(.st-m) { container-type: inline-size; }
 .st-dr, .st-tc { flex-wrap: wrap; }
 .st-dr em, .st-tc em, .st-tc strong { white-space: nowrap; }
-@container (max-width: 170px) { .stat .st-m { display: block; } .stat .st-m .spk { width: 100%; margin: 2px 0 4px; } .st-tc .r { margin-left: 0; } }
+@container (max-width: 170px) { .stat .st-m { display: block; } .stat .st-m .spk { width: 100%; margin: 2px 0 4px; } }
 .st-t > i { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 8%, transparent); overflow: hidden; }
 .st-t > i::before { content: ''; display: block; height: 100%; width: var(--p, 0%); border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 50%, #fff), var(--primary)); transition: width calc(.9s * var(--dur)) var(--spring-soft); }
 .st-tc { display: flex; align-items: baseline; gap: 4px; margin: 4px 0 0; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--muted); }
 .st-tc em { font-style: normal; }
 .st-tc strong { color: var(--ink); font-weight: 600; }
 .st-tc .r { margin-left: auto; }
+@container (max-width: 170px) { .st-tc { display: grid; grid-template-columns: auto minmax(0, 1fr); } .st-tc .r { margin-left: 0; } }   /* 窄卡片：達成率一行、目標一行，「目標」和數字不拆開 */
 .gauges { align-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .gg { --gg-c: var(--primary); display: flex; flex-direction: column; align-items: center; min-width: 0; }
 .gg.warn { --gg-c: var(--warn); }
@@ -1118,7 +1135,7 @@ button.wx-site:hover { background: var(--hover); }
 .gg-h { fill: var(--gg-c); filter: blur(3px); animation: gg-pulse 1.6s ease-in-out infinite; }
 @keyframes gg-pulse { 0%, 100% { opacity: .2; } 50% { opacity: .9; } }
 @media (prefers-reduced-motion: reduce) { .gg-h { animation: none; opacity: .55; } }
-.gg text { font-size: 9px; fill: var(--weak); }
+.gg text { font-size: 11px;   /* 圖寬 132px 時約 12px */ fill: var(--weak); }
 .gg-m { position: absolute; left: 0; right: 0; top: 62%; transform: translateY(-50%); text-align: center; white-space: nowrap; }
 .gg-m b { font-size: calc(24px * var(--fs-k) * var(--rk, 1)); line-height: calc(28px * var(--fs-k) * var(--rk, 1)); font-weight: 600; letter-spacing: -.02em; color: var(--ink); transition: color calc(.4s * var(--dur)); }
 .gg.warn .gg-m b { color: var(--warn-fg); }
@@ -1265,7 +1282,7 @@ button.wx-site:hover { background: var(--hover); }
 .dp-pre span.on { background: var(--tint); color: var(--selected-fg); font-weight: 600; }
 .dp-c { padding: 8px 12px 12px; min-width: 0; }
 .dp-m { height: 32px; display: flex; align-items: center; justify-content: space-between; font-size: calc(14px * var(--fs-k) * var(--rk, 1)); font-weight: 600; }
-.dp-m span:last-child { display: flex; gap: 4px; color: var(--weak); }
+.dp-m span:last-child { display: flex; gap: 8px; color: var(--weak); }
 .dp-g { position: relative; display: grid; grid-template-columns: repeat(7, 36px); }
 .dp-g b { height: 24px; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 500; color: var(--label); text-align: center; }
 .dp-g span { height: 34px; display: flex; align-items: center; justify-content: center; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); font-variant-numeric: tabular-nums; position: relative; z-index: 1; border-radius: var(--r-sm); transition: color calc(.25s * var(--dur)), background calc(.2s * var(--dur)); }
@@ -1955,12 +1972,13 @@ textarea.edt-f { resize: none; field-sizing: content; min-height: 0; }
 .sld-w { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; row-gap: 4px; column-gap: 12px; width: 100%; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(18px * var(--fs-k) * var(--rk, 1)); color: var(--label); }
 .sld-w > b { font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .sld-w > :is(.sld, .rng) { grid-column: 1 / -1; }
-.sld { --v: .5; --fill: calc(9px + (100% - 18px) * var(--v)); -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 20px; margin: 0; background: transparent; cursor: pointer; }
+.sld, .rng { --sld-t: 18px; }
+.sld { --v: .5; --fill: calc(var(--sld-t) / 2 + (100% - var(--sld-t)) * var(--v)); -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 20px; margin: 0; background: transparent; cursor: pointer; }
 .sld:focus-visible { outline: none; }
 .sld::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--primary) var(--fill), color-mix(in srgb, var(--ink) 8%, transparent) var(--fill)); }
 .sld::-moz-range-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--primary) var(--fill), color-mix(in srgb, var(--ink) 8%, transparent) var(--fill)); }
-.sld::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--knob); box-shadow: 0 1px 3px rgb(16 24 40 / .22); transition: scale calc(.15s * var(--dur)) var(--ease), box-shadow calc(.15s * var(--dur)); }
-.sld::-moz-range-thumb { width: 18px; height: 18px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--knob); box-shadow: 0 1px 3px rgb(16 24 40 / .22); transition: scale calc(.15s * var(--dur)) var(--ease), box-shadow calc(.15s * var(--dur)); }
+.sld::-webkit-slider-thumb { -webkit-appearance: none; width: var(--sld-t); height: var(--sld-t); margin-top: calc(3px - var(--sld-t) / 2); border: 1px solid var(--line-strong); border-radius: 50%; background: var(--knob); box-shadow: 0 1px 3px rgb(16 24 40 / .22); transition: scale calc(.15s * var(--dur)) var(--ease), box-shadow calc(.15s * var(--dur)); }
+.sld::-moz-range-thumb { width: var(--sld-t); height: var(--sld-t); box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--knob); box-shadow: 0 1px 3px rgb(16 24 40 / .22); transition: scale calc(.15s * var(--dur)) var(--ease), box-shadow calc(.15s * var(--dur)); }
 .sld.hv::-webkit-slider-thumb, .sld:hover::-webkit-slider-thumb { scale: 1.1; }
 .sld.hv::-moz-range-thumb, .sld:hover::-moz-range-thumb { scale: 1.1; }
 .sld.is-press::-webkit-slider-thumb, .sld:active::-webkit-slider-thumb { scale: 1.18; }
@@ -1970,7 +1988,7 @@ textarea.edt-f { resize: none; field-sizing: content; min-height: 0; }
 .sld:disabled, .sld.dis { opacity: .5; cursor: not-allowed; }
 .sld.is-focus, .sld.is-press { outline: none; transform: none; }   /* 示範狀態只畫在圓點上，不套用通用的外框與縮小 */
 .rng { --a: .2; --b: .8; position: relative; display: grid; height: 20px; }
-.rng::before { content: ""; grid-area: 1 / 1; align-self: center; height: 6px; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 8%, transparent) calc(9px + (100% - 18px) * var(--a)), var(--primary) 0 calc(9px + (100% - 18px) * var(--b)), color-mix(in srgb, var(--ink) 8%, transparent) 0); }
+.rng::before { content: ""; grid-area: 1 / 1; align-self: center; height: 6px; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 8%, transparent) calc(var(--sld-t) / 2 + (100% - var(--sld-t)) * var(--a)), var(--primary) 0 calc(var(--sld-t) / 2 + (100% - var(--sld-t)) * var(--b)), color-mix(in srgb, var(--ink) 8%, transparent) 0); }
 .rng > .sld { grid-area: 1 / 1; pointer-events: none; }
 .rng > .sld::-webkit-slider-runnable-track { background: transparent; }
 .rng > .sld::-moz-range-track { background: transparent; }
@@ -2002,13 +2020,26 @@ textarea.edt-f { resize: none; field-sizing: content; min-height: 0; }
 .upt-f { display: flex; justify-content: space-between; gap: 12px; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--label); }
 .upt { --upt-h: 32px; display: flex; gap: 2px; height: var(--upt-h); margin: 0; padding: 0; list-style: none; }
 .upt > li { --upt-c: color-mix(in srgb, var(--ink) 16%, transparent); flex: 1 1 0; min-width: 0; border-radius: 2px; background: var(--upt-c); transform-origin: 50% 100%; transition: scale calc(.15s * var(--dur)) var(--ease), background calc(.15s * var(--dur)); }
-.upt > li.deg { --upt-c: var(--warn); }
+.upt > li.deg { --upt-c: var(--warn); -webkit-mask: linear-gradient(to top, #000 55%, rgb(0 0 0 / .35) 0); mask: linear-gradient(to top, #000 55%, rgb(0 0 0 / .35) 0); }   /* 降級只填滿下半截，中斷整根：不只靠顏色分辨 */
 .upt > li.down { --upt-c: var(--danger); }
 .upt > li.none { --upt-c: var(--line-subtle); }
 .upt > li:is(:hover, .hv) { scale: 1 1.18; background: color-mix(in srgb, var(--upt-c) 70%, var(--ink)); }
 .upt > li.none:is(:hover, .hv) { background: var(--line); }
 .upt.sm { --upt-h: 16px; gap: 1px; }
 .upt.sm > li { border-radius: 1px; }
+/* 手機：每列 30 天、由上往下排（90 天＝3 列），每根約 8px 看得清也點得到；「N 天前」移到最上面對齊第一根。小尺寸維持一列，拿掉間距、異常加寬 */
+@media (max-width: 480px) {
+  .upt:not(.sm) { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); grid-auto-rows: 24px; gap: 6px 2px; height: auto; }
+  .upt-h { flex-wrap: wrap; row-gap: 0; }   /* 放不下就換行，名稱不會被擠掉 */
+  .upt.sm { gap: 0; }
+  .upt.sm > li { border-radius: 0; }
+  .upt.sm > li:is(.deg, .down) { flex: 0 0 5px; border-radius: 1px; }
+  .upt-w:has(> .upt:not(.sm) > li:nth-child(31)) > .upt-h { order: -2; }
+  .upt-w:has(> .upt:not(.sm) > li:nth-child(31)) > .upt-f { display: contents; }
+  .upt-w:has(> .upt:not(.sm) > li:nth-child(31)) > .upt-f > span { font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--label); }
+  .upt-w:has(> .upt:not(.sm) > li:nth-child(31)) > .upt-f > span:first-child { order: -1; margin-bottom: -4px; }
+  .upt-w:has(> .upt:not(.sm) > li:nth-child(31)) > .upt-f > span:last-child { justify-self: end; margin-top: -4px; }
+}
 
 /* 熱度格 Heatmap：格子深淺＝數量（5 級，沿用熱度表的藍色階）；--hm-rows 每欄幾格（日曆 7）；.lg 20px 格；.fill 撐滿寬度（時段格）；附「少 → 多」圖例 */
 .hm-w { --hm-rows: 7; --hm-s: 12px; --hm-g: 4px; display: grid; gap: 8px; min-width: 0; max-width: 100%; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); line-height: calc(16px * var(--fs-k) * var(--rk, 1)); color: var(--label); }
@@ -2114,10 +2145,11 @@ mark.mk.brand[aria-current="true"] { background: var(--primary); color: var(--on
 .tr-r > .ic { flex: none; width: 16px; height: 16px; color: var(--weak); }
 .tr-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tr-n { flex: none; font-size: calc(12px * var(--fs-k) * var(--rk, 1)); color: var(--weak); font-variant-numeric: tabular-nums; }
+/* 狀態不只靠顏色：正常圓點、注意三角形、異常菱形（加光暈）、離線空心圓 */
 .tr-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok-fg); }
-.tr-dot.warn { background: var(--warn); }
-.tr-dot.bad { background: var(--danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent); }
-.tr-dot.off { background: var(--line-strong); }
+.tr-dot.warn { width: 10px; height: 9px; margin-inline: -1px; border-radius: 0; background: var(--warn); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.tr-dot.bad { border-radius: 1.5px; rotate: 45deg; background: var(--danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent); }
+.tr-dot.off { background: none; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
 .tr-r .ck { height: auto; flex: none; }
 .tr-r .ck i { width: 16px; height: 16px; border-radius: 4px; }
 .tr-r.hv { background: var(--hover); }
@@ -2177,6 +2209,53 @@ dialog.cmdp-dl > .cmdp { max-height: 76vh; }
 .split.v > .split-h { cursor: row-resize; }
 .split-h::before { content: ""; position: absolute; inset: 0; }
 @media (pointer: coarse) { .split-h::before { inset: 0 -8px; } .split.v > .split-h::before { inset: -8px 0; } }
+/* 點擊範圍：外觀不變，只加大看不見的感應區。滑鼠至少 24px、觸控約 40px；上下或左右還有別的按鈕時，以不互相蓋到為限 */
+.dp-m span:last-child svg { box-sizing: content-box; padding: 4px; margin: -4px; }
+.chip u, .tb-ck .ck, .ck[aria-label], .tp-col u, .ip-b, .toast em { position: relative; }
+:where(.chip u, .tb-ck .ck, .ck[aria-label], .tp-col u, .ip-b, .toast em)::before { content: ""; position: absolute; inset: -3px; }
+.tp-col u::before { inset: -1px 0; }
+.th[tabindex] { padding-block: 4px; margin-block: -4px; }
+.bc > li > a { padding-block: 2px; margin-block: -2px; }
+.sld { height: 24px; margin-block: -2px; }
+.ms-s > input { padding-block: 5px; }
+@media (pointer: coarse) {
+  .dp-m span:last-child { gap: 24px; }
+  .dp-m span:last-child svg { padding: 12px; margin: -12px; }
+  :is(.chip u, .ip-b)::before { inset: -10px; }
+  :is(.tb-ck .ck, .ck[aria-label])::before { inset: -9px -11px; }
+  .tp-col u:first-child::before { inset: -16px 0 -2px; }
+  .tp-col u:last-child::before { inset: -2px 0 -16px; }
+  .toast em::before { inset: -9px -8px; }
+  .th[tabindex] { padding-block: 8px; margin-block: -8px; }
+  .bc { row-gap: 12px; }
+  .bc > li > a { padding-block: 6px; margin-block: -6px; }
+  .sld, .rng { --sld-t: 24px; }
+  .rng { height: 24px; }
+  .sld { height: 40px; margin-block: -8px; }
+}
+/* Windows 高對比模式：系統會拿掉底色，用底色表示的選中、數值、狀態改用系統色畫出來 */
+@media (forced-colors: active) {
+  :is(.bars, .stk, .pie, .lc, .spk, .sb, .gg, .mt-b, .prg-t, .hm, .upt, .ht, .rng, .sld, .tr-dot) { forced-color-adjust: none; }
+  :is(.prg-t, .mt-b) { outline: 1px solid CanvasText; }
+  .rng::before { outline: 1px solid CanvasText; }
+  .sld::-webkit-slider-runnable-track { outline: 1px solid CanvasText; }
+  .sld::-moz-range-track { outline: 1px solid CanvasText; }
+  .rng > .sld::-webkit-slider-runnable-track { outline: none; }
+  .rng > .sld::-moz-range-track { outline: none; }
+  .upt > li { --upt-c: color-mix(in srgb, CanvasText 45%, Canvas); }
+  .upt > li.none { --upt-c: color-mix(in srgb, CanvasText 15%, Canvas); }
+  .gg-tr { stroke: color-mix(in srgb, CanvasText 30%, Canvas); }
+  .gg text { fill: CanvasText; }
+  :is(.gg, .gg.warn, .gg.bad) :is(.gg-m b, .gg-m small, .gg-s, .gg-l) { color: CanvasText; }
+  .tbar [aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .tg { border: 1px solid ButtonText; box-sizing: border-box; forced-color-adjust: none; background: Canvas; }
+  .tg i { background: ButtonText; margin: -1px; }
+  .tg::before { background: Highlight; }
+  .tgr.on .tg i, .drg-s[aria-checked="true"] .tg i { background: HighlightText; }
+  .ck.on i, .ck.some i { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  .rad.on > i { forced-color-adjust: none; border-color: Highlight; background: radial-gradient(Highlight 45%, Canvas 50%); }
+  :is(.seg span, .ps span, .tab, .dtab, .pg nav span, .rad, .sd-it).on, .tr.on, .tr-i[aria-selected="true"] > .tr-r, .dp-g .on, [role="option"][aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
 .split-h::after { content: ""; grid-area: 1 / 1; width: 1px; height: 100%; background: var(--line); transition: background calc(.15s * var(--dur)); }
 .split.v > .split-h::after { width: 100%; height: 1px; }
 .split-h > i { grid-area: 1 / 1; z-index: 1; width: 4px; height: 28px; border-radius: 2px; background: var(--line-strong); opacity: 0; scale: 1 .6; transition: opacity calc(.15s * var(--dur)), scale calc(.3s * var(--dur)) var(--spring-soft), background calc(.15s * var(--dur)), box-shadow calc(.15s * var(--dur)); }
@@ -2288,8 +2367,8 @@ dialog.cmdp-dl > .cmdp { max-height: 76vh; }
 .b4-al li.new { animation: b4-in calc(.45s * var(--dur)) var(--ease); }
 @keyframes b4-in { from { opacity: 0; transform: translateY(-8px); background: color-mix(in srgb, var(--primary) 10%, transparent); } }
 .b4-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok-fg); }
-.b4-dot.warn { background: var(--warn); }
-.b4-dot.bad { background: var(--danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent); }
+.b4-dot.warn { width: 10px; height: 9px; margin-inline: -1px; border-radius: 0; background: var(--warn); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.b4-dot.bad { border-radius: 1.5px; rotate: 45deg; background: var(--danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent); }
 .b4-chips { display: flex; gap: 8px; width: max-content; padding: 2px 0; }
 .b4-chip { flex: none; height: 28px; padding: 0 12px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--tile, var(--surface)); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); color: var(--muted); white-space: nowrap; }
 #scra-d > .scra { flex: 1 1 0; }
@@ -4327,7 +4406,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell" id="c-btn">
-      <header>按鈕<em>hlmBtn</em></header>
+      <header>按鈕<em>button</em></header>
       <div class="body">
         <div class="btn wide"><span class="roll"><span>儲存變更</span></span></div>
         <div class="btns">
@@ -4338,7 +4417,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell" id="c-seg">
-      <header>分段切換<em>cc-segmented</em></header>
+      <header>分段切換<em>segmented</em></header>
       <div class="body">
         <div class="seg"><i></i><span class="on">日</span><span>週</span><span>月</span></div>
         <div class="seg-p"><b class="roll num"><span>7.5</span></b><span class="roll"><span>小時・今日工時</span></span></div>
@@ -4397,7 +4476,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell h2" id="c-mn">
-      <header>操作選單<em>appMenu</em></header>
+      <header>操作選單<em>menu</em></header>
       <div class="body t"><div class="mn">
         <div class="mn-h"><b>現場設備異常排查</b><span class="b2 ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18.5" cy="12" r="1"/></svg></span></div>
         <div class="mn-p" role="menu">
@@ -4412,7 +4491,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell w2" id="c-tabs">
-      <header>頁籤<em>含數量徽章</em></header>
+      <header>頁籤<em>tabs</em></header>
       <div class="body">
         <div class="tabs"><i></i>
           <span class="tab on">概覽</span><span class="tab">工單<b>12</b></span><span class="tab">文件<b>5</b></span><span class="tab">歷程<b>28</b></span>
@@ -4422,7 +4501,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell w2" id="c-dtab">
-      <header>詳情頁籤<em>cc-detail-tab</em></header>
+      <header>詳情頁籤<em>detail-tabs</em></header>
       <div class="body">
         <div class="dt"><i class="ind"></i></div>
         <div class="dt-p"><span class="roll"><span>變電站季度例行保養・維護中・負責人 王小明</span></span></div>
@@ -4430,7 +4509,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell h2" id="c-side">
-      <header>側邊選單<em>app-sidebar</em></header>
+      <header>側邊選單<em>sidebar</em></header>
       <div class="sd-app">
         <nav class="sd" aria-label="側邊選單示意">
           <div class="sd-brand"><i class="sd-logo">案</i><b>案管中心</b></div>
@@ -4446,7 +4525,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
               <span class="sd-it"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>報表</span></span>
             </div></div>
           </div>
-          <div class="sd-me"><i class="av">怡</i><span>王小明</span></div>
+          <div class="sd-me"><i class="av">王</i><span>王小明</span></div>
         </nav>
         <div class="sd-main" aria-hidden="true"><i style="width:60%"></i><i class="blk"></i><i style="width:85%"></i><i style="width:45%"></i></div>
         <span class="sd-tip" aria-hidden="true"></span>
@@ -4469,7 +4548,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell w2 h2" id="c-tb">
-      <header>資料表格<em>data-list・sort-th・due-cell</em></header>
+      <header>資料表格<em>data-table</em></header>
       <div class="tb sel">
         <div class="tr hd">
           <div class="tb-ck"><div class="ck" role="checkbox" aria-checked="false" tabindex="0" aria-label="全選本頁"><i><svg class="ic chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="ic dash" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></i></div></div>
@@ -4526,7 +4605,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell w2" id="c-kpi">
-      <header>趨勢統計卡<em>變化與目標</em></header>
+      <header>趨勢統計卡<em>stat-trend</em></header>
       <div class="body"><div class="stats">
         <div class="stat"><span>未處理告警</span><div class="st-m"><p><b class="num">23</b><small>件</small></p><div class="spk"></div></div><p class="st-dr"><strong class="st-d up bad" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5l4.2 6.5H.8z"/></svg><i class="num">15%</i></strong><em aria-hidden="true">較昨日</em><em class="st-sr">比昨日增加 15%，變差</em></p></div>
         <div class="stat"><span>平均處理時間</span><div class="st-m"><p><b class="num">18</b><small>分鐘</small></p><div class="spk"></div></div><p class="st-dr"><strong class="st-d down good" aria-hidden="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5l4.2 6.5H.8z"/></svg><i class="num">8%</i></strong><em aria-hidden="true">較昨日</em><em class="st-sr">比昨日減少 8%，變好</em></p></div>
@@ -4707,7 +4786,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell w2 h2" id="c-cmdk">
-      <header>指令面板<em>command palette</em></header>
+      <header>指令面板<em>command-palette</em></header>
       <div class="body"><div class="b3-cmd" id="cmdp-d"></div></div>
     </section>
 
@@ -4722,7 +4801,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell" id="c-num">
-      <header>數字輸入<em>number input</em></header>
+      <header>數字輸入<em>number-input</em></header>
       <div class="body"><div class="b4-num" id="num-d"></div></div>
     </section>
 
@@ -4736,7 +4815,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell h2" id="c-scra">
-      <header>捲動區<em>scroll area</em></header>
+      <header>捲動區<em>scroll-area</em></header>
       <div class="body t" id="scra-d"></div>
     </section>
 
@@ -4762,7 +4841,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell w2" id="c-pg">
-      <header>分頁<em>report-pager</em></header>
+      <header>分頁<em>pagination</em></header>
       <div class="body">
         <div class="pg">
           <span>每頁<span class="sel">20<svg class="ic" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 9l6 6 6-6"/></svg></span>筆，共 <b class="num">128</b> 筆</span>
@@ -4773,12 +4852,12 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell" id="c-top">
-      <header>返回頂端<em>back to top</em></header>
+      <header>返回頂端<em>back-to-top</em></header>
       <div class="body"><div class="tt-box" id="top-box"><div class="tt-sc" id="top-sc" tabindex="0" aria-label="告警紀錄"><ol class="top-li"><li>A-1042 逆變器溫度過高</li><li>A-1041 通訊中斷 3 分鐘</li><li>A-1040 日照計讀值異常</li><li>A-1039 電表回傳延遲</li><li>A-1038 逆變器重新啟動</li><li>A-1037 直流側絕緣偏低</li><li>A-1036 排程巡檢完成</li><li>A-1035 監控主機更新</li><li>A-1034 風速計校正完成</li><li>A-1033 告警門檻調整</li><li>A-1032 電池櫃溫度回穩</li><li>A-1031 每日報表產出</li><li>A-1030 案場連線恢復</li><li>A-1029 逆變器韌體更新</li></ol></div><button type="button" class="to-top in" aria-label="回到頂端" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l7 7-1.4 1.4-4.6-4.6v11.2h-2V8.3l-4.6 4.6L5 11.5z"/></svg></button></div></div>
     </section>
 
     <section class="cell w2" id="c-up">
-      <header>檔案上傳<em>doc-list</em></header>
+      <header>檔案上傳<em>upload</em></header>
       <div class="body"><div class="up">
         <span class="up-i"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
         <div class="up-m">
@@ -4789,7 +4868,7 @@ body.reduce #wall > .cell::after { animation: none !important; }
     </section>
 
     <section class="cell" id="c-chips">
-      <header>篩選標籤<em>cc-chip</em></header>
+      <header>篩選標籤<em>filter-chips</em></header>
       <div class="body t"><div class="chips"></div></div>
     </section>
 
@@ -4833,18 +4912,18 @@ body.reduce #wall > .cell::after { animation: none !important; }
     <section class="cell w2" id="c-av">
       <header>成員頭像群組<em>avatar-group</em></header>
       <div class="body"><div class="ppl">
-        <div class="ppl-r"><em>負責人</em><span class="av" style="--a:var(--cat1)">王</span><span class="ppl-n"><b>李小美</b><small>專案經理</small></span></div>
+        <div class="ppl-r"><em>負責人</em><span class="av" style="--a:var(--cat1)">李</span><span class="ppl-n"><b>李小美</b><small>專案經理</small></span></div>
         <div class="ppl-r"><em>指派給</em><div class="stack"></div><span class="ppl-c roll"><span>共 2 位</span></span></div>
       </div></div>
     </section>
 
     <section class="cell" id="c-toast">
-      <header>Toast 通知<em>sonner</em></header>
+      <header>Toast 通知<em>toast</em></header>
       <div class="toasts"><div class="toast-bg"><b></b><b></b><b></b></div></div>
     </section>
 
     <section class="cell w2" id="c-dl">
-      <header>對話框<em>confirm-dialog</em></header>
+      <header>對話框<em>dialog</em></header>
       <div class="body"><div class="dl">
         <div class="dl-pg">
           <div class="dl-r"><span>現場勘查</span><span class="b2 dng">刪除</span></div>
@@ -4916,8 +4995,8 @@ body.reduce #wall > .cell::after { animation: none !important; }
       <div class="body"><div class="dw">
         <div class="dw-pg">
           <div class="dw-r" role="button" tabindex="0"><span>D-0998 首頁輪播圖更新</span><small>李小美</small></div>
-          <div class="dw-r" role="button" tabindex="0"><span>D-1001 會員頁載入變慢</span><small>王大明</small></div>
-          <div class="dw-r" role="button" tabindex="0"><span>D-1003 匯出格式調整</span><small>陳怡君</small></div>
+          <div class="dw-r" role="button" tabindex="0"><span>D-1001 會員頁載入變慢</span><small>陳大文</small></div>
+          <div class="dw-r" role="button" tabindex="0"><span>D-1003 匯出格式調整</span><small>林小華</small></div>
         </div>
         <i class="dw-bd"></i>
         <div class="dw-p" role="dialog" aria-modal="true" aria-labelledby="dw-t">
@@ -6596,6 +6675,7 @@ void main(){
     const opts = ['全部部門', '設計部', '研發部', '客服部', '業務部'];
     opts.forEach((o, k) => menu.insertAdjacentHTML('beforeend', `<div${k ? '' : ' class="sel"'}>${o}${CHECK_S}</div>`));
     const items = $$('div', menu), seq = [2, 4, 1, 3, 0]; let i = 0, cur = 0;
+    dd.classList.add('open');
     loop(1800, async () => {
       const to = seq[i++ % seq.length];
       dd.classList.add('open'); await sleep(650);
@@ -6606,7 +6686,7 @@ void main(){
       await sleep(420);
       dd.classList.remove('open'); roll(val, opts[to], step); cur = to;
       await sleep(250); items.forEach(x => x.classList.remove('hl'));
-      await sleep(2000);
+      await sleep(1000); dd.classList.add('open'); await sleep(1600);   // 平常停在打開的樣子，卡片不留大片空白
     });
     live('c-dd', (signal) => {
       $('.dd-t', dd).addEventListener('click', () => dd.classList.toggle('open'), { signal });
@@ -8571,6 +8651,7 @@ void main(){
     sel.style.transition = 'none'; pick(20); void sel.offsetWidth; sel.style.transition = '';
     addEventListener('resize', place);
     const seq = [[3, 30], [-1, 26], [1, 14], [2, 20]]; let i = 0;
+    dp.classList.add('open');
     loop(1000, async () => {
       const [p, d] = seq[i++ % seq.length], prev = cur;
       dp.classList.add('open'); await sleep(700);
@@ -8579,7 +8660,7 @@ void main(){
       pres.forEach((x, k) => x.classList.toggle('on', k === p));
       pick(d); await sleep(650);
       dp.classList.remove('open'); roll(f, fmt(d), d > prev ? 1 : -1);
-      await sleep(2200);
+      await sleep(1200); dp.classList.add('open'); await sleep(1800);
     });
     live('c-dp', (signal) => {
       const PRE = [TODAY, TODAY + 1, TODAY + 7, 30];
@@ -8780,17 +8861,18 @@ void main(){
     };
     const hl = (k) => items.forEach((x, j) => x.classList.toggle('hl', j === k));
     const SETS = [[1, 2], [0, 3, 4]]; let s = 0;
+    ms.classList.add('open');
     loop(1600, async () => {
       ms.classList.add('open'); await sleep(600);
       for (const k of SETS[s++ % SETS.length]) {
         hl(k); await sleep(380);
         items[k].classList.add('on'); picked.push(NAMES[k]); sync(); await sleep(700);
       }
-      hl(-1); await sleep(300); ms.classList.remove('open'); await sleep(2200);
+      hl(-1); await sleep(300); ms.classList.remove('open'); await sleep(1200);
       ms.classList.add('open'); await sleep(700);
       clr.classList.add('hv'); await sleep(350); press(clr);
       items.forEach((x) => x.classList.remove('on')); picked = []; sync(-1); await sleep(500);
-      clr.classList.remove('hv'); await sleep(300); ms.classList.remove('open'); await sleep(1800);
+      clr.classList.remove('hv'); await sleep(2000);
     });
     live('c-ms', (signal) => {
       $('.ms-t', ms).addEventListener('click', () => ms.classList.toggle('open'), { signal });
@@ -8810,13 +8892,14 @@ void main(){
     const usable = items.map((x, k) => (x.classList.contains('dis') ? -1 : k)).filter((k) => k >= 0);
     const hl = (k) => items.forEach((x, j) => x.classList.toggle('hl', j === k));
     const PICK = [items.length - 1, 1, 3]; let p = 0;
+    const show = () => { btn.classList.add('on'); mn.classList.add('open'); };
+    show();
     loop(2000, async () => {
-      btn.classList.add('hv'); await sleep(400); press(btn);
-      btn.classList.remove('hv'); btn.classList.add('on'); mn.classList.add('open'); await sleep(600);
       const to = PICK[p++ % PICK.length];
       for (const k of usable) { hl(k); await sleep(300); if (k === to) break; }
       await sleep(500); press(items[to]); await sleep(250);
-      mn.classList.remove('open'); btn.classList.remove('on'); await sleep(200); hl(-1); await sleep(2200);
+      mn.classList.remove('open'); btn.classList.remove('on'); await sleep(200); hl(-1); await sleep(900);
+      btn.classList.add('hv'); await sleep(400); press(btn); btn.classList.remove('hv'); show(); await sleep(1800);
     });
     live('c-mn', (signal) => {
       const close = () => { mn.classList.remove('open'); btn.classList.remove('on'); hl(-1); };
@@ -8955,10 +9038,9 @@ void main(){
   /* 摺疊面板：同一組一次只開一列（name 相同），依序打開前兩列再收起；停用列不能開 */
   {
     const sleep = own('c-acc'), loop = (d, fn) => loopOn(sleep, d, fn);
-    const its = $$('#c-acc .acc-i:not(.dis)'), hs = its.map((d) => $('.acc-h', d));
+    const its = $$('#c-acc .acc-i:not(.dis)'), hs = its.map((d) => $('.acc-h', d)); its[0].open = true;
     loop(900, async () => {
-      for (const i of [0, 1]) { hs[i].classList.add('hv'); await sleep(450); its.forEach((d, j) => { d.open = j === i; }); hs[i].classList.remove('hv'); await sleep(2300); }
-      its.forEach((d) => { d.open = false; }); await sleep(1800);
+      for (const i of [1, 0]) { hs[i].classList.add('hv'); await sleep(450); its.forEach((d, j) => { d.open = j === i; }); hs[i].classList.remove('hv'); await sleep(2800); }
     });
     live('c-acc', () => { hs.forEach((h) => h.classList.remove('hv')); });
   }
@@ -8968,9 +9050,9 @@ void main(){
     const sleep = own('c-dw'), loop = (d, fn) => loopOn(sleep, d, fn);
     const dw = $('#c-dw .dw'), rows = $$('.dw-r', dw), title = $('#dw-t'), x = $('.dw-x', dw), bd = $('.dw-bd', dw);
     const nameOf = (r) => r.firstElementChild.textContent;
-    loop(1200, async () => {
-      for (const i of [0, 1]) { rows[i].classList.add('hv'); await sleep(500); title.textContent = nameOf(rows[i]); dw.classList.add('open'); rows[i].classList.remove('hv'); await sleep(2400); dw.classList.remove('open'); await sleep(900); }
-      await sleep(1000);
+    title.textContent = nameOf(rows[1]); dw.classList.add('open');
+    loop(1600, async () => {
+      for (const i of [0, 1]) { dw.classList.remove('open'); await sleep(900); rows[i].classList.add('hv'); await sleep(500); title.textContent = nameOf(rows[i]); dw.classList.add('open'); rows[i].classList.remove('hv'); await sleep(2800); }
     });
     live('c-dw', (signal) => {
       dw.classList.remove('open'); rows.forEach((r) => r.classList.remove('hv'));

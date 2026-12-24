@@ -148,7 +148,7 @@
       "selector": ".tr-r > .tr-dot",
       "element": "span",
       "classes": {
-        "tr-dot": "狀態點（預設正常：綠）",
+        "tr-dot": "狀態點（預設正常：綠色圓點；注意三角形、異常菱形、離線空心圓，不只靠顏色）",
         "warn": "注意",
         "bad": "異常",
         "off": "離線"

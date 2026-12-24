@@ -84,7 +84,7 @@
 .icp-native .iw-layout.is-controls-hidden{grid-template-columns:minmax(0,1fr)}
 .icp-native .iw-layout.is-controls-hidden :is(.iw-search-row,.iw-main){grid-column:1}
 .icp-native .iw-controls{position:sticky;top:92px;grid-column:1;grid-row:1/span 2;display:grid;align-content:start;gap:18px;min-width:0;max-height:calc(100dvh - 108px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:14px 16px 16px;border:1px solid var(--card-edge,var(--line));border-radius:var(--r-2xl);background:var(--card);box-shadow:var(--shadow)}
-.icp-native .iw-controls[hidden]{display:none}
+.icp-native :is(.iw-controls,.iw-panel-toggle)[hidden]{display:none}
 .icp-native .iw-controls-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:-6px}
 .icp-native .iw-controls-head h3{margin:0;color:var(--ink);font-size:calc(14px * var(--fs-k));font-weight:650}
 .icp-native .iw-icon-btn{flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;transition:background calc(.2s * var(--dur)),color calc(.2s * var(--dur))}

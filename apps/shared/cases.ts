@@ -49,6 +49,7 @@ const money = (v: number) => '$' + v;
 // 頁籤、詳情頁籤的示意資料（和展示牆樣本相同）
 const TABS3 = { style: 'width:100%', tabs: [{ key: 'all', label: '全部' }, { key: 'todo', label: '待處理', count: 12 }, { key: 'at', label: '提及', count: 3 }] };
 const TABS2 = { style: 'width:100%', tabs: TABS3.tabs.slice(0, 2) };
+const TABS7 = [{ key: 'overview', label: '概覽' }, { key: 'work', label: '工單', count: 12 }, { key: 'docs', label: '文件', count: 5 }, { key: 'log', label: '歷程', count: 28 }, { key: 'people', label: '成員', count: 8 }, { key: 'gear', label: '設備', count: 36 }, { key: 'set', label: '設定' }];
 const DT = {
   overview: { key: 'overview', label: '概覽', icon: 'overview' },
   cases: { key: 'cases', label: '案件', icon: 'cases', count: 256 },
@@ -470,6 +471,7 @@ export const CASES: Record<string, Case[]> = {
   tabs: [
     { id: 'v0', props: { ...TABS3, value: 'all', tabs: [{ key: 'all', label: '全部' }, { key: 'todo', label: '待處理' }, { key: 'at', label: '提及' }] } },
     { id: 'v1', props: { ...TABS3, value: 'todo' } },
+    { id: 'v2', props: { style: 'width:360px', tabs: TABS7, value: 'people' } },
     { id: 's0', props: { ...TABS2, value: 'all' } },
     { id: 's1', props: { ...TABS2, value: 'all' }, interact: { type: 'hover', selector: '.tab:nth-child(2)' } },
     { id: 's2', props: { ...TABS2, value: 'todo' } },
@@ -479,6 +481,7 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v0', props: { value: 'overview', tabs: [DT.overview, DT.cases, DT.dispatch] } },
     { id: 'v1', props: { value: 'overview', tabs: [DT.overview, DT.cases, DT.docs], groupStarts: ['docs'] } },
     { id: 'v2', props: { value: 'cases', tabs: [{ ...DT.overview, count: null }, { ...DT.cases, count: 3, srCount: '3 件未結' }] } },
+    { id: 'v3', props: { style: 'width:360px', value: 'overview', tabs: [DT.overview, DT.cases, DT.dispatch, DT.docs] } },
     { id: 's0', props: { value: 'cases', tabs: [DT.cases] } },
     { id: 's1', props: { value: '', tabs: [DT.cases] }, interact: { type: 'hover', selector: '.dtab' } },
     { id: 's2', props: { value: 'cases', tabs: [DT.cases] }, interact: { type: 'press', selector: '.dtab' } },

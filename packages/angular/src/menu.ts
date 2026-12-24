@@ -1,7 +1,7 @@
 import { Component, ElementRef, computed, effect, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { onOutsidePointer } from '@wucarson/amoebic-core/dom';
 import {
-  MENU_FLOAT_STYLE, focusFirstMenuItem, focusMenuItem, isMenuItemOff, menuItemClass, menuKey, menuSelect, menuTriggerClass,
+  MENU_FLOAT_STYLE, focusFirstMenuItem, focusMenuItem, isMenuItemOff, menuCursor, menuItemClass, menuKey, menuSelect, menuTriggerClass,
   type MenuItem,
 } from '@wucarson/amoebic-core/menu';
 import { Icon } from './icon';
@@ -16,7 +16,7 @@ export type { MenuItem };
   selector: '[ccMenuPanel]',
   imports: [Icon],
   host: { class: 'mn-p', role: 'menu', '(keydown)': 'onKey($event)' },
-  template: `@for (it of items(); track $index) {@if (it.separator) {<div class="mn-sep" role="separator"></div>} @else {<div role="menuitem" tabindex="-1" [attr.aria-disabled]="isOff(it) || null" [class]="itemClass(it, $index)" (mouseenter)="cursor.set($index)" (mouseleave)="cursor.set(-1)" (click)="select(it)">@if (it.icon) {<svg [ccIcon]="it.icon"></svg>}{{ it.label }}@if (it.disabledReason) {<small>{{ it.disabledReason }}</small>}</div>}}`,
+  template: `@for (it of items(); track $index) {@if (it.separator) {<div class="mn-sep" role="separator"></div>} @else {<div role="menuitem" tabindex="-1" [attr.aria-disabled]="isOff(it) || null" [attr.aria-label]="it.srLabel ?? null" [class]="itemClass(it, $index)" (mouseenter)="cursor.set($index)" (mouseleave)="cursor.set(-1)" (click)="select(it)">@if (it.icon) {<svg [ccIcon]="it.icon"></svg>}{{ it.label }}@if (it.count != null) {<b>{{ it.count }}</b>}@if (it.disabledReason) {<small>{{ it.disabledReason }}</small>}</div>}}`,
 })
 export class MenuPanel {
   readonly items = input.required<MenuItem[]>();
@@ -31,7 +31,7 @@ export class MenuPanel {
   protected select(it: MenuItem) { if (menuSelect(it)) this.close.emit(); }
 
   protected onKey(e: KeyboardEvent) {
-    const r = menuKey(this.items(), this.cursor(), e.key);
+    const r = menuKey(this.items(), menuCursor(this.host.nativeElement, this.items(), this.cursor()), e.key);
     if (!r) return;
     e.preventDefault();
     if (r.type === 'move') { this.cursor.set(r.index); focusMenuItem(this.host.nativeElement, this.items(), r.index); }

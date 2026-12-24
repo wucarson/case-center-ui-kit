@@ -37,3 +37,6 @@ html, body { margin: 0; background: var(--card); color: var(--ink); font-size: 1
 .b4-dot.bad { background: var(--danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent); }
 .b4-chips { display: flex; gap: 8px; width: max-content; padding: 2px 0; }
 .b4-chip { flex: none; height: 28px; padding: 0 12px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--tile, var(--surface)); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); color: var(--muted); white-space: nowrap; }
+
+/* 頁籤：寬版格，內容放得下才不會收進「更多」 */
+.case:is([data-c="tabs"], [data-c="detail-tabs"]) { width: 460px; }

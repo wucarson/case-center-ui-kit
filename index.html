@@ -397,6 +397,12 @@ body.hush :is(.spin, .shim, .caret) { animation-play-state: paused; }
 #c-upt .b2-demo { gap: 10px; } #c-upt .upt-w { gap: 6px; }
 #c-hm .hm-w { --hm-s: 11px; --hm-g: 3px; gap: 5px; }
 #c-sl .sld-demo { gap: 10px; }
+.cell:has(.tab-more > .mn-p) { overflow: visible; z-index: 5; }   /* 「更多」選單打開時不被卡片切掉 */
+.sp-pv:has(> :is(.tabs, .dt)) { grid-template-columns: minmax(0, 1fr); }
+.dt-stage:has(> #c-tabs) { padding-bottom: 150px; }   /* 詳細頁預覽：留出選單打開的高度 */
+#c-tabs .tabs-w { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 12px; color: var(--weak); }
+#c-tabs .tabs-w .sld { flex: 1; min-width: 0; max-width: 220px; }
+#c-tabs .tabs-w output { min-width: 4ch; font-variant-numeric: tabular-nums; }
 #c-acc .body { justify-content: flex-start; padding-top: 6px; }   /* 從上面開始排，展開時標題列不跳動 */
 /* 手機：單欄，會換行變高的卡片跟著內容長高，不壓到標題 */
 @media (max-width: 540px) {
@@ -565,12 +571,30 @@ body.paused :is(.spin, .shim, .caret) { animation-play-state: paused; }
 .seg-p b { font-size: calc(24px * var(--fs-k) * var(--rk, 1)); line-height: calc(30px * var(--fs-k) * var(--rk, 1)); font-weight: 600; color: var(--ink); margin-right: 6px; }
 
 /* 頁籤（含數量） */
-.tabs { position: relative; display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
-.tab { height: 38px; padding: 0 12px; display: flex; align-items: center; gap: 6px; font-size: calc(14px * var(--fs-k) * var(--rk, 1)); color: var(--weak); transition: color calc(.25s * var(--dur)); white-space: nowrap; }
+.tabs { position: relative; display: flex; gap: 4px; min-width: 0; max-width: 100%; border-bottom: 1px solid var(--line); }
+.tab { flex: none; height: 38px; padding: 0 12px; display: flex; align-items: center; gap: 6px; font-size: calc(14px * var(--fs-k) * var(--rk, 1)); color: var(--weak); transition: color calc(.25s * var(--dur)); white-space: nowrap; }
 .tab b { min-width: 20px; height: 18px; padding: 0 6px; border-radius: var(--r-pill); background: var(--soft); color: var(--weak); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; transition: background calc(.3s * var(--dur)), color calc(.3s * var(--dur)); }
 .tab.on { color: var(--primary-dark); font-weight: 600; }
 .tab.on b { background: var(--primary); color: var(--on-primary); }
 .tabs > i { position: absolute; left: 0; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--grad-v); box-shadow: 0 0 10px var(--glow); transition: transform calc(.6s * var(--dur)) var(--spring-soft), width calc(.6s * var(--dur)) var(--spring-soft); }
+/* 超出寬度：放不下的頁籤（.out）看不到、不佔位，收進「更多」；選中的一定看得到 */
+.tabs.has-more, .dt.has-more { overflow: visible; }
+.has-more::after { content: ""; flex: 0 9999 auto; width: var(--tabs-rest, 0px); min-width: 0; }   /* 補回收起來的寬度：容器不會因為內容變少而縮小 */
+.has-more > .out { position: absolute; right: 0; visibility: hidden; pointer-events: none; }
+/* 極窄（連選中的都放不下）：內距縮小、名稱換行不截斷，「更多」只留文字與箭頭 */
+.has-more.tight > .on, .tight > .tab-more > :is(.tab, .dtab) { padding-inline: 4px; gap: 4px; }
+.has-more.tight > .on { flex: 0 1 auto; min-width: min-content; height: auto; min-height: 38px; white-space: normal; }
+.has-more.tight > .on > :is(svg, b) { flex: none; }
+.tight > .tab-more > .more > b { display: none; }
+.tab-more { flex: none; display: flex; }
+.tab.more, .dtab.more { cursor: pointer; }
+:is(.tab, .dtab).more svg { width: 16px; height: 16px; flex: none; color: currentColor; transition: transform calc(.25s * var(--dur)) var(--ease); }
+:is(.tab, .dtab).more[aria-expanded="true"] { color: var(--ink); }
+:is(.tab, .dtab).more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.tab-more > .mn-p { left: var(--tabs-menu-x, 0px); right: auto; top: calc(100% + 6px); z-index: 20; width: 210px; max-height: min(320px, 60vh); overflow-y: auto; overscroll-behavior: contain; opacity: 1; transform: none; cursor: default; }
+.mn-i > b { margin-left: auto; flex: none; min-width: 20px; height: 18px; padding: 0 6px; border-radius: var(--r-pill); background: var(--soft); color: var(--weak); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.mn-i > svg { flex: none; }
+@media (pointer: coarse) { .tab-more .mn-i { min-height: 40px; } .tab-more > .tab { position: relative; } .tab-more > .tab::before { content: ""; position: absolute; inset: -1px 0; } }
 .tab-p { margin-top: 14px; font-size: calc(13px * var(--fs-k) * var(--rk, 1)); line-height: calc(21px * var(--fs-k) * var(--rk, 1)); color: var(--muted); }
 
 /* 開關 */
@@ -2418,7 +2442,7 @@ dialog.cmdp-dl > .cmdp { max-height: 76vh; }
 .ppl-c { color: var(--weak); font-size: calc(12px * var(--fs-k) * var(--rk, 1)); }
 
 /* 詳情頁籤（repo 的 cc-detail-tab：卡片裡一列頁籤，圖示＋數量，群組間有分隔線） */
-.dt { position: relative; display: flex; align-items: center; gap: 4px; padding: 6px 8px; border: 1px solid var(--line); border-radius: calc(var(--r-2xl) - 4px); background: var(--surface); box-shadow: var(--raise); overflow-x: auto; scrollbar-width: none; }
+.dt { position: relative; display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: calc(var(--r-2xl) - 4px); background: var(--surface); box-shadow: var(--raise); overflow-x: auto; scrollbar-width: none; }
 .dt::-webkit-scrollbar { display: none; }
 .dt > .ind { position: absolute; top: 6px; bottom: 6px; left: 0; width: 0; border-radius: max(2px, calc(var(--r-2xl) - 11px)); background: var(--tint); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 20%, transparent), 0 6px 14px -6px var(--glow); transition: transform calc(560ms * var(--dur)) var(--spring-soft), width calc(560ms * var(--dur)) var(--spring-soft); }
 .dtab { position: relative; z-index: 1; flex: none; height: 40px; padding: 0 10px; display: flex; align-items: center; gap: 7px; border-radius: max(2px, calc(var(--r-2xl) - 11px)); font-size: calc(14px * var(--fs-k) * var(--rk, 1)); color: var(--muted); white-space: nowrap; transition: color calc(200ms * var(--dur)) var(--ease), scale calc(420ms * var(--dur)) var(--spring); }
@@ -2619,10 +2643,10 @@ a.sd-it { text-decoration: none; }   /* 有網址的項目是 <a>，外觀和沒
    靜態樣本，不跑示範動畫；樣式沿用牆上的 .btn／.b2／.ff，只補牆上沒有的狀態。 */
 .sp-sec { padding: 16px 18px 18px; border-radius: var(--r-lg); background: var(--card); }
 .sp-sec > h3 { margin: 0 0 12px; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--label); }
-.sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
-.sp-grid.st { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-.sp-grid.wide { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.sp-grid.wide.st { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 12px; }
+.sp-grid.st { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+.sp-grid.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.sp-grid.wide.st { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
 .sp-grid { row-gap: 14px; }
 /* 同一列的預覽框等高、說明對齊：預覽與說明各佔一個 subgrid 列 */
 .sp-t { min-width: 0; display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
@@ -2843,8 +2867,8 @@ a.sd-it { text-decoration: none; }   /* 有網址的項目是 <a>，外觀和沒
 .sp-hd .sp-all { position: static; height: 32px; }
 .sp-var:not(.code) .sp-all { display: none; }
 /* 變體：預覽網格＋一整段程式碼；點預覽，對應的程式段落反白 */
-.sp-vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-.sp-vgrid.wide { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.sp-vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 12px; }
+.sp-vgrid.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .sp-vgrid.xl, .sp-grid.xl.st { grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); }   /* 日期選擇：面板較寬 */
 .sp-vcode pre { padding-right: 96px; }
 .sp-var:not(.code) .sp-vcode, .sp-var.code .sp-vgrid { display: none; }
@@ -4494,8 +4518,9 @@ body.reduce #wall > .cell::after { animation: none !important; }
       <header>頁籤<em>tabs</em></header>
       <div class="body">
         <div class="tabs"><i></i>
-          <span class="tab on">概覽</span><span class="tab">工單<b>12</b></span><span class="tab">文件<b>5</b></span><span class="tab">歷程<b>28</b></span>
+          <span class="tab on">概覽</span><span class="tab">工單<b>12</b></span><span class="tab">文件<b>5</b></span><span class="tab">歷程<b>28</b></span><span class="tab">成員<b>8</b></span><span class="tab">設備<b>36</b></span><span class="tab">設定</span>
         </div>
+        <label class="tabs-w"><span>容器寬度</span><input type="range" class="sld" min="30" max="100" value="100" style="--v:1" aria-label="容器寬度"><output>100%</output></label>
         <div class="tab-p"><span class="roll"><span>專案進度 68%，本週新增 3 件工單。</span></span></div>
       </div>
     </section>
@@ -6965,25 +6990,89 @@ void main(){
     });
   }
 
+  // 頁籤超出寬度：放不下的加 .out、收進「更多」（和套件 core/tabs.ts 同一套規則）
+  const tabsFit = (root, tabs, sel, pick, after, starts = []) => {
+    const more = document.createElement('span'); more.className = 'tab-more';
+    more.innerHTML = `<span class="${tabs[0].classList.contains('dtab') ? 'dtab' : 'tab'} more" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false">更多<b></b><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>`;
+    const btn = more.firstChild; let hid = [], panel = null, moreW = 92;
+    const seps = [...root.querySelectorAll(':scope > .sep')];
+    const away = (e) => { if (!more.contains(e.target)) open(false); };
+    const open = (o) => {
+      panel?.remove(); panel = null; btn.setAttribute('aria-expanded', String(!!o));
+      removeEventListener('pointerdown', away);
+      if (!o || !hid.length) return;
+      addEventListener('pointerdown', away);
+      panel = document.createElement('div'); panel.className = 'mn-p'; panel.setAttribute('role', 'menu');
+      hid.forEach((k) => {
+        const it = document.createElement('div'); it.className = 'mn-i'; it.setAttribute('role', 'menuitem'); it.tabIndex = -1;
+        const ic = tabs[k].querySelector('.ic.ln'); if (ic) { const c = ic.cloneNode(true); c.classList.remove('ln'); it.append(c); }
+        it.append([...tabs[k].childNodes].find((n) => n.nodeType === 3).data); const b = tabs[k].querySelector('b'); if (b) { const c = document.createElement('b'); c.textContent = b.textContent; it.append(c); }
+        it.addEventListener('mouseenter', () => { panel?.querySelectorAll('.hl').forEach((x) => x.classList.remove('hl')); it.classList.add('hl'); });
+        it.addEventListener('click', (e) => { e.stopPropagation(); open(false); pick(k); });
+        panel.append(it);
+      });
+      more.append(panel);
+      const rl = root.getBoundingClientRect().left;
+      root.style.setProperty('--tabs-menu-x', Math.max(8 - rl, Math.min(Math.max(0, more.offsetLeft + more.offsetWidth - 210), document.documentElement.clientWidth - 218 - rl)) + 'px');
+    };
+    const line = (l) => l.reduce((t, k) => t + tabs[k].offsetWidth + 1, 0) + 4 * (l.length - 1) + (starts.some((x) => l.indexOf(x) > 0) ? 9 : 0);
+    const update = () => {
+      if (!root.offsetWidth) return; root.classList.remove('tight');
+      const cs = getComputedStyle(root), avail = root.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), all = tabs.map((_, k) => k), i = sel();
+      if (more.isConnected) moreW = more.offsetWidth + 1;
+      let show = all;
+      if (line(all) > avail) for (let k = all.length - 1; k >= 0; k--) { show = all.filter((x) => x < k || x === i); if (show.length < all.length && line(show) + moreW + 8 <= avail) break; }
+      const next = all.filter((k) => !show.includes(k));
+      if (next.join() !== hid.join()) open(false);
+      hid = next;
+      tabs.forEach((t, k) => t.classList.toggle('out', hid.includes(k)));
+      seps.forEach((x) => { x.style.display = starts.some((k) => show.indexOf(k) > 0) ? '' : 'none'; });
+      root.classList.toggle('has-more', !!hid.length); root.classList.toggle('tight', !!hid.length && line(show) + moreW + 8 > avail);
+      if (hid.length) { root.style.setProperty('--tabs-rest', Math.max(0, line(all) - line(show) - moreW - 8) + 'px'); btn.children[0].textContent = hid.length; btn.setAttribute('aria-label', `更多頁籤，${hid.length} 個`); if (!more.isConnected) root.append(more); }
+      else more.remove();
+      after();
+    };
+    btn.addEventListener('click', (e) => { if (!root.closest('.held, .sp')) return; e.stopPropagation(); open(!panel); });
+    btn.addEventListener('keydown', (e) => { if (['Enter', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); open(true); panel?.firstChild.focus(); panel?.firstChild.classList.add('hl'); } });
+    more.addEventListener('keydown', (e) => {
+      if (!panel || !panel.contains(e.target)) return;
+      const its = [...panel.children], j = its.indexOf(e.target), to = { ArrowDown: (j + 1) % its.length, ArrowUp: (j - 1 + its.length) % its.length, Home: 0, End: its.length - 1 }[e.key];
+      if (to != null) { e.preventDefault(); its.forEach((x, k) => x.classList.toggle('hl', k === to)); its[to].focus(); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); its[j].click(); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false); btn.focus(); }
+    });
+    new ResizeObserver(update).observe(root);
+    return { update, open, hidden: () => hid, item: (k) => panel?.children[k] };
+  };
+
   /* 頁籤 */
   {
     const sleep = own('c-tabs'), loop = (d, fn) => loopOn(sleep, d, fn);
     const wrap = $('#c-tabs .tabs'), ind = $('i', wrap), tabs = $$('.tab', wrap), p = $('#c-tabs .tab-p .roll');
-    const txt = ['專案進度 68%，本週新增 3 件工單。', '12 件工單，其中 2 件待審核。', '5 份文件，最近更新於 11/10。', '28 筆歷程，今天有 4 筆異動。'];
+    const txt = ['專案進度 68%，本週新增 3 件工單。', '12 件工單，其中 2 件待審核。', '5 份文件，最近更新於 11/10。', '28 筆歷程，今天有 4 筆異動。', '8 位成員，負責人 王小明。', '36 台設備，2 台需要保養。', '通知、權限與到期提醒。'];
     let i = 0;
     const place = () => { const t = tabs[i]; ind.style.width = t.offsetWidth + 'px'; ind.style.transform = `translateX(${t.offsetLeft}px)`; };
-    ind.style.transition = 'none'; place(); requestAnimationFrame(() => ind.style.transition = '');
-    addEventListener('resize', place);
-    loop(700, async () => {
-      const prev = i; i = (i + 1) % tabs.length;
-      tabs.forEach((t, k) => t.classList.toggle('on', k === i)); place();
-      roll(p, txt[i], i > prev ? 1 : -1);
-      await sleep(2300);
-    });
-    live('c-tabs', (signal) => tabs.forEach((x, k) => x.addEventListener('click', () => {
+    const pick = (k) => {
       if (k === i) return; const d = k > i ? 1 : -1; i = k;
-      tabs.forEach((y, j) => y.classList.toggle('on', j === i)); place(); roll(p, txt[i], d);
-    }, { signal })));
+      tabs.forEach((y, j) => y.classList.toggle('on', j === i)); fit.update(); place(); roll(p, txt[i], d);
+    };
+    const fit = tabsFit(wrap, tabs, () => i, pick, () => place());
+    ind.style.transition = 'none'; fit.update(); place(); requestAnimationFrame(() => ind.style.transition = '');
+    addEventListener('resize', place);
+    // 容器寬度滑桿：拖拉看頁籤收進「更多」
+    const rg = $('#c-tabs .tabs-w input'), out = $('#c-tabs .tabs-w output');
+    const setW = (v) => { rg.value = v; rg.style.setProperty('--v', (v - 30) / 70); out.textContent = Math.round(v) + '%'; wrap.style.width = v + '%'; fit.update(); place(); };
+    rg.addEventListener('input', () => setW(+rg.value));
+    const glide = async (to) => { const from = +rg.value; for (let k = 1; k <= 14; k++) { setW(from + (to - from) * k / 14); await sleep(30); } };
+    loop(700, async () => {
+      pick(1); await sleep(1300);
+      await glide(60); await sleep(900);
+      fit.open(true); await sleep(900);
+      const it = fit.item(0); it?.classList.add('hl'); await sleep(500);
+      const k = fit.hidden()[0]; fit.open(false); if (k != null) pick(k); await sleep(1800);
+      await glide(100); await sleep(900); pick(0); await sleep(1200);
+    });
+    live('c-tabs', (signal) => { setW(100); tabs.forEach((x, k) => x.addEventListener('click', () => pick(k), { signal })); });
   }
 
   /* 提示訊息 */
@@ -9356,25 +9445,24 @@ void main(){
     const els = $$('.dtab', dt);
     let cur = 0;
     const place = () => { const e = els[cur]; ind.style.width = e.offsetWidth + 'px'; ind.style.transform = `translateX(${e.offsetLeft}px)`; };
-    ind.style.transition = 'none'; place(); void ind.offsetWidth; ind.style.transition = '';
+    const pick = (to) => {
+      if (to === cur) return; const dir = to > cur ? 1 : -1;
+      els.forEach((x, k) => x.classList.toggle('on', k === to)); cur = to; fit.update(); place();
+      const b = $('b', els[to]); if (b) pop(b, .7);
+      roll(line, tabs[to][3], dir);
+    };
+    const fit = tabsFit(dt, els, () => cur, pick, () => place(), [4]);
+    ind.style.transition = 'none'; fit.update(); place(); void ind.offsetWidth; ind.style.transition = '';
     addEventListener('resize', place);
     const seq = [3, 1, 4, 2, 0]; let i = 0;
     loop(1100, async () => {
       const to = seq[i++ % seq.length], e = els[to];
       e.classList.add('hv'); await sleep(450);
       e.classList.add('press'); await sleep(140); e.classList.remove('press', 'hv');
-      const dir = to > cur ? 1 : -1;
-      els.forEach((x, k) => x.classList.toggle('on', k === to)); cur = to; place();
-      const b = $('b', e); if (b) pop(b, .7);
-      roll(line, tabs[to][3], dir);
+      pick(to);
       await sleep(2300);
     });
-    live('c-dtab', (signal) => els.forEach((e, to) => e.addEventListener('click', () => {
-      if (to === cur) return; const dir = to > cur ? 1 : -1;
-      els.forEach((x, k) => x.classList.toggle('on', k === to)); cur = to; place();
-      const b = $('b', e); if (b) pop(b, .7);
-      roll(line, tabs[to][3], dir);
-    }, { signal })));
+    live('c-dtab', (signal) => els.forEach((e, to) => e.addEventListener('click', () => pick(to), { signal })));
   }
 
   /* 側邊選單：滑過 → 按下 → 選中片滑過去；群組收合；整個側欄收成圖示列，滑過顯示提示 */
@@ -12245,8 +12333,8 @@ ${stamp()}
       'c-ff': { s: '穩定', d: '標籤＋輸入框＋說明／錯誤的外框；錯誤訊息佔位不跳動。', u: ['需要使用者輸入或修改值的欄位', '系統帶入、但要讓人看到的值（唯讀）', '同一張表單的欄位都用它包，標籤、說明、錯誤的位置才會一致'], x: ['只用 placeholder 當標籤：打字後就看不到這格要填什麼', '錯誤訊息只寫「格式錯誤」：要說明怎麼修正', '系統帶入的值標「選填」：改用唯讀，讓人知道不能改'], st: 'Required、Optional、Read-only、Empty、Hover、Focus、Error、Counter', a: ['錯誤用 role=alert', '必填語意要念得出來，不只星號'], r: 'app-form-field・shared/components/form-field.ts', k: 'form field input text field 表單 欄位 輸入框' },
       'c-ms': { s: '穩定', d: '從清單勾選多個；沒選＝全部。按鈕列出已選名稱和數量。', u: ['部門、成員這類多選篩選'], x: ['只能選一個：用下拉選單'], st: 'None、Hover、Selected (N)、Searchable、Clear', a: ['勾選項用 aria-selected', '數量變化要告知'], r: 'app-multi-select・shared/components/multi-select.ts', k: 'multi select checkbox list 多選 下拉' },
       'c-mn': { s: '穩定', d: '⋯ 收起次要動作；單行項目，刪除類放最後用紅字。', u: ['詳情頁、列表列的更多動作'], x: ['常用動作：直接放成按鈕，不要藏'], st: 'Open、Hover、Disabled with reason、Destructive', a: ['role=menu／menuitem，方向鍵移動', 'Esc 關閉後焦點回到 ⋯'], r: '[appMenu]・shared/menu.directive.ts', k: 'menu dropdown menu kebab more actions 選單 更多' },
-      'c-tabs': { s: '穩定', d: '同一頁內切換平行內容，可帶數量徽章。', u: ['列表的分類切換'], x: ['切換後網址要能分享：用詳情頁籤'], st: 'Selected、Hover、Count badge', a: ['role=tablist，左右鍵切換'], r: '[hlmTabs]・shared/ui/tabs', k: 'tabs 頁籤 分頁' },
-      'c-dtab': { s: '穩定', d: '詳情頁的頁籤列：圖示＋數量，選中片滑動，選中時圖示填滿。', u: ['案件、工單、專案詳情'], x: ['頁籤超過 9 個：重新分組'], st: 'Selected (filled icon)、Hover、Count badge、Group divider', a: ['?tab= 寫進網址', '左右鍵切換、Home／End'], r: 'app-detail-tabs・shared/components/detail-tabs.ts', k: 'detail tabs tab bar 詳情 頁籤' },
+      'c-tabs': { s: '穩定', d: '同一頁內切換平行內容，可帶數量徽章；超出寬度的收進「更多」。', u: ['列表的分類切換'], x: ['切換後網址要能分享：用詳情頁籤'], st: 'Selected、Hover、Count badge、Overflow menu', a: ['role=tablist，左右鍵切換', '超出寬度：左右鍵可移到「更多」，Enter 打開、Esc 關閉'], r: '[hlmTabs]・shared/ui/tabs', k: 'tabs 頁籤 分頁' },
+      'c-dtab': { s: '穩定', d: '詳情頁的頁籤列：圖示＋數量，選中片滑動，選中時圖示填滿；超出寬度的收進「更多」。', u: ['案件、工單、專案詳情'], x: ['頁籤超過 9 個：重新分組'], st: 'Selected (filled icon)、Hover、Count badge、Group divider、Overflow menu', a: ['?tab= 寫進網址', '左右鍵切換、Home／End'], r: 'app-detail-tabs・shared/components/detail-tabs.ts', k: 'detail tabs tab bar 詳情 頁籤' },
       'c-side': { s: '穩定', d: '全站導覽；選中＝淡主色底，可收合成圖示列。', u: ['App 主導覽'], x: ['頁內切換：用頁籤'], st: 'Expanded、Collapsed、Selected、Group toggle、Count badge', a: ['收合時圖示要有提示文字', '目前頁 aria-current=page'], r: 'app-shell・layout/app-shell.html', k: 'sidebar navigation nav 側邊 導覽' },
       'c-co': { s: '穩定', d: '頁面內的提示框：資訊、提醒、錯誤三種語氣。', u: ['需要注意但不擋操作的訊息'], x: ['操作結果回饋：用 Toast'], st: 'Info、Warning、Error、Dismissible', a: ['錯誤用 role=alert，其他用 status'], r: 'app-callout・shared/components/callout.ts', k: 'callout alert banner notice 提示 訊息' },
       'c-nt': { s: '穩定', d: '依時間列出的異動紀錄，新的從上方滑入。', u: ['案件、工單的歷程'], x: ['需要處理的待辦：用通知中心'], st: 'Enter、Edit、Complete、Due change', a: ['時間用 <time> 標記'], r: 'app-timeline・shared/components/timeline.ts', k: 'timeline history activity log 歷程 紀錄' },
@@ -12378,6 +12466,10 @@ ${stamp()}
     const TABS = (a, mark = {}) => `<div class="tabs" style="width:100%">${a.map(([t, n], k) => `<span class="tab ${mark[k] || ''}">${t}${n != null ? `<b>${n}</b>` : ''}</span>`).join('')}</div>`;
     const DI = { overview: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>', cases: '<rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>', dispatch: '<rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9 4.5V3.5h6v1M9 13l2 2 4-4"/>', docs: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>' };
     // 詳情頁籤：a = [[圖示, 名稱, 數量, class]]；'|' 是群組分隔線。線條＋填滿兩版圖示，選中時換填滿
+    // 超出寬度：a 同上，out 是收進「更多」的索引
+    const MORE = (cls, n) => `<span class="tab-more"><span class="${cls} more">更多<b>${n}</b><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span>`;
+    const TABS_OVF = (w, a, on, out) => `<div class="tabs has-more" style="width:${w}px">${a.map(([t, n], k) => `<span class="tab${k === on ? ' on' : ''}${out.includes(k) ? ' out' : ''}">${t}${n != null ? `<b>${n}</b>` : ''}</span>`).join('')}${MORE('tab', out.length)}</div>`;
+    const DTABS_OVF = (w, a, on, out) => `<div class="dt has-more" style="width:${w}px">${DTABS(a.map((x, k) => [x[0], x[1], x[2], (k === on ? 'on' : '') + (out.includes(k) ? ' out' : '')])).slice(16, -6)}${MORE('dtab', out.length)}</div>`;
     const DTABS = (a) => `<div class="dt">${a.map((x) => x === '|' ? '<i class="sep"></i>' : `<span class="dtab ${x[3] || ''}"><svg class="ic ln" viewBox="0 0 24 24">${DI[x[0]]}</svg><svg class="ic fl" viewBox="0 0 24 24">${ICON_FILL[x[0]]}</svg>${x[1]}${x[2] != null ? `<b>${x[2]}</b>` : ''}</span>`).join('')}</div>`;
     const BDG = (t, tone, cls = '') => `<span class="bdg ${tone} ${cls}">${cls.includes('nodot') ? '' : '<i></i>'}${t}</span>`;
     const CO_I = { info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>', ok: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/>', warn: '<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.5"/>', dng: '<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/>', neu: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>' };
@@ -12861,6 +12953,8 @@ ${stamp()}
   待處理
   @if (pendingCount()) { <em>{{ pendingCount() }}</em> }
 </button>`],
+          ['超出寬度 Overflow', '自動收進「更多」；選中的一定看得到', TABS_OVF(360, [['概覽'], ['工單', 12], ['文件', 5], ['歷程', 28], ['成員', 8], ['設備', 36], ['設定']], 4, [2, 3, 5, 6]), `<!-- 不用設定：容器變窄時自動收合 -->
+<div ccTabs [tabs]="tabs" [(value)]="tab" aria-label="專案內容"></div>`],
         ],
         s: [
           ['Selected', TABS([['全部'], ['待處理', 12]], { 0: 'on' })],
@@ -12888,6 +12982,10 @@ tabs = computed<DetailTabItem[]>(() => [
   (selectedChange)="tab.set($event)" />`],
           ['讀屏數量 srCount', '數量的意思不明顯時補一句', DTABS([['overview', '概覽'], ['cases', '案件', 3, 'on']]), `// 讀屏念「案件，3 件未結」，不是只念「3」
 { key: 'cases', label: '案件', count: open, srCount: \`\${open} 件未結\` }`],
+          ['超出寬度 Overflow', '自動收進「更多」，選單保留圖示與數量', DTABS_OVF(360, [['overview', '概覽'], ['cases', '案件', 256], ['dispatch', '工單', 575], ['docs', '文件', 2]], 0, [2, 3]), `<!-- 不用設定：容器變窄時自動收合 -->
+<app-detail-tabs label="專案內容"
+  [tabs]="tabs()" [selected]="tab()"
+  (selectedChange)="tab.set($event)" />`],
         ],
         s: [
           ['Selected (filled icon)', DTABS([['cases', '案件', 256, 'on']])],
@@ -13993,13 +14091,24 @@ this.toast.show('已移除成員', m.name, () => this.restore(m));`],
       const bar = $('.dt-tabs', dt), on = bar && $('.tab.on', bar); if (!on) return;
       const i = $('i', bar); i.style.width = on.offsetWidth + 'px'; i.style.transform = `translateX(${on.offsetLeft}px)`;
     }
+    // 規格範例裡的頁籤：依實際寬度收合，窄螢幕也不超出
+    function fitSpecTabs() {
+      $$('.sp-pv > :is(.tabs, .dt)', dt).forEach((r) => {
+        if (r.dataset.fit) return; r.dataset.fit = '1';
+        $('.tab-more', r)?.remove(); r.classList.remove('has-more');
+        const ts = $$('.tab, .dtab', r); ts.forEach((t) => t.classList.remove('out'));
+        const pick = (k) => { ts.forEach((t, j) => t.classList.toggle('on', j === k)); f.update(); };
+        const f = tabsFit(r, ts, () => ts.findIndex((t) => t.classList.contains('on')), pick, () => {}, ts.flatMap((t, k) => (t.previousElementSibling?.classList.contains('sep') ? [k] : [])));
+        f.update();
+      });
+    }
     function setTab(tab, focus) {
       // 沒有變體資料的元件只顯示基本，但不改掉使用者選的頁籤（下一個有變體的元件還是停在變體）
       if (SPEC[dtId]) dtTab = tab; const cur = SPEC[dtId] ? tab : 'basic';
       $$('.dt-tabs .tab', dt).forEach((b) => { const on = b.dataset.tab === cur; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
       $$('.dt-panel', dt).forEach((p) => { p.hidden = p.dataset.panel !== cur; });
       settleIndicators(dt); requestAnimationFrame(() => settleIndicators(dt));   // 詳細頁剛打開時還沒排版，下一格再量一次
-      moveTabBar();
+      moveTabBar(); fitSpecTabs();
     }
     async function copyCode(btn) {
       const p = SPEC[dtId] || {}, k = btn.dataset.code;

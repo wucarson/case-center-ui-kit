@@ -557,6 +557,10 @@
       [
         "帶數量 Count",
         "<div class=\"tabs\" style=\"width:100%\"><span class=\"tab \">全部</span><span class=\"tab on\">待處理<b>12</b></span><span class=\"tab \">提及<b>3</b></span></div>"
+      ],
+      [
+        "超出寬度 Overflow",
+        "<div class=\"tabs has-more\" style=\"width:360px\"><span class=\"tab\">概覽</span><span class=\"tab\">工單<b>12</b></span><span class=\"tab out\">文件<b>5</b></span><span class=\"tab out\">歷程<b>28</b></span><span class=\"tab on\">成員<b>8</b></span><span class=\"tab out\">設備<b>36</b></span><span class=\"tab out\">設定</span><span class=\"tab-more\"><span class=\"tab more\">更多<b>4</b><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></span></span></div>"
       ]
     ],
     "states": [
@@ -593,6 +597,10 @@
       [
         "讀屏數量 srCount",
         "<div class=\"dt\"><span class=\"dtab \"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>概覽</span><span class=\"dtab on\"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7\"/></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2\"/><path fill=\"none\" d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7\"/><path class=\"k\" d=\"M3.5 12.5h17\"/></svg>案件<b>3</b></span></div>"
+      ],
+      [
+        "超出寬度 Overflow",
+        "<div class=\"dt has-more\" style=\"width:360px\"><span class=\"dtab on\"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>概覽</span><span class=\"dtab \"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7\"/></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2\"/><path fill=\"none\" d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7\"/><path class=\"k\" d=\"M3.5 12.5h17\"/></svg>案件<b>256</b></span><span class=\"dtab  out\"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><rect x=\"5.5\" y=\"4.5\" width=\"13\" height=\"16\" rx=\"2\"/><path d=\"M9 4.5V3.5h6v1M9 13l2 2 4-4\"/></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><rect x=\"5.5\" y=\"4.5\" width=\"13\" height=\"16\" rx=\"2\"/><path fill=\"none\" d=\"M9 4.5V3.5h6v1\"/><path class=\"k\" d=\"M9 13l2 2 4-4\"/></svg>工單<b>575</b></span><span class=\"dtab  out\"><svg class=\"ic ln\" viewBox=\"0 0 24 24\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/></svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path class=\"k\" d=\"M14 3v5h5M9 13h6M9 17h4\"/></svg>文件<b>2</b></span><span class=\"tab-more\"><span class=\"dtab more\">更多<b>2</b><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></span></span></div>"
       ]
     ],
     "states": [

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { onOutsidePointer } from '@wucarson/amoebic-core/dom';
 import {
-  MENU_FLOAT_STYLE, focusFirstMenuItem, focusMenuItem, isMenuItemOff, menuItemClass, menuKey, menuSelect, menuTriggerClass,
+  MENU_FLOAT_STYLE, focusFirstMenuItem, focusMenuItem, isMenuItemOff, menuCursor, menuItemClass, menuKey, menuSelect, menuTriggerClass,
   type MenuItem,
 } from '@wucarson/amoebic-core/menu';
 import { Icon } from './Icon';
@@ -15,7 +15,7 @@ export function MenuPanel({ items, onClose, inline, style, 'aria-label': label }
   const ref = useRef<HTMLDivElement>(null);
   const select = (it: MenuItem) => { if (menuSelect(it)) onClose?.(); };
   const onKeyDown = (e: KeyboardEvent) => {
-    const r = menuKey(items, cursor, e.key);
+    const r = menuKey(items, menuCursor(ref.current, items, cursor), e.key);
     if (!r) return;
     e.preventDefault();
     if (r.type === 'move') { setCursor(r.index); if (ref.current) focusMenuItem(ref.current, items, r.index); }
@@ -30,12 +30,13 @@ export function MenuPanel({ items, onClose, inline, style, 'aria-label': label }
           role="menuitem"
           tabIndex={-1}
           aria-disabled={isMenuItemOff(it) || undefined}
+          aria-label={it.srLabel}
           className={menuItemClass(it, i === cursor)}
           onMouseEnter={() => setCursor(i)}
           onMouseLeave={() => setCursor(-1)}
           onClick={() => select(it)}
         >
-          {it.icon && <Icon name={it.icon} />}{it.label}{it.disabledReason && <small>{it.disabledReason}</small>}
+          {it.icon && <Icon name={it.icon} />}{it.label}{it.count != null && <b>{it.count}</b>}{it.disabledReason && <small>{it.disabledReason}</small>}
         </div>
       ))}
     </div>

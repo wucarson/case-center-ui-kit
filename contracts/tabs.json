@@ -4,7 +4,7 @@
   "title": "頁籤",
   "tier": "logic",
   "logic": "core/tabs.ts",
-  "description": "同一頁內切換平行內容，可帶數量。",
+  "description": "同一頁內切換平行內容，可帶數量；超出寬度的收進「更多」。",
   "use": "列表的篩選分類，例：全部、待處理、提及。",
   "instead": [
     {
@@ -18,7 +18,9 @@
       "selector": ".tabs",
       "element": "div",
       "classes": {
-        "tabs": "頁籤列"
+        "tabs": "頁籤列",
+        "has-more": "有頁籤收進「更多」",
+        "tight": "極窄：選中的名稱換行"
       },
       "attrs": {
         "role": {
@@ -36,7 +38,8 @@
       "element": "span",
       "classes": {
         "tab": "頁籤",
-        "on": "選中"
+        "on": "選中",
+        "out": "放不下，收進「更多」"
       },
       "attrs": {
         "role": {
@@ -78,6 +81,60 @@
       "selector": ".tab > b",
       "element": "b",
       "classes": {}
+    },
+    {
+      "name": "more-host",
+      "selector": ".tabs > .tab-more",
+      "element": "span",
+      "classes": {
+        "tab-more": "「更多」外層（自動出現）"
+      }
+    },
+    {
+      "name": "more",
+      "selector": ".tab-more > .tab",
+      "element": "span",
+      "classes": {
+        "tab": "頁籤",
+        "more": "「更多」"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "tab"
+          ],
+          "required": true
+        },
+        "aria-selected": {
+          "values": [
+            "false"
+          ],
+          "required": true
+        },
+        "aria-haspopup": {
+          "values": [
+            "menu"
+          ],
+          "required": true
+        },
+        "aria-expanded": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0",
+            "-1"
+          ],
+          "required": true
+        }
+      }
     }
   ],
   "states": [
@@ -108,11 +165,15 @@
   "keyboard": [
     {
       "keys": "←、→",
-      "action": "選上一個、下一個（循環）"
+      "action": "選上一個、下一個看得到的頁籤（循環，最後一站是「更多」）"
     },
     {
       "keys": "Home、End",
-      "action": "選第一個、最後一個"
+      "action": "選第一個、移到最後一站"
+    },
+    {
+      "keys": "Enter、Space、↓",
+      "action": "在「更多」上：打開選單，↑↓ 選擇、Esc 關閉"
     }
   ],
   "example": "<div class=\"tabs\" role=\"tablist\" aria-label=\"篩選\"><span class=\"tab on\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\">全部</span><span class=\"tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">待處理<b>12</b></span></div>"

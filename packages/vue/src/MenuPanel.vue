@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { focusMenuItem, isMenuItemOff, menuItemClass, menuKey, menuSelect, type MenuItem } from '@wucarson/amoebic-core/menu';
+import { focusMenuItem, isMenuItemOff, menuCursor, menuItemClass, menuKey, menuSelect, type MenuItem } from '@wucarson/amoebic-core/menu';
 import Icon from './Icon.vue';
 
 export type { MenuItem };
@@ -12,7 +12,7 @@ const cursor = ref(-1);
 const root = ref<HTMLElement>();
 const select = (it: MenuItem) => { if (menuSelect(it)) emit('close'); };
 const onKey = (e: KeyboardEvent) => {
-  const r = menuKey(props.items, cursor.value, e.key);
+  const r = menuKey(props.items, menuCursor(root.value, props.items, cursor.value), e.key);
   if (!r) return;
   e.preventDefault();
   if (r.type === 'move') { cursor.value = r.index; if (root.value) focusMenuItem(root.value, props.items, r.index); }
@@ -22,6 +22,6 @@ const onKey = (e: KeyboardEvent) => {
 </script>
 
 <template>
-  <div v-if="inline" class="mn pin"><div ref="root" class="mn-p" role="menu" :aria-label="ariaLabel" :style="panelStyle" @keydown="onKey"><template v-for="(it, i) in items" :key="i"><div v-if="it.separator" class="mn-sep" role="separator" /><div v-else role="menuitem" tabindex="-1" :aria-disabled="isMenuItemOff(it) || undefined" :class="menuItemClass(it, i === cursor)" @mouseenter="cursor = i" @mouseleave="cursor = -1" @click="select(it)"><Icon v-if="it.icon" :name="it.icon" />{{ it.label }}<small v-if="it.disabledReason">{{ it.disabledReason }}</small></div></template></div></div>
-  <div v-else ref="root" class="mn-p" role="menu" :aria-label="ariaLabel" :style="panelStyle" @keydown="onKey"><template v-for="(it, i) in items" :key="i"><div v-if="it.separator" class="mn-sep" role="separator" /><div v-else role="menuitem" tabindex="-1" :aria-disabled="isMenuItemOff(it) || undefined" :class="menuItemClass(it, i === cursor)" @mouseenter="cursor = i" @mouseleave="cursor = -1" @click="select(it)"><Icon v-if="it.icon" :name="it.icon" />{{ it.label }}<small v-if="it.disabledReason">{{ it.disabledReason }}</small></div></template></div>
+  <div v-if="inline" class="mn pin"><div ref="root" class="mn-p" role="menu" :aria-label="ariaLabel" :style="panelStyle" @keydown="onKey"><template v-for="(it, i) in items" :key="i"><div v-if="it.separator" class="mn-sep" role="separator" /><div v-else role="menuitem" tabindex="-1" :aria-disabled="isMenuItemOff(it) || undefined" :aria-label="it.srLabel" :class="menuItemClass(it, i === cursor)" @mouseenter="cursor = i" @mouseleave="cursor = -1" @click="select(it)"><Icon v-if="it.icon" :name="it.icon" />{{ it.label }}<b v-if="it.count != null">{{ it.count }}</b><small v-if="it.disabledReason">{{ it.disabledReason }}</small></div></template></div></div>
+  <div v-else ref="root" class="mn-p" role="menu" :aria-label="ariaLabel" :style="panelStyle" @keydown="onKey"><template v-for="(it, i) in items" :key="i"><div v-if="it.separator" class="mn-sep" role="separator" /><div v-else role="menuitem" tabindex="-1" :aria-disabled="isMenuItemOff(it) || undefined" :aria-label="it.srLabel" :class="menuItemClass(it, i === cursor)" @mouseenter="cursor = i" @mouseleave="cursor = -1" @click="select(it)"><Icon v-if="it.icon" :name="it.icon" />{{ it.label }}<b v-if="it.count != null">{{ it.count }}</b><small v-if="it.disabledReason">{{ it.disabledReason }}</small></div></template></div>
 </template>

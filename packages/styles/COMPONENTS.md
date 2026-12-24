@@ -510,20 +510,21 @@
 
 ## 頁籤（tabs）
 
-同一頁內切換平行內容，可帶數量徽章。
+同一頁內切換平行內容，可帶數量徽章；超出寬度的收進「更多」。
 
 - 實作來源（Angular 參考）：[hlmTabs]・shared/ui/tabs
 - 使用時機：列表的分類切換
 - 不要用：切換後網址要能分享：用詳情頁籤
-- 狀態：Selected、Hover、Count badge
-- 無障礙：role=tablist，左右鍵切換
+- 狀態：Selected、Hover、Count badge、Overflow menu
+- 無障礙：role=tablist，左右鍵切換；超出寬度：左右鍵可移到「更多」，Enter 打開、Esc 關閉
 
 ### HTML 結構（class 對應 components.css）
 ```html
 <div class="body">
         <div class="tabs end"><i style="width: 52px; transform: translateX(0px);"></i>
-          <span class="tab on">概覽</span><span class="tab">工單<b>12</b></span><span class="tab">文件<b>5</b></span><span class="tab">歷程<b>28</b></span>
+          <span class="tab on">概覽</span><span class="tab">工單<b>12</b></span><span class="tab">文件<b>5</b></span><span class="tab">歷程<b>28</b></span><span class="tab">成員<b>8</b></span><span class="tab">設備<b>36</b></span><span class="tab">設定</span>
         </div>
+        <label class="tabs-w"><span>容器寬度</span><input type="range" class="sld" min="30" max="100" value="100" style="--v:1" aria-label="容器寬度"><output>100%</output></label>
         <div class="tab-p"><span class="roll"><span>專案進度 68%，本週新增 3 件工單。</span></span></div>
       </div>
 ```
@@ -546,18 +547,21 @@
   待處理
   @if (pendingCount()) { <em>{{ pendingCount() }}</em> }
 </button>
+
+<!-- 超出寬度 Overflow：自動收進「更多」；選中的一定看得到。不用設定：容器變窄時自動收合 -->
+<div ccTabs [tabs]="tabs" [(value)]="tab" aria-label="專案內容"></div>
 ```
 
 ---
 
 ## 詳情頁籤（detail-tabs）
 
-詳情頁的頁籤列：圖示＋數量，選中片滑動，選中時圖示填滿。
+詳情頁的頁籤列：圖示＋數量，選中片滑動，選中時圖示填滿；超出寬度的收進「更多」。
 
 - 實作來源（Angular 參考）：app-detail-tabs・shared/components/detail-tabs.ts
 - 使用時機：案件、工單、專案詳情
 - 不要用：頁籤超過 9 個：重新分組
-- 狀態：Selected (filled icon)、Hover、Count badge、Group divider
+- 狀態：Selected (filled icon)、Hover、Count badge、Group divider、Overflow menu
 - 無障礙：?tab= 寫進網址；左右鍵切換、Home／End
 
 ### HTML 結構（class 對應 components.css）
@@ -590,6 +594,11 @@ tabs = computed<DetailTabItem[]>(() => [
 <!-- 讀屏數量 srCount：數量的意思不明顯時補一句 -->
 // 讀屏念「案件，3 件未結」，不是只念「3」
 { key: 'cases', label: '案件', count: open, srCount: `${open} 件未結` }
+
+<!-- 超出寬度 Overflow：自動收進「更多」，選單保留圖示與數量。不用設定：容器變窄時自動收合 -->
+<app-detail-tabs label="專案內容"
+  [tabs]="tabs()" [selected]="tab()"
+  (selectedChange)="tab.set($event)" />
 ```
 
 ### 參數
@@ -1333,7 +1342,7 @@ tabs = computed<DetailTabItem[]>(() => [
 ### HTML 結構（class 對應 components.css）
 ```html
 <div class="lg cell-lg"><span><i style="--c:var(--success)"></i>正常</span><span><i style="--c:var(--warn)"></i>接近上限</span><span><i style="--c:var(--danger)"></i>過載</span></div>
-      <div class="pf" role="img" aria-label="電力潮流：發電廠到變電站 92 MW、負載 51%（正常）；變電站到工業區 44 MW、負載 55%（正常）；變電站到住宅區 48 MW、負載 64%（正常）。母線電壓：發電廠 1.02 pu、儲能 1.00 pu、變電站 1.01 pu、工業區 1.00 pu、住宅區 0.99 pu。過載 0、電壓越限 0"><svg aria-hidden="true" viewBox="0 0 714 320"><g class="pf-w ok" style="--sw: 3.54px;"><path class="g" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="c" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="k" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="142" cy="72.5"></circle><circle class="pt" r="4" cx="287" cy="160"></circle><path class="h" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path></g><g class="pf-w ok" style="--sw: 2.48px;"><path class="g" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="c" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="k" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="72.5"></circle><path class="h" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path></g><g class="pf-w ok" style="--sw: 2.57px;"><path class="g" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="c" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="k" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 46, 227.746;"></path><path class="kh" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 10, 227.746;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M427,160 C499.5,160 499.5,256 572,256"></path></g><g class="pf-w off ok" style="--sw: 1.50px;"><path class="g" d="M142,256 C357,256 357,256 572,256"></path><path class="c" d="M142,256 C357,256 357,256 572,256"></path><path class="k" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 46, 476;"></path><path class="kh" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 10, 476;"></path><circle class="pt" r="4" cx="142" cy="256"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M142,256 C357,256 357,256 572,256"></path></g></svg><div class="pf-s" data-h="&lt;span&gt;60.00 Hz&lt;/span&gt;&lt;span class=&quot;&quot;&gt;過載 0&lt;/span&gt;&lt;span class=&quot;&quot;&gt;電壓越限 0&lt;/span&gt;&lt;span&gt;10:32:16&lt;/span&gt;"><span>60.00 Hz</span><span class="">過載 0</span><span class="">電壓越限 0</span><span>10:32:16</span></div><div class="pf-t"></div><div class="pf-n" data-n="gen" style="transform: translate(2px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></b><span>發電廠</span><small class="pq num">92 MW／20 MVar</small><small class="v num ok" data-h="351.9 kV・1.02 pu">351.9 kV・1.02 pu</small><i></i></div><div class="pf-n" data-n="sto" style="transform: translate(2px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 6h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm2 3v6h2V9H6Zm5 0v6h2V9h-2Z"></path><rect x="21" y="9" width="2" height="6" rx="1"></rect></svg></b><span>儲能</span><small class="pq num">待命</small><small class="v num ok" data-h="22.8 kV・1.00 pu">22.8 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="sub" style="transform: translate(287px, 126.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="8" rx="2"></rect><rect x="2" y="14" width="8" height="8" rx="2"></rect><rect x="14" y="14" width="8" height="8" rx="2"></rect><path d="M11 9h2v2h6v4h-2v-2H7v2H5v-4h6Z"></path></svg></b><span>變電站</span><small class="pq num"></small><small class="v num ok" data-h="162.6 kV・1.01 pu">162.6 kV・1.01 pu</small><i></i></div><div class="pf-n" data-n="ind" style="transform: translate(572px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 21V11l5 3v-3l5 3V7l8 4v10H3Zm3-4v2h3v-2H6Zm5 0v2h3v-2h-3Zm5 0v2h3v-2h-3Z"></path></svg></b><span>工業區</span><small class="pq num">44 MW／14 MVar</small><small class="v num ok" data-h="161.1 kV・1.00 pu">161.1 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="res" style="transform: translate(572px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 9-1.4 1.5L19 11v10h-5v-6h-4v6H5V11l-1.6 1.5L2 11Z"></path></svg></b><span>住宅區</span><small class="pq num">47 MW／15 MVar</small><small class="v num ok" data-h="159.4 kV・0.99 pu">159.4 kV・0.99 pu</small><i></i></div><span class="pf-l ok" data-h="92 MW" style="transform: translate(189.5px, 107.25px);">92 MW</span><span class="pf-l ok" data-h="44 MW" style="transform: translate(474.5px, 107.25px);">44 MW</span><span class="pf-l ok" data-h="48 MW" style="transform: translate(474.5px, 199px);">48 MW</span><span class="pf-l off" data-h="" style="transform: translate(350px, 256px);"></span></div>
+      <div class="pf" role="img" aria-label="電力潮流：發電廠到變電站 92 MW、負載 51%（正常）；變電站到工業區 44 MW、負載 55%（正常）；變電站到住宅區 48 MW、負載 64%（正常）。母線電壓：發電廠 1.02 pu、儲能 1.00 pu、變電站 1.01 pu、工業區 1.00 pu、住宅區 0.99 pu。過載 0、電壓越限 0"><svg aria-hidden="true" viewBox="0 0 714 320"><g class="pf-w ok" style="--sw: 3.54px;"><path class="g" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="c" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="k" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="142" cy="72.5"></circle><circle class="pt" r="4" cx="287" cy="160"></circle><path class="h" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path></g><g class="pf-w ok" style="--sw: 2.48px;"><path class="g" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="c" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="k" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="72.5"></circle><path class="h" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path></g><g class="pf-w ok" style="--sw: 2.57px;"><path class="g" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="c" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="k" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 46, 227.746;"></path><path class="kh" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 10, 227.746;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M427,160 C499.5,160 499.5,256 572,256"></path></g><g class="pf-w off ok" style="--sw: 1.50px;"><path class="g" d="M142,256 C357,256 357,256 572,256"></path><path class="c" d="M142,256 C357,256 357,256 572,256"></path><path class="k" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 46, 476;"></path><path class="kh" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 10, 476;"></path><circle class="pt" r="4" cx="142" cy="256"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M142,256 C357,256 357,256 572,256"></path></g></svg><div class="pf-s" data-h="&lt;span&gt;60.00 Hz&lt;/span&gt;&lt;span class=&quot;&quot;&gt;過載 0&lt;/span&gt;&lt;span class=&quot;&quot;&gt;電壓越限 0&lt;/span&gt;&lt;span&gt;12:35:03&lt;/span&gt;"><span>60.00 Hz</span><span class="">過載 0</span><span class="">電壓越限 0</span><span>12:35:03</span></div><div class="pf-t"></div><div class="pf-n" data-n="gen" style="transform: translate(2px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></b><span>發電廠</span><small class="pq num">92 MW／20 MVar</small><small class="v num ok" data-h="351.9 kV・1.02 pu">351.9 kV・1.02 pu</small><i></i></div><div class="pf-n" data-n="sto" style="transform: translate(2px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 6h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm2 3v6h2V9H6Zm5 0v6h2V9h-2Z"></path><rect x="21" y="9" width="2" height="6" rx="1"></rect></svg></b><span>儲能</span><small class="pq num">待命</small><small class="v num ok" data-h="22.8 kV・1.00 pu">22.8 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="sub" style="transform: translate(287px, 126.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="8" rx="2"></rect><rect x="2" y="14" width="8" height="8" rx="2"></rect><rect x="14" y="14" width="8" height="8" rx="2"></rect><path d="M11 9h2v2h6v4h-2v-2H7v2H5v-4h6Z"></path></svg></b><span>變電站</span><small class="pq num"></small><small class="v num ok" data-h="162.6 kV・1.01 pu">162.6 kV・1.01 pu</small><i></i></div><div class="pf-n" data-n="ind" style="transform: translate(572px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 21V11l5 3v-3l5 3V7l8 4v10H3Zm3-4v2h3v-2H6Zm5 0v2h3v-2h-3Zm5 0v2h3v-2h-3Z"></path></svg></b><span>工業區</span><small class="pq num">44 MW／14 MVar</small><small class="v num ok" data-h="161.1 kV・1.00 pu">161.1 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="res" style="transform: translate(572px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 9-1.4 1.5L19 11v10h-5v-6h-4v6H5V11l-1.6 1.5L2 11Z"></path></svg></b><span>住宅區</span><small class="pq num">47 MW／15 MVar</small><small class="v num ok" data-h="159.4 kV・0.99 pu">159.4 kV・0.99 pu</small><i></i></div><span class="pf-l ok" data-h="92 MW" style="transform: translate(189.5px, 107.25px);">92 MW</span><span class="pf-l ok" data-h="44 MW" style="transform: translate(474.5px, 107.25px);">44 MW</span><span class="pf-l ok" data-h="48 MW" style="transform: translate(474.5px, 199px);">48 MW</span><span class="pf-l off" data-h="" style="transform: translate(350px, 256px);"></span></div>
 ```
 
 ---

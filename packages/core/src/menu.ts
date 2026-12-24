@@ -16,6 +16,10 @@ export type MenuItem =
       /** 停用時寫出原因（不要藏起來） */
       disabledReason?: string;
       disabled?: boolean;
+      /** 右邊的數量 */
+      count?: number;
+      /** 讀屏要念的說法（數量的意思不明顯時） */
+      srLabel?: string;
       onSelect?: () => void;
     };
 
@@ -59,6 +63,13 @@ export const menuTriggerClass = (open: boolean) => cx('b2', 'ico', open && 'on')
 /** 把焦點移到清單 panel 裡第 index 個項目（index 是 items 的索引） */
 export function focusMenuItem(panel: Element, items: MenuItem[], index: number) {
   panel.querySelectorAll<HTMLElement>('[role="menuitem"]')[menuStops(items).indexOf(index)]?.focus();
+}
+
+/** 還沒移動過時，以焦點所在的項目當作目前位置（打開後直接按 Enter 才選得到） */
+export function menuCursor(panel: Element | null | undefined, items: MenuItem[], cursor: number): number {
+  if (cursor >= 0 || !panel) return cursor;
+  const k = [...panel.querySelectorAll('[role="menuitem"]')].indexOf(document.activeElement as Element);
+  return k < 0 ? -1 : menuStops(items)[k];
 }
 
 /** 打開時焦點落在第一個可用項目 */

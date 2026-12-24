@@ -4,7 +4,7 @@
   "title": "詳情頁籤",
   "tier": "logic",
   "logic": "core/tabs.ts",
-  "description": "圖示＋名稱＋數量，選中時淡主色底、圖示填滿。",
+  "description": "圖示＋名稱＋數量，選中時淡主色底、圖示填滿；超出寬度的收進「更多」。",
   "use": "專案、案件詳情頁的主要分區。",
   "instead": [
     {
@@ -18,7 +18,9 @@
       "selector": ".dt",
       "element": "div",
       "classes": {
-        "dt": "詳情頁籤列"
+        "dt": "詳情頁籤列",
+        "has-more": "有頁籤收進「更多」",
+        "tight": "極窄：選中的名稱換行"
       },
       "attrs": {
         "role": {
@@ -52,7 +54,8 @@
       "element": "span",
       "classes": {
         "dtab": "頁籤",
-        "on": "選中"
+        "on": "選中",
+        "out": "放不下，收進「更多」"
       },
       "attrs": {
         "role": {
@@ -105,6 +108,60 @@
       "selector": ".dtab > b",
       "element": "b",
       "classes": {}
+    },
+    {
+      "name": "more-host",
+      "selector": ".dt > .tab-more",
+      "element": "span",
+      "classes": {
+        "tab-more": "「更多」外層（自動出現）"
+      }
+    },
+    {
+      "name": "more",
+      "selector": ".tab-more > .dtab",
+      "element": "span",
+      "classes": {
+        "dtab": "頁籤",
+        "more": "「更多」"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "tab"
+          ],
+          "required": true
+        },
+        "aria-selected": {
+          "values": [
+            "false"
+          ],
+          "required": true
+        },
+        "aria-haspopup": {
+          "values": [
+            "menu"
+          ],
+          "required": true
+        },
+        "aria-expanded": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0",
+            "-1"
+          ],
+          "required": true
+        }
+      }
     }
   ],
   "states": [
@@ -140,11 +197,15 @@
   "keyboard": [
     {
       "keys": "←、→",
-      "action": "選上一個、下一個（循環）"
+      "action": "選上一個、下一個看得到的頁籤（循環，最後一站是「更多」）"
     },
     {
       "keys": "Home、End",
-      "action": "選第一個、最後一個"
+      "action": "選第一個、移到最後一站"
+    },
+    {
+      "keys": "Enter、Space、↓",
+      "action": "在「更多」上：打開選單，↑↓ 選擇、Esc 關閉"
     }
   ],
   "example": "<div class=\"dt\" role=\"tablist\" aria-label=\"專案內容\"><span class=\"dtab on\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\"><svg class=\"ic ln\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">…</svg><svg class=\"ic fl\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">…</svg>概覽</span></div>"

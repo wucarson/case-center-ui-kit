@@ -43,6 +43,9 @@ const spinnerCase = (p: Record<string, any>) => { const { text, button, busy, ..
   : busy !== undefined ? h(Busy, { busy, text: rest.busyText, label: '本月工單', class: 'spn-box', style: 'width:100%' } as any, () => [h('div', [h('span', '新增'), h('b', '128')]), h('div', [h('span', '結案'), h('b', '96')])])
   : h(Spinner, rest as any, text ? () => text : undefined); };
 const drawerCase = (p: Record<string, any>) => { const { footer, ...rest } = p; return h(Drawer, rest as any, { default: () => h('dl', { class: 'dw-kv' }, [h('dt', '負責人'), h('dd', '李小美'), h('dt', '到期日'), h('dd', '11 月 20 日'), h('dt', '狀態'), h('dd', '進行中')]), ...(footer ? { footer: () => [h(Button, { variant: 'outline' } as any, () => '取消'), h(Button, { size: 'sm' } as any, () => '儲存')] } : {}) }); };
+// 頁籤：示範頁自己記住選中的值，點了會切換
+const tabsCase = (C: any) => defineComponent({ inheritAttrs: false, setup(_, { attrs }) { const v = ref(attrs.value as string); return () => h(C, { ...attrs, value: v.value, 'onUpdate:value': (x: string) => { v.value = x; } } as any); } }) as Component;
+const TabsCase = tabsCase(Tabs), DetailTabsCase = tabsCase(DetailTabs);
 const sliderCase = (p: Record<string, any>) => { const { range, ...rest } = p; return h(range ? RangeSlider : Slider, rest as any); };
 const progressCase = (p: Record<string, any>) => { const { ring, ...rest } = p; return h(ring ? ProgressRing : Progress, rest as any); };
 // 量表：外層 .mts
@@ -81,7 +84,7 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   pagination: () => Pagination,
   stepper: () => Stepper,
   sidebar: () => Sidebar,
-  tabs: () => Tabs,
+  tabs: () => TabsCase,
   'status-badge': () => StatusBadge,
   callout: () => Callout,
   'empty-state': () => EmptyState,
@@ -90,7 +93,7 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   'avatar-group': () => AvatarGroup,
   skeleton: () => Skeleton,
   'star-toggle': () => StarToggle,
-  'detail-tabs': () => DetailTabs,
+  'detail-tabs': () => DetailTabsCase,
   'tag-search': () => TagSearch,
   'hold-to-confirm': () => HoldConfirm,
   'drag-sort': () => DragSort,

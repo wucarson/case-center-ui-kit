@@ -32,7 +32,7 @@ const dist = (a, b) => { const rm = (a.r + b.r) / 2, dr = a.r - b.r, dg = a.g - 
 export function tokenTables(tokens) {
   const colors = new Map(), solid = [], radius = new Map(), shadows = new Map(), space = new Map(), font = new Map();
   // 字級：同值時優先建議內文、標籤（例：14px → --text-body，不是 --text-headline）
-  const FONT_ORDER = ['body', 'label', 'caption', 'title', 'headline', 'display', 'numeric'];
+  const FONT_ORDER = ['body', 'label', 'caption', 'title', 'headline', 'display', 'numeric', 'heading-sm', 'heading-md', 'heading-lg'];
   for (const k of FONT_ORDER) { const v = tokens['--text-' + k]; if (v && /^\d+(\.\d+)?px$/.test(v.trim()) && !font.has(v.trim())) font.set(v.trim(), '--text-' + k); }
   for (const [name, v] of Object.entries(tokens)) {
     if (name.startsWith('--color-')) {

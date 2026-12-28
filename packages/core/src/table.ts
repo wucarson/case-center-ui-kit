@@ -40,8 +40,8 @@ export const rowClass = (header?: boolean, selected?: boolean) => cx('tr', heade
 
 /* ---- 勾選 selectable：第一欄核取方塊、表頭全選本頁（部分選取為半選）；選中的列 .on 淡主色底。selected 是勾選列的 key ---- */
 export const SELECT_COL = '20px';
-/** 勾選時的欄寬：前面加一欄核取方塊 */
-export const selectCols = (cols: string = TABLE_COLS) => `${SELECT_COL} ${cols}`;
+/** 勾選時的欄寬：前面加一欄核取方塊；沒給欄寬就交給樣式（.tb.sel，手機會自動收窄） */
+export const selectCols = (cols?: string) => (cols ? `${SELECT_COL} ${cols}` : undefined);
 export type SelectAll = 'on' | 'some' | 'none';
 const picked = (selected: readonly string[], keys: readonly string[]) => keys.filter((k) => selected.includes(k)).length;
 /** 表頭全選：本頁全選＝on、部分＝some（半選）、都沒選＝none */

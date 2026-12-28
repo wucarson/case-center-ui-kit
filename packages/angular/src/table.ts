@@ -105,7 +105,7 @@ export class DataTable extends DataStates {
   private readonly injector = inject(Injector);
   protected readonly sorted = computed(() => sortRows(this.rows(), this.sort()));
   protected readonly rowCls = rowClass;
-  protected readonly grid = computed(() => (this.selectable() ? selectCols(this.cols()) : this.cols() ?? null));
+  protected readonly grid = computed(() => ((this.selectable() ? selectCols(this.cols()) : this.cols()) ?? null));
   private readonly keys = computed(() => this.sorted().map((r) => this.keyOf(r)));
   protected readonly all = computed(() => selectAllState(this.selected(), this.keys()));
   protected readonly allLabel = computed(() => selectAllLabel(this.selected(), this.keys()));

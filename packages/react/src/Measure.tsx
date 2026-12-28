@@ -1,7 +1,7 @@
 import { useMemo, type CSSProperties } from 'react';
 import { chartId } from '@wucarson/amoebic-core/chart';
 import {
-  GAUGE_WORDS, SPARK_H, gaugeClass, gaugeDash, gaugeEnd, gaugeGradient, gaugeGeometry, gaugeTickClass, gaugeText, gaugeNum, gaugeRound, blockStyle, meterFill, meterState, meterTick, sparkClass, sparkGeometry, sparkGradient, sparkLabel, zoneOf,
+  GAUGE_WORDS, SPARK_H, gaugeClass, gaugeDash, gaugeEnd, gaugeGradient, gaugeGeometry, gaugeTickClass, hasZones, gaugeText, gaugeNum, gaugeRound, blockStyle, meterFill, meterState, meterTick, sparkClass, sparkGeometry, sparkGradient, sparkLabel, zoneOf,
   type MeterVariant, type SparkOptions, type Tone,
 } from '@wucarson/amoebic-core/measure';
 import { growEnter, growValue } from '@wucarson/amoebic-core/motion';
@@ -75,10 +75,10 @@ export interface GaugeProps {
 /** 儀表：240° 半環看目前值落在哪個區間；跨過門檻整個儀表換色，數字下方寫出狀態。規則在 core/measure.ts。 */
 export function Gauge({ label, value, min = 0, max = 100, warn, danger, unit = '', decimals = 0, goodHigh, size, animate, className, style }: GaugeProps) {
   const p = useGrow(animate), v = growValue(p, value, min);
-  const z = zoneOf(value, warn, danger, goodHigh), g = gaugeGeometry(min, max, warn, danger), e = gaugeEnd(v, min, max), r = gaugeRound(value, decimals), id = useMemo(() => chartId('gg'), []);
+  const state = hasZones(warn, danger), z = zoneOf(value, warn, danger, goodHigh), g = gaugeGeometry(min, max, warn, danger), e = gaugeEnd(v, min, max), r = gaugeRound(value, decimals), id = useMemo(() => chartId('gg'), []);
   const num = useCount<HTMLElement>(r, animate, Math.round(min), decimals || undefined);
   return (
-    <div className={cx(gaugeClass(z, size), className)} style={styleOf(style)} role="meter" aria-label={label} aria-valuemin={min} aria-valuemax={max} aria-valuenow={r} aria-valuetext={gaugeText(value, unit, z, decimals)}>
+    <div className={cx(gaugeClass(z, size), className)} style={styleOf(style)} role="meter" aria-label={label} aria-valuemin={min} aria-valuemax={max} aria-valuenow={r} aria-valuetext={gaugeText(value, unit, z, decimals, state)}>
       <div className="gg-c">
         <svg viewBox="0 0 120 100" aria-hidden="true">
           <defs dangerouslySetInnerHTML={{ __html: gaugeGradient(id) }} />
@@ -89,7 +89,7 @@ export function Gauge({ label, value, min = 0, max = 100, warn, danger, unit = '
           <text x={g.minAt.x} y={g.minAt.y} textAnchor="middle">{min}</text>
           <text x={g.maxAt.x} y={g.maxAt.y} textAnchor="middle">{max}</text>
         </svg>
-        <div className="gg-m"><b ref={num} className="num">{gaugeNum(value, decimals)}</b><small>{unit}</small><em className="gg-s">{GAUGE_WORDS.map((w) => <i key={w}>{w}</i>)}</em></div>
+        <div className="gg-m"><b ref={num} className="num">{gaugeNum(value, decimals)}</b><small>{unit}</small>{state && <em className="gg-s">{GAUGE_WORDS.map((w) => <i key={w}>{w}</i>)}</em>}</div>
       </div>
       <p className="gg-l">{label}</p>
     </div>
@@ -130,7 +130,7 @@ export function Meter({ label, value, min, max, warn, danger, unit, variant, ste
   return (
     <div className={cx(m.cls, className)} style={styleOf(style)} role="meter" aria-label={label} aria-valuemin={m.min} aria-valuemax={m.max} aria-valuenow={value} aria-valuetext={m.valuetext}>
       <span>{label}</span>
-      <b><em className="mt-s">{m.words.map((w) => <i key={w}>{w}</i>)}</em><i className="num">{m.text}</i></b>
+      <b>{m.words.length > 0 && <em className="mt-s">{m.words.map((w) => <i key={w}>{w}</i>)}</em>}<i className="num">{m.text}</i></b>
       {m.cells
         ? <div className={m.steps ? 'mt-b steps' : 'mt-b blocks'}>{Array.from({ length: m.cells }, (_, j) => <i key={j} className={j < m.on ? 'on' : undefined} style={m.steps ? undefined : st(blockStyle(j))} />)}</div>
         : (

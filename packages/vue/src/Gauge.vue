@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { chartId } from '@wucarson/amoebic-core/chart';
-import { GAUGE_WORDS, gaugeClass, gaugeDash, gaugeEnd, gaugeGradient, gaugeGeometry, gaugeNum, gaugeRound, gaugeText, gaugeTickClass, zoneOf } from '@wucarson/amoebic-core/measure';
+import { GAUGE_WORDS, gaugeClass, gaugeDash, gaugeEnd, gaugeGradient, gaugeGeometry, gaugeNum, gaugeRound, gaugeText, gaugeTickClass, hasZones, zoneOf } from '@wucarson/amoebic-core/measure';
 import { growValue } from '@wucarson/amoebic-core/motion';
 import { useCount, useGrow } from './motion';
 import type { StyleProp } from './util';
@@ -31,6 +31,7 @@ const p = withDefaults(defineProps<{
 }>(), { min: 0, max: 100, unit: '', decimals: 0 });
 const phase = useGrow(p.animate);
 const v = computed(() => growValue(phase.value, p.value, p.min));
+const state = computed(() => hasZones(p.warn, p.danger));
 const z = computed(() => zoneOf(p.value, p.warn, p.danger, p.goodHigh));
 const g = computed(() => gaugeGeometry(p.min, p.max, p.warn, p.danger));
 const e = computed(() => gaugeEnd(v.value, p.min, p.max));
@@ -41,5 +42,5 @@ useCount(num, () => r.value, () => p.animate, () => Math.round(p.min), () => p.d
 </script>
 
 <template>
-  <div :class="gaugeClass(z, size)" :style="style" role="meter" :aria-label="label" :aria-valuemin="min" :aria-valuemax="max" :aria-valuenow="r" :aria-valuetext="gaugeText(value, unit, z, decimals)"><div class="gg-c"><svg viewBox="0 0 120 100" aria-hidden="true"><defs v-html="gaugeGradient(id)" /><path class="gg-tr" :d="g.track" /><circle class="gg-h" :cx="e.cx" :cy="e.cy" r="10" /><path class="gg-v" :d="g.track" pathLength="100" :style="{ stroke: `url(#${id})`, strokeDasharray: gaugeDash(v, min, max) }" /><circle v-for="(t, k) in g.ticks" :key="k" :class="gaugeTickClass(v, t.at)" :cx="t.cx" :cy="t.cy" r="2.6" /><text :x="g.minAt.x" :y="g.minAt.y" text-anchor="middle">{{ min }}</text><text :x="g.maxAt.x" :y="g.maxAt.y" text-anchor="middle">{{ max }}</text></svg><div class="gg-m"><b ref="num" class="num">{{ gaugeNum(value, decimals) }}</b><small>{{ unit }}</small><em class="gg-s"><i v-for="w in GAUGE_WORDS" :key="w">{{ w }}</i></em></div></div><p class="gg-l">{{ label }}</p></div>
+  <div :class="gaugeClass(z, size)" :style="style" role="meter" :aria-label="label" :aria-valuemin="min" :aria-valuemax="max" :aria-valuenow="r" :aria-valuetext="gaugeText(value, unit, z, decimals, state)"><div class="gg-c"><svg viewBox="0 0 120 100" aria-hidden="true"><defs v-html="gaugeGradient(id)" /><path class="gg-tr" :d="g.track" /><circle class="gg-h" :cx="e.cx" :cy="e.cy" r="10" /><path class="gg-v" :d="g.track" pathLength="100" :style="{ stroke: `url(#${id})`, strokeDasharray: gaugeDash(v, min, max) }" /><circle v-for="(t, k) in g.ticks" :key="k" :class="gaugeTickClass(v, t.at)" :cx="t.cx" :cy="t.cy" r="2.6" /><text :x="g.minAt.x" :y="g.minAt.y" text-anchor="middle">{{ min }}</text><text :x="g.maxAt.x" :y="g.maxAt.y" text-anchor="middle">{{ max }}</text></svg><div class="gg-m"><b ref="num" class="num">{{ gaugeNum(value, decimals) }}</b><small>{{ unit }}</small><em v-if="state" class="gg-s"><i v-for="w in GAUGE_WORDS" :key="w">{{ w }}</i></em></div></div><p class="gg-l">{{ label }}</p></div>
 </template>

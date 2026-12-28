@@ -55,7 +55,7 @@ const cur = computed(() => props.sort ?? own.value);
 const root = ref<HTMLElement>();
 const keyOf = (r: TableRow) => String(r.key ?? r[props.columns[0]?.key]);
 const sorted = computed(() => sortRows(props.rows, cur.value));
-const grid = computed(() => (props.selectable ? { gridTemplateColumns: selectCols(props.cols) } : props.cols ? { gridTemplateColumns: props.cols } : undefined));
+const grid = computed(() => (props.selectable ? (props.cols ? { gridTemplateColumns: selectCols(props.cols) } : undefined) : props.cols ? { gridTemplateColumns: props.cols } : undefined));
 const keys = computed(() => sorted.value.map(keyOf));
 const all = computed(() => selectAllState(sel.value, keys.value));
 let before = new Map<string, DOMRect>();

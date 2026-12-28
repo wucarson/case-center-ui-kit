@@ -70,7 +70,7 @@
     },
     {
       "name": "text",
-      "selector": ".ms-t > span:not(.ms-n), .ff-i > span:not(.unit)",
+      "selector": ".ms-t > span:not(.ms-n)",
       "element": "span",
       "classes": {
         "ph": "沒選（全部）：提示色"

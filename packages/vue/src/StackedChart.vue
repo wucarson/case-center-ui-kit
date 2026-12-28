@@ -23,6 +23,8 @@ const p = withDefaults(defineProps<{
   max?: number;
   /** 頂端數字：all＝每根都寫（預設）；peak＝只寫最高的一根，其他滑過才出現（類別多、長條窄時用，例：一個月 31 天） */
   valueLabels?: StackValueLabels;
+  /** 高度（px），預設 130；同一列卡片要等高時用 */
+  height?: number;
   /** 動態：第一次顯示時由 0 長出來；減少動態效果時不播 */
   animate?: boolean;
   /** 載入中：還沒有資料時顯示骨架；已有資料時保留資料，上緣跑一條細線 */
@@ -36,6 +38,7 @@ const p = withDefaults(defineProps<{
   style?: StyleProp;
 }>(), { unit: '', valueLabels: 'all' });
 const on = ref(-1);
+const hs = computed(() => (p.height ? { '--chart-h': p.height + 'px' } : {}));
 const hidden = ref<number[]>([]);
 const vis = computed(() => stackShown(p.series, hidden.value));
 const peak = computed(() => p.valueLabels === 'peak');
@@ -51,5 +54,5 @@ const phase = useGrow(p.animate, () => state.value.view === 'ready');
 </script>
 
 <template>
-  <div class="chart" :aria-busy="loading || undefined" :style="style"><ChartLegend :items="legend" :hidden="hidden" :hover="on" @toggle="toggle" @hover="on = $event" /><i v-if="state.busy" class="dst-l" aria-hidden="true" /><DataBlank v-if="state.view !== 'ready'" kind="stack" :state="state" :error="error" :empty-text="emptyText" :on-retry="onRetry" /><div v-else :class="stackClass(on >= 0, valueLabels)" role="img" :aria-label="aria"><div v-if="peak" class="stk-y" aria-hidden="true"><b v-if="unit">{{ unit }}</b><span v-for="(v, t) in stackTicks(m)" :key="t"><em>{{ fmtNum(v) }}</em><small>{{ fmtShort(v) }}</small></span></div><div v-for="(l, k) in labels" :key="l" :class="stackColClass(peak && k === top)" :style="barKey(k)"><div class="stk-p"><div class="stk-bar" :style="stackBarStyle(growValue(phase, tot[k]), m)"><b class="num">{{ fmtNum(tot[k]) }}</b><i v-for="(s, i) in vis" :key="s.name" :class="{ on: on === i, hid: hidden.includes(i) }" :style="stackSegStyle(s, i, k)" /></div></div><span>{{ l }}</span></div></div><DataNote v-if="state.note" :error="error" :on-retry="onRetry" /></div>
+  <div class="chart" :aria-busy="loading || undefined" :style="[hs, style]"><ChartLegend :items="legend" :hidden="hidden" :hover="on" @toggle="toggle" @hover="on = $event" /><i v-if="state.busy" class="dst-l" aria-hidden="true" /><DataBlank v-if="state.view !== 'ready'" kind="stack" :state="state" :error="error" :empty-text="emptyText" :on-retry="onRetry" /><div v-else :class="stackClass(on >= 0, valueLabels)" role="img" :aria-label="aria"><div v-if="peak" class="stk-y" aria-hidden="true"><b v-if="unit">{{ unit }}</b><span v-for="(v, t) in stackTicks(m)" :key="t"><em>{{ fmtNum(v) }}</em><small>{{ fmtShort(v) }}</small></span></div><div v-for="(l, k) in labels" :key="l" :class="stackColClass(peak && k === top)" :style="barKey(k)"><div class="stk-p"><div class="stk-bar" :style="stackBarStyle(growValue(phase, tot[k]), m)"><b class="num">{{ fmtNum(tot[k]) }}</b><i v-for="(s, i) in vis" :key="s.name" :class="{ on: on === i, hid: hidden.includes(i) }" :style="stackSegStyle(s, i, k)" /></div></div><span>{{ l }}</span></div></div><DataNote v-if="state.note" :error="error" :on-retry="onRetry" /></div>
 </template>

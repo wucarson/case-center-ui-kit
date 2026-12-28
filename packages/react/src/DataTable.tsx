@@ -103,7 +103,7 @@ export function DataTable({ label, columns, rows, sort: sortProp, onSortChange, 
     if (!sortProp) setOwn(next);
     onSortChange?.(next);
   };
-  const grid = selectable ? { gridTemplateColumns: selectCols(cols) } : cols ? { gridTemplateColumns: cols } : undefined;
+  const grid = selectable ? (cols ? { gridTemplateColumns: selectCols(cols) } : undefined) : cols ? { gridTemplateColumns: cols } : undefined;
   const keys = sorted.map(keyOf), all = selectAllState(sel, keys);
   return (
     <div ref={root} className={cx('tb', selectable && 'sel', className)} role="table" aria-label={label} aria-busy={loading || undefined} style={styleOf(style)}>

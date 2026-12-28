@@ -84,6 +84,10 @@
       [
         "越大越好",
         "<div class=\"gg bad\" role=\"meter\" aria-label=\"電池電量\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"18\" aria-valuetext=\"18 %，危險\"><div class=\"gg-c\"><svg viewBox=\"0 0 120 100\" aria-hidden=\"true\"><defs><linearGradient id=\"ggs8\" gradientUnits=\"userSpaceOnUse\" x1=\"14\" y1=\"0\" x2=\"106\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:color-mix(in srgb, var(--gg-c) 45%, #fff)\"/><stop offset=\"1\" style=\"stop-color:var(--gg-c)\"/></linearGradient></defs><path class=\"gg-tr\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\"/><circle class=\"gg-h\" cx=\"15.22\" cy=\"49.50\" r=\"10\"/><path class=\"gg-v\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\" pathLength=\"100\" style=\"stroke:url(#ggs8);stroke-dasharray:18.00 200\"/><circle class=\"gg-k\" cx=\"41.29\" cy=\"17.98\" r=\"2.6\"/><circle class=\"gg-k\" cx=\"16.25\" cy=\"45.79\" r=\"2.6\"/><text x=\"20.16\" y=\"97\" text-anchor=\"middle\">0</text><text x=\"99.84\" y=\"97\" text-anchor=\"middle\">100</text></svg><div class=\"gg-m\"><b class=\"num\">18</b><small>%</small><em class=\"gg-s\"><i>正常</i><i>警告</i><i>危險</i></em></div></div><p class=\"gg-l\">電池電量</p></div>"
+      ],
+      [
+        "沒有門檻",
+        "<div class=\"gg\" role=\"meter\" aria-label=\"今日發電\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"64\" aria-valuetext=\"64 kWh\"><div class=\"gg-c\"><svg viewBox=\"0 0 120 100\" aria-hidden=\"true\"><defs><linearGradient id=\"ggs9\" gradientUnits=\"userSpaceOnUse\" x1=\"14\" y1=\"0\" x2=\"106\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:color-mix(in srgb, var(--gg-c) 45%, #fff)\"/><stop offset=\"1\" style=\"stop-color:var(--gg-c)\"/></linearGradient></defs><path class=\"gg-tr\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\"/><circle class=\"gg-h\" cx=\"85.46\" cy=\"21.69\" r=\"10\"/><path class=\"gg-v\" d=\"M20.16 83.00A46 46 0 1 1 99.84 83.00\" pathLength=\"100\" style=\"stroke:url(#ggs9);stroke-dasharray:64.00 200\"/><text x=\"20.16\" y=\"97\" text-anchor=\"middle\">0</text><text x=\"99.84\" y=\"97\" text-anchor=\"middle\">100</text></svg><div class=\"gg-m\"><b class=\"num\">64</b><small>kWh</small></div></div><p class=\"gg-l\">今日發電</p></div>"
       ]
     ],
     "states": []
@@ -191,6 +195,10 @@
       [
         "沒有資料",
         "<div class=\"chart\"><div class=\"lg\" role=\"group\" aria-label=\"圖例：點選顯示或隱藏\"><button type=\"button\" aria-pressed=\"true\"><i style=\"--c:var(--c1)\"></i>警告</button><button type=\"button\" aria-pressed=\"true\"><i style=\"--c:var(--c2)\"></i>危險</button></div><div class=\"dst k-stack\"><div><div class=\"es info\" role=\"status\"><span class=\"es-m\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5.5\" y=\"4.5\" width=\"13\" height=\"16\" rx=\"2\"/><path d=\"M9 4.5V3.5h6v1M9 11h6M9 15h4\"/></svg></span><b>這段期間沒有告警</b><p></p></div></div></div></div>"
+      ],
+      [
+        "高度",
+        "<div class=\"chart\" style=\"--chart-h:190px\"><div class=\"lg\" role=\"group\" aria-label=\"圖例：點選顯示或隱藏\"><button type=\"button\" aria-pressed=\"true\"><i style=\"--c:var(--c1)\"></i>警告</button><button type=\"button\" aria-pressed=\"true\"><i style=\"--c:var(--c2)\"></i>危險</button></div><div class=\"stk\" role=\"img\" aria-label=\"各區告警：北區 共 16 件（警告 12、危險 4）；中區 共 24 件（警告 18、危險 6）；南區 共 12 件（警告 9、危險 3）\"><div class=\"stk-c\" style=\"--k:0\"><div class=\"stk-p\"><div class=\"stk-bar\" style=\"--h:66.66666666666666%\"><b class=\"num\">16</b><i style=\"--c:var(--c1);--f:12\"></i><i style=\"--c:var(--c2);--f:4\"></i></div></div><span>北區</span></div><div class=\"stk-c\" style=\"--k:1\"><div class=\"stk-p\"><div class=\"stk-bar\" style=\"--h:100%\"><b class=\"num\">24</b><i style=\"--c:var(--c1);--f:18\"></i><i style=\"--c:var(--c2);--f:6\"></i></div></div><span>中區</span></div><div class=\"stk-c\" style=\"--k:2\"><div class=\"stk-p\"><div class=\"stk-bar\" style=\"--h:50%\"><b class=\"num\">12</b><i style=\"--c:var(--c1);--f:9\"></i><i style=\"--c:var(--c2);--f:3\"></i></div></div><span>南區</span></div></div></div>"
       ]
     ],
     "states": []
@@ -377,7 +385,7 @@
       ],
       [
         "表單欄位 field",
-        "<div class=\"ff \">\n      <div class=\"ff-l\">部門</div>\n      <div class=\"ff-i\"><span class=\"ph\">全部部門</span><span class=\"unit\"><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></span></div>\n      <div class=\"ff-h\"><span></span></div>\n      <div class=\"ff-x\"></div></div>"
+        "<div class=\"ff \">\n      <div class=\"ff-l\">部門</div>\n      <div class=\"ff-i\"><div class=\"ms\"><div class=\"ms-t\"><span class=\"ph\">全部部門</span><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></div></div></div>\n      <div class=\"ff-h\"><span></span></div>\n      <div class=\"ff-x\"></div></div>"
       ],
       [
         "單選 Single",
@@ -1390,6 +1398,14 @@
       [
         "窄容器 Narrow",
         "<div style=\"width:220px\"><dl class=\"dli\"><div><dt>案件編號</dt><dd>C-2087</dd></div><div><dt>地址</dt><dd>台北市信義區松仁路 100 號 12 樓之 3</dd></div></dl></div>"
+      ],
+      [
+        "數值放大 Large",
+        "<dl class=\"dli dli-lg\"><div><dt>今日發電</dt><dd>3,482 kWh</dd></div><div><dt>平均風速</dt><dd>3.2 m/s</dd></div><div><dt>大氣溫度</dt><dd>28.4 °C</dd></div></dl>"
+      ],
+      [
+        "數值放大 XL",
+        "<dl class=\"dli dli-cols dli-xl\"><div><dt>今日發電</dt><dd>3,482 kWh</dd></div><div><dt>平均風速</dt><dd>3.2 m/s</dd></div><div><dt>大氣溫度</dt><dd>28.4 °C</dd></div><div><dt>備註</dt><dd class=\"none\"><span aria-hidden=\"true\">—</span><span class=\"sr-t\">未填</span></dd></div></dl>"
       ]
     ],
     "states": []

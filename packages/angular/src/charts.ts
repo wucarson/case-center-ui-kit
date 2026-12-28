@@ -57,7 +57,7 @@ export class BarChart extends DataStates {
 @Component({
   selector: '[ccStackedChart]',
   imports: [DataBlank, DataBones, DataNote],
-  host: { class: 'chart' },
+  host: { class: 'chart', '[style.--chart-h]': "height() ? height() + 'px' : null" },
   template: `<div class="lg" role="group" [attr.aria-label]="lgLabel" (mouseleave)="on.set(-1)">@for (s of series(); track s.name; let i = $index) {<button type="button" [attr.class]="on() >= 0 && on() !== i ? 'off' : null" [attr.aria-pressed]="!hidden().includes(i)" [attr.aria-disabled]="locked(i)" (click)="toggle(i)" (mouseenter)="on.set(i)"><i [attr.style]="dot(i, s.color)"></i>{{ s.name }}</button>}</div>@if (state().busy) {<i class="dst-l" aria-hidden="true"></i>}@if (state().view === 'load') {<div ccDataBones="stack"></div>} @else if (state().view !== 'ready') {<div ccDataBlank="stack" [state]="state()" [error]="error()" [emptyText]="emptyText()" [showRetry]="showRetry()" (retry)="retry.emit()"></div>} @else {<div [class]="stkCls()" role="img" [attr.aria-label]="aria()">@if (peak()) {<div class="stk-y" aria-hidden="true">@if (unit()) {<b>{{ unit() }}</b>}@for (v of ticks(); track $index) {<span><em>{{ num(v) }}</em><small>{{ short(v) }}</small></span>}</div>}@for (l of labels(); track l; let k = $index) {<div [class]="colCls(k)" [attr.style]="key(k)"><div class="stk-p"><div class="stk-bar" [attr.style]="bar(k)"><b class="num">{{ num(tot()[k]) }}</b>@for (s of vis(); track s.name; let i = $index) {<i [attr.class]="segCls(i)" [attr.style]="seg(s, i, k)"></i>}</div></div><span>{{ l }}</span></div>}</div>}@if (state().note) {<div [ccDataNote]="error()" [showRetry]="showRetry()" (retry)="retry.emit()"></div>}`,
 })
 export class StackedChart extends DataStates {
@@ -71,6 +71,8 @@ export class StackedChart extends DataStates {
   readonly max = input<number>();
   /** 頂端數字：all＝每根都寫（預設）；peak＝只寫最高的一根，其他滑過才出現（類別多、長條窄時用，例：一個月 31 天） */
   readonly valueLabels = input<StackValueLabels>('all');
+  /** 高度（px），預設 130；同一列卡片要等高時用 */
+  readonly height = input<number>();
   /** 動態：第一次顯示時由 0 長出來；減少動態效果時不播 */
   readonly animate = input(false);
   private readonly p = growPhase(this.animate, () => this.state().view === 'ready');

@@ -2,12 +2,20 @@
   {
     "version": "0.19.0",
     "date": "2026-12-28",
-    "title": "篩選標籤可以選圓角，標籤與狀態徽章預設改成 8p",
-    "summary": "",
+    "title": "圓角設定更完整，標籤可以選形狀",
+    "summary": "「圓潤」的按鈕、欄位與標籤全部改用膠囊；篩選標籤可以單獨選圓角；標籤與徽章預設改成 8px 圓角。",
     "highlights": [
       {
+        "type": "new",
+        "text": "[篩選標籤](#filter-chips)可以用 shape 選膠囊、圓角或小圓角，不給就跟著全站設定。"
+      },
+      {
+        "type": "new",
+        "text": "新增 --radius-line（按鈕、欄位、選項的形狀，設 999px 就是膠囊）與 --radius-tag（標籤、徽章的圓角）。"
+      },
+      {
         "type": "improve",
-        "text": "篩選標籤可以選圓角，標籤與狀態徽章預設改成 8px 圓角。"
+        "text": "標籤、[狀態徽章](#status-badge)預設圓角從膠囊改成 8px；要維持膠囊，把 --radius-tag 設成 999px。"
       }
     ],
     "details": [

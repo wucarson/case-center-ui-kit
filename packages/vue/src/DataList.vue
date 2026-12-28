@@ -14,5 +14,5 @@ defineProps<{
 </script>
 
 <template>
-  <dl :class="dataListClass(ruled, stacked, valueSize)"><div v-for="(it, i) in items" :key="i"><dt>{{ it.label }}</dt><dd v-if="isEmptyValue(it.value)" class="none"><span aria-hidden="true">—</span><span class="sr-t">{{ DATA_EMPTY }}</span></dd><dd v-else>{{ it.value }}</dd></div></dl>
+  <dl :class="dataListClass(ruled, stacked, valueSize)"><div v-for="(it, i) in items" :key="i"><dt>{{ it.label }}</dt><dd v-if="isEmptyValue(it.value)" class="none"><span aria-hidden="true">—</span><span class="sr-t">{{ DATA_EMPTY }}</span></dd><dd v-else>{{ it.unit ? it.value + ' ' : it.value }}<small v-if="it.unit">{{ it.unit }}</small></dd></div></dl>
 </template>

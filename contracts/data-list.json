@@ -50,6 +50,12 @@
       }
     },
     {
+      "name": "unit",
+      "selector": ".dli dd small",
+      "element": "small",
+      "classes": {}
+    },
+    {
       "name": "sr",
       "selector": ".sr-t",
       "element": "span",

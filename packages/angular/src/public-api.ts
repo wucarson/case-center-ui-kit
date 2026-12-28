@@ -45,6 +45,7 @@ export * from './scroll-area';
 export * from './number-input';
 export * from './label';
 export * from './divider';
+export * from './cardsections';
 export * from './editable';
 export * from './toolbar';
 export * from './expand';

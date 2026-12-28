@@ -11,7 +11,7 @@ import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Upt
 import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-react';
 import { AlertList, RefreshStatus, StatusGrid } from '@wucarson/amoebic-react';
 import { Banner, NumberInput, ScrollArea } from '@wucarson/amoebic-react';
-import { BackToTop, Divider, Editable, Expand, Label, Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson/amoebic-react';
+import { BackToTop, CardSection, CardSections, Divider, Editable, Expand, Label, Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson/amoebic-react';
 import { styleOf } from './style';
 import { FormsDemo } from './forms';
 import { LiveDemo } from './live';
@@ -41,6 +41,7 @@ const ink = { color: 'var(--ink)' };
 
 const RENDER: Record<string, ComponentType<any>> = {
   label: ({ items, ...p }: any) => (items ? <div className="lbls">{items.map(labelOf)}</div> : labelOf(p)),
+  'card-sections': ({ sections, ...p }: any) => <CardSections {...p}>{sections.map((s: any) => <CardSection key={s.heading} heading={s.heading} extra={s.extra}><DataList items={s.items} stacked valueSize="lg" style="--dli-col:88px" /></CardSection>)}</CardSections>,
   divider: ({ kind, ...p }: any) => (kind === 'rows' ? <><span>基本資料</span><Divider /><span>聯絡方式</span></>
     : kind === 'stats' ? <><span>今日發電 <b style={ink}>1,284 kWh</b></span><Divider vertical /><span>可用率 <b style={ink}>99.2%</b></span></> : <Divider {...p} />),
   editable: ({ value, ...p }: any) => <Editable defaultValue={value} {...p} />,

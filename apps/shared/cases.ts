@@ -94,6 +94,12 @@ const HM_HOUR = () => {
   return { label: '近 4 週各時段平均工單量', cells, rows: 7, rowLabels: ['一', '二', '三', '四', '五', '六', '日'], colLabels: Array.from({ length: 24 }, (_, h) => (h % 6 === 0 ? `${h} 時` : '')), unit: '件', fill: true };
 };
 const DLI = (rows: [string, string | null][]) => rows.map(([label, value]) => ({ label, value }));
+/** 有單位的值：[欄位, 值, 單位] */
+const DLU = (rows: [string, string, string][]) => rows.map(([label, value, unit]) => ({ label, value, unit }));
+const SECT_2 = [
+  { heading: '發電', extra: '今日', items: DLU([['目前功率', '426', 'kW'], ['發電量', '1,284', 'kWh']]) },
+  { heading: '儲能', extra: '電池 A', items: DLU([['剩餘電量', '78', '%'], ['充電功率', '120', 'kW']]) },
+];
 const DLI4 = DLI([['案件編號', 'C-2087'], ['負責人', '李小美'], ['到期日', '2026-12-20'], ['預算', 'NT$ 1,280,000']]);
 const CPY = { value: 'C-2087', label: '案件編號' };
 const ODO_BIG = 'font-size:40px;line-height:48px;font-weight:600';
@@ -185,6 +191,11 @@ export const CASES: Record<string, Case[]> = {
     { id: 's1', props: { text: '新增', tone: 'brand' } },
     { id: 's2', props: { text: 'v0.15.0', variant: 'outline' } },
     { id: 's3', props: { text: 'Beta', tone: 'brand', size: 'sm', pill: true } },
+  ],
+  'card-sections': [
+    { id: 'v0', props: { variant: 'soft', cols: 2, sections: SECT_2 } },
+    { id: 'v1', props: { variant: 'line', sections: SECT_2 } },
+    { id: 'v2', props: { sections: SECT_2 } },
   ],
   divider: [
     { id: 'v0', props: { kind: 'rows' }, wrap: 'display:grid;gap:12px;width:100%;font-size:13px' },
@@ -705,8 +716,8 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v2', props: { items: [...DLI4, ...DLI([['狀態', '進行中'], ['優先度', '高']])], stacked: true } },
     { id: 'v3', props: { items: DLI([['負責人', '李小美'], ['備註', null]]) } },
     { id: 'v4', props: { items: DLI([['案件編號', 'C-2087'], ['地址', '台北市信義區松仁路 100 號 12 樓之 3']]) }, wrap: 'width:220px' },
-    { id: 'v5', props: { items: DLI([['今日發電', '3,482 kWh'], ['平均風速', '3.2 m/s'], ['大氣溫度', '28.4 °C']]), valueSize: 'lg' } },
-    { id: 'v6', props: { items: DLI([['今日發電', '3,482 kWh'], ['平均風速', '3.2 m/s'], ['大氣溫度', '28.4 °C'], ['備註', null]]), stacked: true, valueSize: 'xl' } },
+    { id: 'v5', props: { items: DLU([['今日發電', '3,482', 'kWh'], ['平均風速', '3.2', 'm/s'], ['大氣溫度', '28.4', '°C']]), valueSize: 'lg' } },
+    { id: 'v6', props: { items: [...DLU([['今日發電', '3,482', 'kWh'], ['平均風速', '3.2', 'm/s'], ['大氣溫度', '28.4', '°C']]), ...DLI([['備註', null]])], stacked: true, valueSize: 'xl' } },
   ],
   uptime: [
     { id: 'v0', props: { label: '官網 API', summary: '可用率 99.92%・目前正常', days: UPT_DAYS() } },

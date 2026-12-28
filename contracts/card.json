@@ -1,0 +1,153 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "card",
+  "title": "卡片",
+  "tier": "logic",
+  "logic": "core/card.ts",
+  "description": "包住一組相關內容；整張可點（主連結放在標題），或從一組裡挑選（原生核取方塊）。",
+  "use": "案場、專案、報表的入口；一組內容要和其他內容分開。",
+  "instead": [
+    {
+      "when": "很多筆、要比較欄位",
+      "use": "data-table"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": "article.crd",
+      "element": "article",
+      "classes": {
+        "crd": "卡片",
+        "go": "整張可點",
+        "split": "圖文並排",
+        "dis": "停用"
+      }
+    },
+    {
+      "name": "choice",
+      "selector": "label.crd",
+      "element": "label",
+      "classes": {
+        "crd": "卡片",
+        "sel": "可選取",
+        "split": "圖文並排",
+        "dis": "停用"
+      }
+    },
+    {
+      "name": "input",
+      "selector": ".crd > input",
+      "element": "input",
+      "classes": {
+        "sr-t": "原生核取方塊（視覺隱藏）"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "checkbox"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "check",
+      "selector": ".crd-k",
+      "element": "span",
+      "classes": {
+        "crd-k": "選取標記"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "photo",
+      "selector": ".crd-p",
+      "element": "div",
+      "classes": {
+        "crd-p": "圖片"
+      }
+    },
+    {
+      "name": "image",
+      "selector": ".crd-p > img",
+      "element": "img",
+      "classes": {},
+      "attrs": {
+        "alt": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "content",
+      "selector": ".crd-c",
+      "element": "div",
+      "classes": {
+        "crd-c": "內容區"
+      }
+    },
+    {
+      "name": "head",
+      "selector": ".crd-h",
+      "element": "div",
+      "classes": {
+        "crd-h": "標題列"
+      }
+    },
+    {
+      "name": "actions",
+      "selector": ".crd-a",
+      "element": "div",
+      "classes": {
+        "crd-a": "標題右側的操作"
+      }
+    },
+    {
+      "name": "body",
+      "selector": ".crd-b",
+      "element": "div",
+      "classes": {
+        "crd-b": "內容"
+      }
+    },
+    {
+      "name": "footer",
+      "selector": ".crd-f",
+      "element": "div",
+      "classes": {
+        "crd-f": "底部操作"
+      }
+    },
+    {
+      "name": "link",
+      "selector": ".crd-t > a",
+      "element": "a",
+      "classes": {},
+      "attrs": {
+        "href": {
+          "required": true
+        }
+      },
+      "label": "卡片標題"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter",
+      "action": "整張可點：開啟"
+    },
+    {
+      "keys": "Space",
+      "action": "可選取：切換"
+    }
+  ],
+  "example": "<article class=\"crd go\"><div class=\"crd-p\"><img src=\"…\" alt=\"\"></div><div class=\"crd-c\"><div class=\"crd-h\"><h3 class=\"crd-t\"><a href=\"/sites/12\">桃園觀音二期</a></h3><p class=\"crd-d\">屋頂型・499 kW</p></div></div></article>"
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "toc",
+  "title": "本頁目錄",
+  "tier": "logic",
+  "logic": "core/toc.ts",
+  "description": "長頁面的段落清單：捲動時標出目前段落，點了平滑捲到那一段並移動焦點。最多兩層。項目的 id 就是段落標題的 id；有固定頁首時在標題加 scroll-margin-top。",
+  "use": "說明文件、更新紀錄、很長的詳情頁。",
+  "instead": [
+    {
+      "when": "切換不同頁面",
+      "use": "sidebar"
+    },
+    {
+      "when": "同一頁分類切換",
+      "use": "tabs"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".toc",
+      "element": "nav",
+      "classes": {
+        "toc": "本頁目錄"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "title",
+      "selector": ".toc-t",
+      "element": "p",
+      "classes": {
+        "toc-t": "標題"
+      }
+    },
+    {
+      "name": "list",
+      "selector": ".toc-l",
+      "element": "div",
+      "classes": {
+        "toc-l": "清單與直線"
+      }
+    },
+    {
+      "name": "mark",
+      "selector": ".toc-i",
+      "element": "i",
+      "classes": {
+        "toc-i": "目前位置的刻度",
+        "show": "已量到位置"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "link",
+      "selector": ".toc a",
+      "element": "a",
+      "classes": {
+        "on": "目前段落"
+      },
+      "attrs": {
+        "href": {
+          "required": true
+        },
+        "aria-current": {
+          "values": [
+            "location"
+          ]
+        }
+      },
+      "sync": [
+        {
+          "class": "on",
+          "attr": "aria-current",
+          "value": "location"
+        }
+      ],
+      "label": "段落標題"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter",
+      "action": "捲到那一段，焦點跟著移過去"
+    }
+  ],
+  "example": "<nav class=\"toc\" aria-label=\"本頁目錄\"><p class=\"toc-t\">本頁目錄</p><div class=\"toc-l\"><i class=\"toc-i\" aria-hidden=\"true\"></i><ol><li><a href=\"#basic\" class=\"on\" aria-current=\"location\">基本資料</a></li><li><a href=\"#devices\">設備清單</a><ol><li><a href=\"#meter\">電表</a></li></ol></li></ol></div></nav>"
+}

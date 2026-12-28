@@ -1,0 +1,80 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "pager",
+  "title": "上一頁／下一頁",
+  "tier": "logic",
+  "logic": "core/pager.ts",
+  "description": "有順序的頁面往前或往後一頁。畫面只寫頁名，方向由箭頭與左右位置表示；讀屏名稱包含方向。沒有頁名時顯示「上一頁」「下一頁」。",
+  "use": "說明文件、教學步驟；逐筆看案件。",
+  "instead": [
+    {
+      "when": "清單分頁",
+      "use": "pagination"
+    },
+    {
+      "when": "流程進度",
+      "use": "stepper"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".pgr",
+      "element": "nav",
+      "classes": {
+        "pgr": "上一頁／下一頁"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "list",
+      "selector": ".pgr-l",
+      "element": "div",
+      "classes": {
+        "pgr-l": "兩側的排版"
+      }
+    },
+    {
+      "name": "link",
+      "selector": ".pgr-a",
+      "element": "a",
+      "classes": {
+        "pgr-a": "上一頁",
+        "next": "下一頁（靠右）"
+      },
+      "attrs": {
+        "href": {
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        },
+        "rel": {
+          "values": [
+            "prev",
+            "next"
+          ],
+          "required": true
+        }
+      },
+      "sync": [
+        {
+          "class": "next",
+          "attr": "rel",
+          "value": "next"
+        }
+      ]
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter",
+      "action": "前往那一頁"
+    }
+  ],
+  "example": "<nav class=\"pgr\" aria-label=\"上一頁與下一頁\"><div class=\"pgr-l\"><a class=\"pgr-a\" rel=\"prev\" href=\"/docs/2\" aria-label=\"上一頁：建立案場\">…<b>建立案場</b></a><a class=\"pgr-a next\" rel=\"next\" href=\"/docs/4\" aria-label=\"下一頁：設定告警\"><b>設定告警</b>…</a></div></nav>"
+}

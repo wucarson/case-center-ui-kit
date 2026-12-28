@@ -10,6 +10,7 @@ import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlide
 import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-react';
 import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-react';
 import { AlertList, RefreshStatus, StatusGrid } from '@wucarson/amoebic-react';
+import { Avatar, Card, Code, CodeBlock, FileList, Link, Pager, Toc } from '@wucarson/amoebic-react';
 import { Banner, NumberInput, ScrollArea } from '@wucarson/amoebic-react';
 import { BackToTop, Divider, Editable, Expand, Label, Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson/amoebic-react';
 import { styleOf } from './style';
@@ -108,6 +109,14 @@ const RENDER: Record<string, ComponentType<any>> = {
   'status-grid': StatusGrid,
   'alert-list': AlertList,
   'refresh-status': RefreshStatus,
+  // 內容與導覽：btn＝按鈕文字；before／after＝句子前後的文字；click＝可點
+  card: ({ body, act, foot, ...p }: any) => <Card {...p} actions={act && <Button variant="outline">{act}</Button>} footer={foot && <Button variant="outline">{foot}</Button>}>{body}</Card>,
+  link: ({ text, before, after, ...p }: any) => (before ? <p className="lnk-p">{before}<Link {...p}>{text}</Link>{after}</p> : <Link {...p}>{text}</Link>),
+  avatar: ({ click, ...p }: any) => <Avatar {...p} onClick={click ? () => {} : undefined} />,
+  'file-list': FileList,
+  'code-block': ({ inline, ...p }: any) => (inline ? <p className="lnk-p">把 <Code>staleAfter</Code> 設成 <Code>60</Code> 秒。</p> : <CodeBlock {...p} />),
+  toc: Toc,
+  pager: Pager,
   heatmap: Heatmap,
   countdown: Countdown,
   odometer: Odometer,

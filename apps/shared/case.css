@@ -43,3 +43,12 @@ html, body { margin: 0; background: var(--card); color: var(--ink); font-size: 1
 .case:is([data-c="line-chart"], [data-c="bar-chart"], [data-c="stacked-chart"], [data-c="pie-chart"]) { width: 460px; }
 .case > .chart { width: 100%; }
 .case[data-c="bar-chart"] { width: 470px; }   /* 四欄都是整數寬，圓角邊緣才不會有捨入差 */
+
+/* 內容與導覽：句子、清單、頭像列、卡片組的示意排版同展示牆 */
+.case:is([data-c="card"], [data-c="file-list"], [data-c="code-block"], [data-c="pager"]) { width: 460px; }
+.case > .toc { align-self: start; }
+.case:has(> :is(.lnk, .lnk-l, .lnk-p)) { place-items: start; }
+.lnk-p { margin: 0; font-size: 13px; line-height: 22px; color: var(--ink); }
+.lnk-l { display: grid; justify-items: start; gap: 2px; font-size: 13px; line-height: 18px; }
+.ava-r { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.crd-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; }

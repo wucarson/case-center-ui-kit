@@ -60,19 +60,22 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 區塊標題＋動作（section-actions） | `.ly-panel-head`＋`Button` | 卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。 |
 | 表單操作列（form-actions） | `Button`＋`Button` | 表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。 |
 
-## 元件（74 個）
+## 元件（81 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
 |---|---|---|---|
 | 摺疊面板（accordion） | `Accordion` | 常見問題、設定分組；次要、不必一次看完的內容。 | 每列都要看 → 直接展開寫在頁面上；切換不同內容 → `Tabs` |
 | 告警清單（alert-list） | `AlertList` | 戰情室、監控頁的即時告警；要知道誰確認、是否已恢復。 | 一般通知、公告 → `ListItem`；操作後的結果 → `Toaster`；全站性的問題 → `Banner` |
 | 頭像群組（avatar-group） | `AvatarGroup` | 列表、卡片上的負責人、成員。 | 需要看到完整名單 → `DataTable` |
+| 頭像（avatar） | `Avatar` | 負責人、留言者、個人選單。 | 多位成員 → `AvatarGroup` |
 | 返回頂端（back-to-top） | `BackToTop` | 長列表、長表單、文件頁；可捲動的區塊。 | 一兩個畫面高的頁面 → 不用加 |
 | 全寬公告條（banner） | `Banner` | 影響整個系統的訊息：維護預告、新版本上線、通訊中斷、資料延遲。 | 只跟頁面某一區有關的提示 → `Callout`；操作結果的短暫回饋 → `Toaster` |
 | 長條圖（bar-chart） | `BarChart` | 比較各類別的數量（每天告警數、各站點件數）。 | 看隨時間的趨勢 → `LineChart`；每根要再分組成 → `StackedChart`；類別超過 12 個或要精確比對 → `DataTable` |
 | 麵包屑（breadcrumb） | `Breadcrumb` | 兩層以上的頁面：詳情頁、設定子頁。 | 只有一層 → 不放；同層切換 → `Tabs` |
 | 按鈕（button） | `Button` | 執行一個動作：儲存、送出、取消、刪除。一個畫面只放一個主要按鈕。 | 前往另一頁，而且是句子的一部分 → 連結；立即切換開或關 → `Switch` |
 | 提示訊息（callout） | `Callout` | 說明、提醒、載入失敗等需要留在頁面上的訊息。 | 操作結果的短暫回饋 → `Toaster` |
+| 卡片（card） | `Card` | 案場、專案、報表的入口；一組內容要和其他內容分開。 | 很多筆、要比較欄位 → `DataTable` |
 | 核取方塊（checkbox） | `Checkbox`、`CheckboxList` | 從清單中勾選多個項目，送出後才生效。 | 切換後立即生效 → `Switch`；只能選一個 → `RadioGroup` |
+| 程式碼區塊（code-block） | `CodeBlock` | 安裝說明、API 文件、設定檔。 | 編號、金鑰這類單一值 → `Copy`；快捷鍵 → `Kbd` |
 | 下拉選單（combo） | `Combo` | 選項超過 5 個、或要能打字找的單選。 | 選項 2–5 個且都要看得到 → `RadioGroup`；要選多個 → `MultiSelect` |
 | 指令面板（command-palette） | `CommandPalette` | 跳到頁面、找案件或工單、執行常用動作（新增案件、重新整理）。每個指令畫面上都要有其他地方能做到，面板只是捷徑。 | 篩選目前這張表 → `TagSearch`；表單裡挑一個值 → `Combo` |
 | 複製（copy） | `Copy` | 案件編號、網址、API 金鑰。 | 讓人改的值 → `FormField` |
@@ -88,6 +91,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 行內編輯（editable） | `Editable` | 詳情頁的名稱、備註；表格裡的單一欄位。 | 好幾個欄位一起存 → `FormField`；值很少改又很重要 → 放到編輯頁 |
 | 空狀態（empty-state） | `EmptyState` | 列表、表格、面板沒有資料時。 | 只是某一個欄位沒有值 → 直接顯示「—」 |
 | 展開全文（expand） | `Expand` | 案場說明、備註、事件描述；卡片裡長短不一的文字。 | 分好段的內容 → `Accordion`；重要的警示 → 全部顯示 |
+| 檔案項目（file-list） | `FileList` | 案件附件、報表下載；輸入框上方的已選檔案。 | 正在上傳 → `Upload`；很多欄位要排序 → `DataTable` |
 | 篩選標籤（filter-chips） | `FilterChips` | 列表頁的篩選列。 | 選擇條件本身 → `MultiSelect` |
 | 表單欄位（form-field） | `FormField`、`TextField` | 表單裡的文字輸入；下拉、多選放進來時也用同一個外框。單選、勾選清單、日期要標籤與錯誤訊息時，用群組（group）。 | 系統帶入、不能修改的值 → form-field 的唯讀狀態（.ro）；從固定選項挑一個 → `Combo` |
 | 儀表（gauge） | `Gauge` | CPU、溫度、負載率等有上下限的即時值；一個畫面 3–4 個以內。 | 沒有上限或要看變化 → `StatTrend`；多個項目並排比較、表格列或空間有限 → `Meter` |
@@ -97,6 +101,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 按鍵（kbd） | `Kbd` | 快捷鍵說明；選單、提示旁的快捷鍵。 | 指令、檔名等文字 → code |
 | 標籤（label） | `Label` | 分類、類型、版本；更新紀錄的新增／改進／修正；旁邊帶數量。 | 案件、工單的狀態 → `StatusBadge`；要點選來篩選 → `FilterChips` |
 | 折線圖（line-chart） | `LineChart` | 看隨時間的趨勢（每月告警數、每小時負載）；同一時間軸、單位不同的量也可以同圖（發電量、日射量、PR）。 | 類別比較、沒有時間順序 → `BarChart`；要看組成 → `StackedChart`；超過 4 條線或 3 種單位（或拆成多張小圖） → `DataTable` |
+| 文字連結（link） | `Link` | 文章、說明裡的連結；頁尾、清單裡的導覽。 | 主要動作 → `Button` |
 | 列表項目（list-item） | `ListItem` | 通知、公告、活動紀錄這類一列一則訊息的資料。 | 欄位多、要排序或比對 → `DataTable`；案件、工單的變更紀錄 → `Timeline` |
 | 標記（mark） | `Mark` | 搜尋結果、篩選後的清單；一頁的重點詞。 | 強調重要 → strong；狀態、數量 → `StatusBadge` |
 | 操作選單（menu） | `Menu`、`MenuPanel` | 一列或一張卡片上的次要動作，常用動作仍放在外面。 | 只有一到兩個動作 → `Button`；是在選一個值，不是執行動作 → `Combo` |
@@ -104,6 +109,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 多選下拉（multi-select） | `MultiSelect` | 篩選條件（部門、客戶），可複選。 | 只能選一個 → `Combo` |
 | 數字輸入（number-input） | `NumberInput` | 要精確數字、範圍不大的設定：門檻、更新頻率、每頁筆數、功率設定值。 | 位置比精確數字重要 → `Slider`；少數幾個固定選項 → `Segmented` |
 | 跳動數字（odometer） | `Odometer` | 看的時候會變的數字：今日工單、線上人數、倒數的數字。 | 看一次、不會變的數字 → `StatRow` |
+| 上一頁／下一頁（pager） | `Pager` | 說明文件、教學步驟；逐筆看案件。 | 清單分頁 → `Pagination`；流程進度 → `Stepper` |
 | 分頁（pagination） | `Pagination` | 列表、表格超過一頁時。 | 資料不多 → 一次顯示完，不分頁 |
 | 期間選擇（period-picker） | `PeriodPicker` | 報表、儀表板的資料期間。 | 只選一天 → `DatePicker` |
 | 圓餅圖（pie-chart） | `PieChart` | 一個整體的組成比例（各類告警佔比），2–5 個部分。 | 部分超過 5 個或比例接近 → `BarChart`；只是狀態分布、不需要圓形 → `SegmentedBar` |
@@ -132,6 +138,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 時間選擇（time-picker） | `TimePicker` | 選一個時間點，例：開始時間、提醒時間。 | 要選一段期間 → `PeriodPicker` |
 | 歷程（timeline） | `Timeline` | 案件、工單的變更紀錄。 | 需要有人處理的待辦 → toast 提醒，或另外的通知中心 |
 | 提示（toast） | `Toaster`、`toast()` | 儲存、送出、移除之後告知結果；可附「復原」。 | 要使用者先確認才繼續 → `ConfirmDialog` |
+| 本頁目錄（toc） | `Toc` | 說明文件、更新紀錄、很長的詳情頁。 | 切換不同頁面 → `Sidebar`；同一頁分類切換 → `Tabs` |
 | 工具列（toolbar） | `Toolbar`、`ToolbarButton`、`ToolbarSeparator`、`ToolbarText` | 表格、圖表上方的重新整理、匯出、欄位；選取多筆時浮出的操作列；畫布旁的直向工具。 | 網站導覽 → `Sidebar`；只有一兩個動作 → `Button` |
 | 提示（tooltip） | `Tooltip` | 只有圖示的按鈕、縮寫或被截斷的文字。 | 要點的內容（連結、按鈕）或一句以上的說明 → `InfoPopover`；一定要讀到的資訊 → callout，直接寫在畫面上 |
 | 樹狀清單（tree） | `Tree` | 案場 → 變電站 → 設備、組織架構、文件分類；側欄的多層篩選。 | 只有一層 → `ListItem`；網站的頁面導覽 → `Sidebar`；要排序、比較欄位 → `DataTable` |

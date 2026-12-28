@@ -174,6 +174,23 @@ const ALM = [
 ];
 const ALM_P = (items: unknown[], more = {}) => ({ label: '即時告警', items, ...more });
 
+// 內容與導覽元件的示意資料；照片一律換成同一張小圖（和 tools/export 匯出的樣本相同，不必帶真實照片）
+export const DEMO_IMG = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%209'%3E%3Cpath%20fill='%237da7d9'%20d='M0%200h16v9H0z'/%3E%3C/svg%3E";
+const CRD = { title: '桃園觀音二期', description: '屋頂型・499 kW', href: '#', style: 'width:100%;max-width:240px' };
+const CRD_DAY = { title: '日報', description: '每天 08:00 寄出', selectable: true, selected: true };
+const LNK = { text: '停機作業流程', href: '#' };
+const AVA_ROW = { wrap: 'width:auto', wrapClass: 'ava-r' };
+const AVA = { name: '李小美', size: 'lg', click: true };
+const FLI_PDF = { id: 'f1', name: '單線圖_v3.pdf', meta: '2.4 MB・今天 09:20' };
+const FLI_XLS = { id: 'f2', name: '發電月報_2026-11.xlsx', meta: '318 KB・12/02' };
+const COD_TS = 'const site = await getSite(12);\nif (site.status === "bad") {\n  notify(site.name);\n}';
+const COD_CMD = { command: true, code: 'npm i @wucarson/amoebic-react' };
+const TOC_LONG = '桃園市觀音區第二期屋頂型太陽能發電系統設備清單';
+const tocOf = (...t: string[]) => t.map((title) => ({ id: title, title }));
+const TOC2 = { items: tocOf('基本資料', '設備清單'), active: '基本資料', showLabel: false };
+const pg = (title?: string) => ({ href: '#', title });
+const PGR = { prev: pg('建立案場'), next: pg('設定告警') };
+
 export const CASES: Record<string, Case[]> = {
   label: [
     { id: 'v0', props: { items: [{ text: '前端', icon: 'tag', count: 12 }, { text: '後端', icon: 'tag', count: 8 }, { text: '設計' }] } },
@@ -743,6 +760,74 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v3', props: { age: 200, online: false, retryIn: 20 } },
     { id: 'v4', props: { age: 5, paused: true } },
     { id: 's0', props: { age: 200, online: false }, interact: { type: 'focus', selector: '.frs-b' } },
+  ],
+  card: [
+    { id: 'v0', props: { title: '本月發電', description: '統計到昨天', act: '匯出', body: '發電量比上個月多 8.2%，三號場修復後恢復正常。', foot: '查看詳情', style: 'width:100%;max-width:340px' } },
+    { id: 'v1', props: { ...CRD, image: DEMO_IMG, style: 'width:100%;max-width:280px' } },
+    { id: 'v2', group: [CRD_DAY, { title: '月報', description: '每月 1 日寄出', selectable: true }], wrap: 'width:100%', wrapClass: 'crd-g' },
+    { id: 'v3', props: { ...CRD, href: undefined, image: DEMO_IMG, layout: 'split', body: '2024 年 3 月併網，共 12 台逆變器。', style: 'width:100%;max-width:440px' } },
+    { id: 'v4', props: { title: '桃園市觀音區第二期屋頂型太陽能發電系統與儲能整合案場', description: '由北區維運中心負責，與三號變電站共用饋線', style: 'width:100%;max-width:260px' } },
+    { id: 's0', props: CRD, interact: { type: 'hover', selector: '.crd' } },
+    { id: 's1', props: CRD, interact: { type: 'press', selector: '.crd' } },
+    { id: 's2', props: CRD, interact: { type: 'focus', selector: '.crd-t a' } },
+    { id: 's3', props: { ...CRD_DAY, style: CRD.style } },
+    { id: 's4', props: { ...CRD, description: '沒有權限', disabled: true } },
+  ],
+  link: [
+    { id: 'v0', props: { ...LNK, before: '更換逆變器前，先看', after: '，再通知變電站。' } },
+    { id: 'v1', group: ['案場管理', '設備清單', '告警紀錄'].map((text) => ({ text, href: '#', quiet: true })), wrap: 'width:auto', wrapClass: 'lnk-l' },
+    { id: 'v2', props: { text: '氣象署即時雨量', href: '#', external: true } },
+    { id: 'v3', props: { text: '復原', before: '已刪除 1 筆紀錄。', after: '' } },
+    { id: 's0', props: LNK, interact: { type: 'hover', selector: '.lnk' } },
+    { id: 's1', props: LNK, interact: { type: 'press', selector: '.lnk' } },
+    { id: 's2', props: LNK, interact: { type: 'focus', selector: '.lnk' } },
+    { id: 's3', props: { ...LNK, disabled: true } },
+  ],
+  avatar: [
+    { id: 'v0', group: ['xs', 'sm', 'md', 'lg', 'xl'].map((size) => ({ name: '李小美', size })), ...AVA_ROW },
+    { id: 'v1', group: [{ name: '李小美', size: 'lg', src: DEMO_IMG }, { name: '王小明', size: 'lg', src: DEMO_IMG, color: 2 }, { name: '陳大文', size: 'lg', color: 3 }], ...AVA_ROW },
+    { id: 'v2', group: [{ name: '維運組', size: 'lg', shape: 'square', color: 3 }, { name: 'Grid Ops', size: 'lg', shape: 'square', color: 4 }], ...AVA_ROW },
+    { id: 'v3', group: [{ name: '李小美', size: 'lg', status: 'online', src: DEMO_IMG }, { name: '王小明', size: 'lg', status: 'busy', color: 2 }, { name: '陳大文', size: 'lg', status: 'away', color: 3 }], ...AVA_ROW },
+    { id: 'v4', props: { ...AVA, src: DEMO_IMG } },
+    { id: 's0', props: AVA, interact: { type: 'hover' } },
+    { id: 's1', props: AVA, interact: { type: 'focus' } },
+  ],
+  'file-list': [
+    { id: 'v0', props: { items: [FLI_PDF, FLI_XLS], actions: ['download'] } },
+    { id: 'v1', props: { size: 'sm', items: [{ ...FLI_PDF, meta: '2.4 MB' }, { id: 'f3', name: '桃園市觀音區第二期屋頂型太陽能發電系統竣工圖說與簽證文件彙整.docx', meta: '1.1 MB' }], actions: ['remove'] } },
+    { id: 'v2', props: { items: [{ id: 'f4', name: '現場照片.jpg', meta: '4.8 MB・昨天 16:42', thumbnail: DEMO_IMG }], actions: ['download'] } },
+    { id: 'v3', props: { items: [{ ...FLI_PDF, href: '#' }], actions: ['download'] } },
+    { id: 'v4', props: { items: [{ ...FLI_XLS, error: '下載失敗：連線中斷' }], actions: ['download', 'retry'] } },
+    { id: 's0', props: { items: [{ ...FLI_PDF, meta: '2.4 MB', href: '#' }] }, interact: { type: 'hover', selector: '.fli' } },
+    { id: 's1', props: { items: [{ ...FLI_PDF, meta: '2.4 MB', href: '#' }] }, interact: { type: 'focus', selector: '.fli a' } },
+    { id: 's2', props: { items: [{ ...FLI_PDF, error: '檔案已刪除' }] } },
+    { id: 's3', props: { items: [{ ...FLI_PDF, meta: '沒有權限', disabled: true }], actions: ['download'] } },
+  ],
+  'code-block': [
+    { id: 'v0', props: { title: 'watch.ts', lineNumbers: true, code: COD_TS } },
+    { id: 'v1', props: { lineNumbers: true, highlight: [3], code: COD_TS } },
+    { id: 'v2', props: { title: 'config.yml', diff: true, code: ' refresh:\n-  interval: 60\n+  interval: 15\n   retry: 3' } },
+    { id: 'v3', props: COD_CMD },
+    { id: 'v4', props: { inline: true } },
+    { id: 's0', props: COD_CMD, interact: { type: 'focus', selector: '.cod-p' } },
+    { id: 's1', props: { ...COD_CMD, defaultCopied: true } },
+  ],
+  toc: [
+    { id: 'v0', props: { items: tocOf('基本資料', '設備清單', '維運紀錄', '相關文件'), active: '設備清單' } },
+    { id: 'v1', props: { items: [...tocOf('基本資料'), { id: '設備清單', title: '設備清單', children: tocOf('逆變器', '電表') }, { id: '維運紀錄', title: '維運紀錄', children: tocOf('定期巡檢', '故障維修') }], active: '電表' } },
+    { id: 'v2', props: { items: tocOf('基本資料', TOC_LONG, '維運紀錄'), active: TOC_LONG } },
+    { id: 's0', props: TOC2, interact: { type: 'hover', selector: 'li:nth-child(2) a' } },
+    { id: 's1', props: TOC2, interact: { type: 'focus', selector: 'li:nth-child(2) a' } },
+  ],
+  pager: [
+    { id: 'v0', props: PGR },
+    { id: 'v1', props: { next: pg('建立案場') } },
+    { id: 'v2', props: { prev: pg('設定告警') } },
+    { id: 'v3', props: { prev: pg(), next: pg() } },
+    { id: 'v4', props: PGR, wrap: 'width:300px;max-width:100%' },
+    { id: 's0', props: PGR, interact: { type: 'hover', selector: '.next' } },
+    { id: 's1', props: PGR, interact: { type: 'press', selector: '.next' } },
+    { id: 's2', props: PGR, interact: { type: 'focus', selector: '.next' } },
   ],
   heatmap: [
     { id: 'v0', props: HM_CAL() },

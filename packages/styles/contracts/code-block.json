@@ -1,0 +1,142 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "code-block",
+  "title": "程式碼區塊",
+  "tier": "logic",
+  "logic": "core/codeblock.ts",
+  "description": "程式碼、設定或指令：檔名列、行號、標示行、增減、單行指令、句中；一鍵複製。行號和開頭的 $ 不會被複製。",
+  "use": "安裝說明、API 文件、設定檔。",
+  "instead": [
+    {
+      "when": "編號、金鑰這類單一值",
+      "use": "copy"
+    },
+    {
+      "when": "快捷鍵",
+      "use": "kbd"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".cod",
+      "element": "div",
+      "classes": {
+        "cod": "程式碼區塊",
+        "one": "單行指令",
+        "num": "行號"
+      }
+    },
+    {
+      "name": "head",
+      "selector": ".cod-h",
+      "element": "div",
+      "classes": {
+        "cod-h": "檔名列"
+      }
+    },
+    {
+      "name": "prompt",
+      "selector": ".cod-s",
+      "element": "span",
+      "classes": {
+        "cod-s": "指令開頭的 $"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "code",
+      "selector": ".cod-p",
+      "element": "pre",
+      "classes": {
+        "cod-p": "可左右捲動的程式碼"
+      },
+      "attrs": {
+        "tabindex": {
+          "values": [
+            "0"
+          ],
+          "required": true
+        },
+        "role": {
+          "values": [
+            "region"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "line",
+      "selector": ".cod-n",
+      "element": "span",
+      "classes": {
+        "cod-n": "一行",
+        "on": "標示",
+        "add": "新增",
+        "del": "刪除"
+      }
+    },
+    {
+      "name": "copy",
+      "selector": ".cod-c > button",
+      "element": "button",
+      "classes": {
+        "b2": "次要按鈕",
+        "ico": "只有圖示",
+        "gh": "透明底",
+        "cpy": "複製鈕",
+        "done": "剛複製完"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "status",
+      "selector": ".cod-c > output",
+      "element": "output",
+      "classes": {
+        "cpy-s": "讀屏的狀態文字",
+        "sr-t": "只給讀屏"
+      }
+    },
+    {
+      "name": "inline",
+      "selector": ".cod-i",
+      "element": "code",
+      "classes": {
+        "cod-i": "句中的程式碼"
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "到程式碼區，再到複製鈕"
+    },
+    {
+      "keys": "←／→",
+      "action": "左右捲動"
+    }
+  ],
+  "example": "<div class=\"cod one\"><span class=\"cod-s\" aria-hidden=\"true\">$</span><pre class=\"cod-p\" tabindex=\"0\" role=\"region\" aria-label=\"指令\"><code><span class=\"cod-n\">npm i …</span></code></pre><span class=\"cod-c\"><button class=\"b2 ico gh cpy\" type=\"button\" aria-label=\"複製指令\">…</button><output class=\"cpy-s sr-t\"></output></span></div>"
+}

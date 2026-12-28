@@ -1,0 +1,115 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "file-list",
+  "title": "檔案項目",
+  "tier": "logic",
+  "logic": "core/filelist.ts",
+  "description": "附件或下載清單：檔名、類型、大小；失敗寫出原因並提供重試。單行版太長時省略中段，副檔名一定看得到。按了操作後那一列消失時，焦點移到相鄰的一列。",
+  "use": "案件附件、報表下載；輸入框上方的已選檔案。",
+  "instead": [
+    {
+      "when": "正在上傳",
+      "use": "upload"
+    },
+    {
+      "when": "很多欄位要排序",
+      "use": "data-table"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".fli-l",
+      "element": "ul",
+      "classes": {
+        "fli-l": "清單"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "item",
+      "selector": ".fli",
+      "element": "li",
+      "classes": {
+        "fli": "一個檔案",
+        "sm": "單行",
+        "go": "整列可點",
+        "fail": "失敗",
+        "dis": "停用"
+      }
+    },
+    {
+      "name": "icon",
+      "selector": ".fli-i",
+      "element": "span",
+      "classes": {
+        "fli-i": "類型圖示或縮圖"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "body",
+      "selector": ".fli-b",
+      "element": "span",
+      "classes": {
+        "fli-b": "檔名與說明"
+      }
+    },
+    {
+      "name": "name",
+      "selector": ".fli-n",
+      "element": "span",
+      "classes": {
+        "fli-n": "檔名"
+      }
+    },
+    {
+      "name": "actions",
+      "selector": ".fli-a",
+      "element": "span",
+      "classes": {
+        "fli-a": "操作"
+      }
+    },
+    {
+      "name": "action",
+      "selector": ".fli-a > button",
+      "element": "button",
+      "classes": {
+        "b2": "次要按鈕",
+        "ico": "只有圖示",
+        "gh": "透明底"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      },
+      "label": "動作＋檔名"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "檔名（可點時）、操作按鈕"
+    }
+  ],
+  "example": "<ul class=\"fli-l\" aria-label=\"附件\"><li class=\"fli\"><span class=\"fli-i\" aria-hidden=\"true\">…</span><span class=\"fli-b\"><span class=\"fli-n\"><span>單線圖_v3</span><span>.pdf</span></span><small>PDF・2.4 MB</small></span><span class=\"fli-a\"><button type=\"button\" class=\"b2 ico gh\" aria-label=\"下載 單線圖_v3.pdf\">…</button></span></li></ul>"
+}

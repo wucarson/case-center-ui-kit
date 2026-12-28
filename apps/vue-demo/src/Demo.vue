@@ -7,6 +7,7 @@ import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-vue';
 import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-vue';
 import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-vue';
 import { AlertList, RefreshStatus, StatusGrid } from '@wucarson/amoebic-vue';
+import { Avatar, Card, Code, CodeBlock, FileList, Link, Pager, Toc } from '@wucarson/amoebic-vue';
 import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-vue';
 import { Banner, NumberInput, ScrollArea } from '@wucarson/amoebic-vue';
 import { BackToTop, Divider, Editable, Expand, Label, Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson/amoebic-vue';
@@ -63,6 +64,12 @@ const badgeTable = (p: Record<string, any>) => { const { badge, ...rest } = p; r
 /** 展示頁：把 shared/cases.ts 的每個案例用元件畫出來，給 tools/compare.mjs 截圖比對 */
 // 分隔欄：first／second 是兩欄的文字，外面包展示牆的面板樣式
 const splitCase = (p: Record<string, any>) => { const { first, second, ...rest } = p; return h(Splitter, rest as any, { first: () => h('div', { style: SPLIT_PANE }, first), second: () => h('div', { style: SPLIT_PANE }, second) }); };
+// 內容與導覽：act／foot＝按鈕文字；before／after＝句子前後的文字；click＝可點
+const cardCase = ({ body, act, foot, ...p }: any) => h(Card, p, { ...(body && { default: () => body }), ...(act && { actions: () => h(Button, { variant: 'outline' }, () => act) }), ...(foot && { footer: () => h(Button, { variant: 'outline' }, () => foot) }) });
+const linkCase = ({ text, before, after, ...p }: any) => (before ? h('p', { class: 'lnk-p' }, [before, h(Link, p, () => text), after]) : h(Link, p, () => text));
+const avatarCase = ({ click, ...p }: any) => h(Avatar, { ...p, ...(click && { onClick: () => {} }) });
+const codeCase = ({ inline, ...p }: any) => (inline ? h('p', { class: 'lnk-p' }, ['把 ', h(Code, null, () => 'staleAfter'), ' 設成 ', h(Code, null, () => '60'), ' 秒。']) : h(CodeBlock, p));
+for (const f of [cardCase, linkCase, avatarCase, codeCase]) (f as any).inheritAttrs = false;
 const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   button: () => Button,
   switch: () => Switch,
@@ -115,6 +122,13 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   'status-grid': () => StatusGrid,
   'alert-list': () => AlertList,
   'refresh-status': () => RefreshStatus,
+  card: () => cardCase as unknown as Component,
+  link: () => linkCase as unknown as Component,
+  avatar: () => avatarCase as unknown as Component,
+  'file-list': () => FileList,
+  'code-block': () => codeCase as unknown as Component,
+  toc: () => Toc,
+  pager: () => Pager,
   heatmap: () => Heatmap,
   countdown: () => Countdown,
   odometer: () => Odometer,

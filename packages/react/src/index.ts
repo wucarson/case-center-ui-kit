@@ -61,6 +61,7 @@ export { ScrollArea, type ScrollAreaProps } from './ScrollArea';
 export { NumberInput, type NumberInputProps } from './NumberInput';
 export { Label, type LabelProps } from './Label';
 export { Divider, type DividerProps } from './Divider';
+export { CardSection, CardSections, type CardSectionProps, type CardSectionsProps } from './CardSections';
 export { Editable, type EditableProps } from './Editable';
 export { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText, type ToolbarButtonProps, type ToolbarProps } from './Toolbar';
 export { Expand, type ExpandProps } from './Expand';

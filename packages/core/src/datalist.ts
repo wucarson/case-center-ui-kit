@@ -3,7 +3,7 @@
  */
 import { cx } from './dom';
 
-export interface DataItem { label: string; value?: string | number | null }
+export interface DataItem { label: string; value?: string | number | null; /** 單位：12px 灰字，接在值後面 */ unit?: string }
 /** ruled＝每列之間細線；cols＝（dli-cols）欄位在上、值在下並自動分欄 */
 /** 數值大小：lg＝16px（左右排的摘要）、xl＝20px（多欄堆疊的重點數值）；不給＝和欄位名稱一樣 */
 export type DataValueSize = 'lg' | 'xl';

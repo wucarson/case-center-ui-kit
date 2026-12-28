@@ -85,6 +85,8 @@ export { default as ScrollArea } from './ScrollArea.vue';
 export { default as NumberInput } from './NumberInput.vue';
 export { default as Label } from './Label.vue';
 export { default as Divider } from './Divider.vue';
+export { default as CardSections } from './CardSections.vue';
+export { default as CardSection } from './CardSection.vue';
 export { default as Editable } from './Editable.vue';
 export { default as Toolbar } from './Toolbar.vue';
 export { default as ToolbarButton } from './ToolbarButton.vue';

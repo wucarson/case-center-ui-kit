@@ -1401,11 +1401,11 @@
       ],
       [
         "數值放大 Large",
-        "<dl class=\"dli dli-lg\"><div><dt>今日發電</dt><dd>3,482 kWh</dd></div><div><dt>平均風速</dt><dd>3.2 m/s</dd></div><div><dt>大氣溫度</dt><dd>28.4 °C</dd></div></dl>"
+        "<dl class=\"dli dli-lg\"><div><dt>今日發電</dt><dd>3,482 <small>kWh</small></dd></div><div><dt>平均風速</dt><dd>3.2 <small>m/s</small></dd></div><div><dt>大氣溫度</dt><dd>28.4 <small>°C</small></dd></div></dl>"
       ],
       [
         "數值放大 XL",
-        "<dl class=\"dli dli-cols dli-xl\"><div><dt>今日發電</dt><dd>3,482 kWh</dd></div><div><dt>平均風速</dt><dd>3.2 m/s</dd></div><div><dt>大氣溫度</dt><dd>28.4 °C</dd></div><div><dt>備註</dt><dd class=\"none\"><span aria-hidden=\"true\">—</span><span class=\"sr-t\">未填</span></dd></div></dl>"
+        "<dl class=\"dli dli-cols dli-xl\"><div><dt>今日發電</dt><dd>3,482 <small>kWh</small></dd></div><div><dt>平均風速</dt><dd>3.2 <small>m/s</small></dd></div><div><dt>大氣溫度</dt><dd>28.4 <small>°C</small></dd></div><div><dt>備註</dt><dd class=\"none\"><span aria-hidden=\"true\">—</span><span class=\"sr-t\">未填</span></dd></div></dl>"
       ]
     ],
     "states": []
@@ -1731,6 +1731,25 @@
         "<span class=\"lbl sm pill pri\"><span>Beta</span></span>"
       ]
     ]
+  },
+  "card-sections": {
+    "title": "卡片分區",
+    "wide": true,
+    "variants": [
+      [
+        "淡底 Soft",
+        "<div class=\"sect soft\" data-cols=\"2\"><section class=\"sect-i\"><header class=\"sect-h\"><h3>發電</h3><span class=\"sect-x\">今日</span></header><dl class=\"dli dli-cols dli-lg\" style=\"--dli-col:88px\"><div><dt>目前功率</dt><dd>426 <small>kW</small></dd></div><div><dt>發電量</dt><dd>1,284 <small>kWh</small></dd></div></dl></section><section class=\"sect-i\"><header class=\"sect-h\"><h3>儲能</h3><span class=\"sect-x\">電池 A</span></header><dl class=\"dli dli-cols dli-lg\" style=\"--dli-col:88px\"><div><dt>剩餘電量</dt><dd>78 <small>%</small></dd></div><div><dt>充電功率</dt><dd>120 <small>kW</small></dd></div></dl></section></div>"
+      ],
+      [
+        "細線 Line",
+        "<div class=\"sect line\"><section class=\"sect-i\"><header class=\"sect-h\"><h3>發電</h3><span class=\"sect-x\">今日</span></header><dl class=\"dli dli-cols dli-lg\" style=\"--dli-col:88px\"><div><dt>目前功率</dt><dd>426 <small>kW</small></dd></div><div><dt>發電量</dt><dd>1,284 <small>kWh</small></dd></div></dl></section><section class=\"sect-i\"><header class=\"sect-h\"><h3>儲能</h3><span class=\"sect-x\">電池 A</span></header><dl class=\"dli dli-cols dli-lg\" style=\"--dli-col:88px\"><div><dt>剩餘電量</dt><dd>78 <small>%</small></dd></div><div><dt>充電功率</dt><dd>120 <small>kW</small></dd></div></dl></section></div>"
+      ],
+      [
+        "只留間距 Plain",
+        "<div class=\"sect plain\"><section class=\"sect-i\"><header class=\"sect-h\"><h3>發電</h3><span class=\"sect-x\">今日</span></header><dl class=\"dli dli-cols dli-lg\" style=\"--dli-col:88px\"><div><dt>目前功率</dt><dd>426 <small>kW</small></dd></div><div><dt>發電量</dt><dd>1,284 <small>kWh</small></dd></div></dl></section><section class=\"sect-i\"><header class=\"sect-h\"><h3>儲能</h3><span class=\"sect-x\">電池 A</span></header><dl class=\"dli dli-cols dli-lg\" style=\"--dli-col:88px\"><div><dt>剩餘電量</dt><dd>78 <small>%</small></dd></div><div><dt>充電功率</dt><dd>120 <small>kW</small></dd></div></dl></section></div>"
+      ]
+    ],
+    "states": []
   },
   "divider": {
     "title": "分隔線",

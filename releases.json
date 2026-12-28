@@ -1,5 +1,53 @@
 [
   {
+    "version": "0.18.0",
+    "date": "2026-12-28",
+    "title": "多選欄位可以打開，描述清單可以放大數值",
+    "summary": "修正表單裡的多選、手機上的表格與沒有門檻的儀表；描述清單、堆疊圖多了尺寸選項，標題字級補齊 16、20、24px。",
+    "highlights": [
+      {
+        "type": "new",
+        "text": "[描述清單](#data-list)可以放大數值：valueSize 給 lg（16px）或 xl（20px）。"
+      },
+      {
+        "type": "new",
+        "text": "[堆疊圖](#stacked-chart)可以用 height 設高度，同一列卡片能等高。"
+      },
+      {
+        "type": "new",
+        "text": "新增標題字級 --text-heading-sm、md、lg（16、20、24px），給卡片、區塊和頁面標題用。"
+      },
+      {
+        "type": "fix",
+        "text": "[多選下拉](#multi-select)放在表單欄位裡可以打開了，並顯示已選數量。"
+      },
+      {
+        "type": "fix",
+        "text": "[資料表格](#data-table)在手機上不再藏掉第 3 欄；自己給欄寬的表格保留所有欄位。"
+      },
+      {
+        "type": "fix",
+        "text": "[儀表](#gauge)、[量表](#meter)沒給門檻時只顯示數值，不再寫「正常」。"
+      }
+    ],
+    "details": [
+      {
+        "packages": [
+          "@wucarson/amoebic-react",
+          "@wucarson/amoebic-vue",
+          "@wucarson/amoebic-angular",
+          "@wucarson/amoebic-styles",
+          "@wucarson/amoebic-tokens",
+          "@wucarson/amoebic-core"
+        ],
+        "notes": "### Minor Changes\n\n- bbad79a: 多選欄位可以打開、描述清單數值放大、標題字級補齊\n\n  - 多選下拉：放在表單欄位（FormField）裡可以打開了，並顯示已選數量；不用再給 `inField`。\n  - 描述清單：新增 `valueSize`（`lg` 16px、`xl` 20px），重點數值比欄位名稱明顯。\n  - 堆疊圖：新增 `height`，同一列卡片可以等高。\n  - 儀表、量表：沒給門檻時只顯示數值，不再寫「正常」。\n  - 資料表格：手機上不再藏掉第 3 欄；自己給欄寬（`cols`）的表格保留所有欄位。\n  - Token：新增 `--text-heading-sm`（16px）、`--text-heading-md`（20px）、`--text-heading-lg`（24px）。\n  - 樣式檔移除元件牆更新紀錄頁的樣式。"
+      }
+    ],
+    "items": [
+      "多選欄位可以打開、描述清單數值放大、標題字級補齊"
+    ]
+  },
+  {
     "version": "0.17.0",
     "date": "2026-12-24",
     "title": "表格與圖表加入載入、失敗與沒有資料的畫面",

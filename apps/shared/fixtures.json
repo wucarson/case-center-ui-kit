@@ -2373,12 +2373,24 @@
     "wide": false,
     "variants": [
       [
-        "多個條件",
+        "預設 Default",
         "<div class=\"chips\"><span class=\"chip\">狀態：進行中<u><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></u></span><span class=\"chip\">設計部<u><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></u></span><span class=\"chip\">本月到期<u><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></u></span></div>"
       ],
       [
         "一個條件",
         "<div class=\"chips\"><span class=\"chip\">設計部<u><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></u></span></div>"
+      ],
+      [
+        "膠囊 Pill",
+        "<div class=\"chips pill\"><span class=\"chip\">狀態：進行中<u><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></u></span><span class=\"chip\">設計部<u><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></u></span><span class=\"chip\">本月到期<u><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></u></span></div>"
+      ],
+      [
+        "圓角 Rounded",
+        "<div class=\"chips rd\"><span class=\"chip\">狀態：進行中<u><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></u></span><span class=\"chip\">設計部<u><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></u></span><span class=\"chip\">本月到期<u><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></u></span></div>"
+      ],
+      [
+        "小圓角 Square",
+        "<div class=\"chips sq\"><span class=\"chip\">狀態：進行中<u><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></u></span><span class=\"chip\">設計部<u><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></u></span><span class=\"chip\">本月到期<u><svg class=\"ic\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></u></span></div>"
       ]
     ],
     "states": [

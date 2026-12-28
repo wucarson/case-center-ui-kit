@@ -591,6 +591,9 @@ export const CASES: Record<string, Case[]> = {
   'filter-chips': [
     { id: 'v0', props: { items: ['狀態：進行中', '設計部', '本月到期'] } },
     { id: 'v1', props: { items: ['設計部'] } },
+    { id: 'v2', props: { items: ['狀態：進行中', '設計部', '本月到期'], shape: 'pill' } },
+    { id: 'v3', props: { items: ['狀態：進行中', '設計部', '本月到期'], shape: 'rounded' } },
+    { id: 'v4', props: { items: ['狀態：進行中', '設計部', '本月到期'], shape: 'square' } },
     { id: 's0', props: { items: ['狀態：進行中', '設計部'] } },
     { id: 's1', props: { items: ['狀態：進行中', '設計部'] }, interact: { type: 'hover', selector: '.chip:nth-child(1) u' } },
   ],

@@ -18,7 +18,10 @@
       "selector": ".chips",
       "element": "div",
       "classes": {
-        "chips": "篩選標籤"
+        "chips": "篩選標籤",
+        "pill": "膠囊",
+        "rd": "圓角",
+        "sq": "小圓角"
       },
       "attrs": {
         "role": {

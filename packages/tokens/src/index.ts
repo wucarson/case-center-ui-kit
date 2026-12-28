@@ -80,6 +80,7 @@ export const tokens = {
     tile: "12px",
     card: "20px",
     pill: "999px",
+    tag: "8px",
   },
   shadow: {
     light: {

@@ -4,6 +4,9 @@
  */
 import { cx } from './dom';
 
+/** 圓角：不給＝跟著全站的標籤形狀（--radius-tag）；pill 膠囊、rounded 圓角、square 小圓角 */
+export type ChipShape = 'pill' | 'rounded' | 'square';
+export const chipsClass = (shape?: ChipShape) => cx('chips', shape === 'pill' && 'pill', shape === 'rounded' && 'rd', shape === 'square' && 'sq');
 export const chipClass = () => cx('chip');
 export const chipRemoveLabel = (label: string) => `移除篩選：${label}`;
 export const chipsLabel = '目前的篩選條件';

@@ -1,6 +1,6 @@
 import { Component, Directive, ElementRef, computed, effect, inject, input, model, untracked } from '@angular/core';
 import { focusNth } from '@wucarson/amoebic-core/choice';
-import { chipExit, chipFocusAfter, chipRemoveLabel, chipsLabel, withoutAt } from '@wucarson/amoebic-core/chips';
+import { chipExit, chipFocusAfter, chipRemoveLabel, chipsLabel, withoutAt, type ChipShape } from '@wucarson/amoebic-core/chips';
 import { isActivateKey } from '@wucarson/amoebic-core/dom';
 import {
   countUp, numText, legendDotStyle, segmentBarLabel, segmentStyle, segmentTotal, statClass, statsStyle, type BarSegment, type StatItem,
@@ -146,12 +146,14 @@ const X = '<path d="M6 6l12 12M18 6L6 18"/>';
 @Component({
   selector: '[ccFilterChips]',
   imports: [SvgPath],
-  host: { class: 'chips', role: 'list', '[attr.aria-label]': 'ariaLabel() ?? listLabel' },
+  host: { class: 'chips', '[class.pill]': "shape() === 'pill'", '[class.rd]': "shape() === 'rounded'", '[class.sq]': "shape() === 'square'", role: 'list', '[attr.aria-label]': 'ariaLabel() ?? listLabel' },
   template: `@for (t of items(); track t; let i = $index) {<span class="chip" role="listitem">{{ t }}<u role="button" tabindex="0" [attr.aria-label]="removeLabel(t)" (click)="remove(i, false)" (keydown)="onKey($event, i)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" [ccPath]="x"></svg></u></span>}`,
 })
 export class FilterChips {
   /** 目前套用的條件 */
   readonly items = model.required<string[]>();
+  /** 圓角：不給＝跟著全站的標籤形狀（--radius-tag）；pill 膠囊、rounded 圓角、square 小圓角 */
+  readonly shape = input<ChipShape>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
 
   protected readonly x = X;

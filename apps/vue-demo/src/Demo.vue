@@ -10,12 +10,13 @@ import { AlertList, RefreshStatus, StatusGrid } from '@wucarson/amoebic-vue';
 import { Avatar, Card, Code, CodeBlock, FileList, Link, Pager, Toc } from '@wucarson/amoebic-vue';
 import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-vue';
 import { Banner, NumberInput, ScrollArea } from '@wucarson/amoebic-vue';
-import { BackToTop, Divider, Editable, Expand, Label, Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson/amoebic-vue';
+import { BackToTop, CardSection, CardSections, Divider, Editable, Expand, Label, Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson/amoebic-vue';
 
 // Master UI 第一批
 const labelOf = (p: Record<string, any>) => { const { text, ...rest } = p; return h(Label, rest as any, () => text); };
 const labelCase = (p: Record<string, any>) => (p.items ? h('div', { class: 'lbls' }, p.items.map(labelOf)) : labelOf(p));
 const ink = { style: 'color:var(--ink)' };
+const sectionsCase = ({ sections, ...p }: Record<string, any>) => h(CardSections, p as any, () => sections.map((s: any) => h(CardSection, { key: s.heading, heading: s.heading, extra: s.extra }, () => h(DataList, { items: s.items, stacked: true, valueSize: 'lg', style: '--dli-col:88px' } as any))));
 const dividerCase = (p: Record<string, any>) => (p.kind === 'rows' ? [h('span', '基本資料'), h(Divider), h('span', '聯絡方式')]
   : p.kind === 'stats' ? [h('span', ['今日發電 ', h('b', ink, '1,284 kWh')]), h(Divider, { vertical: true }), h('span', ['可用率 ', h('b', ink, '99.2%')])] : h(Divider, p as any));
 const editableCase = (p: Record<string, any>) => { const { value, maxLength, ...rest } = p; return h(Editable, { ...rest, modelValue: value, maxlength: maxLength } as any); };
@@ -139,6 +140,7 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   'command-palette': () => CommandPalette,
   splitter: () => splitCase as unknown as Component,
   label: () => labelCase as unknown as Component,
+  'card-sections': () => sectionsCase as unknown as Component,
   divider: () => dividerCase as unknown as Component,
   editable: () => editableCase as unknown as Component,
   toolbar: () => toolbarCase as unknown as Component,

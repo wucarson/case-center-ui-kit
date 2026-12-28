@@ -60,7 +60,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 區塊標題＋動作（section-actions） | `.ly-panel-head`＋`Button` | 卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。 |
 | 表單操作列（form-actions） | `Button`＋`Button` | 表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。 |
 
-## 元件（81 個）
+## 元件（82 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
 |---|---|---|---|
 | 摺疊面板（accordion） | `Accordion` | 常見問題、設定分組；次要、不必一次看完的內容。 | 每列都要看 → 直接展開寫在頁面上；切換不同內容 → `Tabs` |
@@ -73,6 +73,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 麵包屑（breadcrumb） | `Breadcrumb` | 兩層以上的頁面：詳情頁、設定子頁。 | 只有一層 → 不放；同層切換 → `Tabs` |
 | 按鈕（button） | `Button` | 執行一個動作：儲存、送出、取消、刪除。一個畫面只放一個主要按鈕。 | 前往另一頁，而且是句子的一部分 → 連結；立即切換開或關 → `Switch` |
 | 提示訊息（callout） | `Callout` | 說明、提醒、載入失敗等需要留在頁面上的訊息。 | 操作結果的短暫回饋 → `Toaster` |
+| 卡片分區（card-sections） | `CardSections` | 一張卡片有兩組以上的資料，例：發電、儲能、日照、天氣。 | 只有一組資料 → 直接放在卡片裡；只需要一條線 → `Divider`；分組可以收合 → `Accordion` |
 | 卡片（card） | `Card` | 案場、專案、報表的入口；一組內容要和其他內容分開。 | 很多筆、要比較欄位 → `DataTable` |
 | 核取方塊（checkbox） | `Checkbox`、`CheckboxList` | 從清單中勾選多個項目，送出後才生效。 | 切換後立即生效 → `Switch`；只能選一個 → `RadioGroup` |
 | 程式碼區塊（code-block） | `CodeBlock` | 安裝說明、API 文件、設定檔。 | 編號、金鑰這類單一值 → `Copy`；快捷鍵 → `Kbd` |

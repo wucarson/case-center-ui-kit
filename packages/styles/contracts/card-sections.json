@@ -1,0 +1,61 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "card-sections",
+  "title": "卡片分區",
+  "tier": "logic",
+  "logic": "core/cardsections.ts",
+  "description": "卡片裡的分組：小標＋內容。樣式設在外層，一張卡片只用一種：soft 淡底、line 細線、plain 只留間距；data-cols 最多 2–3 欄，每欄至少 --sect-min（預設 220px），放不下自動換行。字級：數值 16 > 小標 14 > 欄位名稱、來源、單位 12。小標是標題層級，不做成地標，避免讀屏一次念出太多區域。",
+  "use": "一張卡片有兩組以上的資料，例：發電、儲能、日照、天氣。",
+  "instead": [
+    {
+      "when": "只有一組資料",
+      "use": "直接放在卡片裡"
+    },
+    {
+      "when": "只需要一條線",
+      "use": "divider"
+    },
+    {
+      "when": "分組可以收合",
+      "use": "accordion"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".sect",
+      "element": "div",
+      "classes": {
+        "sect": "卡片分區",
+        "soft": "淡底：來源不同、各自獨立",
+        "line": "細線：同一來源連續的分組",
+        "plain": "只留間距：組數與項目都少"
+      }
+    },
+    {
+      "name": "section",
+      "selector": ".sect-i",
+      "element": "section",
+      "classes": {
+        "sect-i": "一區"
+      }
+    },
+    {
+      "name": "header",
+      "selector": ".sect-h",
+      "element": "header",
+      "classes": {
+        "sect-h": "小標列"
+      }
+    },
+    {
+      "name": "extra",
+      "selector": "span.sect-x",
+      "element": "span",
+      "classes": {
+        "sect-x": "右側：來源、單位或一個操作"
+      }
+    }
+  ],
+  "example": "<div class=\"sect soft\" data-cols=\"2\"><section class=\"sect-i\"><header class=\"sect-h\"><h3>發電</h3><span class=\"sect-x\">今日</span></header>內容</section><section class=\"sect-i\"><header class=\"sect-h\"><h3>儲能</h3></header>內容</section></div>"
+}

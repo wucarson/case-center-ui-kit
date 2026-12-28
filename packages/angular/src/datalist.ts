@@ -10,7 +10,7 @@ export type { DataItem };
 @Component({
   selector: 'dl[ccDataList]',
   host: { '[class]': 'cls()' },
-  template: `@for (it of items(); track $index) {<div><dt>{{ it.label }}</dt>@if (empty(it.value)) {<dd class="none"><span aria-hidden="true">—</span><span class="sr-t">{{ emptyText }}</span></dd>} @else {<dd>{{ it.value }}</dd>}</div>}`,
+  template: `@for (it of items(); track $index) {<div><dt>{{ it.label }}</dt>@if (empty(it.value)) {<dd class="none"><span aria-hidden="true">—</span><span class="sr-t">{{ emptyText }}</span></dd>} @else {<dd>{{ it.unit ? it.value + ' ' : it.value }}@if (it.unit) {<small>{{ it.unit }}</small>}</dd>}</div>}`,
 })
 export class DataList {
   readonly items = input.required<DataItem[]>();

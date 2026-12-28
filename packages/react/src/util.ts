@@ -12,7 +12,8 @@ export function styleOf(style?: string | CSSProperties): CSSProperties | undefin
   return Object.fromEntries(
     style.split(';').filter(Boolean).map((d) => {
       const [k, ...v] = d.split(':');
-      return [k.trim().replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), v.join(':').trim()];
+      const key = k.trim();   // --開頭是 CSS 變數，名稱照原樣
+      return [key.startsWith('--') ? key : key.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), v.join(':').trim()];
     }),
   );
 }

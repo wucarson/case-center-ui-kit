@@ -190,6 +190,7 @@ npm run pack:check         # 安裝測試：打包後裝進全新專案，檢查
 cd tools && node export.mjs          # 展示牆改了之後：匯出樣式、token、比對樣本到套件
 cd tools && node compare.mjs react   # 逐像素比對（react｜vue｜angular）
 cd tools && node form-check.mjs react     # 表單整合（react｜vue｜angular）：綁定、改值、寫入、停用、碰過、重設、送出
+cd tools && node live-check.mjs react     # 戰情室元件操作：篩選、方向鍵、確認後焦點、新告警不跳動、自動更新狀態
 ```
 
 ### 更新紀錄

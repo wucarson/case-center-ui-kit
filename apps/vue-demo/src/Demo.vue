@@ -6,6 +6,7 @@ import { BarChart, LineChart, PieChart, StackedChart } from '@wucarson/amoebic-v
 import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-vue';
 import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-vue';
 import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-vue';
+import { AlertList, RefreshStatus, StatusGrid } from '@wucarson/amoebic-vue';
 import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-vue';
 import { Banner, NumberInput, ScrollArea } from '@wucarson/amoebic-vue';
 import { BackToTop, Divider, Editable, Expand, Label, Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson/amoebic-vue';
@@ -111,6 +112,9 @@ const RENDER: Record<string, (p: Record<string, unknown>) => Component> = {
   meter: () => meterCase as unknown as Component,
   'data-list': () => DataList,
   uptime: () => Uptime,
+  'status-grid': () => StatusGrid,
+  'alert-list': () => AlertList,
+  'refresh-status': () => RefreshStatus,
   heatmap: () => Heatmap,
   countdown: () => Countdown,
   odometer: () => Odometer,

@@ -161,6 +161,19 @@ export const TOP_BOX = 'width:100%;max-width:360px;height:160px';
 export const TOP_LIST = 'margin:0;padding:8px 12px 8px 36px;font-size:13px;line-height:2;color:var(--ink)';
 export const TOP_ROWS = ['A-1042 逆變器溫度過高', 'A-1041 通訊中斷 3 分鐘', 'A-1040 日照計讀值異常', 'A-1039 電表回傳延遲', 'A-1038 逆變器重新啟動', 'A-1037 直流側絕緣偏低', 'A-1036 排程巡檢完成', 'A-1035 監控主機更新', 'A-1034 風速計校正完成', 'A-1033 告警門檻調整', 'A-1032 電池櫃溫度回穩', 'A-1031 每日報表產出', 'A-1030 案場連線恢復', 'A-1029 逆變器韌體更新'];
 
+// 戰情室元件的示意資料（和展示牆樣本相同）
+type SgdEv = Record<number, [string, string]>;
+const SGD_EV: SgdEv = { 3: ['bad', '86°C'], 7: ['warn', '72°C'], 14: ['off', ''] };
+const SGD = (n: number, ev: SgdEv = {}, bare = false) => Array.from({ length: n }, (_, i) => { const [status, value] = ev[i + 1] ?? ['ok', `${41 + (i * 7) % 9}°C`], name = `INV-${String(i + 1).padStart(2, '0')}`; return { id: name, name, status, value: bare ? '' : value }; });
+const SGD4 = { label: '逆變器狀態', items: SGD(4, { 3: ['bad', ''] }, true), showCounts: false };
+const ALM = [
+  { id: 'a1', level: 'bad', title: '通訊中斷', source: '南區案場・INV-03', time: '6 分鐘前', count: 12 },
+  { id: 'a2', level: 'warn', title: '饋線 F-12 負載 91%', source: '一號變電站', time: '9 分鐘前' },
+  { id: 'a3', level: 'warn', title: '逆變器效率偏低', source: '三號太陽能場・INV-07', time: '18 分鐘前', ackedBy: '李小美' },
+  { id: 'a4', level: 'bad', title: '電池櫃 B-01 溫度過高', source: '二號儲能站', time: '42 分鐘前', ackedBy: '王小明', restoredAt: '14:12' },
+];
+const ALM_P = (items: unknown[], more = {}) => ({ label: '即時告警', items, ...more });
+
 export const CASES: Record<string, Case[]> = {
   label: [
     { id: 'v0', props: { items: [{ text: '前端', icon: 'tag', count: 12 }, { text: '後端', icon: 'tag', count: 8 }, { text: '設計' }] } },
@@ -700,6 +713,36 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v1', props: { label: '官網 API', summary: '可用率 99.81%・目前正常', days: UPT_DAYS(30, { 9: ['down', '中斷 6 分鐘'], 17: ['deg', '回應變慢 1 小時'] }, 0) } },
     { id: 'v2', props: { label: '會員服務', summary: '可用率 99.99%', size: 'sm', showRange: false, days: UPT_DAYS(90, { 40: ['deg', '回應變慢 25 分鐘'] }, 0) } },
     { id: 's0', props: { label: '官網 API', summary: '可用率 100%・監測 60 天', days: UPT_DAYS(90, undefined, 30) } },
+  ],
+  'status-grid': [
+    { id: 'v0', props: { label: '逆變器狀態', items: SGD(24, SGD_EV) } },
+    { id: 'v1', props: { label: '逆變器狀態', size: 'sm', items: SGD(120, { 17: ['bad', '86°C'], 42: ['warn', '71°C'], 43: ['warn', '73°C'], 88: ['off', ''] }) } },
+    { id: 'v2', props: { label: '逆變器狀態', size: 'lg', items: SGD(10, { 3: ['bad', '86°C'], 7: ['warn', '72°C'], 9: ['off', ''] }) } },
+    { id: 'v3', props: { label: '逆變器狀態', filter: 'bad', items: SGD(24, SGD_EV) } },
+    { id: 'v4', props: { label: '逆變器狀態', sort: 'severity', items: SGD(12, { 3: ['bad', '86°C'], 7: ['warn', '72°C'], 11: ['off', ''] }) } },
+    { id: 's0', props: SGD4, interact: { type: 'hover', selector: 'li:nth-child(2) .sgd-c' } },
+    { id: 's1', props: SGD4, interact: { type: 'focus', selector: 'li:nth-child(3) .sgd-c' } },
+    { id: 's2', props: { ...SGD4, selected: 'INV-03' } },
+    { id: 's3', props: { label: '逆變器狀態', items: SGD(4) } },
+  ],
+  // v2（有新告警）要捲動後才出現，由操作測試檢查
+  'alert-list': [
+    { id: 'v0', props: ALM_P(ALM) },
+    { id: 'v1', props: ALM_P(ALM, { size: 'sm' }) },
+    { id: 'v3', props: ALM_P([{ ...ALM[0], restoredAt: '14:31' }]) },
+    { id: 'v4', props: ALM_P(ALM.slice(0, 3)), wrap: 'width:300px;max-width:100%' },
+    { id: 's0', props: ALM_P([{ ...ALM[0], count: 1 }]) },
+    { id: 's1', props: ALM_P([ALM[1]]) },
+    { id: 's2', props: ALM_P([ALM[2]]) },
+    { id: 's3', props: ALM_P([ALM[3]]) },
+  ],
+  'refresh-status': [
+    { id: 'v0', props: { age: 5 } },
+    { id: 'v1', props: { age: 5, loading: true } },
+    { id: 'v2', props: { age: 200 } },
+    { id: 'v3', props: { age: 200, online: false, retryIn: 20 } },
+    { id: 'v4', props: { age: 5, paused: true } },
+    { id: 's0', props: { age: 200, online: false }, interact: { type: 'focus', selector: '.frs-b' } },
   ],
   heatmap: [
     { id: 'v0', props: HM_CAL() },

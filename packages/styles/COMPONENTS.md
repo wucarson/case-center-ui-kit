@@ -1388,7 +1388,7 @@ tabs = computed<DetailTabItem[]>(() => [
 ### HTML 結構（class 對應 components.css）
 ```html
 <div class="lg cell-lg"><span><i style="--c:var(--success)"></i>正常</span><span><i style="--c:var(--warn)"></i>接近上限</span><span><i style="--c:var(--danger)"></i>過載</span></div>
-      <div class="pf" role="img" aria-label="電力潮流：發電廠到變電站 92 MW、負載 51%（正常）；變電站到工業區 44 MW、負載 55%（正常）；變電站到住宅區 48 MW、負載 64%（正常）。母線電壓：發電廠 1.02 pu、儲能 1.00 pu、變電站 1.01 pu、工業區 1.00 pu、住宅區 0.99 pu。過載 0、電壓越限 0"><svg aria-hidden="true" viewBox="0 0 714 320"><g class="pf-w ok" style="--sw: 3.54px;"><path class="g" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="c" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="k" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="142" cy="72.5"></circle><circle class="pt" r="4" cx="287" cy="160"></circle><path class="h" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path></g><g class="pf-w ok" style="--sw: 2.48px;"><path class="g" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="c" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="k" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="72.5"></circle><path class="h" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path></g><g class="pf-w ok" style="--sw: 2.57px;"><path class="g" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="c" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="k" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 46, 227.746;"></path><path class="kh" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 10, 227.746;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M427,160 C499.5,160 499.5,256 572,256"></path></g><g class="pf-w off ok" style="--sw: 1.50px;"><path class="g" d="M142,256 C357,256 357,256 572,256"></path><path class="c" d="M142,256 C357,256 357,256 572,256"></path><path class="k" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 46, 476;"></path><path class="kh" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 10, 476;"></path><circle class="pt" r="4" cx="142" cy="256"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M142,256 C357,256 357,256 572,256"></path></g></svg><div class="pf-s" data-h="&lt;span&gt;60.00 Hz&lt;/span&gt;&lt;span class=&quot;&quot;&gt;過載 0&lt;/span&gt;&lt;span class=&quot;&quot;&gt;電壓越限 0&lt;/span&gt;&lt;span&gt;10:54:22&lt;/span&gt;"><span>60.00 Hz</span><span class="">過載 0</span><span class="">電壓越限 0</span><span>10:54:22</span></div><div class="pf-t"></div><div class="pf-n" data-n="gen" style="transform: translate(2px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></b><span>發電廠</span><small class="pq num">92 MW／20 MVar</small><small class="v num ok" data-h="351.9 kV・1.02 pu">351.9 kV・1.02 pu</small><i></i></div><div class="pf-n" data-n="sto" style="transform: translate(2px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 6h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm2 3v6h2V9H6Zm5 0v6h2V9h-2Z"></path><rect x="21" y="9" width="2" height="6" rx="1"></rect></svg></b><span>儲能</span><small class="pq num">待命</small><small class="v num ok" data-h="22.8 kV・1.00 pu">22.8 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="sub" style="transform: translate(287px, 126.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="8" rx="2"></rect><rect x="2" y="14" width="8" height="8" rx="2"></rect><rect x="14" y="14" width="8" height="8" rx="2"></rect><path d="M11 9h2v2h6v4h-2v-2H7v2H5v-4h6Z"></path></svg></b><span>變電站</span><small class="pq num"></small><small class="v num ok" data-h="162.6 kV・1.01 pu">162.6 kV・1.01 pu</small><i></i></div><div class="pf-n" data-n="ind" style="transform: translate(572px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 21V11l5 3v-3l5 3V7l8 4v10H3Zm3-4v2h3v-2H6Zm5 0v2h3v-2h-3Zm5 0v2h3v-2h-3Z"></path></svg></b><span>工業區</span><small class="pq num">44 MW／14 MVar</small><small class="v num ok" data-h="161.1 kV・1.00 pu">161.1 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="res" style="transform: translate(572px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 9-1.4 1.5L19 11v10h-5v-6h-4v6H5V11l-1.6 1.5L2 11Z"></path></svg></b><span>住宅區</span><small class="pq num">47 MW／15 MVar</small><small class="v num ok" data-h="159.4 kV・0.99 pu">159.4 kV・0.99 pu</small><i></i></div><span class="pf-l ok" data-h="92 MW" style="transform: translate(189.5px, 107.25px);">92 MW</span><span class="pf-l ok" data-h="44 MW" style="transform: translate(474.5px, 107.25px);">44 MW</span><span class="pf-l ok" data-h="48 MW" style="transform: translate(474.5px, 199px);">48 MW</span><span class="pf-l off" data-h="" style="transform: translate(350px, 256px);"></span></div>
+      <div class="pf" role="img" aria-label="電力潮流：發電廠到變電站 92 MW、負載 51%（正常）；變電站到工業區 44 MW、負載 55%（正常）；變電站到住宅區 48 MW、負載 64%（正常）。母線電壓：發電廠 1.02 pu、儲能 1.00 pu、變電站 1.01 pu、工業區 1.00 pu、住宅區 0.99 pu。過載 0、電壓越限 0"><svg aria-hidden="true" viewBox="0 0 714 320"><g class="pf-w ok" style="--sw: 3.54px;"><path class="g" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="c" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="k" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="142" cy="72.5"></circle><circle class="pt" r="4" cx="287" cy="160"></circle><path class="h" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path></g><g class="pf-w ok" style="--sw: 2.48px;"><path class="g" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="c" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="k" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="72.5"></circle><path class="h" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path></g><g class="pf-w ok" style="--sw: 2.57px;"><path class="g" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="c" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="k" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 46, 227.746;"></path><path class="kh" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 10, 227.746;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M427,160 C499.5,160 499.5,256 572,256"></path></g><g class="pf-w off ok" style="--sw: 1.50px;"><path class="g" d="M142,256 C357,256 357,256 572,256"></path><path class="c" d="M142,256 C357,256 357,256 572,256"></path><path class="k" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 46, 476;"></path><path class="kh" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 10, 476;"></path><circle class="pt" r="4" cx="142" cy="256"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M142,256 C357,256 357,256 572,256"></path></g></svg><div class="pf-s" data-h="&lt;span&gt;60.00 Hz&lt;/span&gt;&lt;span class=&quot;&quot;&gt;過載 0&lt;/span&gt;&lt;span class=&quot;&quot;&gt;電壓越限 0&lt;/span&gt;&lt;span&gt;11:52:45&lt;/span&gt;"><span>60.00 Hz</span><span class="">過載 0</span><span class="">電壓越限 0</span><span>11:52:45</span></div><div class="pf-t"></div><div class="pf-n" data-n="gen" style="transform: translate(2px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></b><span>發電廠</span><small class="pq num">92 MW／20 MVar</small><small class="v num ok" data-h="351.9 kV・1.02 pu">351.9 kV・1.02 pu</small><i></i></div><div class="pf-n" data-n="sto" style="transform: translate(2px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 6h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm2 3v6h2V9H6Zm5 0v6h2V9h-2Z"></path><rect x="21" y="9" width="2" height="6" rx="1"></rect></svg></b><span>儲能</span><small class="pq num">待命</small><small class="v num ok" data-h="22.8 kV・1.00 pu">22.8 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="sub" style="transform: translate(287px, 126.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="8" rx="2"></rect><rect x="2" y="14" width="8" height="8" rx="2"></rect><rect x="14" y="14" width="8" height="8" rx="2"></rect><path d="M11 9h2v2h6v4h-2v-2H7v2H5v-4h6Z"></path></svg></b><span>變電站</span><small class="pq num"></small><small class="v num ok" data-h="162.6 kV・1.01 pu">162.6 kV・1.01 pu</small><i></i></div><div class="pf-n" data-n="ind" style="transform: translate(572px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 21V11l5 3v-3l5 3V7l8 4v10H3Zm3-4v2h3v-2H6Zm5 0v2h3v-2h-3Zm5 0v2h3v-2h-3Z"></path></svg></b><span>工業區</span><small class="pq num">44 MW／14 MVar</small><small class="v num ok" data-h="161.1 kV・1.00 pu">161.1 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="res" style="transform: translate(572px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 9-1.4 1.5L19 11v10h-5v-6h-4v6H5V11l-1.6 1.5L2 11Z"></path></svg></b><span>住宅區</span><small class="pq num">47 MW／15 MVar</small><small class="v num ok" data-h="159.4 kV・0.99 pu">159.4 kV・0.99 pu</small><i></i></div><span class="pf-l ok" data-h="92 MW" style="transform: translate(189.5px, 107.25px);">92 MW</span><span class="pf-l ok" data-h="44 MW" style="transform: translate(474.5px, 107.25px);">44 MW</span><span class="pf-l ok" data-h="48 MW" style="transform: translate(474.5px, 199px);">48 MW</span><span class="pf-l off" data-h="" style="transform: translate(350px, 256px);"></span></div>
 ```
 
 ---
@@ -2226,6 +2226,153 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 ---
 
+## 狀態燈格（status-grid）
+
+一格一台設備的目前狀態：位置固定，正常安靜、異常才搶眼。
+
+- 實作來源（Angular 參考）：StatusGrid・Angular：ccStatusGrid
+- 使用時機：戰情室看所有設備、案場、機櫃；設備很多，要先找到哪台異常
+- 不要用：過去每天的狀態：用運作狀況條；每格是數量：用熱度格；要比較很多欄位：用表格
+- 狀態：正常、注意、異常、離線、篩選中、選中、三種尺寸
+- 無障礙：每格都有讀屏文字（名稱・狀態・數值），符號形狀也不同，不只靠顏色；整組一個 Tab 停留點，方向鍵、Home／End 移動；數量按鈕用 aria-pressed；被篩掉的格子停用
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body" id="sgd-d"><div class="sgd-w"><div class="sgd-f" role="group" aria-label="依狀態篩選"><button type="button" class="sgd-b" aria-pressed="false" data-s="bad"><i class="stm bad" aria-hidden="true"></i>異常<b>1</b></button><button type="button" class="sgd-b" aria-pressed="false" data-s="warn"><i class="stm warn" aria-hidden="true"></i>注意<b>1</b></button><button type="button" class="sgd-b" aria-pressed="false" data-s="off"><i class="stm off" aria-hidden="true"></i>離線<b>1</b></button><button type="button" class="sgd-b" aria-pressed="false" data-s="ok"><i class="stm" aria-hidden="true"></i>正常<b>21</b></button></div><ul class="sgd" aria-label="逆變器狀態"><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-01" tabindex="0"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-01</span><span class="sr-t">・正常・41°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-02" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-02</span><span class="sr-t">・正常・48°C</span></button></li><li><button type="button" class="sgd-c bad" aria-pressed="false" data-n="INV-03" tabindex="-1"><i class="stm bad" aria-hidden="true"></i><span class="sgd-n">INV-03</span><span class="sr-t">・異常・86°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-04" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-04</span><span class="sr-t">・正常・44°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-05" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-05</span><span class="sr-t">・正常・42°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-06" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-06</span><span class="sr-t">・正常・49°C</span></button></li><li><button type="button" class="sgd-c warn" aria-pressed="false" data-n="INV-07" tabindex="-1"><i class="stm warn" aria-hidden="true"></i><span class="sgd-n">INV-07</span><span class="sr-t">・注意・72°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-08" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-08</span><span class="sr-t">・正常・45°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-09" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-09</span><span class="sr-t">・正常・43°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-10" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-10</span><span class="sr-t">・正常・41°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-11" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-11</span><span class="sr-t">・正常・48°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-12" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-12</span><span class="sr-t">・正常・46°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-13" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-13</span><span class="sr-t">・正常・44°C</span></button></li><li><button type="button" class="sgd-c off" aria-pressed="false" data-n="INV-14" tabindex="-1"><i class="stm off" aria-hidden="true"></i><span class="sgd-n">INV-14</span><span class="sr-t">・離線</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-15" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-15</span><span class="sr-t">・正常・49°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-16" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-16</span><span class="sr-t">・正常・47°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-17" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-17</span><span class="sr-t">・正常・45°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-18" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-18</span><span class="sr-t">・正常・43°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-19" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-19</span><span class="sr-t">・正常・41°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-20" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-20</span><span class="sr-t">・正常・48°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-21" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-21</span><span class="sr-t">・正常・46°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-22" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-22</span><span class="sr-t">・正常・44°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-23" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-23</span><span class="sr-t">・正常・42°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-24" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-24</span><span class="sr-t">・正常・49°C</span></button></li></ul></div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 名稱格 Default：20–100 台：符號＋名稱；正常安靜，異常才有底色。上方數量可以點來篩選。React -->
+<StatusGrid label="逆變器狀態" items={items} filter={filter} onFilterChange={setFilter} onSelect={(item) => open(item)} />
+<!-- items：[{ id, name: 'INV-03', status: 'ok' | 'warn' | 'bad' | 'off', value: '86°C' }] -->
+
+<!-- Vue -->
+<StatusGrid label="逆變器狀態" :items="items" v-model:filter="filter" @select="open" />
+
+<!-- 小方格 Small：100 台以上：只有符號，滑過或移到時顯示名稱與數值 -->
+<StatusGrid size="sm" … />
+
+<!-- 數值格 Large：20 台以下：名稱加一個數值；沒有資料顯示「—」 -->
+<StatusGrid size="lg" … />
+
+<!-- 篩選中 Filtered：只留異常；其他變淡但留在原位，不會換位置 -->
+<StatusGrid filter="bad" … />
+
+<!-- 異常排前面 Sorted：預設照原順序；要先看異常時才開 -->
+<StatusGrid sort="severity" … />
+```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 這組設備的名稱（讀屏），例：逆變器狀態 |
+| `items` | `StatusGridItem[]` | `—（必填）` | id、name、status（'ok'、'warn'、'bad'、'off'）；選填 value |
+| `size` | `'sm' | 'md' | 'lg'` | `'md'` | sm 只有符號；lg 加一個數值 |
+| `filter` | `DeviceStatus | null` | `null` | 篩選中的狀態；onFilterChange（Vue：v-model:filter，Angular：[(filter)]） |
+| `selected` | `string | null` | `null` | 選中的設備 id；點一格觸發 onSelect |
+| `sort` | `'severity'` | `—` | 異常排前面；預設照原順序 |
+| `showCounts` | `boolean` | `true` | 上方的狀態數量 |
+
+---
+
+## 告警清單（alert-list）
+
+需要有人處理的告警：未確認在前，確認後變安靜。
+
+- 實作來源（Angular 參考）：AlertList・Angular：ccAlertList
+- 使用時機：戰情室、監控頁的即時告警；要知道誰確認、是否已恢復
+- 不要用：一般通知、公告：用列表項目；操作後的結果：用 Toast 通知；全站性的問題：用全寬公告條
+- 狀態：未確認、已確認、已恢復、有新告警、兩行、單行
+- 無障礙：新告警用 role="status" 唸一次，不逐秒更新；確認按鈕的名稱包含告警內容；確認後焦點移到下一筆未確認；新告警只淡出底色一次，不閃爍
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body" id="alm-d"><div class="alm-w"><ul class="alm" aria-label="即時告警"><li class="alm-i bad" data-k="a1"><span class="alm-m"><i class="stm bad" aria-hidden="true"></i><span class="sr-t">異常</span></span><div class="alm-b"><b>通訊中斷<span class="alm-x"><span aria-hidden="true">×12</span><span class="sr-t">重複 12 次</span></span></b><small><span>南區案場・INV-03</span></small></div><span class="alm-t">6 分鐘前</span><span class="alm-a"><button type="button" class="b2" data-ack="" aria-label="確認：通訊中斷">確認</button></span></li><li class="alm-i warn" data-k="a2"><span class="alm-m"><i class="stm warn" aria-hidden="true"></i><span class="sr-t">注意</span></span><div class="alm-b"><b>饋線 F-12 負載 91%</b><small><span>一號變電站</span></small></div><span class="alm-t">9 分鐘前</span><span class="alm-a"><button type="button" class="b2" data-ack="" aria-label="確認：饋線 F-12 負載 91%">確認</button></span></li><li class="alm-i warn ack" data-k="a3"><span class="alm-m"><i class="stm warn" aria-hidden="true"></i><span class="sr-t">注意</span></span><div class="alm-b"><b>逆變器效率偏低</b><small><span>三號太陽能場・INV-07・</span><span>李小美 確認</span></small></div><span class="alm-t">18 分鐘前</span><span class="alm-a">已確認</span></li><li class="alm-i bad rst" data-k="a4"><span class="alm-m"><i class="stm" aria-hidden="true"></i><span class="sr-t">異常</span></span><div class="alm-b"><b>電池櫃 B-01 溫度過高</b><small><span>二號儲能站・</span><span>王小明 確認・</span><span>14:12 恢復</span></small></div><span class="alm-t">42 分鐘前</span><span class="alm-a">已恢復</span></li></ul><span class="sr-t" role="status"></span></div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 兩行 Default：未確認在前（粗字＋淡底），再依等級；重複的合併成一列，寫出次數。React -->
+<AlertList label="即時告警" items={alerts} onAcknowledge={(item) => ack(item.id)} onNew={(items) => notify(items)} />
+<!-- items：[{ id, level: 'bad' | 'warn', title, source, time, count, ackedBy, restoredAt }] -->
+
+<!-- Vue -->
+<AlertList label="即時告警" :items="alerts" @acknowledge="ack" @new="notify" />
+
+<!-- 單行 Compact：大螢幕一次看更多筆 -->
+<AlertList size="sm" … />
+
+<!-- 有新告警 New：正在往下看時不跳動，改顯示這顆按鈕；點了回到最上面 -->
+<!-- 自動：清單捲離最上面時出現 -->
+
+<!-- 已恢復但沒人確認 Restored：仍要確認：保留在未確認，寫出恢復時間 -->
+<AlertList :items="[{ …, restoredAt: '14:31', ackedBy: null }]" />
+
+<!-- 窄容器 Narrow：時間移到內容下面 -->
+<!-- 自動：依容器寬度 -->
+```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 清單名稱（讀屏） |
+| `items` | `AlertItem[]` | `—（必填）` | id、level（'bad'、'warn'）、title、time；選填 source、count、ackedBy（有＝已確認）、restoredAt |
+| `size` | `'sm' | 'md'` | `'md'` | sm 單行 |
+| `onAcknowledge` | `(item) => void` | `—` | 按「確認」；由專案更新 ackedBy（Vue、Angular：acknowledge） |
+| `onNew` | `(items) => void` | `—` | 有新告警進來，可播放音效或送通知（Vue、Angular：new） |
+
+---
+
+## 自動更新指示（refresh-status）
+
+資料多久前更新、是否還連著；太久沒更新或斷線才搶眼。
+
+- 實作來源（Angular 參考）：RefreshStatus・Angular：ccRefreshStatus
+- 使用時機：自動更新的儀表板、戰情室頁首；單張即時資料卡片
+- 不要用：第一次載入：用骨架；服務過去的狀態：用運作狀況條
+- 狀態：正常、更新中、太久沒更新、連線中斷、已暫停
+- 無障礙：秒數變動不唸；只有狀態改變時用 role="status" 唸一次；每種狀態都有文字和不同符號
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body"><div class="frs-demo"><span>即時用電</span><p><b class="num" id="frs-v">482</b><small>kW</small></p><div id="frs-d" data-st="ok"><div class="frs"><span class="frs-i"><i class="stm" aria-hidden="true"></i></span><span class="frs-c"><span class="frs-t">3 秒前更新</span></span><span class="sr-t" role="status"></span></div></div></div></div>
+```
+
+### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+```html
+<!-- 正常 Live：一分鐘內顯示秒，之後顯示分鐘。React -->
+<RefreshStatus updatedAt={updatedAt} loading={loading} online={online} retryAt={retryAt} onRetry={reload} />
+
+<!-- Vue -->
+<RefreshStatus :updated-at="updatedAt" :loading="loading" :online="online" :retry-at="retryAt" @retry="reload" />
+
+<!-- 更新中 Updating：只有圖示轉動，文字不變 -->
+<RefreshStatus loading … />
+
+<!-- 太久沒更新 Stale：超過 staleAfter 秒（預設 120，由專案設定） -->
+<RefreshStatus :stale-after="120" … />
+
+<!-- 連線中斷 Offline：倒數到下次重試，也可以馬上重試 -->
+<RefreshStatus :online="false" :retry-at="retryAt" … />
+
+<!-- 已暫停 Paused：使用者自己停下來 -->
+<RefreshStatus paused @resume="resume" … />
+```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `updatedAt` | `string | number | Date` | `—` | 最後更新的時間；元件自己計時 |
+| `staleAfter` | `number` | `120` | 超過幾秒算太久沒更新 |
+| `loading` | `boolean` | `false` | 正在更新 |
+| `online` | `boolean` | `true` | 是否連著 |
+| `retryAt` | `string | number | Date` | `—` | 下次自動重試的時間（斷線時倒數） |
+| `paused` | `boolean` | `false` | 已暫停 |
+| `onRetry、onResume` | `() => void` | `—` | 按「立即更新／立即重試」、「繼續」（Vue、Angular：retry、resume） |
+
+---
+
 ## 熱度格（heatmap）
 
 很多小數字排成格子，越深越多：看每天、每小時的量。
@@ -2989,7 +3136,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 ### HTML 結構（class 對應 components.css）
 ```html
-<div class="lym" data-ly="blocks" style="--lz: 0.6375; --lh: 540px;"><div class="lym-z" aria-hidden="true"><div class="ly-page"><div class="ly-filters" data-r=".ly-filters"><div class="search" style="width:260px"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm182a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M16 16l4 4" class="icx-ko"></path></mask><mask id="icm182b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask></defs><g class="icx-gl"><circle cx="11" cy="11" r="6.5"></circle></g><circle cx="11" cy="11" r="6.5" class="icx-o icx-b icx-ring"></circle><path d="M16 16l4 4" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="11" cy="11" r="6.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm182a)"></g><g class="icx-fl icx-lin" mask="url(#icm182b)"><path d="M16 16l4 4"></path><circle cx="11" cy="11" r="6.5"></circle></g></svg><span class="ph">搜尋案號、名稱</span></div><div class="ms"><div class="ms-t"><span class="">設計部、研發部</span><span class="ms-n">2</span><svg class="ic icx" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 9l6 6 6-6"></path></g></svg></div></div><div class="ly-tools"><div class="seg sm" style="grid-template-columns:repeat(2,1fr)"><i style="width:calc((100% - 6px) / 2)"></i><span class="on">清單</span><span>看板</span></div></div></div><div class="ly-row" data-r=".ly-row"><span>已選 3 筆</span><div class="ly-tools"><span class="b2">指派</span><span class="b2 dng">刪除</span></div></div><div class="ly-grid" data-r=".ly-grid" data-cols="3"><section class="ly-panel"><p style="margin:0">王小明・12-20 到期</p></section><section class="ly-panel"><ul class="lst" style="width:100%"><li><a class="lit" href="#list-item"><span class="lit-m warn" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm184a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm184b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm184a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm184b)"></g></svg></span><span class="lit-b"><b title="工單 D-0998 明天到期">工單 D-0998 明天到期</b><small>李小美 負責</small></span><span class="lit-t">12-08</span></a></li><li><a class="lit" href="#list-item"><span class="lit-m warn" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm185a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm185b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm185a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm185b)"></g></svg></span><span class="lit-b"><b title="工單 D-1003 後天到期">工單 D-1003 後天到期</b><small>王小明 負責</small></span><span class="lit-t">12-09</span></a></li></ul></section><section class="ly-panel"><h2>快速新增</h2><div class="ly-stack" data-r=".ly-stack" data-gap="3"><div class="ff ">
+<div class="lym" data-ly="blocks" style="--lz: 0.6375; --lh: 540px;"><div class="lym-z" aria-hidden="true"><div class="ly-page"><div class="ly-filters" data-r=".ly-filters"><div class="search" style="width:260px"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm185a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M16 16l4 4" class="icx-ko"></path></mask><mask id="icm185b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask></defs><g class="icx-gl"><circle cx="11" cy="11" r="6.5"></circle></g><circle cx="11" cy="11" r="6.5" class="icx-o icx-b icx-ring"></circle><path d="M16 16l4 4" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="11" cy="11" r="6.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm185a)"></g><g class="icx-fl icx-lin" mask="url(#icm185b)"><path d="M16 16l4 4"></path><circle cx="11" cy="11" r="6.5"></circle></g></svg><span class="ph">搜尋案號、名稱</span></div><div class="ms"><div class="ms-t"><span class="">設計部、研發部</span><span class="ms-n">2</span><svg class="ic icx" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 9l6 6 6-6"></path></g></svg></div></div><div class="ly-tools"><div class="seg sm" style="grid-template-columns:repeat(2,1fr)"><i style="width:calc((100% - 6px) / 2)"></i><span class="on">清單</span><span>看板</span></div></div></div><div class="ly-row" data-r=".ly-row"><span>已選 3 筆</span><div class="ly-tools"><span class="b2">指派</span><span class="b2 dng">刪除</span></div></div><div class="ly-grid" data-r=".ly-grid" data-cols="3"><section class="ly-panel"><p style="margin:0">王小明・12-20 到期</p></section><section class="ly-panel"><ul class="lst" style="width:100%"><li><a class="lit" href="#list-item"><span class="lit-m warn" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm187a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm187b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm187a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm187b)"></g></svg></span><span class="lit-b"><b title="工單 D-0998 明天到期">工單 D-0998 明天到期</b><small>李小美 負責</small></span><span class="lit-t">12-08</span></a></li><li><a class="lit" href="#list-item"><span class="lit-m warn" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm188a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm188b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm188a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm188b)"></g></svg></span><span class="lit-b"><b title="工單 D-1003 後天到期">工單 D-1003 後天到期</b><small>王小明 負責</small></span><span class="lit-t">12-09</span></a></li></ul></section><section class="ly-panel"><h2>快速新增</h2><div class="ly-stack" data-r=".ly-stack" data-gap="3"><div class="ff ">
       <div class="ff-l">工單名稱<span class="req">*</span><span class="ff-e">尚未填寫</span></div>
       <div class="ff-i"><span class="ph">例如：機房巡檢</span></div>
       <div class="ff-h"><span>顯示在工單列表與通知</span><span class="cnt">0 / 50</span></div>

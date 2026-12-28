@@ -1,0 +1,213 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "status-grid",
+  "title": "狀態燈格",
+  "tier": "logic",
+  "logic": "core/statusgrid.ts",
+  "description": "一格一台設備的目前狀態：位置固定，正常安靜、異常才搶眼。狀態不只靠顏色（符號形狀不同），每格有讀屏文字。點上方數量可篩選，不符合的變淡、留在原位。",
+  "use": "戰情室看所有設備、案場、機櫃；設備很多，要先找到哪台異常。",
+  "instead": [
+    {
+      "when": "過去每天的狀態",
+      "use": "uptime"
+    },
+    {
+      "when": "每格是數量",
+      "use": "heatmap"
+    },
+    {
+      "when": "要比較很多欄位",
+      "use": "data-table"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".sgd-w",
+      "element": "div",
+      "classes": {
+        "sgd-w": "狀態燈格"
+      }
+    },
+    {
+      "name": "counts",
+      "selector": ".sgd-f",
+      "element": "div",
+      "classes": {
+        "sgd-f": "各狀態的數量，點了篩選"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "group"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "count",
+      "selector": ".sgd-b",
+      "element": "button",
+      "classes": {
+        "sgd-b": "一種狀態的數量；0 台時停用"
+      },
+      "attrs": {
+        "aria-pressed": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        }
+      },
+      "label": "狀態＋數量"
+    },
+    {
+      "name": "grid",
+      "selector": ".sgd",
+      "element": "ul",
+      "classes": {
+        "sgd": "格子（名稱）",
+        "sm": "只有符號（100 台以上）",
+        "val": "名稱＋數值（20 台以下）"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "cell",
+      "selector": ".sgd-c",
+      "element": "button",
+      "classes": {
+        "sgd-c": "一台設備",
+        "warn": "注意",
+        "bad": "異常",
+        "off": "離線",
+        "dim": "不符合篩選（停用）"
+      },
+      "attrs": {
+        "aria-pressed": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0",
+            "-1"
+          ]
+        }
+      },
+      "label": "名稱・狀態・數值"
+    },
+    {
+      "name": "name",
+      "selector": ".sgd-n",
+      "element": "span",
+      "classes": {
+        "sgd-n": "名稱"
+      }
+    },
+    {
+      "name": "value",
+      "selector": ".sgd-v",
+      "element": "span",
+      "classes": {
+        "sgd-v": "數值；沒有顯示「—」"
+      }
+    },
+    {
+      "name": "mark",
+      "selector": ".stm",
+      "element": "i",
+      "classes": {
+        "stm": "狀態符號：正常圓點",
+        "warn": "注意三角形",
+        "bad": "異常菱形",
+        "off": "離線空心圓"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "sr",
+      "selector": ".sr-t",
+      "element": "span",
+      "classes": {
+        "sr-t": "只給讀屏的文字"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "status"
+          ]
+        }
+      }
+    },
+    {
+      "name": "tip",
+      "selector": ".tt.fix",
+      "element": "span",
+      "classes": {
+        "tt": "提示",
+        "fix": "固定定位（不被捲動容器裁掉）",
+        "show": "顯示中",
+        "now": "定位中（不動畫）"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "←／→",
+      "action": "前後一台"
+    },
+    {
+      "keys": "↑／↓",
+      "action": "上下一排最靠近的一台"
+    },
+    {
+      "keys": "Home／End",
+      "action": "第一台、最後一台"
+    },
+    {
+      "keys": "Enter／Space",
+      "action": "選這一台"
+    }
+  ],
+  "example": "<div class=\"sgd-w\"><div class=\"sgd-f\" role=\"group\" aria-label=\"依狀態篩選\"><button type=\"button\" class=\"sgd-b\" aria-pressed=\"false\"><i class=\"stm bad\" aria-hidden=\"true\"></i>異常<b>1</b></button>…</div><ul class=\"sgd\" aria-label=\"逆變器狀態\"><li><button type=\"button\" class=\"sgd-c bad\" aria-pressed=\"false\" tabindex=\"0\"><i class=\"stm bad\" aria-hidden=\"true\"></i><span class=\"sgd-n\">INV-03</span><span class=\"sr-t\">・異常・86°C</span></button></li>…</ul></div>"
+}

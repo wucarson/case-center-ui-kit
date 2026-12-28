@@ -60,10 +60,11 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 區塊標題＋動作（section-actions） | `.ly-panel-head`＋`<button ccButton>`（Button） | 卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。 |
 | 表單操作列（form-actions） | `<button ccButton>`（Button）＋`<button ccButton>`（Button） | 表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。 |
 
-## 元件（71 個）
+## 元件（74 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
 |---|---|---|---|
 | 摺疊面板（accordion） | `<div ccAccordion>`（Accordion） | 常見問題、設定分組；次要、不必一次看完的內容。 | 每列都要看 → 直接展開寫在頁面上；切換不同內容 → `<div ccTabs>`（Tabs） |
+| 告警清單（alert-list） | `<div ccAlertList>`（AlertList） | 戰情室、監控頁的即時告警；要知道誰確認、是否已恢復。 | 一般通知、公告 → `<li ccListItem>`（ListItem）；操作後的結果 → `<div ccToaster>`（Toaster）；全站性的問題 → `<div ccBanner>`（Banner） |
 | 頭像群組（avatar-group） | `<div ccAvatarGroup>`（AvatarGroup） | 列表、卡片上的負責人、成員。 | 需要看到完整名單 → `<div ccDataTable>`（DataTable） |
 | 返回頂端（back-to-top） | `<button ccBackToTop>`（BackToTop） | 長列表、長表單、文件頁；可捲動的區塊。 | 一兩個畫面高的頁面 → 不用加 |
 | 全寬公告條（banner） | `<div ccBanner>`（Banner） | 影響整個系統的訊息：維護預告、新版本上線、通訊中斷、資料延遲。 | 只跟頁面某一區有關的提示 → `<div ccCallout>`（Callout）；操作結果的短暫回饋 → `<div ccToaster>`（Toaster） |
@@ -108,6 +109,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 圓餅圖（pie-chart） | `<div ccPieChart>`（PieChart） | 一個整體的組成比例（各類告警佔比），2–5 個部分。 | 部分超過 5 個或比例接近 → `<div ccBarChart>`（BarChart）；只是狀態分布、不需要圓形 → `<div ccSegmentedBar>`（SegmentedBar） |
 | 進度條（progress） | `<div ccProgress>`（Progress） | 上傳、匯出、批次處理、步驟進度。 | 不知道要多久 → `<div ccSpinner>`（Spinner）；已知範圍的量測值（容量、分數） → `<div ccMeter>`（Meter） |
 | 單選（radio-group） | `<div ccRadioGroup>`（RadioGroup） | 選項少、需要同時看到所有選項時。 | 選項超過 5 個 → `<div ccCombo>`（Combo）；切換檢視或篩選，選項很短 → `<div ccSegmented>`（Segmented） |
+| 自動更新指示（refresh-status） | `<div ccRefreshStatus>`（RefreshStatus） | 自動更新的儀表板、戰情室頁首；單張即時資料卡片。 | 第一次載入 → `<div ccSkeleton>`（Skeleton）；服務過去的狀態 → `<div ccUptime>`（Uptime） |
 | 捲動區（scroll-area） | `<div ccScrollArea>`（ScrollArea） | 固定高度的卡片裡放會變長的清單：即時告警、事件紀錄；放不下的一排標籤橫向捲動。 | 整頁捲動 → 不用包，交給頁面；大量資料要翻頁 → `<div ccPagination>`（Pagination） |
 | 分段統計條（segmented-bar） | `<div ccSegmentedBar>`（SegmentedBar） | 工單狀態分布。 | 分類超過 5 個 → 長條圖 |
 | 分段切換（segmented） | `<div ccSegmented>`（Segmented） | 切換檢視、時間範圍等短選項。 | 選項文字長或需要說明 → `<div ccRadioGroup>`（RadioGroup） |
@@ -122,6 +124,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 統計卡（stat-row） | `<div ccStatRow>`（StatRow） | 報表、總覽頁的 KPI。 | 超過 4 個數字 → 分組或表格 |
 | 趨勢統計卡（stat-trend） | `<div ccStatTrend>`（StatTrend） | 戰情室、總覽頁最上方的重點數字，要看出比之前好或壞。 | 只要數字、不用比較 → `<div ccStatRow>`（StatRow）；超過 4 個數字 → `<div ccDataTable>`（DataTable） |
 | 狀態徽章（status-badge） | `<span ccStatusBadge>`（StatusBadge） | 列表狀態欄、頁首、卡片上的案件或工單狀態。 | 要讓人點選來篩選 → `<div ccFilterChips>`（FilterChips） |
+| 狀態燈格（status-grid） | `<div ccStatusGrid>`（StatusGrid） | 戰情室看所有設備、案場、機櫃；設備很多，要先找到哪台異常。 | 過去每天的狀態 → `<div ccUptime>`（Uptime）；每格是數量 → `<div ccHeatmap>`（Heatmap）；要比較很多欄位 → `<div ccDataTable>`（DataTable） |
 | 流程步驟（stepper） | `<div ccStepper>`（Stepper） | 案件、工單的處理階段。 | 步驟可以任意跳著填 → `<div ccTabs>`（Tabs） |
 | 開關（switch） | `<div ccSwitch>`（Switch） | 設定開或關，切換後馬上生效。 | 要按儲存才生效 → `<div ccCheckbox>`（Checkbox）；兩個以上選項，而且選項要看得到 → `<div ccSegmented>`（Segmented） |
 | 頁籤（tabs） | `<div ccTabs>`（Tabs） | 列表的篩選分類，例：全部、待處理、提及。 | 專案、案件詳情頁的主要分區 → `<div ccDetailTabs>`（DetailTabs） |

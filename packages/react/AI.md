@@ -55,10 +55,11 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 區塊標題＋動作（section-actions） | `.ly-panel-head`＋`Button` | 卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。 |
 | 表單操作列（form-actions） | `Button`＋`Button` | 表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。 |
 
-## 元件（71 個）
+## 元件（74 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
 |---|---|---|---|
 | 摺疊面板（accordion） | `Accordion` | 常見問題、設定分組；次要、不必一次看完的內容。 | 每列都要看 → 直接展開寫在頁面上；切換不同內容 → `Tabs` |
+| 告警清單（alert-list） | `AlertList` | 戰情室、監控頁的即時告警；要知道誰確認、是否已恢復。 | 一般通知、公告 → `ListItem`；操作後的結果 → `Toaster`；全站性的問題 → `Banner` |
 | 頭像群組（avatar-group） | `AvatarGroup` | 列表、卡片上的負責人、成員。 | 需要看到完整名單 → `DataTable` |
 | 返回頂端（back-to-top） | `BackToTop` | 長列表、長表單、文件頁；可捲動的區塊。 | 一兩個畫面高的頁面 → 不用加 |
 | 全寬公告條（banner） | `Banner` | 影響整個系統的訊息：維護預告、新版本上線、通訊中斷、資料延遲。 | 只跟頁面某一區有關的提示 → `Callout`；操作結果的短暫回饋 → `Toaster` |
@@ -103,6 +104,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 圓餅圖（pie-chart） | `PieChart` | 一個整體的組成比例（各類告警佔比），2–5 個部分。 | 部分超過 5 個或比例接近 → `BarChart`；只是狀態分布、不需要圓形 → `SegmentedBar` |
 | 進度條（progress） | `Progress` | 上傳、匯出、批次處理、步驟進度。 | 不知道要多久 → `Spinner`；已知範圍的量測值（容量、分數） → `Meter` |
 | 單選（radio-group） | `RadioGroup` | 選項少、需要同時看到所有選項時。 | 選項超過 5 個 → `Combo`；切換檢視或篩選，選項很短 → `Segmented` |
+| 自動更新指示（refresh-status） | `RefreshStatus` | 自動更新的儀表板、戰情室頁首；單張即時資料卡片。 | 第一次載入 → `Skeleton`；服務過去的狀態 → `Uptime` |
 | 捲動區（scroll-area） | `ScrollArea` | 固定高度的卡片裡放會變長的清單：即時告警、事件紀錄；放不下的一排標籤橫向捲動。 | 整頁捲動 → 不用包，交給頁面；大量資料要翻頁 → `Pagination` |
 | 分段統計條（segmented-bar） | `SegmentedBar` | 工單狀態分布。 | 分類超過 5 個 → 長條圖 |
 | 分段切換（segmented） | `Segmented` | 切換檢視、時間範圍等短選項。 | 選項文字長或需要說明 → `RadioGroup` |
@@ -117,6 +119,7 @@ import { Button, Combo, DataTable, FormField, RadioGroup, StatusBadge, TextField
 | 統計卡（stat-row） | `StatRow` | 報表、總覽頁的 KPI。 | 超過 4 個數字 → 分組或表格 |
 | 趨勢統計卡（stat-trend） | `StatTrend` | 戰情室、總覽頁最上方的重點數字，要看出比之前好或壞。 | 只要數字、不用比較 → `StatRow`；超過 4 個數字 → `DataTable` |
 | 狀態徽章（status-badge） | `StatusBadge` | 列表狀態欄、頁首、卡片上的案件或工單狀態。 | 要讓人點選來篩選 → `FilterChips` |
+| 狀態燈格（status-grid） | `StatusGrid` | 戰情室看所有設備、案場、機櫃；設備很多，要先找到哪台異常。 | 過去每天的狀態 → `Uptime`；每格是數量 → `Heatmap`；要比較很多欄位 → `DataTable` |
 | 流程步驟（stepper） | `Stepper` | 案件、工單的處理階段。 | 步驟可以任意跳著填 → `Tabs` |
 | 開關（switch） | `Switch` | 設定開或關，切換後馬上生效。 | 要按儲存才生效 → `Checkbox`；兩個以上選項，而且選項要看得到 → `Segmented` |
 | 頁籤（tabs） | `Tabs` | 列表的篩選分類，例：全部、待處理、提及。 | 專案、案件詳情頁的主要分區 → `DetailTabs` |

@@ -1,0 +1,181 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "alert-list",
+  "title": "告警清單",
+  "tier": "logic",
+  "logic": "core/alertlist.ts",
+  "description": "需要有人處理的告警：未確認在前（粗字＋淡底），確認後變安靜；恢復了但沒人確認的仍算未確認。新告警的底色只淡出一次，不閃爍；往下看時不跳動，改顯示「有 N 筆新告警」。",
+  "use": "戰情室、監控頁的即時告警；要知道誰確認、是否已恢復。",
+  "instead": [
+    {
+      "when": "一般通知、公告",
+      "use": "list-item"
+    },
+    {
+      "when": "操作後的結果",
+      "use": "toast"
+    },
+    {
+      "when": "全站性的問題",
+      "use": "banner"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".alm-w",
+      "element": "div",
+      "classes": {
+        "alm-w": "告警清單"
+      }
+    },
+    {
+      "name": "list",
+      "selector": ".alm",
+      "element": "ul",
+      "classes": {
+        "alm": "兩行",
+        "sm": "單行"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "item",
+      "selector": ".alm-i",
+      "element": "li",
+      "classes": {
+        "alm-i": "一筆（沒有 ack、rst＝未確認）",
+        "bad": "異常",
+        "warn": "注意",
+        "ack": "已確認",
+        "rst": "已確認且已恢復",
+        "in": "新進來（播完移除）"
+      }
+    },
+    {
+      "name": "icon",
+      "selector": ".alm-m",
+      "element": "span",
+      "classes": {
+        "alm-m": "等級符號"
+      }
+    },
+    {
+      "name": "mark",
+      "selector": ".stm",
+      "element": "i",
+      "classes": {
+        "stm": "狀態符號：正常圓點",
+        "warn": "注意三角形",
+        "bad": "異常菱形",
+        "off": "離線空心圓"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "body",
+      "selector": ".alm-b",
+      "element": "div",
+      "classes": {
+        "alm-b": "內容與說明"
+      }
+    },
+    {
+      "name": "count",
+      "selector": ".alm-x",
+      "element": "span",
+      "classes": {
+        "alm-x": "重複次數"
+      }
+    },
+    {
+      "name": "time",
+      "selector": ".alm-t",
+      "element": "span",
+      "classes": {
+        "alm-t": "發生多久"
+      }
+    },
+    {
+      "name": "action",
+      "selector": ".alm-a",
+      "element": "span",
+      "classes": {
+        "alm-a": "確認按鈕，或已確認／已恢復"
+      }
+    },
+    {
+      "name": "ack",
+      "selector": ".alm-a > button",
+      "element": "button",
+      "classes": {
+        "b2": "確認"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        },
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        }
+      },
+      "label": "確認：告警內容"
+    },
+    {
+      "name": "new",
+      "selector": ".alm-new",
+      "element": "button",
+      "classes": {
+        "alm-new": "有 N 筆新告警：回到最上面"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "sr",
+      "selector": ".sr-t",
+      "element": "span",
+      "classes": {
+        "sr-t": "只給讀屏的文字"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "status"
+          ]
+        }
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "到下一筆未確認的「確認」"
+    },
+    {
+      "keys": "Enter／Space",
+      "action": "確認；焦點移到下一筆未確認"
+    }
+  ],
+  "example": "<div class=\"alm-w\"><ul class=\"alm\" aria-label=\"即時告警\"><li class=\"alm-i bad\"><span class=\"alm-m\"><i class=\"stm bad\" aria-hidden=\"true\"></i><span class=\"sr-t\">異常</span></span><div class=\"alm-b\"><b>通訊中斷</b><small><span>南區案場・INV-03</span></small></div><span class=\"alm-t\">6 分鐘前</span><span class=\"alm-a\"><button type=\"button\" class=\"b2\" aria-label=\"確認：通訊中斷\">確認</button></span></li>…</ul><span class=\"sr-t\" role=\"status\"></span></div>"
+}

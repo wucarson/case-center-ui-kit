@@ -9,10 +9,12 @@ import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-react';
 import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-react';
 import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-react';
 import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-react';
+import { AlertList, RefreshStatus, StatusGrid } from '@wucarson/amoebic-react';
 import { Banner, NumberInput, ScrollArea } from '@wucarson/amoebic-react';
 import { BackToTop, Divider, Editable, Expand, Label, Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson/amoebic-react';
 import { styleOf } from './style';
 import { FormsDemo } from './forms';
+import { LiveDemo } from './live';
 import { DrawerDemo } from './overlay';
 import ListPage from './pages/list-page';
 import DetailPage from './pages/detail-page';
@@ -103,6 +105,9 @@ const RENDER: Record<string, ComponentType<any>> = {
   meter: (p: any) => <div className="mts" style={{ width: '100%' }}><Meter {...p} /></div>,
   'data-list': DataList,
   uptime: Uptime,
+  'status-grid': StatusGrid,
+  'alert-list': AlertList,
+  'refresh-status': RefreshStatus,
   heatmap: Heatmap,
   countdown: Countdown,
   odometer: Odometer,
@@ -139,8 +144,8 @@ function CaseView({ name, c }: { name: string; c: Case }) {
 }
 
 const only = new URLSearchParams(location.search).get('c');
-// ?forms：表單整合測試頁；?drawer：抽屜整合測試頁；其餘是比對工具截圖用的展示頁
-createRoot(document.getElementById('root')!).render(PageView ? ([ErrorPage, Shell].includes(PageView) ? <PageView /> : <main className="ly-main"><PageView /></main>) : new URLSearchParams(location.search).has('forms') ? <FormsDemo /> : new URLSearchParams(location.search).has('drawer') ? <DrawerDemo /> :
+// ?forms：表單整合測試頁；?drawer：抽屜整合測試頁；?live：戰情室元件整合測試頁；其餘是比對工具截圖用的展示頁
+createRoot(document.getElementById('root')!).render(PageView ? ([ErrorPage, Shell].includes(PageView) ? <PageView /> : <main className="ly-main"><PageView /></main>) : new URLSearchParams(location.search).has('live') ? <LiveDemo /> : new URLSearchParams(location.search).has('forms') ? <FormsDemo /> : new URLSearchParams(location.search).has('drawer') ? <DrawerDemo /> :
   <main className="cases">
     {Object.entries(CASES).filter(([n]) => (!only || n === only) && RENDER[n]).flatMap(([n, list]) => list.map((c) => <CaseView key={n + c.id} name={n} c={c} />))}
   </main>,

@@ -1,0 +1,69 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "link",
+  "title": "文字連結",
+  "tier": "logic",
+  "logic": "core/link.ts",
+  "description": "前往其他頁的文字：文章內有底線，清單、頁尾用低調版；不換頁的動作用 button。另開分頁自動加箭頭與讀屏文字。",
+  "use": "文章、說明裡的連結；頁尾、清單裡的導覽。",
+  "instead": [
+    {
+      "when": "主要動作",
+      "use": "button"
+    }
+  ],
+  "parts": [
+    {
+      "name": "link",
+      "selector": "a.lnk",
+      "element": "a",
+      "classes": {
+        "lnk": "文字連結",
+        "quiet": "低調：平時沒有底線"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "link"
+          ]
+        },
+        "aria-disabled": {
+          "values": [
+            "true"
+          ]
+        },
+        "rel": {
+          "values": [
+            "noopener"
+          ]
+        }
+      },
+      "label": "要去哪裡"
+    },
+    {
+      "name": "action",
+      "selector": "button.lnk",
+      "element": "button",
+      "classes": {
+        "lnk": "句中的動作",
+        "quiet": "低調"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        }
+      },
+      "label": "動作名稱"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter",
+      "action": "開啟連結"
+    }
+  ],
+  "example": "<a class=\"lnk\" href=\"/docs/shutdown\">停機作業流程</a>"
+}

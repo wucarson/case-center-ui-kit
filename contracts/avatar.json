@@ -1,0 +1,102 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "avatar",
+  "title": "頭像",
+  "tier": "logic",
+  "logic": "core/avatar.ts",
+  "description": "一個人（圓形）或一個團隊（圓角方形）；照片蓋在姓名首字上，載入失敗就露出首字。狀態的形狀不同，名稱也會念出狀態。",
+  "use": "負責人、留言者、個人選單。",
+  "instead": [
+    {
+      "when": "多位成員",
+      "use": "avatar-group"
+    }
+  ],
+  "parts": [
+    {
+      "name": "avatar",
+      "selector": "span.av",
+      "element": "span",
+      "classes": {
+        "av": "頭像",
+        "one": "32px",
+        "xs": "20px",
+        "sm": "24px",
+        "lg": "40px",
+        "xl": "56px",
+        "sq": "團隊"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        },
+        "role": {
+          "values": [
+            "img"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "button",
+      "selector": "button.av",
+      "element": "button",
+      "classes": {
+        "av": "頭像",
+        "one": "32px",
+        "xs": "20px",
+        "sm": "24px",
+        "lg": "40px",
+        "xl": "56px",
+        "sq": "團隊"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        },
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "photo",
+      "selector": ".av-i",
+      "element": "img",
+      "classes": {
+        "av-i": "照片"
+      },
+      "attrs": {
+        "alt": {
+          "values": [
+            ""
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "status",
+      "selector": ".av-s",
+      "element": "span",
+      "classes": {
+        "av-s": "在線上",
+        "busy": "忙碌",
+        "away": "離開"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    }
+  ],
+  "example": "<span class=\"av lg\" role=\"img\" aria-label=\"李小美，在線上\" style=\"--a:var(--cat1)\"><span aria-hidden=\"true\">李</span><img class=\"av-i\" src=\"…\" alt=\"\"><span class=\"av-s\" aria-hidden=\"true\"></span></span>"
+}

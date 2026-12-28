@@ -1,6 +1,6 @@
 # Amoebic UI
 
-> 個人用的介面元件庫：71 個元件、6 種版型、10 個積木，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
+> 個人用的介面元件庫：74 個元件、6 種版型、10 個積木，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
 
 用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；畫面用版型＋積木＋元件拼，不寫自訂 CSS；顏色、間距、字級用 token；要改外觀就改 `--state-*`、`--control-*`、`--color-*`；完成前跑 `npx amoebic check --changed`。
 
@@ -13,6 +13,7 @@
 
 ## 元件規格
 - [摺疊面板（accordion）](https://wucarson.github.io/case-center-ui-kit/contracts/accordion.json)：常見問題、設定分組；次要、不必一次看完的內容。
+- [告警清單（alert-list）](https://wucarson.github.io/case-center-ui-kit/contracts/alert-list.json)：戰情室、監控頁的即時告警；要知道誰確認、是否已恢復。
 - [頭像群組（avatar-group）](https://wucarson.github.io/case-center-ui-kit/contracts/avatar-group.json)：列表、卡片上的負責人、成員。
 - [返回頂端（back-to-top）](https://wucarson.github.io/case-center-ui-kit/contracts/back-to-top.json)：長列表、長表單、文件頁；可捲動的區塊。
 - [全寬公告條（banner）](https://wucarson.github.io/case-center-ui-kit/contracts/banner.json)：影響整個系統的訊息：維護預告、新版本上線、通訊中斷、資料延遲。
@@ -57,6 +58,7 @@
 - [圓餅圖（pie-chart）](https://wucarson.github.io/case-center-ui-kit/contracts/pie-chart.json)：一個整體的組成比例（各類告警佔比），2–5 個部分。
 - [進度條（progress）](https://wucarson.github.io/case-center-ui-kit/contracts/progress.json)：上傳、匯出、批次處理、步驟進度。
 - [單選（radio-group）](https://wucarson.github.io/case-center-ui-kit/contracts/radio-group.json)：選項少、需要同時看到所有選項時。
+- [自動更新指示（refresh-status）](https://wucarson.github.io/case-center-ui-kit/contracts/refresh-status.json)：自動更新的儀表板、戰情室頁首；單張即時資料卡片。
 - [捲動區（scroll-area）](https://wucarson.github.io/case-center-ui-kit/contracts/scroll-area.json)：固定高度的卡片裡放會變長的清單：即時告警、事件紀錄；放不下的一排標籤橫向捲動。
 - [分段統計條（segmented-bar）](https://wucarson.github.io/case-center-ui-kit/contracts/segmented-bar.json)：工單狀態分布。
 - [分段切換（segmented）](https://wucarson.github.io/case-center-ui-kit/contracts/segmented.json)：切換檢視、時間範圍等短選項。
@@ -71,6 +73,7 @@
 - [統計卡（stat-row）](https://wucarson.github.io/case-center-ui-kit/contracts/stat-row.json)：報表、總覽頁的 KPI。
 - [趨勢統計卡（stat-trend）](https://wucarson.github.io/case-center-ui-kit/contracts/stat-trend.json)：戰情室、總覽頁最上方的重點數字，要看出比之前好或壞。
 - [狀態徽章（status-badge）](https://wucarson.github.io/case-center-ui-kit/contracts/status-badge.json)：列表狀態欄、頁首、卡片上的案件或工單狀態。
+- [狀態燈格（status-grid）](https://wucarson.github.io/case-center-ui-kit/contracts/status-grid.json)：戰情室看所有設備、案場、機櫃；設備很多，要先找到哪台異常。
 - [流程步驟（stepper）](https://wucarson.github.io/case-center-ui-kit/contracts/stepper.json)：案件、工單的處理階段。
 - [開關（switch）](https://wucarson.github.io/case-center-ui-kit/contracts/switch.json)：設定開或關，切換後馬上生效。
 - [頁籤（tabs）](https://wucarson.github.io/case-center-ui-kit/contracts/tabs.json)：列表的篩選分類，例：全部、待處理、提及。

@@ -1,0 +1,121 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "refresh-status",
+  "title": "自動更新指示",
+  "tier": "logic",
+  "logic": "core/refreshstatus.ts",
+  "description": "資料多久前更新、是否還連著：正常時安靜，太久沒更新或斷線才有底色。秒數變動不唸，狀態改變才唸一次。",
+  "use": "自動更新的儀表板、戰情室頁首；單張即時資料卡片。",
+  "instead": [
+    {
+      "when": "第一次載入",
+      "use": "skeleton"
+    },
+    {
+      "when": "服務過去的狀態",
+      "use": "uptime"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".frs",
+      "element": "div",
+      "classes": {
+        "frs": "正常、更新中",
+        "stale": "太久沒更新",
+        "offline": "連線中斷",
+        "paused": "已暫停"
+      },
+      "attrs": {
+        "tabindex": {
+          "values": [
+            "-1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "selector": ".frs-i",
+      "element": "span",
+      "classes": {
+        "frs-i": "狀態符號或轉圈"
+      }
+    },
+    {
+      "name": "mark",
+      "selector": ".stm",
+      "element": "i",
+      "classes": {
+        "stm": "狀態符號：正常圓點",
+        "warn": "注意三角形",
+        "bad": "異常菱形",
+        "off": "離線空心圓"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "content",
+      "selector": ".frs-c",
+      "element": "span",
+      "classes": {
+        "frs-c": "文字與按鈕（放不下時按鈕換行）"
+      }
+    },
+    {
+      "name": "text",
+      "selector": ".frs-t",
+      "element": "span",
+      "classes": {
+        "frs-t": "文字"
+      }
+    },
+    {
+      "name": "action",
+      "selector": ".frs-b",
+      "element": "button",
+      "classes": {
+        "frs-b": "立即更新、立即重試、繼續"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        }
+      },
+      "label": "動作名稱"
+    },
+    {
+      "name": "sr",
+      "selector": ".sr-t",
+      "element": "span",
+      "classes": {
+        "sr-t": "只給讀屏的文字"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "status"
+          ]
+        }
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter／Space",
+      "action": "立即更新、立即重試、繼續"
+    }
+  ],
+  "example": "<div class=\"frs offline\" tabindex=\"-1\"><span class=\"frs-i\"><i class=\"stm off\" aria-hidden=\"true\"></i></span><span class=\"frs-c\"><span class=\"frs-t\">連線中斷，20 秒後重試</span><button type=\"button\" class=\"frs-b\">立即重試</button></span><span class=\"sr-t\" role=\"status\"></span></div>"
+}

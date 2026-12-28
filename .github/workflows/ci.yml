@@ -66,6 +66,9 @@ jobs:
       - name: 表單整合
         run: node form-check.mjs ${{ matrix.fw }}
         working-directory: tools
+      - name: 戰情室元件操作
+        run: node live-check.mjs ${{ matrix.fw }}
+        working-directory: tools
       - name: 逐像素比對
         run: node compare.mjs ${{ matrix.fw }}
         working-directory: tools

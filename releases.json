@@ -1,5 +1,41 @@
 [
   {
+    "version": "0.19.0",
+    "date": "2026-12-28",
+    "title": "圓角設定更完整，標籤可以選形狀",
+    "summary": "「圓潤」的按鈕、欄位與標籤全部改用膠囊；篩選標籤可以單獨選圓角；標籤與徽章預設改成 8px 圓角。",
+    "highlights": [
+      {
+        "type": "new",
+        "text": "[篩選標籤](#filter-chips)可以用 shape 選膠囊、圓角或小圓角，不給就跟著全站設定。"
+      },
+      {
+        "type": "new",
+        "text": "新增 --radius-line（按鈕、欄位、選項的形狀，設 999px 就是膠囊）與 --radius-tag（標籤、徽章的圓角）。"
+      },
+      {
+        "type": "improve",
+        "text": "標籤、[狀態徽章](#status-badge)預設圓角從膠囊改成 8px；要維持膠囊，把 --radius-tag 設成 999px。"
+      }
+    ],
+    "details": [
+      {
+        "packages": [
+          "@wucarson/amoebic-react",
+          "@wucarson/amoebic-vue",
+          "@wucarson/amoebic-angular",
+          "@wucarson/amoebic-styles",
+          "@wucarson/amoebic-tokens",
+          "@wucarson/amoebic-core"
+        ],
+        "notes": "### Minor Changes\n\n- 482b705: 篩選標籤可以選圓角，標籤與狀態徽章預設改成 8px 圓角\n\n  - **外觀改變**：篩選標籤、狀態徽章、數字卡漲跌標籤、欄位旁提示標籤的預設圓角從膠囊（999px）改成 8px。要維持膠囊，在 `:root` 設 `--radius-tag: 999px`。\n  - 篩選標籤：新增 `shape`（`pill` 膠囊、`rounded` 圓角、`square` 小圓角）；不給就跟著全站設定。\n  - Token：新增 `--radius-tag`，只管標籤與徽章；原本用 `--radius-pill` 改標籤圓角的專案，請改設 `--radius-tag`。開關、數量圓點仍用 `--radius-pill`。\n  - 詳情頁摘要：左右內距和標題、區塊內文對齊。\n  - 32px 以下的小按鈕、欄位與標籤有圓角上限（8–12px），圓角調大時不會變成膠囊；要膠囊時把圓角 token 設成 999px 仍有效。\n  - Token：新增 `--radius-line`，設成 `999px` 時，按鈕、輸入框、下拉、分段切換、頁碼、頁籤與選單選項都變成膠囊；沒設定就維持原本圓角。卡片、面板、表格、多行輸入框不受影響。"
+      }
+    ],
+    "items": [
+      "篩選標籤可以選圓角，標籤與狀態徽章預設改成 8px 圓角"
+    ]
+  },
+  {
     "version": "0.18.0",
     "date": "2026-12-28",
     "title": "多選欄位可以打開，描述清單可以放大數值",

@@ -1,5 +1,5 @@
 /**
- * 設計 token —— 主題：案管中心預設・匯出自元件展示牆 2026-12-24
+ * 設計 token —— 主題：案管中心預設・匯出自元件展示牆 2026-12-28
  * 和 tokens.css 同一份值：JS 端（圖表、動畫、行內樣式）讀這裡，樣式表讀 CSS 變數。
  */
 export const tokens = {
@@ -105,6 +105,9 @@ export const tokens = {
       label: { fontSize: "12px", lineHeight: "1.5", fontWeight: 600, letterSpacing: "0em" },
       caption: { fontSize: "12px", lineHeight: "1.5", fontWeight: 400, letterSpacing: "0em" },
       numeric: { fontSize: "28px", lineHeight: "1.3", fontWeight: 600, letterSpacing: "0em" },
+      headingSm: { fontSize: "16px", lineHeight: "1.5", fontWeight: 600, letterSpacing: "0em" },
+      headingMd: { fontSize: "20px", lineHeight: "1.4", fontWeight: 600, letterSpacing: "0em" },
+      headingLg: { fontSize: "24px", lineHeight: "1.35", fontWeight: 600, letterSpacing: "0em" },
     },
   },
   /** 間距：4px 為基準，元件內外距只用這組 */

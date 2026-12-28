@@ -23,7 +23,7 @@ const props = withDefaults(defineProps<{
   unit?: string;
   /** 單選：選一個就生效並關閉 */
   single?: boolean;
-  /** 放在 FormField 裡：只輸出文字與箭頭，外框由 FormField 畫 */
+  /** @deprecated 不用再給：放在 FormField 裡時外框自動由 FormField 畫 */
   inField?: boolean;
   /** 清單跟在按鈕下方、不浮起 */
   inlineMenu?: boolean;
@@ -55,6 +55,5 @@ const clear = () => set([]);
 </script>
 
 <template>
-  <template v-if="inField"><span :class="multiTextClass(val)">{{ multiText(val, noun, options) }}</span><span class="unit" aria-hidden="true"><Icon name="chevronDown" /></span></template>
-  <div v-else ref="root" :class="[multiClass({ open, inlineMenu }), disabled && 'dis']" :style="style" @focusout="onOut"><div class="ms-t" role="combobox" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled || undefined" :aria-expanded="open" :aria-controls="listId" aria-haspopup="listbox" :aria-label="multiTriggerLabel(noun, ariaLabel)" @click="!disabled && (open = !open)" @keydown="onKey"><span :class="multiTextClass(val)">{{ multiText(val, noun, options) }}</span><span v-if="multiShowCount(val, single)" class="ms-n">{{ val.length }}</span><Icon name="chevronDown" /></div><div v-if="open" :id="listId" class="ms-p" role="listbox" :aria-multiselectable="!single"><div class="ms-s"><Icon name="search" /><input v-model="query" :aria-label="multiSearchLabel(noun)" :placeholder="multiSearchLabel(noun)" @keydown="onKey" /></div><div class="ms-l"><Checkbox v-for="t in shown" :key="optionValue(t)" :label="optionLabel(t)" :checked="val.includes(optionValue(t))" @update:checked="toggle(optionValue(t))" /></div><div class="ms-f"><span>{{ multiFooter(val, noun, unit) }}</span><u role="button" tabindex="0" @click="clear" @keydown.enter.space.prevent="clear">清除</u></div></div></div>
+  <div ref="root" :class="[multiClass({ open, inlineMenu }), disabled && 'dis']" :style="style" @focusout="onOut"><div class="ms-t" role="combobox" :tabindex="disabled ? -1 : 0" :aria-disabled="disabled || undefined" :aria-expanded="open" :aria-controls="listId" aria-haspopup="listbox" :aria-label="multiTriggerLabel(noun, ariaLabel)" @click="!disabled && (open = !open)" @keydown="onKey"><span :class="multiTextClass(val)">{{ multiText(val, noun, options) }}</span><span v-if="multiShowCount(val, single)" class="ms-n">{{ val.length }}</span><Icon name="chevronDown" /></div><div v-if="open" :id="listId" class="ms-p" role="listbox" :aria-multiselectable="!single"><div class="ms-s"><Icon name="search" /><input v-model="query" :aria-label="multiSearchLabel(noun)" :placeholder="multiSearchLabel(noun)" @keydown="onKey" /></div><div class="ms-l"><Checkbox v-for="t in shown" :key="optionValue(t)" :label="optionLabel(t)" :checked="val.includes(optionValue(t))" @update:checked="toggle(optionValue(t))" /></div><div class="ms-f"><span>{{ multiFooter(val, noun, unit) }}</span><u role="button" tabindex="0" @click="clear" @keydown.enter.space.prevent="clear">清除</u></div></div></div>
 </template>

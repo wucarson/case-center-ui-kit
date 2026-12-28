@@ -20,7 +20,7 @@ export interface MultiSelectProps extends FieldProps {
   unit?: string;
   /** 單選：選一個就生效並關閉 */
   single?: boolean;
-  /** 放在 FormField 裡：只輸出文字與箭頭，外框由 FormField 畫 */
+  /** @deprecated 不用再給：放在 FormField 裡時外框自動由 FormField 畫 */
   inField?: boolean;
   /** 清單跟在按鈕下方、不浮起 */
   inlineMenu?: boolean;
@@ -33,7 +33,7 @@ export interface MultiSelectProps extends FieldProps {
 
 /** 多選下拉：從清單勾選多個；沒選＝全部。按鈕列出已選名稱和數量。規則在 core/listbox.ts。 */
 /** 表單：值是 string[]。disabled＝不能展開（單獨使用時展示牆尚無停用樣式）。ref 指向按鈕 */
-export const MultiSelect = forwardRef<HTMLElement, MultiSelectProps>(function MultiSelect({ options, value: v, defaultValue, onChange, noun, unit = '個', single, inField, inlineMenu, defaultOpen, defaultQuery, disabled, name, onBlur, className, style, ...aria }, ref) {
+export const MultiSelect = forwardRef<HTMLElement, MultiSelectProps>(function MultiSelect({ options, value: v, defaultValue, onChange, noun, unit = '個', single, inField: _inField, inlineMenu, defaultOpen, defaultQuery, disabled, name, onBlur, className, style, ...aria }, ref) {
   const listId = useId();
   const root = useRef<HTMLDivElement>(null);
   useFieldRef(ref, root, '.ms-t');
@@ -52,7 +52,6 @@ export const MultiSelect = forwardRef<HTMLElement, MultiSelectProps>(function Mu
     if (r) { e.preventDefault(); setOpen(r === 'open'); }
   };
   const textEl = <span className={multiTextClass(value)}>{multiText(value, noun, options)}</span>;
-  if (inField) return <>{textEl}<span className="unit" aria-hidden="true"><Icon name="chevronDown" /></span>{hidden}</>;
   return (
     <div ref={root} className={cx(multiClass({ open, inlineMenu }), disabled && 'dis', className)} style={styleOf(style)} onBlur={leaveHandler(onBlur)}>
       <div className="ms-t" role="combobox" tabIndex={disabled ? -1 : 0} aria-disabled={disabled || undefined} aria-expanded={open} aria-controls={listId} aria-haspopup="listbox" aria-label={multiTriggerLabel(noun, aria['aria-label'])} onClick={() => { if (!disabled) setOpen((o) => !o); }} onKeyDown={onKeyDown}>

@@ -93,16 +93,15 @@ export class Combo {
 /**
  * 多選下拉：從清單勾選多個；沒選＝全部。按鈕列出已選名稱和數量。
  *   <div ccMultiSelect [options]="depts" [(value)]="picked" noun="部門"></div>
- * 放進 <div ccFormField> 時只顯示文字與箭頭（自己變成輸入框區），外框由欄位畫。
+ * 放進 <div ccFormField> 時外框、聚焦光圈由欄位畫，清單對齊欄位外框。
  * 表單：值是 string[]（空陣列＝全部）。表單停用時不能展開（單獨使用時展示牆尚無停用樣式）。
  */
 @Component({
   selector: '[ccMultiSelect]',
   hostDirectives: [FormBridge],
   imports: [Checkbox, Icon],
-  providers: [{ provide: FIELD_BOX, useExisting: MultiSelect }],
   host: { '[class]': 'cls()' },
-  template: `@if (inField()) {<span [attr.class]="textCls()">{{ text() }}</span><span class="unit" aria-hidden="true"><svg ccIcon="chevronDown"></svg></span>} @else {<div class="ms-t" role="combobox" [attr.tabindex]="off() ? -1 : 0" [attr.aria-disabled]="off() || null" [attr.aria-expanded]="open()" [attr.aria-controls]="listId" aria-haspopup="listbox" [attr.aria-label]="triggerLabel()" (click)="!off() && open.set(!open())" (keydown)="onKey($event)"><span [attr.class]="textCls()">{{ text() }}</span>@if (showCount()) {<span class="ms-n">{{ value().length }}</span>}<svg ccIcon="chevronDown"></svg></div>@if (open()) {<div class="ms-p" [id]="listId" role="listbox" [attr.aria-multiselectable]="!single()"><div class="ms-s"><svg ccIcon="search"></svg><input [attr.aria-label]="searchLabel()" [attr.placeholder]="searchLabel()" [value]="query()" (input)="query.set($any($event.target).value)" (keydown)="onKey($event)" /></div><div class="ms-l">@for (o of shown(); track optVal(o)) {@let t = optVal(o);<div ccCheckbox [label]="optText(o)" [checked]="value().includes(t)" (checkedChange)="toggle(t)"></div>}</div><div class="ms-f"><span>{{ footer() }}</span><u role="button" tabindex="0" (click)="clear()" (keydown)="onClearKey($event)">清除</u></div></div>}}`,
+  template: `<div class="ms-t" role="combobox" [attr.tabindex]="off() ? -1 : 0" [attr.aria-disabled]="off() || null" [attr.aria-expanded]="open()" [attr.aria-controls]="listId" aria-haspopup="listbox" [attr.aria-label]="triggerLabel()" (click)="!off() && open.set(!open())" (keydown)="onKey($event)"><span [attr.class]="textCls()">{{ text() }}</span>@if (showCount()) {<span class="ms-n">{{ value().length }}</span>}<svg ccIcon="chevronDown"></svg></div>@if (open()) {<div class="ms-p" [id]="listId" role="listbox" [attr.aria-multiselectable]="!single()"><div class="ms-s"><svg ccIcon="search"></svg><input [attr.aria-label]="searchLabel()" [attr.placeholder]="searchLabel()" [value]="query()" (input)="query.set($any($event.target).value)" (keydown)="onKey($event)" /></div><div class="ms-l">@for (o of shown(); track optVal(o)) {@let t = optVal(o);<div ccCheckbox [label]="optText(o)" [checked]="value().includes(t)" (checkedChange)="toggle(t)"></div>}</div><div class="ms-f"><span>{{ footer() }}</span><u role="button" tabindex="0" (click)="clear()" (keydown)="onClearKey($event)">清除</u></div></div>}`,
 })
 export class MultiSelect {
   /** 文字，或 { value, label }：顯示名稱、回傳編號 */
@@ -123,12 +122,10 @@ export class MultiSelect {
   /** 停用（表單停用也會停用） */
   readonly disabled = input(false, { transform: booleanAttribute });
 
-  private readonly field = inject(FormField, { optional: true });
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly listId = `cc-ms-${++seq}`;
   protected readonly form = inject<FormBridge<string[]>>(FormBridge).attach(this.value, []);
   protected readonly off = computed(() => this.disabled() || this.form.disabled());
-  protected readonly inField = computed(() => !!this.field);
   protected readonly query = signal('');
   protected readonly shown = computed(() => filterItems(this.options(), this.query()));
   protected readonly text = computed(() => multiText(this.value(), this.noun(), this.options()));
@@ -139,10 +136,10 @@ export class MultiSelect {
   protected readonly triggerLabel = computed(() => multiTriggerLabel(this.noun(), this.ariaLabel()));
   protected readonly searchLabel = computed(() => multiSearchLabel(this.noun()));
   protected readonly footer = computed(() => multiFooter(this.value(), this.noun(), this.unit()));
-  protected readonly cls = computed(() => (this.inField() ? 'ff-i' : cx(multiClass({ open: this.open(), inlineMenu: this.inlineMenu() }), this.off() && 'dis')));
+  protected readonly cls = computed(() => cx(multiClass({ open: this.open(), inlineMenu: this.inlineMenu() }), this.off() && 'dis'));
 
   constructor() {
-    effect((onCleanup) => { if (this.open() && !this.inField()) onCleanup(onOutsidePointer(this.host.nativeElement, () => this.open.set(false))); });
+    effect((onCleanup) => { if (this.open()) onCleanup(onOutsidePointer(this.host.nativeElement, () => this.open.set(false))); });
   }
 
   ngOnInit() { const q = this.defaultQuery(); if (q) this.query.set(q); }

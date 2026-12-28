@@ -250,6 +250,11 @@
       "name": "--color-c4",
       "default": "#f59e0b",
       "description": "系列色 4"
+    },
+    {
+      "name": "--chart-h",
+      "default": "130px",
+      "description": "圖的高度（含上方數字與下方類別）；參數 height 會設定它"
     }
   ],
   "example": "<div class=\"chart\"><div class=\"lg\" role=\"group\" aria-label=\"圖例：點選顯示或隱藏\"><button type=\"button\" aria-pressed=\"true\"><i style=\"--c:var(--c1)\"></i>緊急</button>…</div><div class=\"stk\" role=\"img\" aria-label=\"各區告警：北區 共 30 件（緊急 18、重要 8、一般 4）；…\"><div class=\"stk-c\" style=\"--k:0\"><div class=\"stk-p\"><div class=\"stk-bar\" style=\"--h:75%\"><b class=\"num\">30</b><i style=\"--c:var(--c1);--f:18\"></i>…</div></div><span>北區</span></div>…</div></div>",

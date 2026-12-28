@@ -629,6 +629,7 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v4', props: { label: '機房溫度', value: 36, unit: '°C', min: 15, max: 40, warn: 30, danger: 35 } },
     { id: 'v5', props: {label: '功率因數', value: 0.92, min: 0, max: 1, warn: 0.9, danger: 0.8, decimals: 2, goodHigh: true} },
     { id: 'v6', props: {label: '電池電量', value: 18, unit: '%', warn: 40, danger: 20, goodHigh: true} },
+    { id: 'v7', props: {label: '今日發電', value: 64, unit: 'kWh'} },
   ],
   // 量表：外層 .mts（和清單一樣多列時的容器）
   meter: [
@@ -655,6 +656,7 @@ export const CASES: Record<string, Case[]> = {
   'stacked-chart': [
     { id: 'v0', props: {label: '各區告警', labels: [], series: [{name: '警告', values: []}, {name: '危險', values: []}], loading: true} },
     { id: 'v1', props: {label: '各區告警', labels: [], series: [{name: '警告', values: []}, {name: '危險', values: []}], emptyText: '這段期間沒有告警'} },
+    { id: 'v2', props: {label: '各區告警', labels: ['北區', '中區', '南區'], series: [{name: '警告', values: [12, 18, 9]}, {name: '危險', values: [4, 6, 3]}], unit: '件', height: 190} },
   ],
   'pie-chart': [
     { id: 'v0', props: {label: '告警類型', items: [], loading: true} },
@@ -687,6 +689,8 @@ export const CASES: Record<string, Case[]> = {
     { id: 'v2', props: { items: [...DLI4, ...DLI([['狀態', '進行中'], ['優先度', '高']])], stacked: true } },
     { id: 'v3', props: { items: DLI([['負責人', '李小美'], ['備註', null]]) } },
     { id: 'v4', props: { items: DLI([['案件編號', 'C-2087'], ['地址', '台北市信義區松仁路 100 號 12 樓之 3']]) }, wrap: 'width:220px' },
+    { id: 'v5', props: { items: DLI([['今日發電', '3,482 kWh'], ['平均風速', '3.2 m/s'], ['大氣溫度', '28.4 °C']]), valueSize: 'lg' } },
+    { id: 'v6', props: { items: DLI([['今日發電', '3,482 kWh'], ['平均風速', '3.2 m/s'], ['大氣溫度', '28.4 °C'], ['備註', null]]), stacked: true, valueSize: 'xl' } },
   ],
   uptime: [
     { id: 'v0', props: { label: '官網 API', summary: '可用率 99.92%・目前正常', days: UPT_DAYS() } },

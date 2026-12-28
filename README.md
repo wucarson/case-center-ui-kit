@@ -14,7 +14,7 @@
 - 按鈕、表單欄位另有「規格」頁籤（`#button/specs`）：變體預覽／程式碼、狀態對照、參數表
 - 搜尋：⌘K／Ctrl+K 或 `/`，可用中文、英文、程式名稱找元件
 - 版型：外框、清單頁、詳情頁、表單頁、儀表板、錯誤頁六種整頁排法（分類「版型」），詳細頁列出區域、規則、驗收清單與骨架程式碼（例如 `#list-page`）
-- 字型七級：display、headline、title、body、label、caption、numeric
+- 字型七級：display、headline、title、body、label、caption、numeric；標題中間級距：heading-sm 16px（卡片）、heading-md 20px（區塊、重點數值）、heading-lg 24px（頁面）
 - 淺色／深色主題、多國語言切換
 - 自訂面板（基本／進階／顯示）：調整風格、字型、主色、圓角、動畫，並匯出 `case-center.css`
 

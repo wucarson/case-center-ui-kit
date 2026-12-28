@@ -3,7 +3,7 @@ import { NgControl, Validators } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
 import { SR_ONLY_STYLE, fieldClass, fieldInputClass, fieldMark, leftField } from '@wucarson/amoebic-core/field';
 
-/** 自己就是輸入框區（.ff-i）的元件（放在欄位裡的下拉、多選）：欄位外框就不再包一層 */
+/** 自己就是輸入框區（.ff-i）的元件（放在欄位裡的下拉）：欄位外框就不再包一層 */
 export const FIELD_BOX = new InjectionToken<unknown>('FIELD_BOX');
 let seq = 0;
 

@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, computed, input } from '@angular/core';
-import { DATA_EMPTY, dataListClass, isEmptyValue, type DataItem } from '@wucarson/amoebic-core/datalist';
+import { DATA_EMPTY, dataListClass, isEmptyValue, type DataItem, type DataValueSize } from '@wucarson/amoebic-core/datalist';
 
 export type { DataItem };
 
@@ -18,7 +18,9 @@ export class DataList {
   readonly ruled = input(false, { transform: booleanAttribute });
   /** 欄位在上、值在下，依寬度自動分欄 */
   readonly stacked = input(false, { transform: booleanAttribute });
-  protected readonly cls = computed(() => dataListClass(this.ruled(), this.stacked()));
+  /** 數值放大：lg＝16px（左右排的摘要）、xl＝20px（多欄堆疊的重點數值） */
+  readonly valueSize = input<DataValueSize>();
+  protected readonly cls = computed(() => dataListClass(this.ruled(), this.stacked(), this.valueSize()));
   protected readonly empty = isEmptyValue;
   protected readonly emptyText = DATA_EMPTY;
 }

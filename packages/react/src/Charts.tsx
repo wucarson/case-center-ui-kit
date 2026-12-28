@@ -71,10 +71,12 @@ export interface StackedChartProps extends ChartBase {
   max?: number;
   /** 頂端數字：all＝每根都寫（預設）；peak＝只寫最高的一根，其他滑過才出現（類別多、長條窄時用，例：一個月 31 天） */
   valueLabels?: StackValueLabels;
+  /** 高度（px），預設 130；同一列卡片要等高時用 */
+  height?: number;
 }
 
 /** 堆疊圖：同時看總量與各系列組成；滑過圖例只看那個系列，點圖例隱藏或顯示。規則在 core/chart.ts。 */
-export function StackedChart({ label, labels, series, unit = '', max, valueLabels = 'all', animate, loading, error, emptyText, onRetry, className, style }: StackedChartProps) {
+export function StackedChart({ label, labels, series, unit = '', max, valueLabels = 'all', height, animate, loading, error, emptyText, onRetry, className, style }: StackedChartProps) {
   const state = dataState({ loading, error, emptyText, empty: seriesEmpty(labels, series) });
   const [on, setOn] = useState(-1);
   const [hidden, setHidden] = useState<number[]>([]);
@@ -82,7 +84,7 @@ export function StackedChart({ label, labels, series, unit = '', max, valueLabel
   const peak = valueLabels === 'peak';
   const m = peak ? stackAxisMax(labels, vis, max) : stackMax(labels, vis, max), tot = stackTotals(labels, vis), top = stackPeak(tot), p = useGrow(animate, state.view === 'ready');
   return (
-    <div className={cx('chart', className)} style={styleOf(style)} aria-busy={loading || undefined}>
+    <div className={cx('chart', className)} style={{ ...(styleOf(style) ?? {}), ...(height ? { '--chart-h': height + 'px' } : {}) } as CSSProperties} aria-busy={loading || undefined}>
       <Legend items={series.map((s, i) => ({ name: s.name, style: legendStyle(i, s.color) }))} hidden={hidden} onToggle={(i) => setHidden((h) => toggleHidden(h, i, series.length))} hover={on} onHover={setOn} />
       <DataLine state={state} />
       {state.view !== 'ready' ? <ChartBlank kind="stack" {...{ state, error, emptyText, onRetry }} /> : <div className={stackClass(on >= 0, valueLabels)} role="img" aria-label={stackLabel(label, labels, vis.filter((_, i) => !hidden.includes(i)), unit)}>

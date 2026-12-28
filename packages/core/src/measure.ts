@@ -15,12 +15,14 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
 /**
  * 數值落在哪個區間。預設越大越糟（負載、溫度）；goodHigh 時越小越糟（訊號強度），門檻改成「小於等於」。
- * 沒給門檻就一直是正常。
+ * 沒給門檻就一直是 0（不換色）；元件這時也不寫狀態文字（hasZones）。
  */
 export function zoneOf(value: number, warn?: number, danger?: number, goodHigh = false): Zone {
   if (goodHigh) return danger != null && value <= danger ? 2 : warn != null && value <= warn ? 1 : 0;
   return danger != null && value >= danger ? 2 : warn != null && value >= warn ? 1 : 0;
 }
+/** 有給門檻才寫狀態：沒有標準就不說「正常」 */
+export const hasZones = (warn?: number, danger?: number) => warn != null || danger != null;
 export const zoneClass = (z: Zone) => ZONE_CLASS[z];
 
 /* ---- 迷你趨勢線 sparkline：沒有座標軸的小折線，放在表格、清單、統計卡或句子裡看走勢。 ---- */
@@ -129,8 +131,8 @@ export const gaugeClass = (z: Zone, size?: 'sm' | 'md' | 'lg') => cx('gg', ZONE_
 /** 顯示的數值：預設整數；decimals 固定小數位數（功率因數 0.92） */
 export const gaugeRound = (value: number, decimals = 0) => +value.toFixed(decimals);
 export const gaugeNum = (value: number, decimals = 0) => (decimals ? numFixed(value, decimals) : String(Math.round(value)));
-/** aria-valuetext：「31 °C，警告」 */
-export const gaugeText = (value: number, unit: string, z: Zone, decimals = 0) => `${gaugeNum(value, decimals)}${unit ? ' ' + unit : ''}，${GAUGE_WORDS[z]}`;
+/** aria-valuetext：「31 °C，警告」；沒有門檻（state＝false）只念數值 */
+export const gaugeText = (value: number, unit: string, z: Zone, decimals = 0, state = true) => `${gaugeNum(value, decimals)}${unit ? ' ' + unit : ''}${state ? '，' + GAUGE_WORDS[z] : ''}`;
 
 /* ---- 量表 meter：橫條顯示數值在已知範圍內的位置；門檻刻在軌道上，跨過時換色並寫出狀態。分段版用在等級。 ---- */
 export const METER_WORDS = ['正常', '偏高', '過高'];
@@ -205,8 +207,8 @@ export function meterState(o: MeterInput) {
   const min = steps ? 0 : o.min ?? 0, max = steps ?? o.max ?? 100;
   const d = steps ? stepThresholds(steps) : { warn: undefined, danger: undefined };
   const warn = o.warn ?? d.warn, danger = o.danger ?? d.danger, goodHigh = o.goodHigh ?? !!steps;
-  const z = zoneOf(o.value, warn, danger, goodHigh), words = o.words ?? (steps ? STEP_WORDS : goodHigh ? METER_LOW_WORDS : METER_WORDS), text = meterValue(o.value, o.unit ?? '%', steps, o.decimals);
-  return { z, cls: meterClass(z), text, valuetext: `${text}，${words[z]}`, words, warn, danger, min, max, steps, variant,
+  const z = zoneOf(o.value, warn, danger, goodHigh), state = hasZones(warn, danger), words = !state ? [] : o.words ?? (steps ? STEP_WORDS : goodHigh ? METER_LOW_WORDS : METER_WORDS), text = meterValue(o.value, o.unit ?? '%', steps, o.decimals);
+  return { z, cls: meterClass(z), text, valuetext: state ? `${text}，${words[z]}` : text, words, warn, danger, min, max, steps, variant,
     /** 方塊版、分段版亮幾格 */
     on: steps ? Math.round(o.value) : variant === 'blocks' ? Math.round(Math.max(0, Math.min(1, (o.value - min) / (max - min || 1))) * METER_BLOCKS) : 0,
     /** 要畫幾格（連續版是 0） */

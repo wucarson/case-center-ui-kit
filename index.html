@@ -419,7 +419,7 @@ body.hush :is(.spin, .shim, .caret) { animation-play-state: paused; }
 :is(#crd-d, #fli-d, #pgr-d) { width: 100%; } #ava-d { display: grid; gap: 14px; } .ava-r { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .lnk-demo { display: grid; justify-items: start; gap: 8px; font-size: 13px; line-height: 20px; color: var(--ink); } .lnk-demo p, .lnk-p { margin: 0; } .lnk-p { font-size: 13px; line-height: 22px; color: var(--ink); } .lnk-l { display: grid; justify-items: start; gap: 2px; font-size: 13px; line-height: 18px; }
 #cod-d { display: grid; gap: 12px; width: 100%; min-width: 0; } .crd-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; width: 100%; }
-#toc-d { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; width: 100%; } .toc-art { position: relative; height: 134px; overflow-y: auto; scrollbar-width: none; padding: 12px; border-radius: var(--r-md); background: var(--soft); } .toc-art section { display: grid; gap: 8px; padding-bottom: 28px; font-size: 13px; line-height: 18px; } .toc-art { mask: linear-gradient(#000 calc(100% - 20px), transparent); } .toc-art i { height: 8px; border-radius: 4px; background: var(--line); } .toc-art i:last-child { width: 62%; } .toc-art:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#toc-d { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; width: 100%; } @media (max-width: 640px) { #toc-d { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; } } .toc-art { position: relative; height: 134px; overflow-y: auto; scrollbar-width: none; padding: 12px; border-radius: var(--r-md); background: var(--soft); } .toc-art section { display: grid; gap: 8px; padding-bottom: 28px; font-size: 13px; line-height: 18px; } .toc-art { mask: linear-gradient(#000 calc(100% - 20px), transparent); } #toc-d .sub b { font-size: 12px; font-weight: 500; color: var(--muted); } .toc-art i { height: 8px; border-radius: 4px; background: var(--line); } .toc-art i:last-child { width: 62%; } .toc-art:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 #c-frs .frs-demo { display: grid; gap: 4px; font-size: 13px; color: var(--muted); } #c-frs .frs-demo p { margin: 0 0 6px; } #c-frs .frs-demo p b { font-size: 28px; line-height: 34px; } #c-frs .frs-demo small { margin-left: 4px; font-size: 13px; }
 #c-hm .hm-w { --hm-s: 11px; --hm-g: 3px; gap: 5px; }
 #c-sl .sld-demo { gap: 10px; }
@@ -6188,9 +6188,9 @@ window.BC1 = (() => {
   const toc = (list, o = {}) => '<nav class="toc" aria-label="' + (o.label || '本頁目錄') + '">' + (o.title === false ? '' : '<p class="toc-t">' + (o.label || '本頁目錄') + '</p>')
     + '<div class="toc-l"><i class="toc-i" aria-hidden="true"></i><ol>' + list.map(([t, sub]) => '<li>' + tocA(t, o) + (sub ? '<ol>' + sub.map((x) => '<li>' + tocA(x, o) + '</li>').join('') + '</ol>' : '') + '</li>').join('') + '</ol></div></nav>';
   // 刻度移到目前段落（畫面上看得到時才量得到）
-  const tocMark = (nav, t) => {
+  const tocMark = (nav, i) => {   // i＝第幾項（從 0 開始，依畫面順序含子項目）；不比對文字，換語言也標得到
     const a = nav.querySelectorAll('a'), ind = nav.querySelector('.toc-i'); let cur = null;
-    a.forEach((x) => { const on = x.textContent === t; x.classList.toggle('on', on); if (on) { x.setAttribute('aria-current', 'location'); cur = x; } else x.removeAttribute('aria-current'); });
+    a.forEach((x, k) => { const on = k === i; x.classList.toggle('on', on); if (on) { x.setAttribute('aria-current', 'location'); cur = x; } else x.removeAttribute('aria-current'); });
     ind.classList.toggle('show', !!cur); if (cur) { ind.style.transform = 'translateY(' + cur.offsetTop + 'px)'; ind.style.height = cur.offsetHeight + 'px'; }
   };
 
@@ -8812,21 +8812,21 @@ void main(){
       signal.addEventListener('abort', reset);
     });
   }
-  /* 本頁目錄：右側文章捲動，目錄跟著標出目前段落 */
+  /* 本頁目錄：父子兩層；右側文章捲動，目錄跟著標出目前段落 */
   {
     const sleep = own('c-toc'), loop = (d, fn) => loopOn(sleep, d, fn), box = $('#toc-d');
-    const S = ['基本資料', '設備清單', '維運紀錄', '相關文件'];
-    box.innerHTML = BC1.toc(S.map((t) => [t]), { title: false }) + '<div class="toc-art" tabindex="0" role="region" aria-label="文章">' + S.map((t) => '<section><b>' + t + '</b><i></i><i></i><i></i></section>').join('') + '</div>';
+    const L = [['設備清單', ['逆變器', '電表']], ['維運紀錄']], S = L.flatMap(([t, sub = []]) => [[t], ...sub.map((x) => [x, true])]);
+    box.innerHTML = BC1.toc(L, { title: false }) + '<div class="toc-art" tabindex="0" role="region" aria-label="文章">' + S.map(([t, sub]) => '<section' + (sub ? ' class="sub"' : '') + '><b>' + t + '</b><i></i><i></i><i></i></section>').join('') + '</div>';
     const nav = $('.toc', box), art = $('.toc-art', box), secs = $$('section', art); let lock = null;
     const top = (i) => Math.min(secs[i].offsetTop - secs[0].offsetTop, art.scrollHeight - art.clientHeight);
-    const go = (i) => { lock = S[i]; BC1.tocMark(nav, S[i]); art.scrollTo({ top: top(i), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-    BC1.tocMark(nav, S[0]); requestAnimationFrame(() => BC1.tocMark(nav, S[0]));
-    new ResizeObserver(() => { const a = $('a.on', nav); if (a) BC1.tocMark(nav, a.textContent); }).observe(nav);
+    const go = (i) => { lock = true; BC1.tocMark(nav, i); art.scrollTo({ top: top(i), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    BC1.tocMark(nav, 0); requestAnimationFrame(() => BC1.tocMark(nav, 0));
+    new ResizeObserver(() => { const i = $$('a', nav).findIndex((x) => x.classList.contains('on')); if (i >= 0) BC1.tocMark(nav, i); }).observe(nav);
     loop(1600, async () => { for (const i of [1, 2, 3, 0]) { go(i); await sleep(1900); } });
     live('c-toc', (signal) => {
       for (const ev of ['wheel', 'touchmove', 'keydown']) art.addEventListener(ev, () => { lock = null; }, { passive: true, signal });
-      art.addEventListener('scroll', () => { if (lock) return; const end = art.scrollTop + art.clientHeight >= art.scrollHeight - 2; let k = 0; secs.forEach((s, i) => { if (s.offsetTop - secs[0].offsetTop <= art.scrollTop + 4) k = i; }); BC1.tocMark(nav, S[end && art.scrollTop > 0 ? S.length - 1 : k]); }, { passive: true, signal });
-      nav.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) go(S.indexOf(a.textContent)); }, { signal });
+      art.addEventListener('scroll', () => { if (lock) return; const end = art.scrollTop + art.clientHeight >= art.scrollHeight - 2; let k = 0; secs.forEach((s, i) => { if (s.offsetTop - secs[0].offsetTop <= art.scrollTop + 4) k = i; }); BC1.tocMark(nav, end && art.scrollTop > 0 ? S.length - 1 : k); }, { passive: true, signal });
+      nav.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) go($$('a', nav).indexOf(a)); }, { signal });
     });
   }
   /* 上一頁／下一頁：滑過時箭頭往前進方向移動；點了換頁 */

@@ -967,7 +967,7 @@ import { Timeline } from '@wucarson/amoebic-react';
 
 可排序的資料列表，到期欄會標逾期與即將到期；可勾選多列做批次處理。
 
-- 實作來源（Angular 參考）：app-data-list・th[appSortTh]・app-due-cell
+- 實作來源（Angular 參考）：DataTable・[ccDataTable]・DueCell・[ccDueCell]
 - 使用時機：案件、工單、專案列表
 - 不要用：少於 5 筆且欄位少：用卡片清單
 - 狀態：Sort asc、Sort desc、Hover、Overdue、Today、Due soon
@@ -986,66 +986,95 @@ import { Timeline } from '@wucarson/amoebic-react';
       </div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 排序表頭 Sort header：點表頭切換升冪／降冪 -->
-<th scope="col" appSortTh="no" [sort]="sort">案號</th>
-<th scope="col">名稱</th>
-<th scope="col" appSortTh="due" [sort]="sort">到期日</th>
+import { DataTable, DueCell, Label } from '@wucarson/amoebic-react';
 
-<!-- 到期欄 Due cell：逾期紅、3 天內與今天琥珀；已結案只顯示日期 -->
-<td>
-  <app-due-cell [due]="c.due" [closed]="c.status === '已結案'" />
-</td>
+{/* 排序表頭 Sort header：點表頭切換升冪／降冪 */}
+<DataTable
+  label="案件列表"
+  columns={cols}
+  rows={cases}
+  sort={sort} onSortChange={setSort}
+/>
 
-<!-- 自訂儲存格 Custom cell：儲存格放元件（例：狀態徽章）；其他欄照常顯示文字。欄位 key 對應一個範本；沒有範本的欄照常顯示文字 -->
-<div ccDataTable label="案件列表" [columns]="cols" [rows]="cases">
-  <ng-template ccCell="status" let-row>
-    <span ccStatusBadge [label]="row.status" [tone]="row.tone"></span>
-  </ng-template>
-</div>
-<!-- React：cells={{ status: (row) => <StatusBadge … /> }}
-     Vue：<template #cell-status="{ row }"><StatusBadge … /></template> -->
+{/* 到期欄 Due cell：逾期紅、3 天內與今天琥珀；已結案只顯示日期 */}
+<DueCell due="2026-11-14" />
 
-<!-- 勾選 Select：第一欄勾選、表頭全選本頁（部分選取為半選）；選中列淡主色底；有勾選時表格上方出現批次列（bulk-bar 積木）。React -->
-<DataTable label="告警" columns={cols} rows={rows} selectable selected={sel} onSelectedChange={setSel} />
+{/* 自訂儲存格 Custom cell：儲存格放元件（例：狀態徽章）；其他欄照常顯示文字 */}
+<DataTable
+  label="案件列表"
+  columns={cols}
+  rows={cases}
+  cells={{ status: (row) => <Label>{row.status}</Label> }}
+/>
 
-<!-- Vue -->
-<DataTable label="告警" :columns="cols" :rows="rows" selectable v-model:selected="sel" />
+{/* 勾選 Select：第一欄勾選、表頭全選本頁（部分選取為半選）；選中列淡主色底；有勾選時表格上方出現批次列（bulk-bar 積木） */}
+<DataTable
+  label="案件列表"
+  columns={cols}
+  rows={cases}
+  selectable
+  selected={picked} onSelectedChange={setPicked}
+/>
 
-<!-- Angular -->
-<div ccDataTable label="告警" [columns]="cols" [rows]="rows" selectable [(selected)]="sel"></div>
-<!-- selected＝勾選列的 key 陣列；全選只選本頁 -->
+{/* 載入中 Loading：第一次載入顯示骨架；loadingRows 給平常的筆數，高度就不會跳 */}
+<DataTable label="案件列表" columns={cols} rows={[]} loading />
 
-<!-- 載入中 Loading：第一次載入顯示骨架；loadingRows 給平常的筆數，高度就不會跳 -->
-<DataTable label="案件列表" columns={cols} rows={rows} loading loadingRows={20} />
+{/* 更新中 Refreshing：保留原本的資料，表頭下緣跑一條細線 */}
+<DataTable label="案件列表" columns={cols} rows={cases} loading />
 
-<!-- 更新中 Refreshing：保留原本的資料，表頭下緣跑一條細線 -->
-<DataTable label="案件列表" columns={cols} rows={rows} loading={refreshing} />
+{/* 沒有資料 Empty：rows 是空的就自動顯示；emptyText 改文字，空字串不顯示 */}
+<DataTable
+  label="案件列表"
+  columns={cols}
+  rows={[]}
+  emptyText="目前沒有案件"
+/>
 
-<!-- 沒有資料 Empty：rows 是空的就自動顯示；emptyText 改文字，空字串不顯示 -->
-<DataTable label="案件列表" columns={cols} rows={[]} emptyText="這段期間沒有案件" />
+{/* 載入失敗 Error：還沒有資料：說明加「重試」 */}
+<DataTable
+  label="案件列表"
+  columns={cols}
+  rows={[]}
+  error
+  onRetry={reload}
+/>
 
-<!-- 載入失敗 Error：還沒有資料：說明加「重試」。error 給 true 或說明文字；Vue：@retry，Angular：(retry) -->
-<DataTable label="案件列表" columns={cols} rows={rows} error={failed} onRetry={reload} />
-
-<!-- 更新失敗 Stale：保留原本的資料，下方一行提示 -->
-<DataTable label="案件列表" columns={cols} rows={rows} error={failed} onRetry={reload} />
+{/* 更新失敗 Stale：保留原本的資料，下方一行提示 */}
+<DataTable
+  label="案件列表"
+  columns={cols}
+  rows={cases}
+  error
+  onRetry={reload}
+/>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `appSortTh` | `string` | `—（必填）` | th 上的排序欄位 key |
-| `sort` | `TableSort` | `—（必填）` | 排序狀態，同一張表的表頭共用 |
-| `app-due-cell due` | `string` | `—（必填）` | 到期日 |
-| `app-due-cell closed` | `boolean` | `false` | 已結案：只顯示日期，不標逾期 |
-| `ccCell` | `ng-template` | `—` | 自訂儲存格：ccCell="欄位 key"，let-row 拿到整列（React：cells；Vue：#cell-欄位 key 插槽） |
+| `label` | `string` | `—（必填）` | 表格名稱，給讀屏念 |
+| `columns` | `TableColumn[]` | `—（必填）` | 每一欄：key、label 名稱、sortable 可排序、cell 樣式（id 案號、nm 名稱、due 到期日） |
+| `rows` | `TableRow[]` | `—（必填）` | 每一列：欄位 key 對應的值；key 是勾選用的代號 |
+| `sort` | `TableSort` | `—` | 排序的欄位與方向；沒給由表格自己記 |
+| `onSortChange` | `(sort: TableSort) => void` | `—` | 點表頭時呼叫；Vue 用 v-model:sort、Angular 用 [(sort)] |
+| `cells` | `Record<string, (row: TableRow) => ReactNode>` | `—` | 自訂儲存格；Vue 用 #cell-欄位 插槽、Angular 用 ccCell |
+| `selectable` | `boolean` | `false` | 第一欄加核取方塊，表頭可全選本頁 |
+| `selected` | `string[]` | `—` | 勾選列的 key；Vue 用 v-model:selected、Angular 用 [(selected)] |
+| `defaultSelected` | `string[]` | `—` | 一開始勾選的列（只有 React） |
+| `onSelectedChange` | `(keys: string[]) => void` | `—` | 勾選改變時呼叫 |
+| `cols` | `string` | `—` | 欄寬，寫法同 grid-template-columns |
+| `header` | `boolean` | `true` | 顯示表頭列 |
+| `loadingRows` | `number` | `5` | 骨架的列數；給平常的筆數，載入後高度不會跳 |
 | `loading` | `boolean` | `false` | 載入中：沒有資料時顯示骨架；已有資料時保留資料，上緣跑一條細線 |
-| `error` | `boolean | string` | `false` | 載入失敗，可給說明文字；已有資料時保留資料，下方加一行提示 |
-| `emptyText` | `string` | `'目前沒有資料'` | 沒有資料時的文字；空字串＝不顯示 |
+| `error` | `boolean | string` | `—` | 載入失敗，可給說明文字；已有資料時保留資料，下方加一行提示 |
+| `emptyText` | `string` | `—` | 沒有資料時的文字；空字串＝不顯示 |
 | `onRetry` | `() => void` | `—` | 按「重試」（Vue：@retry；Angular：(retry)） |
-| `loadingRows` | `number` | `5` | 載入骨架的列數；給平常的每頁筆數，載入後高度就不會跳 |
+| `today` | `string` | `—` | 今天的日期，測試時才需要改 |
+| `due` | `string` | `—（必填）` | 到期日，例：2026-11-14（DueCell） |
+| `closed` | `boolean` | `false` | 已結案：只顯示日期（DueCell） |
+| `inRow` | `boolean` | `false` | 放在自己寫的表格列裡（DueCell） |
 
 ---
 
@@ -1182,7 +1211,7 @@ import { Icon } from '@wucarson/amoebic-react';
 
 一列重點數字，數字變動時滾動更新。
 
-- 實作來源（Angular 參考）：app-stat-row・shared/components/stat-row.ts
+- 實作來源（Angular 參考）：StatRow・[ccStatRow]
 - 使用時機：報表、總覽頁的 KPI
 - 不要用：超過 4 個數字：分組或改用表格
 - 狀態：Count up、Increase、Decrease
@@ -1197,17 +1226,62 @@ import { Icon } from '@wucarson/amoebic-react';
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 三個指標：第一個是重點數字（主色） -->
-<app-stat-row [items]="stats" />
+import { StatRow } from '@wucarson/amoebic-react';
 
-<!-- 加圖示 Icon：一排很多張、標題相近時用：右上角 32px 淡色底塊＋18px 圖示；重點卡用淡主色；同一排全部都加 -->
-<StatRow :items="[{ label: '進行中案件', value: 42, unit: '件', icon: 'cases' }, …]" />
+{/* 三個指標：第一個是重點數字（主色） */}
+<StatRow
+  items={[
+    { label: '進行中案件', value: 42, unit: '件', hot: true },
+    { label: '本週工時', value: 316, unit: '小時' },
+    { label: '逾期工單', value: 7, unit: '件' },
+  ]}
+/>
 
-<!-- 總數在前 Lead：第一張是總數、後面是組成時用：放不下一排時總數佔滿一列，組成在下面並排（依卡片最小寬自動判斷） -->
-<StatRow lead items={stats} />
+{/* 兩個指標： */}
+<StatRow
+  items={[
+    { label: '本週工時', value: 316, unit: '小時' },
+    { label: '逾期工單', value: 7, unit: '件' },
+  ]}
+/>
+
+{/* 放在卡片裡：卡片（ly-panel）裡自動改扁平淡底：無框線、無陰影，避免卡片裡放卡片 */}
+<div className="ly-panel">
+  <StatRow
+    items={[
+      { label: '本週工時', value: 316, unit: '小時' },
+      { label: '逾期工單', value: 7, unit: '件' },
+    ]}
+  />
+</div>
+
+{/* 加圖示 Icon：一排很多張、標題相近時用：右上角 32px 淡色底塊＋18px 圖示；重點卡用淡主色；同一排全部都加 */}
+<StatRow
+  items={[
+    { label: '進行中案件', value: 42, unit: '件', icon: 'cases' },
+    { label: '逾期工單', value: 7, unit: '件', icon: 'warn' },
+  ]}
+/>
+
+{/* 總數在前 Lead：第一張是總數、後面是組成時用：放不下一排時總數佔滿一列，組成在下面並排（依卡片最小寬自動判斷） */}
+<StatRow
+  items={[
+    { label: '本月工時', value: 1240, unit: '小時', hot: true },
+    { label: '設計部', value: 760, unit: '小時' },
+    { label: '工程部', value: 480, unit: '小時' },
+  ]}
+  lead
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `items` | `StatItem[]` | `—（必填）` | 2–4 個數字：label 名稱、value 數值、unit 單位、hot 重點（主色）、icon 圖示 |
+| `lead` | `boolean` | `false` | 第一張是總數、後面是組成；放不下一排時總數佔滿一列 |
+| `animate` | `boolean` | `false` | 第一次顯示時數字滾上來，之後數字變動時滾動更新 |
 
 ---
 
@@ -1215,7 +1289,7 @@ import { Icon } from '@wucarson/amoebic-react';
 
 一條橫條呈現各狀態的比例，下方附圖例與數量。
 
-- 實作來源（Angular 參考）：app-segmented-bar・shared/components/segmented-bar.ts
+- 實作來源（Angular 參考）：SegmentedBar・[ccSegmentedBar]
 - 使用時機：工單狀態分布
 - 不要用：分類超過 5 個：改用長條圖
 - 狀態：Resize、Hover
@@ -1230,11 +1304,37 @@ import { Icon } from '@wucarson/amoebic-react';
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 四個狀態：總數＋比例條＋圖例數字 -->
-<app-segmented-bar [segments]="segments" unit="件工單" />
+import { SegmentedBar } from '@wucarson/amoebic-react';
+
+{/* 四個狀態：總數＋比例條＋圖例數字 */}
+<SegmentedBar
+  segments={[
+    { label: '進行中', value: 43 },
+    { label: '待審核', value: 18 },
+    { label: '已完成', value: 55 },
+    { label: '未開始', value: 12 },
+  ]}
+  unit="件工單"
+/>
+
+{/* 兩個狀態： */}
+<SegmentedBar
+  segments={[
+    { label: '已完成', value: 32, color: 'var(--success)' },
+    { label: '未開始', value: 8, color: 'var(--line-strong)' },
+  ]}
+  unit="件工單"
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `segments` | `BarSegment[]` | `—（必填）` | 每一段：label 名稱、value 數量、color 顏色（沒給依序用預設色） |
+| `unit` | `string` | `'件'` | 總數後的單位 |
+| `animate` | `boolean` | `false` | 第一次顯示時數字滾上來，之後數字變動時滾動更新 |
 
 ---
 
@@ -1508,7 +1608,7 @@ import { RadioGroup } from '@wucarson/amoebic-react';
 
 統計卡加上和前期比較的變化（箭頭是增減、顏色是好壞），以及迷你趨勢線或目標進度。
 
-- 實作來源（Angular 參考）：StatTrend・Angular：ccStatTrend
+- 實作來源（Angular 參考）：StatTrend・[ccStatTrend]
 - 使用時機：戰情室最上方的重點數字
 - 不要用：只要數字、不用比較：用統計卡；沒有好壞之分的數字：變化用中性灰
 - 狀態：Count up、Delta、Neutral、Sparkline、Target
@@ -1523,15 +1623,68 @@ import { RadioGroup } from '@wucarson/amoebic-react';
       </div></div>
 ```
 
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
+```html
+import { StatTrend } from '@wucarson/amoebic-react';
+
+{/* 加圖示：右上角 32px 淡色底塊＋18px 圖示；紅綠只留給變化值 */}
+<StatTrend
+  items={[{
+    label: '未處理告警', value: 23, unit: '件',
+    icon: 'bell',
+    delta: 15, better: 'down',
+    trend: [12, 15, 17, 20, 23],
+  }]}
+/>
+
+{/* 變差：增加是壞事（告警、延遲）：紅 */}
+<StatTrend
+  items={[{
+    label: '未處理告警', value: 23, unit: '件',
+    delta: 15, better: 'down',
+    trend: [12, 15, 17, 20, 23],
+  }]}
+/>
+
+{/* 變好：減少是好事：綠 */}
+<StatTrend
+  items={[{
+    label: '平均處理時間', value: 18, unit: '分鐘',
+    delta: -8, better: 'down',
+    trend: [26, 24, 22, 20, 18],
+  }]}
+/>
+
+{/* 中性：沒有好壞之分：灰 */}
+<StatTrend
+  items={[{
+    label: '在線設備', value: 1204, unit: '台',
+    delta: 2,
+  }]}
+/>
+
+{/* 百分點：比例的變化寫「個百分點」 */}
+<StatTrend
+  items={[{
+    label: '設備妥善率', value: 92, unit: '%',
+    delta: 3, deltaUnit: 'pt', better: 'up',
+  }]}
+/>
+
+{/* 目標進度：進度條＋達成率與目標 */}
+<StatTrend
+  items={[{
+    label: '本月結案', value: 842, unit: '件',
+    target: 1000,
+  }]}
+/>
+```
+
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `items` | `{ label, value, unit?, delta?, better?, compare?, trend?, baseline?, target? }[]` | `—（必填）` | 2–4 個數字；delta 是和前期比的變化（%） |
-| `items[].better` | `'up' | 'down'` | `—` | 哪個方向是變好；不給＝變化用中性灰 |
-| `items[].compare` | `string` | `'較昨日'` | 比較對象，讀屏念「比昨日增加 15%，變差」 |
-| `items[].trend` | `number[]` | `—` | 數字右邊的迷你趨勢線 |
-| `items[].target` | `number` | `—` | 目標值：顯示達成進度（不顯示趨勢線） |
-| `animate` | `boolean` | `false` | 數字變動時滾動更新 |
+| `items` | `TrendStat[]` | `—（必填）` | 2–4 個數字：統計卡的欄位，加上 delta 變化、deltaUnit 單位、better 哪個方向是變好、compare 比較對象、trend 走勢、baseline 平均線、target 目標 |
+| `animate` | `boolean` | `false` | 第一次顯示時數字滾上來，之後數字變動時滾動更新 |
 
 ---
 
@@ -1666,7 +1819,7 @@ import { RadioGroup } from '@wucarson/amoebic-react';
 ### HTML 結構（class 對應 components.css）
 ```html
 <div class="lg cell-lg"><span><i style="--c:var(--success)"></i>正常</span><span><i style="--c:var(--warn)"></i>接近上限</span><span><i style="--c:var(--danger)"></i>過載</span></div>
-      <div class="pf" role="img" aria-label="電力潮流：發電廠到變電站 92 MW、負載 51%（正常）；變電站到工業區 44 MW、負載 55%（正常）；變電站到住宅區 48 MW、負載 64%（正常）。母線電壓：發電廠 1.02 pu、儲能 1.00 pu、變電站 1.01 pu、工業區 1.00 pu、住宅區 0.99 pu。過載 0、電壓越限 0"><svg aria-hidden="true" viewBox="0 0 714 320"><g class="pf-w ok" style="--sw: 3.54px;"><path class="g" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="c" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="k" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="142" cy="72.5"></circle><circle class="pt" r="4" cx="287" cy="160"></circle><path class="h" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path></g><g class="pf-w ok" style="--sw: 2.48px;"><path class="g" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="c" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="k" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="72.5"></circle><path class="h" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path></g><g class="pf-w ok" style="--sw: 2.57px;"><path class="g" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="c" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="k" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 46, 227.746;"></path><path class="kh" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 10, 227.746;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M427,160 C499.5,160 499.5,256 572,256"></path></g><g class="pf-w off ok" style="--sw: 1.50px;"><path class="g" d="M142,256 C357,256 357,256 572,256"></path><path class="c" d="M142,256 C357,256 357,256 572,256"></path><path class="k" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 46, 476;"></path><path class="kh" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 10, 476;"></path><circle class="pt" r="4" cx="142" cy="256"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M142,256 C357,256 357,256 572,256"></path></g></svg><div class="pf-s" data-h="&lt;span&gt;60.00 Hz&lt;/span&gt;&lt;span class=&quot;&quot;&gt;過載 0&lt;/span&gt;&lt;span class=&quot;&quot;&gt;電壓越限 0&lt;/span&gt;&lt;span&gt;15:16:10&lt;/span&gt;"><span>60.00 Hz</span><span class="">過載 0</span><span class="">電壓越限 0</span><span>15:16:10</span></div><div class="pf-t"></div><div class="pf-n" data-n="gen" style="transform: translate(2px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></b><span>發電廠</span><small class="pq num">92 MW／20 MVar</small><small class="v num ok" data-h="351.9 kV・1.02 pu">351.9 kV・1.02 pu</small><i></i></div><div class="pf-n" data-n="sto" style="transform: translate(2px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 6h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm2 3v6h2V9H6Zm5 0v6h2V9h-2Z"></path><rect x="21" y="9" width="2" height="6" rx="1"></rect></svg></b><span>儲能</span><small class="pq num">待命</small><small class="v num ok" data-h="22.8 kV・1.00 pu">22.8 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="sub" style="transform: translate(287px, 126.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="8" rx="2"></rect><rect x="2" y="14" width="8" height="8" rx="2"></rect><rect x="14" y="14" width="8" height="8" rx="2"></rect><path d="M11 9h2v2h6v4h-2v-2H7v2H5v-4h6Z"></path></svg></b><span>變電站</span><small class="pq num"></small><small class="v num ok" data-h="162.6 kV・1.01 pu">162.6 kV・1.01 pu</small><i></i></div><div class="pf-n" data-n="ind" style="transform: translate(572px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 21V11l5 3v-3l5 3V7l8 4v10H3Zm3-4v2h3v-2H6Zm5 0v2h3v-2h-3Zm5 0v2h3v-2h-3Z"></path></svg></b><span>工業區</span><small class="pq num">44 MW／14 MVar</small><small class="v num ok" data-h="161.1 kV・1.00 pu">161.1 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="res" style="transform: translate(572px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 9-1.4 1.5L19 11v10h-5v-6h-4v6H5V11l-1.6 1.5L2 11Z"></path></svg></b><span>住宅區</span><small class="pq num">47 MW／15 MVar</small><small class="v num ok" data-h="159.4 kV・0.99 pu">159.4 kV・0.99 pu</small><i></i></div><span class="pf-l ok" data-h="92 MW" style="transform: translate(189.5px, 107.25px);">92 MW</span><span class="pf-l ok" data-h="44 MW" style="transform: translate(474.5px, 107.25px);">44 MW</span><span class="pf-l ok" data-h="48 MW" style="transform: translate(474.5px, 199px);">48 MW</span><span class="pf-l off" data-h="" style="transform: translate(350px, 256px);"></span></div>
+      <div class="pf" role="img" aria-label="電力潮流：發電廠到變電站 92 MW、負載 51%（正常）；變電站到工業區 44 MW、負載 55%（正常）；變電站到住宅區 48 MW、負載 64%（正常）。母線電壓：發電廠 1.02 pu、儲能 1.00 pu、變電站 1.01 pu、工業區 1.00 pu、住宅區 0.99 pu。過載 0、電壓越限 0"><svg aria-hidden="true" viewBox="0 0 714 320"><g class="pf-w ok" style="--sw: 3.54px;"><path class="g" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="c" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="k" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="142" cy="72.5"></circle><circle class="pt" r="4" cx="287" cy="160"></circle><path class="h" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path></g><g class="pf-w ok" style="--sw: 2.48px;"><path class="g" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="c" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="k" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="72.5"></circle><path class="h" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path></g><g class="pf-w ok" style="--sw: 2.57px;"><path class="g" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="c" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="k" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 46, 227.746;"></path><path class="kh" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 10, 227.746;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M427,160 C499.5,160 499.5,256 572,256"></path></g><g class="pf-w off ok" style="--sw: 1.50px;"><path class="g" d="M142,256 C357,256 357,256 572,256"></path><path class="c" d="M142,256 C357,256 357,256 572,256"></path><path class="k" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 46, 476;"></path><path class="kh" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 10, 476;"></path><circle class="pt" r="4" cx="142" cy="256"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M142,256 C357,256 357,256 572,256"></path></g></svg><div class="pf-s" data-h="&lt;span&gt;60.00 Hz&lt;/span&gt;&lt;span class=&quot;&quot;&gt;過載 0&lt;/span&gt;&lt;span class=&quot;&quot;&gt;電壓越限 0&lt;/span&gt;&lt;span&gt;17:16:21&lt;/span&gt;"><span>60.00 Hz</span><span class="">過載 0</span><span class="">電壓越限 0</span><span>17:16:21</span></div><div class="pf-t"></div><div class="pf-n" data-n="gen" style="transform: translate(2px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></b><span>發電廠</span><small class="pq num">92 MW／20 MVar</small><small class="v num ok" data-h="351.9 kV・1.02 pu">351.9 kV・1.02 pu</small><i></i></div><div class="pf-n" data-n="sto" style="transform: translate(2px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 6h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm2 3v6h2V9H6Zm5 0v6h2V9h-2Z"></path><rect x="21" y="9" width="2" height="6" rx="1"></rect></svg></b><span>儲能</span><small class="pq num">待命</small><small class="v num ok" data-h="22.8 kV・1.00 pu">22.8 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="sub" style="transform: translate(287px, 126.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="8" rx="2"></rect><rect x="2" y="14" width="8" height="8" rx="2"></rect><rect x="14" y="14" width="8" height="8" rx="2"></rect><path d="M11 9h2v2h6v4h-2v-2H7v2H5v-4h6Z"></path></svg></b><span>變電站</span><small class="pq num"></small><small class="v num ok" data-h="162.6 kV・1.01 pu">162.6 kV・1.01 pu</small><i></i></div><div class="pf-n" data-n="ind" style="transform: translate(572px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 21V11l5 3v-3l5 3V7l8 4v10H3Zm3-4v2h3v-2H6Zm5 0v2h3v-2h-3Zm5 0v2h3v-2h-3Z"></path></svg></b><span>工業區</span><small class="pq num">44 MW／14 MVar</small><small class="v num ok" data-h="161.1 kV・1.00 pu">161.1 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="res" style="transform: translate(572px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 9-1.4 1.5L19 11v10h-5v-6h-4v6H5V11l-1.6 1.5L2 11Z"></path></svg></b><span>住宅區</span><small class="pq num">47 MW／15 MVar</small><small class="v num ok" data-h="159.4 kV・0.99 pu">159.4 kV・0.99 pu</small><i></i></div><span class="pf-l ok" data-h="92 MW" style="transform: translate(189.5px, 107.25px);">92 MW</span><span class="pf-l ok" data-h="44 MW" style="transform: translate(474.5px, 107.25px);">44 MW</span><span class="pf-l ok" data-h="48 MW" style="transform: translate(474.5px, 199px);">48 MW</span><span class="pf-l off" data-h="" style="transform: translate(350px, 256px);"></span></div>
 ```
 
 ---
@@ -1675,7 +1828,7 @@ import { RadioGroup } from '@wucarson/amoebic-react';
 
 外勤地點的現在天氣，可切換當日逐時（時間、溫度、降雨率）與當週圖表（降雨面積＋溫度折線，每天早／午／晚）。右側的高鐵車窗用 WebGL 畫出當地天氣景象，切換地點時拉窗簾換景。
 
-- 實作來源（Angular 參考）：app-weather・shared/components/weather.ts
+- 實作來源（Angular 參考）：.wx
 - 使用時機：工單、案件旁：排外勤前看現場天氣；色帶看出今天哪段時間適合出門
 - 不要用：地圖、雷達、空氣品質：用專門的天氣服務；只要溫度一個數字：用標籤
 - 狀態：OK、Warn、Danger；景象：晴、多雲、雨、高溫、低溫、颱風
@@ -1694,25 +1847,13 @@ import { RadioGroup } from '@wucarson/amoebic-react';
       <div class="wx-days" role="list" aria-label="當日天氣（每 2 小時）"><span role="listitem" class="" aria-label="現在，晴，30 度，降雨機率 5%">現在</span><span role="listitem" class="" aria-label="12 時，晴，31 度，降雨機率 10%">12時</span><span role="listitem" class="" aria-label="14 時，晴，30 度，降雨機率 5%">14時</span><span role="listitem" class="" aria-label="16 時，晴，28 度，降雨機率 0%">16時</span><span role="listitem" class="" aria-label="18 時，晴，24 度，降雨機率 0%">18時</span><span role="listitem" class="" aria-label="20 時，晴，22 度，降雨機率 0%">20時</span><span role="listitem" class="" aria-label="22 時，晴，22 度，降雨機率 0%">22時</span></div></div></div><div class="wx-win" aria-hidden="true"><div class="wx-glass"><canvas width="468" height="220"></canvas><i class="wx-shade"><b></b></i></div></div></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
-```html
-<!-- 當日：現在天氣＋逐時（時間、溫度、降雨率）；現在那格淡底 -->
-<app-weather [site]="site" view="day" />
-
-<!-- 當週：降雨面積＋溫度折線，每天早／午／晚；標出每天最高溫 -->
-<app-weather [site]="site" view="week" />
-
-<!-- 精簡：不含車窗：放在工單旁 -->
-<app-weather [site]="site" [window]="false" />
-```
-
 ---
 
 ## 熱度表（heat-table）
 
 人×時間的矩陣，用深淺看高低。
 
-- 實作來源（Angular 參考）：reports/member-performance
+- 實作來源（Angular 參考）：.ht・.hc
 - 使用時機：成員每週達成率
 - 不要用：精確數字比較：用表格；每天、每小時的量：用熱度格
 - 狀態：Scale (5 levels)、Hover row／column
@@ -2216,7 +2357,7 @@ import { ConfirmDialog } from '@wucarson/amoebic-react';
 
 一列一筆：圖示＋標題＋說明＋時間或一個操作；未讀用淡底加圓點。
 
-- 實作來源（Angular 參考）：ccListItem・packages/*/ListItem
+- 實作來源（Angular 參考）：ListItem・li[ccListItem]
 - 使用時機：通知、公告、活動紀錄；一列一則訊息，不需要欄位
 - 不要用：欄位多、要排序比對：用表格；案件的變更紀錄：用歷程
 - 狀態：Default、Hover、Focus、Unread、Selected、Disabled
@@ -2233,37 +2374,58 @@ import { ConfirmDialog } from '@wucarson/amoebic-react';
       </ul></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 通知 Notification：圖示＋標題＋說明＋時間；未讀＝淡底＋圓點 -->
-<ul class="lst">
-  @for (n of notices(); track n.id) {
-    <li ccListItem [heading]="n.title" [text]="n.text" [time]="n.time"
-        [icon]="n.icon" [tone]="n.tone" [href]="'/notices/' + n.id" [unread]="!n.read"></li>
-  }
+import { ListItem } from '@wucarson/amoebic-react';
+
+{/* 通知 Notification：圖示＋標題＋說明＋時間；未讀＝淡底＋圓點 */}
+<ul className="lst">
+  <ListItem
+    heading="案件已結案"
+    text="陳大文完成驗收"
+    time="剛剛"
+    icon="check"
+    tone="ok"
+    href="/notices/12"
+  />
 </ul>
 
-<!-- 公告 Plain：不放圖示；說明最多 2 行 -->
-<li ccListItem heading="12 月系統維護公告" text="…" time="12-05" href="/news/12"></li>
+{/* 公告 Plain：不放圖示；說明最多 2 行 */}
+<ul className="lst">
+  <ListItem
+    heading="系統維護公告"
+    text="請提早完成作業"
+    time="12-05"
+    href="/news/3"
+  />
+</ul>
 
-<!-- 有操作 Action：一列一個次要操作；有按鈕時整列不可點 -->
-<li ccListItem heading="陳大文 邀請你加入專案" time="剛剛" icon="edit" tone="info"
-    action="接受" (act)="accept()"></li>
+{/* 有操作 Action：一列一個次要操作；有按鈕時整列不可點 */}
+<ul className="lst">
+  <ListItem
+    heading="陳大文邀請你加入專案"
+    time="剛剛"
+    action="接受" onAction={accept}
+  />
+</ul>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `heading` | `string` | `—（必填）` | 標題：單行，太長截斷，全文放 title |
-| `text` | `string` | `—` | 說明：最多 2 行 |
-| `time` | `string` | `—` | 時間，例：「剛剛」「10:24」「昨天」 |
-| `icon` | `IconName` | `—` | 前置圖示；頭像等自訂內容放 lead（React：lead；Vue：#lead 插槽；Angular：加 lead 屬性投影） |
-| `tone` | `'neutral' | 'info' | 'ok' | 'warn' | 'danger'` | `'neutral'` | 前置圖示底色 |
+| `heading` | `string` | `—（必填）` | 標題；單行，太長會省略 |
+| `text` | `string` | `—` | 說明，最多兩行 |
+| `time` | `string` | `—` | 右側的時間 |
+| `icon` | `IconName` | `—` | 前面的圖示 |
+| `tone` | `ListTone` | `—` | 圖示底色：neutral、info、ok、warn、danger |
+| `lead` | `ReactNode` | `—` | 換成自己的內容，例：頭像；Vue 用 lead 插槽、Angular 用 lead 屬性 |
 | `href` | `string` | `—` | 整列可點時的連結；有 action 時整列不可點 |
-| `action` | `string` | `—` | 一個次要操作的按鈕文字；點了發出 act（React：onAction；Vue：@action） |
-| `unread` | `boolean` | `false` | 未讀：淡主色底＋圓點，標題加粗 |
-| `selected` | `boolean` | `false` | 目前開啟的那一筆（aria-current） |
-| `disabled` | `boolean` | `false` | 停用：變淡、不能點 |
+| `onClick` | `(e: MouseEvent<HTMLAnchorElement>) => void` | `—` | 點整列時呼叫 |
+| `action` | `string` | `—` | 右側按鈕的文字 |
+| `onAction` | `() => void` | `—` | 按右側按鈕時呼叫；Vue 用 @action、Angular 用 (act) |
+| `unread` | `boolean` | `false` | 未讀：淡底色、圓點，標題加粗 |
+| `selected` | `boolean` | `false` | 目前打開的那一筆 |
+| `disabled` | `boolean` | `false` | 停用：不能點 |
 
 ---
 
@@ -2703,7 +2865,7 @@ import { Slider, RangeSlider } from '@wucarson/amoebic-react';
 
 一件事的「欄位：值」：詳情頁、抽屜裡的基本資料。
 
-- 實作來源（Angular 參考）：DataList・Angular：ccDataList
+- 實作來源（Angular 參考）：DataList・dl[ccDataList]
 - 使用時機：案件、工單、帳號的基本資料；抽屜、說明氣泡裡的摘要
 - 不要用：很多筆資料比較同樣欄位：用表格；一個重點數字和變化：用統計卡
 - 狀態：標準、分隔線、多欄堆疊、沒有值、窄容器
@@ -2719,33 +2881,58 @@ import { Slider, RangeSlider } from '@wucarson/amoebic-react';
       </dl></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：欄位寬 128px；值用等寬數字，長值可以斷行。React／Vue -->
-<DataList :items="[{ label: '案件編號', value: 'C-2087' }, { label: '負責人', value: '李小美' }, { label: '到期日', value: '2026-12-20' }]" />
+import { DataList } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<dl ccDataList [items]="facts"></dl>
-<!-- React：items={facts} -->
+{/* 標準 Default：欄位寬 128px；值用等寬數字，長值可以斷行 */}
+<DataList
+  items={[
+    { label: '案件編號', value: 'C-2087' },
+    { label: '負責人', value: '李小美' },
+  ]}
+/>
 
-<!-- 分隔線 Ruled：每列之間一條細線，首尾也有 -->
-<DataList :items="facts" ruled />
+{/* 分隔線 Ruled：每列之間一條細線，首尾也有 */}
+<DataList items={facts} ruled />
 
-<!-- 多欄堆疊 Stacked：欄位在上、值在下，依寬度自動分欄（每欄至少 128px） -->
-<DataList :items="facts" stacked />
+{/* 多欄堆疊 Stacked：欄位在上、值在下，依寬度自動分欄（每欄至少 128px） */}
+<DataList items={facts} stacked />
 
-<!-- 沒有值 Empty：顯示「—」，讀屏念「未填」 -->
-<DataList :items="[…, { label: '備註', value: null }]" />
+{/* 沒有值 Empty：顯示「—」，讀屏念「未填」 */}
+<DataList
+  items={[
+    { label: '負責人', value: '李小美' },
+    { label: '備註', value: null },
+  ]}
+/>
 
-<!-- 窄容器 Narrow：容器窄於 240px 時改成上下排 -->
-<!-- 自動：依容器寬度，不用另外設定 -->
+{/* 窄容器 Narrow：容器窄於 240px 時改成上下排 */}
+<DataList
+  items={[
+    { label: '地址', value: '台北市信義區松仁路' },
+  ]}
+/>
 
-<!-- 數值放大 Large：16px：摘要裡要先看到數值；單位 12px 灰字 -->
-<DataList :items="[{ label: '今日發電', value: '3,482', unit: 'kWh' }, …]" value-size="lg" />
+{/* 大數值： */}
+<DataList
+  items={[
+    { label: '今日發電', value: '3,482', unit: 'kWh' },
+  ]}
+  valueSize="lg"
+/>
 
-<!-- 數值放大 XL：20px：一組 2–4 個重點數值，搭配多欄堆疊 -->
-<DataList :items="facts" stacked value-size="xl" />
+{/* 特大數值： */}
+<DataList items={facts} stacked valueSize="xl" />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `items` | `DataListItem[]` | `—（必填）` | 每一項：label 欄位、value 值、unit 單位；沒有值時顯示橫線，讀屏念「未填」 |
+| `ruled` | `boolean` | `false` | 每一列之間加細線 |
+| `stacked` | `boolean` | `false` | 欄位在上、值在下，依寬度自動分欄 |
+| `valueSize` | `DataValueSize` | `—` | 數值放大：lg 16px、xl 20px |
 
 ---
 
@@ -3463,7 +3650,7 @@ import { Pager } from '@wucarson/amoebic-react';
 
 很多小數字排成格子，越深越多：看每天、每小時的量。
 
-- 實作來源（Angular 參考）：Heatmap・Angular：ccHeatmap
+- 實作來源（Angular 參考）：Heatmap・[ccHeatmap]
 - 使用時機：每日工單量（日曆）；一週各時段的忙碌程度
 - 不要用：幾個數字要分清楚：用圖表；要比精確數字：用表格；開／關狀態：用運作狀況條
 - 狀態：日曆格、時段格、大尺寸、Hover
@@ -3474,21 +3661,45 @@ import { Pager } from '@wucarson/amoebic-react';
 <div class="body"><div id="hm-d" style="width:100%"><div class="hm-w"><div class="hm-g"><div class="hm-y" aria-hidden="true"><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span></span></div><div class="hm-s"><div class="hm-x" aria-hidden="true"><span style="grid-column:2">6月</span><span style="grid-column:7">7月</span><span style="grid-column:11">8月</span><span style="grid-column:16">9月</span><span style="grid-column:20">10月</span><span style="grid-column:24">11月</span><span style="grid-column:29">12月</span></div><ol class="hm" aria-label="近 30 週每日工單量"><li class="l3"><span class="sr-t">5/25（一）・25 件</span></li><li class="l2"><span class="sr-t">5/26（二）・19 件</span></li><li class="l1"><span class="sr-t">5/27（三）・4 件</span></li><li class="l1"><span class="sr-t">5/28（四）・11 件</span></li><li class="l2"><span class="sr-t">5/29（五）・17 件</span></li><li><span class="sr-t">5/30（六）・0 件</span></li><li><span class="sr-t">5/31（日）・0 件</span></li><li class="l3"><span class="sr-t">6/01（一）・28 件</span></li><li class="l3"><span class="sr-t">6/02（二）・24 件</span></li><li class="l3"><span class="sr-t">6/03（三）・24 件</span></li><li class="l4"><span class="sr-t">6/04（四）・41 件</span></li><li class="l4"><span class="sr-t">6/05（五）・40 件</span></li><li class="l1"><span class="sr-t">6/06（六）・9 件</span></li><li class="l2"><span class="sr-t">6/07（日）・18 件</span></li><li class="l4"><span class="sr-t">6/08（一）・41 件</span></li><li class="l3"><span class="sr-t">6/09（二）・24 件</span></li><li class="l2"><span class="sr-t">6/10（三）・23 件</span></li><li class="l3"><span class="sr-t">6/11（四）・28 件</span></li><li class="l2"><span class="sr-t">6/12（五）・13 件</span></li><li><span class="sr-t">6/13（六）・0 件</span></li><li><span class="sr-t">6/14（日）・0 件</span></li><li class="l2"><span class="sr-t">6/15（一）・12 件</span></li><li class="l1"><span class="sr-t">6/16（二）・4 件</span></li><li class="l2"><span class="sr-t">6/17（三）・19 件</span></li><li class="l3"><span class="sr-t">6/18（四）・26 件</span></li><li class="l2"><span class="sr-t">6/19（五）・18 件</span></li><li class="l1"><span class="sr-t">6/20（六）・8 件</span></li><li class="l2"><span class="sr-t">6/21（日）・21 件</span></li><li class="l3"><span class="sr-t">6/22（一）・33 件</span></li><li class="l3"><span class="sr-t">6/23（二）・33 件</span></li><li class="l4"><span class="sr-t">6/24（三）・44 件</span></li><li class="l4"><span class="sr-t">6/25（四）・35 件</span></li><li class="l2"><span class="sr-t">6/26（五）・22 件</span></li><li class="l1"><span class="sr-t">6/27（六）・8 件</span></li><li class="l1"><span class="sr-t">6/28（日）・4 件</span></li><li class="l1"><span class="sr-t">6/29（一）・8 件</span></li><li class="l2"><span class="sr-t">6/30（二）・12 件</span></li><li class="l2"><span class="sr-t">7/01（三）・18 件</span></li><li class="l1"><span class="sr-t">7/02（四）・5 件</span></li><li class="l1"><span class="sr-t">7/03（五）・8 件</span></li><li class="l1"><span class="sr-t">7/04（六）・3 件</span></li><li><span class="sr-t">7/05（日）・0 件</span></li><li class="l2"><span class="sr-t">7/06（一）・18 件</span></li><li class="l4"><span class="sr-t">7/07（二）・36 件</span></li><li class="l4"><span class="sr-t">7/08（三）・38 件</span></li><li class="l3"><span class="sr-t">7/09（四）・29 件</span></li><li class="l4"><span class="sr-t">7/10（五）・39 件</span></li><li class="l2"><span class="sr-t">7/11（六）・23 件</span></li><li class="l1"><span class="sr-t">7/12（日）・7 件</span></li><li class="l3"><span class="sr-t">7/13（一）・27 件</span></li><li class="l3"><span class="sr-t">7/14（二）・33 件</span></li><li class="l2"><span class="sr-t">7/15（三）・18 件</span></li><li class="l1"><span class="sr-t">7/16（四）・8 件</span></li><li class="l2"><span class="sr-t">7/17（五）・18 件</span></li><li><span class="sr-t">7/18（六）・0 件</span></li><li><span class="sr-t">7/19（日）・0 件</span></li><li class="l2"><span class="sr-t">7/20（一）・15 件</span></li><li class="l2"><span class="sr-t">7/21（二）・22 件</span></li><li class="l2"><span class="sr-t">7/22（三）・14 件</span></li><li class="l3"><span class="sr-t">7/23（四）・24 件</span></li><li class="l4"><span class="sr-t">7/24（五）・39 件</span></li><li class="l1"><span class="sr-t">7/25（六）・11 件</span></li><li class="l1"><span class="sr-t">7/26（日）・10 件</span></li><li class="l4"><span class="sr-t">7/27（一）・45 件</span></li><li class="l4"><span class="sr-t">7/28（二）・38 件</span></li><li class="l3"><span class="sr-t">7/29（三）・26 件</span></li><li class="l3"><span class="sr-t">7/30（四）・33 件</span></li><li class="l3"><span class="sr-t">7/31（五）・30 件</span></li><li><span class="sr-t">8/01（六）・0 件</span></li><li><span class="sr-t">8/02（日）・0 件</span></li><li class="l2"><span class="sr-t">8/03（一）・20 件</span></li><li class="l1"><span class="sr-t">8/04（二）・6 件</span></li><li class="l1"><span class="sr-t">8/05（三）・5 件</span></li><li class="l2"><span class="sr-t">8/06（四）・20 件</span></li><li class="l2"><span class="sr-t">8/07（五）・16 件</span></li><li><span class="sr-t">8/08（六）・0 件</span></li><li class="l1"><span class="sr-t">8/09（日）・9 件</span></li><li class="l4"><span class="sr-t">8/10（一）・36 件</span></li><li class="l3"><span class="sr-t">8/11（二）・27 件</span></li><li class="l4"><span class="sr-t">8/12（三）・37 件</span></li><li class="l4"><span class="sr-t">8/13（四）・46 件</span></li><li class="l3"><span class="sr-t">8/14（五）・32 件</span></li><li class="l1"><span class="sr-t">8/15（六）・9 件</span></li><li class="l2"><span class="sr-t">8/16（日）・16 件</span></li><li class="l3"><span class="sr-t">8/17（一）・24 件</span></li><li class="l2"><span class="sr-t">8/18（二）・12 件</span></li><li class="l2"><span class="sr-t">8/19（三）・21 件</span></li><li class="l2"><span class="sr-t">8/20（四）・16 件</span></li><li class="l1"><span class="sr-t">8/21（五）・2 件</span></li><li><span class="sr-t">8/22（六）・0 件</span></li><li><span class="sr-t">8/23（日）・0 件</span></li><li class="l1"><span class="sr-t">8/24（一）・10 件</span></li><li class="l2"><span class="sr-t">8/25（二）・18 件</span></li><li class="l3"><span class="sr-t">8/26（三）・34 件</span></li><li class="l3"><span class="sr-t">8/27（四）・29 件</span></li><li class="l3"><span class="sr-t">8/28（五）・28 件</span></li><li class="l2"><span class="sr-t">8/29（六）・23 件</span></li><li class="l2"><span class="sr-t">8/30（日）・20 件</span></li><li class="l3"><span class="sr-t">8/31（一）・29 件</span></li><li class="l4"><span class="sr-t">9/01（二）・36 件</span></li><li class="l4"><span class="sr-t">9/02（三）・36 件</span></li><li class="l2"><span class="sr-t">9/03（四）・18 件</span></li><li class="l2"><span class="sr-t">9/04（五）・17 件</span></li><li class="l1"><span class="sr-t">9/05（六）・2 件</span></li><li><span class="sr-t">9/06（日）・0 件</span></li><li class="l1"><span class="sr-t">9/07（一）・4 件</span></li><li class="l2"><span class="sr-t">9/08（二）・17 件</span></li><li class="l2"><span class="sr-t">9/09（三）・14 件</span></li><li class="l1"><span class="sr-t">9/10（四）・8 件</span></li><li class="l3"><span class="sr-t">9/11（五）・25 件</span></li><li class="l1"><span class="sr-t">9/12（六）・11 件</span></li><li class="l1"><span class="sr-t">9/13（日）・3 件</span></li><li class="l3"><span class="sr-t">9/14（一）・34 件</span></li><li class="l4"><span class="sr-t">9/15（二）・45 件</span></li><li class="l3"><span class="sr-t">9/16（三）・34 件</span></li><li class="l3"><span class="sr-t">9/17（四）・32 件</span></li><li class="l4"><span class="sr-t">9/18（五）・41 件</span></li><li class="l1"><span class="sr-t">9/19（六）・9 件</span></li><li><span class="sr-t">9/20（日）・0 件</span></li><li class="l3"><span class="sr-t">9/21（一）・24 件</span></li><li class="l2"><span class="sr-t">9/22（二）・20 件</span></li><li class="l1"><span class="sr-t">9/23（三）・4 件</span></li><li class="l1"><span class="sr-t">9/24（四）・10 件</span></li><li class="l2"><span class="sr-t">9/25（五）・18 件</span></li><li><span class="sr-t">9/26（六）・0 件</span></li><li><span class="sr-t">9/27（日）・0 件</span></li><li class="l3"><span class="sr-t">9/28（一）・29 件</span></li><li class="l3"><span class="sr-t">9/29（二）・25 件</span></li><li class="l3"><span class="sr-t">9/30（三）・24 件</span></li><li class="l4"><span class="sr-t">10/01（四）・40 件</span></li><li class="l4"><span class="sr-t">10/02（五）・41 件</span></li><li class="l1"><span class="sr-t">10/03（六）・9 件</span></li><li class="l2"><span class="sr-t">10/04（日）・17 件</span></li><li class="l4"><span class="sr-t">10/05（一）・41 件</span></li><li class="l2"><span class="sr-t">10/06（二）・23 件</span></li><li class="l2"><span class="sr-t">10/07（三）・21 件</span></li><li class="l3"><span class="sr-t">10/08（四）・27 件</span></li><li class="l2"><span class="sr-t">10/09（五）・13 件</span></li><li><span class="sr-t">10/10（六）・0 件</span></li><li><span class="sr-t">10/11（日）・0 件</span></li><li class="l2"><span class="sr-t">10/12（一）・13 件</span></li><li class="l1"><span class="sr-t">10/13（二）・5 件</span></li><li class="l2"><span class="sr-t">10/14（三）・19 件</span></li><li class="l3"><span class="sr-t">10/15（四）・27 件</span></li><li class="l2"><span class="sr-t">10/16（五）・20 件</span></li><li class="l1"><span class="sr-t">10/17（六）・8 件</span></li><li class="l2"><span class="sr-t">10/18（日）・22 件</span></li><li class="l3"><span class="sr-t">10/19（一）・34 件</span></li><li class="l3"><span class="sr-t">10/20（二）・32 件</span></li><li class="l4"><span class="sr-t">10/21（三）・44 件</span></li><li class="l4"><span class="sr-t">10/22（四）・35 件</span></li><li class="l2"><span class="sr-t">10/23（五）・21 件</span></li><li class="l1"><span class="sr-t">10/24（六）・7 件</span></li><li class="l1"><span class="sr-t">10/25（日）・4 件</span></li><li class="l1"><span class="sr-t">10/26（一）・7 件</span></li><li class="l1"><span class="sr-t">10/27（二）・11 件</span></li><li class="l2"><span class="sr-t">10/28（三）・18 件</span></li><li class="l1"><span class="sr-t">10/29（四）・6 件</span></li><li class="l1"><span class="sr-t">10/30（五）・8 件</span></li><li class="l1"><span class="sr-t">10/31（六）・3 件</span></li><li><span class="sr-t">11/01（日）・0 件</span></li><li class="l2"><span class="sr-t">11/02（一）・19 件</span></li><li class="l4"><span class="sr-t">11/03（二）・36 件</span></li><li class="l4"><span class="sr-t">11/04（三）・40 件</span></li><li class="l3"><span class="sr-t">11/05（四）・30 件</span></li><li class="l4"><span class="sr-t">11/06（五）・38 件</span></li><li class="l2"><span class="sr-t">11/07（六）・23 件</span></li><li class="l1"><span class="sr-t">11/08（日）・7 件</span></li><li class="l3"><span class="sr-t">11/09（一）・25 件</span></li><li class="l3"><span class="sr-t">11/10（二）・32 件</span></li><li class="l2"><span class="sr-t">11/11（三）・18 件</span></li><li class="l1"><span class="sr-t">11/12（四）・8 件</span></li><li class="l2"><span class="sr-t">11/13（五）・17 件</span></li><li><span class="sr-t">11/14（六）・0 件</span></li><li><span class="sr-t">11/15（日）・0 件</span></li><li class="l2"><span class="sr-t">11/16（一）・14 件</span></li><li class="l2"><span class="sr-t">11/17（二）・23 件</span></li><li class="l2"><span class="sr-t">11/18（三）・15 件</span></li><li class="l2"><span class="sr-t">11/19（四）・23 件</span></li><li class="l4"><span class="sr-t">11/20（五）・39 件</span></li><li class="l2"><span class="sr-t">11/21（六）・12 件</span></li><li class="l1"><span class="sr-t">11/22（日）・10 件</span></li><li class="l4"><span class="sr-t">11/23（一）・44 件</span></li><li class="l4"><span class="sr-t">11/24（二）・39 件</span></li><li class="l3"><span class="sr-t">11/25（三）・26 件</span></li><li class="l3"><span class="sr-t">11/26（四）・32 件</span></li><li class="l3"><span class="sr-t">11/27（五）・30 件</span></li><li><span class="sr-t">11/28（六）・0 件</span></li><li><span class="sr-t">11/29（日）・0 件</span></li><li class="l2"><span class="sr-t">11/30（一）・19 件</span></li><li class="l1"><span class="sr-t">12/01（二）・7 件</span></li><li class="l1"><span class="sr-t">12/02（三）・5 件</span></li><li class="l2"><span class="sr-t">12/03（四）・20 件</span></li><li class="l2"><span class="sr-t">12/04（五）・18 件</span></li><li><span class="sr-t">12/05（六）・0 件</span></li><li class="l1"><span class="sr-t">12/06（日）・9 件</span></li><li class="l4"><span class="sr-t">12/07（一）・37 件</span></li><li class="l3"><span class="sr-t">12/08（二）・28 件</span></li><li class="l4"><span class="sr-t">12/09（三）・37 件</span></li><li class="l4"><span class="sr-t">12/10（四）・46 件</span></li><li class="l3"><span class="sr-t">12/11（五）・32 件</span></li><li class="l1"><span class="sr-t">12/12（六）・8 件</span></li><li class="l2"><span class="sr-t">12/13（日）・16 件</span></li><li class="l3"><span class="sr-t">12/14（一）・24 件</span></li></ol></div></div><div class="hm-lg" aria-hidden="true"><span>少</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>多</span></div></div></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 日曆格 Calendar：一欄一週（一到日），最後一欄到今天；5 級深淺附圖例。React／Vue -->
-<Heatmap label="近 20 週每日工單量" :cells="cells" :col-labels="months" :row-labels="['一', '', '三', '', '五', '', '']" unit="件" />
-<!-- cells：一欄一欄由上往下排，[{ label: '12/03（三）', value: 42 }]；日曆可用 calendarCells(today, values) 產生 -->
+import { Heatmap } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<div ccHeatmap label="近 20 週每日工單量" [cells]="cells" [colLabels]="months" [rowLabels]="days" unit="件"></div>
+{/* 時段格 Hours：一列一天、一欄一小時；撐滿寬度（fill） */}
+<Heatmap
+  label="各時段平均工單量"
+  cells={cells}
+  rowLabels={days}
+  colLabels={hours}
+  fill
+  unit="件"
+/>
 
-<!-- 時段格 Hours：一列一天、一欄一小時；撐滿寬度（fill） -->
-<Heatmap label="近 4 週各時段平均工單量" :cells="cells" :rows="7" :row-labels="WEEK" :col-labels="HOURS" fill unit="件" />
+{/* 日曆格 Calendar：一欄一週（一到日），最後一欄到今天；5 級深淺附圖例 */}
+<Heatmap
+  label="每日工單量"
+  cells={cells}
+  rowLabels={days}
+  colLabels={months}
+  unit="件"
+/>
 
-<!-- 大尺寸 Large：格子 20px：資料少、要放在顯眼處 -->
-<Heatmap size="lg" … />
+{/* 大尺寸 Large：格子 20px：資料少、要放在顯眼處 */}
+<Heatmap label="每日工單量" cells={cells} size="lg" unit="件" />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 量什麼、哪段期間，給讀屏念 |
+| `cells` | `HeatCell[]` | `—（必填）` | 每一格：label 名稱、value 數量；一欄一欄由上往下排，日曆可用 calendarCells() 產生 |
+| `rows` | `number` | `7` | 每一欄幾格 |
+| `rowLabels` | `string[]` | `[]` | 左側的列名稱 |
+| `colLabels` | `string[]` | `—` | 上方的欄名稱；空字串不顯示 |
+| `max` | `number` | `—` | 最深那一級的值；沒給用最大值 |
+| `unit` | `string` | `—` | 數量的單位 |
+| `size` | `'md' | 'lg'` | `—` | lg 格子較大 |
+| `fill` | `boolean` | `false` | 撐滿整個寬度 |
 
 ---
 
@@ -3496,7 +3707,7 @@ import { Pager } from '@wucarson/amoebic-react';
 
 距離某個時間還剩多久：天、時、分、秒。
 
-- 實作來源（Angular 參考）：Countdown・Angular：ccCountdown
+- 實作來源（Angular 參考）：Countdown・time[ccCountdown]
 - 使用時機：系統升級、報名截止、活動開始；維護時段倒數
 - 不要用：一連串事件：用時間軸；一個會變的數字：用跳動數字；工作進度：用進度條
 - 狀態：標準、方塊、行內、Warn、Ended
@@ -3511,24 +3722,39 @@ import { Pager } from '@wucarson/amoebic-react';
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：大數字＋冒號；不是即時讀報區，讀屏不會每秒念。React／Vue -->
-<Countdown to="2026-12-20T09:00:00+08:00" @end="reload" />
+import { Countdown } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<time ccCountdown to="2026-12-20T09:00:00+08:00" (end)="reload()"></time>
-<!-- React：onEnd={reload} -->
+{/* 標準 Default：大數字＋冒號；不是即時讀報區，讀屏不會每秒念 */}
+<Countdown to="2026-12-20T09:00:00+08:00" onEnd={reload} />
 
-<!-- 方塊 Tiles：每個單位一格、標籤在下；沒有冒號 -->
-<Countdown to="…" variant="tiles" />
+{/* 方塊 Tiles：每個單位一格、標籤在下；沒有冒號 */}
+<Countdown to="2026-12-20T09:00:00+08:00" variant="tiles" />
 
-<!-- 行內 Inline：放在句子裡，跟著文字大小 -->
-報名截止還有 <Countdown to="…" variant="inline" units="hm" />
+{/* 行內 Inline：放在句子裡，跟著文字大小 */}
+<p>
+  報名截止還有
+  <Countdown
+    to="2026-12-20T09:00:00+08:00"
+    variant="inline"
+    units="hm"
+  />
+</p>
 
-<!-- 單位 Units：只顯示需要的單位（例：時、分、秒） -->
-<Countdown to="…" units="hms" />
+{/* 單位 Units：只顯示需要的單位（例：時、分、秒） */}
+<Countdown to="2026-12-20T09:00:00+08:00" units="hms" />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `to` | `string | number | Date` | `—` | 目標時間 |
+| `remaining` | `number` | `—` | 直接給剩餘秒數，不會自己倒數；展示用 |
+| `units` | `string` | `'dhms'` | 顯示哪些單位：d 天、h 時、m 分、s 秒 |
+| `variant` | `CountdownVariant` | `'default'` | default 大數字、tiles 方塊、inline 放在句子裡 |
+| `warnWithin` | `number` | `—` | 剩下幾秒內變成琥珀色 |
+| `onEnd` | `() => void` | `—` | 時間到時呼叫；Vue 用 @end、Angular 用 (end) |
 
 ---
 
@@ -3536,7 +3762,7 @@ import { Pager } from '@wucarson/amoebic-react';
 
 數字更新時，每位數像里程表一樣滾到新值。
 
-- 實作來源（Angular 參考）：Odometer・Angular：ccOdometer
+- 實作來源（Angular 參考）：Odometer・[ccOdometer]
 - 使用時機：看的時候會變的數字：今日工單、線上人數；倒數的數字
 - 不要用：看一次、不會變的數字：用統計卡
 - 狀態：整數、百分比、放在句子裡
@@ -3551,21 +3777,28 @@ import { Pager } from '@wucarson/amoebic-react';
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 整數 Number：千分位逗號不滾；個位數先動，往左每位晚 24ms。React／Vue -->
-<Odometer :value="1284" />
+import { Odometer } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<span ccOdometer [value]="count"></span>
-<!-- 讀屏念完整數字；減少動態時直接換成新值 -->
+{/* 整數 Number：千分位逗號不滾；個位數先動，往左每位晚 24ms */}
+<Odometer value={total} />
 
-<!-- 百分比 Percent：用 format 決定文字；小數點、% 不滾 -->
-<Odometer :value="0.9992" :format="(v) => (v * 100).toFixed(2) + '%'" />
+{/* 百分比 Percent：用 format 決定文字；小數點、% 不滾 */}
+<Odometer
+  value={0.9992}
+  format={(v) => (v * 100).toFixed(2) + '%'}
+/>
 
-<!-- 跟著字型 Inherit：沒有自己的外框，字型跟著所在位置 -->
-本月結案 <Odometer :value="96" /> 件
+{/* 跟著字型 Inherit：沒有自己的外框，字型跟著所在位置 */}
+<p>本月結案 <Odometer value={96} /> 件</p>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `value` | `number | string` | `—（必填）` | 目前的數字；改變時滾到新的數字 |
+| `format` | `(v: number) => string` | `—` | 數字怎麼變成文字；沒給就加千分位 |
 
 ---
 
@@ -3616,7 +3849,7 @@ import { Copy } from '@wucarson/amoebic-react';
 
 快捷鍵的按鍵：放在文字、選單、提示裡。
 
-- 實作來源（Angular 參考）：Kbd・Angular：ccKbd
+- 實作來源（Angular 參考）：Kbd・[ccKbd]
 - 使用時機：快捷鍵說明；選單、提示旁的快捷鍵
 - 不要用：指令、檔名等文字：用 code
 - 狀態：行內、凸起、Pressed
@@ -3631,21 +3864,27 @@ import { Copy } from '@wucarson/amoebic-react';
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 行內 Inline：放在文字、選單、提示裡；一個按鍵一個 kbd。React／Vue -->
+import { Kbd } from '@wucarson/amoebic-react';
+
+{/* 行內 Inline：放在文字、選單、提示裡；一個按鍵一個 kbd */}
 <Kbd keys="mod+K" />
 
-<!-- Angular -->
-<span ccKbd keys="mod+K"></span>
-<!-- mod：Mac 顯示 ⌘、其他顯示 Ctrl -->
-
-<!-- 凸起 Raised：教學、說明頁用 -->
+{/* 凸起 Raised：教學、說明頁用 */}
 <Kbd keys="ctrl+shift+P" raised />
 
-<!-- Mac／Windows：mod、alt、shift 依系統換符號 -->
-<Kbd keys="mod+shift+S" />
+{/* Mac／Windows：mod、alt、shift 依系統換符號 */}
+<Kbd keys="mod+shift+S" mac={false} />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `keys` | `string` | `—（必填）` | 按鍵組合，用 + 連接；mod 在 Mac 是 ⌘、其他是 Ctrl |
+| `raised` | `boolean` | `false` | 凸起的樣式 |
+| `mac` | `boolean` | `—` | 強制用或不用 Mac 符號；沒給依系統判斷 |
+| `pressed` | `number` | `—` | 第幾個鍵按著，從 0 開始；教學動畫用 |
 
 ---
 
@@ -3945,7 +4184,7 @@ import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson
 
 長文字先顯示幾行，點了才展開全文。
 
-- 實作來源（Angular 參考）：Expand・Angular：ccExpand
+- 實作來源（Angular 參考）：Expand・[ccExpand]
 - 使用時機：案場說明、備註、事件描述；卡片裡長短不一的文字
 - 不要用：分好段的內容：用摺疊面板；重要的警示：全部顯示
 - 狀態：Collapsed、Expanded、Hover、Focus
@@ -3956,20 +4195,29 @@ import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson
 <div class="body"><div class="xpd over" id="xpd-1"><div class="xpd-c" id="xpd-c1" data-ro="1">案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。</div><button type="button" class="xpd-b" aria-expanded="false" aria-controls="xpd-c1"><span>展開全文</span><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 9l6 6 6-6"></path></g></svg></button></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 三行 Default：預設先顯示 3 行；沒超過就不顯示按鈕。React／Vue -->
-<Expand :lines="3">{{ site.note }}</Expand>
+import { Expand } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<div ccExpand [lines]="3">{{ site.note }}</div>
+{/* 三行 Default：預設先顯示 3 行；沒超過就不顯示按鈕 */}
+<Expand>{note}</Expand>
 
-<!-- 兩行 Lines：卡片裡空間小時 -->
-<Expand :lines="2">…</Expand>
+{/* 兩行 Lines：卡片裡空間小時 */}
+<Expand lines={2}>{note}</Expand>
 
-<!-- 已展開 Expanded：按鈕改成「收合」 -->
-<Expand :lines="3" v-model:open="open">…</Expand>
+{/* 已展開 Expanded：按鈕改成「收合」 */}
+<Expand open={opened} onOpenChange={setOpened}>{note}</Expand>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `lines` | `number` | `—` | 先顯示幾行；沒給是 3 行 |
+| `open` | `boolean` | `—` | 是否展開；Vue 用 v-model:open、Angular 用 [(open)] |
+| `defaultOpen` | `boolean` | `—` | 一開始就展開（只有 React） |
+| `onOpenChange` | `(open: boolean) => void` | `—` | 展開或收合時呼叫 |
+| `moreText` | `string` | `'展開全文'` | 展開按鈕的文字 |
+| `lessText` | `string` | `'收合'` | 收合按鈕的文字 |
 
 ---
 
@@ -4013,7 +4261,7 @@ import { BackToTop } from '@wucarson/amoebic-react';
 
 標出和目前情境相關的字，例如搜尋結果裡符合關鍵字的部分。
 
-- 實作來源（Angular 參考）：Mark、Highlight・Angular：ccMark、ccHighlight
+- 實作來源（Angular 參考）：Mark・mark[ccMark]・Highlight・[ccHighlight]
 - 使用時機：搜尋結果、篩選後的清單；一頁的重點詞
 - 不要用：強調重要：用粗體；人、團隊：用提及；狀態、數量：用狀態標籤
 - 狀態：預設、主色、底線、Current
@@ -4031,24 +4279,30 @@ import { BackToTop } from '@wucarson/amoebic-react';
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 預設 Default：淡琥珀，像螢光筆：標出和目前情境相關的字。React／Vue -->
-<Highlight text="官網改版第二期：官網首頁與活動頁" query="官網" />
+import { Highlight, Mark } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<span ccHighlight text="官網改版第二期：官網首頁與活動頁" query="官網"></span>
-<!-- 自己包：<mark class="mk">官網</mark>；Angular：<mark ccMark>官網</mark> -->
+{/* 預設 Default：淡琥珀，像螢光筆：標出和目前情境相關的字 */}
+<Highlight text="官網首頁改版" query="官網" />
 
-<!-- 主色 Brand：整頁只標一個重點詞 -->
+{/* 主色 Brand：整頁只標一個重點詞 */}
 <Mark tone="brand">會員續約率</Mark>
 
-<!-- 底線 Underline：不想蓋住文字時 -->
+{/* 底線 Underline：不想蓋住文字時 */}
 <Mark tone="line">客服回覆時間</Mark>
 
-<!-- 目前這筆 Current：多筆符合時，目前切到的那筆用實色（aria-current） -->
-<Highlight :text="title" query="官網" :current="1" />
+{/* 目前這筆 Current：多筆符合時，目前切到的那筆用實色（aria-current） */}
+<Highlight text="官網首頁改版" query="官網" current={0} />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `tone` | `MarkTone` | `—` | default 淡黃、brand 主色、line 底線 |
+| `current` | `boolean` | `—` | 目前切到的那一筆；Highlight 給第幾筆，從 0 開始 |
+| `text` | `string` | `—（必填）` | 整段文字（Highlight） |
+| `query` | `string` | `—` | 要標出的字（Highlight） |
 
 ---
 
@@ -4056,7 +4310,7 @@ import { BackToTop } from '@wucarson/amoebic-react';
 
 一層層的資料：展開瀏覽、選一個或勾多個。
 
-- 實作來源（Angular 參考）：Tree・Angular：ccTree
+- 實作來源（Angular 參考）：Tree・ul[ccTree]
 - 使用時機：案場 → 區域 → 設備；文件分類、組織架構
 - 不要用：只有一層：用清單；兩、三層的導覽：用側邊選單；要比較欄位：用表格
 - 狀態：標準、勾選、只有名稱、Hover、Focus、Selected、Expanded、Loading、Disabled
@@ -4067,20 +4321,51 @@ import { BackToTop } from '@wucarson/amoebic-react';
 <div class="body"><div class="b3-tree" id="tree-d"><ul class="tree" role="tree" aria-label="案場"><li class="tr-i" role="treeitem" aria-level="1" aria-expanded="true" tabindex="-1"><div class="tr-r"><span class="tr-c"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></span><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm48a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm48b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm48a)"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm48b)"></g></svg><span class="tr-t">北區案場</span><span class="tr-n">3</span></div><ul class="tr-g" role="group"><li class="tr-i" role="treeitem" aria-level="2" aria-expanded="true" tabindex="-1"><div class="tr-r"><span class="tr-c"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></span><span class="tr-t">一號變電站</span><span class="tr-dot"><span class="sr-t">正常</span></span></div><ul class="tr-g" role="group"><li class="tr-i" role="treeitem" aria-level="3" aria-selected="true" tabindex="0"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">主變壓器 TR-1</span><span class="tr-dot"><span class="sr-t">正常</span></span></div></li><li class="tr-i" role="treeitem" aria-level="3" tabindex="-1"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">饋線 F-12</span><span class="tr-dot warn"><span class="sr-t">注意</span></span></div></li></ul></li><li class="tr-i" role="treeitem" aria-level="2" aria-expanded="false" tabindex="-1"><div class="tr-r"><span class="tr-c"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></span><span class="tr-t">二號儲能站</span><span class="tr-dot bad"><span class="sr-t">異常</span></span></div><ul class="tr-g" role="group"><li class="tr-i" role="treeitem" aria-level="3" tabindex="-1"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">電池櫃 B-01</span><span class="tr-dot bad"><span class="sr-t">異常</span></span></div></li><li class="tr-i" role="treeitem" aria-level="3" tabindex="-1"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">PCS-1</span><span class="tr-dot"><span class="sr-t">正常</span></span></div></li></ul></li><li class="tr-i" role="treeitem" aria-level="2" aria-expanded="false" tabindex="-1"><div class="tr-r"><span class="tr-c"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></span><span class="tr-t">三號太陽能場</span><span class="tr-dot"><span class="sr-t">正常</span></span></div><ul class="tr-g" role="group"><li class="tr-i" role="treeitem" aria-level="3" tabindex="-1"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">逆變器 INV-3</span><span class="tr-dot"><span class="sr-t">正常</span></span></div></li></ul></li></ul></li><li class="tr-i" role="treeitem" aria-level="1" aria-expanded="false" tabindex="-1"><div class="tr-r"><span class="tr-c"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></span><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm49a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm49b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm49a)"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm49b)"></g></svg><span class="tr-t">中區案場</span><span class="tr-n">5</span></div><ul class="tr-g" role="group"><li class="tr-i" role="treeitem" aria-level="2" tabindex="-1"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">四號變電站</span><span class="tr-dot"><span class="sr-t">正常</span></span></div></li><li class="tr-i" role="treeitem" aria-level="2" tabindex="-1"><div class="tr-r"><span class="tr-c"></span><span class="tr-t">五號儲能站</span><span class="tr-dot off"><span class="sr-t">離線</span></span></div></li></ul></li><li class="tr-i" role="treeitem" aria-level="1" aria-expanded="false" aria-busy="true" tabindex="-1"><div class="tr-r"><span class="tr-c"><span class="spn sm" aria-hidden="true"></span></span><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm50a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm50b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm50a)"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm50b)"></g></svg><span class="tr-t">南區案場</span></div></li><li class="tr-i" role="treeitem" aria-level="1" aria-expanded="false" aria-disabled="true" tabindex="-1"><div class="tr-r"><span class="tr-c"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></span><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm51a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm51b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm51a)"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm51b)"></g></svg><span class="tr-t">東區案場（建置中）</span></div><ul class="tr-g" role="group"></ul></li></ul></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：每層縮排 16px；分支有箭頭，列上可放圖示、狀態點、數量；選中用淡底色。React／Vue -->
-<Tree label="案場" :items="sites" v-model:selected="current" v-model:expanded="open" @load="loadChildren" />
-<!-- items：[{ id, label, icon?, status?: 'ok'|'warn'|'bad'|'off', count?, children?, disabled?, lazy? }] -->
-<!-- Angular -->
-<ul ccTree label="案場" [items]="sites" [(selected)]="current" [(expanded)]="open" (load)="loadChildren($event)"></ul>
+import { Tree } from '@wucarson/amoebic-react';
 
-<!-- 勾選 Checkbox：勾上層＝全部子層；子層只勾一部分時上層顯示「—」（aria-checked="mixed"） -->
-<Tree checkable label="要匯出的案場" :items="sites" v-model:checked="ids" />
+{/* 標準 Default：每層縮排 16px；分支有箭頭，列上可放圖示、狀態點、數量；選中用淡底色 */}
+<Tree
+  label="案場"
+  items={sites}
+  selected={current} onSelect={setCurrent}
+  expanded={opened} onExpandedChange={setOpened}
+/>
 
-<!-- 只有名稱 Plain：沒有圖示、狀態時就只放名稱 -->
-<Tree label="文件分類" :items="docs" />
+{/* 勾選 Checkbox：勾上層＝全部子層；子層只勾一部分時上層顯示「—」（aria-checked="mixed"） */}
+<Tree
+  label="巡檢範圍"
+  items={sites}
+  checkable
+  checked={picked} onCheckedChange={setPicked}
+/>
+
+{/* 只有名稱 Plain：沒有圖示、狀態時就只放名稱 */}
+<Tree
+  label="文件分類"
+  items={docs}
+  selected={current} onSelect={setCurrent}
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `items` | `TreeNode[]` | `—（必填）` | 每一項：id、label 名稱、icon 圖示、status 狀態點、count 數量、children 下一層、disabled 停用、lazy 展開時才載入 |
+| `label` | `string` | `—（必填）` | 整個清單的名稱，給讀屏念 |
+| `selected` | `string | null` | `—` | 選中的 id；Vue 用 v-model:selected、Angular 用 [(selected)] |
+| `defaultSelected` | `string | null` | `—` | 一開始選中的 id（只有 React） |
+| `onSelect` | `(id: string | null) => void` | `—` | 選了項目時呼叫 |
+| `expanded` | `string[]` | `—` | 展開的 id；Vue 用 v-model:expanded、Angular 用 [(expanded)] |
+| `defaultExpanded` | `string[]` | `—` | 一開始展開的 id（只有 React） |
+| `onExpandedChange` | `(ids: string[]) => void` | `—` | 展開或收合時呼叫 |
+| `checkable` | `boolean` | `false` | 每一項前面加核取方塊 |
+| `checked` | `string[]` | `—` | 勾選的最下層 id；Vue 用 v-model:checked、Angular 用 [(checked)] |
+| `defaultChecked` | `string[]` | `—` | 一開始勾選的 id（只有 React） |
+| `onCheckedChange` | `(ids: string[]) => void` | `—` | 勾選改變時呼叫 |
+| `loading` | `string[]` | `—` | 正在載入下一層的 id，顯示轉圈 |
+| `onLoad` | `(id: string) => void` | `—` | 第一次展開 lazy 項目時呼叫；Vue、Angular 用 load |
 
 ---
 

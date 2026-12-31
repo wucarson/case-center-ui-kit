@@ -18,6 +18,7 @@ const spec = new Function(`return ${src}`)();
 const errs = [];
 const useOf = (k, fw) => k.use[fw] || k.use;
 const tyOf = (x, fw) => x.t?.[fw] || x.t || (x.fn ? 'unknown' : x.call ? (x.call === true ? '() => void' : x.call) : typeof x), valOf = (x) => JSON.stringify(x.t ? x.v : x);   // vars 的型別與初始值；fn＝Angular 範例用的函式
+const stateSrc = fs.readFileSync(path.join(root, 'packages/react/src/DataState.tsx'), 'utf8');   // DataTable、圖表共用的 DataStateProps
 const formTsx = fs.readFileSync(path.join(root, 'packages/react/src/form.tsx'), 'utf8');
 
 // ---- 參數表：和 React 套件的 Props 比對 ----
@@ -25,6 +26,7 @@ const coreDir = path.join(root, 'packages/core/src'), coreSrc = fs.readdirSync(c
 const norm = (t) => t.replace(/\s+/g, ' ').replace(/"/g, "'").trim();
 const FREE = new Set(['style', 'className', 'children', "'aria-label'"]);   // 每個元件都有的，不列進參數表
 for (const [id, k] of Object.entries(spec)) {
+  if (k.np) continue;   // 還沒做進套件：沒有範例與參數可比對
   const main = k.main || useOf(k, 'react').split(',')[0].trim(), names = [main, ...(k.also || [])], file = path.join(root, `packages/react/src/${k.file || main}.tsx`);
   const sf = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const props = new Map(), defs = new Map(); let ext = '';
@@ -34,7 +36,7 @@ for (const [id, k] of Object.entries(spec)) {
   sf.forEachChild((n) => {
     if (ts.isInterfaceDeclaration(n) && (names.some((x) => n.name.text === `${x}Props`) || n.name.text === 'Base' && /extends Base/.test(sf.text))) {
       ext = (n.heritageClauses || []).map((h) => h.getText(sf)).join(' ');
-      const base = coreSrc.match(new RegExp(`export interface ${ext.match(/extends (\w+)$/)?.[1] || '-'} \\{[\\s\\S]*?\\n\\}`))?.[0];
+      const base = (coreSrc + stateSrc).match(new RegExp(`export interface ${ext.match(/extends (\w+)$/)?.[1] || '-'} \\{[\\s\\S]*?\\n\\}`))?.[0];
       if (base) ts.createSourceFile('x.ts', base, ts.ScriptTarget.Latest, true).statements[0].members.forEach((m) => props.set(m.name.getText(), { type: norm(m.type.getText()), opt: !!m.questionToken }));
       n.members.forEach((m) => props.has(m.name.getText(sf)) || props.set(m.name.getText(sf), { type: norm(m.type.getText(sf)), opt: !!m.questionToken }));
     }
@@ -59,6 +61,7 @@ for (const [id, k] of Object.entries(spec)) {
     let d = defs.get(name) ?? (p.type === 'boolean' && (p.opt || !/必填/.test(def)) ? 'false' : '—');
     if (p.type === 'boolean' && norm(def) === '—' && !defs.has(name)) continue;   // 有給才生效的切換值
     if (/^[A-Z_]+$/.test(d)) d = coreSrc.match(new RegExp(`const ${d} = ([^;]+);`))?.[1] ?? d;   // 預設值是常數時比對實際的值
+    if (/^[a-z]+$/.test(d) && /=>/.test(p.type)) d = '—';   // 預設是套件內部的函式
     if (/^[A-Z_]+\.\w+$/.test(d)) { const [o, m] = d.split('.'); d = coreSrc.match(new RegExp(`const ${o} = \\{.*?${m}: ('[^']*')`))?.[1] ?? d; }
     if (norm(def).replace(/（必填）/, '') !== d) errs.push(`${id}：${name} 預設值不同，頁面 ${def}、套件 ${d}`);
   }
@@ -72,6 +75,7 @@ Object.values(dir).forEach((d) => fs.mkdirSync(d, { recursive: true }));
 const base = { target: 'ES2022', lib: ['ES2022', 'DOM', 'DOM.Iterable'], module: 'ESNext', moduleResolution: 'bundler', strict: true, skipLibCheck: true, noEmit: true };
 const w = (d, f, s) => fs.writeFileSync(path.join(d, f), typeof s === 'string' ? s : JSON.stringify(s, null, 1));
 for (const [id, k] of Object.entries(spec)) {
+  if (k.np) continue;   // 還沒做進套件：沒有範例與參數可比對
   const names = (fw) => `{ ${useOf(k, fw)} }`, vars = Object.entries(k.vars || {}), all = (fw) => k.code.filter(Boolean).map((c) => c[fw]).join('\n'), n = id.replace(/\W/g, '_');
   w(dir.react, `${n}.tsx`, `import ${names('react')} from '@wucarson/amoebic-react';\n${vars.map(([v, x]) => `declare const ${v}: ${tyOf(x, 'react')}, set${v[0].toUpperCase() + v.slice(1)}: (v: ${tyOf(x, 'react')}) => void;\n`).join('')}export const x = <>\n${all('react')}\n</>;\n`);
   w(dir.vue, `${n}.vue`, `<script setup lang="ts">\nimport { ref } from 'vue';\nimport ${names('vue')} from '@wucarson/amoebic-vue';\n${vars.map(([v, x]) => x.call ? `const ${v}: ${tyOf(x)} = () => {};` : `const ${v} = ref<${tyOf(x, 'vue')}>(${valOf(x)});`).join('\n')}\n</script>\n<template>\n${all('vue')}\n</template>\n`);
@@ -91,4 +95,4 @@ await Promise.all([
   run('Angular', '@angular/compiler-cli/bundles/src/bin/ngc.js', ['-p', dir.ng]),
 ]);
 if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
-console.log(`✓ 參數表和套件一致（${Object.keys(spec).length} 個元件）`);
+console.log(`✓ 參數表和套件一致（${Object.values(spec).filter((k) => !k.np).length} 個元件）`);

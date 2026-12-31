@@ -26,6 +26,10 @@ const LI_HREF = '#list-item';
 const LI_NEW = { heading: '王小明 指派工單 D-1024 給你', text: '機房設備巡檢・明天 10:00 前完成', time: '剛剛', icon: 'edit', tone: 'info', href: LI_HREF, unread: true };
 const LI_DONE = { heading: '案件 C-2087 已結案', text: '陳大文 完成驗收', time: '10:24', icon: 'check', tone: 'ok', href: LI_HREF };
 
+// 帳號選單的示意資料（和展示牆樣本相同）
+export const ACM = { name: '王小明', items: [{ label: '個人設定', icon: 'user' }, { label: '登出', icon: 'logout', danger: true }] };
+export const ACM_LANGS = [{ value: 'zh-TW', label: '繁體中文' }, { value: 'en', label: 'English' }, { value: 'ja', label: '日本語' }];
+
 // 側邊選單的示意資料（和展示牆樣本相同）
 const SIDE_WORK = { label: '工作', items: [{ key: 'home', label: '首頁', icon: 'home' }, { key: 'cases', label: '案件', icon: 'cases', count: 43 }, { key: 'dispatch', label: '工單', icon: 'dispatch', count: 12 }, { key: 'projects', label: '專案', icon: 'folder' }] };
 const SIDE_WORK2 = { ...SIDE_WORK, items: SIDE_WORK.items.slice(0, 2) };
@@ -763,6 +767,19 @@ export const CASES: Record<string, Case[]> = {
     { id: 's1', props: ALM_P([ALM[1]]) },
     { id: 's2', props: ALM_P([ALM[2]]) },
     { id: 's3', props: ALM_P([ALM[3]]) },
+  ],
+  'sound-toggle': [
+    { id: 'v0', props: { status: 'on' } },
+    { id: 'v1', props: { inline: true } },
+    { id: 's0', props: { status: 'on' } },
+    { id: 's1', props: { status: 'off' } },
+    { id: 's2', props: { status: 'wait' } },
+  ],
+  'account-menu': [
+    { id: 'v0', props: ACM },
+    { id: 'v1', props: { ...ACM, role: '專案經理', inline: true } },
+    { id: 'v2', props: { ...ACM, role: '專案經理', inline: true, sound: true, dark: false, languages: ACM_LANGS, language: 'zh-TW' } },
+    { id: 's0', props: ACM, interact: { type: 'focus', selector: '.acm-b' } },
   ],
   'refresh-status': [
     { id: 'v0', props: { age: 5 } },

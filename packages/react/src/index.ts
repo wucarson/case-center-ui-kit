@@ -70,6 +70,8 @@ export type { DataStateProps } from './DataState';
 export { StatusGrid, type StatusGridProps, type StatusGridItem, type DeviceStatus } from './StatusGrid';
 export { AlertList, type AlertListProps, type AlertItem } from './AlertList';
 export { RefreshStatus, type RefreshStatusProps } from './RefreshStatus';
+export { SoundSettings, SoundToggle, sound, useSound, type SoundConfig, type SoundState, type SoundStatus, type SoundToggleProps, type SoundTone } from './SoundToggle';
+export { AccountMenu, type AccountItem, type AccountLanguage, type AccountMenuProps } from './AccountMenu';
 export { Card, type CardProps } from './Card';
 export { Link, type LinkProps } from './Link';
 export { Avatar, type AvatarProps, type AvatarSize, type AvatarStatus } from './Avatar';

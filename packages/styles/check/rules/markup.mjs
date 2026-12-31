@@ -50,7 +50,7 @@ export default {
       if (!hit.some((p) => p.e === el.tag)) report({ at: el.at, msg: `<${el.tag} class="${el.cls.join(' ')}"> 標籤應為 <${hit[0].e}>` });
       const allowed = new Set(hit.flatMap((p) => p.cls));
       for (const c of el.cls) {
-        if (allowed.has(c)) continue;
+        if (allowed.has(c) || c.startsWith('ly-top-')) continue;   // ly-top-*：標示放在頂部列哪個位置，可以加在任何元件上
         if (known(ix, c)) {
           // 屬於同一元件其他部件的 class 也可能出現在這裡（例：一個元素同時是兩個部件），只抓不屬於這個元件的
           if (!ix.$parts.some((p) => hit.some((h) => h.c === p.c) && p.cls.includes(c) && p.alts.some((cs) => matches(el, cs)))) report({ at: el.at, msg: `${where} 不能加 class「${c}」→ 可用：${[...allowed].join('、')}` });

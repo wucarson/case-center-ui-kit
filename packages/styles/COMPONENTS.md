@@ -6,7 +6,7 @@
 
 從固定清單選一個值，清單不長、不需要輸入。
 
-- 實作來源（Angular 參考）：app-combo・shared/components/combo.ts
+- 實作來源（Angular 參考）：Combo・[ccCombo]
 - 使用時機：選項 5–15 個的篩選或欄位
 - 不要用：選項超過 15 個：改用可搜尋的多選下拉；只有 2–4 個互斥選項：改用分段切換
 - 狀態：Closed、Open、Hover、Selected、Disabled
@@ -22,43 +22,78 @@
       </div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 表單欄位 In form field：包在 app-form-field 裡；提示字寫「請選擇＋欄位名」 -->
-<app-form-field label="所屬專案" for="c-proj" [required]="true">
-  <app-combo inputId="c-proj" label="所屬專案"
+import { Combo, FormField } from '@wucarson/amoebic-react';
+
+{/* 表單欄位 In form field：包在表單欄位裡；提示字寫「請選擇＋欄位名」 */}
+<FormField label="所屬專案" required htmlFor="proj">
+  <Combo
+    inField
+    id="proj"
+    label="所屬專案"
     placeholder="請選擇所屬專案"
-    [items]="projectOptions()" [(value)]="projectPick" />
-</app-form-field>
+    items={['變電站季度保養', '機房巡檢', '設備汰換']}
+    value={project}
+    onChange={setProject}
+  />
+</FormField>
 
-<!-- 錯誤 Invalid：錯誤訊息交給 app-form-field 顯示 -->
-<app-form-field label="所屬專案" for="c-proj" [required]="true"
-  [error]="errorFor('c-proj')">
-  <app-combo inputId="c-proj" label="所屬專案"
+{/* 錯誤 Invalid：錯誤訊息交給表單欄位顯示 */}
+<FormField label="所屬專案" required htmlFor="proj" error="請選擇所屬專案">
+  <Combo
+    inField
+    invalid
+    id="proj"
+    label="所屬專案"
     placeholder="請選擇所屬專案"
-    [items]="projectOptions()" [(value)]="projectPick"
-    [invalid]="!!errorFor('c-proj')" />
-</app-form-field>
+    items={['變電站季度保養', '機房巡檢', '設備汰換']}
+    value={project}
+    onChange={setProject}
+  />
+</FormField>
 
-<!-- 無可見標籤 Self-labelled：表格內放不下標籤時才用。包在 form-field 裡不要開：aria-label 會蓋掉「必填」 -->
-<app-combo inputId="row-3-type" label="工作類型"
-  [selfLabelled]="true"
-  [items]="types" [(value)]="row.type" />
+{/* 無可見標籤 Self-labelled：表格內放不下標籤時才用 */}
+<Combo
+  selfLabelled
+  label="工作類型"
+  items={['機房巡檢', '設備汰換', '季度保養']}
+  value={type}
+  onChange={setType}
+/>
 
-<!-- 帶編號 With id：畫面顯示名稱，選取後回傳編號。items = [{ value: 'P-101', label: '變電站季度保養' }, …] -->
-<div ccCombo [items]="projects" [(value)]="projectId" label="所屬專案"></div>
+{/* 帶編號 With id：畫面顯示名稱，選取後回傳編號 */}
+<Combo
+  selfLabelled
+  label="所屬專案"
+  items={[
+    { value: 'P-101', label: '變電站季度保養' },
+    { value: 'P-102', label: '機房巡檢' },
+  ]}
+  value={projectId}
+  onChange={setProjectId}
+/>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `inputId` | `string` | `—（必填）` | 輸入框 id；外層 app-form-field 的 for 要對上 |
-| `label` | `string` | `—（必填）` | 欄位名稱，給展開鈕與清單念；不會命名輸入框 |
-| `items` | `(string | { value, label })[]` | `—（必填）` | 選項；給編號＋名稱時顯示 label、回傳 value |
-| `[(value)]` | `string` | `''` | 目前值，雙向綁定 |
-| `placeholder` | `string` | `''` | 未選時的提示，寫「請選擇＋欄位名」 |
-| `invalid` | `boolean` | `false` | 錯誤外框＋aria-invalid；訊息由 app-form-field 顯示 |
-| `selfLabelled` | `boolean` | `false` | 沒有外部標籤時才開，改用 label 命名輸入框 |
+| `items` | `Option[]` | `—（必填）` | 選項：文字，或 { value, label }（顯示名稱、回傳編號） |
+| `value` | `string` | `—` | 選中的值。Vue 用 v-model、Angular 用 [(value)] |
+| `defaultValue` | `string` | `—` | 初始值；不需要自己存狀態時用 |
+| `onChange` | `(value: string) => void` | `—` | 選取後呼叫 |
+| `placeholder` | `string` | `—` | 還沒選時的提示字 |
+| `label` | `string` | `—（必填）` | 名稱，給讀屏念 |
+| `selfLabelled` | `boolean` | `false` | 旁邊沒有可見名稱時打開 |
+| `invalid` | `boolean` | `false` | 錯誤外框 |
+| `inField` | `boolean` | `false` | 放在 FormField 裡時打開；Angular 自動判斷 |
+| `inlineMenu` | `boolean` | `false` | 清單接在下方不浮起，用在對話框、面板 |
+| `defaultOpen` | `boolean` | `false` | 一開始就展開 |
+| `defaultQuery` | `string` | `—` | 一開始的搜尋字 |
+| `id` | `string` | `—` | 輸入框 id，和 FormField 的 htmlFor 相同 |
+| `name` | `string` | `—` | 表單欄位名稱；有給才會隨原生表單送出 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `onBlur` | `() => void` | `—` | 焦點離開整個元件時呼叫 |
 
 ---
 
@@ -66,7 +101,7 @@
 
 邊打字邊列出相符的標籤或標題，可直接選建議。
 
-- 實作來源（Angular 參考）：app-tag-search・shared/components/tag-search.ts
+- 實作來源（Angular 參考）：TagSearch・[ccTagSearch]
 - 使用時機：清單、公告、知識庫的關鍵字搜尋（案號、名稱、標題），打字時建議常用標籤
 - 不要用：結構化篩選（部門、狀態）：用下拉或篩選標籤
 - 狀態：Empty、Hover、Typing、Suggestions、No results
@@ -80,14 +115,36 @@
       </div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：邊打字邊列出相符的標籤；方向鍵瀏覽、Enter 選取 -->
-<app-tag-search inputId="q" label="搜尋公告"
-                placeholder="搜尋公告標題或標籤"
-                [options]="tags" [(value)]="q"
-                (tagPicked)="pick($event)" />
+import { TagSearch } from '@wucarson/amoebic-react';
+
+{/* 標準 Default：邊打字邊列出相符的標籤；方向鍵瀏覽、Enter 選取 */}
+<TagSearch
+  label="搜尋公告"
+  tags={[
+    { label: '系統維護', count: '8 篇' },
+    { label: '系統升級', count: '3 篇' },
+  ]}
+  value={query}
+  onChange={setQuery}
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `tags` | `TagSuggestion[]` | `—（必填）` | 可建議的標籤：label 名稱、count 右側補充 |
+| `value` | `string` | `—` | 輸入的文字。Vue 用 v-model、Angular 用 [(value)] |
+| `defaultValue` | `string` | `—` | 初始值；不需要自己存狀態時用 |
+| `onChange` | `(value: string) => void` | `—` | 文字變更時呼叫 |
+| `onPick` | `(tag: TagSuggestion) => void` | `—` | 選了某個建議時呼叫 |
+| `label` | `string` | `—（必填）` | 名稱，給讀屏念 |
+| `placeholder` | `string` | `'搜尋公告標題或標籤'` | 還沒輸入時的提示字 |
+| `max` | `number` | `—` | 最多列幾個建議，沒給是 5 個 |
+| `name` | `string` | `—` | 表單欄位名稱；有給才會隨原生表單送出 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `onBlur` | `() => void` | `—` | 焦點離開整個元件時呼叫 |
 
 ---
 
@@ -95,7 +152,7 @@
 
 觸發動作。主要鈕一個畫面只放一個，其餘用次要或圖示鈕。
 
-- 實作來源（Angular 參考）：button[hlmBtn]・shared/ui/button
+- 實作來源（Angular 參考）：Button・button[ccButton]
 - 使用時機：送出表單、儲存、確認對話框；觸發會改變資料的動作：新增、指派、刪除；頁首與表單底部用 48，卡片、表格、工具列內用 32
 - 不要用：一個畫面放兩個以上的主要鈕：看不出哪個才是重點；刪除用主要鈕：改用紅字外框，按下後再確認；只是換頁：用連結，讀屏才不會念成「按鈕」
 - 狀態：Default、Hover、Pressed、Loading、Success、Disabled
@@ -112,51 +169,39 @@
       </div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 主要 Primary：畫面最重要的一個動作，一頁只放一個。送出中：停用＋aria-busy，文字改進行式 -->
-<button hlmBtn size="lg" type="submit"
-        [disabled]="saving()" [attr.aria-busy]="saving()">
-  {{ saving() ? '儲存中' : '儲存變更' }}
-</button>
+import { Button } from '@wucarson/amoebic-react';
 
-<!-- 次要 Outline：取消、返回、其餘一般動作 -->
-<button hlmBtn variant="outline" size="lg"
-        type="button" (click)="cancel()">
-  取消
-</button>
+{/* 主要 Primary：畫面最重要的一個動作，一頁只放一個 */}
+<Button>儲存變更</Button>
 
-<!-- 刪除 Destructive：不可復原的動作，按下後再確認。只開確認對話框，不直接刪 -->
-<button hlmBtn variant="destructive" size="lg"
-        type="button" (click)="confirmDelete()">
-  <ng-icon name="lucideTrash2" size="16" aria-hidden="true" />
-  刪除
-</button>
+{/* 次要 Outline：取消、返回、其餘一般動作 */}
+<Button variant="outline" size="lg">取消</Button>
 
-<!-- 低調 Ghost：工具列、表格列內的輔助動作 -->
-<button hlmBtn variant="ghost" type="button"
-        (click)="addField()">
-  <ng-icon name="lucidePlus" size="16" aria-hidden="true" />
-  新增欄位
-</button>
+{/* 刪除 Destructive：不可復原的動作，按下後再確認 */}
+<Button variant="destructive" size="lg" icon="trash">刪除</Button>
 
-<!-- 圖示 Icon：空間不足時；必須有 aria-label -->
-<button hlmBtn variant="outline" size="icon-lg"
-        type="button" aria-label="刪除">
-  <ng-icon name="lucideTrash2" size="16" aria-hidden="true" />
-</button>
+{/* 低調 Ghost：工具列、表格列內的輔助動作 */}
+<Button variant="ghost" size="lg" icon="plus">新增欄位</Button>
 
-<!-- 大小 Size：48＝表單送出、頁首；32＝工具列、卡片內 -->
-<button hlmBtn size="lg">儲存</button>  <!-- 48 -->
-<button hlmBtn>儲存</button>            <!-- 32（預設） -->
+{/* 圖示 Icon：空間不足時；必須有 aria-label */}
+<Button variant="outline" size="lg" icon="trash" aria-label="刪除" />
+
+{/* 大小 Size：48＝表單送出、頁首；32＝工具列、卡片內 */}
+<Button variant="outline" size="lg">取消</Button>
+<Button variant="outline" size="sm">取消</Button>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `variant` | `'default' | 'outline' | 'secondary' | 'ghost' | 'destructive' | 'link'` | `'default'` | 外觀。default＝主要（實心主色），一個畫面只放一個 |
-| `size` | `'default' | 'lg' | 'icon' | 'icon-sm' | 'icon-lg'` | `'default'` | 高度只用兩級：default＝32、lg＝48；icon＝32 方形、icon-lg＝48 方形。xs／icon-xs（24）不在控件規範內，不要用 |
-| `disabled` | `boolean` | `false` | 停用：灰底、不能點。送出中也要停用，並加 aria-busy |
+| `variant` | `'primary' | 'outline' | 'destructive' | 'ghost'` | `'primary'` | 樣式。primary 一個畫面只放一個；ghost 用在工具列、表格內 |
+| `size` | `'lg' | 'sm'` | `—` | 高度：lg＝48、sm＝32。沒給時 primary 用 lg，其餘用 sm |
+| `icon` | `IconName` | `—` | 文字前的圖示。只有圖示、沒有文字時一定要給 aria-label |
+| `loading` | `boolean` | `false` | 送出中：轉圈並停用，自動加 aria-busy |
+| `done` | `boolean` | `false` | 完成：轉成成功色 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能點 |
 
 ---
 
@@ -164,7 +209,7 @@
 
 2–4 個互斥的檢視切換，選中片會滑過去。
 
-- 實作來源（Angular 參考）：.cc-segmented・[appSlideIndicator]
+- 實作來源（Angular 參考）：Segmented・[ccSegmented]
 - 使用時機：日／週／月、清單／看板
 - 不要用：超過 4 個選項：改用頁籤或下拉
 - 狀態：Selected、Hover、Pressed
@@ -178,27 +223,28 @@
       </div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：2–4 個互斥檢視 -->
-<div class="cc-segmented" role="group" aria-label="期間">
-  @for (p of periods; track p) {
-    <button type="button" class="cc-segmented-item"
-            [attr.aria-pressed]="period() === p"
-            (click)="period.set(p)">{{ p }}</button>
-  }
-</div>
+import { Segmented } from '@wucarson/amoebic-react';
 
-<!-- 小號帶數量 sm：對話框、卡片內；選項可帶數量 -->
-<div class="cc-segmented cc-segmented-sm" role="group" aria-label="案件清單範圍">
-  <button type="button" class="cc-segmented-item"
-          [attr.aria-pressed]="scope() === 'all'"
-          (click)="scope.set('all')">全部 {{ total }}</button>
-  <button type="button" class="cc-segmented-item"
-          [attr.aria-pressed]="scope() === 'selected'"
-          (click)="scope.set('selected')">已選 {{ picked().length }}</button>
-</div>
+{/* 標準 Default：2–4 個互斥檢視 */}
+<Segmented aria-label="期間" options={['日', '週', '月']} value={period} onChange={setPeriod} />
+
+{/* 小號帶數量 sm：對話框、卡片內；選項可帶數量 */}
+<Segmented size="sm" aria-label="案件範圍" options={['全部 12', '已選 3']} value={scope} onChange={setScope} />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `options` | `string[]` | `—（必填）` | 2–4 個互斥選項；數量直接寫在文字裡 |
+| `value` | `number` | `—` | 選中第幾個，從 0 開始。Vue 用 v-model、Angular 用 [(value)] |
+| `defaultValue` | `number` | `—` | 初始選第幾個；不需要自己存狀態時用 |
+| `onChange` | `(index: number) => void` | `—` | 切換後呼叫，帶入第幾個 |
+| `size` | `'md' | 'sm'` | `'md'` | sm＝對話框、卡片內 |
+| `name` | `string` | `—` | 表單欄位名稱；有給才會隨原生表單送出 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `onBlur` | `() => void` | `—` | 焦點離開整個元件時呼叫 |
 
 ---
 
@@ -206,7 +252,7 @@
 
 立即生效的開或關，不用再按儲存。
 
-- 實作來源（Angular 參考）：input[appSwitch]・shared/components/switch.ts
+- 實作來源（Angular 參考）：Switch・[ccSwitch]
 - 使用時機：篩選條件、通知設定
 - 不要用：要按儲存才生效的表單：用核取方塊
 - 狀態：On、Off、Disabled、Locked
@@ -221,26 +267,28 @@
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：設定列：標籤在左、開關在右 -->
-<label for="set-notify-on">到期前提醒</label>
-<input appSwitch id="set-notify-on"
-       [checked]="notify()" (checkedChange)="notify.set($event)" />
+import { Switch } from '@wucarson/amoebic-react';
 
-<!-- 小號 sm：欄位面板、表格內。沒有可見標籤：aria-label 寫出控制的對象 -->
-<input appSwitch="sm" [checked]="col.shown"
-       [attr.aria-label]="'顯示' + col.name"
-       (checkedChange)="toggle(col, $event)" />
+{/* 標準 Default：設定列：標籤在左、開關在右 */}
+<Switch label="到期前提醒" checked={notify} onChange={setNotify} />
+
+{/* 小號 sm：欄位面板、表格內 */}
+<Switch size="sm" label="顯示負責人" checked={showOwner} onChange={setShowOwner} />
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `appSwitch` | `'' | 'sm'` | `''` | 空＝標準 44×20；sm＝欄位面板用 32×16 |
-| `checked` | `boolean` | `false` | 原生屬性 |
-| `(checkedChange)` | `boolean` | `—` | 切換後的值；立即生效，不用再按儲存 |
-| `disabled` | `boolean` | `false` | 原生屬性 |
+| `checked` | `boolean` | `false` | 目前開或關。Vue 用 v-model、Angular 用 [(checked)] |
+| `defaultChecked` | `boolean` | `false` | 初始值；不需要自己存狀態時用 |
+| `onChange` | `(checked: boolean) => void` | `—` | 切換後立即呼叫，不用再按儲存 |
+| `label` | `string` | `—` | 名稱，放在開關左邊；沒有時要給 aria-label |
+| `size` | `'md' | 'sm'` | `'md'` | md＝設定列；sm＝欄位面板、表格內 |
+| `name` | `string` | `—` | 表單欄位名稱；有給才會隨原生表單送出 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `onBlur` | `() => void` | `—` | 焦點離開整個元件時呼叫 |
 
 ---
 
@@ -248,7 +296,7 @@
 
 按住一段時間才送出，防止誤觸不可復原的動作。
 
-- 實作來源（Angular 參考）：app-hold-to-confirm・shared/components/hold-to-confirm.ts
+- 實作來源（Angular 參考）：HoldConfirm・[ccHoldConfirm]
 - 使用時機：結案、批次作廢這類重大且常做的動作
 - 不要用：偶爾才做的刪除：用確認對話框比較清楚
 - 狀態：Default、Holding、Complete
@@ -262,13 +310,24 @@
       </div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：不可逆、但不需要輸入資訊的動作；下方寫出要按多久 -->
-<app-hold-to-confirm label="結案"
-                     consequence="按住 1.5 秒才會送出"
-                     (confirmed)="close()" />
+import { HoldConfirm } from '@wucarson/amoebic-react';
+
+{/* 標準 Default：不可逆、但不需要輸入資訊的動作；下方寫出要按多久 */}
+<HoldConfirm label="結案" onConfirm={closeCase} />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 動作名稱，例：結案；按鈕會寫「按住結案」 |
+| `onConfirm` | `() => void` | `—` | 按滿時間才呼叫 |
+| `duration` | `number` | `1500` | 要按住多久（毫秒） |
+| `hint` | `string` | `—` | 按鈕下方的說明，沒給會自動寫要按幾秒 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `progress` | `number` | `—` | 固定顯示進度 0–1，展示用 |
+| `done` | `boolean` | `false` | 固定顯示完成，展示用 |
 
 ---
 
@@ -276,7 +335,7 @@
 
 拖握把調整順序，其他列滑開讓位，原位留虛線空位。
 
-- 實作來源（Angular 參考）：cdkDrag・shared/data-list（欄位面板）
+- 實作來源（Angular 參考）：DragSort・[ccDragSort]
 - 使用時機：欄位顯示順序、覆核順序
 - 不要用：跨群組移動：用「移動到…」選單比拖移好找
 - 狀態：Handle hover、Lifted、Reflow、Dropped、Locked
@@ -287,13 +346,28 @@
 <div class="body"><div class="drg" role="list"><i class="drg-ph"></i><div class="drg-r vis" role="listitem" style="transform: translateY(0px);"><span class="drg-h lk" title="固定欄位"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm59a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" class="icx-ko"></path></mask><mask id="icm59b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="5" y="11" width="14" height="9.5" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="5" y="11" width="14" height="9.5" rx="2"></rect></g><rect x="5" y="11" width="14" height="9.5" rx="2" class="icx-o icx-b"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" class="icx-o icx-d"></path><g class="icx-rim"><rect x="5" y="11" width="14" height="9.5" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm59a)"><rect x="5" y="11" width="14" height="9.5" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm59b)"><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></g></svg></span><span class="drg-n">名稱</span><button class="drg-s" type="button" role="switch" aria-checked="true" aria-label="名稱" disabled=""><span class="tg"><i></i></span></button></div><div class="drg-r vis" role="listitem" style="transform: translateY(32px);"><button class="drg-h" type="button" aria-label="拖移排序" title="拖移排序"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm60a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm60b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="9" cy="6" r="1" class="icx-kc"></circle><circle cx="15" cy="6" r="1" class="icx-kc"></circle><circle cx="9" cy="12" r="1" class="icx-kc"></circle><circle cx="15" cy="12" r="1" class="icx-kc"></circle><circle cx="9" cy="18" r="1" class="icx-kc"></circle><circle cx="15" cy="18" r="1" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><circle cx="9" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="18" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="18" r="1" class="icx-o icx-b"></circle><g class="icx-rim"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-sol" mask="url(#icm60a)"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-lin" mask="url(#icm60b)"></g></svg></button><span class="drg-n">狀態</span><button class="drg-s" type="button" role="switch" aria-checked="true" aria-label="狀態"><span class="tg"><i></i></span></button></div><div class="drg-r vis" role="listitem" style="transform: translateY(64px);"><button class="drg-h" type="button" aria-label="拖移排序" title="拖移排序"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm61a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm61b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="9" cy="6" r="1" class="icx-kc"></circle><circle cx="15" cy="6" r="1" class="icx-kc"></circle><circle cx="9" cy="12" r="1" class="icx-kc"></circle><circle cx="15" cy="12" r="1" class="icx-kc"></circle><circle cx="9" cy="18" r="1" class="icx-kc"></circle><circle cx="15" cy="18" r="1" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><circle cx="9" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="18" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="18" r="1" class="icx-o icx-b"></circle><g class="icx-rim"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-sol" mask="url(#icm61a)"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-lin" mask="url(#icm61b)"></g></svg></button><span class="drg-n">負責人</span><button class="drg-s" type="button" role="switch" aria-checked="true" aria-label="負責人"><span class="tg"><i></i></span></button></div><div class="drg-r" role="listitem" style="transform: translateY(96px);"><button class="drg-h" type="button" aria-label="拖移排序" title="拖移排序"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm62a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm62b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="9" cy="6" r="1" class="icx-kc"></circle><circle cx="15" cy="6" r="1" class="icx-kc"></circle><circle cx="9" cy="12" r="1" class="icx-kc"></circle><circle cx="15" cy="12" r="1" class="icx-kc"></circle><circle cx="9" cy="18" r="1" class="icx-kc"></circle><circle cx="15" cy="18" r="1" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><circle cx="9" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="6" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="12" r="1" class="icx-o icx-b"></circle><circle cx="9" cy="18" r="1" class="icx-o icx-b"></circle><circle cx="15" cy="18" r="1" class="icx-o icx-b"></circle><g class="icx-rim"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-sol" mask="url(#icm62a)"><circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle></g><g class="icx-fl icx-lin" mask="url(#icm62b)"></g></svg></button><span class="drg-n">到期日</span><button class="drg-s" type="button" role="switch" aria-checked="false" aria-label="到期日"><span class="tg"><i></i></span></button></div></div></div>
 ```
 
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
+```html
+import { DragSort } from '@wucarson/amoebic-react';
+
+{/* 欄位面板：第一列固定（鎖頭）；其餘拖握把調整順序，開關控制顯示 */}
+<DragSort aria-label="欄位顯示順序" items={columns} onChange={setColumns} />
+```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `items` | `SortItem[]` | `—（必填）` | 每一列：key、label 名稱、locked 固定在最上面、visible 開關。Vue 用 v-model:items、Angular 用 [(items)] |
+| `onChange` | `(items: SortItem[]) => void` | `—` | 放下或切換開關後呼叫，帶入新順序 |
+| `'aria-label'` | `string` | `—` | 清單名稱，給讀屏念 |
+
 ---
 
 ## 表單欄位（form-field）
 
 標籤＋輸入框＋說明／錯誤的外框；錯誤訊息佔位不跳動。
 
-- 實作來源（Angular 參考）：app-form-field・shared/components/form-field.ts
+- 實作來源（Angular 參考）：FormField・TextField・[ccFormField]
 - 使用時機：需要使用者輸入或修改值的欄位；系統帶入、但要讓人看到的值（唯讀）；同一張表單的欄位都用它包，標籤、說明、錯誤的位置才會一致
 - 不要用：只用 placeholder 當標籤：打字後就看不到這格要填什麼；錯誤訊息只寫「格式錯誤」：要說明怎麼修正；系統帶入的值標「選填」：改用唯讀，讓人知道不能改
 - 狀態：Required、Optional、Read-only、Empty、Hover、Focus、Error、Counter
@@ -316,83 +390,102 @@
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 必填 Required：星號＋讀屏念「必填」；未填時顯示「尚未填寫」 -->
-<app-form-field label="工單名稱" for="wo-name"
-  [required]="true" help="顯示在工單列表與通知"
-  [empty]="!name().trim()" [error]="errorFor('wo-name')">
-  <input id="wo-name" [attr.maxlength]="50"
-         placeholder="例如：機房巡檢"
-         aria-describedby="wo-name-count" />
-  <p id="wo-name-count" fieldCounter aria-live="polite">
-    {{ name().length }} / 50
-  </p>
-</app-form-field>
+import { TextField, FormField, RadioGroup } from '@wucarson/amoebic-react';
 
-<!-- 選填 Optional：標「（選填）」，不標星號。不給 required，自動標「（選填）」 -->
-<app-form-field label="備註" for="wo-note"
-  help="只有內部成員看得到">
-  <input id="wo-note" placeholder="補充說明" />
-</app-form-field>
+{/* 必填 Required：星號＋讀屏念「必填」；未填時顯示「尚未填寫」 */}
+<TextField
+  label="工單名稱"
+  required
+  empty={!name}
+  maxLength={50}
+  showCount
+  placeholder="例如：機房巡檢"
+  help="顯示在工單列表與通知"
+  value={name}
+  onChange={(e) => setName(e.target.value)}
+/>
 
-<!-- 多行 Textarea：描述類欄位；字數放說明列右側 -->
-<app-form-field label="專案描述" for="p-desc">
-  <textarea id="p-desc" rows="3" [attr.maxlength]="500"
-            placeholder="可補充背景與執行限制"
-            aria-describedby="p-desc-count"></textarea>
-  <p id="p-desc-count" fieldCounter aria-live="polite">
-    {{ desc().length }} / 500
-  </p>
-</app-form-field>
+{/* 選填 Optional：標「（選填）」，不標星號 */}
+<TextField
+  label="備註"
+  optional
+  placeholder="補充說明"
+  help="只有內部成員看得到"
+  value={note}
+  onChange={(e) => setNote(e.target.value)}
+/>
 
-<!-- 帶單位 Suffix：單位放框內右側，不寫進標籤 -->
-<app-form-field label="預估工時" for="wo-hours" [required]="true">
-  <div hlmInputGroup>
-    <input hlmInputGroupInput id="wo-hours"
-           type="number" inputmode="decimal" />
-    <span hlmInputGroupAddon align="inline-end">小時</span>
-  </div>
-</app-form-field>
+{/* 多行 Textarea：描述類欄位；字數放說明列右側 */}
+<TextField
+  label="專案描述"
+  optional
+  multiline
+  maxLength={500}
+  showCount
+  placeholder="可補充背景與執行限制"
+  value={desc}
+  onChange={(e) => setDesc(e.target.value)}
+/>
 
-<!-- 帶圖示 Prefix：只給有固定意義的圖示，例如搜尋 -->
-<app-form-field label="指派對象" for="wo-owner" [required]="true">
-  <div hlmInputGroup>
-    <span hlmInputGroupAddon>
-      <ng-icon name="lucideSearch" size="16" aria-hidden="true" />
-    </span>
-    <input hlmInputGroupInput id="wo-owner"
-           placeholder="搜尋姓名或部門" />
-  </div>
-</app-form-field>
+{/* 帶單位 Suffix：單位放框內右側，不寫進標籤 */}
+<TextField
+  label="預估工時"
+  required
+  suffix="小時"
+  value={hours}
+  onChange={(e) => setHours(e.target.value)}
+/>
 
-<!-- 唯讀 Read-only：系統帶入：不標必填也不標選填，附鎖頭。值由系統決定：readonly 取代 required／選填 -->
-<app-form-field label="所屬專案" for="wo-proj"
-  [readonly]="true" help="由所屬案件帶入">
-  <input id="wo-proj" readonly [value]="project().name" />
-</app-form-field>
+{/* 帶圖示 Prefix：只給有固定意義的圖示，例如搜尋 */}
+<TextField
+  label="指派對象"
+  required
+  prefix="search"
+  placeholder="搜尋姓名或部門"
+  value={owner}
+  onChange={(e) => setOwner(e.target.value)}
+/>
 
-<!-- 群組 Group：單選、勾選清單、日期這類自己有框或沒有輸入框的元件：只借標籤、說明與錯誤，不再包一層框。group：外框變成 role="group"，標籤用 aria-labelledby 對應 -->
-<div ccFormField label="分組方式" [required]="true" [group]="true"
-     help="列表依這個欄位分組" [error]="groupError">
-  <div ccRadioGroup [options]="groups" [(value)]="groupBy"
-       aria-label="分組方式"></div>
-</div>
+{/* 唯讀 Read-only：系統帶入：不標必填也不標選填，附鎖頭 */}
+<TextField
+  label="所屬專案"
+  readOnly
+  value="變電站季度保養"
+  help="由所屬案件帶入"
+/>
+
+{/* 群組 Group：單選、勾選清單、日期這類自己有框或沒有輸入框的元件：只借標籤、說明與錯誤，不再包一層框 */}
+<FormField label="分組方式" required group help="列表依這個欄位分組">
+  <RadioGroup
+    aria-label="分組方式"
+    value={groupBy}
+    onChange={setGroupBy}
+    options={[{ value: 'dept', label: '依部門' }, { value: 'project', label: '依專案' }, { value: 'member', label: '依成員' }]}
+  />
+</FormField>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `label` | `string` | `—（必填）` | 標籤文字，顯示在輸入框上方 |
-| `for` | `string` | `''` | 輸入框的 id；點標籤會聚焦到輸入框 |
-| `required` | `boolean` | `false` | 顯示星號，讀屏念「必填」；沒給就標「（選填）」 |
-| `readonly` | `boolean` | `false` | 值由系統帶入：不標必填也不標選填 |
-| `empty` | `boolean` | `false` | 必填且尚未填寫時，標籤旁顯示「尚未填寫」 |
-| `emptyLabel` | `string` | `'尚未填寫'` | 換掉「尚未填寫」的文字，例如下拉用「尚未選擇」 |
-| `help` | `string` | `''` | 說明文字；出現錯誤時隱藏 |
-| `error` | `string` | `''` | 錯誤訊息，role=alert；位置先留好，出現時欄位不跳動 |
-| `group` | `boolean` | `false` | 放單選、勾選清單、日期等元件：不包輸入框外框，外框改 role="group" |
-| `[fieldCounter]` | `內容投影` | `—` | 字數，放在說明列右側；加 aria-live="polite" |
+| `label` | `string` | `—（必填）` | 名稱，顯示在輸入框上方 |
+| `required` | `boolean` | `false` | 必填：名稱後加星號，讀屏念「必填」 |
+| `optional` | `boolean` | `false` | 選填：名稱後加「（選填）」 |
+| `readOnly` | `boolean` | `false` | 系統帶入：不標必填也不標選填 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `empty` | `boolean` | `false` | 必填還沒填時，名稱旁顯示「尚未填寫」 |
+| `emptyLabel` | `string` | `'尚未填寫'` | 換掉「尚未填寫」的文字 |
+| `help` | `ReactNode` | `—` | 輸入框下方的說明；有錯誤時改顯示錯誤 |
+| `counter` | `string` | `—` | 字數，例：4 / 50 |
+| `error` | `string` | `—` | 錯誤訊息；位置先留好，出現時欄位不跳動 |
+| `multiline` | `boolean` | `false` | 多行輸入 |
+| `htmlFor` | `string` | `—` | 裡面輸入框的 id；TextField 會自動處理 |
+| `group` | `boolean` | `false` | 放單選、勾選、日期：不包輸入框外框 |
+| `prefix` | `IconName` | `—` | 前面的圖示（TextField） |
+| `suffix` | `string` | `—` | 右側的單位（TextField） |
+| `showCount` | `boolean` | `false` | 有 maxLength 時自動顯示字數（TextField） |
 
 ---
 
@@ -400,7 +493,7 @@
 
 從清單勾選多個；沒選＝全部。按鈕列出已選名稱和數量。
 
-- 實作來源（Angular 參考）：app-multi-select・shared/components/multi-select.ts
+- 實作來源（Angular 參考）：MultiSelect・[ccMultiSelect]
 - 使用時機：部門、成員這類多選篩選
 - 不要用：只能選一個：用下拉選單
 - 狀態：None、Hover、Selected (N)、Searchable、Clear
@@ -418,38 +511,66 @@
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 工具列 sm：頁首篩選；沒選＝全部 -->
-<app-multi-select noun="部門" [options]="depts"
-  [selected]="deptFilter()" (changed)="deptFilter.set($event)" />
+import { MultiSelect, FormField } from '@wucarson/amoebic-react';
 
-<!-- 表單欄位 field：篩選面板內，跟欄位同寬 -->
-<app-form-field label="部門" for="f-dept">
-  <app-multi-select size="field" buttonId="f-dept" noun="部門"
-    [options]="depts" [selected]="dept()" (changed)="dept.set($event)" />
-</app-form-field>
+{/* 工具列 sm：頁首篩選；沒選＝全部 */}
+<MultiSelect
+  noun="部門"
+  options={['設計部', '研發部', '客服部']}
+  value={depts}
+  onChange={setDepts}
+/>
 
-<!-- 單選 Single：選一個就生效並關閉 -->
-<app-multi-select noun="成員" [single]="true"
-  [options]="members" [selected]="member()" (changed)="member.set($event)" />
+{/* 表單欄位 field：篩選面板內，跟欄位同寬 */}
+<FormField label="部門">
+  <MultiSelect
+    noun="部門"
+    options={['設計部', '研發部', '客服部']}
+    value={depts}
+    onChange={setDepts}
+  />
+</FormField>
 
-<!-- 帶編號 With id：畫面顯示名稱，選取後回傳編號。depts = [{ value: 'D01', label: '設計部' }, …] -->
-<div ccMultiSelect noun="部門" [options]="depts" [(value)]="deptIds"></div>
+{/* 單選 Single：選一個就生效並關閉 */}
+<MultiSelect
+  noun="成員"
+  single
+  options={['王小明', '李小美', '陳大文']}
+  value={member}
+  onChange={setMember}
+/>
+
+{/* 帶編號 With id：畫面顯示名稱，選取後回傳編號 */}
+<MultiSelect
+  noun="部門"
+  options={[
+    { value: 'D01', label: '設計部' },
+    { value: 'D02', label: '研發部' },
+  ]}
+  value={deptIds}
+  onChange={setDeptIds}
+/>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `options` | `(string | { value, label })[]` | `—（必填）` | 選項；給編號＋名稱時顯示 label、回傳 value |
-| `selected` | `readonly string[]` | `[]` | 已選；空陣列＝全部 |
-| `(changed)` | `string[]` | `—` | 選取變更 |
-| `size` | `'sm' | 'field'` | `'sm'` | sm＝頁首工具列；field＝篩選面板，跟欄位同寬 |
-| `noun` | `string` | `''` | 「部門」「客戶」；按鈕字與搜尋提示都用它 |
-| `unit` | `string` | `'個'` | 量詞，例如客戶用「家」 |
-| `anyLabel` | `string | null` | `null` | 沒選時的字；沒給就是「全部＋noun」 |
-| `buttonId` | `string | null` | `null` | 給外面的 label[for] 對上 |
+| `options` | `Option[]` | `—（必填）` | 選項：文字，或 { value, label }（顯示名稱、回傳編號） |
+| `value` | `string[]` | `—` | 已選的值，空陣列就是全部。Vue 用 v-model、Angular 用 [(value)] |
+| `defaultValue` | `string[]` | `—` | 初始值；不需要自己存狀態時用 |
+| `onChange` | `(value: string[]) => void` | `—` | 勾選變更時呼叫 |
+| `noun` | `string` | `—（必填）` | 選的是什麼，例：部門；按鈕字、搜尋提示都用它 |
+| `unit` | `string` | `'個'` | 量詞，例：客戶用「家」 |
 | `single` | `boolean` | `false` | 單選：選一個就生效並關閉 |
+| `inField` | `boolean` | `false` | 不用再給，放進 FormField 會自動判斷 |
+| `inlineMenu` | `boolean` | `false` | 清單接在下方不浮起，用在對話框、面板 |
+| `defaultOpen` | `boolean` | `false` | 一開始就展開 |
+| `defaultQuery` | `string` | `—` | 一開始的搜尋字 |
+| `name` | `string` | `—` | 表單欄位名稱；有給才會隨原生表單送出 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `onBlur` | `() => void` | `—` | 焦點離開整個元件時呼叫 |
 
 ---
 
@@ -457,7 +578,7 @@
 
 ⋯ 收起次要動作；單行項目，刪除類放最後用紅字。
 
-- 實作來源（Angular 參考）：[appMenu]・shared/menu.directive.ts
+- 實作來源（Angular 參考）：Menu・[ccMenu]
 - 使用時機：詳情頁、列表列的更多動作
 - 不要用：常用動作：直接放成按鈕，不要藏
 - 狀態：Open、Hover、Disabled with reason、Destructive
@@ -478,39 +599,44 @@
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 一般 Default：⋯ 鈕開啟；單行項目、圖示在前 -->
-<hlm-popover align="end" [sideOffset]="4">
-  <button hlmPopoverTrigger type="button" class="cc-icon-button"
-          [attr.aria-label]="'更多操作：' + c.title">
-    <ng-icon name="lucideEllipsis" size="18" aria-hidden="true" />
-  </button>
-  <div hlmPopoverContent *hlmPopoverPortal appMenu
-       class="w-48 gap-0 p-1" [attr.aria-label]="'更多操作：' + c.title">
-    <button type="button" brnOverlayClose role="menuitem"
-            class="cc-menu-item" (click)="copy()">
-      <ng-icon name="lucideCopy" size="16" aria-hidden="true" />
-      複製
-    </button>
-  </div>
-</hlm-popover>
+import { Menu } from '@wucarson/amoebic-react';
 
-<!-- 停用附原因 Disabled with reason：不要藏起來，寫出為什麼不能用。aria-disabled 保留可聚焦，讀屏才念得到原因 -->
-<div role="menuitem" class="cc-menu-item items-start py-2"
-     tabindex="-1" aria-disabled="true">
-  建立排程規則
-  <small>這張案件沒有對應的專案</small>
-</div>
+{/* 一般 Default：⋯ 鈕開啟；單行項目、圖示在前 */}
+<Menu
+  label="更多操作"
+  items={[
+    { label: '複製', icon: 'copy' },
+    { label: '設定相依', icon: 'link' },
+  ]}
+/>
 
-<!-- 刪除類 Destructive：放最後，前面加分隔線 -->
-<div class="cc-menu-separator" role="separator"></div>
-<button type="button" brnOverlayClose role="menuitem"
-        class="cc-menu-item cc-menu-item--danger" (click)="cancelCase()">
-  <ng-icon name="lucideX" size="16" aria-hidden="true" />
-  取消案件
-</button>
+{/* 停用附原因 Disabled with reason：不要藏起來，寫出為什麼不能用 */}
+<Menu
+  label="更多操作"
+  items={[
+    { label: '建立排程規則', icon: 'repeat', disabledReason: '這張案件沒有對應的專案' },
+  ]}
+/>
+
+{/* 刪除類 Destructive：放最後，前面加分隔線 */}
+<Menu
+  label="更多操作"
+  items={[
+    { label: '複製', icon: 'copy' },
+    { separator: true },
+    { label: '取消案件', icon: 'x', danger: true },
+  ]}
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `items` | `MenuItem[]` | `—（必填）` | 每一項：label 名稱、icon 圖示、onSelect 點選時執行、danger 紅字、disabledReason 停用原因、count 數量；分隔線用 separator |
+| `label` | `string` | `—（必填）` | 觸發鈕的名稱，給讀屏念，例：更多操作 |
+| `defaultOpen` | `boolean` | `false` | 一開始就展開；Angular 用 [(open)] |
 
 ---
 
@@ -518,7 +644,7 @@
 
 同一頁內切換平行內容，可帶數量徽章；超出寬度的收進「更多」。
 
-- 實作來源（Angular 參考）：[hlmTabs]・shared/ui/tabs
+- 實作來源（Angular 參考）：Tabs・[ccTabs]
 - 使用時機：列表的分類切換
 - 不要用：切換後網址要能分享：用詳情頁籤
 - 狀態：Selected、Hover、Count badge、Overflow menu
@@ -535,28 +661,49 @@
       </div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：列表的分類切換 -->
-<div role="group" aria-label="通知分類">
-  @for (t of tabs; track t.key) {
-    <button type="button" class="cc-tab-control cc-list-tab"
-            [attr.aria-current]="tab() === t.key"
-            (click)="setTab(t.key)">{{ t.label }}</button>
-  }
-</div>
+import { Tabs } from '@wucarson/amoebic-react';
 
-<!-- 帶數量 Count：數量要有意義才寫；「全部」通常不寫 -->
-<button type="button" class="cc-tab-control cc-list-tab"
-        [attr.aria-current]="tab() === 'pending'"
-        (click)="setTab('pending')">
-  待處理
-  @if (pendingCount()) { <em>{{ pendingCount() }}</em> }
-</button>
+{/* 標準 Default：列表的分類切換 */}
+<Tabs
+  aria-label="通知分類"
+  tabs={[
+    { key: 'all', label: '全部' },
+    { key: 'todo', label: '待處理' },
+  ]}
+  value={tab} onChange={setTab}
+/>
 
-<!-- 超出寬度 Overflow：自動收進「更多」；選中的一定看得到。不用設定：容器變窄時自動收合 -->
-<div ccTabs [tabs]="tabs" [(value)]="tab" aria-label="專案內容"></div>
+{/* 帶數量 Count：數量要有意義才寫；「全部」通常不寫 */}
+<Tabs
+  aria-label="通知分類"
+  tabs={[
+    { key: 'all', label: '全部' },
+    { key: 'todo', label: '待處理', count: 12 },
+  ]}
+  value={tab} onChange={setTab}
+/>
+
+{/* 超出寬度 Overflow：自動收進「更多」；選中的一定看得到 */}
+<Tabs
+  aria-label="專案內容"
+  tabs={[
+    { key: 'all', label: '概覽' },
+    { key: 'orders', label: '工單', count: 12 },
+    { key: 'files', label: '文件', count: 5 },
+  ]}
+  value={tab} onChange={setTab}
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `tabs` | `TabItem[]` | `—（必填）` | 每個頁籤：key、label 名稱、count 數量 |
+| `value` | `string` | `—（必填）` | 選中的 key。Vue 用 v-model:value、Angular 用 [(value)] |
+| `onChange` | `(key: string) => void` | `—` | 切換頁籤時呼叫 |
+| `'aria-label'` | `string` | `—` | 這組頁籤的名稱，給讀屏念 |
 
 ---
 
@@ -564,7 +711,7 @@
 
 詳情頁的頁籤列：圖示＋數量，選中片滑動，選中時圖示填滿；超出寬度的收進「更多」。
 
-- 實作來源（Angular 參考）：app-detail-tabs・shared/components/detail-tabs.ts
+- 實作來源（Angular 參考）：DetailTabs・[ccDetailTabs]
 - 使用時機：案件、工單、專案詳情
 - 不要用：頁籤超過 9 個：重新分組
 - 狀態：Selected (filled icon)、Hover、Count badge、Group divider、Overflow menu
@@ -578,43 +725,62 @@
       </div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：圖示＋名稱＋數量；選中片滑動 -->
-<app-detail-tabs label="專案內容"
-  [tabs]="tabs()" [selected]="tab()"
-  (selectedChange)="tab.set($event)" />
+import { DetailTabs } from '@wucarson/amoebic-react';
 
-// tabs：count 給 null 就不顯示數量
-tabs = computed<DetailTabItem[]>(() => [
-  { key: 'overview', label: '概覽', count: null },
-  { key: 'cases', label: '案件', count: this.cases().length },
-]);
+{/* 標準 Default：圖示＋名稱＋數量；選中片滑動 */}
+<DetailTabs
+  label="專案內容"
+  tabs={[
+    { key: 'overview', label: '概覽', icon: 'overview' },
+    { key: 'cases', label: '案件', icon: 'cases', count: 256 },
+  ]}
+  value={section} onChange={setSection}
+/>
 
-<!-- 分組 Group divider：性質不同的頁籤用分隔線隔開。groupStarts：從這幾個 key 開始新的一組，前面畫分隔線 -->
-<app-detail-tabs label="專案內容"
-  [tabs]="tabs()" [selected]="tab()"
-  [groupStarts]="['docs']"
-  (selectedChange)="tab.set($event)" />
+{/* 分組 Group divider：性質不同的頁籤用分隔線隔開 */}
+<DetailTabs
+  label="專案內容"
+  tabs={[
+    { key: 'overview', label: '概覽', icon: 'overview' },
+    { key: 'cases', label: '案件', icon: 'cases', count: 256 },
+    { key: 'docs', label: '文件', icon: 'docs', count: 2 },
+  ]}
+  groupStarts={['docs']}
+  value={section} onChange={setSection}
+/>
 
-<!-- 讀屏數量 srCount：數量的意思不明顯時補一句 -->
-// 讀屏念「案件，3 件未結」，不是只念「3」
-{ key: 'cases', label: '案件', count: open, srCount: `${open} 件未結` }
+{/* 讀屏數量 srCount：數量的意思不明顯時補一句 */}
+<DetailTabs
+  label="專案內容"
+  tabs={[
+    { key: 'overview', label: '概覽', icon: 'overview' },
+    { key: 'cases', label: '案件', icon: 'cases', count: 3, srCount: '3 件未結' },
+  ]}
+  value={section} onChange={setSection}
+/>
 
-<!-- 超出寬度 Overflow：自動收進「更多」，選單保留圖示與數量。不用設定：容器變窄時自動收合 -->
-<app-detail-tabs label="專案內容"
-  [tabs]="tabs()" [selected]="tab()"
-  (selectedChange)="tab.set($event)" />
+{/* 超出寬度 Overflow：自動收進「更多」，選單保留圖示與數量 */}
+<DetailTabs
+  label="專案內容"
+  tabs={[
+    { key: 'overview', label: '概覽', icon: 'overview' },
+    { key: 'cases', label: '案件', icon: 'cases', count: 256 },
+    { key: 'docs', label: '文件', icon: 'docs', count: 2 },
+  ]}
+  value={section} onChange={setSection}
+/>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `tabs` | `readonly DetailTabItem[]` | `—（必填）` | { key, label, count, srCount? }；count 給 null 不顯示數量 |
-| `selected` | `string` | `—（必填）` | 目前頁籤的 key |
-| `(selectedChange)` | `string` | `—` | 切換頁籤 |
-| `label` | `string` | `—（必填）` | 頁籤列的讀屏名稱，例如「專案內容」 |
-| `groupStarts` | `readonly string[]` | `[]` | 從這些 key 開始新的一組，前面畫分隔線 |
+| `tabs` | `DetailTabItem[]` | `—（必填）` | 每個頁籤：key、label 名稱、icon 圖示、count 數量、srCount 讀屏念的數量說法 |
+| `value` | `string` | `—（必填）` | 選中的 key。Vue 用 v-model:value、Angular 用 [(value)] |
+| `onChange` | `(key: string) => void` | `—` | 切換頁籤時呼叫 |
+| `groupStarts` | `string[]` | `[]` | 從這些 key 開始新的一組，前面畫分隔線 |
+| `label` | `string` | `—` | 這組頁籤的名稱，給讀屏念 |
 
 ---
 
@@ -622,7 +788,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 全站導覽；選中＝淡主色底，可收合成圖示列。
 
-- 實作來源（Angular 參考）：app-shell・layout/app-shell.html
+- 實作來源（Angular 參考）：Sidebar・[ccSidebar]
 - 使用時機：App 主導覽
 - 不要用：頁內切換：用頁籤
 - 狀態：Expanded、Collapsed、Selected、Group toggle、Count badge
@@ -652,28 +818,63 @@ tabs = computed<DetailTabItem[]>(() => [
       </div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 展開 Expanded：群組標題、數量；選中＝淡主色底＋填滿圖示。目前頁 aria-current="page" -->
-<a class="sd-it" routerLink="/cases"
-   routerLinkActive="on" ariaCurrentWhenActive="page">
-  案件 <b>43</b>
-</a>
+import { Sidebar } from '@wucarson/amoebic-react';
 
-<!-- 收合 Collapsed：只剩圖示；滑過顯示名稱 -->
-<!-- 點品牌列收合；收合時每個項目要有提示文字 -->
+{/* 展開 Expanded：群組標題、數量；選中＝淡主色底＋填滿圖示 */}
+<Sidebar
+  groups={nav}
+  value={page} onChange={setPage}
+  brand={{ logo: '案', name: '案管中心' }}
+  user={{ name: '王小明', initial: '王' }}
+/>
 
-<!-- 連結 Link：項目給網址（href）時是真正的連結：可中鍵開新分頁、右鍵複製連結；外觀不變 -->
-<!-- 單頁應用：在換頁事件裡 preventDefault() 後自己換頁 -->
+{/* 收合 Collapsed：只剩圖示；滑過顯示名稱 */}
+<Sidebar
+  groups={nav}
+  value={page} onChange={setPage}
+  collapsed={mini} onCollapsedChange={setMini}
+  brand={{ logo: '案', name: '案管中心' }}
+  user={{ name: '王小明', initial: '王' }}
+/>
+
+{/* 連結 Link：項目給網址（href）時是真正的連結：可中鍵開新分頁、右鍵複製連結；外觀不變 */}
+<Sidebar
+  groups={[
+    {
+      label: '工作',
+      items: [
+        { key: 'home', label: '首頁', icon: 'home', href: '/' },
+        { key: 'cases', label: '案件', icon: 'cases', href: '/cases', count: 43 },
+      ],
+    },
+  ]}
+  value={page} onChange={setPage}
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `groups` | `SidebarGroup[]` | `—（必填）` | 每一組：label 標題、items 項目、collapsible 可收合、defaultOpen 一開始展開。項目：key、label、icon、href、count |
+| `value` | `string` | `—` | 目前頁的 key。Vue 用 v-model:value、Angular 用 [(value)] |
+| `onChange` | `(key: string, event?: MouseEvent<HTMLElement>) => void` | `—` | 選了項目時呼叫；有網址時可攔下來自己換頁 |
+| `renderIcon` | `(item: SidebarItem, selected: boolean) => ReactNode` | `—` | 換成自己的圖示；Vue 用 icon 插槽、Angular 用 iconTemplate |
+| `linkAs` | `ElementType` | `'a'` | 連結改用路由的元件，例：Link；Angular 沒有 |
+| `collapsed` | `boolean` | `false` | 收合成一排圖示 |
+| `onCollapsedChange` | `(collapsed: boolean) => void` | `—` | 點品牌列切換收合時呼叫；Vue、Angular 要加 collapsible |
+| `brand` | `{ logo: string; name: string }` | `—` | 最上面的品牌：logo 一個字、name 名稱 |
+| `user` | `{ name: string; initial: string }` | `—` | 最下面的使用者：name 姓名、initial 頭像文字 |
+| `'aria-label'` | `string` | `—` | 導覽的名稱，給讀屏念 |
 
 ---
 
 ## 提示訊息（callout）
 
-頁面內的提示框：資訊、提醒、錯誤三種語氣。
+頁面內的提示框，有五種語氣。
 
-- 實作來源（Angular 參考）：app-callout・shared/components/callout.ts
+- 實作來源（Angular 參考）：Callout・[ccCallout]
 - 使用時機：需要注意但不擋操作的訊息
 - 不要用：操作結果回饋：用 Toast
 - 狀態：Info、Warning、Error、Dismissible
@@ -689,43 +890,39 @@ tabs = computed<DetailTabItem[]>(() => [
       </div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：標題一句話講完，內文補細節 -->
-<app-callout tone="info" heading="報表每小時更新一次">
-  <p>目前顯示的是 14:00 的資料。</p>
-</app-callout>
+import { Callout } from '@wucarson/amoebic-react';
 
-<!-- 帶圖示 Icon：需要更醒目時 -->
-<app-callout tone="warn" heading="有 3 張工單即將到期" [icon]="true">
-  <p>請在 11-20 前完成。</p>
-</app-callout>
+{/* 標準 Default：標題一句話講完，內文補細節 */}
+<Callout tone="info" heading="報表每小時更新一次">目前顯示最近一次的資料。</Callout>
 
-<!-- 播報 Live：操作後才出現、要讓讀屏念出來 -->
-<app-callout tone="success" heading="案件已建立" [live]="true">
-  <p>已一併開立 2 筆工單。</p>
-</app-callout>
+{/* 帶圖示 Icon：需要更醒目時 */}
+<Callout tone="warn" heading="有工單即將到期" icon>請提早完成。</Callout>
 
-<!-- 附動作 Action：提示有明確的下一步時 -->
-<app-callout tone="danger" heading="資料載入失敗">
-  <button hlmBtn variant="outline" calloutAction
-          type="button" (click)="reload()">重試</button>
-</app-callout>
+{/* 播報 Live：操作後才出現、要讓讀屏念出來 */}
+<Callout tone="success" heading="案件已建立" live>已一併開立工單。</Callout>
 
-<!-- 緊湊 Compact：彈窗底部等空間有限處 -->
-<app-callout tone="neutral" heading="權重依工時比例自動計算"
-  [compact]="true" />
+{/* 附動作 Action：提示有明確的下一步時 */}
+<Callout
+  tone="danger"
+  heading="資料載入失敗"
+  action={{ label: '重試', onClick: reload }}
+/>
+
+{/* 緊湊 Compact：彈窗底部等空間有限處 */}
+<Callout tone="neutral" heading="權重依工時比例自動計算" compact />
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `heading` | `string` | `—（必填）` | 標題，一句話講完重點 |
-| `tone` | `'info' | 'success' | 'warn' | 'danger' | 'neutral'` | `'info'` | 語氣 |
+| `tone` | `CalloutTone` | `—（必填）` | 語氣：info、success、warn、danger、neutral |
+| `heading` | `string` | `—（必填）` | 標題，一句話講完 |
 | `icon` | `boolean` | `false` | 標題前加圖示 |
-| `live` | `boolean` | `false` | 操作後出現的提示給 true，讀屏會念出來 |
-| `compact` | `boolean` | `false` | 緊湊版，給彈窗底部等空間有限處 |
-| `[calloutAction]` | `內容投影` | `—` | 放在右側的動作按鈕 |
+| `compact` | `boolean` | `false` | 上下間距較小 |
+| `action` | `{ label: string; onClick: () => void }` | `—` | 右側按鈕；Vue 用 @action、Angular 用 (act) |
+| `live` | `boolean` | `false` | 出現時讓讀屏念出來；danger 一定會念 |
 
 ---
 
@@ -733,7 +930,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 依時間列出的異動紀錄，新的從上方滑入。
 
-- 實作來源（Angular 參考）：app-timeline・shared/components/timeline.ts
+- 實作來源（Angular 參考）：Timeline・[ccTimeline]
 - 使用時機：案件、工單的歷程
 - 不要用：需要處理的待辦：用通知中心
 - 狀態：Enter、Edit、Complete、Due change
@@ -744,11 +941,25 @@ tabs = computed<DetailTabItem[]>(() => [
 <div class="nts"><div class="nt"><i class="b"><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></i><div><p>陳大文 完成工單 D-2207</p><small>2 分鐘前</small></div></div><div class="nt"><i class="c"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm40a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm40b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm40a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm40b)"></g></svg></i><div><p>林小華 將到期日改為 11-20</p><small>10 分鐘前</small></div></div><div class="nt"><i class="a"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm41a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm41b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-o icx-b"></path><g class="icx-rim"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-sol" mask="url(#icm41a)"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-lin" mask="url(#icm41b)"></g></svg></i><div><p>張大同 新增附件 2 份</p><small>18 分鐘前</small></div></div><div class="nt"><i class="b"><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></i><div><p>黃小玲 通過審核</p><small>1 小時前</small></div></div><div class="nt"><i class="a"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm42a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm42b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" class="icx-o icx-b"></path><g class="icx-rim"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-sol" mask="url(#icm42a)"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></g><g class="icx-fl icx-lin" mask="url(#icm42b)"></g></svg></i><div><p>李小美 變更狀態為「進行中」</p><small>剛剛</small></div></div><div class="nt"><i class="b"><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></i><div><p>陳大文 完成工單 D-2207</p><small>2 分鐘前</small></div></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：最新的在最上面；人名＋動作，時間用相對 -->
-<app-timeline [items]="history()" />
+import { Timeline } from '@wucarson/amoebic-react';
+
+{/* 標準 Default：最新的在最上面；人名＋動作，時間用相對 */}
+<Timeline
+  items={[
+    { type: 'edit', text: '李小美 變更狀態', time: '剛剛' },
+    { type: 'done', text: '陳大文 完成工單', time: '10:24' },
+    { type: 'due', text: '林小華 改到期日', time: '09:12' },
+  ]}
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `items` | `TimelineItem[]` | `—（必填）` | 每一筆：type 類型（edit、done、due）、text 誰做了什麼、time 時間 |
+| `'aria-label'` | `string` | `—` | 這組紀錄的名稱，給讀屏念 |
 
 ---
 
@@ -842,7 +1053,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 用顏色＋圓點表示狀態，文字一定要寫出來。
 
-- 實作來源（Angular 參考）：app-status-badge・shared/components/status-badge.ts
+- 實作來源（Angular 參考）：StatusBadge・span[ccStatusBadge]
 - 使用時機：案件、工單狀態
 - 不要用：不要只靠顏色區分
 - 狀態：Closed、In progress、Paused、Planned、Cancelled
@@ -857,29 +1068,32 @@ tabs = computed<DetailTabItem[]>(() => [
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 實心 Filled：預設；列表的狀態欄 -->
-<app-status-badge [status]="c.status" [map]="CASE_STATUS" />
+import { StatusBadge } from '@wucarson/amoebic-react';
 
-<!-- 外框 Outline：頁首、卡片上，搭配其他徽章時 -->
-<app-status-badge [status]="p.status" [map]="PROJECT_STATUS"
-  appearance="outline" />
+{/* 實心 Filled：預設；列表的狀態欄 */}
+<StatusBadge label="進行中" tone="active" />
 
-<!-- 純文字 Plain：空間很小、或不需要強調時。不在對映表裡的值：直接給 tone -->
-<app-status-badge status="未指派" tone="none"
-  appearance="plain" [showIndicator]="false" />
+{/* 框線 Outline： */}
+<StatusBadge label="進行中" tone="active" appearance="outline" />
+
+{/* 純文字 Plain：空間很小、或不需要強調時 */}
+<StatusBadge
+  label="未指派"
+  tone="none"
+  appearance="plain"
+  showIndicator={false}
+/>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `status` | `string` | `—（必填）` | 狀態文字，也是查對映表的 key |
-| `map` | `Record<string, StatusTone>` | `{}` | 狀態對色調的對映表，集中在 core/dictionaries.ts |
-| `tone` | `'plan' | 'active' | 'pause' | 'closed' | 'danger' | 'none' | null` | `null` | 直接指定色調；不在對映表裡的值才用 |
-| `label` | `string | null` | `null` | 顯示文字跟 status 不同時才給 |
-| `appearance` | `'filled' | 'outline' | 'plain'` | `'filled'` | 外觀 |
-| `showIndicator` | `boolean` | `true` | 前面的圓點 |
+| `label` | `string` | `—（必填）` | 狀態文字，一定要寫出來 |
+| `tone` | `BadgeTone` | `—（必填）` | 顏色：plan、active、pause、closed、danger、none |
+| `appearance` | `'filled' | 'outline' | 'plain'` | `'filled'` | 外觀：實心、框線、純文字 |
+| `showIndicator` | `boolean` | `—` | 前面的圓點；沒給時 none 不顯示、其他顯示 |
 
 ---
 
@@ -887,7 +1101,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 追蹤或取消追蹤，點了立即生效。
 
-- 實作來源（Angular 參考）：app-star-toggle・shared/components/star-toggle.ts
+- 實作來源（Angular 參考）：StarToggle・span[ccStarToggle]
 - 使用時機：追蹤專案、案件
 - 不要用：評分：這不是評分元件
 - 狀態：Unfollowed、Followed
@@ -901,14 +1115,23 @@ tabs = computed<DetailTabItem[]>(() => [
       </div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 未追蹤 Off：點一下追蹤 -->
-<app-star-toggle [(on)]="starred" label="追蹤案件" />
+import { StarToggle } from '@wucarson/amoebic-react';
 
-<!-- 已追蹤 On：填滿＋星光 -->
-<!-- aria-pressed 表示是否已追蹤 -->
+{/* 未追蹤 Off：點一下追蹤 */}
+<StarToggle label="追蹤案件" on={starred} onChange={setStarred} />
+
+{/* 已追蹤 On：填滿＋星光 */}
+<StarToggle label="追蹤案件" on />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `on` | `boolean` | `—（必填）` | 是否追蹤。Vue 用 v-model:on、Angular 用 [(on)] |
+| `onChange` | `(on: boolean) => void` | `—` | 切換時呼叫 |
+| `label` | `string` | `—（必填）` | 寫出追蹤什麼，給讀屏念，例：追蹤案件 |
 
 ---
 
@@ -916,7 +1139,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 共用 24×24 圖示造型，提供 Outline／Filled／Duotone 三種樣式；不適合填色的圖示保留線條呈現。
 
-- 實作來源（Angular 參考）：app-icon・shared/components/icon.ts
+- 實作來源（Angular 參考）：Icon・svg[ccIcon]
 - 使用時機：按鈕、選單、頁籤、提示框、工具列的圖示
 - 不要用：說明流程或情境的插圖：改用插圖；元件縮圖：用元件示意圖
 - 狀態：Outline、Filled、Duotone
@@ -927,11 +1150,31 @@ tabs = computed<DetailTabItem[]>(() => [
 <div class="body"><div class="icg" role="list" aria-label="圖示庫"><span role="listitem" title="搜尋" aria-label="搜尋"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="search" data-form="outline" data-ic-preserve="true"><g></g><circle cx="10.25" cy="10.25" r="6.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></circle><path d="M15.25 15.25L20.5 20.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="關閉" aria-label="關閉"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="x" data-form="outline" data-ic-preserve="true"><g></g><path d="M5.5 5.5L18.5 18.5M18.5 5.5L5.5 18.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="完成" aria-label="完成"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="check" data-form="outline" data-ic-preserve="true"><g></g><path d="M5 12.25L9.5 16.5L19.25 6.75" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="新增" aria-label="新增"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="plus" data-form="outline" data-ic-preserve="true"><g></g><path d="M12 4.75V19.25M4.75 12H19.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="展開" aria-label="展開"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="chevron-down" data-form="outline" data-ic-preserve="true"><g></g><path d="M6.25 9.25L12 15L17.75 9.25" transform="rotate(0 12 12)" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="刪除" aria-label="刪除"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="trash" data-form="outline" data-ic-preserve="true"><g><path d="M5.25 8.25H18.75V18.5Q18.75 20.5 16.75 20.5H7.25Q5.25 20.5 5.25 18.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M4.25 5.75H19.75M9 5.75V3.5H15V5.75" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><path d="M9.5 11.5V17M14.5 11.5V17" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="編輯" aria-label="編輯"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="edit" data-form="outline" data-ic-preserve="true"><g><path d="M4.25 16.25L15.75 4.75Q16.75 3.75 17.75 4.75L19.25 6.25Q20.25 7.25 19.25 8.25L7.75 19.75L3.75 20.25Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M14.25 7.25L16.75 9.75" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="複製" aria-label="複製"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="copy" data-form="outline" data-ic-preserve="true"><g><rect x="8" y="8" width="12.25" height="12.75" rx="1.75" ry="1.75" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></rect></g><path d="M15.25 5.25V4.75Q15.25 3 13.5 3H5Q3 3 3 5V13.5Q3 15.25 4.75 15.25H5.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="連結" aria-label="連結"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="link" data-form="outline" data-ic-preserve="true"><g></g><path d="M9.25 7.25L11 5.5A5 5 0 0 1 18.5 12L16.75 13.75M7.25 9.25L5.5 11A5 5 0 0 0 13 18.5L14.75 16.75M8.75 15.25L15.25 8.75" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="下載" aria-label="下載"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="download" data-form="outline" data-ic-preserve="true"><g></g><path d="M12 3.75V14.75M7.5 10.25L12 14.75L16.5 10.25M4.25 16.75V18.75Q4.25 20.5 6 20.5H18Q19.75 20.5 19.75 18.75V16.75" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="重設" aria-label="重設"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="refresh" data-form="outline" data-ic-preserve="true"><g></g><path d="M4.75 9.75A7.75 7.75 0 1 1 5 16.75M4.75 4.5V9.75H10" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="更多" aria-label="更多"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="dots" data-form="outline" data-ic-preserve="true"><g></g><circle cx="5.25" cy="12" r="1.25" style="fill:currentColor;stroke:none"></circle><circle cx="12" cy="12" r="1.25" style="fill:currentColor;stroke:none"></circle><circle cx="18.75" cy="12" r="1.25" style="fill:currentColor;stroke:none"></circle></svg></span><span role="listitem" title="說明" aria-label="說明"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="info" data-form="outline" data-ic-preserve="true"><g><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></circle></g><path d="M12 10.75V16.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><circle cx="12" cy="7.5" r="0.8" style="fill:currentColor;stroke:none"></circle></svg></span><span role="listitem" title="成功" aria-label="成功"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="ok" data-form="outline" data-ic-preserve="true"><g><circle cx="12" cy="12" r="8.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></circle></g><path d="M7.75 12.25L10.5 15L16.5 9" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="注意" aria-label="注意"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="warn" data-form="outline" data-ic-preserve="true"><g><path d="M10.25 4.5Q12 1.5 13.75 4.5L21 17.5Q22.5 20 19.5 20H4.5Q1.5 20 3 17.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M12 9.25V13.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><circle cx="12" cy="17" r="0.85" style="fill:currentColor;stroke:none"></circle></svg></span><span role="listitem" title="鎖定" aria-label="鎖定"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="lock" data-form="outline" data-ic-preserve="true"><g><rect x="5" y="10.5" width="14" height="10" rx="2.25" ry="2.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></rect></g><path d="M8 10.5V7.25A4 4 0 0 1 16 7.25V10.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><circle cx="12" cy="14.25" r="0.85" style="fill:currentColor;stroke:none"></circle><path d="M12 15V17" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round;stroke-width:calc(0.6666666666666666 * var(--icp-sw,1.8))"></path></svg></span><span role="listitem" title="首頁" aria-label="首頁"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="home" data-form="outline" data-ic-preserve="true"><g><path d="M3.75 10.75L10.75 4.5Q12 3.5 13.25 4.5L20.25 10.75V18.5Q20.25 20.5 18.25 20.5H14.5V14.75H9.5V20.5H5.75Q3.75 20.5 3.75 18.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g></svg></span><span role="listitem" title="案件" aria-label="案件"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="cases" data-form="outline" data-ic-preserve="true"><g><path d="M5.25 5.5H8V3.5H13V5.5H18.75Q20.75 5.5 20.75 7.5V18.5Q20.75 20.5 18.75 20.5H5.25Q3.25 20.5 3.25 18.5V7.5Q3.25 5.5 5.25 5.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M7.25 9.25V16.75M11.25 10H16.75M11.25 14H15.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="工單" aria-label="工單"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="dispatch" data-form="outline" data-ic-preserve="true"><g><path d="M7 3.5H16.5Q18.5 3.5 18.5 5.5V8.5H15.5Q13 8.5 13 11.5Q13 14.5 15.5 14.5H18.5V18.5Q18.5 20.5 16.5 20.5H7Q5 20.5 5 18.5V5.5Q5 3.5 7 3.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M8.25 7H11M8.25 17H11" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><path d="M16 11.5H21.75M19.25 9L21.75 11.5L19.25 14" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="專案" aria-label="專案"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="folder" data-form="outline" data-ic-preserve="true"><g><path d="M5.25 4.5H9.5L12 7H18.75Q20.75 7 20.75 9V18.5Q20.75 20.5 18.75 20.5H5.25Q3.25 20.5 3.25 18.5V6.5Q3.25 4.5 5.25 4.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M8.85 14H10.65M13.35 14H15.15" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round;stroke-width:calc(0.6111111111111112 * var(--icp-sw,1.8))"></path><circle cx="7.5" cy="14" r="1.35" style="fill:currentColor;stroke:none"></circle><circle cx="12" cy="14" r="1.35" style="fill:currentColor;stroke:none"></circle><circle cx="16.5" cy="14" r="1.35" style="fill:currentColor;stroke:none"></circle></svg></span><span role="listitem" title="報表" aria-label="報表"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="docs" data-form="outline" data-ic-preserve="true"><g><path d="M7 3.5H17Q19 3.5 19 5.5V18.5Q19 20.5 17 20.5H7Q5 20.5 5 18.5V5.5Q5 3.5 7 3.5Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></g><path d="M8.5 7.5H15.5M9 16V12.5M14.5 16V10.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="績效" aria-label="績效"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="chart" data-form="outline" data-ic-preserve="true"><g><circle cx="18.5" cy="6.5" r="2.5" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></circle></g><path d="M4.5 15.5L9 11L12.5 13L16.75 8.25M4 20H20" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path></svg></span><span role="listitem" title="日期" aria-label="日期"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="calendar" data-form="outline" data-ic-preserve="true"><g><rect x="3.5" y="5.25" width="17" height="15.25" rx="2" ry="2" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></rect></g><path d="M8 3.25V7M16 3.25V7" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><path d="M4.75 10H19.25" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><circle cx="8.25" cy="14.5" r="1" style="fill:currentColor;stroke:none"></circle><circle cx="14.75" cy="14.5" r="1" style="fill:currentColor;stroke:none"></circle></svg></span><span role="listitem" title="AI" aria-label="AI"><svg xmlns="http://www.w3.org/2000/svg" class="ic icp-glyph" viewBox="0 0 24 24" aria-hidden="true" data-icon-key="ai" data-form="outline" data-ic-preserve="true"><g><path d="M10.5 3L12.5 8L17.5 10L12.5 12L10.5 17L8.5 12L3.5 10L8.5 8Z" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></path><circle cx="18.5" cy="18.5" r="2" style="fill:none;stroke:currentColor;stroke-width:var(--icp-sw,1.8);stroke-linecap:round;stroke-linejoin:round"></circle></g></svg></span></div><button type="button" class="icg-all">查看全部圖示</button></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 整套圖示：共用固定造型；點一下複製 Outline SVG（線寬 2、currentColor） -->
-<app-icon name="search" />
+import { Icon } from '@wucarson/amoebic-react';
+
+{/* 整套圖示：共用固定造型；點一下複製 Outline SVG（線寬 2、currentColor） */}
+<Icon name="search" />
+
+{/* 線條 Outline： */}
+<Icon name="home" />
+
+{/* 填滿 Filled： */}
+<Icon name="home" fill />
+
+{/* 尺寸：16px 用在按鈕與表單，20px 用在選單與頁籤，24px 用在空狀態與大按鈕 */}
+<Icon name="cases" className="icon-16" />
+<Icon name="cases" className="icon-24" />
+
+{/* 雙色：還沒做進套件 */}
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `name` | `IconName` | `—（必填）` | 圖示名稱，例：search、home、cases |
+| `fill` | `boolean` | `false` | 填滿版，用在選中；只有部分圖示有 |
 
 ---
 
@@ -999,7 +1242,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 流程階段：完成打勾、目前加框、未開始虛線。
 
-- 實作來源（Angular 參考）：app-stepper・shared/components/stepper.ts
+- 實作來源（Angular 參考）：Stepper・[ccStepper]
 - 使用時機：案件、工單的處理階段
 - 不要用：可任意跳的步驟：用頁籤
 - 狀態：Done、Current、Upcoming
@@ -1007,18 +1250,32 @@ tabs = computed<DetailTabItem[]>(() => [
 
 ### HTML 結構（class 對應 components.css）
 ```html
-<div class="body"><div class="fl"><div class="fs done"><p><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg>待指派</p><small><span class="roll" data-v="11-04 完成"><span>11-04 完成</span></span></small></div><div class="fs cur"><p><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg>處理中</p><small><span class="roll" data-v="李小美・進行中"><span>李小美・進行中</span></span></small></div><div class="fs todo"><p><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg>待審核</p><small><span class="roll"><span>未開始</span></span></small></div><div class="fs todo"><p><svg class="ic icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg>已結案</p><small><span class="roll"><span>未開始</span></span></small></div></div></div>
+<div class="body"><div class="fl" style="width:100%"><div class="fs done"><p><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>待指派</p><small>11-04 完成</small></div><div class="fs cur"><p><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>處理中</p><small>李小美・進行中</small></div><div class="fs todo"><p><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>待審核</p><small>未開始</small></div><div class="fs todo"><p><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>已結案</p><small>未開始</small></div></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：完成打勾、目前加框、未開始虛線 -->
-<app-stepper [steps]="stages" [current]="1"
-  aria-label="案件階段" />
+import { Stepper } from '@wucarson/amoebic-react';
 
-<!-- 最後階段 Last：前面都完成，目前在最後一步 -->
-<app-stepper [steps]="stages" [current]="3" />
+{/* 標準 Default：完成打勾、目前加框、未開始虛線 */}
+<Stepper
+  current={1}
+  steps={[
+    { label: '待指派', note: '11-04 完成' },
+    { label: '處理中', note: '李小美・進行中' },
+    { label: '待審核' },
+    { label: '已結案' },
+  ]}
+/>
+
+{/* 圓點細線、節點連線：還沒做進套件 */}
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `steps` | `StepperStep[]` | `—（必填）` | 每一步：label 名稱、note 補充（完成日、負責人）；未開始可省略 note |
+| `current` | `number` | `—（必填）` | 目前是第幾步，從 0 開始；之前的都算完成，-1＝都還沒開始 |
 
 ---
 
@@ -1026,7 +1283,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 多選、要按儲存才生效；全選有半選狀態。
 
-- 實作來源（Angular 參考）：hlm-checkbox・input[type=checkbox]
+- 實作來源（Angular 參考）：Checkbox・[ccCheckbox]
 - 使用時機：批次選取、表單多選
 - 不要用：立即生效的開關：用開關
 - 狀態：Unchecked、Checked、Indeterminate、Disabled
@@ -1037,22 +1294,29 @@ tabs = computed<DetailTabItem[]>(() => [
 <div class="body"><div class="cks"><div class="ck all some"><i><svg class="ic chk icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg><svg class="ic dash icx" viewBox="0 0 24 24"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></i><span>全選</span></div><div class="ck on"><i><svg class="ic chk icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg><svg class="ic dash icx" viewBox="0 0 24 24"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></i><span>官網改版</span></div><div class="ck"><i><svg class="ic chk icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg><svg class="ic dash icx" viewBox="0 0 24 24"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></i><span>會員系統升級</span></div><div class="ck"><i><svg class="ic chk icx" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg><svg class="ic dash icx" viewBox="0 0 24 24"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></i><span>報表模組</span></div></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 單一 Single：點標籤也能勾 -->
-<label class="inline-flex min-h-ctl-sm items-center gap-2">
-  <input type="checkbox" class="accent-cc-primary size-4"
-         [checked]="notify()"
-         (change)="notify.set($any($event.target).checked)" />
-  同步通知負責人
-</label>
+import { Checkbox } from '@wucarson/amoebic-react';
 
-<!-- 全選 Select all：部分選取時顯示半選。部分選取：indeterminate；讀屏念「部分勾選」 -->
-<input type="checkbox" class="accent-cc-primary size-4"
-       aria-label="全選"
-       [checked]="allChecked()" [indeterminate]="someChecked()"
-       (change)="toggleAll()" />
+{/* 單一 Single：點標籤也能勾 */}
+<Checkbox label="同步通知負責人" checked={sync} onChange={setSync} />
+
+{/* 全選 Select all：部分選取時顯示半選 */}
+<Checkbox label="全部成員" selectAll checked={all} indeterminate={some} onChange={setAll} />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `checked` | `boolean` | `false` | 是否勾選。Vue 用 v-model、Angular 用 [(checked)] |
+| `defaultChecked` | `boolean` | `false` | 初始值；不需要自己存狀態時用 |
+| `indeterminate` | `boolean` | `false` | 部分勾選，用在「全選」 |
+| `onChange` | `(checked: boolean) => void` | `—` | 勾選或取消時呼叫 |
+| `label` | `string` | `—` | 名稱；沒有時要給 aria-label |
+| `selectAll` | `boolean` | `false` | 全選列：粗體、下方分隔線 |
+| `name` | `string` | `—` | 表單欄位名稱；有給才會隨原生表單送出 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `onBlur` | `() => void` | `—` | 焦點離開整個元件時呼叫 |
 
 ---
 
@@ -1060,7 +1324,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 從少數互斥選項選一個，選項都看得到。
 
-- 實作來源（Angular 參考）：hlm-radio-group・shared/ui/radio-group
+- 實作來源（Angular 參考）：RadioGroup・[ccRadioGroup]
 - 使用時機：2–5 個選項、需要比較說明時
 - 不要用：選項很多：用下拉
 - 狀態：Selected、Hover、Disabled
@@ -1073,31 +1337,45 @@ tabs = computed<DetailTabItem[]>(() => [
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 清單 List：選項短、不需說明 -->
-<div role="radiogroup" aria-label="分組方式">
-  @for (o of groups; track o) {
-    <label class="flex min-h-ctl-sm items-center gap-2">
-      <input type="radio" name="groupBy" class="accent-cc-primary size-4"
-             [checked]="groupBy() === o" (change)="groupBy.set(o)" />
-      {{ o }}
-    </label>
-  }
-</div>
+import { RadioGroup } from '@wucarson/amoebic-react';
 
-<!-- 帶說明 With description：選項要比較差異時。選項附說明：整張卡可點，方向鍵切換 -->
-<div role="radiogroup" aria-labelledby="dep-mode-label">
-  @for (t of types; track t) {
-    <button type="button" role="radio"
-            [attr.aria-checked]="type() === t"
-            [attr.tabindex]="type() === t ? 0 : -1"
-            (click)="setType(t)">
-      <b>{{ label(t) }}</b><small>{{ hint(t) }}</small>
-    </button>
-  }
-</div>
+{/* 清單 List：選項短、不需說明 */}
+<RadioGroup
+  aria-label="分組方式"
+  value={groupBy}
+  onChange={setGroupBy}
+  options={[
+    { value: 'dept', label: '依部門' },
+    { value: 'project', label: '依專案' },
+    { value: 'member', label: '依成員' },
+  ]}
+/>
+
+{/* 帶說明 With description：選項要比較差異時 */}
+<RadioGroup
+  aria-label="開始方式"
+  value={mode}
+  onChange={setMode}
+  options={[
+    { value: 'after', label: '完成後開始', description: '前一個完成才開始' },
+    { value: 'same', label: '同時進行', description: '可以一起做' },
+  ]}
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `options` | `RadioOption[]` | `—（必填）` | 2–5 個選項：value、label，可加 description 說明、disabled 停用 |
+| `value` | `string` | `—` | 選中的值。Vue 用 v-model、Angular 用 [(value)] |
+| `defaultValue` | `string` | `—` | 初始值；不需要自己存狀態時用 |
+| `onChange` | `(value: string) => void` | `—` | 選取後呼叫 |
+| `single` | `boolean` | `false` | 只有一個選項，不包外層清單 |
+| `name` | `string` | `—` | 表單欄位名稱；有給才會隨原生表單送出 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `onBlur` | `() => void` | `—` | 焦點離開整個元件時呼叫 |
 
 ---
 
@@ -1388,7 +1666,7 @@ tabs = computed<DetailTabItem[]>(() => [
 ### HTML 結構（class 對應 components.css）
 ```html
 <div class="lg cell-lg"><span><i style="--c:var(--success)"></i>正常</span><span><i style="--c:var(--warn)"></i>接近上限</span><span><i style="--c:var(--danger)"></i>過載</span></div>
-      <div class="pf" role="img" aria-label="電力潮流：發電廠到變電站 92 MW、負載 51%（正常）；變電站到工業區 44 MW、負載 55%（正常）；變電站到住宅區 48 MW、負載 64%（正常）。母線電壓：發電廠 1.02 pu、儲能 1.00 pu、變電站 1.01 pu、工業區 1.00 pu、住宅區 0.99 pu。過載 0、電壓越限 0"><svg aria-hidden="true" viewBox="0 0 714 320"><g class="pf-w ok" style="--sw: 3.54px;"><path class="g" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="c" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="k" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="142" cy="72.5"></circle><circle class="pt" r="4" cx="287" cy="160"></circle><path class="h" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path></g><g class="pf-w ok" style="--sw: 2.48px;"><path class="g" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="c" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="k" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="72.5"></circle><path class="h" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path></g><g class="pf-w ok" style="--sw: 2.57px;"><path class="g" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="c" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="k" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 46, 227.746;"></path><path class="kh" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 10, 227.746;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M427,160 C499.5,160 499.5,256 572,256"></path></g><g class="pf-w off ok" style="--sw: 1.50px;"><path class="g" d="M142,256 C357,256 357,256 572,256"></path><path class="c" d="M142,256 C357,256 357,256 572,256"></path><path class="k" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 46, 476;"></path><path class="kh" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 10, 476;"></path><circle class="pt" r="4" cx="142" cy="256"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M142,256 C357,256 357,256 572,256"></path></g></svg><div class="pf-s" data-h="&lt;span&gt;60.00 Hz&lt;/span&gt;&lt;span class=&quot;&quot;&gt;過載 0&lt;/span&gt;&lt;span class=&quot;&quot;&gt;電壓越限 0&lt;/span&gt;&lt;span&gt;09:53:28&lt;/span&gt;"><span>60.00 Hz</span><span class="">過載 0</span><span class="">電壓越限 0</span><span>09:53:28</span></div><div class="pf-t"></div><div class="pf-n" data-n="gen" style="transform: translate(2px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></b><span>發電廠</span><small class="pq num">92 MW／20 MVar</small><small class="v num ok" data-h="351.9 kV・1.02 pu">351.9 kV・1.02 pu</small><i></i></div><div class="pf-n" data-n="sto" style="transform: translate(2px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 6h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm2 3v6h2V9H6Zm5 0v6h2V9h-2Z"></path><rect x="21" y="9" width="2" height="6" rx="1"></rect></svg></b><span>儲能</span><small class="pq num">待命</small><small class="v num ok" data-h="22.8 kV・1.00 pu">22.8 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="sub" style="transform: translate(287px, 126.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="8" rx="2"></rect><rect x="2" y="14" width="8" height="8" rx="2"></rect><rect x="14" y="14" width="8" height="8" rx="2"></rect><path d="M11 9h2v2h6v4h-2v-2H7v2H5v-4h6Z"></path></svg></b><span>變電站</span><small class="pq num"></small><small class="v num ok" data-h="162.6 kV・1.01 pu">162.6 kV・1.01 pu</small><i></i></div><div class="pf-n" data-n="ind" style="transform: translate(572px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 21V11l5 3v-3l5 3V7l8 4v10H3Zm3-4v2h3v-2H6Zm5 0v2h3v-2h-3Zm5 0v2h3v-2h-3Z"></path></svg></b><span>工業區</span><small class="pq num">44 MW／14 MVar</small><small class="v num ok" data-h="161.1 kV・1.00 pu">161.1 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="res" style="transform: translate(572px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 9-1.4 1.5L19 11v10h-5v-6h-4v6H5V11l-1.6 1.5L2 11Z"></path></svg></b><span>住宅區</span><small class="pq num">47 MW／15 MVar</small><small class="v num ok" data-h="159.4 kV・0.99 pu">159.4 kV・0.99 pu</small><i></i></div><span class="pf-l ok" data-h="92 MW" style="transform: translate(189.5px, 107.25px);">92 MW</span><span class="pf-l ok" data-h="44 MW" style="transform: translate(474.5px, 107.25px);">44 MW</span><span class="pf-l ok" data-h="48 MW" style="transform: translate(474.5px, 199px);">48 MW</span><span class="pf-l off" data-h="" style="transform: translate(350px, 256px);"></span></div>
+      <div class="pf" role="img" aria-label="電力潮流：發電廠到變電站 92 MW、負載 51%（正常）；變電站到工業區 44 MW、負載 55%（正常）；變電站到住宅區 48 MW、負載 64%（正常）。母線電壓：發電廠 1.02 pu、儲能 1.00 pu、變電站 1.01 pu、工業區 1.00 pu、住宅區 0.99 pu。過載 0、電壓越限 0"><svg aria-hidden="true" viewBox="0 0 714 320"><g class="pf-w ok" style="--sw: 3.54px;"><path class="g" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="c" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path><path class="k" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M142,72.5 C214.5,72.5 214.5,160 287,160" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="142" cy="72.5"></circle><circle class="pt" r="4" cx="287" cy="160"></circle><path class="h" d="M142,72.5 C214.5,72.5 214.5,160 287,160"></path></g><g class="pf-w ok" style="--sw: 2.48px;"><path class="g" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="c" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path><path class="k" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 46, 222.359;"></path><path class="kh" d="M427,160 C499.5,160 499.5,72.5 572,72.5" style="stroke-dasharray: 10, 222.359;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="72.5"></circle><path class="h" d="M427,160 C499.5,160 499.5,72.5 572,72.5"></path></g><g class="pf-w ok" style="--sw: 2.57px;"><path class="g" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="c" d="M427,160 C499.5,160 499.5,256 572,256"></path><path class="k" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 46, 227.746;"></path><path class="kh" d="M427,160 C499.5,160 499.5,256 572,256" style="stroke-dasharray: 10, 227.746;"></path><circle class="pt" r="4" cx="427" cy="160"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M427,160 C499.5,160 499.5,256 572,256"></path></g><g class="pf-w off ok" style="--sw: 1.50px;"><path class="g" d="M142,256 C357,256 357,256 572,256"></path><path class="c" d="M142,256 C357,256 357,256 572,256"></path><path class="k" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 46, 476;"></path><path class="kh" d="M142,256 C357,256 357,256 572,256" style="stroke-dasharray: 10, 476;"></path><circle class="pt" r="4" cx="142" cy="256"></circle><circle class="pt" r="4" cx="572" cy="256"></circle><path class="h" d="M142,256 C357,256 357,256 572,256"></path></g></svg><div class="pf-s" data-h="&lt;span&gt;60.00 Hz&lt;/span&gt;&lt;span class=&quot;&quot;&gt;過載 0&lt;/span&gt;&lt;span class=&quot;&quot;&gt;電壓越限 0&lt;/span&gt;&lt;span&gt;15:16:10&lt;/span&gt;"><span>60.00 Hz</span><span class="">過載 0</span><span class="">電壓越限 0</span><span>15:16:10</span></div><div class="pf-t"></div><div class="pf-n" data-n="gen" style="transform: translate(2px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></b><span>發電廠</span><small class="pq num">92 MW／20 MVar</small><small class="v num ok" data-h="351.9 kV・1.02 pu">351.9 kV・1.02 pu</small><i></i></div><div class="pf-n" data-n="sto" style="transform: translate(2px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 6h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm2 3v6h2V9H6Zm5 0v6h2V9h-2Z"></path><rect x="21" y="9" width="2" height="6" rx="1"></rect></svg></b><span>儲能</span><small class="pq num">待命</small><small class="v num ok" data-h="22.8 kV・1.00 pu">22.8 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="sub" style="transform: translate(287px, 126.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="8" rx="2"></rect><rect x="2" y="14" width="8" height="8" rx="2"></rect><rect x="14" y="14" width="8" height="8" rx="2"></rect><path d="M11 9h2v2h6v4h-2v-2H7v2H5v-4h6Z"></path></svg></b><span>變電站</span><small class="pq num"></small><small class="v num ok" data-h="162.6 kV・1.01 pu">162.6 kV・1.01 pu</small><i></i></div><div class="pf-n" data-n="ind" style="transform: translate(572px, 30px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 21V11l5 3v-3l5 3V7l8 4v10H3Zm3-4v2h3v-2H6Zm5 0v2h3v-2h-3Zm5 0v2h3v-2h-3Z"></path></svg></b><span>工業區</span><small class="pq num">44 MW／14 MVar</small><small class="v num ok" data-h="161.1 kV・1.00 pu">161.1 kV・1.00 pu</small><i></i></div><div class="pf-n" data-n="res" style="transform: translate(572px, 213.5px);"><b><svg class="ic pf-glyph" data-ic-preserve="true" data-form="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 9-1.4 1.5L19 11v10h-5v-6h-4v6H5V11l-1.6 1.5L2 11Z"></path></svg></b><span>住宅區</span><small class="pq num">47 MW／15 MVar</small><small class="v num ok" data-h="159.4 kV・0.99 pu">159.4 kV・0.99 pu</small><i></i></div><span class="pf-l ok" data-h="92 MW" style="transform: translate(189.5px, 107.25px);">92 MW</span><span class="pf-l ok" data-h="44 MW" style="transform: translate(474.5px, 107.25px);">44 MW</span><span class="pf-l ok" data-h="48 MW" style="transform: translate(474.5px, 199px);">48 MW</span><span class="pf-l off" data-h="" style="transform: translate(350px, 256px);"></span></div>
 ```
 
 ---
@@ -1451,7 +1729,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 分頁切換，顯示目前範圍。
 
-- 實作來源（Angular 參考）：app-report-pager・shared/components/report-pager.ts
+- 實作來源（Angular 參考）：Pagination・[ccPagination]
 - 使用時機：報表、列表超過一頁
 - 不要用：資料不多：一次顯示完
 - 狀態：Current、Previous／Next、Disabled
@@ -1468,32 +1746,38 @@ tabs = computed<DetailTabItem[]>(() => [
       </div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：左邊每頁筆數與總數，右邊頁碼 -->
-<app-report-pager [total]="rows().length"
-  [page]="page()" [pageSize]="size()"
-  (pageChange)="page.set($event)"
-  (pageSizeChange)="size.set($event)" />
+import { Pagination } from '@wucarson/amoebic-react';
 
-<!-- 頁數多 Ellipsis：頭尾固定，中間收成 …。單位不是「筆」時改 unit，例如「人」 -->
-<app-report-pager [total]="members().length" unit="人"
-  [page]="page()" [pageSize]="size()" [sizes]="[20, 50, 100]"
-  (pageChange)="page.set($event)"
-  (pageSizeChange)="size.set($event)" />
+{/* 標準 Default：左邊每頁筆數與總數，右邊頁碼 */}
+<Pagination
+  total={56}
+  page={page} onPageChange={setPage}
+  pageSize={size} onPageSizeChange={setSize}
+/>
+
+{/* 頁數多 Ellipsis：頭尾固定，中間收成 … */}
+<Pagination
+  total={240}
+  page={page} onPageChange={setPage}
+  pageSize={size} onPageSizeChange={setSize}
+  showSize={false}
+/>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
 | `total` | `number` | `—（必填）` | 總筆數 |
-| `page` | `number` | `—（必填）` | 目前頁，從 1 開始 |
-| `pageSize` | `number` | `—（必填）` | 每頁筆數 |
-| `sizes` | `readonly number[]` | `[20, 50]` | 每頁筆數的選項 |
-| `unit` | `string` | `'筆'` | 單位，例如「人」 |
-| `label` | `string` | `'分頁'` | 頁碼區的讀屏名稱 |
-| `(pageChange)` | `number` | `—` | 換頁 |
-| `(pageSizeChange)` | `number` | `—` | 換每頁筆數 |
+| `page` | `number` | `—（必填）` | 目前第幾頁，從 1 開始。Vue 用 v-model:page、Angular 用 [(page)] |
+| `pageSize` | `number` | `—（必填）` | 每頁幾筆。Vue 用 v-model:pageSize、Angular 用 [(pageSize)] |
+| `sizes` | `number[]` | `[20, 50]` | 每頁筆數的選項 |
+| `unit` | `string` | `'筆'` | 單位，例：成員列表用「人」 |
+| `label` | `string` | `'分頁'` | 頁碼區的名稱，給讀屏念 |
+| `showSize` | `boolean` | `true` | 左邊顯示每頁筆數和總數 |
+| `onPageChange` | `(page: number) => void` | `—` | 換頁時呼叫 |
+| `onPageSizeChange` | `(size: number) => void` | `—` | 改每頁筆數時呼叫 |
 
 ---
 
@@ -1501,7 +1785,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 上傳附件，顯示進度、完成與檔案類型。
 
-- 實作來源（Angular 參考）：app-doc-list・shared/components/doc-list.ts
+- 實作來源（Angular 參考）：Upload・[ccUpload]
 - 使用時機：案件、工單附件
 - 不要用：大量檔案管理：用文件頁籤
 - 狀態：Drag over、Uploading、Complete、Failed
@@ -1524,13 +1808,38 @@ tabs = computed<DetailTabItem[]>(() => [
       </div></div>
 ```
 
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
+```html
+import { Upload } from '@wucarson/amoebic-react';
+
+{/* PDF：圖示顏色依檔案類型 */}
+<Upload name="設計規範_v3.pdf" status="done" />
+
+{/* Figma： */}
+<Upload name="首頁視覺稿.fig" status="done" />
+
+{/* Word： */}
+<Upload name="訪談紀錄_1112.docx" status="done" />
+
+{/* Excel： */}
+<Upload name="工時統計_11月.xlsx" status="done" />
+```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `name` | `string` | `—（必填）` | 檔名；圖示顏色依副檔名決定 |
+| `status` | `UploadStatus` | `—（必填）` | 狀態：uploading、done、failed |
+| `progress` | `number` | `0` | 上傳進度 0–100 |
+| `size` | `number` | `—` | 檔案大小（MB）；有給就顯示「1.1 / 2.4 MB」 |
+
 ---
 
 ## 篩選標籤（filter-chips）
 
 目前套用的篩選條件，可逐一移除。圓角預設跟著全站（外觀 → 圓角 → 標籤形狀），也可單獨指定膠囊、圓角、小圓角。
 
-- 實作來源（Angular 參考）：app-dept-chips・.cc-chip
+- 實作來源（Angular 參考）：FilterChips・[ccFilterChips]
 - 使用時機：列表頁的篩選列
 - 不要用：選擇條件本身：用下拉或多選
 - 狀態：Added、Removed
@@ -1541,26 +1850,33 @@ tabs = computed<DetailTabItem[]>(() => [
 <div class="body t"><div class="chips"><span class="chip">狀態：進行中<u><svg class="ic icx" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 6l12 12M18 6L6 18"></path></g></svg></u></span><span class="chip">設計部<u><svg class="ic icx" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 6l12 12M18 6L6 18"></path></g></svg></u></span><span class="chip">本月到期<u><svg class="ic icx" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 6l12 12M18 6L6 18"></path></g></svg></u></span></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 預設 Default：跟著外觀的標籤形狀。Vue -->
-<FilterChips v-model:items="filters" />
+import { FilterChips } from '@wucarson/amoebic-react';
 
-<!-- React -->
+{/* 預設 Default：跟著外觀的標籤形狀 */}
 <FilterChips items={filters} onChange={setFilters} />
 
-<!-- Angular -->
-<div ccFilterChips [(items)]="filters"></div>
+{/* 一個條件： */}
+<FilterChips items={single} onChange={setSingle} />
 
-<!-- 膠囊 Pill：條件少、單獨一排時 -->
-<FilterChips v-model:items="filters" shape="pill" />
+{/* 膠囊 Pill：條件少、單獨一排時 */}
+<FilterChips shape="pill" items={filters} onChange={setFilters} />
 
-<!-- 圓角 Rounded：和搜尋框、下拉、按鈕並排時 -->
-<FilterChips v-model:items="filters" shape="rounded" />
+{/* 圓角 Rounded：和搜尋框、下拉、按鈕並排時 */}
+<FilterChips shape="rounded" items={filters} onChange={setFilters} />
 
-<!-- 小圓角 Square：條件多、表格上方較密的畫面 -->
-<FilterChips v-model:items="filters" shape="square" />
+{/* 小圓角 Square：條件多、表格上方較密的畫面 */}
+<FilterChips shape="square" items={filters} onChange={setFilters} />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `items` | `string[]` | `—（必填）` | 目前套用的條件。Vue 用 v-model:items、Angular 用 [(items)] |
+| `onChange` | `(items: string[]) => void` | `—` | 移除條件後呼叫，帶入剩下的條件 |
+| `shape` | `ChipShape` | `—` | 圓角：pill、rounded、square；沒給就跟著外觀 |
+| `'aria-label'` | `string` | `—` | 這排條件的名稱，給讀屏念 |
 
 ---
 
@@ -1568,7 +1884,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 選時間，時與分可分別上下調。
 
-- 實作來源（Angular 參考）：app-time-picker・shared/components/time-picker.ts
+- 實作來源（Angular 參考）：TimePicker・[ccTimePicker]
 - 使用時機：工時起訖、提醒時間
 - 不要用：只需要日期：用日期選擇
 - 狀態：Open、Adjust
@@ -1586,11 +1902,25 @@ tabs = computed<DetailTabItem[]>(() => [
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：欄位＋時、分各自上下調 -->
-<app-time-picker label="開始時間" [(value)]="start" />
+import { TimePicker } from '@wucarson/amoebic-react';
+
+{/* 標準 Default：欄位＋時、分各自上下調 */}
+<TimePicker label="開始時間" step={5} value={start} onChange={setStart} />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `value` | `string` | `—` | 時間，格式 HH:mm。Vue 用 v-model、Angular 用 [(value)] |
+| `defaultValue` | `string` | `—` | 初始值；不需要自己存狀態時用 |
+| `onChange` | `(value: string) => void` | `—` | 時間變更時呼叫 |
+| `label` | `string` | `—（必填）` | 名稱，給讀屏念 |
+| `step` | `number` | `5` | 分鐘每次調整幾分 |
+| `name` | `string` | `—` | 表單欄位名稱；有給才會隨原生表單送出 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `onBlur` | `() => void` | `—` | 焦點離開整個元件時呼叫 |
 
 ---
 
@@ -1598,7 +1928,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 選單一日期，附快捷（今天、明天、一週後、月底）。
 
-- 實作來源（Angular 參考）：app-date-picker・shared/components/date-picker.ts
+- 實作來源（Angular 參考）：DatePicker・[ccDatePicker]
 - 使用時機：到期日、開始日
 - 不要用：選一段期間：用期間選擇
 - 狀態：Hover、Open、Preset、Selected、Close
@@ -1619,17 +1949,48 @@ tabs = computed<DetailTabItem[]>(() => [
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 欄位 Field：值與說明；點了打開月曆 -->
-<app-date-picker label="結束日期" [(value)]="due" help="預設為一週後" />
+import { DatePicker } from '@wucarson/amoebic-react';
 
-<!-- 展開 Open：左側快捷、右側月曆；選了就生效 -->
-<!-- 快捷：今天、明天、一週後、月底（超出範圍的停用） -->
+{/* 欄位 Field：值與說明；點了打開月曆 */}
+<DatePicker label="結束日期" help="預設為一週後" value={due} onChange={setDue} />
 
-<!-- 限制範圍 Range：min、max：範圍外的日期、快捷和換月都不能按 -->
-<app-date-picker label="結束日期" [(value)]="due" min="2026-11-13" max="2026-11-27" />
+{/* 展開 Open：左側快捷、右側月曆；選了就生效 */}
+<DatePicker
+  label="結束日期"
+  defaultOpen
+  help="預設為一週後"
+  value={due}
+  onChange={setDue}
+/>
+
+{/* 限制範圍 Range：min、max：範圍外的日期、快捷和換月都不能按 */}
+<DatePicker
+  label="結束日期"
+  min="2026-11-13"
+  max="2026-11-27"
+  help="預設為一週後"
+  value={due}
+  onChange={setDue}
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `value` | `string` | `—` | 日期，格式 YYYY-MM-DD；空字串是還沒選。Vue 用 v-model、Angular 用 [(value)] |
+| `defaultValue` | `string` | `—` | 初始值；不需要自己存狀態時用 |
+| `onChange` | `(value: string) => void` | `—` | 選了日期後呼叫 |
+| `label` | `string` | `—（必填）` | 名稱，給讀屏念 |
+| `help` | `string` | `—` | 欄位下方的說明 |
+| `min` | `string` | `—` | 最早可選的日期 |
+| `max` | `string` | `—` | 最晚可選的日期 |
+| `today` | `string` | `todayISO()` | 今天是哪一天，測試時才需要改 |
+| `defaultOpen` | `boolean` | `false` | 一開始就展開；Angular 用 [(open)] |
+| `name` | `string` | `—` | 表單欄位名稱；有給才會隨原生表單送出 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `onBlur` | `() => void` | `—` | 焦點離開整個元件時呼叫 |
 
 ---
 
@@ -1637,7 +1998,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 選報表期間：本月、近 30 天、近 90 天或自訂。
 
-- 實作來源（Angular 參考）：app-period-picker・shared/components/period-picker.ts
+- 實作來源（Angular 參考）：PeriodPicker・[ccPeriodPicker]
 - 使用時機：報表頁首
 - 不要用：單一日期：用日期選擇
 - 狀態：Preset、Custom range、Day count
@@ -1653,11 +2014,25 @@ tabs = computed<DetailTabItem[]>(() => [
       </div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：快捷期間＋範圍文字 -->
-<app-period-picker [(value)]="period" />
+import { PeriodPicker } from '@wucarson/amoebic-react';
+
+{/* 標準 Default：快捷期間＋範圍文字 */}
+<PeriodPicker value={period} onChange={setPeriod} />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `value` | `PeriodKey` | `—` | 期間：month、30d、90d、custom。Vue 用 v-model、Angular 用 [(value)] |
+| `defaultValue` | `PeriodKey` | `—` | 初始值；不需要自己存狀態時用 |
+| `onChange` | `(value: PeriodKey) => void` | `—` | 切換期間時呼叫 |
+| `custom` | `[string, string]` | `—` | 「自訂」的起訖日期 |
+| `today` | `string` | `todayISO()` | 今天是哪一天，測試時才需要改 |
+| `name` | `string` | `—` | 表單欄位名稱；有給才會隨原生表單送出 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `onBlur` | `() => void` | `—` | 焦點離開整個元件時呼叫 |
 
 ---
 
@@ -1665,7 +2040,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 顯示負責人與參與者，最多 3 位，其餘收成 +N。
 
-- 實作來源（Angular 參考）：app-people・shared/components/people.ts
+- 實作來源（Angular 參考）：AvatarGroup・[ccAvatarGroup]
 - 使用時機：指派對象、成員清單
 - 不要用：需要完整名單：用列表
 - 狀態：Stacked、Overflow (+N)、Expanded
@@ -1679,14 +2054,22 @@ tabs = computed<DetailTabItem[]>(() => [
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：3 位以內全部顯示 -->
-<app-avatar-group [people]="assignees()" />
+import { AvatarGroup } from '@wucarson/amoebic-react';
 
-<!-- 超過 Overflow：最多顯示 3 位，其餘收成 +N -->
-<app-avatar-group [people]="assignees()" [max]="3" />
+{/* 標準 Default：3 位以內全部顯示 */}
+<AvatarGroup people={members} />
+
+{/* 超過 Overflow：最多顯示 3 位，其餘收成 +N */}
+<AvatarGroup people={members} max={3} />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `people` | `AvatarPerson[]` | `—（必填）` | 每一位：name 姓名、initial 頭像文字、color 分類色 1–4 |
+| `max` | `number` | `3` | 最多顯示幾位，其餘收成 +N |
 
 ---
 
@@ -1694,7 +2077,7 @@ tabs = computed<DetailTabItem[]>(() => [
 
 操作結果的短暫回饋，幾秒後自動消失。
 
-- 實作來源（Angular 參考）：hlm-toaster・core/services/toast.service.ts
+- 實作來源（Angular 參考）：Toast・toast()・[ccToaster]
 - 使用時機：已儲存、已複製連結
 - 不要用：需要使用者決定的事：用對話框
 - 狀態：Enter、Stacked、Dismiss、Undo
@@ -1705,31 +2088,48 @@ tabs = computed<DetailTabItem[]>(() => [
 <div class="toasts"><div class="toast-bg"><b></b><b></b><b></b></div><div class="toast ok"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm58a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm58b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6"></path></g><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6"></path></g><g class="icx-fl icx-sol" mask="url(#icm58a)"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6"></path></g><g class="icx-fl icx-lin" mask="url(#icm58b)"></g></svg><span>已儲存變更</span><em>復原</em></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 一般 Plain：只告知結果，3.2 秒消失 -->
-this.toast.show('已儲存');
+import { Button, Toaster, toast } from '@wucarson/amoebic-react';
 
-<!-- 附補述 Detail：補一句接下來會發生什麼 -->
-this.toast.show('已送出審核', '等待 陳大文 覆核');
+{/* 一般 Plain：只告知結果，3.2 秒消失 */}
+<Toaster />
+<Button onClick={() => toast({ title: '已儲存' })}>
+  儲存
+</Button>
 
-<!-- 可復原 Undo：可逆動作直接做，不先問；停留 5 秒（手機 8 秒） -->
-// 第三個參數給函式＝顯示「復原」
-this.toast.show('已移除成員', m.name, () => this.restore(m));
+{/* 附補述 Detail：補一句接下來會發生什麼 */}
+<Button onClick={() => toast({ title: '已送出審核', detail: '等待主管覆核' })}>
+  送出審核
+</Button>
 
-<!-- 自訂動作 Action：結果之後的延伸動作 -->
-this.toast.show('已儲存', undefined, {
-  label: '同步到 ERP', onClick: () => this.sync(),
-});
+{/* 可復原 Undo：可逆動作直接做，不先問；停留 5 秒（手機 8 秒） */}
+<Button onClick={() => toast({
+    title: '已移除成員',
+    detail: '王小明',
+    action: { label: '復原', onClick: restore },
+  })}>
+  移除
+</Button>
+
+{/* 自訂動作 Action：結果之後的延伸動作 */}
+<Button onClick={() => toast({
+    title: '已儲存',
+    action: { label: '立即同步', onClick: sync },
+  })}>
+  儲存
+</Button>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `title` | `string` | `—（必填）` | 主訊息，寫結果：「已儲存」 |
-| `detail` | `string` | `—` | 補述，例如「等待 陳大文 覆核」 |
-| `action` | `() => void | { label, onClick }` | `—` | 給函式＝「復原」；有動作時停留 5 秒（手機 8 秒），沒有 3.2 秒 |
-| `options.id` | `string` | `—` | 同 id 就地更新同一條，連續觸發的動作才用 |
+| `title` | `string` | `—（必填）` | 主訊息，寫結果，例：已儲存 |
+| `detail` | `string` | `—` | 第二行補述 |
+| `tone` | `ToastTone` | `'ok'` | 圖示與顏色：ok、info、warn |
+| `action` | `{ label: string; onClick?: () => void }` | `—` | 右側動作；有動作時停留 5 秒，沒有是 3.2 秒 |
+| `id` | `string` | `—` | 相同 id 會更新同一則，不會重複跳出 |
+| `onAction` | `() => void` | `—` | 直接放 <Toast /> 時，點動作會呼叫；Angular 用 (act) |
 
 ---
 
@@ -1737,7 +2137,7 @@ this.toast.show('已儲存', undefined, {
 
 需要確認才繼續；破壞性動作確認鈕紅底、焦點先在取消。
 
-- 實作來源（Angular 參考）：app-confirm-dialog・shared/dialog/confirm-dialog.ts
+- 實作來源（Angular 參考）：ConfirmDialog・[ccConfirmDialog]
 - 使用時機：刪除、取消、送出審核
 - 不要用：可復原的動作：直接做＋Toast 復原
 - 狀態：Open、Focus on Cancel、Confirm、Destructive
@@ -1760,42 +2160,55 @@ this.toast.show('已儲存', undefined, {
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 一般 Default：標題與觸發按鈕同名；焦點在確認鈕 -->
-this.dialog.open<boolean>(ConfirmDialog, {
-  title: '確認結案',   // 與觸發按鈕同名
-  body: [`案件「${c.title}」將標記為「已結案」。`],
-  confirmLabel: '確認結案',
-}).closed.subscribe((ok) => { if (ok) this.close(c); });
+import { ConfirmDialog } from '@wucarson/amoebic-react';
 
-<!-- 破壞性 Destructive：確認鈕紅底；焦點先在取消 -->
-this.dialog.open<boolean>(ConfirmDialog, {
-  title: '刪除里程碑',
-  body: [`「${m.name}」將從這個專案移除。`],
-  confirmLabel: '刪除里程碑',
-  destructive: true,   // 紅底確認鈕，預設焦點在取消
-})
+{/* 一般 Default：標題與觸發按鈕同名；焦點在確認鈕 */}
+<ConfirmDialog
+  open={open}
+  title="確認結案"
+  body="案件將標記為已結案"
+  onConfirm={save}
+  onCancel={close}
+/>
 
-<!-- 附補充 Note：影響範圍用較弱字色補一句 -->
-this.dialog.open<boolean>(ConfirmDialog, {
-  title: '刪除里程碑',
-  body: [`「${m.name}」將從這個專案移除。`],
-  note: '關聯案件與工單不會被刪除。',
-  confirmLabel: '刪除里程碑',
-  destructive: true,
-})
+{/* 破壞性 Destructive：確認鈕紅底；焦點先在取消 */}
+<ConfirmDialog
+  open={open}
+  title="刪除里程碑"
+  body="現場勘查將從這個專案移除"
+  destructive
+  onConfirm={save}
+  onCancel={close}
+/>
+
+{/* 附補充 Note：影響範圍用較弱字色補一句 */}
+<ConfirmDialog
+  open={open}
+  title="刪除里程碑"
+  body="現場勘查將從這個專案移除"
+  note="關聯案件與工單不會被刪除"
+  destructive
+  onConfirm={save}
+  onCancel={close}
+/>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `title` | `string` | `—（必填）` | 與觸發按鈕同名，不寫「確定要…嗎？」 |
-| `body` | `readonly string[]` | `—（必填）` | 一段一行，寫短句 |
-| `confirmLabel` | `string` | `—（必填）` | 確認鈕文字，通常與標題相同 |
+| `open` | `boolean` | `—（必填）` | 是否打開 |
+| `title` | `string` | `—（必填）` | 標題，和觸發按鈕同名 |
+| `body` | `ReactNode` | `—（必填）` | 說明會發生什麼 |
+| `note` | `string` | `—` | 較淡的補充，例：影響範圍 |
+| `confirmLabel` | `string` | `title` | 確認鈕文字，沒給就用標題 |
 | `cancelLabel` | `string` | `'取消'` | 取消鈕文字 |
-| `destructive` | `boolean` | `false` | 紅底確認鈕，預設焦點改在取消 |
-| `note` | `string` | `—` | 補充說明，較弱字色 |
+| `destructive` | `boolean` | `false` | 確認鈕用紅底，焦點先停在取消 |
+| `onConfirm` | `() => void` | `—` | 按確認時呼叫 |
+| `onCancel` | `() => void` | `—` | 按取消、Esc 或點遮罩時呼叫 |
+| `inline` | `boolean` | `false` | 只顯示對話框本體，不浮起 |
+| `initialFocus` | `DialogFocus` | `—` | 一開始聚焦的按鈕：confirm、cancel、none |
 
 ---
 
@@ -1858,7 +2271,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 沒有內容時說明原因並給下一步。
 
-- 實作來源（Angular 參考）：app-empty-state・shared/components/empty-state.ts
+- 實作來源（Angular 參考）：EmptyState・[ccEmptyState]
 - 使用時機：空列表、篩選無結果、載入失敗
 - 不要用：欄位沒有值：顯示「—」即可
 - 狀態：No data、No results、Error
@@ -1869,18 +2282,43 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body c"><div class="es info"><span class="es-m"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm63a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M9 4.5V3.5h6v1M9 11h6M9 15h4" class="icx-ko"></path></mask><mask id="icm63b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-o icx-b"></rect><path d="M9 4.5V3.5h6v1M9 11h6M9 15h4" class="icx-o icx-d"></path><g class="icx-rim"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm63a)"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm63b)"><path d="M9 4.5V3.5h6v1M9 11h6M9 15h4"></path></g></svg></span><b>還沒有工單</b><p>建立第一張工單開始派工</p><span class="b2">新增工單</span></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 無資料 Empty：還沒有內容：說明下一步 -->
-<app-empty-state tone="info" heading="還沒有工單"
-  text="建立第一張工單開始派工" action="新增工單" (act)="create()" />
+import { EmptyState } from '@wucarson/amoebic-react';
 
-<!-- 查無結果 No results：篩選後沒有符合：給放寬的方法 -->
-<app-empty-state tone="warn" heading="找不到符合的案件" ... />
+{/* 無資料 Empty：還沒有內容：說明下一步 */}
+<EmptyState
+  tone="info"
+  heading="還沒有工單"
+  text="建立第一張工單開始派工"
+  action="新增工單" onAction={create}
+/>
 
-<!-- 載入失敗 Error：說原因、給重試 -->
-<app-empty-state tone="danger" heading="載入失敗" ... />
+{/* 查無結果 No results：篩選後沒有符合：給放寬的方法 */}
+<EmptyState
+  tone="warn"
+  heading="找不到符合的案件"
+  text="試試放寬篩選條件"
+  action="清除篩選" onAction={clear}
+/>
+
+{/* 載入失敗 Error：說原因、給重試 */}
+<EmptyState
+  tone="danger"
+  heading="載入失敗"
+  text="請稍後再試"
+  action="重試" onAction={reload}
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `tone` | `EmptyTone` | `—（必填）` | 圖示與顏色：info、warn、danger |
+| `heading` | `string` | `—（必填）` | 標題，說明目前的狀況 |
+| `text` | `string` | `—（必填）` | 原因或下一步 |
+| `action` | `string` | `—` | 按鈕文字；沒給就沒有按鈕 |
+| `onAction` | `() => void` | `—` | 點按鈕時呼叫；Vue 用 @action、Angular 用 (act) |
 
 ---
 
@@ -1888,7 +2326,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 已知完成比例的工作：上傳、匯出、步驟；數字寫在標籤旁，完成或失敗要配文字。
 
-- 實作來源（Angular 參考）：Progress、ProgressRing・Angular：ccProgress、ccProgressRing
+- 實作來源（Angular 參考）：Progress・[ccProgress]・ProgressRing・[ccProgressRing]
 - 使用時機：上傳、匯出、批次處理；步驟進度（分段）
 - 不要用：不知道要多久：用載入中；已知範圍的量測值（容量、分數）：用量表
 - 狀態：進行中、不確定、完成、失敗、分段、圓環
@@ -1903,27 +2341,38 @@ this.dialog.open<boolean>(ConfirmDialog, {
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：數字寫在標籤旁，和條用同一單位。React／Vue -->
-<Progress label="上傳檔案" :value="3" :max="5" value-text="3／5 個檔案" />
+import { Progress, ProgressRing } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<div ccProgress label="上傳檔案" [value]="3" [max]="5" valueText="3／5 個檔案"></div>
-<!-- React：value={3} max={5} valueText="3／5 個檔案" -->
+{/* 標準 Default：數字寫在標籤旁，和條用同一單位 */}
+<Progress label="上傳檔案" value={3} max={5} valueText="五個檔案完成三個" />
 
-<!-- 尺寸 Size：sm 4px、預設 6px、lg 8px -->
-<Progress size="sm" … />　<Progress size="lg" … />
+{/* 尺寸 Size：sm 4px、預設 6px、lg 8px */}
+<Progress label="上傳檔案" value={40} size="sm" />
 
-<!-- 不確定 Indeterminate：不知道比例時等速來回；減少動態時改成靜止淡色 -->
+{/* 不確定 Indeterminate：不知道比例時等速來回；減少動態時改成靜止淡色 */}
 <Progress label="匯出報表" indeterminate />
 
-<!-- 分段 Steps：步驟進度：一段一步 -->
-<Progress label="步驟 2／4" :value="2" :steps="4" detail="填寫資料" />
+{/* 分段 Steps：步驟進度：一段一步 */}
+<Progress label="填寫資料" value={2} steps={4} />
 
-<!-- 圓環 Ring：空間小或放在卡片角落；預設 40px、lg 64px -->
-<ProgressRing label="同步進度" :value="72" size="lg" />
+{/* 圓環 Ring：空間小或放在卡片角落；預設 40px、lg 64px */}
+<ProgressRing label="同步進度" value={72} size="lg" />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 左上方的文字；圓環只給讀屏念 |
+| `value` | `number` | `—` | 目前的數值 |
+| `max` | `number` | `—` | 最大值，沒給是 100 |
+| `steps` | `number` | `—` | 分成幾段，value 是完成幾段；圓環沒有 |
+| `indeterminate` | `boolean` | `false` | 不知道比例時來回移動 |
+| `detail` | `string` | `—` | 右邊的文字；沒給就寫百分比 |
+| `valueText` | `string` | `—` | 給讀屏念的完整句子 |
+| `size` | `'sm' | 'md' | 'lg'` | `—` | 粗細；圓環只有 md、lg |
+| `tone` | `ProgressTone` | `—` | ok 完成、bad 失敗，要一起寫出文字 |
 
 ---
 
@@ -1931,7 +2380,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 不知道要多久的等待：按鈕、文字旁的轉圈；已有內容重新載入時整塊蓋上半透明。
 
-- 實作來源（Angular 參考）：Spinner、Busy・Angular：ccSpinner、ccBusy
+- 實作來源（Angular 參考）：Spinner・[ccSpinner]・Busy・[ccBusy]
 - 使用時機：按鈕送出中、檢查中；卡片、表格重新抓資料
 - 不要用：知道比例：用進度條；第一次載入、還沒有內容：用骨架
 - 狀態：4 種尺寸、文字旁、按鈕內、區域重新載入（可帶文字）
@@ -1945,29 +2394,33 @@ this.dialog.open<boolean>(ConfirmDialog, {
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 尺寸 Size：12、16、24、36px；顏色跟著文字。React／Vue -->
-<Spinner size="lg" label="載入中" />
+import { Button, Busy, Spinner } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<span ccSpinner size="lg" label="載入中"></span>
+{/* 尺寸 Size：12、16、24、36px；顏色跟著文字 */}
+<Spinner size="lg" />
 
-<!-- 文字旁 With text：有文字時轉圈不讀出，文字 role="status" -->
-<Spinner>正在同步 3 筆資料…</Spinner>
-<!-- Angular：<span ccSpinner text="正在同步 3 筆資料…"></span> -->
+{/* 文字旁 With text：有文字時轉圈不讀出，文字 role="status" */}
+<Spinner>正在同步資料</Spinner>
 
-<!-- 按鈕內 In button：按鈕送出中（Button 的 loading） -->
-<Button size="sm" loading>儲存中</Button>
+{/* 按鈕內 In button：按鈕送出中（Button 的 loading） */}
+<Button loading>儲存中</Button>
 
-<!-- 區域重新載入 Busy：已有內容重新抓取：蓋上半透明＋轉圈，160ms 後才出現 -->
-<Busy :busy="loading" label="本月工單">…</Busy>
-<!-- Angular：<div ccBusy [busy]="loading" label="本月工單">…</div> -->
+{/* 區域載入 Busy： */}
+<Busy busy={loading} label="本月工單"><p>本月工單</p></Busy>
 
-<!-- 區域重新載入・帶文字 Busy text：轉圈旁寫出在做什麼（例：更新中、重新計算中），放在浮起的小膠囊；舊內容一樣蓋上半透明 -->
-<Busy :busy="loading" label="本月工單" text="更新中">…</Busy>
-<!-- Angular：<div ccBusy [busy]="loading" label="本月工單" text="更新中">…</div> -->
+{/* 區域載入加文字 Busy text： */}
+<Busy busy={loading} label="本月工單" text="更新中"><p>本月工單</p></Busy>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `size` | `SpinnerSize` | `—` | Spinner 大小：sm、md、lg、xl |
+| `label` | `string` | `'載入中'` | 給讀屏念的名稱；Busy 是區塊名稱 |
+| `busy` | `boolean` | `false` | Busy 正在重新載入，會擋住操作 |
+| `text` | `string` | `—` | Busy 轉圈旁的文字 |
 
 ---
 
@@ -1975,7 +2428,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 目前頁面在第幾層；每層可回上層，最後一層是目前頁面（不可點）。
 
-- 實作來源（Angular 參考）：Breadcrumb・Angular：ccBreadcrumb
+- 實作來源（Angular 參考）：Breadcrumb・[ccBreadcrumb]
 - 使用時機：兩層以上的頁面：詳情頁、設定子頁
 - 不要用：只有一層：不放；同層切換：用頁籤
 - 狀態：標準、中間收合、長名稱截斷、手機只顯示上一層
@@ -1991,21 +2444,35 @@ this.dialog.open<boolean>(ConfirmDialog, {
       </ol></nav></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：最後一層是目前頁面（不可點）。React／Vue -->
-<Breadcrumb :items="[{ label: '首頁', href: '/' }, { label: '官網改版', href: '/p/12' }, { label: '工單', href: '/p/12/tasks' }, { label: 'D-0998' }]" />
+import { Breadcrumb } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<nav ccBreadcrumb [items]="crumbs"></nav>
-<!-- 最後一項是目前頁面，不給 href -->
+{/* 標準 Default：最後一層是目前頁面（不可點） */}
+<Breadcrumb
+  items={[
+    { label: '首頁', href: '/' },
+    { label: '官網改版', href: '/projects/12' },
+    { label: '工單', href: '/orders' },
+    { label: 'D-0998' },
+  ]}
+/>
 
-<!-- 收合 Collapsed：超過 max（預設 4）層時，中間收成「…」選單 -->
-<Breadcrumb :items="crumbs" :max="4" />
+{/* 收合 Collapsed：超過 max（預設 4）層時，中間收成「…」選單 */}
+<Breadcrumb items={crumbs} max={4} />
 
-<!-- 長名稱 Long：每層最寬 16rem，超過加 … -->
-<!-- 自動截斷，完整名稱在提示裡 -->
+{/* 長名稱 Long：每層最寬 16rem，超過加 … */}
+<Breadcrumb items={crumbs} />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `items` | `Crumb[]` | `—（必填）` | 每一層：label 名稱、href 網址；最後一層是目前頁面、不用網址 |
+| `max` | `number` | `—` | 最多顯示幾層，超過就收成選單；沒給是 4 |
+| `onNavigate` | `(item: Crumb, e: MouseEvent<HTMLAnchorElement>) => void` | `—` | 點連結時呼叫，可攔下來自己換頁 |
+| `label` | `string` | `'位置'` | 導覽的名稱，給讀屏念 |
+| `defaultOpen` | `boolean` | `false` | 一開始就打開選單，展示用 |
 
 ---
 
@@ -2013,7 +2480,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 一列一個標題，點開看內容；可設定一次只開一列。
 
-- 實作來源（Angular 參考）：Accordion・Angular：ccAccordion
+- 實作來源（Angular 參考）：Accordion・[ccAccordion]
 - 使用時機：常見問題、設定分組；次要、不必一次看完的內容
 - 不要用：每列都要看：直接展開寫在頁面上；切換不同內容：用頁籤
 - 狀態：Closed、Hover、Focus、Open、Disabled
@@ -2029,23 +2496,38 @@ this.dialog.open<boolean>(ConfirmDialog, {
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 一次開一列 Single：同一組 name 相同：開一列會收起其他列。React／Vue -->
-<Accordion single :items="[{ title: '什麼時候會收到到期提醒？', content: '…' }, …]" />
+import { Accordion } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<div ccAccordion single [items]="faq"></div>
+{/* 一次開一列 Single：同一組 name 相同：開一列會收起其他列 */}
+<Accordion
+  single
+  items={[
+    { title: '什麼時候會收到到期提醒？', content: '到期前 3 天通知' },
+  ]}
+/>
 
-<!-- 可同時展開 Multiple：不設 single：每列各自開合 -->
-<Accordion :items="faq" />
+{/* 可同時展開 Multiple：不設 single：每列各自開合 */}
+<Accordion items={faq} />
 
-<!-- 停用 Disabled：沒有權限的分組：不能展開，寫出原因 -->
-<Accordion :items="[…, { title: '匯入歷史資料（管理員才能使用）', disabled: true }]" />
+{/* 停用 Disabled：沒有權限的分組：不能展開，寫出原因 */}
+<Accordion
+  items={[
+    { title: '匯入歷史資料（管理員才能使用）', disabled: true },
+  ]}
+/>
 
-<!-- 標題層級 Heading：頁面大綱需要時，標題包 h2／h3 -->
-<Accordion :items="faq" :level="3" />
+{/* 標題層級 Heading：頁面大綱需要時，標題包 h2／h3 */}
+<Accordion items={faq} level={3} />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `items` | `AccordionItem[]` | `—（必填）` | 每一列：title 標題、content 內容、open 一開始展開、disabled 停用 |
+| `single` | `boolean` | `false` | 一次只開一列 |
+| `level` | `2 | 3 | 4` | `—` | 標題層級，要列入頁面大綱時才給 |
 
 ---
 
@@ -2053,7 +2535,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 從側邊滑出的面板：看詳情、填篩選，不離開目前頁面。
 
-- 實作來源（Angular 參考）：Drawer・Angular：ccDrawer
+- 實作來源（Angular 參考）：Drawer・[ccDrawer]
 - 使用時機：列表點一列看詳情；手機的篩選面板
 - 不要用：必須先決定才能繼續：用對話框；只是補充說明：用說明氣泡
 - 狀態：右側、左側、有操作列、手機滿寬
@@ -2076,23 +2558,44 @@ this.dialog.open<boolean>(ConfirmDialog, {
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 右側 Right：標題、內容、底部操作列；點遮罩、Esc 關閉。React -->
-<Drawer open={open} onClose={() => setOpen(false)} title="D-0998 首頁輪播圖更新" footer={<><Button variant="outline">取消</Button><Button size="sm">儲存</Button></>}>…</Drawer>
+import { Button, Drawer } from '@wucarson/amoebic-react';
 
-<!-- Vue -->
-<Drawer v-model:open="open" title="D-0998 首頁輪播圖更新">…<template #footer>…</template></Drawer>
+{/* 右側 Right：標題、內容、底部操作列；點遮罩、Esc 關閉 */}
+<Drawer
+  open={open} onClose={close}
+  title="工單內容"
+  footer={<Button>儲存</Button>}
+>
+  負責人與到期日
+</Drawer>
 
-<!-- Angular -->
-<div ccDrawer [(open)]="open" title="D-0998 首頁輪播圖更新">…<div ccDrawerFooter>…</div></div>
+{/* 左側 Left：篩選面板等從左邊出來 */}
+<Drawer
+  open={open} onClose={close}
+  title="篩選"
+  side="left"
+  footer={<Button>儲存</Button>}
+>
+  選擇篩選條件
+</Drawer>
 
-<!-- 左側 Left：篩選面板等從左邊出來 -->
-<Drawer side="left" title="篩選" …>…</Drawer>
-
-<!-- 沒有操作列 No footer：只看資料、不用送出 -->
-<Drawer title="…">…</Drawer>
+{/* 沒有操作列 No footer：只看資料、不用送出 */}
+<Drawer open={open} onClose={close} title="工單內容">
+  負責人與到期日
+</Drawer>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `open` | `boolean` | `—（必填）` | 是否打開。Vue 用 v-model:open、Angular 用 [(open)] |
+| `onClose` | `() => void` | `—` | 按關閉、Esc 或點遮罩時呼叫；Vue 用 @close、Angular 用 (closed) |
+| `title` | `string` | `—（必填）` | 標題 |
+| `side` | `DrawerSide` | `—` | 從哪一邊出來：right、left；沒給是 right |
+| `footer` | `ReactNode` | `—` | 底部操作列；Vue 用 footer 插槽、Angular 用 ccDrawerFooter |
+| `inline` | `boolean` | `false` | 畫在原地、不浮起，展示用 |
 
 ---
 
@@ -2100,7 +2603,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 拖曳調整數值或區間；位置比精確數字重要時用，數字寫在旁邊。
 
-- 實作來源（Angular 參考）：Slider、RangeSlider・Angular：ccSlider、ccRangeSlider
+- 實作來源（Angular 參考）：Slider・RangeSlider・[ccSlider]・[ccRangeSlider]
 - 使用時機：透明度、音量、縮放；價格、日期等區間篩選
 - 不要用：單一值要輸入精確數字：用數字輸入；只有幾個選項：用分段切換
 - 狀態：Default、Hover、Focus、Pressed、Disabled
@@ -2114,32 +2617,85 @@ this.dialog.open<boolean>(ConfirmDialog, {
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 單一值 Single：數值寫在標籤旁。React -->
-<Slider label="透明度" value={opacity} onChange={setOpacity} step={5} format={(v) => v + '%'} />
+import { Slider, RangeSlider } from '@wucarson/amoebic-react';
 
-<!-- Vue -->
-<Slider label="透明度" v-model="opacity" :step="5" :format="(v) => v + '%'" />
+{/* 單一值 Single：數值寫在標籤旁 */}
+<Slider
+  label="透明度"
+  step={5}
+  format={(v) => v + '%'}
+  value={opacity}
+  onChange={setOpacity}
+/>
 
-<!-- Angular -->
-<label ccSlider label="透明度" [(value)]="opacity" [step]="5" [format]="pct"></label>
+{/* 區間 Range：兩點各有名稱，至少差一個 step */}
+<RangeSlider
+  label="價格"
+  max={500}
+  step={10}
+  names={['最低價格', '最高價格']}
+  format={(v) => '$' + v}
+  value={price}
+  onChange={setPrice}
+/>
 
-<!-- 區間 Range：兩點各有名稱，至少差一個 step -->
-<RangeSlider label="價格" :value="[120, 380]" :max="500" :step="10" :names="['最低價格', '最高價格']" :format="(v) => '$' + v" />
+{/* 區間＋輸入框 Inputs：要輸入精確數字時開：拖動時輸入框跟著變，輸入後 Enter 或離開欄位才更新滑桿 */}
+<RangeSlider
+  label="告警門檻"
+  inputs
+  step={5}
+  unit="%"
+  value={limits}
+  onChange={setLimits}
+/>
 
-<!-- 區間＋輸入框 Inputs：要輸入精確數字時開：拖動時輸入框跟著變，輸入後 Enter 或離開欄位才更新滑桿 -->
-<RangeSlider label="告警門檻" :value="[40, 85]" :step="5" unit="%" inputs />
+{/* 超出範圍 Clamped：輸入超出範圍或兩點太近：自動調整並用文字說明 */}
+<RangeSlider
+  label="告警門檻"
+  inputs
+  max={100}
+  step={5}
+  unit="%"
+  value={limits}
+  onChange={setLimits}
+/>
 
-<!-- 超出範圍 Clamped：輸入超出範圍或兩點太近：自動調整並用文字說明 -->
-<RangeSlider … inputs />
+{/* 不顯示數值 No value：位置就夠清楚時 */}
+<Slider
+  label="音量"
+  showValue={false}
+  value={volume}
+  onChange={setVolume}
+/>
 
-<!-- 不顯示數值 No value：位置就夠清楚時 -->
-<Slider label="音量" :show-value="false" … />
-
-<!-- 停用 Disabled： -->
-<Slider disabled … />
+{/* 停用 Disabled： */}
+<Slider
+  label="透明度"
+  disabled
+  format={(v) => v + '%'}
+  value={opacity}
+  onChange={setOpacity}
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 名稱，顯示在滑桿上方 |
+| `value` | `number` | `—（必填）` | 目前的數字；區間用 [最低, 最高]。Vue 用 v-model、Angular 用 [(value)] |
+| `onChange` | `(v: number) => void` | `—` | 拖動時呼叫；區間會帶入兩個數字 |
+| `min` | `number` | `0` | 最小值 |
+| `max` | `number` | `100` | 最大值 |
+| `step` | `number` | `1` | 每格多少 |
+| `format` | `(v: number) => string` | `—` | 數值的顯示格式，讀屏也念這個 |
+| `showValue` | `boolean` | `true` | 名稱右邊顯示數值 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `names` | `[string, string]` | `—` | 兩點各自的名稱，給讀屏念（RangeSlider） |
+| `gap` | `number` | `step` | 兩點至少差多少（RangeSlider） |
+| `inputs` | `boolean` | `false` | 加兩個數字輸入框（RangeSlider） |
+| `unit` | `string` | `—` | 單位，例：%（RangeSlider） |
 
 ---
 
@@ -2197,7 +2753,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 一個服務過去 N 天的狀態，一天一根；旁邊一定附文字摘要。
 
-- 實作來源（Angular 參考）：Uptime・Angular：ccUptime
+- 實作來源（Angular 參考）：Uptime・[ccUptime]
 - 使用時機：服務狀態頁、戰情室的系統可用率；表格裡每個服務一列
 - 不要用：只有目前狀態：用狀態標籤；事件與時間：用時間軸；每格是數量：用熱度格
 - 狀態：正常、降級、中斷、無資料、Hover、小尺寸
@@ -2208,21 +2764,28 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body"><div class="b2-demo" id="upt-d"><div class="upt-w"><div class="upt-h"><b>官網 API</b><span>可用率 99.92%・目前正常</span></div><ol class="upt" aria-label="官網 API 近 90 天運作狀況"><li class="none"><span class="sr-t">9/16・無資料</span></li><li class="none"><span class="sr-t">9/17・無資料</span></li><li class="none"><span class="sr-t">9/18・無資料</span></li><li><span class="sr-t">9/19・正常</span></li><li><span class="sr-t">9/20・正常</span></li><li><span class="sr-t">9/21・正常</span></li><li><span class="sr-t">9/22・正常</span></li><li><span class="sr-t">9/23・正常</span></li><li><span class="sr-t">9/24・正常</span></li><li><span class="sr-t">9/25・正常</span></li><li><span class="sr-t">9/26・正常</span></li><li><span class="sr-t">9/27・正常</span></li><li><span class="sr-t">9/28・正常</span></li><li><span class="sr-t">9/29・正常</span></li><li><span class="sr-t">9/30・正常</span></li><li><span class="sr-t">10/01・正常</span></li><li><span class="sr-t">10/02・正常</span></li><li><span class="sr-t">10/03・正常</span></li><li class="deg"><span class="sr-t">10/04・回應變慢 40 分鐘</span></li><li><span class="sr-t">10/05・正常</span></li><li><span class="sr-t">10/06・正常</span></li><li><span class="sr-t">10/07・正常</span></li><li><span class="sr-t">10/08・正常</span></li><li><span class="sr-t">10/09・正常</span></li><li><span class="sr-t">10/10・正常</span></li><li><span class="sr-t">10/11・正常</span></li><li><span class="sr-t">10/12・正常</span></li><li><span class="sr-t">10/13・正常</span></li><li><span class="sr-t">10/14・正常</span></li><li><span class="sr-t">10/15・正常</span></li><li><span class="sr-t">10/16・正常</span></li><li><span class="sr-t">10/17・正常</span></li><li><span class="sr-t">10/18・正常</span></li><li><span class="sr-t">10/19・正常</span></li><li><span class="sr-t">10/20・正常</span></li><li><span class="sr-t">10/21・正常</span></li><li><span class="sr-t">10/22・正常</span></li><li class="deg"><span class="sr-t">10/23・回應變慢 2 小時</span></li><li><span class="sr-t">10/24・正常</span></li><li><span class="sr-t">10/25・正常</span></li><li><span class="sr-t">10/26・正常</span></li><li><span class="sr-t">10/27・正常</span></li><li><span class="sr-t">10/28・正常</span></li><li><span class="sr-t">10/29・正常</span></li><li><span class="sr-t">10/30・正常</span></li><li><span class="sr-t">10/31・正常</span></li><li><span class="sr-t">11/01・正常</span></li><li><span class="sr-t">11/02・正常</span></li><li><span class="sr-t">11/03・正常</span></li><li><span class="sr-t">11/04・正常</span></li><li><span class="sr-t">11/05・正常</span></li><li><span class="sr-t">11/06・正常</span></li><li><span class="sr-t">11/07・正常</span></li><li><span class="sr-t">11/08・正常</span></li><li><span class="sr-t">11/09・正常</span></li><li><span class="sr-t">11/10・正常</span></li><li><span class="sr-t">11/11・正常</span></li><li><span class="sr-t">11/12・正常</span></li><li><span class="sr-t">11/13・正常</span></li><li><span class="sr-t">11/14・正常</span></li><li><span class="sr-t">11/15・正常</span></li><li><span class="sr-t">11/16・正常</span></li><li><span class="sr-t">11/17・正常</span></li><li><span class="sr-t">11/18・正常</span></li><li><span class="sr-t">11/19・正常</span></li><li><span class="sr-t">11/20・正常</span></li><li class="down"><span class="sr-t">11/21・中斷 18 分鐘</span></li><li><span class="sr-t">11/22・正常</span></li><li><span class="sr-t">11/23・正常</span></li><li><span class="sr-t">11/24・正常</span></li><li><span class="sr-t">11/25・正常</span></li><li><span class="sr-t">11/26・正常</span></li><li><span class="sr-t">11/27・正常</span></li><li><span class="sr-t">11/28・正常</span></li><li><span class="sr-t">11/29・正常</span></li><li><span class="sr-t">11/30・正常</span></li><li><span class="sr-t">12/01・正常</span></li><li><span class="sr-t">12/02・正常</span></li><li><span class="sr-t">12/03・正常</span></li><li><span class="sr-t">12/04・正常</span></li><li><span class="sr-t">12/05・正常</span></li><li><span class="sr-t">12/06・正常</span></li><li><span class="sr-t">12/07・正常</span></li><li><span class="sr-t">12/08・正常</span></li><li><span class="sr-t">12/09・正常</span></li><li><span class="sr-t">12/10・正常</span></li><li><span class="sr-t">12/11・正常</span></li><li><span class="sr-t">12/12・正常</span></li><li><span class="sr-t">12/13・正常</span></li><li><span class="sr-t">12/14・正常</span></li></ol><div class="upt-f" aria-hidden="true"><span>90 天前</span><span>今天</span></div></div><div class="upt-w"><div class="upt-h"><b>會員服務</b><span>可用率 99.99%・目前正常</span></div><ol class="upt sm" aria-label="會員服務 近 90 天運作狀況"><li><span class="sr-t">9/16・正常</span></li><li><span class="sr-t">9/17・正常</span></li><li><span class="sr-t">9/18・正常</span></li><li><span class="sr-t">9/19・正常</span></li><li><span class="sr-t">9/20・正常</span></li><li><span class="sr-t">9/21・正常</span></li><li><span class="sr-t">9/22・正常</span></li><li><span class="sr-t">9/23・正常</span></li><li><span class="sr-t">9/24・正常</span></li><li><span class="sr-t">9/25・正常</span></li><li><span class="sr-t">9/26・正常</span></li><li><span class="sr-t">9/27・正常</span></li><li><span class="sr-t">9/28・正常</span></li><li><span class="sr-t">9/29・正常</span></li><li><span class="sr-t">9/30・正常</span></li><li><span class="sr-t">10/01・正常</span></li><li><span class="sr-t">10/02・正常</span></li><li><span class="sr-t">10/03・正常</span></li><li><span class="sr-t">10/04・正常</span></li><li><span class="sr-t">10/05・正常</span></li><li><span class="sr-t">10/06・正常</span></li><li><span class="sr-t">10/07・正常</span></li><li><span class="sr-t">10/08・正常</span></li><li><span class="sr-t">10/09・正常</span></li><li><span class="sr-t">10/10・正常</span></li><li><span class="sr-t">10/11・正常</span></li><li><span class="sr-t">10/12・正常</span></li><li><span class="sr-t">10/13・正常</span></li><li><span class="sr-t">10/14・正常</span></li><li><span class="sr-t">10/15・正常</span></li><li><span class="sr-t">10/16・正常</span></li><li><span class="sr-t">10/17・正常</span></li><li><span class="sr-t">10/18・正常</span></li><li><span class="sr-t">10/19・正常</span></li><li><span class="sr-t">10/20・正常</span></li><li><span class="sr-t">10/21・正常</span></li><li><span class="sr-t">10/22・正常</span></li><li><span class="sr-t">10/23・正常</span></li><li><span class="sr-t">10/24・正常</span></li><li><span class="sr-t">10/25・正常</span></li><li><span class="sr-t">10/26・正常</span></li><li><span class="sr-t">10/27・正常</span></li><li><span class="sr-t">10/28・正常</span></li><li><span class="sr-t">10/29・正常</span></li><li><span class="sr-t">10/30・正常</span></li><li><span class="sr-t">10/31・正常</span></li><li><span class="sr-t">11/01・正常</span></li><li><span class="sr-t">11/02・正常</span></li><li><span class="sr-t">11/03・正常</span></li><li class="deg"><span class="sr-t">11/04・回應變慢 25 分鐘</span></li><li><span class="sr-t">11/05・正常</span></li><li><span class="sr-t">11/06・正常</span></li><li><span class="sr-t">11/07・正常</span></li><li><span class="sr-t">11/08・正常</span></li><li><span class="sr-t">11/09・正常</span></li><li><span class="sr-t">11/10・正常</span></li><li><span class="sr-t">11/11・正常</span></li><li><span class="sr-t">11/12・正常</span></li><li><span class="sr-t">11/13・正常</span></li><li><span class="sr-t">11/14・正常</span></li><li><span class="sr-t">11/15・正常</span></li><li><span class="sr-t">11/16・正常</span></li><li><span class="sr-t">11/17・正常</span></li><li><span class="sr-t">11/18・正常</span></li><li><span class="sr-t">11/19・正常</span></li><li><span class="sr-t">11/20・正常</span></li><li><span class="sr-t">11/21・正常</span></li><li><span class="sr-t">11/22・正常</span></li><li><span class="sr-t">11/23・正常</span></li><li><span class="sr-t">11/24・正常</span></li><li><span class="sr-t">11/25・正常</span></li><li><span class="sr-t">11/26・正常</span></li><li><span class="sr-t">11/27・正常</span></li><li><span class="sr-t">11/28・正常</span></li><li><span class="sr-t">11/29・正常</span></li><li><span class="sr-t">11/30・正常</span></li><li><span class="sr-t">12/01・正常</span></li><li><span class="sr-t">12/02・正常</span></li><li><span class="sr-t">12/03・正常</span></li><li><span class="sr-t">12/04・正常</span></li><li><span class="sr-t">12/05・正常</span></li><li><span class="sr-t">12/06・正常</span></li><li><span class="sr-t">12/07・正常</span></li><li><span class="sr-t">12/08・正常</span></li><li><span class="sr-t">12/09・正常</span></li><li><span class="sr-t">12/10・正常</span></li><li><span class="sr-t">12/11・正常</span></li><li><span class="sr-t">12/12・正常</span></li><li><span class="sr-t">12/13・正常</span></li><li><span class="sr-t">12/14・正常</span></li></ol></div></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：近 90 天，一天一根；正常用中性灰，異常才跳出來；要附文字摘要。React／Vue -->
-<Uptime label="官網 API" summary="可用率 99.92%・目前正常" :days="days" />
-<!-- days：舊到新，[{ date: '2026-12-03', status: 'ok' | 'degraded' | 'down' | 'none', note: '中斷 18 分鐘' }] -->
+import { Uptime } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<div ccUptime label="官網 API" summary="可用率 99.92%・目前正常" [days]="days"></div>
+{/* 標準 Default：近 90 天，一天一根；正常用中性灰，異常才跳出來；要附文字摘要 */}
+<Uptime label="官網" days={days} summary="目前正常" />
 
-<!-- 近 30 天 30 days：天數跟著 days 的長度 -->
-<Uptime label="官網 API" :days="last30" summary="…" />
+{/* 一個月 days： */}
+<Uptime label="官網" days={days} summary="目前正常" />
 
-<!-- 小尺寸 Small：放在表格列裡：高 16px、間距 1px，不顯示頭尾日期 -->
-<Uptime size="sm" :show-range="false" … />
+{/* 小尺寸 Small：放在表格列裡：高 16px、間距 1px，不顯示頭尾日期 */}
+<Uptime label="會員服務" days={days} summary="目前正常" size="sm" />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 服務名稱 |
+| `days` | `UptimeDay[]` | `—（必填）` | 由舊到新，一天一筆：date 日期、status 狀態（ok、degraded、down、none）、note 說明 |
+| `summary` | `string` | `—（必填）` | 文字摘要，例：可用率與目前狀況 |
+| `size` | `'sm' | 'md'` | `—` | sm 放在表格列裡 |
+| `showRange` | `boolean` | `true` | 顯示頭尾日期 |
 
 ---
 
@@ -2230,7 +2793,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 一格一台設備的目前狀態：位置固定，正常安靜、異常才搶眼。
 
-- 實作來源（Angular 參考）：StatusGrid・Angular：ccStatusGrid
+- 實作來源（Angular 參考）：StatusGrid・[ccStatusGrid]
 - 使用時機：戰情室看所有設備、案場、機櫃；設備很多，要先找到哪台異常
 - 不要用：過去每天的狀態：用運作狀況條；每格是數量：用熱度格；要比較很多欄位：用表格
 - 狀態：正常、注意、異常、離線、篩選中、選中、三種尺寸
@@ -2241,37 +2804,42 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body" id="sgd-d"><div class="sgd-w"><div class="sgd-f" role="group" aria-label="依狀態篩選"><button type="button" class="sgd-b" aria-pressed="false" data-s="bad"><i class="stm bad" aria-hidden="true"></i>異常<b>1</b></button><button type="button" class="sgd-b" aria-pressed="false" data-s="warn"><i class="stm warn" aria-hidden="true"></i>注意<b>1</b></button><button type="button" class="sgd-b" aria-pressed="false" data-s="off"><i class="stm off" aria-hidden="true"></i>離線<b>1</b></button><button type="button" class="sgd-b" aria-pressed="false" data-s="ok"><i class="stm" aria-hidden="true"></i>正常<b>21</b></button></div><ul class="sgd" aria-label="逆變器狀態"><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-01" tabindex="0"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-01</span><span class="sr-t">・正常・41°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-02" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-02</span><span class="sr-t">・正常・48°C</span></button></li><li><button type="button" class="sgd-c bad" aria-pressed="false" data-n="INV-03" tabindex="-1"><i class="stm bad" aria-hidden="true"></i><span class="sgd-n">INV-03</span><span class="sr-t">・異常・86°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-04" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-04</span><span class="sr-t">・正常・44°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-05" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-05</span><span class="sr-t">・正常・42°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-06" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-06</span><span class="sr-t">・正常・49°C</span></button></li><li><button type="button" class="sgd-c warn" aria-pressed="false" data-n="INV-07" tabindex="-1"><i class="stm warn" aria-hidden="true"></i><span class="sgd-n">INV-07</span><span class="sr-t">・注意・72°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-08" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-08</span><span class="sr-t">・正常・45°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-09" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-09</span><span class="sr-t">・正常・43°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-10" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-10</span><span class="sr-t">・正常・41°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-11" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-11</span><span class="sr-t">・正常・48°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-12" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-12</span><span class="sr-t">・正常・46°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-13" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-13</span><span class="sr-t">・正常・44°C</span></button></li><li><button type="button" class="sgd-c off" aria-pressed="false" data-n="INV-14" tabindex="-1"><i class="stm off" aria-hidden="true"></i><span class="sgd-n">INV-14</span><span class="sr-t">・離線</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-15" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-15</span><span class="sr-t">・正常・49°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-16" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-16</span><span class="sr-t">・正常・47°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-17" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-17</span><span class="sr-t">・正常・45°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-18" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-18</span><span class="sr-t">・正常・43°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-19" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-19</span><span class="sr-t">・正常・41°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-20" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-20</span><span class="sr-t">・正常・48°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-21" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-21</span><span class="sr-t">・正常・46°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-22" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-22</span><span class="sr-t">・正常・44°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-23" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-23</span><span class="sr-t">・正常・42°C</span></button></li><li><button type="button" class="sgd-c" aria-pressed="false" data-n="INV-24" tabindex="-1"><i class="stm" aria-hidden="true"></i><span class="sgd-n">INV-24</span><span class="sr-t">・正常・49°C</span></button></li></ul></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 名稱格 Default：20–100 台：符號＋名稱；正常安靜，異常才有底色。上方數量可以點來篩選。React -->
-<StatusGrid label="逆變器狀態" items={items} filter={filter} onFilterChange={setFilter} onSelect={(item) => open(item)} />
-<!-- items：[{ id, name: 'INV-03', status: 'ok' | 'warn' | 'bad' | 'off', value: '86°C' }] -->
+import { StatusGrid } from '@wucarson/amoebic-react';
 
-<!-- Vue -->
-<StatusGrid label="逆變器狀態" :items="items" v-model:filter="filter" @select="open" />
+{/* 名稱格 Default：20–100 台：符號＋名稱；正常安靜，異常才有底色。上方數量可以點來篩選 */}
+<StatusGrid label="逆變器狀態" items={devices} />
 
-<!-- 小方格 Small：100 台以上：只有符號，滑過或移到時顯示名稱與數值 -->
-<StatusGrid size="sm" … />
+{/* 小方格 Small：100 台以上：只有符號，滑過或移到時顯示名稱與數值 */}
+<StatusGrid label="逆變器狀態" items={devices} size="sm" />
 
-<!-- 數值格 Large：20 台以下：名稱加一個數值；沒有資料顯示「—」 -->
-<StatusGrid size="lg" … />
+{/* 數值格 Large：20 台以下：名稱加一個數值；沒有資料顯示「—」 */}
+<StatusGrid label="逆變器狀態" items={devices} size="lg" />
 
-<!-- 篩選中 Filtered：只留異常；其他變淡但留在原位，不會換位置 -->
-<StatusGrid filter="bad" … />
+{/* 篩選中 Filtered：只留異常；其他變淡但留在原位，不會換位置 */}
+<StatusGrid
+  label="逆變器狀態"
+  items={devices}
+  filter={status} onFilterChange={setStatus}
+/>
 
-<!-- 異常排前面 Sorted：預設照原順序；要先看異常時才開 -->
-<StatusGrid sort="severity" … />
+{/* 異常排前面 Sorted：預設照原順序；要先看異常時才開 */}
+<StatusGrid label="逆變器狀態" items={devices} sort="severity" />
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `label` | `string` | `—（必填）` | 這組設備的名稱（讀屏），例：逆變器狀態 |
-| `items` | `StatusGridItem[]` | `—（必填）` | id、name、status（'ok'、'warn'、'bad'、'off'）；選填 value |
-| `size` | `'sm' | 'md' | 'lg'` | `'md'` | sm 只有符號；lg 加一個數值 |
-| `filter` | `DeviceStatus | null` | `null` | 篩選中的狀態；onFilterChange（Vue：v-model:filter，Angular：[(filter)]） |
-| `selected` | `string | null` | `null` | 選中的設備 id；點一格觸發 onSelect |
-| `sort` | `'severity'` | `—` | 異常排前面；預設照原順序 |
+| `label` | `string` | `—（必填）` | 這組設備的名稱，給讀屏念 |
+| `items` | `StatusGridItem[]` | `—（必填）` | 每一台：id、name 名稱、status 狀態（ok、warn、bad、off）、value 數值 |
+| `size` | `StatusGridSize` | `—` | sm 只有符號、md 名稱、lg 名稱加數值 |
+| `filter` | `DeviceStatus | null` | `—` | 篩選中的狀態。Vue 用 v-model:filter、Angular 用 [(filter)] |
+| `defaultFilter` | `DeviceStatus | null` | `—` | 一開始的篩選（只有 React） |
+| `onFilterChange` | `(filter: DeviceStatus | null) => void` | `—` | 改變篩選時呼叫 |
+| `selected` | `string | null` | `—` | 選中的設備 id |
+| `onSelect` | `(item: StatusGridItem) => void` | `—` | 點一格時呼叫 |
+| `sort` | `'severity'` | `—` | 異常排前面；沒給就照原順序 |
 | `showCounts` | `boolean` | `true` | 上方的狀態數量 |
 
 ---
@@ -2280,7 +2848,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 需要有人處理的告警：未確認在前，確認後變安靜。
 
-- 實作來源（Angular 參考）：AlertList・Angular：ccAlertList
+- 實作來源（Angular 參考）：AlertList・[ccAlertList]
 - 使用時機：戰情室、監控頁的即時告警；要知道誰確認、是否已恢復
 - 不要用：一般通知、公告：用列表項目；操作後的結果：用 Toast 通知；全站性的問題：用全寬公告條
 - 狀態：未確認、已確認、已恢復、有新告警、兩行、單行
@@ -2291,36 +2859,139 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body" id="alm-d"><div class="alm-w"><ul class="alm" aria-label="即時告警"><li class="alm-i bad" data-k="a1"><span class="alm-m"><i class="stm bad" aria-hidden="true"></i><span class="sr-t">異常</span></span><div class="alm-b"><b>通訊中斷<span class="alm-x"><span aria-hidden="true">×12</span><span class="sr-t">重複 12 次</span></span></b><small><span>南區案場・INV-03</span></small></div><span class="alm-t">6 分鐘前</span><span class="alm-a"><button type="button" class="b2" data-ack="" aria-label="確認：通訊中斷">確認</button></span></li><li class="alm-i warn" data-k="a2"><span class="alm-m"><i class="stm warn" aria-hidden="true"></i><span class="sr-t">注意</span></span><div class="alm-b"><b>饋線 F-12 負載 91%</b><small><span>一號變電站</span></small></div><span class="alm-t">9 分鐘前</span><span class="alm-a"><button type="button" class="b2" data-ack="" aria-label="確認：饋線 F-12 負載 91%">確認</button></span></li><li class="alm-i warn ack" data-k="a3"><span class="alm-m"><i class="stm warn" aria-hidden="true"></i><span class="sr-t">注意</span></span><div class="alm-b"><b>逆變器效率偏低</b><small><span>三號太陽能場・INV-07・</span><span>李小美 確認</span></small></div><span class="alm-t">18 分鐘前</span><span class="alm-a">已確認</span></li><li class="alm-i bad rst" data-k="a4"><span class="alm-m"><i class="stm" aria-hidden="true"></i><span class="sr-t">異常</span></span><div class="alm-b"><b>電池櫃 B-01 溫度過高</b><small><span>二號儲能站・</span><span>王小明 確認・</span><span>14:12 恢復</span></small></div><span class="alm-t">42 分鐘前</span><span class="alm-a">已恢復</span></li></ul><span class="sr-t" role="status"></span></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 兩行 Default：未確認在前（粗字＋淡底），再依等級；重複的合併成一列，寫出次數。React -->
-<AlertList label="即時告警" items={alerts} onAcknowledge={(item) => ack(item.id)} onNew={(items) => notify(items)} />
-<!-- items：[{ id, level: 'bad' | 'warn', title, source, time, count, ackedBy, restoredAt }] -->
+import { AlertList } from '@wucarson/amoebic-react';
 
-<!-- Vue -->
-<AlertList label="即時告警" :items="alerts" @acknowledge="ack" @new="notify" />
+{/* 兩行 Default：未確認在前（粗字＋淡底），再依等級；重複的合併成一列，寫出次數 */}
+<AlertList label="即時告警" items={alerts} onAcknowledge={confirm} />
 
-<!-- 單行 Compact：大螢幕一次看更多筆 -->
-<AlertList size="sm" … />
+{/* 單行 Compact：大螢幕一次看更多筆 */}
+<AlertList
+  label="即時告警"
+  items={alerts}
+  size="sm"
+  onAcknowledge={confirm}
+/>
 
-<!-- 有新告警 New：正在往下看時不跳動，改顯示這顆按鈕；點了回到最上面 -->
-<!-- 自動：清單捲離最上面時出現 -->
+{/* 有新告警 New：正在往下看時不跳動，改顯示這顆按鈕；點了回到最上面 */}
+<AlertList label="即時告警" items={alerts} onAcknowledge={confirm} />
 
-<!-- 已恢復但沒人確認 Restored：仍要確認：保留在未確認，寫出恢復時間 -->
-<AlertList :items="[{ …, restoredAt: '14:31', ackedBy: null }]" />
+{/* 已恢復但沒人確認 Restored：仍要確認：保留在未確認，寫出恢復時間 */}
+<AlertList
+  label="即時告警"
+  items={[
+    { id: 'a1', level: 'bad', title: '通訊中斷', time: '14:02', restoredAt: '14:31' },
+  ]}
+  onAcknowledge={confirm}
+/>
 
-<!-- 窄容器 Narrow：時間移到內容下面 -->
-<!-- 自動：依容器寬度 -->
+{/* 窄容器 Narrow：時間移到內容下面 */}
+<AlertList label="即時告警" items={alerts} onAcknowledge={confirm} />
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `label` | `string` | `—（必填）` | 清單名稱（讀屏） |
-| `items` | `AlertItem[]` | `—（必填）` | id、level（'bad'、'warn'）、title、time；選填 source、count、ackedBy（有＝已確認）、restoredAt |
-| `size` | `'sm' | 'md'` | `'md'` | sm 單行 |
-| `onAcknowledge` | `(item) => void` | `—` | 按「確認」；由專案更新 ackedBy（Vue、Angular：acknowledge） |
-| `onNew` | `(items) => void` | `—` | 有新告警進來，可播放音效或送通知（Vue、Angular：new） |
+| `label` | `string` | `—（必填）` | 清單名稱，給讀屏念 |
+| `items` | `AlertItem[]` | `—（必填）` | 每一筆：id、level 等級（bad、warn）、title、time、source 位置、count 重複次數、ackedBy 確認的人、restoredAt 恢復時間 |
+| `size` | `'sm' | 'md'` | `—` | sm 單行 |
+| `onAcknowledge` | `(item: AlertItem) => void` | `—` | 按「確認」時呼叫，由你更新 ackedBy；Vue、Angular 用 acknowledge |
+| `onNew` | `(items: AlertItem[]) => void` | `—` | 有新告警時呼叫；Vue、Angular 用 new |
+| `sound` | `boolean` | `false` | 新告警響一次；音量與音色由使用者設定 |
+| `soundRepeat` | `number` | `—` | 還有異常沒確認時，每隔幾分鐘再響一次 |
+
+---
+
+## 音效開關（sound-toggle）
+
+點喇叭打開面板：靜音、音量、音色；全站共用一份設定。
+
+- 實作來源（Angular 參考）：SoundToggle・[ccSoundToggle]・SoundSettings・[ccSoundSettings]
+- 使用時機：會發出告警的系統，放在頂部列；和告警清單的 sound 一起用
+- 不要用：一般操作的回饋音：不需要聲音；只用聲音提醒：畫面一定要有對應的告警
+- 狀態：開啟、靜音、待啟用（要先點過頁面）
+- 無障礙：按鈕名稱帶狀態，例：「音效：已關閉」；面板是 dialog：Esc、點面板外關閉，焦點回到按鈕；音色用方向鍵切換，選了就試聽
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body t" id="snd-d"><div class="snd-demo">
+        <div class="snd-row"><button type="button" class="b2" data-sim="warn">注意</button><button type="button" class="b2" data-sim="bad">異常</button><button type="button" class="b2" data-sim="mix">同時 5 筆</button></div>
+        <p class="snd-out" role="status">按上方按鈕模擬新告警</p></div></div>
+```
+
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
+```html
+import { SoundSettings, SoundToggle } from '@wucarson/amoebic-react';
+
+{/* 按鈕 Button：放在頂部列；點了打開面板 */}
+<SoundToggle />
+
+{/* 面板 Panel：改了立即生效，記在這台電腦，其他分頁同步 */}
+<SoundSettings />
+```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `inline` | `boolean` | `false` | 只顯示面板內容，不浮起 |
+| `status` | `SoundStatus` | `—` | 固定顯示某個狀態，展示用：on、off、wait |
+| `sound.alert` | `(level: 'bad' | 'warn') => Promise<boolean>` | `—` | 自己的通知也要出聲時呼叫；回傳是否真的響了 |
+| `sound.set` | `(config: Partial<SoundConfig>) => void` | `—` | 直接改設定：on 開關、volume 音量 0–1、bad 與 warn 音色 |
+
+---
+
+## 帳號選單（account-menu）
+
+頂部列最右的帳號；手機把音效、深色模式、語言一起收進來。
+
+- 實作來源（Angular 參考）：AccountMenu・[ccAccountMenu]
+- 使用時機：有登入的系統
+- 不要用：頁面自己的更多動作：用選單；主要導覽：用側邊選單
+- 狀態：電腦、手機、音效已關閉
+- 無障礙：面板是 dialog：Esc 先回上一層，再關閉；焦點留在面板裡，關閉後回到頭像；開關列用 role="switch"
+
+### HTML 結構（class 對應 components.css）
+```html
+<div class="body" id="acm-d"><div class="acm-p pin" role="group" aria-label="帳號選單"><div class="acm-h"><i class="acm-a" aria-hidden="true">王</i><div><b>王小明</b><small>專案經理</small></div><button type="button" class="acm-x end" data-x="" aria-label="關閉"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M18 6L6 18M6 6l12 12"></path></g></svg></button></div><div class="acm-m"><button type="button" class="acm-i" role="switch" aria-checked="true" data-mute=""><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm184a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm184b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"></path></g><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" class="icx-o icx-b"></path><g class="icx-rim"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"></path></g><g class="icx-fl icx-sol" mask="url(#icm184a)"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"></path></g><g class="icx-fl icx-lin" mask="url(#icm184b)"></g></svg><span>音效</span><span class="tg"><i></i></span></button><button type="button" class="acm-i" data-to="sound"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm185a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M4 8h9M17 8h3M4 16h3M11 16h9" class="icx-ko"></path></mask><mask id="icm185b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="15" cy="8" r="2" class="icx-kc"></circle><circle cx="9" cy="16" r="2" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="15" cy="8" r="2"></circle><circle cx="9" cy="16" r="2"></circle></g><path d="M4 8h9M17 8h3M4 16h3M11 16h9" class="icx-o icx-d"></path><circle cx="15" cy="8" r="2" class="icx-o icx-b"></circle><circle cx="9" cy="16" r="2" class="icx-o icx-b"></circle><g class="icx-rim"><circle cx="15" cy="8" r="2"></circle><circle cx="9" cy="16" r="2"></circle></g><g class="icx-fl icx-sol" mask="url(#icm185a)"><circle cx="15" cy="8" r="2"></circle><circle cx="9" cy="16" r="2"></circle></g><g class="icx-fl icx-lin" mask="url(#icm185b)"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"></path></g></svg><span>音量與音色</span><small>警報、布穀</small><svg class="ic go icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></button><button type="button" class="acm-i" role="switch" aria-checked="true" data-dark=""><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm186a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm186b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"></path></g><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"></path></g><g class="icx-fl icx-sol" mask="url(#icm186a)"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"></path></g><g class="icx-fl icx-lin" mask="url(#icm186b)"></g></svg><span>深色模式</span><span class="tg"><i></i></span></button><button type="button" class="acm-i" data-to="lang"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm187a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm187b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="12" cy="12" r="8.5" class="icx-kc"></circle><path d="M3.5 12h17M12 3.5c2.3 2.3 3.5 5.1 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.1-3.5-8.5s1.2-6.2 3.5-8.5z" class="icx-kc"></path></mask></defs><g class="icx-gl"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.3 2.3 3.5 5.1 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.1-3.5-8.5s1.2-6.2 3.5-8.5z"></path></g><circle cx="12" cy="12" r="8.5" class="icx-o icx-b"></circle><path d="M3.5 12h17M12 3.5c2.3 2.3 3.5 5.1 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.1-3.5-8.5s1.2-6.2 3.5-8.5z" class="icx-o icx-b"></path><g class="icx-rim"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.3 2.3 3.5 5.1 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.1-3.5-8.5s1.2-6.2 3.5-8.5z"></path></g><g class="icx-fl icx-sol" mask="url(#icm187a)"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.3 2.3 3.5 5.1 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.1-3.5-8.5s1.2-6.2 3.5-8.5z"></path></g><g class="icx-fl icx-lin" mask="url(#icm187b)"></g></svg><span>語言</span><small>繁體中文</small><svg class="ic go icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></button></div><div class="acm-n"><button type="button" class="acm-i" data-x=""><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm188a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M5 20a7 7 0 0 1 14 0" class="icx-ko"></path></mask><mask id="icm188b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><circle cx="12" cy="8" r="3.5" class="icx-kc"></circle></mask></defs><g class="icx-gl"><circle cx="12" cy="8" r="3.5"></circle></g><circle cx="12" cy="8" r="3.5" class="icx-o icx-b"></circle><path d="M5 20a7 7 0 0 1 14 0" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="12" cy="8" r="3.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm188a)"><circle cx="12" cy="8" r="3.5"></circle></g><g class="icx-fl icx-lin" mask="url(#icm188b)"><path d="M5 20a7 7 0 0 1 14 0"></path></g></svg><span>個人設定</span></button><button type="button" class="acm-i dng" data-x=""><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 20h4M15 8l4 4-4 4M19 12H9.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M10 4H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 20h4M15 8l4 4-4 4M19 12H9.5"></path></g></svg><span>登出</span></button></div></div></div>
+```
+
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
+```html
+import { AccountMenu } from '@wucarson/amoebic-react';
+
+{/* 按鈕 Button：1024px 以下只留頭像 */}
+<AccountMenu name="王小明" role="專案經理" items={items} />
+
+{/* 電腦 Desktop：音效、深淺色、語言留在頂部列，這裡只放帳號 */}
+<AccountMenu name="王小明" role="專案經理" items={items} />
+
+{/* 手機 Mobile：從底部滑出，放不下的收進來 */}
+<AccountMenu
+  name="王小明"
+  role="專案經理"
+  items={items}
+  sound
+  dark={dark} onDarkChange={setDark}
+  languages={langs}
+  language={lang} onLanguageChange={setLang}
+/>
+```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `name` | `string` | `—（必填）` | 姓名 |
+| `role` | `string` | `—` | 職稱；Angular 用 jobTitle |
+| `initial` | `string` | `—` | 頭像文字，沒給就用姓名第一個字 |
+| `items` | `AccountItem[]` | `—（必填）` | 每一項：label 名稱、icon 圖示、onSelect 點選時執行、danger 紅字 |
+| `sound` | `boolean` | `false` | 手機選單放音效開關和設定 |
+| `dark` | `boolean` | `—` | 手機選單放深色模式；沒給就不顯示 |
+| `onDarkChange` | `(dark: boolean) => void` | `—` | 切換深色模式時呼叫 |
+| `languages` | `AccountLanguage[]` | `—` | 手機選單放語言；沒給就不顯示 |
+| `language` | `string` | `—` | 目前的語言 |
+| `onLanguageChange` | `(value: string) => void` | `—` | 換語言時呼叫 |
+| `inline` | `boolean` | `false` | 只顯示面板、不浮起，展示用 |
 
 ---
 
@@ -2328,7 +2999,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 資料多久前更新、是否還連著；太久沒更新或斷線才搶眼。
 
-- 實作來源（Angular 參考）：RefreshStatus・Angular：ccRefreshStatus
+- 實作來源（Angular 參考）：RefreshStatus・[ccRefreshStatus]
 - 使用時機：自動更新的儀表板、戰情室頁首；單張即時資料卡片
 - 不要用：第一次載入：用骨架；服務過去的狀態：用運作狀況條
 - 狀態：正常、更新中、太久沒更新、連線中斷、已暫停
@@ -2339,37 +3010,47 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body"><div class="frs-demo"><span>即時用電</span><p><b class="num" id="frs-v">482</b><small>kW</small></p><div id="frs-d" data-st="ok"><div class="frs"><span class="frs-i"><i class="stm" aria-hidden="true"></i></span><span class="frs-c"><span class="frs-t">3 秒前更新</span></span><span class="sr-t" role="status"></span></div></div></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 正常 Live：一分鐘內顯示秒，之後顯示分鐘。React -->
-<RefreshStatus updatedAt={updatedAt} loading={loading} online={online} retryAt={retryAt} onRetry={reload} />
+import { RefreshStatus } from '@wucarson/amoebic-react';
 
-<!-- Vue -->
-<RefreshStatus :updated-at="updatedAt" :loading="loading" :online="online" :retry-at="retryAt" @retry="reload" />
+{/* 正常 Live：一分鐘內顯示秒，之後顯示分鐘 */}
+<RefreshStatus updatedAt={updated} />
 
-<!-- 更新中 Updating：只有圖示轉動，文字不變 -->
-<RefreshStatus loading … />
+{/* 更新中 Updating：只有圖示轉動，文字不變 */}
+<RefreshStatus updatedAt={updated} loading />
 
-<!-- 太久沒更新 Stale：超過 staleAfter 秒（預設 120，由專案設定） -->
-<RefreshStatus :stale-after="120" … />
+{/* 太久沒更新 Stale：超過 staleAfter 秒（預設 120，由專案設定） */}
+<RefreshStatus
+  updatedAt={updated}
+  staleAfter={120}
+  onRetry={reload}
+/>
 
-<!-- 連線中斷 Offline：倒數到下次重試，也可以馬上重試 -->
-<RefreshStatus :online="false" :retry-at="retryAt" … />
+{/* 連線中斷 Offline：倒數到下次重試，也可以馬上重試 */}
+<RefreshStatus
+  online={false}
+  retryAt={retryTime}
+  onRetry={reload}
+/>
 
-<!-- 已暫停 Paused：使用者自己停下來 -->
-<RefreshStatus paused @resume="resume" … />
+{/* 已暫停 Paused：使用者自己停下來 */}
+<RefreshStatus paused onResume={resume} />
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `updatedAt` | `string | number | Date` | `—` | 最後更新的時間；元件自己計時 |
+| `updatedAt` | `Moment | null` | `—` | 最後更新的時間，元件會自己計時 |
 | `staleAfter` | `number` | `120` | 超過幾秒算太久沒更新 |
 | `loading` | `boolean` | `false` | 正在更新 |
-| `online` | `boolean` | `true` | 是否連著 |
-| `retryAt` | `string | number | Date` | `—` | 下次自動重試的時間（斷線時倒數） |
-| `paused` | `boolean` | `false` | 已暫停 |
-| `onRetry、onResume` | `() => void` | `—` | 按「立即更新／立即重試」、「繼續」（Vue、Angular：retry、resume） |
+| `online` | `boolean` | `true` | 是否連線中 |
+| `retryAt` | `Moment | null` | `—` | 下次自動重試的時間，斷線時會倒數 |
+| `paused` | `boolean` | `false` | 已暫停更新 |
+| `age` | `number` | `—` | 直接給幾秒前，展示用 |
+| `retryIn` | `number` | `—` | 直接給幾秒後重試，展示用 |
+| `onRetry` | `() => void` | `—` | 按「立即更新」或「立即重試」時呼叫；Vue、Angular 用 retry |
+| `onResume` | `() => void` | `—` | 按「繼續」時呼叫；Vue、Angular 用 resume |
 
 ---
 
@@ -2377,7 +3058,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 包住一組相關內容；可以整張點開，或從一組裡挑選。
 
-- 實作來源（Angular 參考）：Card・Angular：ccCard
+- 實作來源（Angular 參考）：Card・[ccCard]
 - 使用時機：案場、專案、報表的入口；一組內容要和其他內容分開
 - 不要用：一頁只有一塊內容：直接放版型區塊；很多筆、要比較欄位：用表格；卡片裡再放卡片：用間距或淡底分區
 - 狀態：一般、整張可點、可選取、圖文並排、停用
@@ -2388,39 +3069,68 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body"><div id="crd-d"><article class="crd go"><div class="crd-p"><img src="…" alt="太陽能板" width="640" height="360"></div><div class="crd-c"><div class="crd-h"><h3 class="crd-t"><a href="#">桃園觀音二期</a></h3><p class="crd-d">屋頂型・499 kW</p></div><div class="crd-b">今日發電 <b class="num">1,284</b> kWh</div></div></article></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 一般 Default：標題列、內容、底部操作都可以省略；標題右側放一個操作。React／Vue -->
-<Card title="本月發電" description="統計到昨天">
-  發電量比上個月多 8.2%…
+import { Button, Card } from '@wucarson/amoebic-react';
+
+{/* 一般 Default：標題列、內容、底部操作都可以省略；標題右側放一個操作 */}
+<Card
+  title="本月發電"
+  description="統計到昨天"
+  actions={<Button variant="outline">匯出</Button>}
+  footer={<Button variant="outline">查看詳情</Button>}
+>
+  發電量比上個月多
 </Card>
 
-<!-- 整張可點 Link：主連結放在標題，整張都能點；裡面不能再放其他按鈕 -->
-<Card title="桃園觀音二期" href="/sites/12" image="…" />
+{/* 長文字 Long text：標題與說明換行，不截斷 */}
+<Card title="桃園市觀音區第二期屋頂型太陽能發電系統與儲能整合案場" description="由北區維運中心負責" />
 
-<!-- 可選取 Selectable：從一組卡片挑幾張；選中有外框和打勾 -->
-<Card title="日報" selectable v-model:selected="daily" />
+{/* 整張可點 Link：主連結放在標題，整張都能點；裡面不能再放其他按鈕 */}
+<Card
+  title="桃園觀音二期"
+  description="屋頂型"
+  href="/sites/12"
+  image="/photos/site.jpg"
+/>
 
-<!-- 圖文並排 Split：寬度不夠時自動改成上下 -->
-<Card layout="split" image="…" … />
+{/* 可選取 Selectable：從一組卡片挑幾張；選中有外框和打勾 */}
+<Card
+  title="日報"
+  description="每天寄出"
+  selectable
+  selected={daily} onSelectedChange={setDaily}
+/>
 
-<!-- 長文字 Long text：標題與說明換行，不截斷 -->
-<!-- 自動換行 -->
+{/* 圖文並排 Split：寬度不夠時自動改成上下 */}
+<Card
+  title="桃園觀音二期"
+  description="屋頂型"
+  layout="split"
+  image="/photos/site.jpg"
+>
+  三月併網
+</Card>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `title` | `string` | `—（必填）` | 標題；可點時是主連結 |
+| `title` | `string` | `—（必填）` | 標題；整張可點時是主連結 |
 | `description` | `string` | `—` | 標題下的說明 |
-| `href` | `string` | `—` | 整張可點；裡面不要再放其他按鈕 |
-| `image、imageAlt` | `string` | `—` | 圖片與說明；純裝飾時說明留空 |
-| `layout` | `'stack' | 'split'` | `'stack'` | split 圖文並排，寬度不夠時自動上下 |
-| `selectable` | `boolean` | `false` | 可選取；Angular 要放在 label 上 |
-| `selected` | `boolean` | `false` | 是否選取；onSelectedChange（Vue：v-model:selected，Angular：[(selected)]） |
-| `level` | `2 | 3 | 4` | `3` | 標題層級 |
-| `disabled` | `boolean` | `false` | 停用 |
-| `actions、footer` | `ReactNode` | `—` | 標題右側、底部的操作（Vue：插槽，Angular：ccCardActions、ccCardFooter） |
+| `href` | `string` | `—` | 整張可點，裡面不要再放其他按鈕 |
+| `onNavigate` | `(e: MouseEvent<HTMLAnchorElement>) => void` | `—` | 點連結時呼叫；Vue、Angular 用 navigate |
+| `image` | `string` | `—` | 圖片網址 |
+| `imageAlt` | `string` | `''` | 圖片說明；純裝飾時留空 |
+| `layout` | `CardLayout` | `—` | stack 上下、split 圖文並排；沒給是 stack |
+| `selectable` | `boolean` | `false` | 可以選取；Angular 要放在 label 上 |
+| `selected` | `boolean` | `—` | 是否選取。Vue 用 v-model:selected、Angular 用 [(selected)] |
+| `defaultSelected` | `boolean` | `false` | 一開始就選取（只有 React） |
+| `onSelectedChange` | `(selected: boolean) => void` | `—` | 選取改變時呼叫 |
+| `disabled` | `boolean` | `false` | 停用：不能點、不能選 |
+| `level` | `CardLevel` | `3` | 標題層級，2–4 |
+| `actions` | `ReactNode` | `—` | 標題右側的操作；Vue 用 actions 插槽、Angular 用 ccCardActions |
+| `footer` | `ReactNode` | `—` | 底部操作；Vue 用 footer 插槽、Angular 用 ccCardFooter |
 
 ---
 
@@ -2428,7 +3138,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 前往其他頁的文字；文章內有底線，清單、頁尾用低調版。
 
-- 實作來源（Angular 參考）：Link・Angular：ccLink
+- 實作來源（Angular 參考）：Link・[ccLink]
 - 使用時機：文章、說明裡的連結；頁尾、清單裡的導覽
 - 不要用：主要動作：用按鈕；低調版放在文章裡：看不出是連結
 - 狀態：有底線、低調、另開分頁、句中的動作、停用
@@ -2439,31 +3149,31 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body"><div class="lnk-demo"><p>先看<a class="lnk" href="#">停機作業流程</a>，再通知變電站。</p><a class="lnk quiet" href="#">設備清單</a><a class="lnk" href="#" target="_blank" rel="noopener">即時雨量<svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M10 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4" class="icx-o icx-d"></path><g class="icx-hl"><path d="M14 5h5v5M19 5l-8 8M10 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"></path></g></svg><span class="sr-t">（另開分頁）</span></a></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 有底線 Default：放在文章裡，一眼看得出是連結；文字寫清楚去哪裡。React／Vue -->
+import { Link } from '@wucarson/amoebic-react';
+
+{/* 有底線 Default：放在文章裡，一眼看得出是連結；文字寫清楚去哪裡 */}
 <Link href="/docs/shutdown">停機作業流程</Link>
 
-<!-- Angular -->
-<a ccLink href="/docs/shutdown">停機作業流程</a>
+{/* 低調 Quiet：只用在清單、頁尾；滑過才有底線 */}
+<Link href="/sites" quiet>案場管理</Link>
 
-<!-- 低調 Quiet：只用在清單、頁尾；滑過才有底線 -->
-<Link quiet href="/sites">案場管理</Link>
+{/* 另開分頁 External：自動加箭頭，讀屏會念出「另開分頁」 */}
+<Link href="https://example.com" external>氣象署即時雨量</Link>
 
-<!-- 另開分頁 External：自動加箭頭，讀屏會念出「另開分頁」 -->
-<Link href="https://…" external>氣象署即時雨量</Link>
-
-<!-- 句中的動作 Action：不換頁、只做一件事：用 button -->
+{/* 句中的動作 Action：不換頁、只做一件事：用 button */}
 <Link onClick={undo}>復原</Link>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `href` | `string` | `—` | 沒有 href 就是動作（button）；Angular 直接用 a 或 button |
-| `quiet` | `boolean` | `false` | 平時沒有底線：只用在清單、頁尾 |
+| `href` | `string` | `—` | 要去的網址；沒給就是動作（button） |
+| `quiet` | `boolean` | `false` | 平時沒有底線，滑過才有 |
 | `external` | `boolean` | `false` | 另開分頁，自動加箭頭與讀屏文字 |
-| `disabled` | `boolean` | `false` | 停用 |
+| `disabled` | `boolean` | `false` | 停用：不能點 |
+| `onClick` | `MouseEventHandler<HTMLElement>` | `—` | 點了呼叫；Vue 用 @click、Angular 用 (click) |
 
 ---
 
@@ -2471,7 +3181,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 一個人或一個團隊；沒有照片時顯示姓名首字。
 
-- 實作來源（Angular 參考）：Avatar・Angular：ccAvatar
+- 實作來源（Angular 參考）：Avatar・[ccAvatar]
 - 使用時機：負責人、留言者、個人選單
 - 不要用：多位成員：用成員頭像群組；只有頭像沒有名字：讓人猜是誰
 - 狀態：五種尺寸、照片、團隊、狀態、可點
@@ -2482,37 +3192,36 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body"><div id="ava-d"><div class="ava-r"><button class="av xl" style="--a:var(--cat1)" type="button" aria-label="李小美，在線上"><span aria-hidden="true">李</span><img class="av-i" src="…" alt=""><span class="av-s" aria-hidden="true"></span></button><span class="ppl-n"><b>李小美</b><small>在線上</small></span></div><div class="ava-r"><span class="av lg" style="--a:var(--cat2)" role="img" aria-label="王小明"><span aria-hidden="true">王</span><img class="av-i" src="…" alt=""></span><span class="av lg" style="--a:var(--cat4)" role="img" aria-label="Amy Chen"><span aria-hidden="true">AC</span></span><span class="av lg sq" style="--a:var(--cat3)" role="img" aria-label="維運組"><span aria-hidden="true">維</span></span></div></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 尺寸 Sizes：20、24、32、40、56px；最小的只放一個字。React／Vue -->
+import { Avatar } from '@wucarson/amoebic-react';
+
+{/* 尺寸 Sizes：20、24、32、40、56px；最小的只放一個字 */}
 <Avatar name="李小美" size="lg" />
 
-<!-- Angular -->
-<span ccAvatar name="李小美" size="lg"></span>
+{/* 照片 Photo：載入前和載入失敗都顯示姓名首字 */}
+<Avatar name="李小美" size="lg" src="/photos/li.jpg" />
 
-<!-- 照片 Photo：載入前和載入失敗都顯示姓名首字 -->
-<Avatar name="李小美" src="/photos/12.jpg" />
+{/* 團隊 Team：圓角方形，和人分開 */}
+<Avatar name="維運組" size="lg" shape="square" />
 
-<!-- 團隊 Team：圓角方形，和人分開 -->
-<Avatar name="維運組" shape="square" />
+{/* 狀態 Status：在線上、忙碌、離開；形狀不同，名稱也會念出狀態 */}
+<Avatar name="李小美" size="lg" status="online" />
 
-<!-- 狀態 Status：在線上、忙碌、離開；形狀不同，名稱也會念出狀態 -->
-<Avatar name="李小美" status="online" />  <!-- online／busy／away -->
-
-<!-- 可點 Button：打開個人選單；可點範圍至少 44px -->
-<Avatar name="李小美" onClick={openMenu} />
+{/* 可點 Button：打開個人選單；可點範圍至少 44px */}
+<Avatar name="李小美" size="lg" onClick={openMenu} />
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `name` | `string` | `—（必填）` | 姓名或團隊名稱：顯示首字，讀屏念全名 |
-| `src` | `string` | `—` | 照片；載入失敗時顯示首字 |
-| `size` | `'xs' | 'sm' | 'md' | 'lg' | 'xl'` | `'md'` | 20、24、32、40、56px |
-| `shape` | `'circle' | 'square'` | `'circle'` | square 給團隊用 |
-| `status` | `'online' | 'busy' | 'away'` | `—` | 在線上、忙碌、離開 |
-| `color` | `1 | 2 | 3 | 4` | `1` | 分類色 |
-| `onClick` | `() => void` | `—` | 有給就是按鈕（Angular：放在 button 上） |
+| `name` | `string` | `—（必填）` | 姓名或團隊名稱；顯示首字，讀屏念全名 |
+| `src` | `string` | `—` | 照片網址；載入失敗時顯示首字 |
+| `size` | `AvatarSize` | `—` | xs、sm、md、lg、xl；沒給是 md（32px） |
+| `shape` | `'circle' | 'square'` | `—` | square 給團隊用；沒給是 circle |
+| `status` | `AvatarStatus` | `—` | online 在線上、busy 忙碌、away 離開 |
+| `color` | `AvatarColor` | `—` | 首字的分類色 1–4 |
+| `onClick` | `MouseEventHandler<HTMLButtonElement>` | `—` | 有給就變成按鈕；Angular 用 button[ccAvatar] |
 
 ---
 
@@ -2520,7 +3229,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 附件或下載清單；寫出類型、大小與時間。
 
-- 實作來源（Angular 參考）：FileList・Angular：ccFileList
+- 實作來源（Angular 參考）：FileList・[ccFileList]
 - 使用時機：案件附件、報表下載；輸入框上方的已選檔案
 - 不要用：正在上傳：用檔案上傳；很多欄位要排序：用表格
 - 狀態：一般、單行、縮圖、整列可點、失敗、停用
@@ -2531,33 +3240,67 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body"><div id="fli-d"><ul class="fli-l" aria-label="附件"><li class="fli go"><span class="fli-i" style="--tone:var(--danger-fg)" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm44a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3v5h5" class="icx-ko"></path></mask><mask id="icm44b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-o icx-b"></path><path d="M14 3v5h5" class="icx-o icx-d"></path><g class="icx-rim"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-sol" mask="url(#icm44a)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-lin" mask="url(#icm44b)"><path d="M14 3v5h5"></path></g></svg></span><span class="fli-b"><span class="fli-n"><a href="#"><span>單線圖_v3</span><span>.pdf</span></a></span><small>PDF・2.4 MB・今天 09:20</small></span><span class="fli-a"><button type="button" class="b2 ico gh" data-act="down" aria-label="下載 單線圖_v3.pdf"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" class="icx-o icx-d"></path><g class="icx-hl"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></g></svg></button></span></li><li class="fli go"><span class="fli-i" style="--tone:var(--ok-fg)" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm45a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3v5h5" class="icx-ko"></path></mask><mask id="icm45b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-o icx-b"></path><path d="M14 3v5h5" class="icx-o icx-d"></path><g class="icx-rim"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-sol" mask="url(#icm45a)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-lin" mask="url(#icm45b)"><path d="M14 3v5h5"></path></g></svg></span><span class="fli-b"><span class="fli-n"><a href="#"><span>發電月報_2026-11</span><span>.xlsx</span></a></span><small>Excel・318 KB・12/02</small></span><span class="fli-a"><button type="button" class="b2 ico gh" data-act="down" aria-label="下載 發電月報_2026-11.xlsx"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" class="icx-o icx-d"></path><g class="icx-hl"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></g></svg></button></span></li></ul></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 一般 Default：檔名、類型、大小；按鈕名稱包含檔名。React／Vue -->
-<FileList label="附件" items={files} actions={['download']} onAction={run} />
-<!-- items：[{ id, name: '單線圖_v3.pdf', meta: '2.4 MB・今天 09:20' }] -->
+import { FileList } from '@wucarson/amoebic-react';
 
-<!-- 單行 Compact：輸入框上方的附件；太長時省略中段，副檔名一定看得到 -->
-<FileList size="sm" :actions="['remove']" … />
+{/* 一般 Default：檔名、類型、大小；按鈕名稱包含檔名 */}
+<FileList
+  label="附件"
+  items={files}
+  actions={['download']}
+  onAction={run}
+/>
 
-<!-- 圖片縮圖 Thumbnail：圖片用縮圖取代檔案圖示 -->
-[{ …, thumbnail: '/thumb/3.jpg' }]
+{/* 單行 Compact：輸入框上方的附件；太長時省略中段，副檔名一定看得到 */}
+<FileList
+  label="附件"
+  items={files}
+  size="sm"
+  actions={['remove']}
+  onAction={run}
+/>
 
-<!-- 整列可點 Link：點檔名或整列打開；右邊仍可放操作 -->
-[{ …, href: '/files/1' }]
+{/* 圖片縮圖 Thumbnail：圖片用縮圖取代檔案圖示 */}
+<FileList
+  label="附件"
+  items={[
+    { id: 'photo', name: '現場照片.jpg', thumbnail: '/thumb/site.jpg' },
+  ]}
+  actions={['download']}
+  onAction={run}
+/>
 
-<!-- 失敗 Failed：寫出原因，並提供重試 -->
-<FileList :actions="['download', 'retry']" … />  <!-- { …, error: '下載失敗：連線中斷' } -->
+{/* 整列可點 Link：點檔名或整列打開；右邊仍可放操作 */}
+<FileList
+  label="附件"
+  items={[
+    { id: 'plan', name: '單線圖.pdf', href: '/files/plan' },
+  ]}
+  actions={['download']}
+  onAction={run}
+/>
+
+{/* 失敗 Failed：寫出原因，並提供重試 */}
+<FileList
+  label="附件"
+  items={[
+    { id: 'report', name: '發電月報.xlsx', error: '連線中斷' },
+  ]}
+  actions={['retry']}
+  onAction={run}
+/>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `items` | `FileItem[]` | `—（必填）` | id、name；選填 meta、href、thumbnail、error（有＝失敗）、disabled |
-| `label` | `string` | `'附件'` | 清單名稱（讀屏） |
-| `size` | `'sm' | 'md'` | `'md'` | sm 單行 |
-| `actions` | `('download' | 'remove' | 'retry')[]` | `[]` | 每列的操作；retry 只出現在失敗的項目 |
-| `onAction` | `(action, item) => void` | `—` | 按了操作（Vue、Angular：action） |
+| `items` | `FileItem[]` | `—（必填）` | 每一筆：id、name 檔名、meta 大小與時間、href 連結、thumbnail 縮圖、error 失敗原因、disabled 停用 |
+| `label` | `string` | `'附件'` | 清單名稱，給讀屏念 |
+| `size` | `'sm' | 'md'` | `—` | sm 單行；沒給是 md |
+| `actions` | `FileAction[]` | `—` | 每列的操作：download、remove、retry；retry 只在失敗時出現 |
+| `onAction` | `(action: FileAction, item: FileItem) => void` | `—` | 按操作時呼叫；Vue、Angular 用 action |
+| `onNavigate` | `(item: FileItem, e: MouseEvent<HTMLAnchorElement>) => void` | `—` | 點檔名時呼叫；Vue、Angular 用 navigate |
 
 ---
 
@@ -2565,7 +3308,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 顯示程式碼、設定或指令，可以一鍵複製。
 
-- 實作來源（Angular 參考）：CodeBlock・Angular：ccCodeBlock
+- 實作來源（Angular 參考）：CodeBlock・[ccCodeBlock]・Code・code[ccCode]
 - 使用時機：安裝說明、API 文件、設定檔
 - 不要用：編號、金鑰這類單一值：用複製；快捷鍵：用按鍵
 - 狀態：多行、標示行、增減、單行指令、句中
@@ -2576,21 +3319,23 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body"><div id="cod-d"><div class="cod one"><span class="cod-s" aria-hidden="true">$</span><pre class="cod-p" tabindex="0" role="region" aria-label="指令"><code><span class="cod-n">npm i @wucarson/amoebic-react</span></code></pre><span class="cod-c"><button class="b2 ico gh cpy" type="button" aria-label="複製指令"><svg class="ic cpy-i icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm46a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" class="icx-ko"></path></mask><mask id="icm46b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="8" y="8" width="12" height="12" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="8" y="8" width="12" height="12" rx="2"></rect></g><rect x="8" y="8" width="12" height="12" rx="2" class="icx-o icx-b"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" class="icx-o icx-d"></path><g class="icx-rim"><rect x="8" y="8" width="12" height="12" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm46a)"><rect x="8" y="8" width="12" height="12" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm46b)"><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></g></svg><svg class="ic cpy-ok icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></button><output class="cpy-s sr-t"></output></span></div><div class="cod num"><div class="cod-h"><span>Site.tsx</span><span class="cod-c"><button class="b2 ico gh cpy" type="button" aria-label="複製Site.tsx"><svg class="ic cpy-i icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm47a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" class="icx-ko"></path></mask><mask id="icm47b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="8" y="8" width="12" height="12" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="8" y="8" width="12" height="12" rx="2"></rect></g><rect x="8" y="8" width="12" height="12" rx="2" class="icx-o icx-b"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" class="icx-o icx-d"></path><g class="icx-rim"><rect x="8" y="8" width="12" height="12" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm47a)"><rect x="8" y="8" width="12" height="12" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm47b)"><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></g></svg><svg class="ic cpy-ok icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" class="icx-o icx-d"></path><g class="icx-hl"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg></button><output class="cpy-s sr-t"></output></span></div><pre class="cod-p" tabindex="0" role="region" aria-label="Site.tsx"><code><span class="cod-n">import { Card } from "@wucarson/amoebic-react";</span><span class="cod-n"></span><span class="cod-n">&lt;Card title="桃園觀音二期" href="/sites/12"&gt;</span><span class="cod-n">  屋頂型・499 kW</span><span class="cod-n">&lt;/Card&gt;</span></code></pre></div></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 多行 Block：檔名列加複製鈕；太長時左右捲動，不換行。React／Vue -->
-<CodeBlock title="watch.ts" line-numbers :code="code" />
+import { Code, CodeBlock } from '@wucarson/amoebic-react';
 
-<!-- 標示行 Highlight：用淡底色標出要看的行 -->
-<CodeBlock :highlight="[3]" … />
+{/* 多行 Block：檔名列加複製鈕；太長時左右捲動，不換行 */}
+<CodeBlock code={code} title="watch.ts" lineNumbers />
 
-<!-- 增減 Diff：保留 + 和 -，不只靠顏色 -->
-<CodeBlock diff … />
+{/* 標示行 Highlight：用淡底色標出要看的行 */}
+<CodeBlock code={code} lineNumbers highlight={[3]} />
 
-<!-- 單行指令 Command：開頭的 $ 不會被複製 -->
-<CodeBlock command code="npm i …" />
+{/* 增減 Diff：保留 + 和 -，不只靠顏色 */}
+<CodeBlock code={code} title="config.yml" diff />
 
-<!-- 句中 Inline：檔名、欄位名、短指令 -->
+{/* 單行指令 Command：開頭的 $ 不會被複製 */}
+<CodeBlock code="npm i @wucarson/amoebic-react" command />
+
+{/* 句中 Inline：檔名、欄位名、短指令 */}
 <Code>staleAfter</Code>
 ```
 
@@ -2598,12 +3343,13 @@ this.dialog.open<boolean>(ConfirmDialog, {
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
 | `code` | `string` | `—（必填）` | 程式碼內容 |
-| `title` | `string` | `—` | 檔名：顯示檔名列 |
-| `lineNumbers` | `boolean` | `false` | 行號；不會被複製 |
+| `title` | `string` | `—` | 檔名；有給才顯示檔名列 |
+| `lineNumbers` | `boolean` | `false` | 顯示行號；不會被複製 |
 | `highlight` | `number[]` | `—` | 要標示的行，從 1 開始 |
-| `diff` | `boolean` | `false` | 行首 + 和 - 用增減底色 |
-| `command` | `boolean` | `false` | 單行指令，開頭加 $ |
-| `onCopy` | `(ok) => void` | `—` | 複製後（Vue：copy，Angular：copied） |
+| `diff` | `boolean` | `false` | 行首的 + 和 - 用增減底色 |
+| `command` | `boolean` | `false` | 單行指令，開頭加 $；不會被複製 |
+| `defaultCopied` | `boolean` | `false` | 一開始就是已複製，展示用 |
+| `onCopy` | `(ok: boolean) => void` | `—` | 複製後呼叫；Vue 用 copy、Angular 用 copied |
 
 ---
 
@@ -2611,7 +3357,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 長頁面的段落清單，捲動時標出目前讀到哪裡。
 
-- 實作來源（Angular 參考）：Toc・Angular：ccToc
+- 實作來源（Angular 參考）：Toc・[ccToc]
 - 使用時機：說明文件、更新紀錄、很長的詳情頁
 - 不要用：頁面不到三段：不需要；切換不同頁面：用側邊選單
 - 狀態：一層、兩層、目前段落
@@ -2622,28 +3368,43 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body"><div id="toc-d"><nav class="toc" aria-label="本頁目錄"><div class="toc-l"><i class="toc-i show" aria-hidden="true" style="transform: translateY(0px); height: 32px;"></i><ol><li><a href="#" class="on" aria-current="location">設備清單</a><ol><li><a href="#">逆變器</a></li><li><a href="#">電表</a></li></ol></li><li><a href="#">維運紀錄</a></li></ol></div></nav><div class="toc-art" tabindex="0" role="region" aria-label="文章"><section><b>設備清單</b><i></i><i></i><i></i></section><section class="sub"><b>逆變器</b><i></i><i></i><i></i></section><section class="sub"><b>電表</b><i></i><i></i><i></i></section><section><b>維運紀錄</b><i></i><i></i><i></i></section></div></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 一層 One level：捲動時自動標出目前段落；點了捲到那一段。React／Vue -->
-<Toc label="本頁目錄" :items="[{ id: 'basic', title: '基本資料' }, …]" />
+import { Toc } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<nav ccToc label="本頁目錄" [items]="items"></nav>
+{/* 一層 One level：捲動時自動標出目前段落；點了捲到那一段 */}
+<Toc
+  items={[
+    { id: 'basic', title: '基本資料' },
+    { id: 'devices', title: '設備清單' },
+  ]}
+/>
 
-<!-- 兩層 Two levels：子項目較小、較淡並內縮；最多兩層，需要第三層代表頁面該拆開 -->
-[{ id: 'devices', title: '設備清單', children: [{ id: 'meter', title: '電表' }] }]
+{/* 兩層 Two levels：子項目較小、較淡並內縮；最多兩層，需要第三層代表頁面該拆開 */}
+<Toc
+  items={[
+    { id: 'basic', title: '基本資料' },
+    { id: 'devices', title: '設備清單', children: [{ id: 'meter', title: '電表' }] },
+  ]}
+/>
 
-<!-- 長標題 Long titles：換行，不截斷 -->
-<!-- 自動換行 -->
+{/* 長標題 Long titles：換行，不截斷 */}
+<Toc
+  items={[
+    { id: 'basic', title: '基本資料' },
+    { id: 'devices', title: '桃園市觀音區第二期屋頂型太陽能發電系統設備清單' },
+  ]}
+/>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `items` | `TocItem[]` | `—（必填）` | id（段落標題的 id）、title；選填 children，最多兩層 |
-| `label` | `string` | `'本頁目錄'` | 標題與讀屏名稱 |
-| `showLabel` | `boolean` | `true` | 是否顯示標題 |
-| `active` | `string` | `—` | 目前段落的 id；不給就依捲動位置判斷（Vue：v-model:active，Angular：[(active)]） |
+| `items` | `TocItem[]` | `—（必填）` | 每一段：id 段落標題的 id、title、children 子項目；最多兩層 |
+| `label` | `string` | `'本頁目錄'` | 標題，也是讀屏名稱 |
+| `showLabel` | `boolean` | `true` | 顯示標題；關掉時只給讀屏念 |
+| `active` | `string` | `—` | 目前段落的 id；沒給就依捲動位置判斷 |
+| `onActiveChange` | `(id: string) => void` | `—` | 目前段落改變時呼叫；Vue 用 v-model:active、Angular 用 [(active)] |
 
 ---
 
@@ -2651,7 +3412,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 有順序的頁面，往前或往後一頁。
 
-- 實作來源（Angular 參考）：Pager・Angular：ccPager
+- 實作來源（Angular 參考）：Pager・[ccPager]
 - 使用時機：說明文件、教學步驟；逐筆看案件
 - 不要用：清單分頁：用分頁；流程進度：用流程步驟
 - 狀態：兩側、第一頁、最後一頁、窄版
@@ -2662,30 +3423,39 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body"><div id="pgr-d"><nav class="pgr" aria-label="上一頁與下一頁"><div class="pgr-l"><a class="pgr-a" rel="prev" href="#" aria-label="上一頁：建立案場"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M15 6l-6 6 6 6"></path></g></svg><b>建立案場</b></a><a class="pgr-a next" rel="next" href="#" aria-label="下一頁：設定告警"><b>設定告警</b><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M9 6l6 6-6 6"></path></g></svg></a></div></nav></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 兩側 Default：箭頭表示方向，文字只寫頁名。React／Vue -->
-<Pager :prev="{ href: '/docs/2', title: '建立案場' }" :next="{ href: '/docs/4', title: '設定告警' }" />
+import { Pager } from '@wucarson/amoebic-react';
 
-<!-- 第一頁 First：沒有上一頁就不顯示；下一頁留在右邊 -->
-<Pager :next="…" />
+{/* 兩側 Default：箭頭表示方向，文字只寫頁名 */}
+<Pager
+  prev={{ href: '/docs/create', title: '建立案場' }}
+  next={{ href: '/docs/alert', title: '設定告警' }}
+/>
 
-<!-- 最後一頁 Last：只有上一頁 -->
-<Pager :prev="…" />
+{/* 第一頁 First：沒有上一頁就不顯示；下一頁留在右邊 */}
+<Pager next={{ href: '/docs/create', title: '建立案場' }} />
 
-<!-- 沒有頁名 No title：改顯示「上一頁」「下一頁」，不會只剩箭頭 -->
-<Pager :prev="{ href: '/cases/11' }" :next="{ href: '/cases/13' }" />
+{/* 最後一頁 Last：只有上一頁 */}
+<Pager prev={{ href: '/docs/alert', title: '設定告警' }} />
 
-<!-- 窄容器 Narrow：上下排列，上一頁在上 -->
-<!-- 自動：依容器寬度 -->
+{/* 沒有頁名 No title：改顯示「上一頁」「下一頁」，不會只剩箭頭 */}
+<Pager prev={{ href: '/cases/11' }} next={{ href: '/cases/13' }} />
+
+{/* 窄容器 Narrow：上下排列，上一頁在上 */}
+<Pager
+  prev={{ href: '/docs/create', title: '建立案場' }}
+  next={{ href: '/docs/alert', title: '設定告警' }}
+/>
 ```
 
 ### 參數
 | 參數 | 型別 | 預設 | 說明 |
 |---|---|---|---|
-| `prev、next` | `{ href, title? }` | `—` | 沒有的那一側不給；沒有 title 時顯示「上一頁」「下一頁」 |
-| `label` | `string` | `'上一頁與下一頁'` | 讀屏名稱 |
-| `onNavigate` | `(direction, event) => void` | `—` | 單頁應用自己換頁（Vue、Angular：navigate） |
+| `prev` | `PagerLink | null` | `—` | 上一頁：href、title 頁名；沒有就不給 |
+| `next` | `PagerLink | null` | `—` | 下一頁：href、title 頁名；沒有就不給 |
+| `label` | `string` | `'上一頁與下一頁'` | 整組的讀屏名稱 |
+| `onNavigate` | `(direction: PagerDirection, e: MouseEvent<HTMLAnchorElement>) => void` | `—` | 點連結時呼叫；Vue、Angular 用 navigate |
 
 ---
 
@@ -2803,7 +3573,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 把值複製到剪貼簿，圖示變勾、提示「已複製」2 秒。
 
-- 實作來源（Angular 參考）：Copy・Angular：ccCopy
+- 實作來源（Angular 參考）：Copy・[ccCopy]
 - 使用時機：案件編號、網址、API 金鑰
 - 不要用：讓人改的值：用輸入欄位
 - 狀態：Default、Hover、Focus、Copied、只有按鈕
@@ -2817,20 +3587,28 @@ this.dialog.open<boolean>(ConfirmDialog, {
       </dl></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 值＋按鈕 Value：值照常顯示，旁邊放小圖示鈕；按鈕名稱寫要複製什麼。React／Vue -->
+import { Copy } from '@wucarson/amoebic-react';
+
+{/* 值＋按鈕 Value：值照常顯示，旁邊放小圖示鈕；按鈕名稱寫要複製什麼 */}
 <Copy value="C-2087" label="案件編號" />
 
-<!-- Angular -->
-<span ccCopy value="C-2087" label="案件編號"></span>
+{/* 只有按鈕 Button only：值已經在旁邊（例：表格欄位） */}
+<Copy value="C-2087" label="案件編號" showValue={false} />
 
-<!-- 只有按鈕 Button only：值已經在旁邊（例：表格欄位） -->
-<Copy value="C-2087" label="案件編號" :show-value="false" />
-
-<!-- 長值 Long：超過寬度加 …，複製時仍是完整的值 -->
-<Copy :value="apiKey" label="API 金鑰" />
+{/* 長值 Long：超過寬度加 …，複製時仍是完整的值 */}
+<Copy value={apiKey} label="API 金鑰" />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `value` | `string` | `—（必填）` | 要複製的內容 |
+| `label` | `string` | `—（必填）` | 複製的是什麼，例：案件編號；按鈕名稱會用到 |
+| `showValue` | `boolean` | `true` | 顯示值；關掉就只有按鈕 |
+| `defaultCopied` | `boolean` | `false` | 一開始就顯示已複製，展示用 |
+| `onCopy` | `(ok: boolean) => void` | `—` | 複製後呼叫，帶入是否成功；Angular 用 (copied) |
 
 ---
 
@@ -2875,7 +3653,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 分類、類型、數量的小標籤；預設中性，不帶狀態意義。
 
-- 實作來源（Angular 參考）：Label・Angular：ccLabel
+- 實作來源（Angular 參考）：Label・span[ccLabel]
 - 使用時機：分類、類型、版本；更新紀錄的新增／改進／修正；旁邊帶數量
 - 不要用：案件、工單狀態：用狀態徽章；要點選來篩選：用篩選標籤
 - 狀態：中性、主色、成功、警告、危險；淡底、外框；小
@@ -2890,26 +3668,36 @@ this.dialog.open<boolean>(ConfirmDialog, {
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 中性 Neutral：預設：分類、類型；可帶圖示與數量。React／Vue -->
-<Label icon="tag" :count="12">前端</Label>
+import { Label } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<span ccLabel icon="tag" [count]="12">前端</span>
+{/* 中性 Neutral：預設：分類、類型；可帶圖示與數量 */}
+<Label icon="tag" count={12}>前端</Label>
 
-<!-- 語氣 Tone：主色、成功、警告、危險：例如更新紀錄的新增、改進、修正、移除 -->
-<Label tone="brand">新增</Label>  <!-- brand／success／warning／danger -->
+{/* 語氣 Tone：主色、成功、警告、危險：例如更新紀錄的新增、改進、修正、移除 */}
+<Label tone="brand">新增</Label>
 
-<!-- 外框 Outline：放在有底色或圖片上時 -->
-<Label variant="outline">v0.15.0</Label>
+{/* 框線 Outline： */}
+<Label variant="outline" tone="danger">停產</Label>
 
-<!-- 小、圓角 Small／Pill：空間很小時；版本、型號 -->
-<Label size="sm" pill>v0.15.0</Label>
+{/* 小、圓角 Small／Pill：空間很小時；版本、型號 */}
+<Label size="sm" pill>測試版</Label>
 
-<!-- 長文字 Truncate：超過寬度以省略號截斷，滑過看完整文字 -->
-<Label :max-width="160">桃園觀音二期太陽能案場（屋頂型）</Label>
+{/* 長文字 Truncate：超過寬度以省略號截斷，滑過看完整文字 */}
+<Label maxWidth={160}>桃園觀音二期太陽能案場</Label>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `tone` | `LabelTone` | `—` | 語氣：neutral、brand、success、warning、danger；沒給是 neutral |
+| `variant` | `'soft' | 'outline'` | `—` | 淡底或框線；沒給是 soft |
+| `size` | `'md' | 'sm'` | `—` | 大小；沒給是 md |
+| `pill` | `boolean` | `false` | 兩端全圓 |
+| `icon` | `IconName` | `—` | 前面的圖示 |
+| `count` | `number | string` | `—` | 後面的數量 |
+| `maxWidth` | `number` | `—` | 最大寬度（px），超過會截斷 |
 
 ---
 
@@ -3001,7 +3789,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 平常是文字，點一下就地變成欄位；一次改一個值。
 
-- 實作來源（Angular 參考）：Editable・Angular：ccEditable
+- 實作來源（Angular 參考）：Editable・span[ccEditable]
 - 使用時機：詳情頁的名稱、備註；表格裡的單一欄位
 - 不要用：好幾個欄位一起存：用表單和儲存按鈕；值很少改又很重要：放到編輯頁
 - 狀態：Default、Hover、Focus、Editing、Saving、Error、Disabled
@@ -3016,23 +3804,53 @@ this.dialog.open<boolean>(ConfirmDialog, {
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 單行 Single line：Enter 存、Esc 取消、離開欄位存。React／Vue -->
-<Editable label="案場名稱" v-model="name" required :maxlength="30" />
+import { Editable } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<span ccEditable label="案場名稱" [(value)]="name" required [maxlength]="30"></span>
+{/* 單行 Single line：Enter 存、Esc 取消、離開欄位存 */}
+<Editable
+  label="案場名稱"
+  value={siteName}
+  onChange={setSiteName}
+/>
 
-<!-- 多行 Multiline：Enter 換行，Ctrl／⌘＋Enter 存；空白時顯示提示字 -->
-<Editable label="備註" v-model="note" multiline placeholder="加上備註" />
+{/* 多行 Multiline：Enter 換行，Ctrl／⌘＋Enter 存；空白時顯示提示字 */}
+<Editable
+  label="備註" multiline placeholder="加上備註"
+  value={note}
+  onChange={setNote}
+/>
 
-<!-- 離開時取消 Cancel on blur：離開欄位不存，只有 Enter 才存 -->
-<Editable label="案場名稱" v-model="name" blur="cancel" />
+{/* 離開時取消 Cancel on blur：離開欄位不存，只有 Enter 才存 */}
+<Editable
+  label="案場名稱" blur="cancel"
+  value={siteName}
+  onChange={setSiteName}
+/>
 
-<!-- 不能編輯 Disabled：就是一般文字，沒有鉛筆 -->
-<Editable label="案場編號" :model-value="code" disabled />
+{/* 不能編輯 Disabled：就是一般文字，沒有鉛筆 */}
+<Editable label="案場編號" value={siteCode} disabled />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 欄位名稱，給讀屏念 |
+| `value` | `string` | `—` | 目前的文字。Vue 用 v-model、Angular 用 [(value)] |
+| `defaultValue` | `string` | `—` | 初始值；不需要自己存狀態時用 |
+| `onChange` | `(v: string) => void` | `—` | 存檔時呼叫，文字有變才會呼叫 |
+| `placeholder` | `string` | `—` | 空白時的提示字 |
+| `multiline` | `boolean` | `false` | 多行輸入；換行後按 Ctrl＋Enter 存檔 |
+| `required` | `boolean` | `false` | 不能空白 |
+| `maxLength` | `number` | `—` | 最多幾個字 |
+| `validate` | `(v: string) => string | null | undefined` | `—` | 檢查內容：有問題就回傳錯誤訊息 |
+| `blur` | `'save' | 'cancel'` | `'save'` | 離開欄位時：save 存檔、cancel 還原 |
+| `saving` | `boolean` | `false` | 儲存中：變淡、不能再點 |
+| `error` | `string` | `—` | 外部的錯誤訊息，例：伺服器拒絕 |
+| `disabled` | `boolean` | `false` | 停用：只顯示文字 |
+| `defaultEditing` | `boolean` | `false` | 一開始就在編輯，展示用 |
+| `defaultDraft` | `string` | `—` | 編輯中的初始文字，展示用 |
 
 ---
 
@@ -3040,7 +3858,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 一排低調按鈕，作用在旁邊的表格、圖表或選取的項目上。
 
-- 實作來源（Angular 參考）：Toolbar、ToolbarButton・Angular：ccToolbar
+- 實作來源（Angular 參考）：Toolbar・ToolbarButton・[ccToolbar]・button[ccToolbarButton]
 - 使用時機：表格、圖表上方的重新整理、匯出、欄位；選取多筆時浮出的操作列；畫布旁的直向工具
 - 不要用：網站導覽：用頂部列、側邊選單；只有一兩個動作：直接放按鈕
 - 狀態：Default、Hover、Focus、Pressed（切換）、Disabled；浮動、直向
@@ -3054,31 +3872,72 @@ this.dialog.open<boolean>(ConfirmDialog, {
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 一般 Default：表格、圖表上方；用分隔線分組。React／Vue -->
+import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson/amoebic-react';
+
+{/* 一般 Default：表格、圖表上方；用分隔線分組 */}
 <Toolbar label="告警列表">
-  <ToolbarButton icon="refresh" label="重新整理" />
-  <ToolbarButton icon="export" label="匯出" />
+  <ToolbarButton icon="refresh" label="重新整理" onClick={reload} />
+  <ToolbarButton icon="export" label="匯出" onClick={exportList} />
+  <ToolbarButton icon="columns" label="欄位" onClick={pickColumns} />
   <ToolbarSeparator />
-  <ToolbarButton icon="list" label="列表檢視" :pressed="view === 'list'" @click="view = 'list'" />
-  <ToolbarButton icon="grid" label="卡片檢視" :pressed="view === 'grid'" @click="view = 'grid'" />
+  <ToolbarButton
+    icon="list" label="列表檢視"
+    pressed={view === 'list'}
+    onPressedChange={() => setView('list')}
+  />
+  <ToolbarButton
+    icon="grid" label="卡片檢視"
+    pressed={view === 'grid'}
+    onPressedChange={() => setView('grid')}
+  />
+  <ToolbarSeparator />
+  <ToolbarButton icon="fullscreen" label="全螢幕" disabled />
 </Toolbar>
-<!-- 單獨的開關：v-model:pressed="on" -->
 
-<!-- Angular -->
-<div ccToolbar label="告警列表">
-  <button ccToolbarButton icon="refresh" label="重新整理" (click)="reload()"></button>
-  <i ccToolbarSeparator></i>
-  <button ccToolbarButton icon="list" label="列表檢視" [(pressed)]="on"></button>
-</div>
+{/* 浮動 Floating：選取多筆時浮出；最前面寫選了幾筆 */}
+<Toolbar label="已選取的告警" floating>
+  <ToolbarText>已選 3 筆</ToolbarText>
+  <ToolbarSeparator />
+  <ToolbarButton icon="user" label="指派" showLabel onClick={assign} />
+  <ToolbarButton icon="export" label="匯出" showLabel onClick={exportList} />
+  <ToolbarButton icon="trash" label="刪除" danger onClick={remove} />
+</Toolbar>
 
-<!-- 浮動 Floating：選取多筆時浮出；最前面寫選了幾筆 -->
-<Toolbar label="已選取的告警" floating><ToolbarText>已選 3 筆</ToolbarText><ToolbarSeparator /><ToolbarButton icon="user" label="指派" show-label />…</Toolbar>
-
-<!-- 直向 Vertical：畫布、地圖旁；方向鍵改用上下 -->
-<Toolbar label="地圖工具" vertical>…</Toolbar>
+{/* 直向 Vertical：畫布、地圖旁；方向鍵改用上下 */}
+<Toolbar label="告警列表" vertical>
+  <ToolbarButton icon="refresh" label="重新整理" onClick={reload} />
+  <ToolbarButton icon="export" label="匯出" onClick={exportList} />
+  <ToolbarButton icon="columns" label="欄位" onClick={pickColumns} />
+  <ToolbarSeparator />
+  <ToolbarButton
+    icon="list" label="列表檢視"
+    pressed={view === 'list'}
+    onPressedChange={() => setView('list')}
+  />
+  <ToolbarButton
+    icon="grid" label="卡片檢視"
+    pressed={view === 'grid'}
+    onPressedChange={() => setView('grid')}
+  />
+  <ToolbarSeparator />
+  <ToolbarButton icon="fullscreen" label="全螢幕" disabled />
+</Toolbar>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 工具列或按鈕的名稱；按鈕預設只給讀屏念 |
+| `floating` | `boolean` | `false` | 浮動：選取多筆時的操作列 |
+| `vertical` | `boolean` | `false` | 直向：方向鍵改用上下 |
+| `icon` | `IconName` | `—` | 按鈕圖示（ToolbarButton） |
+| `showLabel` | `boolean` | `false` | 圖示旁也顯示名稱（ToolbarButton） |
+| `pressed` | `boolean` | `—` | 切換鈕：給了就有按下狀態（ToolbarButton） |
+| `onPressedChange` | `(v: boolean) => void` | `—` | 切換時呼叫（ToolbarButton） |
+| `danger` | `boolean` | `false` | 不能復原的動作，例：刪除（ToolbarButton） |
+| `disabled` | `boolean` | `false` | 停用：不能點，方向鍵仍可移過去（ToolbarButton） |
 
 ---
 
@@ -3118,7 +3977,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 長頁捲過約兩個畫面才浮出，點了回到頂端。
 
-- 實作來源（Angular 參考）：BackToTop・Angular：ccBackToTop
+- 實作來源（Angular 參考）：BackToTop・button[ccBackToTop]
 - 使用時機：長列表、長表單、文件頁；可捲動的區塊（貼在區塊右下角）
 - 不要用：一兩個畫面高的頁面：不用加
 - 狀態：Hidden、Shown、Hover、Focus
@@ -3129,18 +3988,24 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body"><div class="tt-box" id="top-box"><div class="tt-sc" id="top-sc" tabindex="0" aria-label="告警紀錄"><ol class="top-li"><li>A-1042 逆變器溫度過高</li><li>A-1041 通訊中斷 3 分鐘</li><li>A-1040 日照計讀值異常</li><li>A-1039 電表回傳延遲</li><li>A-1038 逆變器重新啟動</li><li>A-1037 直流側絕緣偏低</li><li>A-1036 排程巡檢完成</li><li>A-1035 監控主機更新</li><li>A-1034 風速計校正完成</li><li>A-1033 告警門檻調整</li><li>A-1032 電池櫃溫度回穩</li><li>A-1031 每日報表產出</li><li>A-1030 案場連線恢復</li><li>A-1029 逆變器韌體更新</li></ol></div><button type="button" class="to-top in" aria-label="回到頂端" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l7 7-1.4 1.4-4.6-4.6v11.2h-2V8.3l-4.6 4.6L5 11.5z"></path></svg></button></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 頁面 Page：捲過約兩個畫面才浮出；右下角，手機避開安全區域。React／Vue -->
-<BackToTop />            <!-- 整頁 -->
-<BackToTop :target="listEl" />   <!-- 捲動區 -->
+import { BackToTop } from '@wucarson/amoebic-react';
 
-<!-- Angular -->
-<button ccBackToTop></button>
+{/* 頁面 Page：捲過約兩個畫面才浮出；右下角，手機避開安全區域 */}
+<BackToTop />
 
-<!-- 捲動區 In region：貼在可捲動區塊的右下角，捲過一個區塊高度出現 -->
-<BackToTop :target="listEl" :threshold="1" />
+{/* 捲動區 In region：貼在可捲動區塊的右下角，捲過一個區塊高度出現 */}
+<BackToTop target={list} />
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `target` | `RefObject<HTMLElement | null>` | `—` | 捲動區；沒給就是整頁 |
+| `threshold` | `number` | `target ? 1 : 2` | 捲過幾個畫面高才出現：整頁 2、捲動區 1 |
+| `show` | `boolean` | `—` | 固定顯示或隱藏；沒給就依捲動位置 |
+| `label` | `string` | `'回到頂端'` | 按鈕名稱，給讀屏念 |
 
 ---
 
@@ -3223,7 +4088,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 按 ⌘K／Ctrl+K 打開，用鍵盤找頁面、案件、執行動作。
 
-- 實作來源（Angular 參考）：CommandPalette・Angular：ccCommandPalette
+- 實作來源（Angular 參考）：CommandPalette・[ccCommandPalette]
 - 使用時機：常用的人快速跳頁、找案件；把動作集中成一個入口
 - 不要用：只搜尋一種資料：用搜尋欄位；唯一的入口：每個指令畫面上都要有其他地方能做到
 - 狀態：標準、篩選、載入中、找不到、Active、Pressed
@@ -3234,23 +4099,54 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body"><div class="b3-cmd" id="cmdp-d"><div class="cmdp"><div class="cmdp-q"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm52a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M16 16l4 4" class="icx-ko"></path></mask><mask id="icm52b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask></defs><g class="icx-gl"><circle cx="11" cy="11" r="6.5"></circle></g><circle cx="11" cy="11" r="6.5" class="icx-o icx-b icx-ring"></circle><path d="M16 16l4 4" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="11" cy="11" r="6.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm52a)"></g><g class="icx-fl icx-lin" mask="url(#icm52b)"><path d="M16 16l4 4"></path><circle cx="11" cy="11" r="6.5"></circle></g></svg><input role="combobox" aria-expanded="true" aria-controls="b3c1-l" aria-autocomplete="list" aria-activedescendant="b3c1-o0" aria-label="搜尋指令" placeholder="搜尋頁面、案件或動作…" value=""></div><div class="cmdp-l" role="listbox" id="b3c1-l" aria-label="結果"><div class="cmdp-g" role="group" aria-labelledby="b3c1-g0"><div class="cmdp-h" id="b3c1-g0">最近使用</div><div class="cmdp-o hl" role="option" id="b3c1-o0" aria-selected="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm53a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" class="icx-ko"></path></mask><mask id="icm53b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="3.5" y="7" width="17" height="12.5" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect></g><rect x="3.5" y="7" width="17" height="12.5" rx="2" class="icx-o icx-b"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" class="icx-o icx-d"></path><g class="icx-rim"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm53a)"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm53b)"><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"></path></g></svg><span class="cmdp-t">C-2087 官網改版第二期</span><span class="cmdp-d">案件・資訊部</span></div><div class="cmdp-o" role="option" id="b3c1-o1" aria-selected="false"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm54a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M9 4.5V3.5h6v1M9 13l2 2 4-4" class="icx-ko"></path></mask><mask id="icm54b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><rect x="5.5" y="4.5" width="13" height="16" rx="2" class="icx-o icx-b"></rect><path d="M9 4.5V3.5h6v1M9 13l2 2 4-4" class="icx-o icx-d"></path><g class="icx-rim"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-sol" mask="url(#icm54a)"><rect x="5.5" y="4.5" width="13" height="16" rx="2"></rect></g><g class="icx-fl icx-lin" mask="url(#icm54b)"><path d="M9 4.5V3.5h6v1M9 13l2 2 4-4"></path></g></svg><span class="cmdp-t">D-0998 首頁輪播圖更新</span><span class="cmdp-d">工單・李小美</span></div></div><div class="cmdp-g" role="group" aria-labelledby="b3c1-g1"><div class="cmdp-h" id="b3c1-g1">頁面</div><div class="cmdp-o" role="option" id="b3c1-o2" aria-selected="false"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm55a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm55b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><rect x="4" y="4" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="13" y="4" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="4" y="13" width="7" height="7" rx="1.5" class="icx-kc"></rect><rect x="13" y="13" width="7" height="7" rx="1.5" class="icx-kc"></rect></mask></defs><g class="icx-gl"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><rect x="4" y="4" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="13" y="4" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="4" y="13" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><rect x="13" y="13" width="7" height="7" rx="1.5" class="icx-o icx-b"></rect><g class="icx-rim"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><g class="icx-fl icx-sol" mask="url(#icm55a)"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></g><g class="icx-fl icx-lin" mask="url(#icm55b)"></g></svg><span class="cmdp-t">總覽</span><span class="kbds"><kbd class="kbd">G</kbd><kbd class="kbd">O</kbd></span></div><div class="cmdp-o" role="option" id="b3c1-o3" aria-selected="false"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" class="icx-o icx-d"></path><g class="icx-hl"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></g></svg><span class="cmdp-t">成員績效</span><span class="kbds"><kbd class="kbd">G</kbd><kbd class="kbd">P</kbd></span></div></div><div class="cmdp-g" role="group" aria-labelledby="b3c1-g2"><div class="cmdp-h" id="b3c1-g2">動作</div><div class="cmdp-o" role="option" id="b3c1-o4" aria-selected="false"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" class="icx-o icx-d"></path><g class="icx-hl"><path d="M12 5v14M5 12h14"></path></g></svg><span class="cmdp-t">新增案件</span><span class="kbds"><kbd class="kbd">⌘</kbd><kbd class="kbd">⇧</kbd><kbd class="kbd">N</kbd></span></div><div class="cmdp-o" role="option" id="b3c1-o5" aria-selected="false"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" class="icx-o icx-d"></path><g class="icx-hl"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"></path></g></svg><span class="cmdp-t">重新整理資料</span><span class="kbds"><kbd class="kbd">R</kbd></span></div><div class="cmdp-o dis" role="option" id="b3c1-o6" aria-selected="false" aria-disabled="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm56a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3v5h5M9 13h6M9 17h4" class="icx-ko"></path></mask><mask id="icm56b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" class="icx-o icx-b"></path><path d="M14 3v5h5M9 13h6M9 17h4" class="icx-o icx-d"></path><g class="icx-rim"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-sol" mask="url(#icm56a)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path></g><g class="icx-fl icx-lin" mask="url(#icm56b)"><path d="M14 3v5h5M9 13h6M9 17h4"></path></g></svg><span class="cmdp-t">匯出報表</span><span class="cmdp-d">需要管理員權限</span></div></div></div><div class="cmdp-f" aria-hidden="true"><span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd>移動</span><span><kbd class="kbd">↵</kbd>開啟</span><span><kbd class="kbd">Esc</kbd>關閉</span></div></div></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：⌘K／Ctrl+K 打開；還沒輸入時列出最近使用、頁面、動作；右邊是快捷鍵。React／Vue：hotkey 預設 mod+k，畫面任何地方按都會打開 -->
-<CommandPalette v-model:open="open" :groups="commands" :recent="recent" @select="run" />
-<!-- groups：[{ label, items: [{ id, label, icon?, description?, shortcut?, disabled? }] }] -->
-<!-- Angular -->
-<div ccCommandPalette [(open)]="open" [groups]="commands" (select)="run($event)"></div>
+import { CommandPalette } from '@wucarson/amoebic-react';
 
-<!-- 篩選 Filtered：輸入時篩選名稱與說明，相符的字用標記標出；第一筆自動成為目前這項 -->
-<!-- 預設比對 label＋description；要搜尋遠端資料時改用 @search＋:loading -->
+{/* 標準 Default：⌘K／Ctrl+K 打開；還沒輸入時列出最近使用、頁面、動作；右邊是快捷鍵 */}
+<CommandPalette groups={commands} recent={recent} onSelect={run} />
 
-<!-- 載入中 Loading：搜尋遠端資料時顯示「搜尋中…」 -->
-<CommandPalette :groups="results" :loading="busy" @search="fetchResults" />
+{/* 篩選 Filtered：輸入時篩選名稱與說明，相符的字用標記標出；第一筆自動成為目前這項 */}
+<CommandPalette
+  groups={commands}
+  defaultQuery="官網"
+  onSelect={run}
+/>
 
-<!-- 找不到 Empty：沒有結果時說明下一步 -->
-<!-- 文字可用 empty-text 改 -->
+{/* 載入中 Loading：搜尋遠端資料時顯示「搜尋中…」 */}
+<CommandPalette
+  groups={commands}
+  onSearch={search}
+  loading={busy}
+  onSelect={run}
+/>
+
+{/* 找不到 Empty：沒有結果時說明下一步 */}
+<CommandPalette
+  groups={commands}
+  emptyText="換個關鍵字試試"
+  onSelect={run}
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `groups` | `CommandGroup[]` | `—（必填）` | 每一組：label 標題、items 項目。項目：id、label、icon、description 說明、shortcut 快捷鍵、disabled |
+| `recent` | `CommandItem[]` | `—` | 最近使用，還沒輸入時列在最前面 |
+| `open` | `boolean` | `false` | 是否打開。Vue 用 v-model:open、Angular 用 [(open)] |
+| `defaultOpen` | `boolean` | `false` | 一開始就打開 |
+| `onOpenChange` | `(open: boolean) => void` | `—` | 打開或關閉時呼叫 |
+| `onSelect` | `(item: CommandItem) => void` | `—` | 選了項目時呼叫 |
+| `hotkey` | `string | false` | `'mod+k'` | 打開的快捷鍵；給 false 就不綁 |
+| `inline` | `boolean` | `false` | 直接放在頁面裡，不是對話框 |
+| `query` | `string` | `—` | 由外部控制搜尋字（只有 React） |
+| `defaultQuery` | `string` | `—` | 一開始的搜尋字 |
+| `onSearch` | `(q: string) => void` | `—` | 改成搜尋遠端資料；Vue、Angular 要加 remote |
+| `loading` | `boolean` | `false` | 顯示「搜尋中…」 |
+| `emptyText` | `string` | `'換個關鍵字，或用案件編號搜尋'` | 找不到時的第二行說明 |
+| `footer` | `boolean` | `true` | 底部顯示按鍵說明 |
+| `mac` | `boolean` | `—` | 快捷鍵用 Mac 符號；沒給就依系統 |
 
 ---
 
@@ -3289,7 +4185,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 頁面頂端一整條：全站都要知道的消息、維護預告、正在發生的問題。
 
-- 實作來源（Angular 參考）：Banner・Angular：ccBanner
+- 實作來源（Angular 參考）：Banner・[ccBanner]
 - 使用時機：系統維護預告、新版本上線；影響全站的異常（通訊中斷、資料延遲）
 - 不要用：只和某個區塊有關：用提示訊息；操作結果：用 Toast；要使用者決定：用對話框
 - 狀態：資訊、成功、警告、危險、Default、Hover、Focus、Pressed、不可關閉
@@ -3300,22 +4196,52 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body"><div class="b4-bnr" id="bnr-d"><div class="bnr-w"><div class="bnr warn" role="alert"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm57a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 10v4.5M12 17.5v.5" class="icx-ko"></path></mask><mask id="icm57b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 3.5l9.5 16.5h-19z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 3.5l9.5 16.5h-19z"></path></g><path d="M12 3.5l9.5 16.5h-19z" class="icx-o icx-b"></path><path d="M12 10v4.5M12 17.5v.5" class="icx-o icx-d"></path><g class="icx-rim"><path d="M12 3.5l9.5 16.5h-19z"></path></g><g class="icx-fl icx-sol" mask="url(#icm57a)"><path d="M12 3.5l9.5 16.5h-19z"></path></g><g class="icx-fl icx-lin" mask="url(#icm57b)"><path d="M12 10v4.5M12 17.5v.5"></path></g></svg><p class="bnr-t"><strong>系統維護</strong>12/20（六）02:00–04:00 暫停服務</p><button type="button" class="bnr-a">查看公告</button><button type="button" class="bnr-x" aria-label="關閉公告"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M18 6L6 18M6 6l12 12"></path></g></svg></button></div></div><div class="b4-page"><i></i><i></i><i></i></div></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 資訊 Info：全站都要知道的消息：新版本、功能異動；可關閉。React／Vue -->
-<Banner tone="info" title="新版本" action="看更新內容" dismissible @action="openNotes" @dismiss="hide">戰情室 v2.3 已上線</Banner>
-<!-- Angular -->
-<div ccBanner tone="info" title="新版本" action="看更新內容" dismissible (action)="openNotes()" (dismiss)="hide()">戰情室 v2.3 已上線</div>
+import { Banner } from '@wucarson/amoebic-react';
 
-<!-- 警告 Warning：事先預告會影響使用的事：維護、即將到期 -->
-<Banner tone="warn" title="系統維護" action="查看公告" dismissible>12/20（六）02:00–04:00 暫停服務</Banner>
+{/* 資訊 Info：全站都要知道的消息：新版本、功能異動；可關閉 */}
+<Banner
+  tone="info"
+  heading="新版本"
+  action={{ label: '看更新內容', onClick: openNotes }}
+  dismissible
+>
+  告警可依案場篩選
+</Banner>
 
-<!-- 危險 Danger：正在發生、影響全站的問題；問題解決前不給關閉。不加 dismissible：問題解決後由程式移除，或改成 tone="ok" 的恢復通知 -->
-<Banner tone="danger" title="通訊中斷" action="查看案場">南區案場 6 分鐘沒有回傳資料</Banner>
+{/* 警告 Warning：事先預告會影響使用的事：維護、即將到期 */}
+<Banner
+  tone="warn"
+  heading="系統維護"
+  action={{ label: '查看公告', onClick: openNotes }}
+  dismissible
+>
+  週六凌晨暫停服務
+</Banner>
 
-<!-- 成功 Success：問題解決的通知；看過即可關閉 -->
-<Banner tone="ok" title="已恢復" dismissible>南區案場恢復連線，資料已補齊</Banner>
+{/* 危險 Danger：正在發生、影響全站的問題；問題解決前不給關閉 */}
+<Banner
+  tone="danger"
+  heading="通訊中斷"
+  action={{ label: '查看案場', onClick: openNotes }}
+>
+  南區案場沒有回傳資料
+</Banner>
+
+{/* 成功 Success：問題解決的通知；看過即可關閉 */}
+<Banner tone="success" heading="已恢復" dismissible>資料已補齊</Banner>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `tone` | `BannerTone` | `'info'` | 語氣：info、success、warn、danger |
+| `heading` | `string` | `—` | 前面的粗體標題 |
+| `action` | `{ label: string; onClick: () => void }` | `—` | 一個操作；Vue 用 @action、Angular 用 (act) |
+| `dismissible` | `boolean` | `false` | 可以關閉；danger 一律不給關閉 |
+| `open` | `boolean` | `—` | 由外部控制顯示。Vue 用 v-model:open、Angular 用 [(open)] |
+| `onClose` | `() => void` | `—` | 關閉時呼叫；Vue 用 @close、Angular 用 (closed) |
 
 ---
 
@@ -3323,7 +4249,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 輸入數字：兩側減、加按鈕，可長按連續加減，也能直接輸入。
 
-- 實作來源（Angular 參考）：NumberInput・Angular：ccNumberInput
+- 實作來源（Angular 參考）：NumberInput・[ccNumberInput]
 - 使用時機：門檻、更新頻率、數量等有範圍的數字；常在目前值附近微調
 - 不要用：範圍大、精確值不重要：用滑桿；金額、電話等不會加減的數字：用一般輸入框
 - 狀態：Default、Hover、Focus、Pressed、到上限、Invalid、Disabled、Read-only
@@ -3334,22 +4260,76 @@ this.dialog.open<boolean>(ConfirmDialog, {
 <div class="body"><div class="b4-num" id="num-d"><div class="ff"><div class="ff-l">告警門檻</div><div class="numin"><button type="button" class="num-b dec" tabindex="-1" aria-label="減少"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 12h12"></path></g></svg></button><label class="num-f"><input type="text" inputmode="decimal" role="spinbutton" autocomplete="off" value="90" aria-label="告警門檻" aria-valuemin="50" aria-valuemax="100" aria-valuenow="90" aria-valuetext="90 %" data-step="1"><span class="num-u">%</span></label><button type="button" class="num-b inc" tabindex="-1" aria-label="增加"><svg class="ic icx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" class="icx-o icx-d"></path><g class="icx-hl"><path d="M12 5v14M5 12h14"></path></g></svg></button></div><div class="ff-h"><span>50–100%，超過就發出告警</span></div></div></div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：減、加按鈕夾著數字；長按連續加減；到上下限那顆按鈕停用；單位寫在數字旁。React／Vue -->
-<NumberInput v-model="interval" :min="5" :max="300" :step="5" unit="秒" label="更新頻率" />
-<!-- Angular -->
-<div ccNumberInput [(value)]="interval" [min]="5" [max]="300" [step]="5" unit="秒" label="更新頻率"></div>
+import { NumberInput, FormField } from '@wucarson/amoebic-react';
 
-<!-- 表單欄位 Field：放進表單欄位：標籤、說明、錯誤訊息照表單欄位 -->
-<FormField label="告警門檻" hint="超過就發出告警"><NumberInput v-model="limit" :min="50" :max="100" unit="%" /></FormField>
+{/* 標準 Default：減、加按鈕夾著數字；長按連續加減；到上下限那顆按鈕停用；單位寫在數字旁 */}
+<NumberInput
+  label="更新頻率"
+  min={5}
+  max={300}
+  step={5}
+  unit="秒"
+  value={seconds}
+  onChange={setSeconds}
+/>
 
-<!-- 小數 Decimal：step 決定小數位數；直接輸入時離開欄位會夾回範圍、對齊間距 -->
-<NumberInput v-model="kw" :min="0" :max="10" :step="0.5" unit="kW" label="功率" />
+{/* 表單欄位 Field：放進表單欄位：標籤、說明、錯誤訊息照表單欄位 */}
+<FormField label="告警門檻" help="超過就發出告警" group>
+  <NumberInput
+    label="告警門檻"
+    min={50}
+    max={100}
+    unit="%"
+    value={limit}
+    onChange={setLimit}
+  />
+</FormField>
 
-<!-- 精簡 Small：放在工具列、表格裡，高 32px -->
-<NumberInput size="sm" v-model="pageSize" :min="10" :max="100" :step="10" label="每頁筆數" />
+{/* 小數 Decimal：step 決定小數位數；直接輸入時離開欄位會夾回範圍、對齊間距 */}
+<NumberInput
+  label="功率"
+  min={0}
+  max={10}
+  step={0.5}
+  unit="kW"
+  value={power}
+  onChange={setPower}
+/>
+
+{/* 精簡 Small：放在工具列、表格裡，高 32px */}
+<NumberInput
+  size="sm"
+  label="每頁筆數"
+  min={10}
+  max={100}
+  step={10}
+  value={pageSize}
+  onChange={setPageSize}
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `value` | `number` | `—` | 目前的數字。Vue 用 v-model、Angular 用 [(value)] |
+| `defaultValue` | `number` | `—` | 初始值；不需要自己存狀態時用 |
+| `onChange` | `(v: number) => void` | `—` | 數字變更時呼叫 |
+| `onAdjust` | `(raw: number, value: number) => void` | `—` | 超出範圍被自動調整時呼叫，帶入原本和調整後的數字 |
+| `min` | `number` | `—` | 最小值 |
+| `max` | `number` | `—` | 最大值 |
+| `step` | `number` | `1` | 每次加減多少，也決定小數位數 |
+| `unit` | `string` | `—` | 單位，例：秒、%、kW |
+| `label` | `string` | `—（必填）` | 名稱，給讀屏念 |
+| `size` | `NumSize` | `—` | 沒給是 md；sm 用在工具列、表格內 |
+| `width` | `number` | `—` | 數字寬度（字元數），沒給是 4 |
+| `invalid` | `boolean` | `false` | 錯誤外框 |
+| `disabled` | `boolean` | `false` | 停用：灰底、不能操作 |
+| `readOnly` | `boolean` | `false` | 唯讀：看得到、不能改 |
+| `id` | `string` | `—` | 輸入框 id |
+| `name` | `string` | `—` | 表單欄位名稱；有給才會隨原生表單送出 |
+| `onBlur` | `() => void` | `—` | 焦點離開整個元件時呼叫 |
 
 ---
 
@@ -3385,7 +4365,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 只有圖示的按鈕、縮寫旁的幾個字說明；可帶快捷鍵。
 
-- 實作來源（Angular 參考）：Tooltip・Angular：<span ccTooltip>
+- 實作來源（Angular 參考）：Tooltip・[ccTooltip]
 - 使用時機：只有圖示的按鈕；縮寫、被截斷的文字
 - 不要用：要點的內容或一句以上：用說明氣泡；必讀資訊：直接寫在畫面上
 - 狀態：Hidden、Hover、Focus、Below
@@ -3398,29 +4378,39 @@ this.dialog.open<boolean>(ConfirmDialog, {
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 標準 Default：只有圖示的按鈕：停留 0.5 秒出現在上方，只寫幾個字。React -->
-<Tooltip label="複製連結"><Button variant="outline" icon="copy" aria-label="複製" /></Tooltip>
+import { Button, Tooltip } from '@wucarson/amoebic-react';
 
-<!-- Vue -->
-<Tooltip label="複製連結"><Button variant="outline" icon="copy" aria-label="複製" /></Tooltip>
+{/* 標準 Default：只有圖示的按鈕：停留 0.5 秒出現在上方，只寫幾個字 */}
+<Tooltip label="複製連結">
+  <Button variant="outline" icon="copy" aria-label="複製" />
+</Tooltip>
 
-<!-- Angular -->
-<span ccTooltip="複製連結"><button ccButton variant="outline" icon="copy" aria-label="複製"></button></span>
-<!-- 按鈕仍要有 aria-label：觸控要長按才看得到提示 -->
+{/* 快捷鍵 Shortcut：名稱後面帶按鍵 */}
+<Tooltip label="搜尋" shortcut="/">
+  <Button variant="outline" icon="search" aria-label="搜尋" />
+</Tooltip>
 
-<!-- 快捷鍵 Shortcut：名稱後面帶按鍵 -->
-<Tooltip label="搜尋" shortcut="/">…</Tooltip>
-<!-- Angular：<span ccTooltip="搜尋" shortcut="/">…</span> -->
+{/* 翻到下方 Below：上方空間不夠（頁首工具列）時自動翻到下方 */}
+<Tooltip label="重新整理" shortcut="R" side="bottom">
+  <Button variant="outline" icon="refresh" aria-label="重新整理" />
+</Tooltip>
 
-<!-- 翻到下方 Below：上方空間不夠（頁首工具列）時自動翻到下方 -->
-<Tooltip label="重新整理" shortcut="R" side="bottom">…</Tooltip>
-<!-- 上方放不下時自動換邊；貼齊視窗左右邊時往內推 -->
-
-<!-- 換行 Wrap：最寬 16rem，超過才換行並平均分行 -->
-<!-- 要寫成一句以上：改用說明氣泡 -->
+{/* 換行 Wrap：最寬 16rem，超過才換行並平均分行 */}
+<Tooltip label="依里程碑權重加總並平均分配剩下的比例">
+  <Button variant="outline" icon="eye" aria-label="預覽" />
+</Tooltip>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 提示文字；Angular 寫在 ccTooltip |
+| `shortcut` | `string` | `—` | 後面顯示的快捷鍵 |
+| `side` | `TooltipSide` | `'top'` | 出現的位置：top、bottom；放不下會自動換邊 |
+| `delay` | `number` | `500` | 滑過多久才出現（毫秒） |
+| `defaultOpen` | `boolean` | `false` | 一開始就顯示 |
 
 ---
 
@@ -3428,7 +4418,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 ⓘ 補充說明，只寫重點，不放操作。
 
-- 實作來源（Angular 參考）：app-info-popover・shared/components/info-popover.ts
+- 實作來源（Angular 參考）：InfoPopover・[ccInfoPopover]
 - 使用時機：指標算法、欄位定義
 - 不要用：必讀資訊：直接寫在畫面上
 - 狀態：Hover、Focus、Open、Close
@@ -3443,14 +4433,27 @@ this.dialog.open<boolean>(ConfirmDialog, {
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 關閉 Closed：ⓘ 放在標籤後面 -->
-<app-info-popover label="加權進度：算法">依里程碑權重加總；沒設權重的平均分配。</app-info-popover>
+import { InfoPopover } from '@wucarson/amoebic-react';
 
-<!-- 展開 Open：滑過或點擊打開，只寫重點 -->
-<!-- 滑過 150ms 打開；點擊釘住；Esc 關閉 -->
+{/* 收起時： */}
+<InfoPopover label="加權進度" value="68%">依里程碑權重加總</InfoPopover>
+
+{/* 打開時： */}
+<InfoPopover label="加權進度" value="68%" defaultOpen>
+  依里程碑權重加總
+</InfoPopover>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `label` | `string` | `—（必填）` | 標籤文字，圖示放在它後面 |
+| `value` | `ReactNode` | `—` | 下方的數值，例：68% |
+| `valueNote` | `ReactNode` | `—` | 數值旁的補充 |
+| `defaultOpen` | `boolean` | `false` | 一開始就打開 |
+| `openDelay` | `number` | `150` | 滑過多久才打開（毫秒） |
 
 ---
 
@@ -3458,7 +4461,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 載入時用灰色骨架佔住版面，載完淡入真內容。
 
-- 實作來源（Angular 參考）：app-list-skeleton・shared/components/skeletons.ts
+- 實作來源（Angular 參考）：Skeleton・[ccSkeleton]
 - 使用時機：列表、詳情首次載入
 - 不要用：很快完成的動作：不用骨架
 - 狀態：Shimmer、Fade in
@@ -3475,14 +4478,34 @@ this.dialog.open<boolean>(ConfirmDialog, {
       </div></div>
 ```
 
-### 變體（Angular 寫法，換成 React／Vue 時保留同樣的 class 與 aria）
+### 變體（React 寫法；Vue、Angular 的寫法見展示牆規格頁）
 ```html
-<!-- 載入中 Loading：形狀照實際內容，避免載入後跳動 -->
-<app-skeleton [loading]="loading()">…</app-skeleton>
+import { Skeleton } from '@wucarson/amoebic-react';
 
-<!-- 載入完成 Loaded：淡入實際內容 -->
-<!-- 內容就緒後 loading=false，骨架淡出、內容淡入 -->
+{/* 載入中 Loading：形狀照實際內容，避免載入後跳動 */}
+<Skeleton
+  loading={loading}
+  avatar={{ initial: '李', color: 1 }}
+  title="李小美"
+  subtitle="設計師"
+/>
+
+{/* 載入完成 Loaded：淡入實際內容 */}
+<Skeleton
+  loading={false}
+  avatar={{ initial: '李', color: 1 }}
+  title="李小美"
+  subtitle="設計師"
+/>
 ```
+
+### 參數
+| 參數 | 型別 | 預設 | 說明 |
+|---|---|---|---|
+| `loading` | `boolean` | `—（必填）` | true 顯示骨架；false 顯示內容 |
+| `avatar` | `{ initial: string; color: 1 | 2 | 3 | 4 }` | `—（必填）` | 頭像：initial 文字、color 分類色 |
+| `title` | `string` | `—（必填）` | 第一行，例：姓名 |
+| `subtitle` | `string` | `—` | 第二行，例：職稱 |
 
 ---
 
@@ -3498,7 +4521,7 @@ this.dialog.open<boolean>(ConfirmDialog, {
 
 ### HTML 結構（class 對應 components.css）
 ```html
-<div class="lym" data-ly="blocks" style="--lz: 0.6375; --lh: 540px;"><div class="lym-z" aria-hidden="true"><div class="ly-page"><div class="ly-filters" data-r=".ly-filters"><div class="search" style="width:260px"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm197a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M16 16l4 4" class="icx-ko"></path></mask><mask id="icm197b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask></defs><g class="icx-gl"><circle cx="11" cy="11" r="6.5"></circle></g><circle cx="11" cy="11" r="6.5" class="icx-o icx-b icx-ring"></circle><path d="M16 16l4 4" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="11" cy="11" r="6.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm197a)"></g><g class="icx-fl icx-lin" mask="url(#icm197b)"><path d="M16 16l4 4"></path><circle cx="11" cy="11" r="6.5"></circle></g></svg><span class="ph">搜尋案號、名稱</span></div><div class="ms"><div class="ms-t"><span class="">設計部、研發部</span><span class="ms-n">2</span><svg class="ic icx" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 9l6 6 6-6"></path></g></svg></div></div><div class="ly-tools"><div class="seg sm" style="grid-template-columns:repeat(2,1fr)"><i style="width:calc((100% - 6px) / 2)"></i><span class="on">清單</span><span>看板</span></div></div></div><div class="ly-row" data-r=".ly-row"><span>已選 3 筆</span><div class="ly-tools"><span class="b2">指派</span><span class="b2 dng">刪除</span></div></div><div class="ly-grid" data-r=".ly-grid" data-cols="3"><section class="ly-panel"><p style="margin:0">王小明・12-20 到期</p></section><section class="ly-panel"><ul class="lst" style="width:100%"><li><a class="lit" href="#list-item"><span class="lit-m warn" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm199a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm199b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm199a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm199b)"></g></svg></span><span class="lit-b"><b title="工單 D-0998 明天到期">工單 D-0998 明天到期</b><small>李小美 負責</small></span><span class="lit-t">12-08</span></a></li><li><a class="lit" href="#list-item"><span class="lit-m warn" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm200a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm200b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm200a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm200b)"></g></svg></span><span class="lit-b"><b title="工單 D-1003 後天到期">工單 D-1003 後天到期</b><small>王小明 負責</small></span><span class="lit-t">12-09</span></a></li></ul></section><section class="ly-panel"><h2>快速新增</h2><div class="ly-stack" data-r=".ly-stack" data-gap="3"><div class="ff ">
+<div class="lym" data-ly="blocks" style="--lz: 0.6375; --lh: 540px;"><div class="lym-z" aria-hidden="true"><div class="ly-page"><div class="ly-filters" data-r=".ly-filters"><div class="search" style="width:260px"><svg class="ic icx icx-c" viewBox="0 0 24 24"><defs><mask id="icm226a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M16 16l4 4" class="icx-ko"></path></mask><mask id="icm226b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask></defs><g class="icx-gl"><circle cx="11" cy="11" r="6.5"></circle></g><circle cx="11" cy="11" r="6.5" class="icx-o icx-b icx-ring"></circle><path d="M16 16l4 4" class="icx-o icx-d"></path><g class="icx-rim"><circle cx="11" cy="11" r="6.5"></circle></g><g class="icx-fl icx-sol" mask="url(#icm226a)"></g><g class="icx-fl icx-lin" mask="url(#icm226b)"><path d="M16 16l4 4"></path><circle cx="11" cy="11" r="6.5"></circle></g></svg><span class="ph">搜尋案號、名稱</span></div><div class="ms"><div class="ms-t"><span class="">設計部、研發部</span><span class="ms-n">2</span><svg class="ic icx" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" class="icx-o icx-d"></path><g class="icx-hl"><path d="M6 9l6 6 6-6"></path></g></svg></div></div><div class="ly-tools"><div class="seg sm" style="grid-template-columns:repeat(2,1fr)"><i style="width:calc((100% - 6px) / 2)"></i><span class="on">清單</span><span>看板</span></div></div></div><div class="ly-row" data-r=".ly-row"><span>已選 3 筆</span><div class="ly-tools"><span class="b2">指派</span><span class="b2 dng">刪除</span></div></div><div class="ly-grid" data-r=".ly-grid" data-cols="3"><section class="ly-panel"><p style="margin:0">王小明・12-20 到期</p></section><section class="ly-panel"><ul class="lst" style="width:100%"><li><a class="lit" href="#list-item"><span class="lit-m warn" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm228a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm228b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm228a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm228b)"></g></svg></span><span class="lit-b"><b title="工單 D-0998 明天到期">工單 D-0998 明天到期</b><small>李小美 負責</small></span><span class="lit-t">12-08</span></a></li><li><a class="lit" href="#list-item"><span class="lit-m warn" aria-hidden="true"><svg class="ic icx icx-c" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="icm229a" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect></mask><mask id="icm229b" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"></rect><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-kc"></path></mask></defs><g class="icx-gl"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" class="icx-o icx-b"></path><g class="icx-rim"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-sol" mask="url(#icm229a)"><path d="M12 7.5V12l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></g><g class="icx-fl icx-lin" mask="url(#icm229b)"></g></svg></span><span class="lit-b"><b title="工單 D-1003 後天到期">工單 D-1003 後天到期</b><small>王小明 負責</small></span><span class="lit-t">12-09</span></a></li></ul></section><section class="ly-panel"><h2>快速新增</h2><div class="ly-stack" data-r=".ly-stack" data-gap="3"><div class="ff ">
       <div class="ff-l">工單名稱<span class="req">*</span><span class="ff-e">尚未填寫</span></div>
       <div class="ff-i"><span class="ph">例如：機房巡檢</span></div>
       <div class="ff-h"><span>顯示在工單列表與通知</span><span class="cnt">0 / 50</span></div>

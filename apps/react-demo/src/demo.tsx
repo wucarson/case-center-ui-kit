@@ -9,7 +9,7 @@ import { Gauge, Meter, Sparkline, StatTrend } from '@wucarson/amoebic-react';
 import { Accordion, Breadcrumb, Busy, Drawer, Progress, ProgressRing, RangeSlider, Slider, Spinner } from '@wucarson/amoebic-react';
 import { Copy, Countdown, DataList, Heatmap, Highlight, Kbd, Mark, Odometer, Uptime } from '@wucarson/amoebic-react';
 import { CommandPalette, Splitter, Tree } from '@wucarson/amoebic-react';
-import { AlertList, RefreshStatus, StatusGrid } from '@wucarson/amoebic-react';
+import { AccountMenu, AlertList, SoundToggle, RefreshStatus, StatusGrid } from '@wucarson/amoebic-react';
 import { Avatar, Card, Code, CodeBlock, FileList, Link, Pager, Toc } from '@wucarson/amoebic-react';
 import { Banner, NumberInput, ScrollArea } from '@wucarson/amoebic-react';
 import { BackToTop, CardSection, CardSections, Divider, Editable, Expand, Label, Toolbar, ToolbarButton, ToolbarSeparator, ToolbarText } from '@wucarson/amoebic-react';
@@ -109,6 +109,8 @@ const RENDER: Record<string, ComponentType<any>> = {
   uptime: Uptime,
   'status-grid': StatusGrid,
   'alert-list': AlertList,
+  'sound-toggle': SoundToggle,
+  'account-menu': AccountMenu,
   'refresh-status': RefreshStatus,
   // 內容與導覽：btn＝按鈕文字；before／after＝句子前後的文字；click＝可點
   card: ({ body, act, foot, ...p }: any) => <Card {...p} actions={act && <Button variant="outline">{act}</Button>} footer={foot && <Button variant="outline">{foot}</Button>}>{body}</Card>,

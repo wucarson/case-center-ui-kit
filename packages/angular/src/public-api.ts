@@ -53,6 +53,8 @@ export * from './back-to-top';
 export * from './statusgrid';
 export * from './alertlist';
 export * from './refreshstatus';
+export * from './sound';
+export * from './account';
 export * from './card';
 export * from './link';
 export * from './avatar';

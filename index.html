@@ -2432,6 +2432,7 @@ textarea.edt-f { resize: none; field-sizing: content; min-height: 0; }
 .hm-s { position: relative; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 2px; margin: -2px; }
 .hm-x { display: grid; grid-auto-flow: column; grid-auto-columns: var(--hm-s); gap: var(--hm-g); height: 16px; margin-bottom: 4px; white-space: nowrap; }
 .hm { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--hm-rows), var(--hm-s)); grid-auto-columns: var(--hm-s); gap: var(--hm-g); width: max-content; margin: 0; padding: 0; list-style: none; }
+.hm-x > span { width: 0; }   /* 字可超出格子，不把欄撐寬 */
 .hm-w.fill :is(.hm, .hm-x) { grid-auto-columns: minmax(var(--hm-s), 1fr); width: auto; min-width: max-content; }
 :is(.hm > li, .hm-lg i) { border-radius: 3px; background: var(--soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent); }
 :is(.hm > li, .hm-lg i).l1 { background: color-mix(in srgb, var(--gb) 28%, var(--soft)); }
@@ -2918,6 +2919,9 @@ dialog.cmdp-dl > .cmdp { max-height: 76vh; }
 
 /* 統計卡、趨勢統計卡：右上角圖示（選用）：32px 淡色底塊＋18px 圖示，不佔內容的位置；重點卡用淡主色；不用紅綠（紅綠只留給變化值） */
 .stat:has(> .st-ic) { position: relative; }
+/* 右上有圖示又有趨勢線：趨勢線往下移；卡片較窄時改放到數字下方，都不和圖示重疊 */
+@container (min-width: 231px) { .stat:has(> .st-ic) .st-m .spk { height: 22px; margin-bottom: -10px; } }
+@container (max-width: 230px) { .stat:has(> .st-ic) .st-m { display: block; } .stat:has(> .st-ic) .st-m .spk { width: 100%; margin: 2px 0 4px; } }
 .stat:has(> .st-ic) > span:first-child { padding-right: 40px; }
 .st-ic { position: absolute; top: 12px; right: 14px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--muted); }
 .st-ic > .ic { width: 18px; height: 18px; }
@@ -3591,6 +3595,12 @@ a.sd-it { text-decoration: none; }   /* 有網址的項目是 <a>，外觀和沒
 .pk-g.fit .sp-pv > .chips { align-self: center; }
 #detail.tier .sp-pick .pk-g.fit .sp-pv > :not(.seg) { white-space: normal; }
 @media (min-width: 1101px) { #detail.tier .sp-pick + * .sp-grid.st { display: flex; flex-wrap: wrap; } #detail.tier .sp-pick + * .sp-grid.st > .sp-t { flex: 1 1 calc((100% - (var(--w) - 1) * 12px) / var(--w) - .5px); } }   /* 狀態最後一列不足時撐滿 */
+#detail.tier .sp-pv > .stats, #detail.tier .sp-pv > div > .stats { align-self: start; }   /* 同列較高時卡片不跟著拉長 */
+.pk-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; color: var(--ink); font-size: 14px; line-height: 20px; }
+.pk-card .wx-plot, .pk-card .wx-rg { min-height: 110px; }
+@container (max-width: 260px) { .wx-now { gap: 6px; } .wx-now > .wxi { width: 28px; height: 28px; } .wx-now > b { font-size: calc(36px * var(--fs-k) * var(--rk, 1)); } .wx-now > span { font-size: calc(14px * var(--fs-k) * var(--rk, 1)); } .wx-ns b { font-size: calc(15px * var(--fs-k) * var(--rk, 1)); } .wx-ns span:not(.wx-tag) { font-size: calc(13px * var(--fs-k) * var(--rk, 1)); white-space: normal; } .wx-ns .wx-tag { padding: 1px 6px !important; white-space: normal; } }   /* 最窄的手機：縮小數字，不超出卡片 */
+.pk-card { container-type: inline-size; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.pk-np { margin: 0; color: var(--muted); font-size: 13px; line-height: 20px; }
 .pk-x { margin: 0; padding: 8px 10px; font-size: 12px; line-height: 18px; }
 #detail.tier .sp-pick .sp-t.bx > .sp-cap .doc-tag { background: var(--card); color: var(--ink); font-size: 13px; }
 .sp-pick .sp-t.bx { display: flex; flex-direction: column; }
@@ -3643,7 +3653,7 @@ a.sd-it { text-decoration: none; }   /* 有網址的項目是 <a>，外觀和沒
 #detail.tier .api td:nth-child(2) code { overflow-wrap: anywhere; }   /* 長型別要能換行 */
 #detail.tier .sp-pv > .pk-fill { width: 100%; } .pk-fill > * { width: 100% !important; max-width: none !important; }   /* 樣本填滿整格 */
 .pk-say { display: flex; align-items: center; gap: 4px; min-width: 0; } .pk-say.col { flex-direction: column; align-items: stretch; gap: 12px; width: 100%; } .pk-say > span { min-width: 0; color: var(--muted); font-size: 13px; line-height: 20px; white-space: normal; }
-#detail.tier :is(.sp-pick, .sp-pick + *) .sp-t.bx > .sp-pv > :is(.ip, .alm-w, .dl-d, .frs) { white-space: normal; }   /* 內文要能換行，只有按鈕不換行 */
+#detail.tier :is(.sp-pick, .sp-pick + *) .sp-t.bx > .sp-pv > :is(.ip, .alm-w, .dl-d, .frs, .xpd) { white-space: normal; }   /* 內文要能換行，只有按鈕不換行 */
 #detail.tier .sp-pv:has(> .ip .ip-p.show) { padding-bottom: 24px; }
 #detail.tier .sp-pv > .dl-d { box-shadow: var(--shadow-pop); }   /* 展示時陰影不蓋到隔壁格 */
 #detail.tier .sp-pick + * .sp-pv > div[style*="justify-content:center"], #detail.tier .pk-g .sp-pv > div[style*="justify-content:center"] { justify-content: flex-start !important; }
@@ -6256,7 +6266,7 @@ window.B2 = (() => {
     const max = Math.max(...vals.map((x) => x[2]));
     const DAY = '一二三四五六日';
     const lis = vals.map(([h, r, v], i) => '<li class="l' + lvl(v, max) + (o.hv === i ? ' hv' : '') + '"><span class="sr-t">週' + DAY[r] + ' ' + h + ' 時・' + v + ' 件</span></li>').join('').replace(/ class="l0"/g, '');
-    const xlab = [0, 6, 12, 18].map((h) => '<span style="grid-column:' + (h + 1) + '">' + h + ' 時</span>').join('');
+    const xlab = [0, 6, 12, 18].map((h) => '<span style="grid-column:' + (h + 1) + '">' + h + ' 時</span>').join('') + '<span style="grid-column:24"></span>';   // 最後一欄留空：欄數和格子一樣，標籤才對得準
     return hmWrap('fill' + (o.cls ? ' ' + o.cls : ''), [...DAY], xlab, o.label || '近 4 週各時段平均工單量', lis);
   };
 
@@ -12745,12 +12755,307 @@ void main(){
       ['檢視切換', 'View switcher', '表示の切り替え', 'สลับมุมมอง', 'Ansichtswechsel'],
       ['動作按鈕', 'Action button', '操作ボタン', 'ปุ่มคำสั่ง', 'Aktionsknopf'],
       ['送出鈕', 'Submit button', '送信ボタン', 'ปุ่มส่ง', 'Senden-Knopf'],
+      ['三個指標', 'Three metrics', '3 つの指標', 'สามตัวชี้วัด', 'Drei Kennzahlen'],
+      ['兩個指標', 'Two metrics', '2 つの指標', 'สองตัวชี้วัด', 'Zwei Kennzahlen'],
+      ['放在卡片裡', 'Inside a card', 'カードの中', 'ในการ์ด', 'In einer Karte'],
+      ['加圖示', 'With icons', 'アイコン付き', 'มีไอคอน', 'Mit Symbolen'],
+      ['總數在前', 'Total first', '合計を先頭に', 'ยอดรวมก่อน', 'Summe zuerst'],
+      ['本月工時', 'Hours this month', '今月の工数', 'ชั่วโมงเดือนนี้', 'Stunden im Monat'],
+      ['工程部', 'Engineering', 'エンジニアリング部', 'ฝ่ายวิศวกรรม', 'Technik'],
+      ['2–4 個數字：label 名稱、value 數值、unit 單位、hot 重點（主色）、icon 圖示', '2–4 figures: label name, value, unit, hot highlight (primary color), icon', '2〜4 個の数字：label 名称、value 数値、unit 単位、hot 重点（主色）、icon アイコン', 'ตัวเลข 2–4 ค่า: label ชื่อ, value ค่า, unit หน่วย, hot จุดเน้น (สีหลัก), icon ไอคอน', '2–4 Zahlen: label Name, value Wert, unit Einheit, hot Hervorhebung (Primärfarbe), icon Symbol'],
+      ['第一張是總數、後面是組成；放不下一排時總數佔滿一列', 'The first card is the total, the rest are its parts; the total takes a full row when they do not fit', '先頭が合計、残りは内訳。1 行に収まらないときは合計が 1 行を使う', 'การ์ดแรกคือยอดรวม ที่เหลือคือส่วนย่อย หากไม่พอดีหนึ่งแถว ยอดรวมจะเต็มแถว', 'Erste Karte ist die Summe, danach die Teile; bei Platzmangel füllt die Summe eine Zeile'],
+      ['第一次顯示時數字滾上來，之後數字變動時滾動更新', 'Numbers roll in on first display and roll again when they change', '初回表示で数字が回転し、その後の変化でも回転する', 'ตัวเลขเลื่อนขึ้นเมื่อแสดงครั้งแรก และเลื่อนอีกเมื่อค่าเปลี่ยน', 'Zahlen rollen beim ersten Anzeigen und bei jeder Änderung'],
+      ['指標卡', 'Metric cards', '指標カード', 'การ์ดตัวชี้วัด', 'Kennzahlkarten'],
+      ['重點數字', 'Key figures', '重要な数字', 'ตัวเลขสำคัญ', 'Schlüsselzahlen'],
+      ['描述清單', 'Description list', '説明リスト', 'รายการคำอธิบาย', 'Beschreibungsliste'],
+      ['跳動數字', 'Odometer', '回転する数字', 'ตัวเลขเลื่อน', 'Rollende Zahl'],
+      ['第一個是重點數字', 'The first one is the key figure', '先頭が重点の数字', 'ตัวแรกคือตัวเลขสำคัญ', 'Die erste Zahl ist die wichtigste'],
+      ['兩張平均分寬', 'Two cards share the width', '2 枚で幅を等分', 'สองใบแบ่งความกว้างเท่ากัน', 'Zwei Karten teilen die Breite'],
+      ['自動改成淡底', 'Switches to a light fill', '自動で淡い背景になる', 'เปลี่ยนเป็นพื้นอ่อนอัตโนมัติ', 'Wechselt zu hellem Grund'],
+      ['標題相近時幫助分辨', 'Helps tell similar titles apart', '似た見出しを見分けやすい', 'ช่วยแยกหัวข้อที่คล้ายกัน', 'Hilft bei ähnlichen Titeln'],
+      ['總數在前組成在後', 'Total first, parts after', '合計が先、内訳が後', 'ยอดรวมก่อน ส่วนย่อยทีหลัง', 'Erst Summe, dann Teile'],
+      ['一層層的資料：展開瀏覽、選一個或勾多個。', 'Layered data: browse by expanding, pick one or check several.', '階層のあるデータ：展開して見る、1 つ選ぶ、複数選ぶ。', 'ข้อมูลหลายชั้น: ขยายดู เลือกหนึ่งรายการ หรือเลือกหลายรายการ', 'Daten in Ebenen: aufklappen, eines wählen oder mehrere ankreuzen.'],
+      ['北區案場', 'North sites', '北部サイト', 'ไซต์ภาคเหนือ', 'Standorte Nord'],
+      ['主變壓器 TR-1', 'Main transformer TR-1', '主変圧器 TR-1', 'หม้อแปลงหลัก TR-1', 'Haupttransformator TR-1'],
+      ['饋線 F-12', 'Feeder F-12', 'フィーダー F-12', 'สายป้อน F-12', 'Abgang F-12'],
+      ['電池櫃 B-01', 'Battery cabinet B-01', '蓄電池盤 B-01', 'ตู้แบตเตอรี่ B-01', 'Batterieschrank B-01'],
+      ['逆變器 INV-3', 'Inverter INV-3', 'インバーター INV-3', 'อินเวอร์เตอร์ INV-3', 'Wechselrichter INV-3'],
+      ['中區案場', 'Central sites', '中部サイト', 'ไซต์ภาคกลาง', 'Standorte Mitte'],
+      ['四號變電站', 'Substation 4', '第 4 変電所', 'สถานีไฟฟ้า 4', 'Umspannwerk 4'],
+      ['五號儲能站', 'Storage site 5', '第 5 蓄電所', 'สถานีกักเก็บพลังงาน 5', 'Speicherwerk 5'],
+      ['東區案場（建置中）', 'East sites (being built)', '東部サイト（建設中）', 'ไซต์ภาคตะวันออก (กำลังก่อสร้าง)', 'Standorte Ost (im Bau)'],
+      ['只有名稱', 'Names only', '名前のみ', 'เฉพาะชื่อ', 'Nur Namen'],
+      ['公告', 'Notices', 'お知らせ', 'ประกาศ', 'Mitteilungen'],
+      ['操作手冊', 'User manual', '操作マニュアル', 'คู่มือการใช้งาน', 'Bedienungsanleitung'],
+      ['常見問題', 'FAQ', 'よくある質問', 'คำถามที่พบบ่อย', 'Häufige Fragen'],
+      ['每一項：id、label 名稱、icon 圖示、status 狀態點、count 數量、children 下一層、disabled 停用、lazy 展開時才載入', 'Each item: id, label name, icon, status dot, count, children for the next level, disabled, lazy loads when expanded', '各項目：id、label 名称、icon アイコン、status 状態の点、count 件数、children 下の階層、disabled 無効、lazy 展開時に読み込む', 'แต่ละรายการ: id, label ชื่อ, icon ไอคอน, status จุดสถานะ, count จำนวน, children ชั้นถัดไป, disabled ปิดใช้, lazy โหลดเมื่อขยาย', 'Je Eintrag: id, label Name, icon Symbol, status Statuspunkt, count Anzahl, children nächste Ebene, disabled gesperrt, lazy lädt beim Aufklappen'],
+      ['整個清單的名稱，給讀屏念', 'Name of the whole list, read by screen readers', 'リスト全体の名前（読み上げ用）', 'ชื่อของรายการทั้งหมด สำหรับโปรแกรมอ่านหน้าจอ', 'Name der ganzen Liste für Screenreader'],
+      ['選中的 id；Vue 用 v-model:selected、Angular 用 [(selected)]', 'Selected id; v-model:selected in Vue, [(selected)] in Angular', '選択中の id。Vue は v-model:selected、Angular は [(selected)]', 'id ที่เลือก Vue ใช้ v-model:selected, Angular ใช้ [(selected)]', 'Gewählte id; Vue: v-model:selected, Angular: [(selected)]'],
+      ['一開始選中的 id（只有 React）', 'Id selected at first (React only)', '最初に選択する id（React のみ）', 'id ที่เลือกตอนเริ่ม (เฉพาะ React)', 'Anfangs gewählte id (nur React)'],
+      ['展開的 id；Vue 用 v-model:expanded、Angular 用 [(expanded)]', 'Expanded ids; v-model:expanded in Vue, [(expanded)] in Angular', '展開中の id。Vue は v-model:expanded、Angular は [(expanded)]', 'id ที่ขยาย Vue ใช้ v-model:expanded, Angular ใช้ [(expanded)]', 'Aufgeklappte ids; Vue: v-model:expanded, Angular: [(expanded)]'],
+      ['一開始展開的 id（只有 React）', 'Ids expanded at first (React only)', '最初に展開する id（React のみ）', 'id ที่ขยายตอนเริ่ม (เฉพาะ React)', 'Anfangs aufgeklappte ids (nur React)'],
+      ['展開或收合時呼叫', 'Called when expanded or collapsed', '展開・折りたたみ時に呼ばれる', 'เรียกเมื่อขยายหรือยุบ', 'Beim Auf- oder Zuklappen aufgerufen'],
+      ['每一項前面加核取方塊', 'Checkbox in front of every item', '各項目の前にチェックボックスを付ける', 'มีช่องทำเครื่องหมายหน้าทุกรายการ', 'Kontrollkästchen vor jedem Eintrag'],
+      ['勾選的最下層 id；Vue 用 v-model:checked、Angular 用 [(checked)]', 'Checked lowest-level ids; v-model:checked in Vue, [(checked)] in Angular', 'チェックした最下層の id。Vue は v-model:checked、Angular は [(checked)]', 'id ชั้นล่างสุดที่เลือก Vue ใช้ v-model:checked, Angular ใช้ [(checked)]', 'Angekreuzte ids der untersten Ebene; Vue: v-model:checked, Angular: [(checked)]'],
+      ['一開始勾選的 id（只有 React）', 'Ids checked at first (React only)', '最初にチェックする id（React のみ）', 'id ที่ทำเครื่องหมายตอนเริ่ม (เฉพาะ React)', 'Anfangs angekreuzte ids (nur React)'],
+      ['勾選改變時呼叫', 'Called when the checked items change', 'チェックが変わると呼ばれる', 'เรียกเมื่อรายการที่เลือกเปลี่ยน', 'Bei geänderter Auswahl aufgerufen'],
+      ['正在載入下一層的 id，顯示轉圈', 'Ids whose next level is loading; shows a spinner', '下の階層を読み込み中の id。スピナーを表示', 'id ที่กำลังโหลดชั้นถัดไป แสดงวงหมุน', 'ids, deren nächste Ebene lädt; zeigt einen Spinner'],
+      ['第一次展開 lazy 項目時呼叫；Vue、Angular 用 load', 'Called when a lazy item is first expanded; load in Vue and Angular', 'lazy 項目を初めて展開したときに呼ばれる。Vue、Angular は load', 'เรียกเมื่อขยายรายการ lazy ครั้งแรก Vue และ Angular ใช้ load', 'Beim ersten Aufklappen eines lazy-Eintrags; in Vue und Angular load'],
+      ['階層清單', 'Hierarchy list', '階層リスト', 'รายการแบบลำดับชั้น', 'Hierarchieliste'],
+      ['樹狀選單', 'Tree menu', 'ツリーメニュー', 'เมนูแบบต้นไม้', 'Baummenü'],
+      ['案場', 'Sites', 'サイト', 'ไซต์งาน', 'Standorte'],
+      ['要匯出的案場', 'Sites to export', '書き出すサイト', 'ไซต์ที่จะส่งออก', 'Zu exportierende Standorte'],
+      ['文件分類', 'Document types', '文書の分類', 'หมวดเอกสาร', 'Dokumentarten'],
+      ['點箭頭展開下一層', 'Click the arrow to open the next level', '矢印で下の階層を開く', 'คลิกลูกศรเพื่อเปิดชั้นถัดไป', 'Pfeil öffnet die nächste Ebene'],
+      ['勾上層等於勾全部', 'Checking a parent checks all below', '上を選ぶと下も全部選ぶ', 'เลือกชั้นบนเท่ากับเลือกทั้งหมด', 'Oben ankreuzen wählt alles darunter'],
+      ['巡檢範圍', 'Inspection scope', '点検範囲', 'ขอบเขตการตรวจ', 'Prüfumfang'],
+      ['沒有圖示和狀態時', 'When there are no icons or statuses', 'アイコンと状態がないとき', 'เมื่อไม่มีไอคอนและสถานะ', 'Ohne Symbole und Status'],
+      ['一列一筆：圖示＋標題＋說明＋時間或一個操作；未讀用淡底加圓點。', 'One item per row: icon, title, text, and a time or one action; unread rows get a light fill and a dot.', '1 行に 1 件：アイコン＋見出し＋説明＋時刻または操作 1 つ。未読は淡い背景と点。', 'หนึ่งแถวต่อหนึ่งรายการ: ไอคอน หัวข้อ คำอธิบาย และเวลาหรือปุ่มหนึ่งปุ่ม ยังไม่อ่านมีพื้นอ่อนและจุด', 'Ein Eintrag pro Zeile: Symbol, Titel, Text und Zeit oder eine Aktion; Ungelesenes mit hellem Grund und Punkt.'],
+      ['王小明 指派工單 D-1024 給你', 'Emily Carter assigned D-1024 to you', '佐藤 美咲さんが D-1024 を割り当てました', 'ชลธิชา มอบหมาย D-1024 ให้คุณ', 'Lena Fischer hat Ihnen D-1024 zugewiesen'],
+      ['機房設備巡檢・明天 10:00 前完成', 'Server room check · due tomorrow 10:00', 'サーバー室点検 · 明日 10:00 まで', 'ตรวจห้องเซิร์ฟเวอร์ · ภายในพรุ่งนี้ 10:00', 'Serverraum-Prüfung · bis morgen 10:00'],
+      ['案件 C-2087 已結案', 'Case C-2087 closed', '案件 C-2087 が完了', 'ปิดคดี C-2087 แล้ว', 'Fall C-2087 abgeschlossen'],
+      ['陳大文 完成驗收', 'Daniel Brooks accepted the work', '高橋 大輝さんが検収しました', 'ภูวดล ตรวจรับแล้ว', 'Ben Schneider hat abgenommen'],
+      ['工單 D-0998 明天到期', 'Work order D-0998 is due tomorrow', '作業指示 D-0998 は明日が期限', 'ใบงาน D-0998 ครบกำหนดพรุ่งนี้', 'Auftrag D-0998 ist morgen fällig'],
+      ['李小美 負責', 'Owner: Olivia Reed', '担当：鈴木 彩花', 'ผู้รับผิดชอบ: อรอุมา', 'Zuständig: Anna Weber'],
+      ['昨天', 'Yesterday', '昨日', 'เมื่อวาน', 'Gestern'],
+      ['12 月系統維護公告', 'December maintenance notice', '12 月のメンテナンスのお知らせ', 'ประกาศบำรุงรักษาเดือนธันวาคม', 'Wartungshinweis für Dezember'],
+      ['12-20（六）22:00–24:00 暫停服務，期間無法登入與送出表單，請提早完成作業。', 'Out of service on Sat 12-20, 22:00–24:00. You cannot sign in or submit forms, so please finish early.', '12-20（土）22:00–24:00 はサービス停止。ログインと送信ができないため、早めに作業を終えてください。', 'หยุดให้บริการ ส. 12-20 เวลา 22:00–24:00 เข้าสู่ระบบและส่งฟอร์มไม่ได้ โปรดทำงานให้เสร็จก่อน', 'Sa 12-20, 22:00–24:00 außer Betrieb. Anmelden und Absenden sind nicht möglich; bitte vorher fertig werden.'],
+      ['年終盤點作業說明', 'Year-end stocktaking guide', '年末棚卸の案内', 'คู่มือตรวจนับสิ้นปี', 'Hinweise zur Jahresinventur'],
+      ['各部門請在 12-27 前完成盤點表。', 'Please complete the stocktaking sheet by 12-27.', '各部門は 12-27 までに棚卸表を記入してください。', 'โปรดกรอกแบบตรวจนับภายใน 12-27', 'Bitte füllen Sie die Inventurliste bis 12-27 aus.'],
+      ['有操作', 'With an action', '操作付き', 'มีปุ่มคำสั่ง', 'Mit Aktion'],
+      ['陳大文 邀請你加入專案「北區機房」', 'Daniel Brooks invited you to “North server room”', '高橋 大輝さんから「北部サーバー室」への招待', 'ภูวดล เชิญคุณเข้าร่วม “ห้องเซิร์ฟเวอร์เหนือ”', 'Ben Schneider lädt Sie zu „Serverraum Nord“ ein'],
+      ['接受', 'Accept', '承諾', 'ตอบรับ', 'Annehmen'],
+      ['李小美 請你審核工時', 'Olivia Reed asks you to review hours', '鈴木 彩花さんから工数の確認依頼', 'อรอุมา ขอให้คุณตรวจชั่วโมงงาน', 'Anna Weber bittet um Prüfung der Stunden'],
+      ['審核', 'Review', '審査', 'ตรวจสอบ', 'Prüfen'],
+      ['未讀', 'Unread', '未読', 'ยังไม่อ่าน', 'Ungelesen'],
+      ['目前這筆', 'Current item', '現在の項目', 'รายการปัจจุบัน', 'Aktueller Eintrag'],
+      ['標題；單行，太長會省略', 'Title; one line, cut off when too long', '見出し。1 行で、長いと省略', 'หัวข้อ บรรทัดเดียว ยาวเกินจะถูกย่อ', 'Titel; einzeilig, zu lange Texte werden gekürzt'],
+      ['說明，最多兩行', 'Text, up to two lines', '説明。最大 2 行', 'คำอธิบาย ไม่เกินสองบรรทัด', 'Text, höchstens zwei Zeilen'],
+      ['右側的時間', 'Time on the right', '右側の時刻', 'เวลาด้านขวา', 'Zeit rechts'],
+      ['圖示底色：neutral、info、ok、warn、danger', 'Icon background: neutral, info, ok, warn, danger', 'アイコンの背景色：neutral、info、ok、warn、danger', 'สีพื้นไอคอน: neutral, info, ok, warn, danger', 'Symbolgrund: neutral, info, ok, warn, danger'],
+      ['換成自己的內容，例：頭像；Vue 用 lead 插槽、Angular 用 lead 屬性', 'Your own content instead, e.g. an avatar; lead slot in Vue, lead attribute in Angular', '独自の内容に置き換える（例：アバター）。Vue は lead スロット、Angular は lead 属性', 'ใส่เนื้อหาของคุณเอง เช่น รูปแทนตัว Vue ใช้ช่อง lead, Angular ใช้แอตทริบิวต์ lead', 'Eigener Inhalt, z. B. Avatar; Vue: Slot lead, Angular: Attribut lead'],
+      ['整列可點時的連結；有 action 時整列不可點', 'Link when the whole row is clickable; not clickable when action is set', '行全体を押せるときのリンク。action があると行は押せない', 'ลิงก์เมื่อคลิกได้ทั้งแถว ถ้ามี action จะคลิกทั้งแถวไม่ได้', 'Link, wenn die ganze Zeile klickbar ist; mit action nicht klickbar'],
+      ['點整列時呼叫', 'Called when the row is clicked', '行を押すと呼ばれる', 'เรียกเมื่อคลิกแถว', 'Beim Klick auf die Zeile aufgerufen'],
+      ['右側按鈕的文字', 'Text of the button on the right', '右側ボタンの文字', 'ข้อความบนปุ่มด้านขวา', 'Text des Knopfs rechts'],
+      ['按右側按鈕時呼叫；Vue 用 @action、Angular 用 (act)', 'Called when the right button is pressed; @action in Vue, (act) in Angular', '右側ボタンを押すと呼ばれる。Vue は @action、Angular は (act)', 'เรียกเมื่อกดปุ่มด้านขวา Vue ใช้ @action, Angular ใช้ (act)', 'Beim Druck auf den rechten Knopf; Vue: @action, Angular: (act)'],
+      ['未讀：淡底色、圓點，標題加粗', 'Unread: light fill, a dot and a bold title', '未読：淡い背景、点、太字の見出し', 'ยังไม่อ่าน: พื้นอ่อน จุด และหัวข้อตัวหนา', 'Ungelesen: heller Grund, Punkt, fetter Titel'],
+      ['目前打開的那一筆', 'The item currently open', 'いま開いている項目', 'รายการที่เปิดอยู่', 'Der gerade geöffnete Eintrag'],
+      ['清單列', 'List row', 'リスト行', 'แถวรายการ', 'Listenzeile'],
+      ['通知列', 'Notification row', '通知行', 'แถวแจ้งเตือน', 'Benachrichtigungszeile'],
+      ['圖示標出事情的種類', 'The icon shows the kind of event', 'アイコンで種類を示す', 'ไอคอนบอกประเภทเรื่อง', 'Das Symbol zeigt die Art'],
+      ['案件已結案', 'Case closed', '案件が完了', 'ปิดคดีแล้ว', 'Fall abgeschlossen'],
+      ['陳大文完成驗收', 'Daniel Brooks accepted the work', '高橋 大輝さんが検収しました', 'ภูวดล ตรวจรับแล้ว', 'Ben Schneider hat abgenommen'],
+      ['只有文字的清單', 'A list with text only', '文字だけのリスト', 'รายการที่มีแต่ข้อความ', 'Liste nur mit Text'],
+      ['系統維護公告', 'Maintenance notice', 'メンテナンスのお知らせ', 'ประกาศบำรุงรักษาระบบ', 'Wartungshinweis'],
+      ['請提早完成作業', 'Please finish your work early', '早めに作業を終えてください', 'โปรดทำงานให้เสร็จก่อนเวลา', 'Bitte rechtzeitig fertig werden'],
+      ['一列只放一個操作', 'Only one action per row', '1 行に操作は 1 つだけ', 'หนึ่งแถวมีคำสั่งเดียว', 'Nur eine Aktion pro Zeile'],
+      ['陳大文邀請你加入專案', 'Daniel Brooks invited you to a project', '高橋 大輝さんからプロジェクトへの招待', 'ภูวดล เชิญคุณเข้าร่วมโครงการ', 'Ben Schneider lädt Sie zum Projekt ein'],
+      ['一件事的「欄位：值」：詳情頁、抽屜裡的基本資料。', '“Field: value” pairs for one thing: basic data on detail pages and in drawers.', '1 つの対象の「項目：値」。詳細ページやドロワーの基本情報に。', 'คู่ “ช่อง: ค่า” ของหนึ่งเรื่อง: ข้อมูลพื้นฐานในหน้ารายละเอียดและลิ้นชัก', '„Feld: Wert“ zu einer Sache: Grunddaten in Detailseiten und Schubladen.'],
+      ['預算', 'Budget', '予算', 'งบประมาณ', 'Budget'],
+      ['分隔線', 'With dividers', '区切り線', 'มีเส้นแบ่ง', 'Mit Trennlinien'],
+      ['多欄堆疊', 'Stacked columns', '複数列の縦並び', 'หลายคอลัมน์ซ้อน', 'Gestapelte Spalten'],
+      ['優先度', 'Priority', '優先度', 'ความสำคัญ', 'Priorität'],
+      ['高', 'High', '高', 'สูง', 'Hoch'],
+      ['沒有值', 'No value', '値なし', 'ไม่มีค่า', 'Kein Wert'],
+      ['未填', 'Not filled in', '未入力', 'ยังไม่กรอก', 'Nicht ausgefüllt'],
+      ['地址', 'Address', '住所', 'ที่อยู่', 'Adresse'],
+      ['台北市信義區松仁路 100 號 12 樓之 3', '12F-3, No. 100, Songren Rd., Xinyi Dist., Taipei', '台北市信義区松仁路 100 号 12 階の 3', '100 ถนนซงเหริน ชั้น 12-3 เขตซิ่นอี้ ไทเป', 'Songren Rd. 100, 12. OG-3, Xinyi, Taipeh'],
+      ['大數值', 'Large value', '大きい数値', 'ค่าขนาดใหญ่', 'Großer Wert'],
+      ['平均風速', 'Avg. wind speed', '平均風速', 'ความเร็วลมเฉลี่ย', 'Mittlerer Wind'],
+      ['大氣溫度', 'Air temperature', '気温', 'อุณหภูมิอากาศ', 'Lufttemperatur'],
+      ['特大數值', 'Extra large value', '特大の数値', 'ค่าขนาดใหญ่พิเศษ', 'Sehr großer Wert'],
+      ['每一項：label 欄位、value 值、unit 單位；沒有值時顯示橫線，讀屏念「未填」', 'Each item: label field, value, unit; a dash is shown when empty, read as “not filled in”', '各項目：label 項目名、value 値、unit 単位。値がないときは横線を表示し「未入力」と読む', 'แต่ละรายการ: label ช่อง, value ค่า, unit หน่วย ไม่มีค่าจะแสดงขีด อ่านว่า “ยังไม่กรอก”', 'Je Eintrag: label Feld, value Wert, unit Einheit; ohne Wert ein Strich, vorgelesen als „nicht ausgefüllt“'],
+      ['每一列之間加細線', 'Thin line between rows', '行の間に細い線を付ける', 'มีเส้นบางระหว่างแถว', 'Feine Linie zwischen den Zeilen'],
+      ['欄位在上、值在下，依寬度自動分欄', 'Field on top, value below; columns follow the width', '項目が上、値が下。幅に合わせて列を分ける', 'ช่องอยู่บน ค่าอยู่ล่าง แบ่งคอลัมน์ตามความกว้าง', 'Feld oben, Wert unten; Spalten je nach Breite'],
+      ['數值放大：lg 16px、xl 20px', 'Larger value: lg 16px, xl 20px', '数値を大きく：lg 16px、xl 20px', 'ค่าใหญ่ขึ้น: lg 16px, xl 20px', 'Größerer Wert: lg 16px, xl 20px'],
+      ['欄位清單', 'Field list', '項目リスト', 'รายการช่องข้อมูล', 'Feldliste'],
+      ['明細欄位', 'Detail fields', '明細項目', 'ช่องรายละเอียด', 'Detailfelder'],
+      ['左邊欄位右邊值', 'Field on the left, value on the right', '左に項目、右に値', 'ช่องซ้าย ค่าขวา', 'Links Feld, rechts Wert'],
+      ['每一列加細線', 'A thin line for every row', '各行に細い線', 'เส้นบางทุกแถว', 'Feine Linie je Zeile'],
+      ['依寬度自動分欄', 'Columns follow the width', '幅に合わせて列を分ける', 'แบ่งคอลัมน์ตามความกว้าง', 'Spalten je nach Breite'],
+      ['自動顯示橫線', 'Shows a dash by itself', '自動で横線を表示', 'แสดงขีดอัตโนมัติ', 'Zeigt automatisch einen Strich'],
+      ['太窄時上下排', 'Stacks when too narrow', '狭いと上下に並ぶ', 'ซ้อนกันเมื่อแคบเกินไป', 'Stapelt sich bei wenig Platz'],
+      ['台北市信義區松仁路', 'Songren Rd., Xinyi Dist., Taipei', '台北市信義区松仁路', 'ถนนซงเหริน เขตซิ่นอี้ ไทเป', 'Songren Rd., Xinyi, Taipeh'],
+      ['摘要裡先看到數值', 'See the value first in a summary', '要約で数値を先に見せる', 'เห็นค่าก่อนในสรุป', 'Wert in der Übersicht zuerst sehen'],
+      ['幾個重點數值並排', 'A few key values side by side', '重要な数値を並べる', 'วางค่าสำคัญเคียงกัน', 'Einige Schlüsselwerte nebeneinander'],
+      ['排序表頭', 'Sortable header', '並べ替え見出し', 'หัวตารางเรียงได้', 'Sortierbarer Kopf'],
+      ['到期欄', 'Due column', '期限の列', 'คอลัมน์กำหนดส่ง', 'Fälligkeitsspalte'],
+      ['自訂儲存格', 'Custom cells', 'セルのカスタム', 'เซลล์กำหนดเอง', 'Eigene Zellen'],
+      ['未排序', 'Not sorted', '並べ替えなし', 'ยังไม่เรียง', 'Unsortiert'],
+      ['由小到大', 'Ascending', '昇順', 'น้อยไปมาก', 'Aufsteigend'],
+      ['由大到小', 'Descending', '降順', 'มากไปน้อย', 'Absteigend'],
+      ['快到期', 'Due soon', '期限間近', 'ใกล้ครบกำหนด', 'Bald fällig'],
+      ['滑過整列', 'Row hover', '行にホバー', 'ชี้ที่แถว', 'Zeile überfahren'],
+      ['沒有勾選', 'None checked', '選択なし', 'ไม่ได้เลือก', 'Nichts gewählt'],
+      ['表格名稱，給讀屏念', 'Table name, read by screen readers', '表の名前（読み上げ用）', 'ชื่อตาราง สำหรับโปรแกรมอ่านหน้าจอ', 'Tabellenname für Screenreader'],
+      ['每一欄：key、label 名稱、sortable 可排序、cell 樣式（id 案號、nm 名稱、due 到期日）', 'Each column: key, label name, sortable, cell style (id case number, nm name, due date)', '各列：key、label 名称、sortable 並べ替え可、cell スタイル（id 案件番号、nm 名称、due 期限）', 'แต่ละคอลัมน์: key, label ชื่อ, sortable เรียงได้, cell รูปแบบ (id เลขเคส, nm ชื่อ, due กำหนดส่ง)', 'Je Spalte: key, label Name, sortable sortierbar, cell Stil (id Fallnummer, nm Name, due Fälligkeit)'],
+      ['每一列：欄位 key 對應的值；key 是勾選用的代號', 'Each row: values by column key; key is the id used for checking', '各行：列の key に対応する値。key は選択に使う識別子', 'แต่ละแถว: ค่าตาม key ของคอลัมน์ ส่วน key คือรหัสสำหรับการเลือก', 'Je Zeile: Werte nach Spalten-key; key ist die Kennung für die Auswahl'],
+      ['排序的欄位與方向；沒給由表格自己記', 'Sorted column and direction; the table keeps track if not given', '並べ替える列と方向。指定がなければ表が保持', 'คอลัมน์และทิศทางการเรียง ถ้าไม่กำหนด ตารางจะจำเอง', 'Sortierspalte und Richtung; sonst merkt sie sich die Tabelle'],
+      ['點表頭時呼叫；Vue 用 v-model:sort、Angular 用 [(sort)]', 'Called when a header is clicked; v-model:sort in Vue, [(sort)] in Angular', '見出しを押すと呼ばれる。Vue は v-model:sort、Angular は [(sort)]', 'เรียกเมื่อคลิกหัวตาราง Vue ใช้ v-model:sort, Angular ใช้ [(sort)]', 'Beim Klick auf den Kopf; Vue: v-model:sort, Angular: [(sort)]'],
+      ['自訂儲存格；Vue 用 #cell-欄位 插槽、Angular 用 ccCell', 'Custom cells; #cell-field slot in Vue, ccCell in Angular', 'セルのカスタム。Vue は #cell-項目 スロット、Angular は ccCell', 'เซลล์กำหนดเอง Vue ใช้ช่อง #cell-ชื่อคอลัมน์, Angular ใช้ ccCell', 'Eigene Zellen; Vue: Slot #cell-Feld, Angular: ccCell'],
+      ['第一欄加核取方塊，表頭可全選本頁', 'Checkbox in the first column; the header selects the whole page', '先頭列にチェックボックス。見出しでページ全体を選択', 'มีช่องเลือกในคอลัมน์แรก หัวตารางเลือกทั้งหน้าได้', 'Kontrollkästchen in der ersten Spalte; der Kopf wählt die ganze Seite'],
+      ['勾選列的 key；Vue 用 v-model:selected、Angular 用 [(selected)]', 'Keys of checked rows; v-model:selected in Vue, [(selected)] in Angular', '選択した行の key。Vue は v-model:selected、Angular は [(selected)]', 'key ของแถวที่เลือก Vue ใช้ v-model:selected, Angular ใช้ [(selected)]', 'key der gewählten Zeilen; Vue: v-model:selected, Angular: [(selected)]'],
+      ['一開始勾選的列（只有 React）', 'Rows checked at first (React only)', '最初に選択する行（React のみ）', 'แถวที่เลือกตอนเริ่ม (เฉพาะ React)', 'Anfangs gewählte Zeilen (nur React)'],
+      ['欄寬，寫法同 grid-template-columns', 'Column widths, same syntax as grid-template-columns', '列幅。書き方は grid-template-columns と同じ', 'ความกว้างคอลัมน์ เขียนแบบเดียวกับ grid-template-columns', 'Spaltenbreiten, Schreibweise wie grid-template-columns'],
+      ['顯示表頭列', 'Show the header row', '見出し行を表示', 'แสดงแถวหัวตาราง', 'Kopfzeile anzeigen'],
+      ['骨架的列數；給平常的筆數，載入後高度不會跳', 'Skeleton rows; use your usual count so the height does not jump', 'スケルトンの行数。普段の件数にすると読み込み後に高さが変わらない', 'จำนวนแถวโครงร่าง ใส่จำนวนปกติเพื่อไม่ให้ความสูงกระโดด', 'Anzahl Platzhalterzeilen; übliche Menge angeben, damit die Höhe nicht springt'],
+      ['今天的日期，測試時才需要改', "Today's date; only change it in tests", '今日の日付。テスト時のみ変更', 'วันที่วันนี้ เปลี่ยนเฉพาะตอนทดสอบ', 'Heutiges Datum; nur für Tests ändern'],
+      ['到期日，例：2026-11-14（DueCell）', 'Due date, e.g. 2026-11-14 (DueCell)', '期限。例：2026-11-14（DueCell）', 'วันครบกำหนด เช่น 2026-11-14 (DueCell)', 'Fälligkeit, z. B. 2026-11-14 (DueCell)'],
+      ['已結案：只顯示日期（DueCell）', 'Closed: shows the date only (DueCell)', '完了済み：日付のみ表示（DueCell）', 'ปิดแล้ว: แสดงเฉพาะวันที่ (DueCell)', 'Abgeschlossen: nur das Datum (DueCell)'],
+      ['放在自己寫的表格列裡（DueCell）', 'Placed in a table row you wrote yourself (DueCell)', '自作の表の行に置く（DueCell）', 'วางในแถวตารางที่เขียนเอง (DueCell)', 'In einer selbst geschriebenen Tabellenzeile (DueCell)'],
+      ['資料列表', 'Data list', 'データ一覧', 'รายการข้อมูล', 'Datenliste'],
+      ['排序表格', 'Sortable table', '並べ替え表', 'ตารางเรียงได้', 'Sortierbare Tabelle'],
+      ['案件列表', 'Case list', '案件一覧', 'รายการเคส', 'Fallliste'],
+      ['點表頭切換順序', 'Click a header to change the order', '見出しで順序を切り替え', 'คลิกหัวตารางเพื่อสลับลำดับ', 'Klick auf den Kopf ändert die Folge'],
+      ['逾期和快到期會標色', 'Overdue and due soon are colored', '超過と期限間近に色が付く', 'เกินกำหนดและใกล้กำหนดจะมีสี', 'Überfällig und bald fällig sind farbig'],
+      ['儲存格可放其他元件', 'Cells can hold other components', 'セルに別の部品を置ける', 'เซลล์ใส่คอมโพเนนต์อื่นได้', 'Zellen nehmen andere Komponenten auf'],
+      ['表頭可全選本頁', 'The header selects the whole page', '見出しでページ全体を選択', 'หัวตารางเลือกทั้งหน้าได้', 'Der Kopf wählt die ganze Seite'],
+      ['第一次載入先顯示骨架', 'Skeleton first on initial load', '初回はスケルトンを表示', 'โหลดครั้งแรกแสดงโครงร่างก่อน', 'Beim ersten Laden zuerst Platzhalter'],
+      ['保留原本的資料', 'Keeps the existing data', '元のデータを残す', 'คงข้อมูลเดิมไว้', 'Behält die vorhandenen Daten'],
+      ['說明目前沒有資料', 'Says there is no data yet', 'データがないことを伝える', 'บอกว่ายังไม่มีข้อมูล', 'Sagt, dass keine Daten da sind'],
+      ['目前沒有案件', 'No cases yet', '案件はありません', 'ยังไม่มีเคส', 'Keine Fälle vorhanden'],
+      ['說明原因並可重試', 'Gives the reason and a retry', '理由を示し再試行できる', 'บอกสาเหตุและลองใหม่ได้', 'Nennt den Grund und erlaubt Wiederholen'],
+      ['舊資料還在也要提醒', 'Warn even when old data stays', '古いデータがあっても知らせる', 'เตือนแม้ยังมีข้อมูลเก่า', 'Auch bei alten Daten hinweisen'],
+      ['還沒做進套件，目前只有樣式', 'Not in the package yet; styles only for now', 'まだパッケージ未収録、今はスタイルのみ', 'ยังไม่อยู่ในแพ็กเกจ ตอนนี้มีเฉพาะสไตล์', 'Noch nicht im Paket; bisher nur Stile'],
+      ['滑過格子', 'Cell hover', 'セルにホバー', 'ชี้ที่ช่อง', 'Zelle überfahren'],
+      ['熱度矩陣', 'Heat matrix', 'ヒートマトリクス', 'เมทริกซ์ความเข้ม', 'Heatmatrix'],
+      ['達成率表', 'Achievement table', '達成率表', 'ตารางอัตราความสำเร็จ', 'Erfüllungstabelle'],
+      ['倒數', 'Countdown', 'カウントダウン', 'นับถอยหลัง', 'Countdown'],
+      ['展開全文', 'Show more', '全文を表示', 'แสดงทั้งหมด', 'Mehr anzeigen'],
+      ['長文字先顯示幾行，點了才展開全文。', 'Shows a few lines of long text first; click to see it all.', '長い文章は数行だけ表示し、押すと全文を開く。', 'แสดงข้อความยาวเพียงไม่กี่บรรทัดก่อน คลิกเพื่อดูทั้งหมด', 'Zeigt von langem Text erst einige Zeilen; ein Klick öffnet alles.'],
+      ['三行', 'Three lines', '3 行', 'สามบรรทัด', 'Drei Zeilen'],
+      ['案場位於桃園觀音工業區，屋頂型太陽能共 1.2 MWp，分三期併網。二期於 11 月完成逆變器汰換，改用 12 台 100 kW 機型，並加裝日照計與風速計各一組。巡檢週期為每月一次，雨季前加做一次直流側絕緣量測；遇颱風警報時，依應變流程先關閉逆變器並回報監控中心。', 'The site is in the Guanyin industrial park in Taoyuan, with 1.2 MWp of rooftop solar connected in three phases. Phase two finished replacing its inverters in November, moving to twelve 100 kW units with one pyranometer and one anemometer. Inspections are monthly, with an extra DC insulation test before the rainy season; when a typhoon warning is issued, shut down the inverters first and report to the control center.', 'サイトは桃園の観音工業区にあり、屋根置き太陽光 1.2 MWp を 3 期に分けて連系。2 期は 11 月にインバーターを 100 kW 機 12 台へ交換し、日射計と風速計を各 1 台追加しました。点検は月 1 回、雨季前に直流側の絶縁測定を追加。台風警報時は手順に従い、先にインバーターを停止して監視センターへ報告します。', 'ไซต์อยู่ในนิคมอุตสาหกรรมกวนอิน เถาหยวน โซลาร์บนหลังคารวม 1.2 MWp เชื่อมต่อสามเฟส เฟสสองเปลี่ยนอินเวอร์เตอร์เสร็จในเดือนพฤศจิกายน เป็นรุ่น 100 kW จำนวน 12 เครื่อง พร้อมเครื่องวัดแสงและเครื่องวัดลมอย่างละหนึ่งชุด ตรวจเดือนละครั้ง และวัดฉนวนฝั่งกระแสตรงเพิ่มก่อนฤดูฝน เมื่อมีประกาศเตือนไต้ฝุ่น ให้ปิดอินเวอร์เตอร์ก่อนแล้วรายงานศูนย์ควบคุม', 'Der Standort liegt im Industriegebiet Guanyin in Taoyuan: 1,2 MWp Dachsolar, in drei Phasen angeschlossen. In Phase zwei wurden die Wechselrichter im November durch zwölf 100-kW-Geräte ersetzt und je ein Strahlungs- und Windmesser ergänzt. Geprüft wird monatlich, vor der Regenzeit zusätzlich die Isolation der Gleichstromseite; bei Taifunwarnung zuerst die Wechselrichter abschalten und der Leitstelle melden.'],
+      ['已展開', 'Expanded', '展開済み', 'ขยายแล้ว', 'Aufgeklappt'],
+      ['先顯示幾行；沒給是 3 行', 'Lines shown at first; 3 if not given', '最初に表示する行数。指定がなければ 3 行', 'จำนวนบรรทัดที่แสดงก่อน ถ้าไม่กำหนดคือ 3', 'Anfangs gezeigte Zeilen; ohne Angabe 3'],
+      ['是否展開；Vue 用 v-model:open、Angular 用 [(open)]', 'Whether it is open; v-model:open in Vue, [(open)] in Angular', '展開しているか。Vue は v-model:open、Angular は [(open)]', 'ขยายอยู่หรือไม่ Vue ใช้ v-model:open, Angular ใช้ [(open)]', 'Ob aufgeklappt; Vue: v-model:open, Angular: [(open)]'],
+      ['一開始就展開（只有 React）', 'Open at first (React only)', '最初から展開（React のみ）', 'ขยายตั้งแต่เริ่ม (เฉพาะ React)', 'Anfangs aufgeklappt (nur React)'],
+      ['展開按鈕的文字', 'Text of the expand button', '展開ボタンの文字', 'ข้อความบนปุ่มขยาย', 'Text des Aufklapp-Knopfs'],
+      ['收合按鈕的文字', 'Text of the collapse button', '折りたたみボタンの文字', 'ข้อความบนปุ่มยุบ', 'Text des Zuklapp-Knopfs'],
+      ['閱讀更多', 'Read more', '続きを読む', 'อ่านเพิ่มเติม', 'Weiterlesen'],
+      ['收合文字', 'Collapsible text', '折りたたみ文章', 'ข้อความแบบยุบได้', 'Einklappbarer Text'],
+      ['沒超過就不顯示按鈕', 'No button when the text fits', '収まるときはボタンなし', 'ไม่ยาวเกินก็ไม่แสดงปุ่ม', 'Kein Knopf, wenn alles passt'],
+      ['卡片空間小時', 'When the card is small', 'カードが小さいとき', 'เมื่อการ์ดมีพื้นที่น้อย', 'Bei wenig Platz in der Karte'],
+      ['按鈕改成收合', 'The button now collapses', 'ボタンが折りたたみに変わる', 'ปุ่มเปลี่ยนเป็นยุบ', 'Der Knopf klappt nun zu'],
+      ['數字更新時，每位數像里程表一樣滾到新值。', 'When a number updates, each digit rolls to its new value like an odometer.', '数字が更新されると、各桁が走行距離計のように新しい値へ回転する。', 'เมื่อตัวเลขอัปเดต แต่ละหลักจะเลื่อนไปยังค่าใหม่เหมือนมาตรวัดระยะทาง', 'Bei einer Änderung rollt jede Ziffer wie ein Kilometerzähler zum neuen Wert.'],
+      ['整數', 'Whole number', '整数', 'จำนวนเต็ม', 'Ganze Zahl'],
+      ['百分比', 'Percentage', 'パーセント', 'เปอร์เซ็นต์', 'Prozent'],
+      ['跟著字型', 'Follows the font', '文字に合わせる', 'ตามฟอนต์', 'Folgt der Schrift'],
+      ['目前的數字；改變時滾到新的數字', 'Current number; rolls to the new one when it changes', '現在の数字。変わると新しい数字へ回転', 'ตัวเลขปัจจุบัน เมื่อเปลี่ยนจะเลื่อนไปค่าใหม่', 'Aktuelle Zahl; rollt bei Änderung zur neuen'],
+      ['數字怎麼變成文字；沒給就加千分位', 'How the number becomes text; thousands separators if not given', '数字を文字にする方法。指定がなければ桁区切りを付ける', 'วิธีแปลงตัวเลขเป็นข้อความ ถ้าไม่กำหนดจะใส่เครื่องหมายคั่นหลักพัน', 'Wie die Zahl zu Text wird; ohne Angabe mit Tausendertrennung'],
+      ['滾動數字', 'Rolling number', 'ローリング数字', 'ตัวเลขหมุน', 'Zahlenrolle'],
+      ['數字動畫', 'Number animation', '数字アニメーション', 'แอนิเมชันตัวเลข', 'Zahlenanimation'],
+      ['千分位逗號不會滾', 'The thousands comma does not roll', '桁区切りは回転しない', 'เครื่องหมายคั่นหลักพันไม่เลื่อน', 'Das Tausendertrennzeichen rollt nicht'],
+      ['自己決定顯示的文字', 'Decide the displayed text yourself', '表示する文字を自分で決める', 'กำหนดข้อความที่แสดงเอง', 'Angezeigten Text selbst bestimmen'],
+      ['字級跟著所在位置', 'Text size follows its place', '文字サイズは置き場所に従う', 'ขนาดตัวอักษรตามตำแหน่งที่วาง', 'Schriftgröße folgt der Umgebung'],
+      ['四個狀態', 'Four statuses', '4 つの状態', 'สี่สถานะ', 'Vier Status'],
+      ['兩個狀態', 'Two statuses', '2 つの状態', 'สองสถานะ', 'Zwei Status'],
+      ['每一段：label 名稱、value 數量、color 顏色（沒給依序用預設色）', 'Each segment: label name, value amount, color (default colors in order if not given)', '各区間：label 名称、value 数量、color 色（指定がなければ既定色を順に使用）', 'แต่ละช่วง: label ชื่อ, value จำนวน, color สี (ไม่กำหนดจะใช้สีเริ่มต้นตามลำดับ)', 'Je Abschnitt: label Name, value Menge, color Farbe (sonst Standardfarben der Reihe nach)'],
+      ['總數後的單位', 'Unit after the total', '合計の後の単位', 'หน่วยหลังยอดรวม', 'Einheit nach der Summe'],
+      ['比例條', 'Proportion bar', '割合バー', 'แถบสัดส่วน', 'Anteilsleiste'],
+      ['狀態分布', 'Status breakdown', '状態の内訳', 'การกระจายสถานะ', 'Statusverteilung'],
+      ['依序用預設的顏色', 'Default colors in order', '既定の色を順に使う', 'ใช้สีเริ่มต้นตามลำดับ', 'Standardfarben der Reihe nach'],
+      ['自己指定顏色', 'Choose your own colors', '色を自分で指定', 'กำหนดสีเอง', 'Eigene Farben wählen'],
+      ['比昨日增加 15%，變差', 'Up 15% from yesterday, worse', '昨日より 15% 増、悪化', 'เพิ่มขึ้น 15% จากเมื่อวาน แย่ลง', '15% mehr als gestern, schlechter'],
+      ['比昨日減少 8%，變好', 'Down 8% from yesterday, better', '昨日より 8% 減、改善', 'ลดลง 8% จากเมื่อวาน ดีขึ้น', '8% weniger als gestern, besser'],
+      ['比昨日增加 2%', 'Up 2% from yesterday', '昨日より 2% 増', 'เพิ่มขึ้น 2% จากเมื่อวาน', '2% mehr als gestern'],
+      ['比昨日增加 3 個百分點，變好', 'Up 3 points from yesterday, better', '昨日より 3 ポイント増、改善', 'เพิ่มขึ้น 3 จุดจากเมื่อวาน ดีขึ้น', '3 Prozentpunkte mehr als gestern, besser'],
+      ['2–4 個數字：統計卡的欄位，加上 delta 變化、deltaUnit 單位、better 哪個方向是變好、compare 比較對象、trend 走勢、baseline 平均線、target 目標', '2–4 figures: stat card fields plus delta change, deltaUnit unit, better direction, compare against, trend line, baseline average, target', '2〜4 個の数字：統計カードの項目に加えて delta 変化、deltaUnit 単位、better 良い方向、compare 比較対象、trend 推移、baseline 平均線、target 目標', 'ตัวเลข 2–4 ค่า: ช่องของการ์ดสถิติ และ delta การเปลี่ยนแปลง, deltaUnit หน่วย, better ทิศทางที่ดีขึ้น, compare สิ่งที่เทียบ, trend แนวโน้ม, baseline เส้นเฉลี่ย, target เป้าหมาย', '2–4 Zahlen: Felder der Statistikkarte plus delta Änderung, deltaUnit Einheit, better gute Richtung, compare Vergleich, trend Verlauf, baseline Mittellinie, target Ziel'],
+      ['變化統計卡', 'Change card', '変化カード', 'การ์ดการเปลี่ยนแปลง', 'Änderungskarte'],
+      ['比較數字', 'Compared figures', '比較する数字', 'ตัวเลขเปรียบเทียบ', 'Vergleichszahlen'],
+      ['圖示只幫助辨識', 'The icon only helps recognition', 'アイコンは見分ける補助', 'ไอคอนช่วยให้จำได้เท่านั้น', 'Das Symbol dient nur der Erkennung'],
+      ['增加是壞事用紅色', 'Red when an increase is bad', '増加が悪いときは赤', 'เพิ่มแล้วไม่ดีใช้สีแดง', 'Rot, wenn mehr schlecht ist'],
+      ['減少是好事用綠色', 'Green when a decrease is good', '減少が良いときは緑', 'ลดแล้วดีใช้สีเขียว', 'Grün, wenn weniger gut ist'],
+      ['沒有好壞用灰色', 'Gray when neither good nor bad', '良し悪しがないときは灰色', 'ไม่ดีไม่ร้ายใช้สีเทา', 'Grau, wenn weder gut noch schlecht'],
+      ['比例的變化用百分點', 'Use points for changes in a rate', '割合の変化はポイントで示す', 'การเปลี่ยนแปลงของอัตราใช้หน่วยจุด', 'Änderungen von Anteilen in Prozentpunkten'],
+      ['顯示達成多少', 'Shows how much is achieved', '達成の度合いを示す', 'แสดงว่าสำเร็จแล้วเท่าใด', 'Zeigt, wie viel erreicht ist'],
+      ['天', 'days', '日', 'วัน', 'Tage'],
+      ['時', 'hrs', '時間', 'ชม.', 'Std.'],
+      ['分', 'min', '分', 'นาที', 'Min.'],
+      ['方塊', 'Tiles', 'タイル', 'แบบกล่อง', 'Kacheln'],
+      ['行內', 'Inline', '行内', 'ในบรรทัด', 'Inline'],
+      ['報名截止還有', 'Sign-up closes in', '受付終了まで', 'ปิดรับสมัครในอีก', 'Anmeldung endet in'],
+      ['單位', 'Units', '単位', 'หน่วย', 'Einheiten'],
+      ['快到了', 'Almost time', 'まもなく', 'ใกล้ถึงเวลา', 'Bald so weit'],
+      ['時間到', 'Time is up', '時間です', 'หมดเวลา', 'Zeit abgelaufen'],
+      ['目標時間', 'Target time', '目標の時刻', 'เวลาเป้าหมาย', 'Zielzeit'],
+      ['直接給剩餘秒數，不會自己倒數；展示用', 'Remaining seconds given directly; does not count down, for demos', '残り秒数を直接指定。自動では減らない（デモ用）', 'กำหนดวินาทีที่เหลือโดยตรง ไม่นับเอง ใช้สำหรับสาธิต', 'Restsekunden direkt; zählt nicht selbst, für Demos'],
+      ['顯示哪些單位：d 天、h 時、m 分、s 秒', 'Units to show: d days, h hours, m minutes, s seconds', '表示する単位：d 日、h 時、m 分、s 秒', 'หน่วยที่แสดง: d วัน, h ชั่วโมง, m นาที, s วินาที', 'Gezeigte Einheiten: d Tage, h Stunden, m Minuten, s Sekunden'],
+      ['default 大數字、tiles 方塊、inline 放在句子裡', 'default large digits, tiles, inline for use in a sentence', 'default 大きい数字、tiles タイル、inline 文中に置く', 'default ตัวเลขใหญ่, tiles กล่อง, inline วางในประโยค', 'default große Ziffern, tiles Kacheln, inline im Satz'],
+      ['剩下幾秒內變成琥珀色', 'Turns amber within this many seconds', '残りがこの秒数以内で琥珀色になる', 'เปลี่ยนเป็นสีอำพันเมื่อเหลือไม่เกินกี่วินาที', 'Wird ab dieser Restzeit in Sekunden bernsteinfarben'],
+      ['時間到時呼叫；Vue 用 @end、Angular 用 (end)', 'Called when time is up; @end in Vue, (end) in Angular', '時間になると呼ばれる。Vue は @end、Angular は (end)', 'เรียกเมื่อหมดเวลา Vue ใช้ @end, Angular ใช้ (end)', 'Bei Ablauf aufgerufen; Vue: @end, Angular: (end)'],
+      ['倒數計時', 'Countdown timer', 'カウントダウンタイマー', 'ตัวจับเวลาถอยหลัง', 'Countdown-Uhr'],
+      ['截止時間', 'Deadline', '締め切り', 'เวลาปิดรับ', 'Fristende'],
+      ['大數字加冒號', 'Large digits with colons', '大きい数字とコロン', 'ตัวเลขใหญ่คั่นด้วยโคลอน', 'Große Ziffern mit Doppelpunkt'],
+      ['每個單位一格', 'One tile per unit', '単位ごとに 1 枠', 'หนึ่งกล่องต่อหนึ่งหน่วย', 'Eine Kachel je Einheit'],
+      ['只留需要的單位', 'Keep only the units you need', '必要な単位だけ残す', 'เหลือเฉพาะหน่วยที่ต้องใช้', 'Nur benötigte Einheiten behalten'],
+      ['標出和目前情境相關的字，例如搜尋結果裡符合關鍵字的部分。', 'Marks words relevant to the context, such as search matches.', '文脈に関係する語に印を付ける。例：検索結果の一致部分。', 'ทำเครื่องหมายคำที่เกี่ยวข้อง เช่น ส่วนที่ตรงกับคำค้น', 'Markiert passende Wörter, etwa Treffer in Suchergebnissen.'],
+      ['改版第二期：', ' redesign phase 2: ', 'リニューアル第 2 期：', 'ปรับปรุงเฟส 2: ', ' Relaunch Phase 2: '],
+      ['首頁與活動頁', ' home and campaign pages', 'トップとキャンペーンページ', ' หน้าแรกและหน้ากิจกรรม', ' Start- und Aktionsseiten'],
+      ['會員續約率', 'Member renewal rate', '会員継続率', 'อัตราต่ออายุสมาชิก', 'Verlängerungsquote'],
+      ['底線', 'Underline', '下線', 'ขีดเส้นใต้', 'Unterstrichen'],
+      ['客服回覆時間', 'Support reply time', 'サポートの返信時間', 'เวลาตอบของฝ่ายบริการ', 'Antwortzeit im Service'],
+      ['行動版', 'Mobile ', 'モバイル版', 'มือถือ ', 'Mobil '],
+      ['default 淡黃、brand 主色、line 底線', 'default pale yellow, brand primary color, line underline', 'default 淡い黄、brand 主色、line 下線', 'default เหลืองอ่อน, brand สีหลัก, line ขีดเส้นใต้', 'default Hellgelb, brand Primärfarbe, line Unterstreichung'],
+      ['目前切到的那一筆；Highlight 給第幾筆，從 0 開始', 'The match currently shown; for Highlight, its index from 0', 'いま表示中の一致。Highlight は何番目か（0 始まり）', 'รายการที่แสดงอยู่ สำหรับ Highlight ใส่ลำดับ เริ่มจาก 0', 'Der aktuelle Treffer; bei Highlight dessen Nummer ab 0'],
+      ['整段文字（Highlight）', 'The full text (Highlight)', '文章全体（Highlight）', 'ข้อความทั้งหมด (Highlight)', 'Der ganze Text (Highlight)'],
+      ['要標出的字（Highlight）', 'Words to mark (Highlight)', '印を付ける語（Highlight）', 'คำที่จะทำเครื่องหมาย (Highlight)', 'Zu markierende Wörter (Highlight)'],
+      ['螢光筆', 'Highlighter', '蛍光ペン', 'ปากกาเน้นข้อความ', 'Textmarker'],
+      ['關鍵字標示', 'Keyword marking', 'キーワード表示', 'ทำเครื่องหมายคำสำคัญ', 'Stichwortmarkierung'],
+      ['標出符合搜尋的字', 'Marks words that match the search', '検索に一致する語を示す', 'เน้นคำที่ตรงกับการค้นหา', 'Markiert Treffer der Suche'],
+      ['官網首頁改版', 'Website home redesign', '公式サイトのトップ改版', 'ปรับปรุงหน้าแรกเว็บไซต์', 'Relaunch der Startseite'],
+      ['整頁只標一個重點', 'Mark only one point per page', '1 ページに重点は 1 つだけ', 'เน้นเพียงจุดเดียวต่อหน้า', 'Nur einen Punkt je Seite markieren'],
+      ['不想蓋住文字時', 'When you do not want to cover the text', '文字を隠したくないとき', 'เมื่อไม่อยากบังข้อความ', 'Wenn der Text frei bleiben soll'],
+      ['目前切到的那一筆', 'The match currently shown', 'いま表示中の一致', 'รายการที่แสดงอยู่', 'Der aktuelle Treffer'],
+      ['凸起', 'Raised', '立体', 'นูน', 'Erhaben'],
+      ['按鍵組合，用 + 連接；mod 在 Mac 是 ⌘、其他是 Ctrl', 'Key combination joined with +; mod is ⌘ on Mac and Ctrl elsewhere', '+ でつなぐキーの組み合わせ。mod は Mac で ⌘、他は Ctrl', 'ชุดปุ่มเชื่อมด้วย + โดย mod คือ ⌘ บน Mac และ Ctrl บนระบบอื่น', 'Tastenkombination mit +; mod ist ⌘ am Mac, sonst Ctrl'],
+      ['凸起的樣式', 'Raised style', '立体のスタイル', 'รูปแบบนูน', 'Erhabener Stil'],
+      ['強制用或不用 Mac 符號；沒給依系統判斷', 'Force Mac symbols on or off; follows the system if not given', 'Mac 記号の使用を固定。指定がなければシステムに従う', 'บังคับใช้หรือไม่ใช้สัญลักษณ์ Mac ถ้าไม่กำหนดจะดูจากระบบ', 'Mac-Zeichen erzwingen oder abschalten; sonst nach System'],
+      ['第幾個鍵按著，從 0 開始；教學動畫用', 'Index of the pressed key, from 0; for tutorials', '押しているキーの番号（0 始まり）。説明アニメーション用', 'ปุ่มที่กำลังกด เริ่มจาก 0 ใช้กับแอนิเมชันสอนใช้งาน', 'Nummer der gedrückten Taste ab 0; für Anleitungen'],
+      ['鍵盤按鍵', 'Keyboard key', 'キーボードのキー', 'ปุ่มแป้นพิมพ์', 'Taste'],
+      ['放在文字和選單裡', 'In text and menus', '文章やメニューの中に', 'ในข้อความและเมนู', 'In Texten und Menüs'],
+      ['教學和說明頁用', 'For tutorials and help pages', '説明・ヘルプページ用', 'สำหรับหน้าสอนและหน้าช่วยเหลือ', 'Für Anleitungen und Hilfeseiten'],
+      ['依系統自動換符號', 'Symbols follow the system', 'システムに合わせて記号を変える', 'เปลี่ยนสัญลักษณ์ตามระบบ', 'Zeichen passen sich dem System an'],
+      ['天氣預報', 'Weather forecast', '天気予報', 'พยากรณ์อากาศ', 'Wettervorhersage'],
+      ['現場天氣', 'On-site weather', '現場の天気', 'อากาศหน้างาน', 'Wetter vor Ort'],
+      ['很多小數字排成格子，越深越多：看每天、每小時的量。', 'Many small numbers as a grid, darker means more: for daily or hourly amounts.', '多くの小さな数字を格子で表し、濃いほど多い。日・時間ごとの量に。', 'ตัวเลขเล็กจำนวนมากเรียงเป็นช่อง ยิ่งเข้มยิ่งมาก: ดูปริมาณรายวันหรือรายชั่วโมง', 'Viele kleine Zahlen als Raster, dunkler heißt mehr: Mengen je Tag oder Stunde.'],
+      ['時段格', 'Hour grid', '時間帯グリッド', 'ตารางช่วงเวลา', 'Stundenraster'],
+      ['少', 'Less', '少', 'น้อย', 'Wenig'],
+      ['多', 'More', '多', 'มาก', 'Viel'],
+      ['日曆格', 'Calendar grid', 'カレンダーグリッド', 'ตารางปฏิทิน', 'Kalenderraster'],
+      ['大尺寸', 'Large size', '大サイズ', 'ขนาดใหญ่', 'Große Größe'],
+      ['量什麼、哪段期間，給讀屏念', 'What is counted and over which period, read by screen readers', '何をどの期間で数えるか（読み上げ用）', 'วัดอะไรและช่วงเวลาใด สำหรับโปรแกรมอ่านหน้าจอ', 'Was in welchem Zeitraum gezählt wird, für Screenreader'],
+      ['每一格：label 名稱、value 數量；一欄一欄由上往下排，日曆可用 calendarCells() 產生', 'Each cell: label name, value amount; column by column, top to bottom; calendarCells() builds a calendar', '各マス：label 名称、value 数量。列ごとに上から下へ並べる。カレンダーは calendarCells() で作れる', 'แต่ละช่อง: label ชื่อ, value จำนวน เรียงทีละคอลัมน์จากบนลงล่าง ปฏิทินสร้างด้วย calendarCells()', 'Je Zelle: label Name, value Menge; spaltenweise von oben nach unten; Kalender mit calendarCells()'],
+      ['每一欄幾格', 'Cells per column', '1 列のマス数', 'จำนวนช่องต่อคอลัมน์', 'Zellen je Spalte'],
+      ['左側的列名稱', 'Row names on the left', '左側の行名', 'ชื่อแถวด้านซ้าย', 'Zeilennamen links'],
+      ['上方的欄名稱；空字串不顯示', 'Column names on top; an empty string is not shown', '上側の列名。空文字は表示しない', 'ชื่อคอลัมน์ด้านบน สตริงว่างจะไม่แสดง', 'Spaltennamen oben; leere Texte werden nicht gezeigt'],
+      ['最深那一級的值；沒給用最大值', 'Value of the darkest level; the maximum if not given', '最も濃い段階の値。指定がなければ最大値', 'ค่าของระดับเข้มสุด ถ้าไม่กำหนดใช้ค่าสูงสุด', 'Wert der dunkelsten Stufe; sonst das Maximum'],
+      ['數量的單位', 'Unit of the amount', '数量の単位', 'หน่วยของจำนวน', 'Einheit der Menge'],
+      ['lg 格子較大', 'lg has larger cells', 'lg はマスが大きい', 'lg ช่องใหญ่กว่า', 'lg hat größere Zellen'],
+      ['撐滿整個寬度', 'Fill the full width', '幅いっぱいに広げる', 'เต็มความกว้าง', 'Volle Breite füllen'],
+      ['日曆熱圖', 'Calendar heatmap', 'カレンダーヒートマップ', 'ปฏิทินความเข้ม', 'Kalender-Heatmap'],
+      ['時段分布', 'Hourly distribution', '時間帯の分布', 'การกระจายตามช่วงเวลา', 'Verteilung nach Stunden'],
+      ['近 4 週各時段平均工單量', 'Average work orders by hour, last 4 weeks', '直近 4 週の時間帯別平均作業数', 'ใบงานเฉลี่ยตามช่วงเวลา 4 สัปดาห์ล่าสุด', 'Aufträge je Stunde im Mittel, letzte 4 Wochen'],
+      ['近 20 週每日工單量', 'Daily work orders, last 20 weeks', '直近 20 週の日別作業数', 'ใบงานรายวัน 20 สัปดาห์ล่าสุด', 'Aufträge je Tag, letzte 20 Wochen'],
+      ['近 10 週每日工單量', 'Daily work orders, last 10 weeks', '直近 10 週の日別作業数', 'ใบงานรายวัน 10 สัปดาห์ล่าสุด', 'Aufträge je Tag, letzte 10 Wochen'],
+      ['看一週哪個時段最忙', 'See which hours are busiest in a week', '1 週間で忙しい時間帯を見る', 'ดูว่าช่วงเวลาใดยุ่งที่สุดในสัปดาห์', 'Zeigt die vollsten Stunden der Woche'],
+      ['各時段平均工單量', 'Average work orders by hour', '時間帯別の平均作業数', 'ใบงานเฉลี่ยตามช่วงเวลา', 'Aufträge je Stunde im Mittel'],
+      ['一欄一週看每天的量', 'One column per week, daily amounts', '1 列が 1 週、日ごとの量', 'หนึ่งคอลัมน์คือหนึ่งสัปดาห์ ดูปริมาณรายวัน', 'Eine Spalte je Woche, Menge pro Tag'],
+      ['每日工單量', 'Daily work orders', '日別作業数', 'ใบงานรายวัน', 'Aufträge je Tag'],
+      ['資料少或要顯眼時', 'When data is small or needs emphasis', 'データが少ない、目立たせたいとき', 'เมื่อข้อมูลน้อยหรือต้องการเน้น', 'Bei wenig Daten oder zum Hervorheben'],
+      ['距離某個時間還剩多久：天、時、分、秒。', 'Time left until a moment: days, hours, minutes, seconds.', 'ある時刻までの残り時間：日、時、分、秒。', 'เวลาที่เหลือจนถึงเวลาหนึ่ง: วัน ชั่วโมง นาที วินาที', 'Restzeit bis zu einem Zeitpunkt: Tage, Stunden, Minuten, Sekunden.'],
+      ['快捷鍵的按鍵：放在文字、選單、提示裡。', 'Shortcut keys for text, menus and tooltips.', 'ショートカットのキー：文章、メニュー、ヒントの中に。', 'ปุ่มลัด: ใช้ในข้อความ เมนู และคำแนะนำ', 'Tasten für Kurzbefehle: in Texten, Menüs und Tooltips.'],
     ]) ['en', 'ja', 'th', 'de'].forEach((l, i) => { I18N[l].dict[k] ??= v[i]; });
     // 流程步驟的說明與讀屏名稱：「階段，日期・負責人」由字典裡的階段、人名組成
     for (const [l, done, due, wait, run] of [['en', 'Done $1', 'Due $1', 'Waiting for $1', '$1 · In progress'], ['ja', '$1 完了', '$1 予定', '$1の承認待ち', '$1・進行中'], ['th', 'เสร็จ $1', 'กำหนด $1', 'รอ$1ตรวจสอบ', '$1 · กำลังดำเนินการ'], ['de', 'Erledigt $1', 'Geplant $1', 'Wartet auf $1', '$1 · In Bearbeitung']]) {
       const D = I18N[l].dict, f = (t, x) => t.replace('$1', x);
       const who = D['王小明'], me = { en: 'Account: ', ja: 'アカウント：', th: 'บัญชี: ', de: 'Konto: ' }[l], cp = { en: 'Copy icon: ', ja: 'アイコンをコピー：', th: 'คัดลอกไอคอน: ', de: 'Symbol kopieren: ' }[l];
       for (let n = 1; n < 10; n++) D['更多頁籤，' + n + ' 個'] ??= { en: 'More tabs, ' + n, ja: 'その他のタブ、' + n + ' 件', th: 'แท็บเพิ่มเติม ' + n + ' รายการ', de: 'Weitere Reiter, ' + n }[l];
+      // 熱度格的時段與日期、表格的勾選名稱：照規則產生
+      const wd = I18N[l].wdLong, hr = (h) => ({ en: h + ':00', ja: h + ' 時', th: h + ' น.', de: h + ' Uhr' })[l];
+      for (let h = 0; h < 24; h++) { D[h + ' 時'] ??= hr(h); for (const w of '一二三四五六日') D['週' + w + ' ' + h + ' 時'] ??= wd[w] + ' ' + hr(h); }
+      for (let d = new Date(2026, 0, 1); d.getFullYear() === 2026; d.setDate(d.getDate() + 1)) { const k = d.getMonth() + 1 + '/' + String(d.getDate()).padStart(2, '0'), w = '日一二三四五六'[d.getDay()]; D[k + '（' + w + '）'] ??= k + (l === 'ja' ? '（' + wd[w] + '）' : ' (' + wd[w] + ')'); }
+      for (const k of ['C-1042', 'C-1038', 'C-1051', 'C-1047']) D['選取 ' + k] ??= { en: 'Select ', ja: '選択：', th: 'เลือก ', de: 'Auswählen: ' }[l] + k;
+      for (const n of [0, 2, 4]) D['全選本頁（已選 ' + n + '／4）'] ??= { en: 'Select page (' + n + ' of 4 selected)', ja: 'ページ全体を選択（' + n + '／4 選択中）', th: 'เลือกทั้งหน้า (เลือกแล้ว ' + n + '/4)', de: 'Seite auswählen (' + n + ' von 4 gewählt)' }[l];
       if (who) { D['王'] ??= [...who][0]; if (D['李小美']) D['李'] ??= [...D['李小美']][0]; D['帳號：王小明'] ??= me + who; }
       for (const [k, n] of [["search","搜尋"],["x","關閉"],["check","完成"],["plus","新增"],["minus","減少"],["chevron-down","展開"],["chevron-up","收合"],["chevron-left","上一個"],["chevron-right","下一個"],["trash","刪除"],["edit","編輯"],["copy","複製"],["link","連結"],["external","新分頁"],["download","下載"],["upload","上傳"],["refresh","重設"],["undo","復原"],["redo","重做"],["repeat","重複"],["grip","拖曳"],["dots","更多"],["info","說明"],["ok","成功"],["warn","注意"],["danger","錯誤"],["lock","鎖定"],["toggle","開關"],["a11y","無障礙"],["home","首頁"],["overview","總覽"],["cases","案件"],["dispatch","工單"],["folder","專案"],["docs","報表"],["file","檔案"],["book","知識庫"],["chart","績效"],["calendar","日期"],["clock","時間"],["pin","地點"],["ai","AI"],["desktop","桌機"],["tablet","平板"],["phone","手機"],["empty","空狀態"]]) { D['複製圖示：' + n] ??= cp + (D[n] ?? n); D[n + '（' + k + '）'] ??= (D[n] ?? n) + (l === 'ja' ? '（' + k + '）' : ' (' + k + ')'); }
       for (const [nm, d, w] of [['待指派', '11-04', '王小明'], ['處理中', '11-06', '李小美'], ['待審核', '11-11', '陳大文'], ['已結案', '11-14', '王小明']]) {
@@ -12770,7 +13075,7 @@ void main(){
       if (core === '複製' && p?.closest('.dt-cp, .sp-copy, .pk-s')) return text.replace(core, { en: 'Copy', ja: 'コピー', th: 'คัดลอก', de: 'Kopieren' }[LANG] ?? core);   // 字典裡的「複製」是再製一份
       if (core === '一般' && p?.closest('.sp-cap')) return text.replace(core, { en: 'Default', ja: '通常', th: 'ปกติ', de: 'Standard' }[LANG] ?? core);   // 字典裡的「一般」是嚴重程度
       if (p?.matches('.dp-g > b')) out = D.wdShort?.[core];
-      else if (p?.closest('#c-bars') && core.length === 1) out = D.wdLong?.[core];
+      else if ((p?.closest('#c-bars') || p?.matches('.hm-y > span')) && core.length === 1) out = D.wdLong?.[core];
       else if (p?.closest('.av, .sd-logo')) out = D.initial?.[core];
       else if (p?.closest('.dtab')) out = D.tab?.[core] ?? null;
       else if (p?.closest('#c-ht') && p.tagName === 'B') { const t = look(core, D); if (t) out = t.split(' ')[0]; }
@@ -15557,6 +15862,8 @@ ${stamp()}
       r.querySelectorAll('.sd-list').forEach((l) => { const i = l.querySelector(':scope > .sd-ind'), on = l.querySelector('.sd-it.on'); if (!i || !on) return; i.style.height = on.offsetHeight + 'px'; i.style.transform = 'translateY(' + on.offsetTop + 'px)'; });
       r.querySelectorAll('.ip').forEach((ip) => { const b = ip.querySelector('.ip-b'), p = ip.querySelector('.ip-p'); if (!b || !p) return; p.style.setProperty('--ax', (b.offsetLeft + b.offsetWidth / 2 - p.offsetLeft) + 'px'); });
     }
+    // 熱度表：固定數值的樣本；hv＝滑過第 2 列第 4 格，同列同欄保持清楚
+    const HTM = (hv) => '<div class="ht' + (hv ? ' hov' : '') + '" style="width:100%"><span></span>' + Array.from({ length: 8 }, (_, c) => '<span>W' + (40 + c) + '</span>').join('') + ['李小美', '陳大文', '林小華', '張大同'].map((n, r) => '<b>' + n + '</b>' + Array.from({ length: 8 }, (_, c) => { const v = Math.round(54 + 40 * Math.sin(r * 1.7 + c * .8)); return '<span class="hc' + (v >= 72 ? ' hi' : '') + (hv && (r === 1 || c === 3) ? ' rc' : '') + '" style="--v:' + v + '">' + v + '</span>'; }).join('')).join('') + '</div>';
     const SPEC = {
       'c-kpi': { code: "<!-- React -->\nimport { StatTrend } from '@wucarson/amoebic-react';\n<StatTrend items={stats} />\n\n<!-- Vue -->\nimport { StatTrend } from '@wucarson/amoebic-vue';\n<StatTrend :items=\"stats\" />\n\n<!-- Angular：imports: [StatTrend] -->\n<div ccStatTrend [items]=\"stats\"></div>\n\n// stats：{ label: '未處理告警', value: 23, unit: '件', delta: 15, better: 'down', trend: [12, 14, …] }、{ label: '本月結案', value: 842, unit: '件', target: 1000 }", v: [
         ["加圖示","右上角 32px 淡色底塊＋18px 圖示；紅綠只留給變化值","<div class=\"stats\" style=\"--n:1;width:100%\"><div class=\"stat\"><span>未處理告警</span><div class=\"st-m\"><p><b class=\"num\">23</b><small>件</small></p><div class=\"spk\" aria-hidden=\"true\"><svg viewBox=\"0 0 100 32\" preserveAspectRatio=\"none\"><defs><linearGradient id=\"spks1i\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" style=\"stop-color:var(--c);stop-opacity:.26\"/><stop offset=\"1\" style=\"stop-color:var(--c);stop-opacity:0\"/></linearGradient></defs><line class=\"spk-bl\" x1=\"0\" x2=\"100\" y1=\"17.03\" y2=\"17.03\"/><path fill=\"url(#spks1i)\" d=\"M0.00,27.29L9.09,23.18L18.18,25.24L27.27,21.13L36.36,17.03L45.45,19.08L54.55,14.97L63.64,10.87L72.73,12.92L81.82,8.82L90.91,10.87L100.00,4.71L100,32L0,32Z\"/><path class=\"spk-l\" d=\"M0.00,27.29L9.09,23.18L18.18,25.24L27.27,21.13L36.36,17.03L45.45,19.08L54.55,14.97L63.64,10.87L72.73,12.92L81.82,8.82L90.91,10.87L100.00,4.71\"/></svg><i class=\"spk-d\" style=\"top:14.72%\"></i></div></div><p class=\"st-dr\"><strong class=\"st-d up bad\" aria-hidden=\"true\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 1.5l4.2 6.5H.8z\"/></svg><i class=\"num\">15%</i></strong><em aria-hidden=\"true\">較昨日</em><em class=\"st-sr\">比昨日增加 15%，變差</em></p><i class=\"st-ic\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0\"/></svg></i></div></div>"],
@@ -17053,6 +17360,11 @@ sound.alert('bad');`],
           ['兩個狀態', '', SBAR('件工單', [['已完成', 32, 'var(--success)'], ['未開始', 8, 'var(--line-strong)']])],
         ],
       },
+      'c-ht': {
+        wide: true,
+        v: [['標準 Default', '每列一位成員、每欄一週；深淺和數字一起看', HTM(), '']],
+        s: [['Cell hover', HTM(1)]],
+      },
       'c-wx': {
         wide: true,
         v: [
@@ -17116,14 +17428,6 @@ sound.alert('bad');`],
         ['emptyText', 'string', "'目前沒有資料'", '沒有資料時的文字；空字串＝不顯示'],
         ['onRetry', '() => void', '—', '按「重試」（Vue：@retry；Angular：(retry)）'],
       ],
-      'c-kpi': [
-        ['items', '{ label, value, unit?, delta?, better?, compare?, trend?, baseline?, target? }[]', '—（必填）', '2–4 個數字；delta 是和前期比的變化（%）'],
-        ['items[].better', "'up' | 'down'", '—', '哪個方向是變好；不給＝變化用中性灰'],
-        ['items[].compare', 'string', "'較昨日'", '比較對象，讀屏念「比昨日增加 15%，變差」'],
-        ['items[].trend', 'number[]', '—', '數字右邊的迷你趨勢線'],
-        ['items[].target', 'number', '—', '目標值：顯示達成進度（不顯示趨勢線）'],
-        ['animate', 'boolean', 'false', '數字變動時滾動更新'],
-      ],
       'c-spark': [
         ['values', 'number[]', '—（必填）', '數值（舊→新），8–30 個點'],
         ['label', 'string', '—', '單獨使用時給：讀屏念出走勢與目前值；旁邊已有數字時不給'],
@@ -17154,32 +17458,8 @@ sound.alert('bad');`],
         ['decimals', 'number', '最多 1 位', '固定小數位數'],
         ['words', 'string[]', '正常／偏高／過高', '三個區間的文字；goodHigh 時預設：正常／偏低／過低'],
       ],
-      'c-li': [
-        ['heading', 'string', '—（必填）', '標題：單行，太長截斷，全文放 title'],
-        ['text', 'string', '—', '說明：最多 2 行'],
-        ['time', 'string', '—', '時間，例：「剛剛」「10:24」「昨天」'],
-        ['icon', 'IconName', '—', '前置圖示；頭像等自訂內容放 lead（React：lead；Vue：#lead 插槽；Angular：加 lead 屬性投影）'],
-        ['tone', "'neutral' | 'info' | 'ok' | 'warn' | 'danger'", "'neutral'", '前置圖示底色'],
-        ['href', 'string', '—', '整列可點時的連結；有 action 時整列不可點'],
-        ['action', 'string', '—', '一個次要操作的按鈕文字；點了發出 act（React：onAction；Vue：@action）'],
-        ['unread', 'boolean', 'false', '未讀：淡主色底＋圓點，標題加粗'],
-        ['selected', 'boolean', 'false', '目前開啟的那一筆（aria-current）'],
-        ['disabled', 'boolean', 'false', '停用：變淡、不能點'],
-      ],
-      'c-tb': [
-        ['appSortTh', 'string', '—（必填）', 'th 上的排序欄位 key'],
-        ['sort', 'TableSort', '—（必填）', '排序狀態，同一張表的表頭共用'],
-        ['app-due-cell due', 'string', '—（必填）', '到期日'],
-        ['app-due-cell closed', 'boolean', 'false', '已結案：只顯示日期，不標逾期'],
-        ['ccCell', 'ng-template', '—', '自訂儲存格：ccCell="欄位 key"，let-row 拿到整列（React：cells；Vue：#cell-欄位 key 插槽）'],
-        ['loading', 'boolean', 'false', '載入中：沒有資料時顯示骨架；已有資料時保留資料，上緣跑一條細線'],
-        ['error', 'boolean | string', 'false', '載入失敗，可給說明文字；已有資料時保留資料，下方加一行提示'],
-        ['emptyText', 'string', "'目前沒有資料'", '沒有資料時的文字；空字串＝不顯示'],
-        ['onRetry', '() => void', '—', '按「重試」（Vue：@retry；Angular：(retry)）'],
-        ['loadingRows', 'number', '5', '載入骨架的列數；給平常的每頁筆數，載入後高度就不會跳'],
-      ],
     };
-    const apiHtml = (id) => API[id] ? `<section class="sp-sec" aria-label="參數"><h3>參數</h3><div class="api-wrap"><table class="api"><thead><tr><th scope="col">參數</th><th scope="col">型別</th><th scope="col">預設</th><th scope="col">說明</th></tr></thead><tbody>${API[id].map(([n, t, v, d]) => `<tr><td><code>${esc(n)}</code></td><td><code>${esc(t).split(' | ').map((x) => `<span${/=&gt;|[{]/.test(x) || x.length > 34 ? '' : ' class="nw"'}>${x}</span>`).join(' | ')}</code></td><td><code>${esc(v)}</code></td><td>${esc(d)}</td></tr>`).join('')}</tbody></table></div></section>` : '';
+    const apiHtml = (id) => API[id]?.length ? `<section class="sp-sec" aria-label="參數"><h3>參數</h3><div class="api-wrap"><table class="api"><thead><tr><th scope="col">參數</th><th scope="col">型別</th><th scope="col">預設</th><th scope="col">說明</th></tr></thead><tbody>${API[id].map(([n, t, v, d]) => `<tr><td><code>${esc(n)}</code></td><td><code>${esc(t).split(' | ').map((x) => `<span${/=&gt;|[{]/.test(x) || x.length > 34 ? '' : ' class="nw"'}>${x}</span>`).join(' | ')}</code></td><td><code>${esc(v)}</code></td><td>${esc(d)}</td></tr>`).join('')}</tbody></table></div></section>` : '';
     const A11Y = {
       'c-li': { 鍵盤: ['整列可點時 Tab 依序停在每一列，Enter 開啟', '有操作按鈕時整列不可點，Tab 停在按鈕'], 標籤: ['列表用 ul／li，讀屏會念出共幾項', '未讀圓點 role=img、aria-label=「未讀」；選中加 aria-current'] },
       'c-btn': { 鍵盤: ['Tab 移到按鈕，Enter 或 Space 觸發', '焦點框不可拿掉'], 標籤: ['圖示鈕一定要有 aria-label', '送出中加 aria-busy，讀屏才知道正在處理'], 觸控: ['手機上 32px 按鈕的可點範圍會自動撐到 44×44，不需另外處理'] },
@@ -19323,10 +19603,546 @@ sound.alert('bad');`],
           ['onNavigate', '(direction: PagerDirection, e: MouseEvent<HTMLAnchorElement>) => void', '—', '點連結時呼叫；Vue、Angular 用 navigate'],
         ],
       },
+      'c-tb': {
+        use: { react: 'DataTable, DueCell, Label', vue: 'DataTable, DueCell, Label', ng: 'DataTable, DueCell, Label, TableCell' }, main: 'DataTable', also: ['DueCell'], def: 0, r: 'DataTable・[ccDataTable]・DueCell・[ccDueCell]', names: ['資料列表', '排序表格', 'data grid'], cols: [3, 2, 1], so: [0, 1, 2, 4, 5, 3, 6, 7], mw: 1400, nat: 'top', sz: { 'Sort none': '未排序', 'Sort asc': '由小到大', 'Sort desc': '由大到小', 'Row hover': '滑過整列', 'Overdue': '逾期', 'Due soon': '快到期', 'Selected all': '全選', 'Selected none': '沒有勾選' }, scols: [6, 3, 1, 2],
+        vars: { cols: {"t":"import('@wucarson/amoebic-core/table').TableColumn[]","v":[]}, cases: {"t":{"react":"import('@wucarson/amoebic-react').TableRow[]","vue":"Record<string, string>[]","ng":"import('@wucarson/amoebic-angular').TableRow[]"},"v":[]}, sort: {"t":"import('@wucarson/amoebic-core/table').TableSort","v":{"key":"due","dir":"asc"}}, picked: {"t":"string[]","v":[]}, reload: {"call":true} },
+        tip: ['點表頭切換順序', '逾期和快到期會標色', '儲存格可放其他元件', '表頭可全選本頁', '第一次載入先顯示骨架', '保留原本的資料', '說明目前沒有資料', '說明原因並可重試', '舊資料還在也要提醒'],
+        val: ['sort', 'due', 'cells', 'selectable', 'loading', '', 'emptyText', 'error', ''],
+        code: [
+          {
+            react: '<DataTable\n  label="案件列表"\n  columns={cols}\n  rows={cases}\n  sort={sort} onSortChange={setSort}\n/>',
+            vue: '<DataTable\n  label="案件列表"\n  :columns="cols"\n  :rows="cases"\n  v-model:sort="sort"\n/>',
+            ng: '<div ccDataTable\n  label="案件列表"\n  [columns]="cols()"\n  [rows]="cases()"\n  [(sort)]="sort"\n></div>',
+          },
+          {
+            react: '<DueCell due="2026-11-14" />',
+            vue: '<DueCell due="2026-11-14" />',
+            ng: '<span ccDueCell due="2026-11-14"></span>',
+          },
+          {
+            react: '<DataTable\n  label="案件列表"\n  columns={cols}\n  rows={cases}\n  cells={{ status: (row) => <Label>{row.status}</Label> }}\n/>',
+            vue: '<DataTable label="案件列表" :columns="cols" :rows="cases">\n  <template #cell-status="{ row }"><Label>{{ row.status }}</Label></template>\n</DataTable>',
+            ng: '<div ccDataTable\n  label="案件列表"\n  [columns]="cols()"\n  [rows]="cases()"\n>\n  <ng-template ccCell="status" let-row><span ccLabel>{{ row.status }}</span></ng-template>\n</div>',
+          },
+          {
+            react: '<DataTable\n  label="案件列表"\n  columns={cols}\n  rows={cases}\n  selectable\n  selected={picked} onSelectedChange={setPicked}\n/>',
+            vue: '<DataTable\n  label="案件列表"\n  :columns="cols"\n  :rows="cases"\n  selectable\n  v-model:selected="picked"\n/>',
+            ng: '<div ccDataTable\n  label="案件列表"\n  [columns]="cols()"\n  [rows]="cases()"\n  selectable\n  [(selected)]="picked"\n></div>',
+          },
+          {
+            react: '<DataTable label="案件列表" columns={cols} rows={[]} loading />',
+            vue: '<DataTable label="案件列表" :columns="cols" :rows="[]" loading />',
+            ng: '<div ccDataTable\n  label="案件列表"\n  [columns]="cols()"\n  [rows]="[]"\n  [loading]="true"\n></div>',
+          },
+          {
+            react: '<DataTable label="案件列表" columns={cols} rows={cases} loading />',
+            vue: '<DataTable label="案件列表" :columns="cols" :rows="cases" loading />',
+            ng: '<div ccDataTable\n  label="案件列表"\n  [columns]="cols()"\n  [rows]="cases()"\n  [loading]="true"\n></div>',
+          },
+          {
+            react: '<DataTable\n  label="案件列表"\n  columns={cols}\n  rows={[]}\n  emptyText="目前沒有案件"\n/>',
+            vue: '<DataTable\n  label="案件列表"\n  :columns="cols"\n  :rows="[]"\n  empty-text="目前沒有案件"\n/>',
+            ng: '<div ccDataTable\n  label="案件列表"\n  [columns]="cols()"\n  [rows]="[]"\n  emptyText="目前沒有案件"\n></div>',
+          },
+          {
+            react: '<DataTable\n  label="案件列表"\n  columns={cols}\n  rows={[]}\n  error\n  onRetry={reload}\n/>',
+            vue: '<DataTable\n  label="案件列表"\n  :columns="cols"\n  :rows="[]"\n  error\n  @retry="reload"\n/>',
+            ng: '<div ccDataTable\n  label="案件列表"\n  [columns]="cols()"\n  [rows]="[]"\n  [error]="true"\n  (retry)="reload()"\n></div>',
+          },
+          {
+            react: '<DataTable\n  label="案件列表"\n  columns={cols}\n  rows={cases}\n  error\n  onRetry={reload}\n/>',
+            vue: '<DataTable\n  label="案件列表"\n  :columns="cols"\n  :rows="cases"\n  error\n  @retry="reload"\n/>',
+            ng: '<div ccDataTable\n  label="案件列表"\n  [columns]="cols()"\n  [rows]="cases()"\n  [error]="true"\n  (retry)="reload()"\n></div>',
+          },
+        ],
+        st: { 'Sort none': 'key: null', 'Sort asc': "dir: 'asc'", 'Sort desc': "dir: 'desc'", 'Row hover': 'row hover', Overdue: 'overdue', 'Due soon': 'due soon', 'Selected all': 'selected', 'Selected none': 'none selected' },
+        api: [
+          ['label', 'string', '—（必填）', '表格名稱，給讀屏念'],
+          ['columns', 'TableColumn[]', '—（必填）', '每一欄：key、label 名稱、sortable 可排序、cell 樣式（id 案號、nm 名稱、due 到期日）'],
+          ['rows', 'TableRow[]', '—（必填）', '每一列：欄位 key 對應的值；key 是勾選用的代號'],
+          ['sort', 'TableSort', '—', '排序的欄位與方向；沒給由表格自己記'],
+          ['onSortChange', '(sort: TableSort) => void', '—', '點表頭時呼叫；Vue 用 v-model:sort、Angular 用 [(sort)]'],
+          ['cells', 'Record<string, (row: TableRow) => ReactNode>', '—', '自訂儲存格；Vue 用 #cell-欄位 插槽、Angular 用 ccCell'],
+          ['selectable', 'boolean', 'false', '第一欄加核取方塊，表頭可全選本頁'],
+          ['selected', 'string[]', '—', '勾選列的 key；Vue 用 v-model:selected、Angular 用 [(selected)]'],
+          ['defaultSelected', 'string[]', '—', '一開始勾選的列（只有 React）'],
+          ['onSelectedChange', '(keys: string[]) => void', '—', '勾選改變時呼叫'],
+          ['cols', 'string', '—', '欄寬，寫法同 grid-template-columns'],
+          ['header', 'boolean', 'true', '顯示表頭列'],
+          ['loadingRows', 'number', '5', '骨架的列數；給平常的筆數，載入後高度不會跳'],
+          ['loading', 'boolean', 'false', '載入中：沒有資料時顯示骨架；已有資料時保留資料，上緣跑一條細線'],
+          ['error', 'boolean | string', '—', '載入失敗，可給說明文字；已有資料時保留資料，下方加一行提示'],
+          ['emptyText', 'string', '—', '沒有資料時的文字；空字串＝不顯示'],
+          ['onRetry', '() => void', '—', '按「重試」（Vue：@retry；Angular：(retry)）'],
+          ['today', 'string', '—', '今天的日期，測試時才需要改'],
+          ['due', 'string', '—（必填）', '到期日，例：2026-11-14（DueCell）'],
+          ['closed', 'boolean', 'false', '已結案：只顯示日期（DueCell）'],
+          ['inRow', 'boolean', 'false', '放在自己寫的表格列裡（DueCell）'],
+        ],
+      },
+      'c-li': {
+        use: 'ListItem', def: 0, r: 'ListItem・li[ccListItem]', names: ['清單列', '通知列', 'list row'], cols: [3, 1, 1], mw: 1400, nat: 'top', sz: { 'Unread': '未讀', 'Selected': '目前這筆' }, scols: [3, 2, 1, 2],
+        vars: { accept: {"call":true} },
+        tip: ['圖示標出事情的種類', '只有文字的清單', '一列只放一個操作'],
+        val: ['icon', 'text', 'action'],
+        code: [
+          {
+            react: '<ul className="lst">\n  <ListItem\n    heading="案件已結案"\n    text="陳大文完成驗收"\n    time="剛剛"\n    icon="check"\n    tone="ok"\n    href="/notices/12"\n  />\n</ul>',
+            vue: '<ul class="lst">\n  <ListItem\n    heading="案件已結案"\n    text="陳大文完成驗收"\n    time="剛剛"\n    icon="check"\n    tone="ok"\n    href="/notices/12"\n  />\n</ul>',
+            ng: '<ul class="lst">\n  <li ccListItem\n    heading="案件已結案"\n    text="陳大文完成驗收"\n    time="剛剛"\n    icon="check"\n    tone="ok"\n    href="/notices/12"\n  ></li>\n</ul>',
+          },
+          {
+            react: '<ul className="lst">\n  <ListItem\n    heading="系統維護公告"\n    text="請提早完成作業"\n    time="12-05"\n    href="/news/3"\n  />\n</ul>',
+            vue: '<ul class="lst">\n  <ListItem\n    heading="系統維護公告"\n    text="請提早完成作業"\n    time="12-05"\n    href="/news/3"\n  />\n</ul>',
+            ng: '<ul class="lst">\n  <li ccListItem\n    heading="系統維護公告"\n    text="請提早完成作業"\n    time="12-05"\n    href="/news/3"\n  ></li>\n</ul>',
+          },
+          {
+            react: '<ul className="lst">\n  <ListItem\n    heading="陳大文邀請你加入專案"\n    time="剛剛"\n    action="接受" onAction={accept}\n  />\n</ul>',
+            vue: '<ul class="lst">\n  <ListItem\n    heading="陳大文邀請你加入專案"\n    time="剛剛"\n    action="接受" @action="accept"\n  />\n</ul>',
+            ng: '<ul class="lst">\n  <li ccListItem\n    heading="陳大文邀請你加入專案"\n    time="剛剛"\n    action="接受" (act)="accept()"\n  ></li>\n</ul>',
+          },
+        ],
+        st: { Unread: 'unread', Selected: 'selected', Disabled: 'disabled' },
+        api: [
+          ['heading', 'string', '—（必填）', '標題；單行，太長會省略'],
+          ['text', 'string', '—', '說明，最多兩行'],
+          ['time', 'string', '—', '右側的時間'],
+          ['icon', 'IconName', '—', '前面的圖示'],
+          ['tone', 'ListTone', '—', '圖示底色：neutral、info、ok、warn、danger'],
+          ['lead', 'ReactNode', '—', '換成自己的內容，例：頭像；Vue 用 lead 插槽、Angular 用 lead 屬性'],
+          ['href', 'string', '—', '整列可點時的連結；有 action 時整列不可點'],
+          ['onClick', '(e: MouseEvent<HTMLAnchorElement>) => void', '—', '點整列時呼叫'],
+          ['action', 'string', '—', '右側按鈕的文字'],
+          ['onAction', '() => void', '—', '按右側按鈕時呼叫；Vue 用 @action、Angular 用 (act)'],
+          ['unread', 'boolean', 'false', '未讀：淡底色、圓點，標題加粗'],
+          ['selected', 'boolean', 'false', '目前打開的那一筆'],
+          ['disabled', 'boolean', 'false', '停用：不能點'],
+        ],
+      },
+      'c-tree': {
+        use: 'Tree', def: 0, r: 'Tree・ul[ccTree]', names: ['階層清單', '樹狀選單', 'tree view'], cols: [3, 2, 1], mw: 480, nat: 'top', sz: { 'Expanded': '展開', 'Loading': '載入中' }, scols: [4, 2, 1, 2],
+        vars: { sites: {"t":"import('@wucarson/amoebic-core/tree').TreeNode[]","v":[]}, docs: {"t":"import('@wucarson/amoebic-core/tree').TreeNode[]","v":[]}, current: {"t":"string | null","v":null}, opened: {"t":"string[]","v":[]}, picked: {"t":"string[]","v":[]} },
+        tip: ['點箭頭展開下一層', '勾上層等於勾全部', '沒有圖示和狀態時'],
+        val: ['selected', 'checkable', ''],
+        code: [
+          {
+            react: '<Tree\n  label="案場"\n  items={sites}\n  selected={current} onSelect={setCurrent}\n  expanded={opened} onExpandedChange={setOpened}\n/>',
+            vue: '<Tree\n  label="案場"\n  :items="sites"\n  v-model:selected="current"\n  v-model:expanded="opened"\n/>',
+            ng: '<ul ccTree\n  label="案場"\n  [items]="sites()"\n  [(selected)]="current"\n  [(expanded)]="opened"\n></ul>',
+          },
+          {
+            react: '<Tree\n  label="巡檢範圍"\n  items={sites}\n  checkable\n  checked={picked} onCheckedChange={setPicked}\n/>',
+            vue: '<Tree\n  label="巡檢範圍"\n  :items="sites"\n  checkable\n  v-model:checked="picked"\n/>',
+            ng: '<ul ccTree\n  label="巡檢範圍"\n  [items]="sites()"\n  checkable\n  [(checked)]="picked"\n></ul>',
+          },
+          {
+            react: '<Tree\n  label="文件分類"\n  items={docs}\n  selected={current} onSelect={setCurrent}\n/>',
+            vue: '<Tree label="文件分類" :items="docs" v-model:selected="current" />',
+            ng: '<ul ccTree label="文件分類" [items]="docs()" [(selected)]="current"></ul>',
+          },
+        ],
+        st: { Selected: 'selected', Expanded: 'expanded', Loading: 'loading', Disabled: 'disabled' },
+        api: [
+          ['items', 'TreeNode[]', '—（必填）', '每一項：id、label 名稱、icon 圖示、status 狀態點、count 數量、children 下一層、disabled 停用、lazy 展開時才載入'],
+          ['label', 'string', '—（必填）', '整個清單的名稱，給讀屏念'],
+          ['selected', 'string | null', '—', '選中的 id；Vue 用 v-model:selected、Angular 用 [(selected)]'],
+          ['defaultSelected', 'string | null', '—', '一開始選中的 id（只有 React）'],
+          ['onSelect', '(id: string | null) => void', '—', '選了項目時呼叫'],
+          ['expanded', 'string[]', '—', '展開的 id；Vue 用 v-model:expanded、Angular 用 [(expanded)]'],
+          ['defaultExpanded', 'string[]', '—', '一開始展開的 id（只有 React）'],
+          ['onExpandedChange', '(ids: string[]) => void', '—', '展開或收合時呼叫'],
+          ['checkable', 'boolean', 'false', '每一項前面加核取方塊'],
+          ['checked', 'string[]', '—', '勾選的最下層 id；Vue 用 v-model:checked、Angular 用 [(checked)]'],
+          ['defaultChecked', 'string[]', '—', '一開始勾選的 id（只有 React）'],
+          ['onCheckedChange', '(ids: string[]) => void', '—', '勾選改變時呼叫'],
+          ['loading', 'string[]', '—', '正在載入下一層的 id，顯示轉圈'],
+          ['onLoad', '(id: string) => void', '—', '第一次展開 lazy 項目時呼叫；Vue、Angular 用 load'],
+        ],
+      },
+      'c-dli': {
+        use: 'DataList', def: 0, r: 'DataList・dl[ccDataList]', names: ['欄位清單', '明細欄位', 'description list'], cols: [4, 2, 1], mw: 640, nat: 'top', vi: [[0],[1],[2],[3],[4],[5,"大數值"],[6,"特大數值"]], scols: [4, 2, 1, 2],
+        vars: { facts: {"t":"{ label: string; value?: string | number | null; unit?: string }[]","v":[]} },
+        tip: ['左邊欄位右邊值', '每一列加細線', '依寬度自動分欄', '自動顯示橫線', '太窄時上下排', '摘要裡先看到數值', '幾個重點數值並排'],
+        val: ['DataList', 'ruled', 'stacked', 'value: null', '', 'valueSize="lg"', 'valueSize="xl"'],
+        code: [
+          {
+            react: "<DataList\n  items={[\n    { label: '案件編號', value: 'C-2087' },\n    { label: '負責人', value: '李小美' },\n  ]}\n/>",
+            vue: "<DataList\n  :items=\"[\n    { label: '案件編號', value: 'C-2087' },\n    { label: '負責人', value: '李小美' },\n  ]\"\n/>",
+            ng: "<dl ccDataList\n  [items]=\"[\n    { label: '案件編號', value: 'C-2087' },\n    { label: '負責人', value: '李小美' },\n  ]\"\n></dl>",
+          },
+          {
+            react: '<DataList items={facts} ruled />',
+            vue: '<DataList :items="facts" ruled />',
+            ng: '<dl ccDataList [items]="facts()" [ruled]="true"></dl>',
+          },
+          {
+            react: '<DataList items={facts} stacked />',
+            vue: '<DataList :items="facts" stacked />',
+            ng: '<dl ccDataList [items]="facts()" [stacked]="true"></dl>',
+          },
+          {
+            react: "<DataList\n  items={[\n    { label: '負責人', value: '李小美' },\n    { label: '備註', value: null },\n  ]}\n/>",
+            vue: "<DataList\n  :items=\"[\n    { label: '負責人', value: '李小美' },\n    { label: '備註', value: null },\n  ]\"\n/>",
+            ng: "<dl ccDataList\n  [items]=\"[\n    { label: '負責人', value: '李小美' },\n    { label: '備註', value: null },\n  ]\"\n></dl>",
+          },
+          {
+            react: "<DataList\n  items={[\n    { label: '地址', value: '台北市信義區松仁路' },\n  ]}\n/>",
+            vue: "<DataList\n  :items=\"[\n    { label: '地址', value: '台北市信義區松仁路' },\n  ]\"\n/>",
+            ng: "<dl ccDataList\n  [items]=\"[\n    { label: '地址', value: '台北市信義區松仁路' },\n  ]\"\n></dl>",
+          },
+          {
+            react: "<DataList\n  items={[\n    { label: '今日發電', value: '3,482', unit: 'kWh' },\n  ]}\n  valueSize=\"lg\"\n/>",
+            vue: "<DataList\n  :items=\"[\n    { label: '今日發電', value: '3,482', unit: 'kWh' },\n  ]\"\n  value-size=\"lg\"\n/>",
+            ng: "<dl ccDataList\n  [items]=\"[\n    { label: '今日發電', value: '3,482', unit: 'kWh' },\n  ]\"\n  valueSize=\"lg\"\n></dl>",
+          },
+          {
+            react: '<DataList items={facts} stacked valueSize="xl" />',
+            vue: '<DataList :items="facts" stacked value-size="xl" />',
+            ng: '<dl ccDataList [items]="facts()" [stacked]="true" valueSize="xl"></dl>',
+          },
+        ],
+        st: {  },
+        api: [
+          ['items', 'DataListItem[]', '—（必填）', '每一項：label 欄位、value 值、unit 單位；沒有值時顯示橫線，讀屏念「未填」'],
+          ['ruled', 'boolean', 'false', '每一列之間加細線'],
+          ['stacked', 'boolean', 'false', '欄位在上、值在下，依寬度自動分欄'],
+          ['valueSize', 'DataValueSize', '—', '數值放大：lg 16px、xl 20px'],
+        ],
+      },
+      'c-stat': {
+        use: 'StatRow', file: 'Metrics', def: 0, r: 'StatRow・[ccStatRow]', names: ['指標卡', '重點數字', 'kpi card'], cols: [2, 1, 1], mw: 1400, nat: 'top', pv: {"0":"<div class=\"pk-fill\">%s</div>"}, scols: [2, 1, 1, 1],
+        vars: {  },
+        tip: ['第一個是重點數字', '兩張平均分寬', '自動改成淡底', '標題相近時幫助分辨', '總數在前組成在後'],
+        val: ['hot', 'StatRow', '', 'icon', 'lead'],
+        code: [
+          {
+            react: "<StatRow\n  items={[\n    { label: '進行中案件', value: 42, unit: '件', hot: true },\n    { label: '本週工時', value: 316, unit: '小時' },\n    { label: '逾期工單', value: 7, unit: '件' },\n  ]}\n/>",
+            vue: "<StatRow\n  :items=\"[\n    { label: '進行中案件', value: 42, unit: '件', hot: true },\n    { label: '本週工時', value: 316, unit: '小時' },\n    { label: '逾期工單', value: 7, unit: '件' },\n  ]\"\n/>",
+            ng: "<div ccStatRow\n  [items]=\"[\n    { label: '進行中案件', value: 42, unit: '件', hot: true },\n    { label: '本週工時', value: 316, unit: '小時' },\n    { label: '逾期工單', value: 7, unit: '件' },\n  ]\"\n></div>",
+          },
+          {
+            react: "<StatRow\n  items={[\n    { label: '本週工時', value: 316, unit: '小時' },\n    { label: '逾期工單', value: 7, unit: '件' },\n  ]}\n/>",
+            vue: "<StatRow\n  :items=\"[\n    { label: '本週工時', value: 316, unit: '小時' },\n    { label: '逾期工單', value: 7, unit: '件' },\n  ]\"\n/>",
+            ng: "<div ccStatRow\n  [items]=\"[\n    { label: '本週工時', value: 316, unit: '小時' },\n    { label: '逾期工單', value: 7, unit: '件' },\n  ]\"\n></div>",
+          },
+          {
+            react: "<div className=\"ly-panel\">\n  <StatRow\n    items={[\n      { label: '本週工時', value: 316, unit: '小時' },\n      { label: '逾期工單', value: 7, unit: '件' },\n    ]}\n  />\n</div>",
+            vue: "<div class=\"ly-panel\">\n  <StatRow\n    :items=\"[\n      { label: '本週工時', value: 316, unit: '小時' },\n      { label: '逾期工單', value: 7, unit: '件' },\n    ]\"\n  />\n</div>",
+            ng: "<div class=\"ly-panel\">\n  <div ccStatRow\n    [items]=\"[\n      { label: '本週工時', value: 316, unit: '小時' },\n      { label: '逾期工單', value: 7, unit: '件' },\n    ]\"\n  ></div>\n</div>",
+          },
+          {
+            react: "<StatRow\n  items={[\n    { label: '進行中案件', value: 42, unit: '件', icon: 'cases' },\n    { label: '逾期工單', value: 7, unit: '件', icon: 'warn' },\n  ]}\n/>",
+            vue: "<StatRow\n  :items=\"[\n    { label: '進行中案件', value: 42, unit: '件', icon: 'cases' },\n    { label: '逾期工單', value: 7, unit: '件', icon: 'warn' },\n  ]\"\n/>",
+            ng: "<div ccStatRow\n  [items]=\"[\n    { label: '進行中案件', value: 42, unit: '件', icon: 'cases' },\n    { label: '逾期工單', value: 7, unit: '件', icon: 'warn' },\n  ]\"\n></div>",
+          },
+          {
+            react: "<StatRow\n  items={[\n    { label: '本月工時', value: 1240, unit: '小時', hot: true },\n    { label: '設計部', value: 760, unit: '小時' },\n    { label: '工程部', value: 480, unit: '小時' },\n  ]}\n  lead\n/>",
+            vue: "<StatRow\n  :items=\"[\n    { label: '本月工時', value: 1240, unit: '小時', hot: true },\n    { label: '設計部', value: 760, unit: '小時' },\n    { label: '工程部', value: 480, unit: '小時' },\n  ]\"\n  lead\n/>",
+            ng: "<div ccStatRow\n  [items]=\"[\n    { label: '本月工時', value: 1240, unit: '小時', hot: true },\n    { label: '設計部', value: 760, unit: '小時' },\n    { label: '工程部', value: 480, unit: '小時' },\n  ]\"\n  [lead]=\"true\"\n></div>",
+          },
+        ],
+        st: {  },
+        api: [
+          ['items', 'StatItem[]', '—（必填）', '2–4 個數字：label 名稱、value 數值、unit 單位、hot 重點（主色）、icon 圖示'],
+          ['lead', 'boolean', 'false', '第一張是總數、後面是組成；放不下一排時總數佔滿一列'],
+          ['animate', 'boolean', 'false', '第一次顯示時數字滾上來，之後數字變動時滾動更新'],
+        ],
+      },
+      'c-kpi': {
+        use: 'StatTrend', file: 'Metrics', def: 0, r: 'StatTrend・[ccStatTrend]', names: ['變化統計卡', '比較數字', 'delta card'], cols: [3, 2, 1], mw: 480, nat: 'top', scols: [3, 2, 1, 2],
+        vars: {  },
+        tip: ['圖示只幫助辨識', '增加是壞事用紅色', '減少是好事用綠色', '沒有好壞用灰色', '比例的變化用百分點', '顯示達成多少'],
+        val: ['icon', 'delta: 15', 'delta: -8', '', "deltaUnit: 'pt'", 'target'],
+        code: [
+          {
+            react: "<StatTrend\n  items={[{\n    label: '未處理告警', value: 23, unit: '件',\n    icon: 'bell',\n    delta: 15, better: 'down',\n    trend: [12, 15, 17, 20, 23],\n  }]}\n/>",
+            vue: "<StatTrend\n  :items=\"[{\n    label: '未處理告警', value: 23, unit: '件',\n    icon: 'bell',\n    delta: 15, better: 'down',\n    trend: [12, 15, 17, 20, 23],\n  }]\"\n/>",
+            ng: "<div ccStatTrend\n  [items]=\"[{\n    label: '未處理告警', value: 23, unit: '件',\n    icon: 'bell',\n    delta: 15, better: 'down',\n    trend: [12, 15, 17, 20, 23],\n  }]\"\n></div>",
+          },
+          {
+            react: "<StatTrend\n  items={[{\n    label: '未處理告警', value: 23, unit: '件',\n    delta: 15, better: 'down',\n    trend: [12, 15, 17, 20, 23],\n  }]}\n/>",
+            vue: "<StatTrend\n  :items=\"[{\n    label: '未處理告警', value: 23, unit: '件',\n    delta: 15, better: 'down',\n    trend: [12, 15, 17, 20, 23],\n  }]\"\n/>",
+            ng: "<div ccStatTrend\n  [items]=\"[{\n    label: '未處理告警', value: 23, unit: '件',\n    delta: 15, better: 'down',\n    trend: [12, 15, 17, 20, 23],\n  }]\"\n></div>",
+          },
+          {
+            react: "<StatTrend\n  items={[{\n    label: '平均處理時間', value: 18, unit: '分鐘',\n    delta: -8, better: 'down',\n    trend: [26, 24, 22, 20, 18],\n  }]}\n/>",
+            vue: "<StatTrend\n  :items=\"[{\n    label: '平均處理時間', value: 18, unit: '分鐘',\n    delta: -8, better: 'down',\n    trend: [26, 24, 22, 20, 18],\n  }]\"\n/>",
+            ng: "<div ccStatTrend\n  [items]=\"[{\n    label: '平均處理時間', value: 18, unit: '分鐘',\n    delta: -8, better: 'down',\n    trend: [26, 24, 22, 20, 18],\n  }]\"\n></div>",
+          },
+          {
+            react: "<StatTrend\n  items={[{\n    label: '在線設備', value: 1204, unit: '台',\n    delta: 2,\n  }]}\n/>",
+            vue: "<StatTrend\n  :items=\"[{\n    label: '在線設備', value: 1204, unit: '台',\n    delta: 2,\n  }]\"\n/>",
+            ng: "<div ccStatTrend\n  [items]=\"[{\n    label: '在線設備', value: 1204, unit: '台',\n    delta: 2,\n  }]\"\n></div>",
+          },
+          {
+            react: "<StatTrend\n  items={[{\n    label: '設備妥善率', value: 92, unit: '%',\n    delta: 3, deltaUnit: 'pt', better: 'up',\n  }]}\n/>",
+            vue: "<StatTrend\n  :items=\"[{\n    label: '設備妥善率', value: 92, unit: '%',\n    delta: 3, deltaUnit: 'pt', better: 'up',\n  }]\"\n/>",
+            ng: "<div ccStatTrend\n  [items]=\"[{\n    label: '設備妥善率', value: 92, unit: '%',\n    delta: 3, deltaUnit: 'pt', better: 'up',\n  }]\"\n></div>",
+          },
+          {
+            react: "<StatTrend\n  items={[{\n    label: '本月結案', value: 842, unit: '件',\n    target: 1000,\n  }]}\n/>",
+            vue: "<StatTrend\n  :items=\"[{\n    label: '本月結案', value: 842, unit: '件',\n    target: 1000,\n  }]\"\n/>",
+            ng: "<div ccStatTrend\n  [items]=\"[{\n    label: '本月結案', value: 842, unit: '件',\n    target: 1000,\n  }]\"\n></div>",
+          },
+        ],
+        st: {  },
+        api: [
+          ['items', 'TrendStat[]', '—（必填）', '2–4 個數字：統計卡的欄位，加上 delta 變化、deltaUnit 單位、better 哪個方向是變好、compare 比較對象、trend 走勢、baseline 平均線、target 目標'],
+          ['animate', 'boolean', 'false', '第一次顯示時數字滾上來，之後數字變動時滾動更新'],
+        ],
+      },
+      'c-sb': {
+        use: 'SegmentedBar', file: 'Metrics', def: 0, r: 'SegmentedBar・[ccSegmentedBar]', names: ['比例條', '狀態分布', 'proportion bar'], cols: [2, 1, 1], mw: 1400, nat: 'top', scols: [2, 1, 1, 1],
+        vars: {  },
+        tip: ['依序用預設的顏色', '自己指定顏色'],
+        val: ['segments', 'color'],
+        code: [
+          {
+            react: "<SegmentedBar\n  segments={[\n    { label: '進行中', value: 43 },\n    { label: '待審核', value: 18 },\n    { label: '已完成', value: 55 },\n    { label: '未開始', value: 12 },\n  ]}\n  unit=\"件工單\"\n/>",
+            vue: "<SegmentedBar\n  :segments=\"[\n    { label: '進行中', value: 43 },\n    { label: '待審核', value: 18 },\n    { label: '已完成', value: 55 },\n    { label: '未開始', value: 12 },\n  ]\"\n  unit=\"件工單\"\n/>",
+            ng: "<div ccSegmentedBar\n  [segments]=\"[\n    { label: '進行中', value: 43 },\n    { label: '待審核', value: 18 },\n    { label: '已完成', value: 55 },\n    { label: '未開始', value: 12 },\n  ]\"\n  unit=\"件工單\"\n></div>",
+          },
+          {
+            react: "<SegmentedBar\n  segments={[\n    { label: '已完成', value: 32, color: 'var(--success)' },\n    { label: '未開始', value: 8, color: 'var(--line-strong)' },\n  ]}\n  unit=\"件工單\"\n/>",
+            vue: "<SegmentedBar\n  :segments=\"[\n    { label: '已完成', value: 32, color: 'var(--success)' },\n    { label: '未開始', value: 8, color: 'var(--line-strong)' },\n  ]\"\n  unit=\"件工單\"\n/>",
+            ng: "<div ccSegmentedBar\n  [segments]=\"[\n    { label: '已完成', value: 32, color: 'var(--success)' },\n    { label: '未開始', value: 8, color: 'var(--line-strong)' },\n  ]\"\n  unit=\"件工單\"\n></div>",
+          },
+        ],
+        st: {  },
+        api: [
+          ['segments', 'BarSegment[]', '—（必填）', '每一段：label 名稱、value 數量、color 顏色（沒給依序用預設色）'],
+          ['unit', 'string', "'件'", '總數後的單位'],
+          ['animate', 'boolean', 'false', '第一次顯示時數字滾上來，之後數字變動時滾動更新'],
+        ],
+      },
+      'c-odo': {
+        use: 'Odometer', def: 0, r: 'Odometer・[ccOdometer]', names: ['滾動數字', '數字動畫', 'rolling number'], cols: [3, 2, 1], mw: 640, nat: true, pv: {"2":"<div class=\"pk-line\">本月結案 %s 件</div>"}, scols: [3, 2, 1, 2],
+        vars: { total: {"t":"number","v":1284}, percent: {"t":{"react":"(v: number) => string","vue":"unknown","ng":"unknown"},"fn":"(v: number) => (v * 100).toFixed(2) + '%'"} },
+        tip: ['千分位逗號不會滾', '自己決定顯示的文字', '字級跟著所在位置'],
+        val: ['value', 'format', ''],
+        code: [
+          {
+            react: '<Odometer value={total} />',
+            vue: '<Odometer :value="total" />',
+            ng: '<span ccOdometer [value]="total()"></span>',
+          },
+          {
+            react: "<Odometer\n  value={0.9992}\n  format={(v) => (v * 100).toFixed(2) + '%'}\n/>",
+            vue: "<Odometer\n  :value=\"0.9992\"\n  :format=\"(v) => (v * 100).toFixed(2) + '%'\"\n/>",
+            ng: '<span ccOdometer [value]="0.9992" [format]="percent"></span>',
+          },
+          {
+            react: '<p>本月結案 <Odometer value={96} /> 件</p>',
+            vue: '<p>本月結案 <Odometer :value="96" /> 件</p>',
+            ng: '<p>本月結案 <span ccOdometer [value]="96"></span> 件</p>',
+          },
+        ],
+        st: {  },
+        api: [
+          ['value', 'number | string', '—（必填）', '目前的數字；改變時滾到新的數字'],
+          ['format', '(v: number) => string', '—', '數字怎麼變成文字；沒給就加千分位'],
+        ],
+      },
+      'c-cd': {
+        use: 'Countdown', def: 0, r: 'Countdown・time[ccCountdown]', names: ['倒數計時', '截止時間', 'timer'], cols: [2, 2, 1], mw: 640, nat: true, pv: {"2":"<div class=\"pk-line\">報名截止還有 %s</div>"}, sz: { 'Warn': '快到了', 'Ended': '時間到' }, scols: [2, 2, 1, 2],
+        vars: { reload: {"call":true} },
+        tip: ['大數字加冒號', '每個單位一格', '放在句子裡', '只留需要的單位'],
+        val: ['Countdown', 'variant="tiles"', 'variant="inline"', 'units'],
+        code: [
+          {
+            react: '<Countdown to="2026-12-20T09:00:00+08:00" onEnd={reload} />',
+            vue: '<Countdown to="2026-12-20T09:00:00+08:00" @end="reload" />',
+            ng: '<time ccCountdown\n  to="2026-12-20T09:00:00+08:00"\n  (end)="reload()"\n></time>',
+          },
+          {
+            react: '<Countdown to="2026-12-20T09:00:00+08:00" variant="tiles" />',
+            vue: '<Countdown to="2026-12-20T09:00:00+08:00" variant="tiles" />',
+            ng: '<time ccCountdown to="2026-12-20T09:00:00+08:00" variant="tiles"></time>',
+          },
+          {
+            react: '<p>\n  報名截止還有\n  <Countdown\n    to="2026-12-20T09:00:00+08:00"\n    variant="inline"\n    units="hm"\n  />\n</p>',
+            vue: '<p>\n  報名截止還有\n  <Countdown\n    to="2026-12-20T09:00:00+08:00"\n    variant="inline"\n    units="hm"\n  />\n</p>',
+            ng: '<p>\n  報名截止還有\n  <time ccCountdown\n    to="2026-12-20T09:00:00+08:00"\n    variant="inline"\n    units="hm"\n  ></time>\n</p>',
+          },
+          {
+            react: '<Countdown to="2026-12-20T09:00:00+08:00" units="hms" />',
+            vue: '<Countdown to="2026-12-20T09:00:00+08:00" units="hms" />',
+            ng: '<time ccCountdown to="2026-12-20T09:00:00+08:00" units="hms"></time>',
+          },
+        ],
+        st: { Warn: 'warnWithin', Ended: 'onEnd' },
+        api: [
+          ['to', 'string | number | Date', '—', '目標時間'],
+          ['remaining', 'number', '—', '直接給剩餘秒數，不會自己倒數；展示用'],
+          ['units', 'string', "'dhms'", '顯示哪些單位：d 天、h 時、m 分、s 秒'],
+          ['variant', 'CountdownVariant', "'default'", 'default 大數字、tiles 方塊、inline 放在句子裡'],
+          ['warnWithin', 'number', '—', '剩下幾秒內變成琥珀色'],
+          ['onEnd', '() => void', '—', '時間到時呼叫；Vue 用 @end、Angular 用 (end)'],
+        ],
+      },
+      'c-ht': {
+        np: true, use: '', def: 0, r: '.ht・.hc', names: ['熱度矩陣', '達成率表', 'matrix'], cols: [1, 1, 1], mw: 1400, nat: 'top', sz: { 'Cell hover': '滑過格子' }, scols: [1, 1, 1, 1],
+        vars: {  },
+        tip: ['深淺和數字一起看'],
+        val: [''],
+        code: [
+          null,
+        ],
+        st: { 'Cell hover': 'cell hover' },
+        api: [
+        ],
+      },
+      'c-hm': {
+        use: 'Heatmap', def: 0, r: 'Heatmap・[ccHeatmap]', names: ['日曆熱圖', '時段分布', 'calendar heatmap'], cols: [2, 1, 1], mw: 1400, nat: true, pv: {"0":"<div class=\"pk-fill\">%s</div>"}, vi: [[1],[0],[2]], scols: [2, 1, 1, 1],
+        vars: { cells: {"t":"import('@wucarson/amoebic-core/heatmap').HeatCell[]","v":[]}, months: {"t":"string[]","v":[]}, days: {"t":"string[]","v":[]}, hours: {"t":"string[]","v":[]} },
+        tip: ['看一週哪個時段最忙', '一欄一週看每天的量', '資料少或要顯眼時'],
+        val: ['fill', 'rowLabels', 'size="lg"'],
+        code: [
+          {
+            react: '<Heatmap\n  label="各時段平均工單量"\n  cells={cells}\n  rowLabels={days}\n  colLabels={hours}\n  fill\n  unit="件"\n/>',
+            vue: '<Heatmap\n  label="各時段平均工單量"\n  :cells="cells"\n  :row-labels="days"\n  :col-labels="hours"\n  fill\n  unit="件"\n/>',
+            ng: '<div ccHeatmap\n  label="各時段平均工單量"\n  [cells]="cells()"\n  [rowLabels]="days()"\n  [colLabels]="hours()"\n  [fill]="true"\n  unit="件"\n></div>',
+          },
+          {
+            react: '<Heatmap\n  label="每日工單量"\n  cells={cells}\n  rowLabels={days}\n  colLabels={months}\n  unit="件"\n/>',
+            vue: '<Heatmap\n  label="每日工單量"\n  :cells="cells"\n  :row-labels="days"\n  :col-labels="months"\n  unit="件"\n/>',
+            ng: '<div ccHeatmap\n  label="每日工單量"\n  [cells]="cells()"\n  [rowLabels]="days()"\n  [colLabels]="months()"\n  unit="件"\n></div>',
+          },
+          {
+            react: '<Heatmap label="每日工單量" cells={cells} size="lg" unit="件" />',
+            vue: '<Heatmap label="每日工單量" :cells="cells" size="lg" unit="件" />',
+            ng: '<div ccHeatmap\n  label="每日工單量"\n  [cells]="cells()"\n  size="lg"\n  unit="件"\n></div>',
+          },
+        ],
+        st: {  },
+        api: [
+          ['label', 'string', '—（必填）', '量什麼、哪段期間，給讀屏念'],
+          ['cells', 'HeatCell[]', '—（必填）', '每一格：label 名稱、value 數量；一欄一欄由上往下排，日曆可用 calendarCells() 產生'],
+          ['rows', 'number', '7', '每一欄幾格'],
+          ['rowLabels', 'string[]', '[]', '左側的列名稱'],
+          ['colLabels', 'string[]', '—', '上方的欄名稱；空字串不顯示'],
+          ['max', 'number', '—', '最深那一級的值；沒給用最大值'],
+          ['unit', 'string', '—', '數量的單位'],
+          ['size', "'md' | 'lg'", '—', 'lg 格子較大'],
+          ['fill', 'boolean', 'false', '撐滿整個寬度'],
+        ],
+      },
+      'c-mk': {
+        use: 'Highlight, Mark', main: 'Mark', also: ['Highlight'], def: 0, r: 'Mark・mark[ccMark]・Highlight・[ccHighlight]', names: ['螢光筆', '關鍵字標示', 'highlight'], cols: [4, 2, 1], mw: 640, nat: true, sz: { 'Current': '目前這筆' }, scols: [2, 2, 1, 2],
+        vars: {  },
+        tip: ['標出符合搜尋的字', '整頁只標一個重點', '不想蓋住文字時', '目前切到的那一筆'],
+        val: ['query', 'tone="brand"', 'tone="line"', 'current'],
+        code: [
+          {
+            react: '<Highlight text="官網首頁改版" query="官網" />',
+            vue: '<Highlight text="官網首頁改版" query="官網" />',
+            ng: '<span ccHighlight text="官網首頁改版" query="官網"></span>',
+          },
+          {
+            react: '<Mark tone="brand">會員續約率</Mark>',
+            vue: '<Mark tone="brand">會員續約率</Mark>',
+            ng: '<mark ccMark tone="brand">會員續約率</mark>',
+          },
+          {
+            react: '<Mark tone="line">客服回覆時間</Mark>',
+            vue: '<Mark tone="line">客服回覆時間</Mark>',
+            ng: '<mark ccMark tone="line">客服回覆時間</mark>',
+          },
+          {
+            react: '<Highlight text="官網首頁改版" query="官網" current={0} />',
+            vue: '<Highlight text="官網首頁改版" query="官網" :current="0" />',
+            ng: '<span ccHighlight text="官網首頁改版" query="官網" [current]="0"></span>',
+          },
+        ],
+        st: { Current: 'current' },
+        api: [
+          ['tone', 'MarkTone', '—', 'default 淡黃、brand 主色、line 底線'],
+          ['current', 'boolean', '—', '目前切到的那一筆；Highlight 給第幾筆，從 0 開始'],
+          ['text', 'string', '—（必填）', '整段文字（Highlight）'],
+          ['query', 'string', '—', '要標出的字（Highlight）'],
+        ],
+      },
+      'c-kbd': {
+        use: 'Kbd', def: 0, r: 'Kbd・[ccKbd]', names: ['快捷鍵', '鍵盤按鍵', 'shortcut'], cols: [3, 2, 1], mw: 640, nat: true, sz: { 'Raised': '一般' }, scols: [2, 2, 1, 2],
+        vars: {  },
+        tip: ['放在文字和選單裡', '教學和說明頁用', '依系統自動換符號'],
+        val: ['keys', 'raised', 'mac'],
+        code: [
+          {
+            react: '<Kbd keys="mod+K" />',
+            vue: '<Kbd keys="mod+K" />',
+            ng: '<span ccKbd keys="mod+K"></span>',
+          },
+          {
+            react: '<Kbd keys="ctrl+shift+P" raised />',
+            vue: '<Kbd keys="ctrl+shift+P" raised />',
+            ng: '<span ccKbd keys="ctrl+shift+P" [raised]="true"></span>',
+          },
+          {
+            react: '<Kbd keys="mod+shift+S" mac={false} />',
+            vue: '<Kbd keys="mod+shift+S" :mac="false" />',
+            ng: '<span ccKbd keys="mod+shift+S" [mac]="false"></span>',
+          },
+        ],
+        st: { Raised: 'raised', Pressed: 'pressed' },
+        api: [
+          ['keys', 'string', '—（必填）', '按鍵組合，用 + 連接；mod 在 Mac 是 ⌘、其他是 Ctrl'],
+          ['raised', 'boolean', 'false', '凸起的樣式'],
+          ['mac', 'boolean', '—', '強制用或不用 Mac 符號；沒給依系統判斷'],
+          ['pressed', 'number', '—', '第幾個鍵按著，從 0 開始；教學動畫用'],
+        ],
+      },
+      'c-wx': {
+        np: true, use: '', def: 0, r: '.wx', names: ['天氣預報', '現場天氣', 'forecast'], cols: [2, 1, 1], mw: 1400, nat: 'top', pv: {"0":"<div class=\"pk-card\">%s</div>","1":"<div class=\"pk-card\">%s</div>","2":"<div class=\"pk-card\">%s</div>","3":"<div class=\"pk-card\">%s</div>"}, scols: [2, 1, 1, 1],
+        vars: {  },
+        tip: ['看今天哪段時間適合出門', '看一週的雨和溫度', '整週大雨的樣子', '放在工單旁'],
+        val: ['', '', '', ''],
+        code: [
+          null,
+          null,
+          null,
+          null,
+        ],
+        st: {  },
+        api: [
+        ],
+      },
+      'c-xpd': {
+        use: 'Expand', def: 0, r: 'Expand・[ccExpand]', names: ['閱讀更多', '收合文字', 'read more'], cols: [3, 2, 1], mw: 480, nat: 'top', sz: { 'Collapsed': '收合', 'Expanded': '展開' }, scols: [4, 2, 1, 2],
+        vars: { note: '', opened: false },
+        tip: ['沒超過就不顯示按鈕', '卡片空間小時', '按鈕改成收合'],
+        val: ['Expand', 'lines', 'open'],
+        code: [
+          {
+            react: '<Expand>{note}</Expand>',
+            vue: '<Expand>{{ note }}</Expand>',
+            ng: '<div ccExpand>{{ note() }}</div>',
+          },
+          {
+            react: '<Expand lines={2}>{note}</Expand>',
+            vue: '<Expand :lines="2">{{ note }}</Expand>',
+            ng: '<div ccExpand [lines]="2">{{ note() }}</div>',
+          },
+          {
+            react: '<Expand open={opened} onOpenChange={setOpened}>{note}</Expand>',
+            vue: '<Expand v-model:open="opened">{{ note }}</Expand>',
+            ng: '<div ccExpand [(open)]="opened">{{ note() }}</div>',
+          },
+        ],
+        st: { Collapsed: 'closed', Expanded: 'open' },
+        api: [
+          ['lines', 'number', '—', '先顯示幾行；沒給是 3 行'],
+          ['open', 'boolean', '—', '是否展開；Vue 用 v-model:open、Angular 用 [(open)]'],
+          ['defaultOpen', 'boolean', '—', '一開始就展開（只有 React）'],
+          ['onOpenChange', '(open: boolean) => void', '—', '展開或收合時呼叫'],
+          ['moreText', 'string', "'展開全文'", '展開按鈕的文字'],
+          ['lessText', 'string', "'收合'", '收合按鈕的文字'],
+        ],
+      },
     }/*end*/;
     const FWS = { react: 'React', vue: 'Vue', ng: 'Angular' }, FW_PKG = { react: 'react', vue: 'vue', ng: 'angular' };
     const vRow = (h, n) => { const t = document.createElement('template'); t.innerHTML = h; return t.content.querySelectorAll('.ics > div')[n].querySelector('.icg').outerHTML; };
-    for (const [id, k] of Object.entries(PKG_SPEC)) { if (k.vi) { const a = SPEC[id].v0 = SPEC[id].v; SPEC[id].v = k.vi.map(([i, n, r]) => n ? [n, '', r === undefined ? a[i][2] : vRow(a[i][2], r)] : [...a[i]]); } SPEC[id].v.forEach((x, i) => { x[3] = k.code[i] || ''; }); Object.assign(SPEC[id], { box: true, vk: k.val, sk: k.st, use: k.use, def: k.def, sm: k.sm, tip: k.tip, pv: k.pv, cols: k.cols, scols: k.scols, so: k.so, mw: k.mw, nat: k.nat, sz: k.sz, sv: k.sv, gw: k.gw, tall: k.tall, full: k.full }); API[id] = k.api; if (k.r) DOC[id].r = k.r; }
+    for (const [id, k] of Object.entries(PKG_SPEC)) { if (k.vi) { const a = SPEC[id].v0 = SPEC[id].v; SPEC[id].v = k.vi.map(([i, n, r]) => n ? [n, '', r === undefined ? a[i][2] : vRow(a[i][2], r)] : [...a[i]]); } SPEC[id].v.forEach((x, i) => { x[3] = k.code[i] || ''; }); Object.assign(SPEC[id], { box: true, vk: k.val, sk: k.st, use: k.use, def: k.def, sm: k.sm, tip: k.tip, pv: k.pv, cols: k.cols, scols: k.scols, so: k.so, mw: k.mw, nat: k.nat, sz: k.sz, sv: k.sv, gw: k.gw, tall: k.tall, full: k.full, np: k.np }); API[id] = k.api; if (k.r) DOC[id].r = k.r; }
     // 變體：預覽排成網格（名稱與說明寫進程式碼註解），下面接一整段程式碼
     // 段落開頭：變體名稱＋說明；程式碼本身若以註解開頭，併成同一行註解
     const vSeg = ([n, note, , code], fw = 'react') => {
@@ -19372,11 +20188,11 @@ sound.alert('bad');`],
     const pkText = (e) => [...$$('pre', e)].map((x) => x.textContent).join('\n');   // 複製＝畫面上看到的（含目前語言）
     const pkCode = () => [$('.pk-im', dt).textContent, ...$$('.pk-s', dt).map(pkText)].join('\n\n');
     const pkShow = (p) => `<pre class="pk-im"><code>${vImp(p, spFw).map(hl).join('\n')}</code></pre><div class="pk-cs">${p.v.map((x, i) => !x[3] ? '' : `<div class="pk-s"><pre class="pk-n" id="pk-n${i}"><code><span class="c">${pkNb(esc(pkNote(p, i)))}</span></code></pre><pre><code>${pkNb(hl(x[3][spFw]))}</code></pre><button class="sp-copy pk-c" type="button" data-code="pk:${i}" aria-label="複製程式碼" aria-describedby="pk-n${i}" title="只複製這一段">${ICON_COPY}</button></div>`).join('')}${vMiss(p, spFw).map((x) => `<p class="pk-x"><code class="c">${pkNb(esc(x))}</code></p>`).join('')}</div>`;
-    const pkTile = (p, i) => `<div class="sp-t bx"><div class="sp-cap"><b class="doc-tag info">${esc(pkName(p, i))}</b>${p.vk[i] ? `<code>${esc(p.vk[i])}</code>` : ''}${p.v[i][3] ? '' : '<small class="sp-def">未進套件</small>'}</div><div class="sp-pv">${(p.pv?.[i] || '%s').replace('%s', () => p.v[i][2])}</div></div>`;
+    const pkTile = (p, i) => `<div class="sp-t bx"><div class="sp-cap"><b class="doc-tag info">${esc(pkName(p, i))}</b>${p.vk[i] ? `<code>${esc(p.vk[i])}</code>` : ''}${p.v[i][3] || p.np ? '' : '<small class="sp-def">未進套件</small>'}</div><div class="sp-pv">${(p.pv?.[i] || '%s').replace('%s', () => p.v[i][2])}</div></div>`;
     const pkSeg = (cls, label, list, cur) => `<div class="sp-seg ${cls}" role="radiogroup" aria-label="${label}" style="--k:${list.findIndex(([k]) => k === cur)}"><i></i>${list.map(([k, t]) => `<button type="button" role="radio" data-mode="${k}" aria-checked="${k === cur}">${t}</button>`).join('')}</div>`;
     // 手機放不下三顆按鈕：框架改用下拉選單（沿用 .dd 的外觀）
     const pkDd = () => `<div class="dd pk-f"><button type="button" class="dd-t" aria-haspopup="listbox" aria-expanded="false" aria-controls="pk-fl" aria-labelledby="pk-fn pk-fv"><span class="pk-fn" id="pk-fn">框架</span><span id="pk-fv">${FWS[spFw]}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-m" id="pk-fl" role="listbox" aria-label="框架" tabindex="-1">${Object.entries(FWS).map(([k, t]) => `<div role="option" id="pk-f-${k}" data-fw="${k}" aria-selected="${k === spFw}"${k === spFw ? ' class="sel"' : ''}>${t}${CHECK_S}</div>`).join('')}</div></div>`;
-    const pkHtml = (p) => `<section class="sp-sec sp sp-pick${spMode === 'cd' ? ' code' : ''}" aria-label="樣式"><div class="sp-hd"><h3>樣式</h3>${pkSeg('pk-v', '檢視', [['pv', '預覽'], ['cd', '程式碼']], spMode)}${pkSeg('f3', '框架', Object.entries(FWS), spFw)}${pkDd()}</div>`
+    const pkHtml = (p) => `<section class="sp-sec sp sp-pick${spMode === 'cd' ? ' code' : ''}" aria-label="樣式"><div class="sp-hd"><h3>樣式</h3>${p.np ? '<p class="pk-np">還沒做進套件，目前只有樣式</p>' : pkSeg('pk-v', '檢視', [['pv', '預覽'], ['cd', '程式碼']], spMode) + pkSeg('f3', '框架', Object.entries(FWS), spFw) + pkDd()}</div>`
       + `<div class="pk-g${p.cols && !p.full ? ' fit' : ''}${p.nat ? (p.nat === true ? ' nat' : ' pk-top') : ''}${p.tall ? ' pk-tall' : ''}"${colsOf(p, p.v, p.cols).replace('style="', `style="${p.mw ? `--mw:${p.mw}px;` : ''}${p.gw ? `--g:${p.gw};` : ''}`)}>${p.v.map((x, i) => pkTile(p, i)).join('')}</div><div class="sp-code" id="pk-code"><button class="sp-copy pk-all" type="button" data-code="pk" aria-label="複製全部" title="複製全部">${ICON_COPY}</button><div class="pk-body" role="group" aria-label="程式碼">${pkShow(p)}</div></div></section>`;
     function pkPaint(sec) {
       sec.classList.toggle('code', spMode === 'cd');
@@ -19414,7 +20230,7 @@ sound.alert('bad');`],
       return (p.tip ? pkHtml(p) : p.v ? `<section class="sp-sec sp sp-var${hasCode && spMode === 'cd' ? ' code' : ''}" aria-label="${p.box ? '樣式' : '變體'}"><div class="sp-hd"><h3>${p.box ? '樣式' : '變體'}</h3>${hasCode ? `<div class="sp-tools"><button class="sp-copy sp-all" type="button" data-code="v" data-label="複製全部">${ICON_COPY}<span>複製全部</span></button>${p.use ? `<div class="sp-seg f4" role="radiogroup" aria-label="顯示方式" style="--k:${spMode === 'pv' ? 0 : 1 + Object.keys(FWS).indexOf(spFw)}"><i></i>${[['pv', '預覽'], ...Object.entries(FWS)].map(([k, t]) => `<button type="button" role="radio" data-mode="${k}" aria-checked="${k === (spMode === 'pv' ? 'pv' : spFw)}">${t}</button>`).join('')}</div>` : `<div class="sp-seg" role="radiogroup" aria-label="變體顯示方式"><i></i><button type="button" role="radio" data-mode="pv" aria-checked="${spMode === 'pv'}">預覽</button><button type="button" role="radio" data-mode="cd" aria-checked="${spMode === 'cd'}">程式碼</button></div>`}</div>` : ''}</div><div class="sp-vgrid${p.wide ? ' wide' : ''}${p.xl ? ' xl' : ''}"${colsOf(p, p.v)}>${vGrid(p.v, p.names, p)}</div>${hasCode ? `<div class="sp-code sp-vcode"><pre><code>${vPre(p)}</code></pre></div>` : ''}</section>` : '')
         + (p.s?.length ? `<section class="sp-sec sp" aria-label="${p.box ? '狀態' : '狀態對照'}"><h3>${p.box ? '狀態' : '狀態對照'}</h3><div class="sp-grid${p.wide && !p.sn && !p.tip ? ' wide st' : ' st'}${p.cols && !p.full ? ' fit' : ''}${p.xl ? ' xl' : ''}"${colsOf(p, p.s, p.scols)}>${p.box ? (p.so ? p.so.map((i) => p.s[i]) : p.s).map(([n, html]) => boxed(p.sz?.[n] || ST_ZH[n] || n, p.sk?.[n] || (ST_ZH[n] ? n.toLowerCase() : ''), p.sm ? html.replace(/class="btn(?=[ "])/g, 'class="btn sm') : (p.sv?.[n] || '%s').replace('%s', () => html))).join('') : tiles(p.s)}</div></section>` : '')
         + apiHtml(id)
-        + (p.code ? `<section class="sp-sec" aria-label="程式範例"><h3>程式範例</h3><div class="sp-code">${copyBtn('all')}<pre><code>${hl(p.code)}</code></pre></div></section>` : '');
+        + (p.code && !p.tip ? `<section class="sp-sec" aria-label="程式範例"><h3>程式範例</h3><div class="sp-code">${copyBtn('all')}<pre><code>${hl(p.code)}</code></pre></div></section>` : '');
     };
     // 目前頁籤：換元件（上一個／下一個、⌘K）時沿用；從牆上點進來一律回到「基本」
     let dtTab = 'basic';

@@ -11,8 +11,8 @@ export const heatCellClass = (v: number, max: number) => { const l = heatLevel(v
 export const heatCellText = (c: HeatCell, unit?: string) => `${c.label}・${c.value}${unit ? ` ${unit}` : ''}`;
 /** fill＝撐滿寬度（時段格）；lg＝20px 格子 */
 export const heatWrapClass = (size?: 'md' | 'lg', fill?: boolean) => cx('hm-w', fill && 'fill', size === 'lg' && 'lg');
-/** 欄標籤：只畫有字的欄，位置用 grid-column */
-export const heatColLabels = (labels: string[] = []) => labels.map((label, i) => ({ label, col: i + 1 })).filter((x) => x.label);
+/** 欄標籤：只畫有字的欄，位置用 grid-column；最後一欄沒字也留著，撐滿寬度時欄數才會和格子一樣 */
+export const heatColLabels = (labels: string[] = []) => labels.map((label, i) => ({ label, col: i + 1 })).filter((x) => x.label || x.col === labels.length);
 export const HEAT_LEVELS = [0, 1, 2, 3, 4] as const;
 
 const WK = '日一二三四五六';

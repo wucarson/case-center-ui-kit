@@ -9,11 +9,10 @@ import { fileURLToPath } from 'node:url';
 
 // 舊版面，等分批改（只能變少）
 const PENDING = `
-data-table list-item tree data-list stat-row stat-trend odometer countdown segmented-bar heat-table heatmap mark kbd weather expand
 bar-chart pie-chart line-chart stacked-chart sparkline gauge meter chart-choice power-flow
 shell list-page detail-page form-page dashboard error-page blocks card-sections splitter scroll-area divider
 `.trim().split(/\s+/);
-const MAX = 35;   // PENDING 的上限；改好幾個就調低幾個
+const MAX = 20;   // PENDING 的上限；改好幾個就調低幾個
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(process.env.SPEC_HTML || path.join(root, 'index.html'), 'utf8');
@@ -26,7 +25,7 @@ for (const id of ids) {
   if (!slug[id]) errs.push(`${id}：SLUG 沒有英文名`);
   if (!k) { if (!PENDING.includes(s)) errs.push(`${s}：規格頁沒有照新版面，請補 PKG_SPEC（做法見 docs/spec-page.md）`); continue; }
   if (PENDING.includes(s)) errs.push(`${s}：已經改好，請從 PENDING 刪掉並調低 MAX`);
-  for (const f of ['use', 'names', 'val', 'code', 'api']) if (!k[f]) errs.push(`${s}：PKG_SPEC 少了 ${f}`);
+  for (const f of ['use', 'names', 'val', 'code', 'api']) if (!k[f] && !(f === 'use' && k.np)) errs.push(`${s}：PKG_SPEC 少了 ${f}`);
   const zh = (k.names || []).filter((n) => /[一-龥]/.test(n));
   if (k.names && (zh.length !== 2 || k.names.length !== 3)) errs.push(`${s}：別名要兩個中文、一個英文（${k.names.join('、')}）`);
   for (const n of k.names || []) { if (alias.has(n)) errs.push(`${s}：別名「${n}」和 ${alias.get(n)} 重複`); alias.set(n, s); }

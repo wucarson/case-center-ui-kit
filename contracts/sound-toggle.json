@@ -1,0 +1,215 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "sound-toggle",
+  "title": "音效開關",
+  "tier": "logic",
+  "logic": "core/sound.ts",
+  "description": "點喇叭打開面板：靜音、音量、「異常」「注意」各自的音色（六款，選了就試聽）。設定全站共用、記在這台電腦、其他分頁同步。瀏覽器要先點過頁面才能播放，在那之前右上角有小圓點。",
+  "use": "會發出告警的系統，放在頂部列（class=\"ly-top-snd\"）；和 AlertList 的 sound 一起用。",
+  "instead": [
+    {
+      "when": "一般操作的回饋",
+      "use": "toast"
+    },
+    {
+      "when": "只開關一個設定、和聲音無關",
+      "use": "switch"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".snd",
+      "element": "div",
+      "classes": {
+        "snd": "音效開關",
+        "ly-top-snd": "放在頂部列"
+      }
+    },
+    {
+      "name": "button",
+      "selector": ".snd > button",
+      "element": "button",
+      "classes": {
+        "b2": "按鈕",
+        "ico": "只有圖示",
+        "gh": "無框",
+        "off": "靜音",
+        "wait": "待啟用：右上角小圓點"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        },
+        "aria-haspopup": {
+          "values": [
+            "dialog"
+          ],
+          "required": true
+        },
+        "aria-expanded": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        }
+      },
+      "label": "音效、音效：已關閉、音效：待啟用"
+    },
+    {
+      "name": "panel",
+      "selector": "dialog.snd-p",
+      "element": "dialog",
+      "classes": {
+        "snd-p": "面板"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "inline",
+      "selector": ".snd-p.pin",
+      "element": "div",
+      "classes": {
+        "snd-p": "面板",
+        "pin": "畫在原地"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "group"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "settings",
+      "selector": ".snd-f",
+      "element": "div",
+      "classes": {
+        "snd-f": "開關、音量、音色"
+      }
+    },
+    {
+      "name": "switch",
+      "selector": ".snd-f > .tgr",
+      "element": "div",
+      "classes": {
+        "tgr": "音效開關",
+        "on": "開啟"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "switch"
+          ],
+          "required": true
+        },
+        "aria-checked": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0"
+          ],
+          "required": true
+        }
+      },
+      "sync": [
+        {
+          "class": "on",
+          "attr": "aria-checked",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "name": "tones",
+      "selector": ".snd-o",
+      "element": "div",
+      "classes": {
+        "snd-o": "六款音色"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "radiogroup"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "tone",
+      "selector": ".snd-o > button",
+      "element": "button",
+      "classes": {
+        "b2": "音色"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        },
+        "role": {
+          "values": [
+            "radio"
+          ],
+          "required": true
+        },
+        "aria-checked": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        },
+        "tabindex": {
+          "values": [
+            "0",
+            "-1"
+          ],
+          "required": true
+        }
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter／Space",
+      "action": "打開面板；在開關上＝切換"
+    },
+    {
+      "keys": "方向鍵",
+      "action": "換音量、等級、音色；換音色會試聽"
+    },
+    {
+      "keys": "Esc",
+      "action": "關閉，焦點回到喇叭"
+    }
+  ],
+  "example": "<div class=\"snd ly-top-snd\"><button type=\"button\" class=\"b2 ico gh\" aria-label=\"音效\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">…</svg></button><dialog class=\"snd-p\" aria-label=\"音效\"><div class=\"snd-f\">…</div></dialog></div>"
+}

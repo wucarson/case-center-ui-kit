@@ -60,10 +60,11 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 區塊標題＋動作（section-actions） | `.ly-panel-head`＋`<button ccButton>`（Button） | 卡片標題右側放 1–2 個跟這塊內容有關的動作（例：查看全部、新增）。 |
 | 表單操作列（form-actions） | `<button ccButton>`（Button）＋`<button ccButton>`（Button） | 表單最後一列：取消（次要）在左、送出在右，靠右對齊。整頁表單、對話框的送出用主要按鈕；卡片裡的小表單看頁面標題列已有主要按鈕時，送出改 outline。 |
 
-## 元件（82 個）
+## 元件（84 個）
 | 元件 | 用法 | 使用時機 | 不適合時改用 |
 |---|---|---|---|
 | 摺疊面板（accordion） | `<div ccAccordion>`（Accordion） | 常見問題、設定分組；次要、不必一次看完的內容。 | 每列都要看 → 直接展開寫在頁面上；切換不同內容 → `<div ccTabs>`（Tabs） |
+| 帳號選單（account-menu） | `<div ccAccountMenu>`（AccountMenu） | 有登入的系統，放在頂部列最右。 | 頁面自己的更多動作 → `<div ccMenu>`（Menu）；主要導覽 → `<div ccSidebar>`（Sidebar） |
 | 告警清單（alert-list） | `<div ccAlertList>`（AlertList） | 戰情室、監控頁的即時告警；要知道誰確認、是否已恢復。 | 一般通知、公告 → `<li ccListItem>`（ListItem）；操作後的結果 → `<div ccToaster>`（Toaster）；全站性的問題 → `<div ccBanner>`（Banner） |
 | 頭像群組（avatar-group） | `<div ccAvatarGroup>`（AvatarGroup） | 列表、卡片上的負責人、成員。 | 需要看到完整名單 → `<div ccDataTable>`（DataTable） |
 | 頭像（avatar） | `<span ccAvatar>`（Avatar） | 負責人、留言者、個人選單。 | 多位成員 → `<div ccAvatarGroup>`（AvatarGroup） |
@@ -123,6 +124,7 @@ import { Button, Combo, DataTable, FieldControl, FormField, RadioGroup, StatusBa
 | 側邊選單（sidebar） | `<div ccSidebar>`（Sidebar） | 全站主要導覽。 | 同一頁內切換內容 → `<div ccTabs>`（Tabs） |
 | 骨架（skeleton） | `<div ccSkeleton>`（Skeleton） | 人員列、卡片等載入中的佔位。 | 很快完成的動作（例：儲存） → button 的送出中狀態（.is-load） |
 | 滑桿（slider） | `<div ccSlider>`（Slider） | 透明度、音量、縮放；價格、日期等區間篩選。 | 單一值要輸入精確數字 → `<div ccNumberInput>`（NumberInput）；只有幾個選項 → `<div ccSegmented>`（Segmented） |
+| 音效開關（sound-toggle） | `<div ccSoundToggle>`（SoundToggle） | 會發出告警的系統，放在頂部列（class="ly-top-snd"）；和 AlertList 的 sound 一起用。 | 一般操作的回饋 → `<div ccToaster>`（Toaster）；只開關一個設定、和聲音無關 → `<div ccSwitch>`（Switch） |
 | 迷你趨勢線（sparkline） | `<div ccSparkline>`（Sparkline） | 表格、清單、統計卡或句子裡看走勢（各站點負載、近 24 小時）。 | 要讀精確數值或比較多條線 → `<div ccLineChart>`（LineChart）；只看目前值落在哪個區間 → `<div ccGauge>`（Gauge） |
 | 載入中（spinner） | `<div ccSpinner>`（Spinner） | 按鈕送出中、檢查中；卡片、表格重新抓資料。 | 知道完成比例 → `<div ccProgress>`（Progress）；第一次載入、還沒有內容 → `<div ccSkeleton>`（Skeleton） |
 | 分隔欄（splitter） | `<div ccSplitter>`（Splitter） | 清單＋詳情、地圖＋設備清單這種要自己調寬度的兩欄。 | 固定的側欄 → `<div ccSidebar>`（Sidebar）；暫時打開的詳情 → `<div ccDrawer>`（Drawer） |

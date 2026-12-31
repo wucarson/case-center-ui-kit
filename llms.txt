@@ -1,6 +1,6 @@
 # Amoebic UI
 
-> 個人用的介面元件庫：82 個元件、6 種版型、10 個積木，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
+> 個人用的介面元件庫：84 個元件、6 種版型、10 個積木，React、Vue、Angular 三個套件外觀一致（逐像素比對），樣式由 CSS 變數（token）控制。套件 `@wucarson/amoebic-*` 發佈在 GitHub Packages。
 
 用 AI 寫介面時：清單裡有的元件一律從套件引入，不要重刻；畫面用版型＋積木＋元件拼，不寫自訂 CSS；顏色、間距、字級用 token；要改外觀就改 `--state-*`、`--control-*`、`--color-*`；完成前跑 `npx amoebic check --changed`。
 
@@ -13,6 +13,7 @@
 
 ## 元件規格
 - [摺疊面板（accordion）](https://wucarson.github.io/case-center-ui-kit/contracts/accordion.json)：常見問題、設定分組；次要、不必一次看完的內容。
+- [帳號選單（account-menu）](https://wucarson.github.io/case-center-ui-kit/contracts/account-menu.json)：有登入的系統，放在頂部列最右。
 - [告警清單（alert-list）](https://wucarson.github.io/case-center-ui-kit/contracts/alert-list.json)：戰情室、監控頁的即時告警；要知道誰確認、是否已恢復。
 - [頭像群組（avatar-group）](https://wucarson.github.io/case-center-ui-kit/contracts/avatar-group.json)：列表、卡片上的負責人、成員。
 - [頭像（avatar）](https://wucarson.github.io/case-center-ui-kit/contracts/avatar.json)：負責人、留言者、個人選單。
@@ -72,6 +73,7 @@
 - [側邊選單（sidebar）](https://wucarson.github.io/case-center-ui-kit/contracts/sidebar.json)：全站主要導覽。
 - [骨架（skeleton）](https://wucarson.github.io/case-center-ui-kit/contracts/skeleton.json)：人員列、卡片等載入中的佔位。
 - [滑桿（slider）](https://wucarson.github.io/case-center-ui-kit/contracts/slider.json)：透明度、音量、縮放；價格、日期等區間篩選。
+- [音效開關（sound-toggle）](https://wucarson.github.io/case-center-ui-kit/contracts/sound-toggle.json)：會發出告警的系統，放在頂部列（class="ly-top-snd"）；和 AlertList 的 sound 一起用。
 - [迷你趨勢線（sparkline）](https://wucarson.github.io/case-center-ui-kit/contracts/sparkline.json)：表格、清單、統計卡或句子裡看走勢（各站點負載、近 24 小時）。
 - [載入中（spinner）](https://wucarson.github.io/case-center-ui-kit/contracts/spinner.json)：按鈕送出中、檢查中；卡片、表格重新抓資料。
 - [分隔欄（splitter）](https://wucarson.github.io/case-center-ui-kit/contracts/splitter.json)：清單＋詳情、地圖＋設備清單這種要自己調寬度的兩欄。

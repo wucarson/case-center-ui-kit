@@ -1,5 +1,6 @@
-import { afterRenderEffect, Component, DestroyRef, ElementRef, inject, input, output, signal, untracked } from '@angular/core';
+import { afterRenderEffect, booleanAttribute, Component, DestroyRef, ElementRef, inject, input, output, signal, untracked } from '@angular/core';
 import { ALERT_ACK, ALERT_UP, AlertListControl, alertAckLabel, alertClass, alertListClass, alertMark, alertMeta, alertStateText, newAlertsText, sortAlerts, type AlertItem } from '@wucarson/amoebic-core/alertlist';
+import { AlertSound } from '@wucarson/amoebic-core/sound';
 import { STATUS_WORD, statusMarkClass } from '@wucarson/amoebic-core/statusgrid';
 import { SvgPath } from './icon';
 
@@ -21,6 +22,10 @@ export class AlertList {
   readonly items = input.required<AlertItem[]>();
   /** sm：單行（大螢幕一次看更多筆） */
   readonly size = input<'sm' | 'md'>('md');
+  /** 新告警響一次（預設關閉）；音量與音色由 ccSoundToggle 設定 */
+  readonly sound = input(false, { transform: booleanAttribute });
+  /** 還有異常沒確認時，每隔幾分鐘再響一次；0＝不重複（預設） */
+  readonly soundRepeat = input(0);
   /** 按「確認」：由你更新這一筆的 ackedBy */
   readonly acknowledge = output<AlertItem>();
   /** 有新告警進來（例：播放音效、送通知） */
@@ -39,6 +44,7 @@ export class AlertList {
   protected readonly stateText = alertStateText;
   protected readonly ackLabel = alertAckLabel;
   private ctl?: AlertListControl;
+  private bell?: AlertSound;
   constructor() {
     const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     afterRenderEffect(() => {
@@ -46,7 +52,8 @@ export class AlertList {
       this.ctl ??= new AlertListControl(el, { pending: (n) => this.pending.set(n), fresh: (l) => this.new.emit(l) });
       untracked(() => this.ctl!.update(items));
     });
-    inject(DestroyRef).onDestroy(() => this.ctl?.destroy());
+    afterRenderEffect(() => { (this.bell ??= new AlertSound()).update(this.items(), this.sound(), this.soundRepeat()); });
+    inject(DestroyRef).onDestroy(() => { this.ctl?.destroy(); this.bell?.destroy(); });
   }
   protected toTop() { this.ctl?.toTop(); }
 }

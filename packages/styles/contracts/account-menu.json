@@ -1,0 +1,201 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "account-menu",
+  "title": "帳號選單",
+  "tier": "logic",
+  "logic": "core/account.ts",
+  "description": "頂部列最右的帳號。769px 以上是頭像下方的選單，只放個人設定、登出；768px 以下從底部滑出，並收進音效、深色模式、語言，頂部列對應的按鈕自動隱藏。",
+  "use": "有登入的系統，放在頂部列最右。",
+  "instead": [
+    {
+      "when": "頁面自己的更多動作",
+      "use": "menu"
+    },
+    {
+      "when": "主要導覽",
+      "use": "sidebar"
+    }
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "selector": ".acm",
+      "element": "div",
+      "classes": {
+        "acm": "帳號選單"
+      }
+    },
+    {
+      "name": "button",
+      "selector": ".acm-b",
+      "element": "button",
+      "classes": {
+        "acm-b": "頭像與姓名",
+        "is-muted": "音效已關閉（手機在頭像上標記）"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        },
+        "aria-haspopup": {
+          "values": [
+            "dialog"
+          ],
+          "required": true
+        },
+        "aria-expanded": {
+          "values": [
+            "true",
+            "false"
+          ],
+          "required": true
+        }
+      },
+      "label": "帳號：姓名"
+    },
+    {
+      "name": "panel",
+      "selector": "dialog.acm-p",
+      "element": "dialog",
+      "classes": {
+        "acm-p": "面板"
+      },
+      "attrs": {
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "inline",
+      "selector": ".acm-p.pin",
+      "element": "div",
+      "classes": {
+        "acm-p": "面板",
+        "pin": "畫在原地"
+      },
+      "attrs": {
+        "role": {
+          "values": [
+            "group"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "head",
+      "selector": ".acm-h",
+      "element": "div",
+      "classes": {
+        "acm-h": "姓名與職稱；第二層是返回與標題"
+      }
+    },
+    {
+      "name": "avatar",
+      "selector": ".acm-a",
+      "element": "i",
+      "classes": {
+        "acm-a": "頭像"
+      },
+      "attrs": {
+        "aria-hidden": {
+          "values": [
+            "true"
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "icon-button",
+      "selector": ".acm-x",
+      "element": "button",
+      "classes": {
+        "acm-x": "返回、關閉",
+        "end": "關閉（電腦版不顯示）"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        },
+        "aria-label": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "mobile",
+      "selector": ".acm-m",
+      "element": "div",
+      "classes": {
+        "acm-m": "手機才有：音效、深色模式、語言"
+      }
+    },
+    {
+      "name": "items",
+      "selector": ".acm-n",
+      "element": "div",
+      "classes": {
+        "acm-n": "個人設定、登出"
+      }
+    },
+    {
+      "name": "item",
+      "selector": ".acm-i",
+      "element": "button",
+      "classes": {
+        "acm-i": "一列",
+        "dng": "登出這類"
+      },
+      "attrs": {
+        "type": {
+          "values": [
+            "button"
+          ],
+          "required": true
+        },
+        "role": {
+          "values": [
+            "switch",
+            "radio"
+          ]
+        },
+        "aria-checked": {
+          "values": [
+            "true",
+            "false"
+          ]
+        }
+      },
+      "label": "文字"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter／Space",
+      "action": "打開；在開關列＝切換，在有箭頭的列＝進下一頁"
+    },
+    {
+      "keys": "Tab",
+      "action": "在面板裡移動"
+    },
+    {
+      "keys": "Esc",
+      "action": "第二層先回上一層，再按才關閉；焦點回到頭像"
+    }
+  ],
+  "example": "<div class=\"acm\" data-has=\"sound dark lang\"><button type=\"button\" class=\"acm-b\" aria-label=\"帳號：王小明\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><i aria-hidden=\"true\">王</i><span>王小明</span></button><dialog class=\"acm-p\" aria-label=\"帳號選單\"><div class=\"acm-h\">…</div><div class=\"acm-m\">…</div><div class=\"acm-n\"><button type=\"button\" class=\"acm-i\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">…</svg><span>個人設定</span></button></div></dialog></div>"
+}

@@ -1198,7 +1198,7 @@
   },
   "spinner": {
     "title": "載入中",
-    "wide": false,
+    "wide": true,
     "variants": [
       [
         "尺寸 Size",
@@ -1519,6 +1519,58 @@
       [
         "Restored",
         "<div class=\"alm-w\"><ul class=\"alm\" aria-label=\"即時告警\"><li class=\"alm-i bad rst\" data-k=\"a4\"><span class=\"alm-m\"><i class=\"stm\" aria-hidden=\"true\"></i><span class=\"sr-t\">異常</span></span><div class=\"alm-b\"><b>電池櫃 B-01 溫度過高</b><small><span>二號儲能站・</span><span>王小明 確認・</span><span>14:12 恢復</span></small></div><span class=\"alm-t\">42 分鐘前</span><span class=\"alm-a\">已恢復</span></li></ul><span class=\"sr-t\" role=\"status\"></span></div>"
+      ]
+    ]
+  },
+  "sound-toggle": {
+    "title": "音效開關",
+    "wide": true,
+    "variants": [
+      [
+        "按鈕 Button",
+        "<div class=\"snd\"><button type=\"button\" class=\"b2 ico gh\" aria-label=\"音效\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11\"/></svg></button></div>"
+      ],
+      [
+        "面板 Panel",
+        "<div class=\"snd-p pin\" role=\"group\" aria-label=\"音效\"><div class=\"snd-f\"><div class=\"tgr on\" role=\"switch\" aria-checked=\"true\" tabindex=\"0\"><span>音效</span><span class=\"tg\"><i></i></span></div><label class=\"sld-w\"><span>音量</span><b>60%</b><input class=\"sld\" type=\"range\" min=\"10\" max=\"100\" step=\"10\" value=\"60\" style=\"--v:0.5556\"></label><div class=\"snd-g\"><div class=\"seg\" role=\"radiogroup\" aria-label=\"告警等級\"><i></i><span role=\"radio\" data-l=\"bad\" aria-checked=\"true\" tabindex=\"0\" class=\"on\">異常・警報</span><span role=\"radio\" data-l=\"warn\" aria-checked=\"false\" tabindex=\"-1\">注意・布穀</span></div><div class=\"snd-o\" role=\"radiogroup\" aria-label=\"異常的音色\"><button type=\"button\" class=\"b2\" role=\"radio\" data-k=\"soft\" aria-checked=\"false\" tabindex=\"-1\">柔和</button><button type=\"button\" class=\"b2\" role=\"radio\" data-k=\"clear\" aria-checked=\"false\" tabindex=\"-1\">明確</button><button type=\"button\" class=\"b2\" role=\"radio\" data-k=\"siren\" aria-checked=\"true\" tabindex=\"0\">警報</button><button type=\"button\" class=\"b2\" role=\"radio\" data-k=\"rapid\" aria-checked=\"false\" tabindex=\"-1\">急促</button><button type=\"button\" class=\"b2\" role=\"radio\" data-k=\"cuckoo\" aria-checked=\"false\" tabindex=\"-1\">布穀</button><button type=\"button\" class=\"b2\" role=\"radio\" data-k=\"chick\" aria-checked=\"false\" tabindex=\"-1\">小鳥</button></div></div></div></div>"
+      ]
+    ],
+    "states": [
+      [
+        "On",
+        "<div class=\"snd\"><button type=\"button\" class=\"b2 ico gh\" aria-label=\"音效\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11\"/></svg></button></div>"
+      ],
+      [
+        "Muted",
+        "<div class=\"snd\"><button type=\"button\" class=\"b2 ico gh off\" aria-label=\"音效：已關閉\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM16 9.5l5 5M21 9.5l-5 5\"/></svg></button></div>"
+      ],
+      [
+        "Waiting",
+        "<div class=\"snd\"><button type=\"button\" class=\"b2 ico gh wait\" aria-label=\"音效：待啟用\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11\"/></svg></button></div>"
+      ]
+    ]
+  },
+  "account-menu": {
+    "title": "帳號選單",
+    "wide": true,
+    "variants": [
+      [
+        "按鈕 Button",
+        "<div class=\"acm\"><button type=\"button\" class=\"acm-b\" aria-label=\"帳號：王小明\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><i aria-hidden=\"true\">王</i><span>王小明</span></button></div>"
+      ],
+      [
+        "電腦 Desktop",
+        "<div class=\"acm-p pin\"><div class=\"acm-h\"><i class=\"acm-a\" aria-hidden=\"true\">王</i><div><b>王小明</b><small>專案經理</small></div><button type=\"button\" class=\"acm-x end\" data-x aria-label=\"關閉\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg></button></div><div class=\"acm-n\"><button type=\"button\" class=\"acm-i\" data-x><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20a7 7 0 0 1 14 0\"/></svg><span>個人設定</span></button><button type=\"button\" class=\"acm-i dng\" data-x><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 4H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 20h4M15 8l4 4-4 4M19 12H9.5\"/></svg><span>登出</span></button></div></div>"
+      ],
+      [
+        "手機 Mobile",
+        "<div class=\"acm-p pin\"><div class=\"acm-h\"><i class=\"acm-a\" aria-hidden=\"true\">王</i><div><b>王小明</b><small>專案經理</small></div><button type=\"button\" class=\"acm-x end\" data-x aria-label=\"關閉\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg></button></div><div class=\"acm-m\"><button type=\"button\" class=\"acm-i\" role=\"switch\" aria-checked=\"true\" data-mute><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11\"/></svg><span>音效</span><span class=\"tg\"><i></i></span></button><button type=\"button\" class=\"acm-i\" data-to=\"sound\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 8h9M17 8h3M4 16h3M11 16h9\"/><circle cx=\"15\" cy=\"8\" r=\"2\"/><circle cx=\"9\" cy=\"16\" r=\"2\"/></svg><span>音量與音色</span><small>警報、布穀</small><svg class=\"ic go\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></button><button type=\"button\" class=\"acm-i\" role=\"switch\" aria-checked=\"false\" data-dark><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z\"/></svg><span>深色模式</span><span class=\"tg\"><i></i></span></button><button type=\"button\" class=\"acm-i\" data-to=\"lang\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17M12 3.5c2.3 2.3 3.5 5.1 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.1-3.5-8.5s1.2-6.2 3.5-8.5z\"/></svg><span>語言</span><small>繁體中文</small><svg class=\"ic go\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></button></div><div class=\"acm-n\"><button type=\"button\" class=\"acm-i\" data-x><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20a7 7 0 0 1 14 0\"/></svg><span>個人設定</span></button><button type=\"button\" class=\"acm-i dng\" data-x><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 4H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 20h4M15 8l4 4-4 4M19 12H9.5\"/></svg><span>登出</span></button></div></div>"
+      ]
+    ],
+    "states": [
+      [
+        "Focus",
+        "<div class=\"acm\"><button type=\"button\" class=\"acm-b is-focus\" aria-label=\"帳號：王小明\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><i aria-hidden=\"true\">王</i><span>王小明</span></button></div>"
       ]
     ]
   },
@@ -1934,7 +1986,7 @@
   },
   "kbd": {
     "title": "按鍵",
-    "wide": false,
+    "wide": true,
     "variants": [
       [
         "行內 Inline",
@@ -2485,7 +2537,7 @@
   },
   "tooltip": {
     "title": "提示",
-    "wide": false,
+    "wide": true,
     "variants": [
       [
         "標準 Default",
@@ -2601,7 +2653,7 @@
   },
   "time-picker": {
     "title": "時間選擇器",
-    "wide": false,
+    "wide": true,
     "variants": [
       [
         "標準 Default",

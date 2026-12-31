@@ -21,9 +21,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: 規格頁規範（新元件沒照 docs/spec-page.md 就不通過）
+        run: node tools/spec-pages.mjs
       - run: npm run build:packages
       - name: 專案檢查（npx amoebic check：示範專案零誤報、樣本全部抓到、--fix、速度）
         run: node tools/check-test.mjs
+      - name: 規格頁範例程式碼與參數表（編譯三框架）
+        run: node tools/spec-code.mjs
       - run: npm run build:apps
       - run: npm run pack:check
 
@@ -68,6 +72,9 @@ jobs:
         working-directory: tools
       - name: 戰情室元件操作
         run: node live-check.mjs ${{ matrix.fw }}
+        working-directory: tools
+      - name: 音效與帳號選單操作
+        run: node sound-check.mjs ${{ matrix.fw }}
         working-directory: tools
       - name: 逐像素比對
         run: node compare.mjs ${{ matrix.fw }}

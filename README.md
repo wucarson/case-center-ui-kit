@@ -193,6 +193,8 @@ cd tools && node form-check.mjs react     # 表單整合（react｜vue｜angular
 cd tools && node live-check.mjs react     # 戰情室元件操作：篩選、方向鍵、確認後焦點、新告警不跳動、自動更新狀態
 ```
 
+新增元件的規格頁照 [`docs/spec-page.md`](docs/spec-page.md) 做。
+
 ### 更新紀錄
 
 - **改到元件**（樣式、狀態、動態、標記、aria）：一律 `npm run changeset` 加一筆。各套件的 `CHANGELOG.md` 就是案管中心網站要同步的清單，以 `packages/styles/CHANGELOG.md` 為主

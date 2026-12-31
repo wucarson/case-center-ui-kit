@@ -19,7 +19,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(process.env.SPEC_HTML || path.join(root, 'index.html'), 'utf8');
 const read = (name, re) => { const m = html.match(re); if (!m) { console.error(`index.html 找不到 ${name}`); process.exit(1); } return new Function(`return ${m[1]}`)(); };
 const slug = read('SLUG', /const SLUG = (\{.*?\});/), cat = read('CAT', /const CAT = (\{.*?\});/), spec = read('PKG_SPEC', /const PKG_SPEC = \/\*pkg-spec\*\/([\s\S]*?)\/\*end\*\//);
-const ids = [...new Set([...Object.values(cat).flat(), ...Object.keys(slug)])], errs = [];
+const ids = [...new Set([...Object.values(cat).flat(), ...Object.keys(slug)])], errs = [], alias = new Map();
 
 for (const id of ids) {
   const s = slug[id] || id, k = spec[id];
@@ -27,6 +27,9 @@ for (const id of ids) {
   if (!k) { if (!PENDING.includes(s)) errs.push(`${s}：規格頁沒有照新版面，請補 PKG_SPEC（做法見 docs/spec-page.md）`); continue; }
   if (PENDING.includes(s)) errs.push(`${s}：已經改好，請從 PENDING 刪掉並調低 MAX`);
   for (const f of ['use', 'names', 'val', 'code', 'api']) if (!k[f]) errs.push(`${s}：PKG_SPEC 少了 ${f}`);
+  const zh = (k.names || []).filter((n) => /[一-龥]/.test(n));
+  if (k.names && (zh.length !== 2 || k.names.length !== 3)) errs.push(`${s}：別名要兩個中文、一個英文（${k.names.join('、')}）`);
+  for (const n of k.names || []) { if (alias.has(n)) errs.push(`${s}：別名「${n}」和 ${alias.get(n)} 重複`); alias.set(n, s); }
   if (!k.val || !k.code) continue;
   if (k.val.length !== k.code.length || k.tip && k.tip.length !== k.val.length) errs.push(`${s}：val、code、tip 的數量要一樣（${k.val.length}、${k.code.length}、${k.tip?.length ?? 0}）`);
   k.code.forEach((c, i) => { if (c && !['react', 'vue', 'ng'].every((fw) => c[fw])) errs.push(`${s}：第 ${i + 1} 個樣式少了某個框架的範例`); });
